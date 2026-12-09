@@ -81,3 +81,47 @@ function showCost() {
 }
 $("probeInput").onchange = showCost;
 showCost();
+
+const uniform = SK_DATA.splice.uniform;
+const seedButtons = labels.map((name, i) => {
+  const button = document.createElement("button");
+  button.textContent = name;
+  button.onclick = () => showSeeds(given ^ (1 << i));
+  $("seeds").append(button);
+  return button;
+});
+let given = 0;
+function showSeeds(mask) {
+  given = mask;
+  const known = new Set();
+  const proof = $("reachProof");
+  proof.replaceChildren();
+  seedButtons.forEach((button, i) => {
+    const selected = Boolean(mask & (1 << i));
+    button.setAttribute("aria-pressed", selected);
+    if (selected) known.add(i);
+  });
+  function derive(output, expression) {
+    if (known.has(output)) return;
+    known.add(output);
+    const line = document.createElement("div");
+    line.textContent = expression + " → " + labels[output];
+    proof.append(line);
+  }
+  // Set iteration also visits later insertions. Every operand is already available.
+  for (const x of known) {
+    derive(uniform.reset[x], "E (" + labels[x] + ")");
+    for (const y of known) {
+      derive(uniform.native[x][y], "(" + labels[x] + ") (" + labels[y] + ")");
+      derive(uniform.native[y][x], "(" + labels[y] + ") (" + labels[x] + ")");
+    }
+  }
+  const reached = [...known].reduce((bits, i) => bits | (1 << i), 0);
+  if (reached !== uniform.closures[mask]) throw Error("Closure mismatch");
+  $("reachCount").textContent = known.size + " of 6 states guaranteed";
+  if (!proof.childElementCount) proof.textContent = "No further states follow from this selection.";
+}
+$("allRed").onclick = () => showSeeds(7);
+$("twoSeeds").onclick = () => showSeeds(12);
+$("noSeeds").onclick = () => showSeeds(0);
+showSeeds(4);

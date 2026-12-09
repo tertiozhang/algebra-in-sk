@@ -27,6 +27,7 @@ from row_factor import build as addition_cases
 from hidden_groups import build as hidden_groups
 from color_capacity import build as color_capacity
 from recover_builder import build as recover_builder
+from uniform_recovery import build as uniform_recovery
 
 
 OUT = Path(__file__).resolve().parents[1] / "docs" / "actions.js"
@@ -114,6 +115,7 @@ def build():
     data["splice"]["hidden"] = hidden_groups()
     data["splice"]["capacity"] = color_capacity()
     data["splice"]["recovery"] = recover_builder()
+    data["splice"]["uniform"] = uniform_recovery()
     for name in ("swap", "rotate"):
         action = tuple(data[name]["action"])
         if action not in allowed:

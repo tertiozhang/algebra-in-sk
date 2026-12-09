@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Two groups behind one splice · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="atlas.css?v=reuse1">
-  <script defer src="actions.js?v=reuse1"></script>
-  <script defer src="groups.js?v=reuse1"></script>
+  <link rel="stylesheet" href="atlas.css?v=uniform1">
+  <script defer src="actions.js?v=uniform1"></script>
+  <script defer src="groups.js?v=uniform1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -84,6 +84,26 @@
         <p>Each state has the form W W q, where q is a label. The extractor U recovers W W. Supplying the triangle label to U x rebuilds the triangle without storing W in the probe.</p>
         <pre id="recoveredTerms"></pre>
         <a class="compare" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/recover_builder.py">Replay the search and all six inputs →</a>
+      </details>
+      <h2 id="uniform">What survives a change of encoding?</h2>
+      <p>Keep the reader, labels, reset and direct application table fixed. Choose the states given to a program. Which other states can it produce in every valid SK encoding? Try adding a blue circle to the red triangle.</p>
+      <div class="lab">
+        <div id="seeds" role="group" aria-label="Given states"></div>
+        <div class="stage" role="status">
+          <strong id="reachCount"></strong>
+          <div id="reachProof"></div>
+        </div>
+        <div class="groupcontrols">
+          <button id="allRed">Give all red states</button>
+          <button id="twoSeeds">Give a generating pair</button>
+          <button id="noSeeds">Clear</button>
+        </div>
+      </div>
+      <p>Each line is a construction. E resets a shape to a circle. Writing two states next to each other applies the first to the second. To recover all six, supply both colors and at least one triangle. Five pairs work.</p>
+      <details><summary>Why can no other SK program recover more?</summary>
+        <p>Imagine two encodings with identical red states but different blue states. The public reader returns the same label for both blue circles. Given the same red inputs and the same target label, a single program cannot produce two different normal forms.</p>
+        <p>The construction works for any collection closed under reset and application. Two copies share exactly that collection. This makes every missing state ambiguous, even when the program can use arbitrary SK terms.</p>
+        <a class="compare" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/uniform_recovery.py">Verify all 64 selections and the two encodings →</a>
       </details>
     </section>
     <footer><a href="square.html#addition">Partial application</a><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/hidden_groups.py">Experiment source</a></footer>
