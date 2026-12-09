@@ -160,6 +160,7 @@ python3 -B research/adjoin_zero.py
 python3 -B research/hole_order.py
 python3 -B research/coupled_holes.py
 python3 -B research/rewrite_scope.py
+python3 -B research/selector_quotient.py
 python3 -B research/atlas.py
 python3 -B research/semigroups.py
 python3 -B research/check_synthesis.py

@@ -34,6 +34,8 @@
 
 [运算表之外](https://tertiozhang.github.io/algebra-in-sk/#reader)展示了三个乘法程序，九格结果和每格步数完全相同。同一个 SK 算子却能从三个程序中分别读出 e、a、z。这个[构造](research/rewrite_scope.py)允许读出任意放入的闭合 SK 项，关键是读取时使用了载体外的输入。
 
+[允许元素彼此应用，会得到多少对象？](research/selector_quotient.py) 三个元素能生成无穷多个正规形，原来的乘法随之失去结合律。要求乘法恢复结合律，且相等的项在乘法和 SK 应用中都能互换，就只有一种非平凡的分法，恰好分成三类。
+
 ## 规律从哪里来
 
 **两个程序都只会从输入中挑一个。把它们共同满足的等式全部留下，我们还能造出第三种行为吗？**
@@ -110,7 +112,7 @@ python3 -B verify.py
 
 第一条命令会找到 K 和 S K，并打印规约过程。第二条同时寻找一种打包方式和两个解包算子。[求解器](research/synthesize.py)默认搜索至多三个叶子的函数体，每侧至多规约 64 步。找到公共规约结果可以作为证明，预算耗尽时结论仍然是未知。
 
-`verify.py` 依次运行 25 组 Python 实验，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 依次运行 26 组 Python 实验，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

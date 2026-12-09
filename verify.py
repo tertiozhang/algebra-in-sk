@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent
 EXPERIMENTS = (
     "first_last", "square", "folds", "merge_cost", "duplicate", "local_gates", "final_join",
     "shared_state", "probes", "joint_groups", "require_idempotence", "carrier_change",
-    "adjoin_zero", "hole_order", "coupled_holes", "rewrite_scope", "atlas",
+    "adjoin_zero", "hole_order", "coupled_holes", "rewrite_scope", "selector_quotient", "atlas",
     "semigroups", "laws", "check_synthesis", "paradox", "clock_bit",
     "adic_clock", "reuse/check", "transfer/verify",
 )
