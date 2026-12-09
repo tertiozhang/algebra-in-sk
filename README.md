@@ -1,6 +1,6 @@
 # Algebra in SK
 
-**What can two programs have in common that neither program can do on its own?**
+**Reconstructing and exploring mathematics with SK combinators.**
 
 [中文版](README.zh-CN.md) · [Research notebook / 研究日志](研究日志.md) · [Methods and data / 实验方法](EXPERIMENTS.zh-CN.md)
 
@@ -8,13 +8,27 @@
 
 Choose an input to see its result, inspect a finite counterexample or read the closed SK term. The [data generator](research/atlas.py) replays every input with two reducers. Regenerate the tables with `python3 -B research/atlas.py --write` after changing an operator.
 
+## Objects and operations share one language
+
+In `F a b →* c`, all four expressions can be trees built from S, K and application. The same term can play different roles. K can represent truth or select the left input. An operation can itself be an input or an output, as in `G F →* H`. How much mathematics can we reconstruct from just these terms and two rewrite rules? Finite terms can describe particular objects and computations. They cannot name every real number or implement uncomputable functions.
+
+## Search for the objects too
+
+Start with associativity, a two-sided identity and two-sided inverses. Which closed SK terms can serve as elements, multiplication, identity and inverse? [Run the joint search](research/joint_groups.py) with `python3 -B research/joint_groups.py`. It grows carriers by closure under candidate programs. No target multiplication table or encoding is supplied.
+
+Within the stated bounds, 62 implementations on three distinct sets of terms give one group up to isomorphism. In the [cyclic group demo](https://tertiozhang.github.io/algebra-in-sk/#group), switch from A to B. The two terms exchange roles as the identity and generator. Multiplying the generator by itself takes 9 steps in A and 12 in B. C uses a different pair and takes 8. The notebook also explains how the search recovers a group by identifying equivalent terms.
+
+One term even does two jobs at once. In both A and B, `S K K` computes the inverse. As an element it is the identity in A and the generator in B.
+
+## Where the laws come from
+
 Take two tiny programs. One always returns its left input. The other always returns its right input. Write down **every equation** that holds for both. Must a program satisfying those equations always return one of its inputs?
 
 ![A red circle combined with a blue square produces a red square. The color comes from the left and the shape from the right.](docs/splice.svg)
 
 No. The red square is a third object. The operation that takes the left color and the right shape satisfies every shared equation. The missing word was **or**. “The result equals the left input **or** the right input” expresses a choice that those equations cannot capture.
 
-This repository explores how mathematics grows by abstracting from examples. We start with executable programs, extract laws, search for other structures obeying those laws, then build programs for the new structures. The first goal is to reconstruct known mathematics deliberately. The [notebook](研究日志.md) records what we knew going in, what the search found, proofs, failed attempts and open questions.
+This repository explores how mathematics grows by abstracting from examples. We can extract laws from programs or supply axioms directly. Some experiments search jointly for representations and operators. Others start with finite tables and construct encodings by hand. We deliberately reconstruct known mathematics first. The [notebook](研究日志.md) records what we knew going in, what the search found, proofs, failed attempts and open questions.
 
 ## Try the first experiment
 
@@ -76,7 +90,7 @@ python3 -B verify.py
 
 The first query returns `K` and `S K`. The second searches for a constructor and two projections together. A common reduct is evidence for an equation under arbitrary substitution. Exhausting the search budget leaves the question open. The [solver](research/synthesize.py) defaults to bodies with at most three leaves and 64 reduction steps per side.
 
-`verify.py` runs 18 Python experiments, including independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 19 Python experiments, including independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

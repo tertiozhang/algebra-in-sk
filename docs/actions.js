@@ -279,5 +279,94 @@ const SK_DATA = {
       72,
       71
     ]
+  },
+  "group": {
+    "arity": 2,
+    "models": [
+      {
+        "elements": [
+          "((S K) K)",
+          "(K ((S K) K))"
+        ],
+        "term": "((S ((S (K S)) S)) (K K))",
+        "g": "((S K) K)",
+        "leaves": 7,
+        "peak": 33,
+        "steps": [
+          9,
+          9,
+          11,
+          9
+        ],
+        "action": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "inverse": [
+          0,
+          1
+        ]
+      },
+      {
+        "elements": [
+          "(K ((S K) K))",
+          "((S K) K)"
+        ],
+        "term": "((S ((S K) K)) ((S S) (K K)))",
+        "g": "((S K) K)",
+        "leaves": 8,
+        "peak": 22,
+        "steps": [
+          6,
+          6,
+          10,
+          12
+        ],
+        "action": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "inverse": [
+          0,
+          1
+        ]
+      },
+      {
+        "elements": [
+          "((S K) (S K))",
+          "(S K)"
+        ],
+        "term": "((S ((S (S (K S))) (K K))) K)",
+        "g": "((S K) K)",
+        "leaves": 8,
+        "peak": 28,
+        "steps": [
+          9,
+          9,
+          10,
+          8
+        ],
+        "action": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "inverse": [
+          0,
+          1
+        ]
+      }
+    ],
+    "action": [
+      0,
+      1,
+      1,
+      0
+    ]
   }
 };

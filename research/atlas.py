@@ -7,6 +7,7 @@ from pathlib import Path
 from analyze import fmt, next_sk
 from clock_bit import F, T, NOT, S, K, abstract, app, leaves
 from first_last import PAIR, JOIN, normalize
+from joint_groups import examples, measure, reduce_sk
 from merge_cost import gates
 
 
@@ -62,6 +63,18 @@ def build():
         "reset": [0, 1, 2, 2], "half": [0, 1, 1, 2],
     }
     assert {k: v["action"] for k, v in data.items()} == expected
+    models = []
+    for order, f, g in examples():
+        lengths, steps, _, peak = measure(order, f, g)
+        def value(term, *args):
+            return order.index(reduce_sk(app(term, *args), True)[0])
+        action = [value(f, x, y) for x, y in product(order, repeat=2)]
+        inverse = [value(g, x) for x in order]
+        assert action == [0, 1, 1, 0] and inverse == [0, 1]
+        models.append(dict(elements=list(map(fmt, order)), term=fmt(f), g=fmt(g),
+                           leaves=lengths[2], peak=peak, steps=steps, action=action,
+                           inverse=inverse))
+    data["group"] = dict(arity=2, models=models, action=models[0]["action"])
     return data
 
 

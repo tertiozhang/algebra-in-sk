@@ -1,6 +1,9 @@
 "use strict";
-// Each point is (color, shape), in row-major order. Tables come from SK reduction.
+// Grid indices use row-major order. The group uses the abstract names e and a.
 const catalog = [
+  ["Groups", [
+    ["group", "C₂", "Cyclic group", "The inverse operator G is itself a group element in A and B. Switch between them to see it change from identity to generator. C uses a different pair with the same multiplication table.", "e ⋆ x = x ⋆ e = x,   a ⋆ a = e", "joint_groups", 1, 1]
+  ]],
   ["Selection & pairing", [
     ["left", "K", "Left projection", "Return the first input. Changing the second input has no effect.", "K x y = x", "first_last", 0, 3],
     ["right", "SK", "Right projection", "Return the second input. The first input is discarded.", "S K x y = y", "first_last", 0, 3],
@@ -28,9 +31,10 @@ const arrow = '<svg class="to" viewBox="0 0 56 22" aria-hidden="true"><path d="M
 let op, data, inputs, points, tab = "laws", laws;
 const color = i => colors[Math.floor(i / data.n)];
 const shape = i => shapes[i % data.n];
-const label = i => color(i) + " " + shape(i);
+const label = i => data.models ? ["identity", "generator"][i] : color(i) + " " + shape(i);
 const nameOf = i => label(i)[0].toUpperCase() + label(i).slice(1);
-const icon = i => '<span aria-hidden="true" class="shape ' + label(i) + '"></span>';
+const icon = i => data.models ? '<i aria-hidden="true" class="element">' + "ea"[i] + '</i>' :
+  '<span aria-hidden="true" class="shape ' + label(i) + '"></span>';
 const pair = i => "(" + Math.floor(i / data.n) + ", " + (i % data.n) + ")";
 const binary = () => data.arity === 2;
 const index = (a, b) => binary() ? a * points.length + b : a;
@@ -41,6 +45,7 @@ const directory = catalog.map(([group, rows]) =>
     '<a class="operator" href="#' + key + '"><i>' + symbol + '</i>' + title + '</a>').join("")).join("");
 $("rail").innerHTML = '<div class="railHead">Operators <span>' + ops.size + '</span></div>' + directory;
 $("mobileRail").innerHTML = directory;
+$("browse").querySelector("span").textContent = ops.size;
 $("browse").onclick = () => $("drawer").showModal();
 $("close").onclick = () => $("drawer").close();
 $("drawer").onclick = e => { if (e.target === $("drawer") || e.target.closest("a")) $("drawer").close(); };
@@ -48,7 +53,10 @@ function select() {
   const key = location.hash.slice(1);
   op = ops.get(key) || ops.get("splice");
   data = SK_DATA[op[0]];
-  points = Array.from({length: data.n ** 2}, (_, i) => i);
+  points = Array.from({length: data.models ? data.models[0].elements.length : data.n ** 2}, (_, i) => i);
+  $("models").hidden = !data.models;
+  $("variants").innerHTML = (data.models || []).map((_, i) =>
+    '<button class="variant" data-model="' + i + '">' + "ABC"[i] + '</button>').join("");
   document.title = op[2] + " · Algebra in SK";
   $("title").textContent = op[2];
   $("description").textContent = op[3];
@@ -64,7 +72,12 @@ function select() {
   reset();
   window.scrollTo(0, 0);
 }
-function reset() { inputs = op.slice(6); render(); }
+let model = 0;
+function reset() { inputs = op.slice(6); model = 0; render(); }
+$("variants").onclick = e => {
+  const button = e.target.closest("[data-model]");
+  if (button) { model = +button.dataset.model; render(); }
+};
 $("reset").onclick = reset;
 function node(i, caption, output = false) {
   return '<div class="node' + (output ? ' output' : '') + '"><span class="label">' + caption +
@@ -75,9 +88,17 @@ function render() {
   const out = act(a, b);
   $("diagram").className = binary() ? "" : "unary";
   $("diagram").innerHTML = (binary() ?
-    node(a, 'Left <i>x</i>') + '<span class="sign">' + (op[0] === "splice" ? "⋆" : ",") + '</span>' + node(b, 'Right <i>y</i>') + arrow :
+    node(a, 'Left <i>x</i>') + '<span class="sign">' + (data.models || op[0] === "splice" ? "⋆" : ",") + '</span>' + node(b, 'Right <i>y</i>') + arrow :
     node(a, 'Input <i>x</i>') + '<span class="sign">' + op[1] + arrow + '</span>') + node(out, "Result", true);
   document.querySelectorAll(".pick").forEach(b => b.setAttribute("aria-pressed", inputs[+b.dataset.side] === +b.dataset.point));
+  if (data.models) {
+    const m = data.models[model];
+    document.querySelectorAll(".variant").forEach(b => b.setAttribute("aria-pressed", +b.dataset.model === model));
+    $("encoding").innerHTML = m.elements.map((term, i) =>
+      '<code>' + "ea"[i] + (term === m.g ? ' = G' : '') + ' = ' + term + '</code>').join("") +
+      (m.elements.includes(m.g) ? "" : "<code>G = " + m.g + "</code>") +
+      '<strong>' + m.steps[index(a,b)] + ' steps</strong>';
+  }
   if (tab === "laws" && $("detail").dataset.display === op[0] + tab) return;
   renderTab();
 }
@@ -103,6 +124,13 @@ function evaluateLaws() {
     ["Anti-homomorphism", "f(x ⋆ y) = f(y) ⋆ f(x)", (x,y) => f(join(x,y)) === join(f(y),f(x)), "This map swaps the two roles in a splice."]
   ];
   if (op[0] === "rotate") spec.unshift(["Period four", "f⁴(x) = x", x => f(f(f(f(x)))) === x, "Four quarter turns restore the original point."]);
+  if (data.models) {
+    const g = x => data.models[0].inverse[x];
+    spec.splice(2, 2);
+    spec.unshift(["Closure", "x ⋆ y ∈ {e, a}", (x,y) => points.includes(f(x,y)), "Every product stays in the carrier."],
+      ["Two-sided identity", "e ⋆ x = x ⋆ e = x", x => f(0,x) === x && f(x,0) === x, "The identity leaves either input unchanged."],
+      ["Two-sided inverse", "x ⋆ G(x) = G(x) ⋆ x = e", x => f(x,g(x)) === 0 && f(g(x),x) === 0, "Each element is its own inverse."]);
+  }
   return spec.map(([name, eq, test, meaning]) => {
     let total = 0, failures = 0, witness;
     function enumerate(args) {
@@ -119,14 +147,16 @@ function lawText(l) {
   const [x,y] = l.witness, f = act;
   const args = l.witness.map((v,i) => "xyz"[i] + " = " + label(v)).join(", ");
   let example;
-  if (binary()) {
+  if (binary() && l.name === "Idempotence") {
+    example = "Combining " + label(x) + " with itself gives " + label(f(x,x));
+  } else if (binary()) {
     example = "The result is " + label(f(x,y)) + (l.name === "Commutativity" ? ". Reversing the inputs gives " + label(f(y,x)) : "");
   } else if (l.name === "Reversibility") example = "Both inputs map to " + label(f(x));
   else if (l.name === "Idempotence" || l.name === "Involution law")
     example = "One step gives " + label(f(x)) + " and two steps give " + label(f(f(x)));
   else example = "The left side gives " + label(f(join(x,y))) + " and the right side gives " +
     label(l.name === "Homomorphism" ? join(f(x),f(y)) : join(f(y),f(x)));
-  return l.failures + " of " + l.total + " cases fail. Try " + args + ". " + example + ".";
+  return l.failures + " of " + l.total + " cases " + (l.failures === 1 ? "fails" : "fail") + ". Try " + args + ". " + example + ".";
 }
 function lawsView() {
   const note = binary() ? "Here ⋆ denotes the selected operation." : "Here f denotes this map and ⋆ denotes the color–shape splice.";
@@ -147,6 +177,14 @@ function tableView() {
       icon(act(x,y)) + '</button></td>').join("") + '</tr>').join("") + '</tbody></table>';
 }
 function skView() {
+  if (data.models) {
+    const m = data.models[model];
+    return '<p class="detailnote">The search varied the carrier, identity, multiplication F and inverse G together. These are three of 62 solutions within the search bounds.</p>' +
+      '<pre>e = ' + m.elements[0] + '\na = ' + m.elements[1] + '\nF = ' + m.term + '\nG = ' + m.g + '</pre>' +
+      '<div class="skstats"><span>Leaves in F <strong>' + m.leaves + '</strong></span><span>Selected product <strong>' +
+      m.steps[index(...inputs)] + ' steps</strong></span><span>Peak across all products and inverses <strong>' + m.peak +
+      ' leaves</strong></span></div><p class="detailnote">Equality means identical normal forms. Two reducers replayed every product and inverse in leftmost outermost order.</p>';
+  }
   const legend = data.n === 3 ? "Colors are red, blue, gold. Shapes are circle, square, triangle. Both lists start at 0. The map u sends 0 to 1 and fixes 1 and 2." : "Red and blue have indices 0 and 1. Circle and square use the same indices.";
   return '<p class="detailnote">' + legend + '</p><div class="skstats"><span>SK leaves <strong>' + data.leaves +
     '</strong></span><span>Reduction steps <strong>' + data.steps[index(...inputs)] +

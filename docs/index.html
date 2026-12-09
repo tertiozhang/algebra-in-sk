@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Explore eleven SK operators with interactive inputs, finite operation tables, tested identities, counterexamples and executable SK terms.">
+  <meta name="description" content="Explore SK operators with interactive inputs, finite operation tables, tested identities, counterexamples and executable SK terms.">
   <title>Operator atlas · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css">
@@ -22,7 +22,7 @@
   <div class="shell">
     <aside id="rail" aria-label="Operators"></aside>
     <main>
-      <button id="browse" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 3h16M1 9h16M1 15h16"/></svg>All operators <span>11</span></button>
+      <button id="browse" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 3h16M1 9h16M1 15h16"/></svg>All operators <span></span></button>
       <section class="intro">
         <div class="headline"><h1 id="title"></h1><span id="kind"></span></div>
         <p id="description"></p>
@@ -33,6 +33,10 @@
           <div id="diagram" aria-live="polite"></div>
         </div>
         <div id="controls"></div>
+        <div id="models" hidden>
+          <div class="choice"><span>SK representation</span><div class="picks" id="variants"></div></div>
+          <div id="encoding" aria-live="polite"></div>
+        </div>
       </section>
       <nav class="tabs" aria-label="Explore this operator">
         <button data-tab="laws">Laws</button>
