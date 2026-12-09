@@ -20,6 +20,12 @@ Within the stated bounds, 62 implementations on three distinct sets of terms giv
 
 One term even does two jobs at once. In both A and B, `S K K` computes the inverse. As an element it is the identity in A and the generator in B.
 
+## Can one counterexample rule out a whole family?
+
+[Require idempotence instead of inverses](https://tertiozhang.github.io/algebra-in-sk/#idem) on the same two elements. Every candidate of the form `K u` ignores its left input, so it cannot satisfy the right identity law for two distinct elements. We can discard the family before choosing `u`.
+
+The [partial-term search](research/require_idempotence.py) runs expressions with holes, rejecting branches when the required outputs conflict. For representation A it constructs 1,048 of 11,418 complete normal forms up to eight leaves. An independent enumeration in the same reduction budget confirms exactly the same 36 solutions. These counts measure completed candidates, not elapsed time.
+
 ## Where the laws come from
 
 Take two tiny programs. One always returns its left input. The other always returns its right input. Write down **every equation** that holds for both. Must a program satisfying those equations always return one of its inputs?
@@ -90,7 +96,7 @@ python3 -B verify.py
 
 The first query returns `K` and `S K`. The second searches for a constructor and two projections together. A common reduct is evidence for an equation under arbitrary substitution. Exhausting the search budget leaves the question open. The [solver](research/synthesize.py) defaults to bodies with at most three leaves and 64 reduction steps per side.
 
-`verify.py` runs 19 Python experiments, including independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 20 Python experiments, including independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

@@ -16,6 +16,12 @@
 
 更有意思的是，`S K K` 在 A 和 B 中都负责求逆。作为群元素，它在 A 中是单位元，在 B 中却是生成元。
 
+## 一个反例能排除多少候选？
+
+[保留幂等律，撤去逆元要求](https://tertiozhang.github.io/algebra-in-sk/#idem)，沿用相同的两个元素。形如 `K u` 的乘法会忽略左输入，无法对两个不同元素都满足右单位律。所以不用填写 u 就能排除这一整族。
+
+[部分项搜索](research/require_idempotence.py)在 SK 表达式还有空位时就检查冲突。以表示 A 为例，至多 8 叶的 11,418 个闭合正规形只需完整构造 1,048 个。对照穷举在相同规约预算下得到完全相同的 36 个解。这个数字衡量候选生成量，耗时需要另外测量。
+
 ## 规律从哪里来
 
 **两个程序都只会从输入中挑一个。把它们共同满足的等式全部留下，我们还能造出第三种行为吗？**
@@ -92,7 +98,7 @@ python3 -B verify.py
 
 第一条命令会找到 K 和 S K，并打印规约过程。第二条同时寻找一种打包方式和两个解包算子。[求解器](research/synthesize.py)默认搜索至多三个叶子的函数体，每侧至多规约 64 步。找到公共规约结果可以作为证明，预算耗尽时结论仍然是未知。
 
-`verify.py` 依次运行 19 组 Python 实验，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 依次运行 20 组 Python 实验，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

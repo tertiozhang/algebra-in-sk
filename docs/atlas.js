@@ -1,8 +1,9 @@
 "use strict";
 // Grid indices use row-major order. The group uses the abstract names e and a.
 const catalog = [
-  ["Groups", [
-    ["group", "C₂", "Cyclic group", "The inverse operator G is itself a group element in A and B. Switch between them to see it change from identity to generator. C uses a different pair with the same multiplication table.", "e ⋆ x = x ⋆ e = x,   a ⋆ a = e", "joint_groups", 1, 1]
+  ["Changing the axioms", [
+    ["group", "C₂", "Cyclic group", "The inverse operator G is itself a group element in A and B. Switch between them to see it change from identity to generator. C uses a different pair with the same multiplication table.", "e ⋆ x = x ⋆ e = x,   a ⋆ a = e", "joint_groups", 1, 1],
+    ["idem", "∨", "Semilattice", "Keep the same elements and identity. Replace the inverse axiom with idempotence. The search finds a new operation where a combined with itself gives a. It also turns out to be commutative.", "e ⋆ x = x ⋆ e = x,   a ⋆ a = a", "require_idempotence", 1, 1]
   ]],
   ["Selection & pairing", [
     ["left", "K", "Left projection", "Return the first input. Changing the second input has no effect.", "K x y = x", "first_last", 0, 3],
@@ -31,7 +32,7 @@ const arrow = '<svg class="to" viewBox="0 0 56 22" aria-hidden="true"><path d="M
 let op, data, inputs, points, tab = "laws", laws;
 const color = i => colors[Math.floor(i / data.n)];
 const shape = i => shapes[i % data.n];
-const label = i => data.models ? ["identity", "generator"][i] : color(i) + " " + shape(i);
+const label = i => data.models ? ["identity", op[0] === "idem" ? "absorber" : "generator"][i] : color(i) + " " + shape(i);
 const nameOf = i => label(i)[0].toUpperCase() + label(i).slice(1);
 const icon = i => data.models ? '<i aria-hidden="true" class="element">' + "ea"[i] + '</i>' :
   '<span aria-hidden="true" class="shape ' + label(i) + '"></span>';
@@ -51,6 +52,7 @@ $("close").onclick = () => $("drawer").close();
 $("drawer").onclick = e => { if (e.target === $("drawer") || e.target.closest("a")) $("drawer").close(); };
 function select() {
   const key = location.hash.slice(1);
+  const comparing = data?.models && SK_DATA[key]?.models;
   op = ops.get(key) || ops.get("splice");
   data = SK_DATA[op[0]];
   points = Array.from({length: data.models ? data.models[0].elements.length : data.n ** 2}, (_, i) => i);
@@ -69,7 +71,8 @@ function select() {
     '</span><div class="picks">' + points.map(i => '<button class="pick" data-side="' + side + '" data-point="' + i +
     '" title="' + nameOf(i) + '" aria-label="' + (binary() ? ["Left", "Right"][side] : "Input") + ' ' + label(i) + '">' + icon(i) + '</button>').join("") + '</div></div>').join("");
   laws = evaluateLaws();
-  reset();
+  if (comparing) render();
+  else reset();
   window.scrollTo(0, 0);
 }
 let model = 0;
@@ -96,7 +99,7 @@ function render() {
     document.querySelectorAll(".variant").forEach(b => b.setAttribute("aria-pressed", +b.dataset.model === model));
     $("encoding").innerHTML = m.elements.map((term, i) =>
       '<code>' + "ea"[i] + (term === m.g ? ' = G' : '') + ' = ' + term + '</code>').join("") +
-      (m.elements.includes(m.g) ? "" : "<code>G = " + m.g + "</code>") +
+      (!m.g || m.elements.includes(m.g) ? "" : "<code>G = " + m.g + "</code>") +
       '<strong>' + m.steps[index(a,b)] + ' steps</strong>';
   }
   if (tab === "laws" && $("detail").dataset.display === op[0] + tab) return;
@@ -125,12 +128,16 @@ function evaluateLaws() {
   ];
   if (op[0] === "rotate") spec.unshift(["Period four", "f⁴(x) = x", x => f(f(f(f(x)))) === x, "Four quarter turns restore the original point."]);
   if (data.models) {
-    const g = x => data.models[0].inverse[x];
-    // The other binary entries also test selection and endpoint laws.
+    // Selection and endpoint laws are only shown for the grid operations.
     spec.splice(2, 2);
     spec.unshift(["Closure", "x ⋆ y ∈ {e, a}", (x,y) => points.includes(f(x,y)), "Every product stays in the carrier."],
-      ["Two-sided identity", "e ⋆ x = x ⋆ e = x", x => f(0,x) === x && f(x,0) === x, "The identity leaves either input unchanged."],
-      ["Two-sided inverse", "x ⋆ G(x) = G(x) ⋆ x = e", x => f(x,g(x)) === 0 && f(g(x),x) === 0, "Each element is its own inverse."]);
+      ["Two-sided identity", "e ⋆ x = x ⋆ e = x", x => f(0,x) === x && f(x,0) === x, "The identity leaves either input unchanged."]);
+    if (op[0] === "group") {
+      const g = x => data.models[0].inverse[x];
+      spec.push(["Two-sided inverse", "x ⋆ G(x) = G(x) ⋆ x = e", x => f(x,g(x)) === 0 && f(g(x),x) === 0, "Each element is its own inverse."]);
+    } else {
+      spec.push(["Two-sided inverse", "∀x ∃y : x ⋆ y = y ⋆ x = e", x => points.some(y => f(x,y) === 0 && f(y,x) === 0), "Each element has an inverse."]);
+    }
   }
   return spec.map(([name, eq, test, meaning]) => {
     let total = 0, failures = 0, witness;
@@ -140,13 +147,16 @@ function evaluateLaws() {
       if (!test(...args)) { failures++; if (!witness) witness = args; }
     }
     enumerate([]);
-    const required = data.models && ["Closure", "Associativity", "Two-sided identity", "Two-sided inverse"].includes(name);
+    const required = data.models && ["Closure", "Associativity", "Two-sided identity",
+      op[0] === "group" ? "Two-sided inverse" : "Idempotence"].includes(name);
     return {name, eq, meaning, total, failures, witness, required};
   });
 }
 function lawText(l) {
   if (!l.failures) return l.meaning + " All " + l.total + " cases pass.";
   const [x,y] = l.witness, f = act;
+  if (op[0] === "idem" && l.name === "Two-sided inverse")
+    return "Neither choice works for a. Both a ⋆ e and a ⋆ a give a, so no product with a can give e.";
   const args = l.witness.map((v,i) => "xyz"[i] + " = " + label(v)).join(", ");
   let example;
   if (binary() && l.name === "Idempotence") {
@@ -170,12 +180,15 @@ function lawsView() {
   if (data.models) {
     const required = laws.filter(l => l.required);
     const passed = required.filter(l => !l.failures).length;
-    return '<h2>Group axioms <span class="tag ' + (passed < required.length ? 'fail' : '') + '">' +
+    const group = op[0] === "group";
+    return '<h2>' + (group ? 'Group axioms' : 'Required laws') + ' <span class="tag ' + (passed < required.length ? 'fail' : '') + '">' +
       passed + ' of ' + required.length + ' hold</span></h2>' +
-      '<p class="detailnote">Every axiom must hold for all inputs. One counterexample would rule out a group.</p>' +
+      '<p class="detailnote">Every required law must hold for all inputs. One counterexample rules out a candidate.</p>' +
       lawRows(required) + '<h2>Additional properties</h2>' +
-      '<p class="detailnote">Neither property is required for a group. A counterexample rules out only that property.</p>' +
-      lawRows(laws.filter(l => !l.required));
+      '<p class="detailnote">These tests describe the result. Neither was required by the search.</p>' +
+      lawRows(laws.filter(l => !l.required)) +
+      (group ? '<a class="compare" href="#idem">Require idempotence instead of inverses →</a>' :
+        '<a class="compare" href="#group">Restore the inverse axiom →</a>');
   }
   const note = binary() ? "Here ⋆ denotes the selected operation." : "Here f denotes this map and ⋆ denotes the color–shape splice.";
   return '<p class="detailnote">Each row is a separate question about all ' + points.length + ' points. One counterexample disproves that law. ' + note + '</p>' + lawRows(laws);
@@ -194,6 +207,12 @@ function tableView() {
 function skView() {
   if (data.models) {
     const m = data.models[model];
+    if (op[0] === "idem") return '<p class="detailnote">With representation ' + "ABC"[model] +
+      ', the search completed ' + m.complete.toLocaleString("en-US") + ' of 11,418 possible terms. It ruled out whole families before filling every blank. ' +
+      m.matches + ' terms passed within the reduction budget. A shortest match is shown below.</p>' +
+      '<pre>e = ' + m.elements[0] + '\na = ' + m.elements[1] + '\nF = ' + m.term + '</pre>' +
+      '<div class="skstats"><span>Leaves in F <strong>' + m.leaves + '</strong></span><span>Selected product <strong>' +
+      m.steps[index(...inputs)] + ' steps</strong></span><span>Peak across products <strong>' + m.peak + ' leaves</strong></span></div>';
     return '<p class="detailnote">The search varied the carrier, identity, multiplication F and inverse G together. These are three of 62 solutions within the search bounds.</p>' +
       '<pre>e = ' + m.elements[0] + '\na = ' + m.elements[1] + '\nF = ' + m.term + '\nG = ' + m.g + '</pre>' +
       '<div class="skstats"><span>Leaves in F <strong>' + m.leaves + '</strong></span><span>Selected product <strong>' +

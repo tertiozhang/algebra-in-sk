@@ -154,6 +154,7 @@ python3 -B research/final_join.py
 python3 -B research/shared_state.py
 python3 -B research/probes.py
 python3 -B research/joint_groups.py
+python3 -B research/require_idempotence.py
 python3 -B research/atlas.py
 python3 -B research/semigroups.py
 python3 -B research/check_synthesis.py

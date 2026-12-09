@@ -8,6 +8,8 @@ from analyze import fmt, next_sk
 from clock_bit import F, T, NOT, S, K, abstract, app, leaves
 from first_last import PAIR, JOIN, normalize
 from joint_groups import examples, measure, reduce_sk
+from require_idempotence import constraints, narrow, replay
+from transfer.terms import size
 from merge_cost import gates
 
 
@@ -75,6 +77,16 @@ def build():
                            leaves=lengths[2], peak=peak, steps=steps, action=action,
                            inverse=inverse))
     data["group"] = dict(arity=2, models=models, action=models[0]["action"])
+    alternatives = []
+    for order, _, _ in examples():
+        matches, stats = narrow(constraints(order))
+        f = matches[0]
+        result = replay(order, f)
+        assert result["action"] == [0, 1, 1, 1]
+        alternatives.append(dict(elements=list(map(fmt, order)), term=fmt(f),
+                                 leaves=size(f), matches=len(matches),
+                                 complete=stats["complete"], **result))
+    data["idem"] = dict(arity=2, models=alternatives, action=alternatives[0]["action"])
     return data
 
 

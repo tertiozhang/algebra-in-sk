@@ -368,5 +368,85 @@ const SK_DATA = {
       1,
       0
     ]
+  },
+  "idem": {
+    "arity": 2,
+    "models": [
+      {
+        "elements": [
+          "((S K) K)",
+          "(K ((S K) K))"
+        ],
+        "term": "((S ((S S) S)) K)",
+        "leaves": 5,
+        "matches": 36,
+        "complete": 1048,
+        "action": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "steps": [
+          8,
+          8,
+          11,
+          11
+        ],
+        "peak": 26
+      },
+      {
+        "elements": [
+          "(K ((S K) K))",
+          "((S K) K)"
+        ],
+        "term": "((S S) (S K))",
+        "leaves": 4,
+        "matches": 282,
+        "complete": 1574,
+        "action": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "steps": [
+          7,
+          7,
+          5,
+          8
+        ],
+        "peak": 22
+      },
+      {
+        "elements": [
+          "((S K) (S K))",
+          "(S K)"
+        ],
+        "term": "((S ((S S) S)) K)",
+        "leaves": 5,
+        "matches": 37,
+        "complete": 1048,
+        "action": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "steps": [
+          8,
+          8,
+          9,
+          9
+        ],
+        "peak": 27
+      }
+    ],
+    "action": [
+      0,
+      1,
+      1,
+      1
+    ]
   }
 };
