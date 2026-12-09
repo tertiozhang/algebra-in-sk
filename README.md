@@ -55,6 +55,7 @@ This change of domain matters. On arbitrary opaque inputs, a closed SK term redu
 | What changes if a transformation may lose information? | A rotation, a reflection and a reset generate all 28 allowed maps on four points. | [folds.py](research/folds.py) |
 | Does resetting a whole attribute still suffice with three colors? | Reset reaches 153 maps. Merging just two colors reaches all 1,449 when combined with the reversible generators. | [merge_cost.py](research/merge_cost.py) |
 | Can copying combine two independent inputs? | Copying expands the four-point set of maps from 28 to 36. Each output field still reads at most one input field. | [duplicate.py](research/duplicate.py) |
+| How many more operations make serial composition universal? | A conditional swap and a one-point reset suffice. No single extra map can do both jobs. | [local_gates.py](research/local_gates.py) |
 | How many operations satisfy associativity and commutativity? | Four named elements give 1,140 tables and 58 classes up to renaming. | [semigroups.py](research/semigroups.py) |
 | Can a closed term keep time and retain a value? | Two disjoint 81-step cycles under one fixed reduction strategy. | [clock_bit.py](research/clock_bit.py) |
 
@@ -68,7 +69,7 @@ python3 -B verify.py
 
 The first query returns `K` and `S K`. The second searches for a constructor and two projections together. A common reduct is evidence for an equation under arbitrary substitution. Exhausting the search budget leaves the question open. The [solver](research/synthesize.py) defaults to bodies with at most three leaves and 64 reduction steps per side.
 
-`verify.py` runs 13 Python experiments, including independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 14 Python experiments, including independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

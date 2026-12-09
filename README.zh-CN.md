@@ -59,6 +59,7 @@ S f g x  → f x (g x)
 | 允许丢失信息会怎样？ | 旋转、反射、擦除能生成四点上的全部 28 种合法变换。 | [folds.py](research/folds.py) |
 | 加入第三种颜色呢？ | 同样配合可逆操作，完全擦除只生成 153 种变换，合并两色却能生成全部 1,449 种。 | [merge_cost.py](research/merge_cost.py) |
 | 复制能让一个输出同时读取两个输入吗？ | 四点上的变换从 28 种增至 36 种，每个输出属性仍至多依赖一个输入属性。 | [duplicate.py](research/duplicate.py) |
+| 要让串行复合生成全部自映射，还差几个操作？ | 至少两个。局部交换和单点合并就足够。 | [local_gates.py](research/local_gates.py) |
 | 只规定结合律和交换律呢？ | 四元素上有 1,140 张表，消去重命名后剩 58 类。 | [semigroups.py](research/semigroups.py) |
 | 自指计算能否充当时钟和记忆？ | 在指定的规约顺序下，两条互不相交的轨道各经过 81 步精确回返。 | [clock_bit.py](research/clock_bit.py) |
 
@@ -72,7 +73,7 @@ python3 -B verify.py
 
 第一条命令会找到 K 和 S K，并打印规约过程。第二条同时寻找一种打包方式和两个解包算子。[求解器](research/synthesize.py)默认搜索至多三个叶子的函数体，每侧至多规约 64 步。找到公共规约结果可以作为证明，预算耗尽时结论仍然是未知。
 
-`verify.py` 依次运行 13 组 Python 实验，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 依次运行 14 组 Python 实验，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

@@ -149,6 +149,7 @@ python3 -B research/square.py
 python3 -B research/folds.py
 python3 -B research/merge_cost.py
 python3 -B research/duplicate.py
+python3 -B research/local_gates.py
 python3 -B research/semigroups.py
 python3 -B research/check_synthesis.py
 python3 -B research/laws.py

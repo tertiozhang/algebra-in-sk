@@ -7,7 +7,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 EXPERIMENTS = (
-    "first_last", "square", "folds", "merge_cost", "duplicate",
+    "first_last", "square", "folds", "merge_cost", "duplicate", "local_gates",
     "semigroups", "laws", "check_synthesis", "paradox", "clock_bit",
     "adic_clock", "reuse/check", "transfer/verify",
 )
