@@ -2,6 +2,12 @@
 
 [English](README.md) · [研究日志](研究日志.md) · [实验方法与原始数据](EXPERIMENTS.zh-CN.md)
 
+## 长期研究纲领
+
+从 S、K 两个基本组合子出发，实验性地重构数学，探索数学对象、运算与规律的产生机制，寻找更简单、更统一的数学知识组织方式，并系统地探索现有数学尚未充分涉足的结构。
+
+## 已验证的实验
+
 [打开英文交互图谱](https://tertiozhang.github.io/algebra-in-sk/) · [矩形带](https://tertiozhang.github.io/algebra-in-sk/#splice) · [半加器](https://tertiozhang.github.io/algebra-in-sk/#half)
 
 切换输入，查看运算表，或阅读闭合 SK 项。网页数据由[生成程序](research/atlas.py)使用两个规约器逐步交叉核对。修改算子后运行 `python3 -B research/atlas.py --write` 更新数据。

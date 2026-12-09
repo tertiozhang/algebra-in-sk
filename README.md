@@ -4,6 +4,12 @@
 
 [中文版](README.zh-CN.md) · [Research notebook / 研究日志](研究日志.md) · [Methods and data / 实验方法](EXPERIMENTS.zh-CN.md)
 
+## Long-term research agenda
+
+Starting from the two basic combinators S and K, we aim to reconstruct mathematics through experiments, investigate how mathematical objects, operations and laws arise, find simpler and more unified ways to organize mathematical knowledge, and systematically explore structures that mathematics has yet to study in depth.
+
+## Verified experiments
+
 [Explore the interactive operator atlas](https://tertiozhang.github.io/algebra-in-sk/) · [Rectangular band](https://tertiozhang.github.io/algebra-in-sk/#splice) · [Half adder](https://tertiozhang.github.io/algebra-in-sk/#half)
 
 Choose an input to see its result, inspect a finite counterexample or read the closed SK term. The [data generator](research/atlas.py) replays every input with two reducers. Regenerate the tables with `python3 -B research/atlas.py --write` after changing an operator.
