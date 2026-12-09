@@ -6,7 +6,8 @@ const catalog = [
     ["idem", "∨", "Semilattice", "Keep the same elements and identity. Replace the inverse axiom with idempotence. The search finds a new operation where a combined with itself gives a. It also turns out to be commutative.", "e ⋆ x = x ⋆ e = x,   a ⋆ a = a", "require_idempotence", 1, 1]
   ]],
   ["Changing the carrier", [
-    ["carrier", "F", "One term, two laws", "Keep F and e fixed. On {e, a} the operation forms a group. On {e, z} it forms a semilattice. Try mixing a and z, then reverse the inputs.", "F x y →* x K y x", "carrier_change", 1, 2]
+    ["carrier", "F", "One term, two laws", "Keep F and e fixed. On {e, a} the operation forms a group. On {e, z} it forms a semilattice. Try mixing a and z, then reverse the inputs.", "F x y →* x K y x", "carrier_change", 1, 2],
+    ["zero", "H", "Group with zero", "Keep all three elements. Changing just a ⋆ z from a to z makes the whole table associative. The original group sits inside a monoid with an absorbing zero.", "a ⋆ a = e,   x ⋆ z = z ⋆ x = z", "adjoin_zero", 1, 2]
   ]],
   ["Selection & pairing", [
     ["left", "K", "Left projection", "Return the first input. Changing the second input has no effect.", "K x y = x", "first_last", 0, 3],
@@ -56,7 +57,7 @@ $("close").onclick = () => $("drawer").close();
 $("drawer").onclick = e => { if (e.target === $("drawer") || e.target.closest("a")) $("drawer").close(); };
 function select() {
   const key = location.hash.slice(1);
-  const comparing = data?.models && SK_DATA[key]?.models;
+  const comparing = (data?.models && SK_DATA[key]?.models) || (data?.elements && SK_DATA[key]?.elements);
   op = ops.get(key) || ops.get("splice");
   data = SK_DATA[op[0]];
   points = Array.from({length: data.elements?.length ?? data.models?.[0].elements.length ?? data.n ** 2}, (_, i) => i);
@@ -133,6 +134,7 @@ function evaluateLaws() {
   if (op[0] === "rotate") spec.unshift(["Period four", "f⁴(x) = x", x => f(f(f(f(x)))) === x, "Four quarter turns restore the original point."]);
   if (data.elements) {
     spec.splice(2, 2);
+    spec.push(["Absorbing zero", "x ⋆ z = z ⋆ x = z", x => f(x,2) === 2 && f(2,x) === 2, "Any product involving z gives z."]);
     spec.unshift(["Closure", "x ⋆ y ∈ {e, a, z}", (x,y) => points.includes(f(x,y)), "Every product stays in the union."],
       ["Two-sided identity", "e ⋆ x = x ⋆ e = x", x => f(0,x) === x && f(x,0) === x, "Both subsets share e."]);
   }
@@ -164,6 +166,7 @@ function evaluateLaws() {
 function lawText(l) {
   if (!l.failures) return l.meaning + " All " + l.total + " cases pass.";
   const [x,y] = l.witness, f = act;
+  if (l.name === "Absorbing zero") return "The left product z ⋆ a is z, but a ⋆ z gives a.";
   if (data.elements && l.name === "Associativity")
     return "The two subsets are each associative. On their union, (a ⋆ a) ⋆ z = e ⋆ z = z, but a ⋆ (a ⋆ z) = a ⋆ a = e.";
   if (op[0] === "idem" && l.name === "Two-sided inverse")
@@ -188,10 +191,15 @@ function lawRows(rows) {
       '</span></summary><div class="explain">' + lawText(l) + '</div></details>').join("");
 }
 function lawsView() {
+  if (op[0] === "zero") return '<h2>Required on the union</h2>' +
+    '<p class="detailnote">The two original subsets keep their tables. Associativity forces a ⋆ z = z because multiplying by a twice must undo itself.</p>' +
+    lawRows(laws.filter(l => !["Idempotence", "Commutativity"].includes(l.name))) +
+    '<h2>Additional properties</h2>' + lawRows(laws.filter(l => ["Idempotence", "Commutativity"].includes(l.name))) +
+    '<a class="compare" href="#carrier">Compare with the original operation →</a>';
   if (data.elements) return '<h2>Two closed subsets</h2>' +
     '<p class="detailnote">On {e, a}, a ⋆ a = e. On {e, z}, z ⋆ z = z. Both operations are associative and commutative on their respective subsets.</p>' +
     '<h2>On the union {e, a, z}</h2><p class="detailnote">The mixed products are a ⋆ z = a and z ⋆ a = z. Expand Associativity to see what breaks.</p>' +
-    lawRows(laws);
+    lawRows(laws) + '<a class="compare" href="#zero">Restore associativity by changing one product →</a>';
   if (data.models) {
     const required = laws.filter(l => l.required);
     const passed = required.filter(l => !l.failures).length;
@@ -220,6 +228,10 @@ function tableView() {
       icon(act(x,y)) + '</button></td>').join("") + '</tr>').join("") + '</tbody></table>';
 }
 function skView() {
+  if (op[0] === "zero") return '<p class="detailnote">The search filled two blanks in H x y = x (P y) (Q y) x. The row for a constrains Q alone. Only six choices for Q survived, leaving 14 compatible pairs to compile.</p>' +
+    '<pre>P y = S K y\nQ y = S (y K) (K y)\nH = ' + data.term + '</pre>' +
+    '<p class="detailnote">H has ' + data.leaves + ' leaves. This product takes ' + data.steps[index(...inputs)] +
+    ' steps. Notice that Q y x reduces to y K x y, exactly the original F with its inputs reversed.</p>';
   if (data.elements) return '<p class="detailnote">This is the multiplication term from representation C of the cyclic group. Only the allowed inputs change.</p>' +
     '<pre>' + data.elements.map((t,i) => "eaz"[i] + ' = ' + t).join("\n") + '\nF = ' + data.term + '</pre>' +
     '<p class="detailnote">The selected product takes ' + data.steps[index(...inputs)] +

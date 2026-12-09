@@ -11,6 +11,7 @@ from joint_groups import examples, measure, reduce_sk
 from require_idempotence import constraints, narrow, replay
 from transfer.terms import size
 from carrier_change import witness
+from adjoin_zero import repaired
 from merge_cost import gates
 
 
@@ -91,6 +92,9 @@ def build():
     f, points, table, steps = witness()
     data["carrier"] = dict(arity=2, elements=list(map(fmt, points)), term=fmt(f),
                            leaves=size(f), action=table, steps=steps)
+    h, points, table, steps = repaired()
+    data["zero"] = dict(arity=2, elements=list(map(fmt, points)), term=fmt(h),
+                        leaves=size(h), action=table, steps=steps)
     return data
 
 

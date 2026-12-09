@@ -156,6 +156,7 @@ python3 -B research/probes.py
 python3 -B research/joint_groups.py
 python3 -B research/require_idempotence.py
 python3 -B research/carrier_change.py
+python3 -B research/adjoin_zero.py
 python3 -B research/atlas.py
 python3 -B research/semigroups.py
 python3 -B research/check_synthesis.py

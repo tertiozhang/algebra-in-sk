@@ -26,6 +26,8 @@
 
 [同一算子，两套规律](https://tertiozhang.github.io/algebra-in-sk/#carrier)固定乘法和单位元。{e, a} 是群，{e, z} 是半格，二者分别满足结合律。放在一起仍然封闭，结合律却失效了。[搜索程序](research/carrier_change.py)先代入自由符号，判断哪些失败能安全地推广到其他表示。
 
+[把 z 变成吸收零元](https://tertiozhang.github.io/algebra-in-sk/#zero)，只改一格就能恢复结合律。[双空位搜索](research/adjoin_zero.py)先利用不依赖第一个空位的那一行求出第二个空位。255,618 种搭配中只需编译 14 组，放宽规约预算后全部通过。
+
 ## 规律从哪里来
 
 **两个程序都只会从输入中挑一个。把它们共同满足的等式全部留下，我们还能造出第三种行为吗？**
@@ -102,7 +104,7 @@ python3 -B verify.py
 
 第一条命令会找到 K 和 S K，并打印规约过程。第二条同时寻找一种打包方式和两个解包算子。[求解器](research/synthesize.py)默认搜索至多三个叶子的函数体，每侧至多规约 64 步。找到公共规约结果可以作为证明，预算耗尽时结论仍然是未知。
 
-`verify.py` 依次运行 21 组 Python 实验，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 依次运行 22 组 Python 实验，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 
