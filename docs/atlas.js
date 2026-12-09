@@ -8,7 +8,8 @@ const catalog = [
   ["Changing the carrier", [
     ["carrier", "F", "One term, two laws", "Keep F and e fixed. On {e, a} the operation forms a group. On {e, z} it forms a semilattice. Try mixing a and z, then reverse the inputs.", "F x y →* x K y x", "carrier_change", 1, 2],
     ["zero", "H", "Group with zero", "Keep all three elements. Changing just a ⋆ z from a to z makes the whole table associative. The original group sits inside a monoid with an absorbing zero.", "a ⋆ a = e,   x ⋆ z = z ⋆ x = z", "adjoin_zero", 1, 2],
-    ["reader", "D", "Beyond the table", "Switch between A, B and C. Every product and its step count stay the same. A second operator D takes the multiplication program itself as input. Watch its result change.", "D H →* H d e", "rewrite_scope", 1, 1]
+    ["reader", "D", "Beyond the table", "Switch between A, B and C. Every product and its step count stay the same. A second operator D takes the multiplication program itself as input. Watch its result change.", "D H →* H d e", "rewrite_scope", 1, 1],
+    ["partial", "L", "Partial application", "Each program Hₓ implements the same multiplication table and carries a value x. Give Hᵧ just one input, a. Pass that unfinished call to Hₓ. Which value comes back?", "x ⋆ y = Hₓ e (Hᵧ a)", "partial_reader", 1, 2]
   ]],
   ["Selection & pairing", [
     ["left", "K", "Left projection", "Return the first input. Changing the second input has no effect.", "K x y = x", "first_last", 0, 3],
@@ -37,7 +38,8 @@ const arrow = '<svg class="to" viewBox="0 0 56 22" aria-hidden="true"><path d="M
 let op, data, inputs, points, tab = "laws", laws;
 const color = i => colors[Math.floor(i / data.n)];
 const shape = i => shapes[i % data.n];
-const label = i => data.elements ? ["identity", "element a", "element z"][i] :
+const label = i => op[0] === "partial" ? "element " + "eaz"[i] :
+  data.elements ? ["identity", "element a", "element z"][i] :
   data.models ? ["identity", op[0] === "idem" ? "absorber" : "generator"][i] : color(i) + " " + shape(i);
 const nameOf = i => label(i)[0].toUpperCase() + label(i).slice(1);
 const icon = i => data.models || data.elements ? '<i aria-hidden="true" class="element">' + "eaz"[i] + '</i>' :
@@ -137,7 +139,9 @@ function evaluateLaws() {
     ["Anti-homomorphism", "f(x ⋆ y) = f(y) ⋆ f(x)", (x,y) => f(join(x,y)) === join(f(y),f(x)), "This map swaps the two roles in a splice."]
   ];
   if (op[0] === "rotate") spec.unshift(["Period four", "f⁴(x) = x", x => f(f(f(f(x)))) === x, "Four quarter turns restore the original point."]);
-  if (data.elements) {
+  if (op[0] === "partial") {
+    spec.unshift(["Right projection", "x ⋆ y = y", (x,y) => f(x,y) === y, "The inner program supplies the result."]);
+  } else if (data.elements) {
     spec.splice(2, 2);
     spec.push(["Absorbing zero", "x ⋆ z = z ⋆ x = z", x => f(x,2) === 2 && f(2,x) === 2, "Any product involving z gives z."]);
     spec.unshift(["Closure", "x ⋆ y ∈ {e, a, z}", (x,y) => points.includes(f(x,y)), "Every product stays in the union."],
@@ -196,10 +200,15 @@ function lawRows(rows) {
       '</span></summary><div class="explain">' + lawText(l) + '</div></details>').join("");
 }
 function lawsView() {
+  if (op[0] === "partial") return '<h2>Reading the inner program</h2>' +
+    '<p class="detailnote">Here ⋆ combines the values carried by two programs. It always returns the right value. Set both inputs to the same value to see one program read itself.</p>' +
+    lawRows(laws.slice(0, 1)) + '<h2>Additional properties</h2>' + lawRows(laws.slice(1)) +
+    '<a class="compare" href="#reader">See the shared multiplication table →</a>';
   if (data.reader) return '<h2>One table, three programs</h2>' +
     '<p class="detailnote">All three programs multiply e, a and z in exactly the same way. D applies the selected program to d and e. The term d lies outside the carrier, so the nine products leave this result open.</p>' +
     lawRows(laws.filter(l => !["Idempotence", "Commutativity"].includes(l.name))) +
     '<h2>Additional properties</h2>' + lawRows(laws.filter(l => ["Idempotence", "Commutativity"].includes(l.name))) +
+    '<a class="compare" href="#partial">Let one program read another →</a><br>' +
     '<a class="compare" href="#zero">Compare with the group with zero →</a>';
   if (op[0] === "zero") return '<h2>Required on the union</h2>' +
     '<p class="detailnote">The two original subsets keep their tables. Associativity forces a ⋆ z = z because multiplying by a twice must undo itself.</p>' +
@@ -238,6 +247,14 @@ function tableView() {
       icon(act(x,y)) + '</button></td>').join("") + '</tr>').join("") + '</tbody></table>';
 }
 function skView() {
+  if (op[0] === "partial") {
+    const k = index(...inputs);
+    return '<p class="detailnote">Write Hₓ = C x. The same reduction works for arbitrary SK terms x and y. The shorter program S K computes the same result directly.</p>' +
+      '<pre>L x y →* Hₓ e (Hᵧ a) →* y\nS K x y → K y (x y) → y\n\nL = ' + data.term + '</pre>' +
+      '<div class="skstats"><span>L · ' + data.leaves + ' leaves <strong>' + data.steps[k] +
+      ' steps</strong></span><span>S K · 2 leaves <strong>' + data.shortSteps[k] +
+      ' steps</strong></span></div><p class="detailnote">The programs agree after both arguments are supplied. Their SK trees differ.</p>';
+  }
   if (data.reader) {
     const m = data.models[model];
     return '<p class="detailnote">The same D reads all three programs. Its probe d takes three arguments and applies the second to e. The construction works for any SK term w, including another program.</p>' +

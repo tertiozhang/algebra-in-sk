@@ -13,6 +13,7 @@ from transfer.terms import size
 from carrier_change import witness
 from adjoin_zero import repaired
 from rewrite_scope import PROBE, READER, demonstrate
+from partial_reader import L, compare
 from merge_cost import gates
 
 
@@ -104,6 +105,10 @@ def build():
     assert all(m["steps"] == variants[0]["steps"] for m in variants)
     data["reader"] = dict(arity=2, elements=list(map(fmt, points)), action=table,
                           models=variants, reader=fmt(READER), probe=fmt(PROBE))
+    costs = [compare(p, q) for p, q in product(points, repeat=2)]
+    data["partial"] = dict(arity=2, elements=list(map(fmt, points)), term=fmt(L),
+                           leaves=size(L), action=[points.index(q) for p, q in product(points, repeat=2)],
+                           steps=[c[0] for c in costs], shortSteps=[c[1] for c in costs])
     return data
 
 

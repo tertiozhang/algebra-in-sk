@@ -586,5 +586,48 @@ const SK_DATA = {
     ],
     "reader": "((S ((S ((S K) K)) (K (K ((S (K K)) ((S ((S K) K)) (K ((S K) (S K))))))))) (K ((S K) (S K))))",
     "probe": "(K ((S (K K)) ((S ((S K) K)) (K ((S K) (S K))))))"
+  },
+  "partial": {
+    "arity": 2,
+    "elements": [
+      "((S K) (S K))",
+      "(S K)",
+      "(K (S K))"
+    ],
+    "term": "((S ((S (K S)) ((S (K K)) ((S ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S ((S (K S)) ((S ((S (K S)) K)) (K ((S (K S)) ((S ((S K) K)) (K K))))))))) ((S (K K)) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) K)))) (K (K (S K)))))))))) (K K))))))) (K K))) (K ((S K) (S K))))))) (K ((S ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S ((S (K S)) ((S ((S (K S)) K)) (K ((S (K S)) ((S ((S K) K)) (K K))))))))) ((S (K K)) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) K)))) (K (K (S K)))))))))) (K K))))))) (K K))) (K (S K)))))",
+    "leaves": 174,
+    "action": [
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2
+    ],
+    "steps": [
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107
+    ],
+    "shortSteps": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ]
   }
 };

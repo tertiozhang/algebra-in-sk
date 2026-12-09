@@ -75,9 +75,9 @@ def classify(p, q, tests):
     return "unknown" if None in results else "confirmed"
 
 
-def replay(t, goal):
+def replay(t, goal, max_leaves=1024):
     for n in range(501):
-        assert size(t) <= 1024
+        assert size(t) <= max_leaves
         v = step(t)
         assert next(next_sk(lower(t)), None) == lower(v)
         if v is None:
