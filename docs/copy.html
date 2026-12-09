@@ -34,8 +34,22 @@
     #shortTerm{font-size:.88rem}
     @media(max-width:520px){.stage{padding:16px 12px}#questions div{font-size:.85rem;grid-template-columns:1fr 34px 86px;gap:6px}.pairs span{font-size:.85rem}.pairs b{font-size:1rem}#choices small{font-size:.78rem}}
   </style>
-  <script defer src="actions.js?v=direction2"></script>
-  <script defer src="copy.js?v=2"></script>
+  <style>
+    #infinite{scroll-margin-top:32px}
+    #infinite .inputs{padding-bottom:2px}
+    #infinite .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:20px}
+    #plane{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+    #plane span{border-radius:5px;aspect-ratio:1;display:grid;place-items:center;color:#9caccd;background:#304064;font-size:.86rem}
+    #plane .yes{color:#132648;background:#a1f3d7}
+    #plane .current{outline:2px solid white;outline-offset:1px}
+    #readout{display:grid;gap:7px;overflow-wrap:anywhere}
+    #readout code{font:.96rem/1.5 var(--mono)}
+    #readout b{font-size:1.1rem;color:#b2f5df}
+    #readout small{color:#c2cde9}
+    @media(max-width:570px){#infinite .stage{grid-template-columns:minmax(0,1fr)}#plane{width:min(100%,265px);margin:auto}}
+  </style>
+  <script defer src="actions.js?v=infinite1"></script>
+  <script defer src="copy.js?v=3"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -100,6 +114,25 @@
     </details>
     <details><summary>Inspect the four SK questions</summary><div id="terms"></div></details>
     <p><a href="budget.html">Compare fixed and adaptive questions →</a> How few uses of x and X can identify a word with four, five or six questions?</p>
+    <section id="infinite">
+      <h2>Can one question pick an infinite diagonal?</h2>
+      <p>Let x = Bⁱ A Bʲ for any integers i and j. We want a yes exactly when i = j. Try two ways of inverting x. The group inverse reverses the order of the letters. Letterwise inversion keeps their order by running x on a different alphabet.</p>
+      <div class="lab">
+        <div class="inputs"><label>Row i <select id="rowIndex"></select></label><label>Column j <select id="colIndex"></select></label></div>
+        <div class="groupcontrols"><button id="whole">Group inverse</button><button id="each">Letterwise inversion</button></div>
+        <div class="stage">
+          <div id="plane" aria-hidden="true"></div>
+          <div id="readout" role="status"></div>
+        </div>
+      </div>
+      <p>Green tiles pass J(x y A). The outlined tile is the selected input. This window shows −3 to 3 on both axes, increasing down and to the right. The same rule works for every integer pair.</p>
+      <details><summary>Why does the order matter?</summary>
+        <p>J accepts A or any power of B. Here the net A count is one, so x y must cancel completely. With the group inverse that always happens. With letterwise inversion we get Bⁱ A Bʲ⁻ⁱ a B⁻ʲ, which cancels exactly when the middle exponent is zero.</p>
+        <p>For a word made only from constants, x and its group inverse, a single J can pick the entire plane or a finite union of rows, columns and points. Even a bounded tree of such questions treats every point outside finitely many rows and columns alike. Running x on the alphabet a, b, A, B gives us a new operation.</p>
+      </details>
+      <details><summary>Inspect the selected SK term</summary><pre id="diagonalTerm"></pre></details>
+      <p><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/infinite_grid.py">Symbolic solver and SK checks</a> · <a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/研究日志.md#L1775">Proof in Chinese</a></p>
+    </section>
     <footer><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/copy_grid.py">Experiment source</a><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/研究日志.md">Research notebook</a></footer>
   </main>
 </body>

@@ -50,6 +50,8 @@
 
 [提问数和未知项出现次数](research/four_copies.py)先构造 22 个问题，逐一核对 16 个输入的自由约化与两套 SK 规约。再按候选子集和剩余问数缓存自适应搜索，用二叉树的叶数上界剪枝。固定列表按组合枚举，费用为全部问题内 x 与 X 的出现次数之和。完整问题语言的下界另见[研究日志](研究日志.md#L1729)。[英文演示](https://tertiozhang.github.io/algebra-in-sk/budget.html)可以切换问数和输入，比较最坏成本、实际用量和规约步数。
 
+[无限网格判定](research/infinite_grid.py)中的 `solve` 用仿射整数式记录 B 的净计数，按可能第一次消去的相邻异号字母分支。`union` 反向构造一个选择指定有限组行、列、点的问题。以全部长度至多五的 9,331 个原串做 457,219 次直接核对。另以两套 SK 规约器检查移位前后的问题以及两种取逆操作。[英文演示](https://tertiozhang.github.io/algebra-in-sk/copy.html#infinite)可以在 −3 到 3 的窗口内切换坐标。[证明](研究日志.md#L1775)覆盖所有整数坐标。
+
 单独的[五条规律兼容性实验](research/law_bundles.py)临时组合五种性质，独立于正方形对称群的复现。它直接计算任意非空有限矩形上 32 组要求各自的解数。实验在六个小网格上用全部映射独立对照，再用三个闭合 SK 程序覆盖四点正方形上的全部可行目标。[交互核对](https://tertiozhang.github.io/algebra-in-sk/compatibility.html)中可以逐条勾选要求。程序以 1、2、4、8、16 分别代表幂等、对合、可逆、同态、反同态，输出中 19 表示 1 + 2 + 16。空集也计为一组要求。
 
 [允许不可逆变换](research/folds.py) 后，四点上的合法变换扩展为 28 个。旋转、反射和一个擦除操作能生成全部变换。研究日志给出任意矩形网格上的分类证明。
@@ -211,6 +213,7 @@ python3 -B research/probe_grid.py
 python3 -B research/copy_grid.py
 python3 -B research/directional_words.py
 python3 -B research/four_copies.py
+python3 -B research/infinite_grid.py
 python3 -B research/law_bundles.py
 python3 -B research/folds.py
 python3 -B research/merge_cost.py

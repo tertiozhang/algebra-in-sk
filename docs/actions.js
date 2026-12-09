@@ -7994,6 +7994,949 @@ const SK_DATA = {
         "c01": "((S (K ((S (K ((S ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K K))) (K K))) (K K))) (K K))) (K (S K)))) (K (S K)))) (K (S K)))) (K (S K))))) ((S ((S ((S ((S ((S ((S K) K)) (K ((S ((S K) K)) (K ((S ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K ((S (K (S (K (S ((S ((S K) K)) (K (K ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) ((S K) K))))))) (K ((S ((S K) K)) (K ((S ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) ((S K) K))))))) (K ((S ((S K) K)) (K ((S ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) ((S K) K))))))) (K ((S ((S K) K)) (K ((S ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K ((S (K K)) ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K (K ((S K) K))))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K ((S (K K)) ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K (K ((S K) K))))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K (K ((S K) K))))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K (K ((S K) K))))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) ((S K) K))))))) (K ((S ((S ((S K) K)) (K ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) K))))))))) (K ((S K) K)))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) (S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) K)))))))))))) ((S (K (S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) K)))))))))))) ((S (K (S (K (S (K (S (K (S (K (S ((S (K S)) K)))))))))))) ((S (K (S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) K)))))))))))) ((S (K (S (K (S (K (S (K (S ((S (K S)) ((S (K K)) ((S (K S)) K)))))))))))) ((S (K (S (K (S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) K)))))))))))) ((S (K (S (K (S (K (S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) K)))))))))))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) K)))))))))))) ((S (K (S (K (S (K (S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) K)))))))))))) ((S (K (S (K (S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) K)))))))))))) ((S (K (S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) K)))))))))))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) K)))))))))))) ((S (K (S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) K)))))))))))) ((S (K (S (K (S (K (S (K (S (K (S ((S (K S)) K)))))))))))) ((S (K (S (K (S (K (S (K (S (K K)))))))))) ((S (K (S (K (S (K (S ((S (K S)) ((S (K K)) ((S (K S)) K)))))))))) ((S (K (S (K (S (K (S (K (S ((S (K S)) K)))))))))) ((S (K (S (K (S (K (S (K K)))))))) ((S (K (S (K (S ((S (K S)) ((S (K K)) ((S (K S)) K)))))))) ((S (K (S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) K)))))))) ((S (K K)) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) K)))))) (K ((S (K (S ((S (K S)) K)))) K))))))))))))))))))))))))))))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S (K S)))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S ((S (K S)) K)) (K ((S (K (S ((S (K S)) K)))) K))))))) (K (K ((S (K (S ((S (K S)) K)))) K))))))))) (K ((S (K K)) ((S (K K)) ((S (K (S ((S (K S)) K)))) K))))))))))) (K (K ((S (K K)) ((S (K K)) ((S (K (S ((S (K S)) K)))) K))))))))))) (K (K (K (K (K ((S K) K)))))))))",
         "h0": "((S (K ((S (K ((S ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K K))) (K K))) (K K))) (K K))) (K (S K)))) (K (S K)))) (K (S K)))) (K (S K))))) ((S ((S ((S ((S ((S ((S K) K)) (K ((S ((S K) K)) (K ((S ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K ((S (K (S (K (S ((S ((S K) K)) (K (K ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) ((S K) K))))))) (K ((S ((S K) K)) (K ((S ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) ((S K) K))))))) (K ((S ((S K) K)) (K ((S ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) ((S K) K))))))) (K ((S ((S K) K)) (K ((S ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K ((S (K K)) ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K (K ((S K) K))))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K ((S (K K)) ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K (K ((S K) K))))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K (K ((S K) K))))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K (K ((S K) K))))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) ((S K) K))))))) (K ((S ((S ((S K) K)) (K ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) K))))))))) (K ((S K) K)))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) (S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K (S ((S (K S)) ((S (K K)) ((S (K S)) K)))))))))))) ((S (K (S (K (S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) K)))))))))))) ((S (K (S (K (S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) K)))))))))))) ((S (K (S (K K)))) ((S (K (S (K (S (K (S ((S (K S)) ((S (K K)) ((S (K S)) K)))))))))) ((S (K (S (K (S (K K)))))) ((S (K (S (K (S ((S (K S)) ((S (K K)) ((S (K S)) K)))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) K)))))) (K ((S (K (S ((S (K S)) K)))) K)))))))))))))))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S (K S)))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S ((S (K S)) K)) (K ((S (K (S ((S (K S)) K)))) K))))))) (K (K ((S (K (S ((S (K S)) K)))) K))))))))) (K ((S (K K)) ((S (K K)) ((S (K (S ((S (K S)) K)))) K))))))))))) (K (K ((S (K K)) ((S (K K)) ((S (K (S ((S (K S)) K)))) K))))))))))) (K (K (K (K (K ((S K) K)))))))))"
       }
+    },
+    "infiniteGrid": {
+      "samples": [
+        {
+          "i": -3,
+          "j": -3,
+          "x": "bbbAbbb",
+          "cases": [
+            {
+              "other": "BBBaBBB",
+              "value": "A",
+              "yes": true,
+              "steps": 1124
+            },
+            {
+              "other": "BBBaBBB",
+              "value": "A",
+              "yes": true,
+              "steps": 1002
+            }
+          ]
+        },
+        {
+          "i": -3,
+          "j": -2,
+          "x": "bbbAbb",
+          "cases": [
+            {
+              "other": "BBaBBB",
+              "value": "A",
+              "yes": true,
+              "steps": 1008
+            },
+            {
+              "other": "BBBaBB",
+              "value": "bbbABaBBA",
+              "yes": false,
+              "steps": 812
+            }
+          ]
+        },
+        {
+          "i": -3,
+          "j": -1,
+          "x": "bbbAb",
+          "cases": [
+            {
+              "other": "BaBBB",
+              "value": "A",
+              "yes": true,
+              "steps": 872
+            },
+            {
+              "other": "BBBaB",
+              "value": "bbbABBaBA",
+              "yes": false,
+              "steps": 686
+            }
+          ]
+        },
+        {
+          "i": -3,
+          "j": 0,
+          "x": "bbbA",
+          "cases": [
+            {
+              "other": "aBBB",
+              "value": "A",
+              "yes": true,
+              "steps": 762
+            },
+            {
+              "other": "BBBa",
+              "value": "bbbABBB",
+              "yes": false,
+              "steps": 634
+            }
+          ]
+        },
+        {
+          "i": -3,
+          "j": 1,
+          "x": "bbbAB",
+          "cases": [
+            {
+              "other": "baBBB",
+              "value": "A",
+              "yes": true,
+              "steps": 886
+            },
+            {
+              "other": "BBBab",
+              "value": "bbbABBBBabA",
+              "yes": false,
+              "steps": 682
+            }
+          ]
+        },
+        {
+          "i": -3,
+          "j": 2,
+          "x": "bbbABB",
+          "cases": [
+            {
+              "other": "bbaBBB",
+              "value": "A",
+              "yes": true,
+              "steps": 1016
+            },
+            {
+              "other": "BBBabb",
+              "value": "bbbABBBBBabbA",
+              "yes": false,
+              "steps": 782
+            }
+          ]
+        },
+        {
+          "i": -3,
+          "j": 3,
+          "x": "bbbABBB",
+          "cases": [
+            {
+              "other": "bbbaBBB",
+              "value": "A",
+              "yes": true,
+              "steps": 1126
+            },
+            {
+              "other": "BBBabbb",
+              "value": "bbbABBBBBBabbbA",
+              "yes": false,
+              "steps": 862
+            }
+          ]
+        },
+        {
+          "i": -2,
+          "j": -3,
+          "x": "bbAbbb",
+          "cases": [
+            {
+              "other": "BBBaBB",
+              "value": "A",
+              "yes": true,
+              "steps": 1004
+            },
+            {
+              "other": "BBaBBB",
+              "value": "bbAbaBBBA",
+              "yes": false,
+              "steps": 806
+            }
+          ]
+        },
+        {
+          "i": -2,
+          "j": -2,
+          "x": "bbAbb",
+          "cases": [
+            {
+              "other": "BBaBB",
+              "value": "A",
+              "yes": true,
+              "steps": 888
+            },
+            {
+              "other": "BBaBB",
+              "value": "A",
+              "yes": true,
+              "steps": 786
+            }
+          ]
+        },
+        {
+          "i": -2,
+          "j": -1,
+          "x": "bbAb",
+          "cases": [
+            {
+              "other": "BaBB",
+              "value": "A",
+              "yes": true,
+              "steps": 752
+            },
+            {
+              "other": "BBaB",
+              "value": "bbABaBA",
+              "yes": false,
+              "steps": 596
+            }
+          ]
+        },
+        {
+          "i": -2,
+          "j": 0,
+          "x": "bbA",
+          "cases": [
+            {
+              "other": "aBB",
+              "value": "A",
+              "yes": true,
+              "steps": 642
+            },
+            {
+              "other": "BBa",
+              "value": "bbABB",
+              "yes": false,
+              "steps": 538
+            }
+          ]
+        },
+        {
+          "i": -2,
+          "j": 1,
+          "x": "bbAB",
+          "cases": [
+            {
+              "other": "baBB",
+              "value": "A",
+              "yes": true,
+              "steps": 762
+            },
+            {
+              "other": "BBab",
+              "value": "bbABBBabA",
+              "yes": false,
+              "steps": 588
+            }
+          ]
+        },
+        {
+          "i": -2,
+          "j": 2,
+          "x": "bbABB",
+          "cases": [
+            {
+              "other": "bbaBB",
+              "value": "A",
+              "yes": true,
+              "steps": 892
+            },
+            {
+              "other": "BBabb",
+              "value": "bbABBBBabbA",
+              "yes": false,
+              "steps": 688
+            }
+          ]
+        },
+        {
+          "i": -2,
+          "j": 3,
+          "x": "bbABBB",
+          "cases": [
+            {
+              "other": "bbbaBB",
+              "value": "A",
+              "yes": true,
+              "steps": 1002
+            },
+            {
+              "other": "BBabbb",
+              "value": "bbABBBBBabbbA",
+              "yes": false,
+              "steps": 768
+            }
+          ]
+        },
+        {
+          "i": -1,
+          "j": -3,
+          "x": "bAbbb",
+          "cases": [
+            {
+              "other": "BBBaB",
+              "value": "A",
+              "yes": true,
+              "steps": 884
+            },
+            {
+              "other": "BaBBB",
+              "value": "bAbbaBBBA",
+              "yes": false,
+              "steps": 696
+            }
+          ]
+        },
+        {
+          "i": -1,
+          "j": -2,
+          "x": "bAbb",
+          "cases": [
+            {
+              "other": "BBaB",
+              "value": "A",
+              "yes": true,
+              "steps": 768
+            },
+            {
+              "other": "BaBB",
+              "value": "bAbaBBA",
+              "yes": false,
+              "steps": 610
+            }
+          ]
+        },
+        {
+          "i": -1,
+          "j": -1,
+          "x": "bAb",
+          "cases": [
+            {
+              "other": "BaB",
+              "value": "A",
+              "yes": true,
+              "steps": 632
+            },
+            {
+              "other": "BaB",
+              "value": "A",
+              "yes": true,
+              "steps": 550
+            }
+          ]
+        },
+        {
+          "i": -1,
+          "j": 0,
+          "x": "bA",
+          "cases": [
+            {
+              "other": "aB",
+              "value": "A",
+              "yes": true,
+              "steps": 522
+            },
+            {
+              "other": "Ba",
+              "value": "bAB",
+              "yes": false,
+              "steps": 442
+            }
+          ]
+        },
+        {
+          "i": -1,
+          "j": 1,
+          "x": "bAB",
+          "cases": [
+            {
+              "other": "baB",
+              "value": "A",
+              "yes": true,
+              "steps": 638
+            },
+            {
+              "other": "Bab",
+              "value": "bABBabA",
+              "yes": false,
+              "steps": 494
+            }
+          ]
+        },
+        {
+          "i": -1,
+          "j": 2,
+          "x": "bABB",
+          "cases": [
+            {
+              "other": "bbaB",
+              "value": "A",
+              "yes": true,
+              "steps": 768
+            },
+            {
+              "other": "Babb",
+              "value": "bABBBabbA",
+              "yes": false,
+              "steps": 594
+            }
+          ]
+        },
+        {
+          "i": -1,
+          "j": 3,
+          "x": "bABBB",
+          "cases": [
+            {
+              "other": "bbbaB",
+              "value": "A",
+              "yes": true,
+              "steps": 878
+            },
+            {
+              "other": "Babbb",
+              "value": "bABBBBabbbA",
+              "yes": false,
+              "steps": 674
+            }
+          ]
+        },
+        {
+          "i": 0,
+          "j": -3,
+          "x": "Abbb",
+          "cases": [
+            {
+              "other": "BBBa",
+              "value": "A",
+              "yes": true,
+              "steps": 819
+            },
+            {
+              "other": "aBBB",
+              "value": "AbbbaBBBA",
+              "yes": false,
+              "steps": 590
+            }
+          ]
+        },
+        {
+          "i": 0,
+          "j": -2,
+          "x": "Abb",
+          "cases": [
+            {
+              "other": "BBa",
+              "value": "A",
+              "yes": true,
+              "steps": 691
+            },
+            {
+              "other": "aBB",
+              "value": "AbbaBBA",
+              "yes": false,
+              "steps": 504
+            }
+          ]
+        },
+        {
+          "i": 0,
+          "j": -1,
+          "x": "Ab",
+          "cases": [
+            {
+              "other": "Ba",
+              "value": "A",
+              "yes": true,
+              "steps": 543
+            },
+            {
+              "other": "aB",
+              "value": "AbaBA",
+              "yes": false,
+              "steps": 398
+            }
+          ]
+        },
+        {
+          "i": 0,
+          "j": 0,
+          "x": "A",
+          "cases": [
+            {
+              "other": "a",
+              "value": "A",
+              "yes": true,
+              "steps": 414
+            },
+            {
+              "other": "a",
+              "value": "A",
+              "yes": true,
+              "steps": 352
+            }
+          ]
+        },
+        {
+          "i": 0,
+          "j": 1,
+          "x": "AB",
+          "cases": [
+            {
+              "other": "ba",
+              "value": "A",
+              "yes": true,
+              "steps": 543
+            },
+            {
+              "other": "ab",
+              "value": "ABabA",
+              "yes": false,
+              "steps": 400
+            }
+          ]
+        },
+        {
+          "i": 0,
+          "j": 2,
+          "x": "ABB",
+          "cases": [
+            {
+              "other": "bba",
+              "value": "A",
+              "yes": true,
+              "steps": 681
+            },
+            {
+              "other": "abb",
+              "value": "ABBabbA",
+              "yes": false,
+              "steps": 500
+            }
+          ]
+        },
+        {
+          "i": 0,
+          "j": 3,
+          "x": "ABBB",
+          "cases": [
+            {
+              "other": "bbba",
+              "value": "A",
+              "yes": true,
+              "steps": 799
+            },
+            {
+              "other": "abbb",
+              "value": "ABBBabbbA",
+              "yes": false,
+              "steps": 580
+            }
+          ]
+        },
+        {
+          "i": 1,
+          "j": -3,
+          "x": "BAbbb",
+          "cases": [
+            {
+              "other": "BBBab",
+              "value": "A",
+              "yes": true,
+              "steps": 894
+            },
+            {
+              "other": "baBBB",
+              "value": "BAbbbbaBBBA",
+              "yes": false,
+              "steps": 690
+            }
+          ]
+        },
+        {
+          "i": 1,
+          "j": -2,
+          "x": "BAbb",
+          "cases": [
+            {
+              "other": "BBab",
+              "value": "A",
+              "yes": true,
+              "steps": 778
+            },
+            {
+              "other": "baBB",
+              "value": "BAbbbaBBA",
+              "yes": false,
+              "steps": 604
+            }
+          ]
+        },
+        {
+          "i": 1,
+          "j": -1,
+          "x": "BAb",
+          "cases": [
+            {
+              "other": "Bab",
+              "value": "A",
+              "yes": true,
+              "steps": 642
+            },
+            {
+              "other": "baB",
+              "value": "BAbbaBA",
+              "yes": false,
+              "steps": 498
+            }
+          ]
+        },
+        {
+          "i": 1,
+          "j": 0,
+          "x": "BA",
+          "cases": [
+            {
+              "other": "ab",
+              "value": "A",
+              "yes": true,
+              "steps": 524
+            },
+            {
+              "other": "ba",
+              "value": "BAb",
+              "yes": false,
+              "steps": 442
+            }
+          ]
+        },
+        {
+          "i": 1,
+          "j": 1,
+          "x": "BAB",
+          "cases": [
+            {
+              "other": "bab",
+              "value": "A",
+              "yes": true,
+              "steps": 628
+            },
+            {
+              "other": "bab",
+              "value": "A",
+              "yes": true,
+              "steps": 546
+            }
+          ]
+        },
+        {
+          "i": 1,
+          "j": 2,
+          "x": "BABB",
+          "cases": [
+            {
+              "other": "bbab",
+              "value": "A",
+              "yes": true,
+              "steps": 758
+            },
+            {
+              "other": "babb",
+              "value": "BABabbA",
+              "yes": false,
+              "steps": 600
+            }
+          ]
+        },
+        {
+          "i": 1,
+          "j": 3,
+          "x": "BABBB",
+          "cases": [
+            {
+              "other": "bbbab",
+              "value": "A",
+              "yes": true,
+              "steps": 868
+            },
+            {
+              "other": "babbb",
+              "value": "BABBabbbA",
+              "yes": false,
+              "steps": 680
+            }
+          ]
+        },
+        {
+          "i": 2,
+          "j": -3,
+          "x": "BBAbbb",
+          "cases": [
+            {
+              "other": "BBBabb",
+              "value": "A",
+              "yes": true,
+              "steps": 1020
+            },
+            {
+              "other": "bbaBBB",
+              "value": "BBAbbbbbaBBBA",
+              "yes": false,
+              "steps": 786
+            }
+          ]
+        },
+        {
+          "i": 2,
+          "j": -2,
+          "x": "BBAbb",
+          "cases": [
+            {
+              "other": "BBabb",
+              "value": "A",
+              "yes": true,
+              "steps": 904
+            },
+            {
+              "other": "bbaBB",
+              "value": "BBAbbbbaBBA",
+              "yes": false,
+              "steps": 700
+            }
+          ]
+        },
+        {
+          "i": 2,
+          "j": -1,
+          "x": "BBAb",
+          "cases": [
+            {
+              "other": "Babb",
+              "value": "A",
+              "yes": true,
+              "steps": 768
+            },
+            {
+              "other": "bbaB",
+              "value": "BBAbbbaBA",
+              "yes": false,
+              "steps": 594
+            }
+          ]
+        },
+        {
+          "i": 2,
+          "j": 0,
+          "x": "BBA",
+          "cases": [
+            {
+              "other": "abb",
+              "value": "A",
+              "yes": true,
+              "steps": 638
+            },
+            {
+              "other": "bba",
+              "value": "BBAbb",
+              "yes": false,
+              "steps": 530
+            }
+          ]
+        },
+        {
+          "i": 2,
+          "j": 1,
+          "x": "BBAB",
+          "cases": [
+            {
+              "other": "babb",
+              "value": "A",
+              "yes": true,
+              "steps": 742
+            },
+            {
+              "other": "bbab",
+              "value": "BBAbabA",
+              "yes": false,
+              "steps": 586
+            }
+          ]
+        },
+        {
+          "i": 2,
+          "j": 2,
+          "x": "BBABB",
+          "cases": [
+            {
+              "other": "bbabb",
+              "value": "A",
+              "yes": true,
+              "steps": 872
+            },
+            {
+              "other": "bbabb",
+              "value": "A",
+              "yes": true,
+              "steps": 770
+            }
+          ]
+        },
+        {
+          "i": 2,
+          "j": 3,
+          "x": "BBABBB",
+          "cases": [
+            {
+              "other": "bbbabb",
+              "value": "A",
+              "yes": true,
+              "steps": 982
+            },
+            {
+              "other": "bbabbb",
+              "value": "BBABabbbA",
+              "yes": false,
+              "steps": 784
+            }
+          ]
+        },
+        {
+          "i": 3,
+          "j": -3,
+          "x": "BBBAbbb",
+          "cases": [
+            {
+              "other": "BBBabbb",
+              "value": "A",
+              "yes": true,
+              "steps": 1146
+            },
+            {
+              "other": "bbbaBBB",
+              "value": "BBBAbbbbbbaBBBA",
+              "yes": false,
+              "steps": 882
+            }
+          ]
+        },
+        {
+          "i": 3,
+          "j": -2,
+          "x": "BBBAbb",
+          "cases": [
+            {
+              "other": "BBabbb",
+              "value": "A",
+              "yes": true,
+              "steps": 1030
+            },
+            {
+              "other": "bbbaBB",
+              "value": "BBBAbbbbbaBBA",
+              "yes": false,
+              "steps": 796
+            }
+          ]
+        },
+        {
+          "i": 3,
+          "j": -1,
+          "x": "BBBAb",
+          "cases": [
+            {
+              "other": "Babbb",
+              "value": "A",
+              "yes": true,
+              "steps": 894
+            },
+            {
+              "other": "bbbaB",
+              "value": "BBBAbbbbaBA",
+              "yes": false,
+              "steps": 690
+            }
+          ]
+        },
+        {
+          "i": 3,
+          "j": 0,
+          "x": "BBBA",
+          "cases": [
+            {
+              "other": "abbb",
+              "value": "A",
+              "yes": true,
+              "steps": 752
+            },
+            {
+              "other": "bbba",
+              "value": "BBBAbbb",
+              "yes": false,
+              "steps": 618
+            }
+          ]
+        },
+        {
+          "i": 3,
+          "j": 1,
+          "x": "BBBAB",
+          "cases": [
+            {
+              "other": "babbb",
+              "value": "A",
+              "yes": true,
+              "steps": 856
+            },
+            {
+              "other": "bbbab",
+              "value": "BBBAbbabA",
+              "yes": false,
+              "steps": 670
+            }
+          ]
+        },
+        {
+          "i": 3,
+          "j": 2,
+          "x": "BBBABB",
+          "cases": [
+            {
+              "other": "bbabbb",
+              "value": "A",
+              "yes": true,
+              "steps": 986
+            },
+            {
+              "other": "bbbabb",
+              "value": "BBBAbabbA",
+              "yes": false,
+              "steps": 790
+            }
+          ]
+        },
+        {
+          "i": 3,
+          "j": 3,
+          "x": "BBBABBB",
+          "cases": [
+            {
+              "other": "bbbabbb",
+              "value": "A",
+              "yes": true,
+              "steps": 1096
+            },
+            {
+              "other": "bbbabbb",
+              "value": "A",
+              "yes": true,
+              "steps": 974
+            }
+          ]
+        }
+      ],
+      "terms": [
+        "((S (K ((S (K ((S ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K K))) (K K))) (K K))) (K K))) (K (S K)))) (K (S K)))) (K (S K)))) (K (S K))))) ((S ((S ((S ((S ((S ((S K) K)) (K ((S ((S K) K)) (K ((S ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K ((S (K (S (K (S ((S ((S K) K)) (K (K ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) ((S K) K))))))) (K ((S ((S K) K)) (K ((S ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) ((S K) K))))))) (K ((S ((S K) K)) (K ((S ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) ((S K) K))))))) (K ((S ((S K) K)) (K ((S ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K ((S (K K)) ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K (K ((S K) K))))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K ((S (K K)) ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K (K ((S K) K))))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K (K ((S K) K))))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K (K ((S K) K))))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) ((S K) K))))))) (K ((S ((S ((S K) K)) (K ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) K))))))))) (K ((S K) K)))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) ((S (K (S (K (S (K (S (K (S (K S)))))))))) (S (K (S (K (S (K (S (K K)))))))))))))) ((S ((S (K ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) ((S (K (S (K (S (K (S (K (S (K S)))))))))) (S (K (S (K (S (K (S (K K))))))))))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S (K S)))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S ((S (K S)) K)) (K ((S (K (S ((S (K S)) K)))) K))))))) (K (K ((S (K (S ((S (K S)) K)))) K))))))))) (K ((S (K K)) ((S (K K)) ((S (K (S ((S (K S)) K)))) K))))))))))) (K (K ((S (K K)) ((S (K K)) ((S (K (S ((S (K S)) K)))) K))))))))))) (K (K (K (K (K ((S K) K))))))))) (K ((S (K K)) ((S (K K)) K))))))",
+        "((S (K ((S (K ((S ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K K))) (K K))) (K K))) (K K))) (K (S K)))) (K (S K)))) (K (S K)))) (K (S K))))) ((S ((S ((S ((S ((S ((S K) K)) (K ((S ((S K) K)) (K ((S ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K ((S (K (S (K (S ((S ((S K) K)) (K (K ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) ((S K) K))))))) (K ((S ((S K) K)) (K ((S ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) ((S K) K))))))) (K ((S ((S K) K)) (K ((S ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) ((S K) K))))))) (K ((S ((S K) K)) (K ((S ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K ((S (K K)) ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K (K ((S K) K))))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K ((S (K K)) ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K (K ((S K) K))))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K (K ((S K) K))))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K (K ((S K) K))))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) ((S K) K))))))) (K ((S ((S ((S K) K)) (K ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) K))))))))) (K ((S K) K)))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) ((S (K (S (K (S (K (S (K (S (K S)))))))))) (S (K (S (K (S (K (S (K K)))))))))))))) ((S ((S (K ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) ((S (K (S (K (S (K (S (K (S (K S)))))))))) (S (K (S (K (S (K (S (K K))))))))))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S ((S (K S)) ((S (K K)) ((S (K S)) (S (K S)))))) (K ((S (K K)) K))))))))) (K (K ((S (K K)) K)))))) (K ((S (K K)) ((S (K K)) K))))))"
+      ],
+      "leaves": [
+        1570,
+        1477
+      ]
     }
   },
   "partial": {

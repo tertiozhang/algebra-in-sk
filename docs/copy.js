@@ -94,3 +94,41 @@ terms.forEach((term, i) => {
   pre.textContent = names[i] + " · J(" + copied[i].pattern + ")\n" + term;
   $("terms").append(pre);
 });
+
+const infinite = SK_DATA.reader.infiniteGrid;
+let mode = 1;
+function diagonal() {
+  const i = Number($("rowIndex").value), j = Number($("colIndex").value);
+  $("whole").setAttribute("aria-pressed", mode === 0);
+  $("each").setAttribute("aria-pressed", mode === 1);
+  $("plane").replaceChildren(...infinite.samples.map(sample => {
+    const tile = document.createElement("span");
+    const answer = sample.cases[mode].yes;
+    tile.classList.toggle("yes", answer);
+    tile.classList.toggle("current", sample.i === i && sample.j === j);
+    tile.textContent = answer ? "✓" : "·";
+    return tile;
+  }));
+  const sample = infinite.samples.find(s => s.i === i && s.j === j);
+  const test = sample.cases[mode];
+  $("readout").replaceChildren();
+  for (const [tag, text] of [
+    ["code", "x = " + sample.x], ["code", "y = " + test.other],
+    ["code", "x y A → " + test.value], ["b", "J(x y A) = " + (test.yes ? "Yes" : "No")],
+    ["small", infinite.leaves[mode].toLocaleString("en-US") + " SK leaves · " + steps(test.steps)]
+  ]) {
+    const element = document.createElement(tag);
+    element.textContent = text;
+    $("readout").append(element);
+  }
+  $("diagonalTerm").textContent = infinite.terms[mode];
+}
+for (const id of ["rowIndex", "colIndex"]) {
+  for (let n = -3; n <= 3; n++) $(id).add(new Option(n, n));
+  $(id).onchange = diagonal;
+}
+$("rowIndex").value = "1";
+$("colIndex").value = "2";
+$("whole").onclick = () => { mode = 0; diagonal(); };
+$("each").onclick = () => { mode = 1; diagonal(); };
+diagonal();
