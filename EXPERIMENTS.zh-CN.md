@@ -8,6 +8,8 @@
 
 [正方形对称群实验](research/square.py) 从四元素拼接表恢复八种对称，说明为什么逐对允许交换输入顺序，最终只能全局保序或全局反序。
 
+[五条规律的组合](research/law_bundles.py) 直接计算任意非空有限矩形上 32 组要求各自的解数。实验在六个小网格上用全部映射独立对照，再用三个闭合 SK 程序覆盖四点正方形上的全部可行目标。[交互核对](https://tertiozhang.github.io/algebra-in-sk/#swap/archive)中可以逐条勾选要求。程序以 1、2、4、8、16 分别代表幂等、对合、可逆、同态、反同态，输出中 19 表示 1 + 2 + 16。空集也计为一组要求。
+
 [允许不可逆变换](research/folds.py) 后，四点上的合法变换扩展为 28 个。旋转、反射和一个擦除操作能生成全部变换。研究日志给出任意矩形网格上的分类证明。
 
 [合并代价实验](research/merge_cost.py) 将每种属性扩展到 n 个值。两种可逆操作和一次只合并两个值的操作足以生成全部合法变换，并能由输出的行列数求出最少合并次数。
@@ -146,6 +148,7 @@ D D →* (D D) F T →* (D D) F T F T →* …
 ```sh
 python3 -B research/first_last.py
 python3 -B research/square.py
+python3 -B research/law_bundles.py
 python3 -B research/folds.py
 python3 -B research/merge_cost.py
 python3 -B research/duplicate.py

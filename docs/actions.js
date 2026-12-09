@@ -219,6 +219,60 @@ const SK_DATA = {
         1,
         0
       ]
+    },
+    "bundles": {
+      "names": [
+        "Idempotence",
+        "Involution law",
+        "Reversibility",
+        "Homomorphism",
+        "Anti-homomorphism"
+      ],
+      "counts": [
+        256,
+        41,
+        10,
+        1,
+        24,
+        1,
+        10,
+        1,
+        16,
+        9,
+        4,
+        1,
+        4,
+        1,
+        4,
+        1,
+        16,
+        4,
+        2,
+        0,
+        4,
+        0,
+        2,
+        0,
+        4,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "conflicts": [
+        19,
+        21,
+        26,
+        28
+      ],
+      "maximal": [
+        15,
+        22,
+        25
+      ]
     }
   },
   "rotate": {

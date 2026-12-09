@@ -239,6 +239,29 @@ function lawRows(rows) {
       '</span><span class="tag ' + (l.failures ? 'fail' : '') + '">' + (l.failures ? 'Does not hold' : 'Holds') +
       '</span></summary><div class="explain">' + lawText(l) + '</div></details>').join("");
 }
+function bundleResult(mask) {
+  const {names, counts, conflicts} = data.bundles;
+  const count = counts[mask];
+  const rejected = conflicts.filter(c => (mask & c) === c);
+  const phrase = c => names.filter((_, i) => c & (1 << i)).join(" + ");
+  const heading = '<strong>' + count + ' of ' + counts[0] + ' maps ' +
+    (count === 1 ? 'qualifies.' : 'qualify.') + '</strong> ';
+  if (rejected.length) {
+    return heading + (rejected.length === 1 ? 'One minimal conflict' : rejected.length + ' minimal conflicts') +
+      '<ul>' + rejected.map(c => '<li>' + phrase(c) + '</li>').join('') + '</ul>';
+  }
+  const fails = names.some((name, i) => (mask & (1 << i)) && laws.find(l => l.name === name).failures);
+  return heading + (fails ? 'Reflection is excluded.' : 'Reflection is among them.');
+}
+function bundleView() {
+  const {names, counts} = data.bundles;
+  return '<fieldset class="bundles"><legend>Compare a separate target</legend>' +
+    '<p class="detailnote">Select the required laws. Every pair is possible, but some triples are impossible. ' +
+    'Each conflict below disappears if you remove any one of its three laws.</p>' +
+    '<div>' + names.map((name, i) => '<label><input type="checkbox" value="' + (1 << i) +
+      '" checked> ' + name + '</label>').join('') + '</div>' +
+    '<div id="bundleResult" role="status">' + bundleResult(counts.length - 1) + '</div></fieldset>';
+}
 function archiveView() {
   const failed = laws.filter(l => l.failures);
   if (!failed.length) return '<h2>Archive</h2><p>No rejected checks for this operator.</p>';
@@ -250,7 +273,7 @@ function archiveView() {
       matches + ' of ' + tested + ' maps qualify.</p>' +
       '<p class="detailnote">Idempotence and involution force f(x) = x. The identity could reverse the splice only if the splice were commutative. Splicing ' +
       label(x) + ' with ' + label(y) + ' gives ' + label(u) + '. Reversing the order gives ' + label(v) + '.</p>' +
-      '<h2>Counterexamples for reflection</h2>';
+      bundleView() + '<h2>Counterexamples for reflection</h2>';
   }
   if (op[0] === "carrier") note = '<h2>Associativity on the union <span class="tag fail">Rejected</span></h2>' +
     '<p class="detailnote">Both subsets are associative separately. A single mixed triple rejects this candidate on all three elements.</p>';
@@ -356,6 +379,12 @@ document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
   history.replaceState(null, "", "#" + op[0] + (tab === "archive" ? "/archive" : ""));
   renderTab();
 });
+$("detail").onchange = e => {
+  const box = e.target.closest(".bundles");
+  if (!box) return;
+  const mask = [...box.querySelectorAll("input:checked")].reduce((m, input) => m | Number(input.value), 0);
+  $("bundleResult").innerHTML = bundleResult(mask);
+};
 $("detail").onclick = e => {
   const button = e.target.closest("[data-args]");
   if (!button) return;

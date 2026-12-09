@@ -18,6 +18,7 @@ from internal_observation import demonstrate as guarded
 from coupled_holes import replay as replay_product
 from merge_cost import gates
 from square import compose, five_laws, rectangle, symmetries
+from law_bundles import profile
 
 
 OUT = Path(__file__).resolve().parents[1] / "docs" / "actions.js"
@@ -93,6 +94,8 @@ def build():
             law: len(kept) for law, kept in stricter.items() if action not in kept
         })
     data["swap"]["fiveLaws"] = five_laws()
+    data["swap"]["bundles"] = profile(2, 2)
+    assert data["swap"]["bundles"]["counts"][-1] == data["swap"]["fiveLaws"]["matches"]
     models = []
     for order, f, g in examples():
         lengths, steps, _, peak = measure(order, f, g)
