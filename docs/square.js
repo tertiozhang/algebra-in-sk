@@ -96,3 +96,34 @@ function chooseMap() {
 $("advance").onclick = () => { current = selected.action[current]; renderState(); };
 $("restart").onclick = () => { current = 0; renderState(); };
 chooseMap();
+
+const addition = SK_DATA.swap.group.addition;
+const permutation = $("permutation");
+function showAddition() {
+  const {action, native} = addition[Number(permutation.value)];
+  $("additionRows").innerHTML = action.map((target, x) =>
+    '<tr><th scope="row">' + x + "</th><td>" + target + "</td><td>" +
+    native[x].join(" · ") + "</td><td>" + native[target].join(" · ") + "</td></tr>"
+  ).join("");
+  const x = Math.max(0, action.findIndex((y, i) => i !== y));
+  $("rowExample").textContent = "E " + x + " 0 uses row " + action[x] +
+    " of x y and returns " + native[action[x]][0] + ".";
+}
+function filterAddition() {
+  const level = $("requirements").value;
+  const previous = permutation.value;
+  permutation.replaceChildren();
+  addition.forEach((item, i) => {
+    if (level !== "base" && !item.associative) return;
+    if (level === "unit" && item.identity !== 0) return;
+    permutation.add(new Option(item.action.join(", "), String(i)));
+  });
+  const count = permutation.length;
+  permutation.value = previous;
+  if (permutation.selectedIndex < 0) permutation.selectedIndex = count > 1 ? 1 : 0;
+  $("remaining").textContent = count + " of 27 maps";
+  showAddition();
+}
+$("requirements").onchange = filterAddition;
+permutation.onchange = showAddition;
+filterAddition();

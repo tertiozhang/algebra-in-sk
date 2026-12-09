@@ -16,6 +16,8 @@
 
 [可读状态与部分应用](research/observable_states.py) 固定上一步的 E 和一个读出器 R，按给定的自映射构造状态。先用自由变量验证通式，再逐个检查一至三个状态上的全部 32 种映射。用两套规约器比较步数和最终正规形，并把读出的标签用作选择器，核对它能区分每一对状态。[英文演示](https://tertiozhang.github.io/algebra-in-sk/square.html#states)可选择任意三状态转移规则。
 
+[从部分应用反推整行](research/row_factor.py) 确定第一步能合并哪些输入。两元素上对照所有直接应用表，四点矩形带中验证一个合并实例。把模 3 加法的六种可行转移都编译成纯 SK 项。三元素幺半群和六元素置换群另用有限表核对结合律筛选。可在[英文演示](https://tertiozhang.github.io/algebra-in-sk/square.html#addition)逐条加入条件。
+
 单独的[五条规律兼容性实验](research/law_bundles.py)临时组合五种性质，独立于正方形对称群的复现。它直接计算任意非空有限矩形上 32 组要求各自的解数。实验在六个小网格上用全部映射独立对照，再用三个闭合 SK 程序覆盖四点正方形上的全部可行目标。[交互核对](https://tertiozhang.github.io/algebra-in-sk/compatibility.html)中可以逐条勾选要求。程序以 1、2、4、8、16 分别代表幂等、对合、可逆、同态、反同态，输出中 19 表示 1 + 2 + 16。空集也计为一组要求。
 
 [允许不可逆变换](research/folds.py) 后，四点上的合法变换扩展为 28 个。旋转、反射和一个擦除操作能生成全部变换。研究日志给出任意矩形网格上的分类证明。
@@ -160,6 +162,7 @@ python3 -B research/program_group.py
 python3 -B research/cube_certificate.py
 python3 -B research/partial_extensions.py
 python3 -B research/observable_states.py
+python3 -B research/row_factor.py
 python3 -B research/law_bundles.py
 python3 -B research/folds.py
 python3 -B research/merge_cost.py

@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>A group of SK programs · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="atlas.css?v=states1">
-  <script defer src="actions.js?v=states1"></script>
-  <script defer src="square.js?v=states1"></script>
+  <link rel="stylesheet" href="atlas.css?v=rows1">
+  <script defer src="actions.js?v=rows1"></script>
+  <script defer src="square.js?v=rows1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -84,6 +84,33 @@
         <p>State i is W W H qᵢ. The selector qᵢ picks argument i, counting from zero. H encodes your choices. R returns qᵢ when applied to state i.</p>
         <pre id="stateTerms"></pre>
         <a class="compare" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/observable_states.py">Check the construction →</a>
+      </details>
+      <h2 id="addition">What changes with addition modulo 3?</h2>
+      <p>Keep E x = x I and change the state encoding. Now E x y must add x and y modulo 3. If two states merged after one input, adding 0 could never tell them apart. So E x must permute the three labels.</p>
+      <div class="lab" id="additionLab">
+        <div class="groupcontrols">
+          <label for="requirements">Requirements</label>
+          <select id="requirements">
+            <option value="base">Addition modulo 3</option>
+            <option value="assoc">Also require associative x y</option>
+            <option value="unit">Also keep 0 as the identity</option>
+          </select>
+        </div>
+        <div class="groupcontrols">
+          <label for="permutation">E 0, E 1, E 2</label>
+          <select id="permutation"></select>
+          <strong id="remaining" role="status"></strong>
+        </div>
+        <table aria-label="Direct application and addition for y equal to 0, 1, 2">
+          <thead><tr><th scope="col">x</th><th scope="col">E x</th><th scope="col">x y</th><th scope="col">E x y</th></tr></thead>
+          <tbody id="additionRows"></tbody>
+        </table>
+        <div class="groupcontrols" role="status" id="rowExample"></div>
+      </div>
+      <p>Read each triple in order for y = 0, 1, 2. The column x y applies one SK state directly to another. E x y uses the row of E x in that column, so the last column always gives addition.</p>
+      <details><summary>Why do six choices become three, then one?</summary>
+        <p>All six permutations work. When direct application must also be associative, only shifts by 0, 1 or 2 survive. Shifting by c makes x y compute x − c + y modulo 3, with c as its identity. Requiring the same identity as addition leaves only the shift by 0.</p>
+        <a class="compare" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/row_factor.py">Verify the SK implementations →</a>
       </details>
     </section>
     <footer><a href="./#rotate">Quarter turn</a><a href="./#swap">Reflection</a><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/program_group.py">Experiment source</a></footer>

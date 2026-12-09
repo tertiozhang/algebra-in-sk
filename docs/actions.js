@@ -641,7 +641,165 @@ const SK_DATA = {
             "transition": "((S ((S ((S ((S K) K)) (K (K (K ((S K) K)))))) (K (K (K ((S K) K)))))) (K (K (K ((S K) K)))))"
           }
         ]
-      }
+      },
+      "addition": [
+        {
+          "action": [
+            0,
+            1,
+            2
+          ],
+          "native": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              1
+            ]
+          ],
+          "associative": true,
+          "identity": 0
+        },
+        {
+          "action": [
+            0,
+            2,
+            1
+          ],
+          "native": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ],
+          "associative": false,
+          "identity": null
+        },
+        {
+          "action": [
+            1,
+            0,
+            2
+          ],
+          "native": [
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              2,
+              0,
+              1
+            ]
+          ],
+          "associative": false,
+          "identity": null
+        },
+        {
+          "action": [
+            1,
+            2,
+            0
+          ],
+          "native": [
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ],
+          "associative": true,
+          "identity": 1
+        },
+        {
+          "action": [
+            2,
+            0,
+            1
+          ],
+          "native": [
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "associative": true,
+          "identity": 2
+        },
+        {
+          "action": [
+            2,
+            1,
+            0
+          ],
+          "native": [
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "associative": false,
+          "identity": null
+        }
+      ]
     },
     "symmetry": {
       "total": 8,

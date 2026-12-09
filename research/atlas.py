@@ -23,6 +23,7 @@ from program_group import build as program_group
 from cube_certificate import compare as cube_costs
 from partial_extensions import build as extensions
 from observable_states import build as observable_states
+from row_factor import build as addition_cases
 
 
 OUT = Path(__file__).resolve().parents[1] / "docs" / "actions.js"
@@ -102,6 +103,7 @@ def build():
     group["iterators"] = cube_costs()
     group["extensions"] = extensions()
     group["states"] = observable_states()
+    group["addition"] = addition_cases()
     assert group["iterators"][0]["term"] == group["invert"]
     assert group["programs"][1] == data["rotate"]["term"]
     assert group["programs"][4] == data["swap"]["term"]
