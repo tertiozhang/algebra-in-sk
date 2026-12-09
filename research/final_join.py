@@ -1,6 +1,7 @@
 """Two serial branches fed the same point, with a single final splice."""
 from collections import Counter
 from itertools import product
+from math import comb
 
 from clock_bit import F, T, NOT, abstract, app, leaves
 from first_last import PAIR, normalize
@@ -93,6 +94,49 @@ def three_values():
     print("3x3, verified one-field programs:", count, "paired maps:", count**2)
 
 
+def after_loss():
+    """Require the two branches to share a non-injective serial prefix."""
+    swap, twist, merge, _ = gates(2)
+    targets = set(product(range(4), repeat=4))
+    for extra, size in [((0, 1, 1, 2), 144), ((0, 1, 1, 3), 112)]:
+        serial = shortest(dict(s=swap, t=twist, e=merge, d=(0, 0, 3, 3), g=extra))
+        assert len(serial) == size
+        rows = {tuple(v // 2 for v in f) for f in serial}
+        cols = {tuple(v % 2 for v in f) for f in serial}
+        assert len(rows) == len(cols) == 16
+        observed = set()
+        for prefix in serial:
+            if len(set(prefix)) == 4:
+                continue
+            suffixes = {compose(h, prefix) for h in serial}
+            a = {tuple(v // 2 for v in h) for h in suffixes}
+            b = {tuple(v % 2 for v in h) for h in suffixes}
+            observed.update(tuple(2*x + y for x, y in zip(u, v)) for u, v in product(a, b))
+        expected = {f for f in targets if f[0] == f[3] or f[1] == f[2] or
+                    (f[0] == f[1] and f[2] == f[3]) or (f[0] == f[2] and f[1] == f[3])}
+        assert observed == expected and len(observed) == 136
+        assert len(observed - serial.keys()) == 144 - size
+        print("serial, after loss, extra maps:", size, len(observed), len(observed - serial.keys()))
+
+
+def count_after_merge(n):
+    """Assign named inputs to each output and count equal-output pairs."""
+    assert n >= 3
+    total = n*n
+    counts = Counter({(0, 0): 1})
+    for _ in range(total):
+        new = Counter()
+        for (used, pairs), count in counts.items():
+            remaining = total - used
+            for k in range(remaining + 1):
+                new[used+k, pairs+k//2] += count * comb(remaining, k)
+        counts = new
+    assert sum(c for (u, _), c in counts.items() if u == total) == total**total
+    return sum(c for (u, p), c in counts.items() if u == total and p >= n)
+
+
 if __name__ == "__main__":
     check_sk(two_values())
     three_values()
+    after_loss()
+    assert count_after_merge(3) == 191737449
