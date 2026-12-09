@@ -12,6 +12,7 @@ from require_idempotence import constraints, narrow, replay
 from transfer.terms import size
 from carrier_change import witness
 from adjoin_zero import repaired
+from rewrite_scope import PROBE, READER, demonstrate
 from merge_cost import gates
 
 
@@ -95,6 +96,14 @@ def build():
     h, points, table, steps = repaired()
     data["zero"] = dict(arity=2, elements=list(map(fmt, points)), term=fmt(h),
                         leaves=size(h), action=table, steps=steps)
+    variants = []
+    for w in points:
+        h, steps, count = demonstrate(w)
+        variants.append(dict(term=fmt(h), leaves=size(h), steps=steps,
+                             result=points.index(w), readSteps=count))
+    assert all(m["steps"] == variants[0]["steps"] for m in variants)
+    data["reader"] = dict(arity=2, elements=list(map(fmt, points)), action=table,
+                          models=variants, reader=fmt(READER), probe=fmt(PROBE))
     return data
 
 

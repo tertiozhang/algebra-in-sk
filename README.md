@@ -36,6 +36,8 @@ The [hole-order experiment](research/hole_order.py) derives the order of three u
 
 When [two holes depend on each other](research/coupled_holes.py), the search can still refine one node at a time. One solution exposes a useful distinction. Replacing a subexpression with an identity shrinks the compiled program from 50 to 43 leaves, yet the nine products take 284 SK steps instead of 283. Recognizing the old multiplication as well brings the cost down to 29 leaves and 226 steps.
 
+[Beyond the table](https://tertiozhang.github.io/algebra-in-sk/#reader) shows three multiplication programs with identical results and step counts on all nine inputs. Pass each program to the same SK reader and it returns e, a or z. The [construction](research/rewrite_scope.py) works for any closed SK term w. The reader uses an input outside the carrier.
+
 ## Where the laws come from
 
 Take two tiny programs. One always returns its left input. The other always returns its right input. Write down **every equation** that holds for both. Must a program satisfying those equations always return one of its inputs?
@@ -106,7 +108,7 @@ python3 -B verify.py
 
 The first query returns `K` and `S K`. The second searches for a constructor and two projections together. A common reduct is evidence for an equation under arbitrary substitution. Exhausting the search budget leaves the question open. The [solver](research/synthesize.py) defaults to bodies with at most three leaves and 64 reduction steps per side.
 
-`verify.py` runs 24 Python experiments, including independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 25 Python experiments, including independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

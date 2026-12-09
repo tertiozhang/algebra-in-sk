@@ -7,7 +7,8 @@ const catalog = [
   ]],
   ["Changing the carrier", [
     ["carrier", "F", "One term, two laws", "Keep F and e fixed. On {e, a} the operation forms a group. On {e, z} it forms a semilattice. Try mixing a and z, then reverse the inputs.", "F x y →* x K y x", "carrier_change", 1, 2],
-    ["zero", "H", "Group with zero", "Keep all three elements. Changing just a ⋆ z from a to z makes the whole table associative. The original group sits inside a monoid with an absorbing zero.", "a ⋆ a = e,   x ⋆ z = z ⋆ x = z", "adjoin_zero", 1, 2]
+    ["zero", "H", "Group with zero", "Keep all three elements. Changing just a ⋆ z from a to z makes the whole table associative. The original group sits inside a monoid with an absorbing zero.", "a ⋆ a = e,   x ⋆ z = z ⋆ x = z", "adjoin_zero", 1, 2],
+    ["reader", "D", "Beyond the table", "Switch between A, B and C. Every product and its step count stay the same. A second operator D takes the multiplication program itself as input. Watch its result change.", "D H →* H d e", "rewrite_scope", 1, 1]
   ]],
   ["Selection & pairing", [
     ["left", "K", "Left projection", "Return the first input. Changing the second input has no effect.", "K x y = x", "first_last", 0, 3],
@@ -57,7 +58,8 @@ $("close").onclick = () => $("drawer").close();
 $("drawer").onclick = e => { if (e.target === $("drawer") || e.target.closest("a")) $("drawer").close(); };
 function select() {
   const key = location.hash.slice(1);
-  const comparing = (data?.models && SK_DATA[key]?.models) || (data?.elements && SK_DATA[key]?.elements);
+  const comparing = (data?.models && !data.elements && SK_DATA[key]?.models && !SK_DATA[key].elements) ||
+    (data?.elements && SK_DATA[key]?.elements);
   op = ops.get(key) || ops.get("splice");
   data = SK_DATA[op[0]];
   points = Array.from({length: data.elements?.length ?? data.models?.[0].elements.length ?? data.n ** 2}, (_, i) => i);
@@ -102,7 +104,10 @@ function render() {
   if (data.models) {
     const m = data.models[model];
     document.querySelectorAll(".variant").forEach(b => b.setAttribute("aria-pressed", +b.dataset.model === model));
-    $("encoding").innerHTML = m.elements.map((term, i) =>
+    $("encoding").innerHTML = data.reader ?
+      '<span>Product · ' + m.steps[index(a,b)] + ' steps</span><strong>D H →* ' + "eaz"[m.result] +
+      '</strong><span>Reader · ' + m.readSteps + ' steps</span>' :
+      m.elements.map((term, i) =>
       '<code>' + "ea"[i] + (term === m.g ? ' = G' : '') + ' = ' + term + '</code>').join("") +
       (!m.g || m.elements.includes(m.g) ? "" : "<code>G = " + m.g + "</code>") +
       '<strong>' + m.steps[index(a,b)] + ' steps</strong>';
@@ -138,7 +143,7 @@ function evaluateLaws() {
     spec.unshift(["Closure", "x ⋆ y ∈ {e, a, z}", (x,y) => points.includes(f(x,y)), "Every product stays in the union."],
       ["Two-sided identity", "e ⋆ x = x ⋆ e = x", x => f(0,x) === x && f(x,0) === x, "Both subsets share e."]);
   }
-  if (data.models) {
+  if (data.models && !data.elements) {
     // Selection and endpoint laws are only shown for the grid operations.
     spec.splice(2, 2);
     spec.unshift(["Closure", "x ⋆ y ∈ {e, a}", (x,y) => points.includes(f(x,y)), "Every product stays in the carrier."],
@@ -158,7 +163,7 @@ function evaluateLaws() {
       if (!test(...args)) { failures++; if (!witness) witness = args; }
     }
     enumerate([]);
-    const required = data.models && ["Closure", "Associativity", "Two-sided identity",
+    const required = data.models && !data.elements && ["Closure", "Associativity", "Two-sided identity",
       op[0] === "group" ? "Two-sided inverse" : "Idempotence"].includes(name);
     return {name, eq, meaning, total, failures, witness, required};
   });
@@ -191,6 +196,11 @@ function lawRows(rows) {
       '</span></summary><div class="explain">' + lawText(l) + '</div></details>').join("");
 }
 function lawsView() {
+  if (data.reader) return '<h2>One table, three programs</h2>' +
+    '<p class="detailnote">All three programs multiply e, a and z in exactly the same way. D applies the selected program to d and e. The term d lies outside the carrier, so the nine products leave this result open.</p>' +
+    lawRows(laws.filter(l => !["Idempotence", "Commutativity"].includes(l.name))) +
+    '<h2>Additional properties</h2>' + lawRows(laws.filter(l => ["Idempotence", "Commutativity"].includes(l.name))) +
+    '<a class="compare" href="#zero">Compare with the group with zero →</a>';
   if (op[0] === "zero") return '<h2>Required on the union</h2>' +
     '<p class="detailnote">The two original subsets keep their tables. Associativity forces a ⋆ z = z because multiplying by a twice must undo itself.</p>' +
     lawRows(laws.filter(l => !["Idempotence", "Commutativity"].includes(l.name))) +
@@ -228,6 +238,14 @@ function tableView() {
       icon(act(x,y)) + '</button></td>').join("") + '</tr>').join("") + '</tbody></table>';
 }
 function skView() {
+  if (data.reader) {
+    const m = data.models[model];
+    return '<p class="detailnote">The same D reads all three programs. Its probe d takes three arguments and applies the second to e. The construction works for any SK term w, including another program.</p>' +
+      '<pre>d p r t →* r e\nD H →* H d e →* ' + "eaz"[m.result] + '\n\n' +
+      data.elements.map((t,i) => "eaz"[i] + ' = ' + t).join("\n") +
+      '\n\nd = ' + data.probe + '\nD = ' + data.reader + '\nH = ' + m.term + '</pre>' +
+      '<p class="detailnote">Program ' + "ABC"[model] + ' has ' + m.leaves + ' leaves. Two reducers checked all nine products and the separate call to D.</p>';
+  }
   if (op[0] === "zero") return '<p class="detailnote">The search filled two blanks in H x y = x (P y) (Q y) x. The row for a constrains Q alone. Only six choices for Q survived, leaving 14 compatible pairs to compile.</p>' +
     '<pre>P y = S K y\nQ y = S (y K) (K y)\nH = ' + data.term + '</pre>' +
     '<p class="detailnote">H has ' + data.leaves + ' leaves. This product takes ' + data.steps[index(...inputs)] +

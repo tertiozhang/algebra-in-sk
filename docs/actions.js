@@ -512,5 +512,79 @@ const SK_DATA = {
       17,
       17
     ]
+  },
+  "reader": {
+    "arity": 2,
+    "elements": [
+      "((S K) (S K))",
+      "(S K)",
+      "(K (S K))"
+    ],
+    "action": [
+      0,
+      1,
+      2,
+      1,
+      0,
+      2,
+      2,
+      2,
+      2
+    ],
+    "models": [
+      {
+        "term": "(((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S ((S (K S)) ((S ((S (K S)) K)) (K ((S (K S)) ((S ((S K) K)) (K K))))))))) ((S (K K)) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) K)))) (K (K (S K)))))))))) (K K))))))) (K K)) ((S K) (S K)))",
+        "leaves": 82,
+        "steps": [
+          35,
+          60,
+          54,
+          64,
+          45,
+          44,
+          25,
+          25,
+          25
+        ],
+        "result": 0,
+        "readSteps": 76
+      },
+      {
+        "term": "(((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S ((S (K S)) ((S ((S (K S)) K)) (K ((S (K S)) ((S ((S K) K)) (K K))))))))) ((S (K K)) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) K)))) (K (K (S K)))))))))) (K K))))))) (K K)) (S K))",
+        "leaves": 80,
+        "steps": [
+          35,
+          60,
+          54,
+          64,
+          45,
+          44,
+          25,
+          25,
+          25
+        ],
+        "result": 1,
+        "readSteps": 76
+      },
+      {
+        "term": "(((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S ((S (K S)) ((S ((S (K S)) K)) (K ((S (K S)) ((S ((S K) K)) (K K))))))))) ((S (K K)) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) K)))) (K (K (S K)))))))))) (K K))))))) (K K)) (K (S K)))",
+        "leaves": 81,
+        "steps": [
+          35,
+          60,
+          54,
+          64,
+          45,
+          44,
+          25,
+          25,
+          25
+        ],
+        "result": 2,
+        "readSteps": 76
+      }
+    ],
+    "reader": "((S ((S ((S K) K)) (K (K ((S (K K)) ((S ((S K) K)) (K ((S K) (S K))))))))) (K ((S K) (S K))))",
+    "probe": "(K ((S (K K)) ((S ((S K) K)) (K ((S K) (S K))))))"
   }
 };
