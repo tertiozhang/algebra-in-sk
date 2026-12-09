@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+type: software
+title: "Algebra in SK"
+message: "Please cite this software if you use it in your research. Include the commit you ran so others can reproduce your results."
+authors:
+  - name: "tertiozhang"
+    website: "https://github.com/tertiozhang"
+repository-code: "https://github.com/tertiozhang/algebra-in-sk"
+url: "https://github.com/tertiozhang/algebra-in-sk"
+license: MIT
+keywords:
+  - combinatory logic
+  - program synthesis
+  - universal algebra
+  - experimental mathematics

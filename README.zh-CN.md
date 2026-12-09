@@ -75,3 +75,14 @@ python3 -B verify.py
 `verify.py` 依次运行 13 组 Python 实验，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
+
+## 授权与引用
+
+| 内容 | 适用条款 |
+|---|---|
+| 项目软件，包括历史源码、构建脚本和文档中的代码示例 | [MIT](LICENSE)。分发副本或实质性部分时，保留版权与许可声明。 |
+| 中英文首页、实验指南、研究日志的原创文字和原创图解 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt)。分享时请署名、链接许可证并注明所做的修改。 |
+
+文档建议署名为「[Algebra in SK](https://github.com/tertiozhang/algebra-in-sk)，tertiozhang 与项目贡献者，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)」。请保留各自的具体署名。第三方作品仍适用原有条款。对不受版权及相关权利保护的数学事实和原始结果，上述声明不增加任何限制。独立数据集未另行授权。
+
+学术引用请参阅 [CITATION.cff](CITATION.cff)，或使用 GitHub 首页的 **Cite this repository**。建议注明实际运行的提交号，方便他人复现。

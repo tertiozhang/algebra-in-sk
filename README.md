@@ -73,3 +73,14 @@ The first query returns `K` and `S K`. The second searches for a constructor and
 ## How to read a claim
 
 We distinguish a search over a finite space, an executable SK witness and a proof for all sizes. We choose starting operators, useful representations and mathematical targets with prior knowledge. The code makes the enumerations and checks reproducible. The notes identify the remaining reasoning and where an experiment can fail. This is an ongoing research project developed with AI assistance. Corrections, smaller witnesses and counterexamples are welcome in [Issues](https://github.com/tertiozhang/algebra-in-sk/issues).
+
+## License and citation
+
+| Material | Terms |
+|---|---|
+| Project software, including the historical source, build scripts and code examples | [MIT](LICENSE). Retain the copyright and permission notices when redistributing copies or substantial portions. |
+| Original prose in the READMEs, experiment guide and research notebook, and original diagrams | [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Credit the creators, link to the license and indicate changes when sharing. |
+
+Suggested credit for the documentation: [Algebra in SK](https://github.com/tertiozhang/algebra-in-sk) by tertiozhang and contributors, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Preserve any specific credits. Third-party works retain their own terms. These notices impose no restrictions on mathematical facts or raw results outside copyright and related rights. No separate license is granted here for standalone datasets.
+
+For academic use, see [CITATION.cff](CITATION.cff) or choose **Cite this repository** on GitHub. Please include the commit you ran for reproducibility.
