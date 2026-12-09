@@ -547,7 +547,28 @@ const SK_DATA = {
           25
         ],
         "result": 0,
-        "readSteps": 76
+        "readSteps": 76,
+        "selfResult": 0,
+        "selfSteps": 95,
+        "other": {
+          "term": "(((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S ((S (K S)) ((S ((S (K S)) K)) (K ((S (K S)) ((S ((S K) K)) (K K))))))))) ((S (K K)) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) K)))) (K (K (S K)))))))))) (K K))))))) (K K))))) (K ((S ((S ((S ((S K) K)) (K (K (K ((S K) (S K))))))) (K ((S ((S ((S ((S K) K)) (K (K (K (K ((S (K K)) ((S ((S K) K)) (K ((S K) (S K))))))))))) (K (S K)))) (K (S K)))))) (K (K (S K)))))))))) (K (K ((S ((S ((S ((S K) K)) (K (K (K ((S K) (S K))))))) (K ((S ((S ((S ((S K) K)) (K (K (K (K ((S (K K)) ((S ((S K) K)) (K ((S K) (S K))))))))))) (K (S K)))) (K (S K)))))) (K (K (S K))))))) ((S K) (S K)))",
+          "leaves": 198,
+          "steps": [
+            90,
+            174,
+            119,
+            135,
+            144,
+            106,
+            66,
+            66,
+            66
+          ],
+          "result": 0,
+          "readSteps": 134,
+          "selfResult": 0,
+          "selfSteps": 196
+        }
       },
       {
         "term": "(((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S ((S (K S)) ((S ((S (K S)) K)) (K ((S (K S)) ((S ((S K) K)) (K K))))))))) ((S (K K)) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) K)))) (K (K (S K)))))))))) (K K))))))) (K K)) (S K))",
@@ -564,7 +585,28 @@ const SK_DATA = {
           25
         ],
         "result": 1,
-        "readSteps": 76
+        "readSteps": 76,
+        "selfResult": 1,
+        "selfSteps": 95,
+        "other": {
+          "term": "(((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S ((S (K S)) ((S ((S (K S)) K)) (K ((S (K S)) ((S ((S K) K)) (K K))))))))) ((S (K K)) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) K)))) (K (K (S K)))))))))) (K K))))))) (K K))))) (K ((S ((S ((S ((S K) K)) (K (K (K ((S K) (S K))))))) (K ((S ((S ((S ((S K) K)) (K (K (K (K ((S (K K)) ((S ((S K) K)) (K ((S K) (S K))))))))))) (K (S K)))) (K (S K)))))) (K (K (S K)))))))))) (K (K ((S ((S ((S ((S K) K)) (K (K (K ((S K) (S K))))))) (K ((S ((S ((S ((S K) K)) (K (K (K (K ((S (K K)) ((S ((S K) K)) (K ((S K) (S K))))))))))) (K (S K)))) (K (S K)))))) (K (K (S K))))))) (S K))",
+          "leaves": 196,
+          "steps": [
+            90,
+            174,
+            119,
+            135,
+            144,
+            106,
+            66,
+            66,
+            66
+          ],
+          "result": 1,
+          "readSteps": 134,
+          "selfResult": 0,
+          "selfSteps": 196
+        }
       },
       {
         "term": "(((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S ((S (K S)) ((S ((S (K S)) K)) (K ((S (K S)) ((S ((S K) K)) (K K))))))))) ((S (K K)) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) K)))) (K (K (S K)))))))))) (K K))))))) (K K)) (K (S K)))",
@@ -581,7 +623,28 @@ const SK_DATA = {
           25
         ],
         "result": 2,
-        "readSteps": 76
+        "readSteps": 76,
+        "selfResult": 2,
+        "selfSteps": 95,
+        "other": {
+          "term": "(((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S ((S (K S)) ((S ((S (K S)) K)) (K ((S (K S)) ((S ((S K) K)) (K K))))))))) ((S (K K)) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) K)))) (K (K (S K)))))))))) (K K))))))) (K K))))) (K ((S ((S ((S ((S K) K)) (K (K (K ((S K) (S K))))))) (K ((S ((S ((S ((S K) K)) (K (K (K (K ((S (K K)) ((S ((S K) K)) (K ((S K) (S K))))))))))) (K (S K)))) (K (S K)))))) (K (K (S K)))))))))) (K (K ((S ((S ((S ((S K) K)) (K (K (K ((S K) (S K))))))) (K ((S ((S ((S ((S K) K)) (K (K (K (K ((S (K K)) ((S ((S K) K)) (K ((S K) (S K))))))))))) (K (S K)))) (K (S K)))))) (K (K (S K))))))) (K (S K)))",
+          "leaves": 197,
+          "steps": [
+            90,
+            174,
+            119,
+            135,
+            144,
+            106,
+            66,
+            66,
+            66
+          ],
+          "result": 2,
+          "readSteps": 134,
+          "selfResult": 0,
+          "selfSteps": 196
+        }
       }
     ],
     "reader": "((S ((S ((S K) K)) (K (K ((S (K K)) ((S ((S K) K)) (K ((S K) (S K))))))))) (K ((S K) (S K))))",

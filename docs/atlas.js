@@ -8,7 +8,7 @@ const catalog = [
   ["Changing the carrier", [
     ["carrier", "F", "One term, two laws", "Keep F and e fixed. On {e, a} the operation forms a group. On {e, z} it forms a semilattice. Try mixing a and z, then reverse the inputs.", "F x y →* x K y x", "carrier_change", 1, 2],
     ["zero", "H", "Group with zero", "Keep all three elements. Changing just a ⋆ z from a to z makes the whole table associative. The original group sits inside a monoid with an absorbing zero.", "a ⋆ a = e,   x ⋆ z = z ⋆ x = z", "adjoin_zero", 1, 2],
-    ["reader", "D", "Beyond the table", "Switch between A, B and C. Every product and its step count stay the same. A second operator D takes the multiplication program itself as input. Watch its result change.", "D H →* H d e", "rewrite_scope", 1, 1],
+    ["reader", "D", "Beyond the table", "H and J multiply the same three elements. Choose a stored value below. The external reader D retrieves it from both programs. What happens when each program reads itself?", "D F →* F d e", "internal_observation", 1, 1],
     ["partial", "L", "Partial application", "Each program Hₓ implements the same multiplication table and carries a value x. Give Hᵧ just one input, a. Pass that unfinished call to Hₓ. Which value comes back?", "x ⋆ y = Hₓ e (Hᵧ a)", "partial_reader", 1, 2]
   ]],
   ["Selection & pairing", [
@@ -66,8 +66,10 @@ function select() {
   data = SK_DATA[op[0]];
   points = Array.from({length: data.elements?.length ?? data.models?.[0].elements.length ?? data.n ** 2}, (_, i) => i);
   $("models").hidden = !data.models;
+  $("models").querySelector(".choice > span").textContent = data.reader ? "Stored value" : "SK representation";
   $("variants").innerHTML = (data.models || []).map((_, i) =>
-    '<button class="variant" data-model="' + i + '">' + "ABC"[i] + '</button>').join("");
+    '<button class="variant" data-model="' + i + '">' + "ABC"[i] + (data.reader ? " · " + "eaz"[i] : "") + '</button>').join("");
+  if (data.reader) model = 1;
   document.title = op[2] + " · Algebra in SK";
   $("title").textContent = op[2];
   $("description").textContent = op[3];
@@ -85,7 +87,7 @@ function select() {
   window.scrollTo(0, 0);
 }
 let model = 0;
-function reset() { inputs = op.slice(6); model = 0; render(); }
+function reset() { inputs = op.slice(6); model = data.reader ? 1 : 0; render(); }
 $("variants").onclick = e => {
   const button = e.target.closest("[data-model]");
   if (button) { model = +button.dataset.model; render(); }
@@ -94,6 +96,14 @@ $("reset").onclick = reset;
 function node(i, caption, output = false) {
   return '<div class="node' + (output ? ' output' : '') + '"><span class="label">' + caption +
     '</span><div class="orbit">' + icon(i) + '</div><strong>' + nameOf(i) + '</strong></div>';
+}
+function readout(m, k) {
+  const cell = (value, steps) => '<td><strong>' + "eaz"[value] + '</strong><small>' + steps + ' steps</small></td>';
+  const row = (name, f) => '<tr><th scope="row">' + name + '</th>' + cell(data.action[k], f.steps[k]) +
+    cell(f.result, f.readSteps) + cell(f.selfResult, f.selfSteps) + '</tr>';
+  return '<table aria-label="Compare external and internal readings"><tbody>' +
+    '<tr><th>Program F</th><th>F x y</th><th>D F</th><th>F e (F a)</th></tr>' +
+    row("H", m) + row("J", m.other) + '</tbody></table>';
 }
 function render() {
   const [a, b] = inputs;
@@ -106,9 +116,7 @@ function render() {
   if (data.models) {
     const m = data.models[model];
     document.querySelectorAll(".variant").forEach(b => b.setAttribute("aria-pressed", +b.dataset.model === model));
-    $("encoding").innerHTML = data.reader ?
-      '<span>Product · ' + m.steps[index(a,b)] + ' steps</span><strong>D H →* ' + "eaz"[m.result] +
-      '</strong><span>Reader · ' + m.readSteps + ' steps</span>' :
+    $("encoding").innerHTML = data.reader ? readout(m, index(a,b)) :
       m.elements.map((term, i) =>
       '<code>' + "ea"[i] + (term === m.g ? ' = G' : '') + ' = ' + term + '</code>').join("") +
       (!m.g || m.elements.includes(m.g) ? "" : "<code>G = " + m.g + "</code>") +
@@ -204,8 +212,9 @@ function lawsView() {
     '<p class="detailnote">Here ⋆ combines the values carried by two programs. It always returns the right value. Set both inputs to the same value to see one program read itself.</p>' +
     lawRows(laws.slice(0, 1)) + '<h2>Additional properties</h2>' + lawRows(laws.slice(1)) +
     '<a class="compare" href="#reader">See the shared multiplication table →</a>';
-  if (data.reader) return '<h2>One table, three programs</h2>' +
-    '<p class="detailnote">All three programs multiply e, a and z in exactly the same way. D applies the selected program to d and e. The term d lies outside the carrier, so the nine products leave this result open.</p>' +
+  if (data.reader) return '<h2>What can the program read?</h2>' +
+    '<p class="detailnote">D supplies a term d from outside the carrier. The last column uses only the program and two of its elements. H retrieves the stored value. J always returns e. In fact, no expression built solely from J, e, a, z and application can recover every stored value.</p>' +
+    '<h2>Shared multiplication laws</h2>' +
     lawRows(laws.filter(l => !["Idempotence", "Commutativity"].includes(l.name))) +
     '<h2>Additional properties</h2>' + lawRows(laws.filter(l => ["Idempotence", "Commutativity"].includes(l.name))) +
     '<a class="compare" href="#partial">Let one program read another →</a><br>' +
@@ -257,11 +266,12 @@ function skView() {
   }
   if (data.reader) {
     const m = data.models[model];
-    return '<p class="detailnote">The same D reads all three programs. Its probe d takes three arguments and applies the second to e. The construction works for any SK term w, including another program.</p>' +
-      '<pre>d p r t →* r e\nD H →* H d e →* ' + "eaz"[m.result] + '\n\n' +
+    return '<p class="detailnote">J transforms both arguments before passing them to H. The transformation fixes e, a, z and the external probe d. It changes how partial applications behave.</p>' +
+      '<pre>d p r t →* r e\nD H →* ' + "eaz"[m.result] + '\nD J →* ' + "eaz"[m.other.result] + '\n\n' +
       data.elements.map((t,i) => "eaz"[i] + ' = ' + t).join("\n") +
       '\n\nd = ' + data.probe + '\nD = ' + data.reader + '\nH = ' + m.term + '</pre>' +
-      '<p class="detailnote">Program ' + "ABC"[model] + ' has ' + m.leaves + ' leaves. Two reducers checked all nine products and the separate call to D.</p>';
+      '<pre>J = ' + m.other.term + '</pre>' +
+      '<p class="detailnote">H has ' + m.leaves + ' leaves and J has ' + m.other.leaves + '. Two reducers checked every product and both ways of reading each program.</p>';
   }
   if (op[0] === "zero") return '<p class="detailnote">The search filled two blanks in H x y = x (P y) (Q y) x. The row for a constrains Q alone. Only six choices for Q survived, leaving 14 compatible pairs to compile.</p>' +
     '<pre>P y = S K y\nQ y = S (y K) (K y)\nH = ' + data.term + '</pre>' +

@@ -14,6 +14,8 @@ from carrier_change import witness
 from adjoin_zero import repaired
 from rewrite_scope import PROBE, READER, demonstrate
 from partial_reader import L, compare
+from internal_observation import demonstrate as guarded
+from coupled_holes import replay as replay_product
 from merge_cost import gates
 
 
@@ -98,10 +100,17 @@ def build():
     data["zero"] = dict(arity=2, elements=list(map(fmt, points)), term=fmt(h),
                         leaves=size(h), action=table, steps=steps)
     variants = []
+    e, a, _ = points
     for w in points:
         h, steps, count = demonstrate(w)
+        j, products, external, internal = guarded(w)
+        read_self = replay_product(app(h, e, (h, a)), w)
         variants.append(dict(term=fmt(h), leaves=size(h), steps=steps,
-                             result=points.index(w), readSteps=count))
+                             result=points.index(w), readSteps=count,
+                             selfResult=points.index(w), selfSteps=read_self,
+                             other=dict(term=fmt(j), leaves=size(j), steps=products,
+                                        result=points.index(w), readSteps=external,
+                                        selfResult=0, selfSteps=internal)))
     assert all(m["steps"] == variants[0]["steps"] for m in variants)
     data["reader"] = dict(arity=2, elements=list(map(fmt, points)), action=table,
                           models=variants, reader=fmt(READER), probe=fmt(PROBE))

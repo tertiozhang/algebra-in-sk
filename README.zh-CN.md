@@ -38,6 +38,8 @@
 
 [只给乘法一个参数](https://tertiozhang.github.io/algebra-in-sk/#partial)，把得到的程序交还给乘法自己。[搜索](research/partial_reader.py)找到了 `H e (H a) →* w`，其中 H = C w。把两处 H 换成同一家族的不同实现，`Hₓ e (Hᵧ a) →* y`，得到的恰好是右投影。
 
+[换一种实现 J](https://tertiozhang.github.io/algebra-in-sk/#reader)，九格乘积不变，同一个外部探针也能读回相同的项。可是只用 J、e、a、z 和应用，任意长的固定表达式都无法对三种选择一一读回。[七状态证明](research/internal_observation.py)给出了这两种读取方式的边界。
+
 ## 规律从哪里来
 
 **两个程序都只会从输入中挑一个。把它们共同满足的等式全部留下，我们还能造出第三种行为吗？**
@@ -114,7 +116,7 @@ python3 -B verify.py
 
 第一条命令会找到 K 和 S K，并打印规约过程。第二条同时寻找一种打包方式和两个解包算子。[求解器](research/synthesize.py)默认搜索至多三个叶子的函数体，每侧至多规约 64 步。找到公共规约结果可以作为证明，预算耗尽时结论仍然是未知。
 
-`verify.py` 依次运行 27 组 Python 实验，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 依次运行 28 组 Python 实验，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

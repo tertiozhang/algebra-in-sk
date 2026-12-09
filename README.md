@@ -42,6 +42,8 @@ When [two holes depend on each other](research/coupled_holes.py), the search can
 
 [Partial application](https://tertiozhang.github.io/algebra-in-sk/#partial) lets a multiplication program read itself. With H = C w, the [search](research/partial_reader.py) found `H e (H a) →* w`. Using two different programs gives `Hₓ e (Hᵧ a) →* y`. The resulting operation is right projection, even when the inputs are programs.
 
+Does every implementation support this trick? [Compare H and J](https://tertiozhang.github.io/algebra-in-sk/#reader). They agree on all nine products and on the same external probe. Yet no fixed expression built from J, e, a, z and application can retrieve the stored value for all three choices. The [proof](research/internal_observation.py) tracks seven states and covers expressions of arbitrary size.
+
 ## Where the laws come from
 
 Take two tiny programs. One always returns its left input. The other always returns its right input. Write down **every equation** that holds for both. Must a program satisfying those equations always return one of its inputs?
@@ -112,7 +114,7 @@ python3 -B verify.py
 
 The first query returns `K` and `S K`. The second searches for a constructor and two projections together. A common reduct is evidence for an equation under arbitrary substitution. Exhausting the search budget leaves the question open. The [solver](research/synthesize.py) defaults to bodies with at most three leaves and 64 reduction steps per side.
 
-`verify.py` runs 27 Python experiments, including independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 28 Python experiments, including independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 
