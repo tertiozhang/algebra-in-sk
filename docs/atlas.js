@@ -1,0 +1,172 @@
+"use strict";
+// Each point is (color, shape), in row-major order. Tables come from SK reduction.
+const catalog = [
+  ["Selection & pairing", [
+    ["left", "K", "Left projection", "Return the first input. Changing the second input has no effect.", "K x y = x", "first_last", 0, 3],
+    ["right", "SK", "Right projection", "Return the second input. The first input is discarded.", "S K x y = y", "first_last", 0, 3],
+    ["splice", "⋆", "Rectangular band", "Take the color from the left and the shape from the right. The result can differ from both inputs.", "(a, b) ⋆ (c, d) = (a, d)", "first_last", 0, 3]
+  ]],
+  ["Symmetries", [
+    ["swap", "σ", "Reflection", "Exchange the two coordinates. On a square grid this reflects each point across the main diagonal.", "σ(a, b) = (b, a)", "square", 1],
+    ["rotate", "ρ", "Quarter turn", "Rotate the grid a quarter turn clockwise. Repeat four times to return to the starting point.", "ρ(a, b) = (b, 1 − a)", "square", 0]
+  ]],
+  ["Information loss", [
+    ["erase", "Z", "Reset", "Make every object red while keeping its shape. Blue and red versions of a shape become indistinguishable.", "Z(a, b) = (0, b)", "folds", 3],
+    ["merge", "E", "Partial merge", "Change red to blue. Gold stays distinct. With three colors, a merge preserves a distinction that a reset loses.", "E(a, b) = (u(a), b)", "merge_cost", 2],
+    ["copy", "D", "Diagonal map", "Copy the color index into both coordinates. Red becomes a red circle and blue becomes a blue square.", "D(a, b) = (a, a)", "duplicate", 2]
+  ]],
+  ["Conditional maps", [
+    ["flip", "R", "Local swap", "Switch circles and squares only in the blue row. Both red objects stay fixed.", "R(a, b) = (a, a ⊕ b)", "local_gates", 2],
+    ["reset", "M", "Point merge", "Turn the blue square into a blue circle. All three other points stay fixed.", "M(a, b) = (a, ¬a ∧ b)", "local_gates", 3],
+    ["half", "H", "Half adder", "Read the two coordinates as truth values. The output color records AND and the output shape records XOR.", "H(a, b) = (a ∧ b, a ⊕ b)", "final_join", 3]
+  ]]
+];
+const ops = new Map(catalog.flatMap(([, items]) => items.map(item => [item[0], item])));
+const $ = name => document.getElementById(name);
+const colors = ["red", "blue", "gold"], shapes = ["circle", "square", "triangle"];
+const arrow = '<svg class="to" viewBox="0 0 56 22" aria-hidden="true"><path d="M2 11h50m-10-9 10 9-10 9" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+let op, data, inputs, points, tab = "laws", laws;
+const color = i => colors[Math.floor(i / data.n)];
+const shape = i => shapes[i % data.n];
+const label = i => color(i) + " " + shape(i);
+const nameOf = i => label(i)[0].toUpperCase() + label(i).slice(1);
+const icon = i => '<span aria-hidden="true" class="shape ' + label(i) + '"></span>';
+const pair = i => "(" + Math.floor(i / data.n) + ", " + (i % data.n) + ")";
+const binary = () => data.arity === 2;
+const index = (a, b) => binary() ? a * points.length + b : a;
+const act = (a, b) => data.action[index(a, b)];
+const join = (a, b) => a - a % data.n + b % data.n;
+const directory = catalog.map(([group, rows]) =>
+  '<div class="group">' + group + '</div>' + rows.map(([key, symbol, title]) =>
+    '<a class="operator" href="#' + key + '"><i>' + symbol + '</i>' + title + '</a>').join("")).join("");
+$("rail").innerHTML = '<div class="railHead">Operators <span>' + ops.size + '</span></div>' + directory;
+$("mobileRail").innerHTML = directory;
+$("browse").onclick = () => $("drawer").showModal();
+$("close").onclick = () => $("drawer").close();
+$("drawer").onclick = e => { if (e.target === $("drawer") || e.target.closest("a")) $("drawer").close(); };
+function select() {
+  const key = location.hash.slice(1);
+  op = ops.get(key) || ops.get("splice");
+  data = SK_DATA[op[0]];
+  points = Array.from({length: data.n ** 2}, (_, i) => i);
+  document.title = op[2] + " · Algebra in SK";
+  $("title").textContent = op[2];
+  $("description").textContent = op[3];
+  $("kind").textContent = binary() ? "Binary" : "Unary";
+  $("formula").textContent = op[4];
+  $("source").href = "https://github.com/tertiozhang/algebra-in-sk/blob/main/research/" + op[5] + ".py";
+  document.querySelectorAll(".operator").forEach(a => a.setAttribute("aria-current", a.hash === "#" + op[0]));
+  $("controls").innerHTML = Array.from({length:data.arity}, (_, side) =>
+    '<div class="choice ' + (data.n === 3 ? 'many' : '') + '"><span>' + (binary() ? ["Left", "Right"][side] : "Input") +
+    '</span><div class="picks">' + points.map(i => '<button class="pick" data-side="' + side + '" data-point="' + i +
+    '" title="' + nameOf(i) + '" aria-label="' + (binary() ? ["Left", "Right"][side] : "Input") + ' ' + label(i) + '">' + icon(i) + '</button>').join("") + '</div></div>').join("");
+  laws = evaluateLaws();
+  reset();
+  window.scrollTo(0, 0);
+}
+function reset() { inputs = op.slice(6); render(); }
+$("reset").onclick = reset;
+function node(i, caption, output = false) {
+  return '<div class="node' + (output ? ' output' : '') + '"><span class="label">' + caption +
+    '</span><div class="orbit">' + icon(i) + '</div><strong>' + nameOf(i) + '</strong></div>';
+}
+function render() {
+  const [a, b] = inputs;
+  const out = act(a, b);
+  $("diagram").className = binary() ? "" : "unary";
+  $("diagram").innerHTML = (binary() ?
+    node(a, 'Left <i>x</i>') + '<span class="sign">' + (op[0] === "splice" ? "⋆" : ",") + '</span>' + node(b, 'Right <i>y</i>') + arrow :
+    node(a, 'Input <i>x</i>') + '<span class="sign">' + op[1] + arrow + '</span>') + node(out, "Result", true);
+  document.querySelectorAll(".pick").forEach(b => b.setAttribute("aria-pressed", inputs[+b.dataset.side] === +b.dataset.point));
+  if (tab === "laws" && $("detail").dataset.display === op[0] + tab) return;
+  renderTab();
+}
+$("controls").onclick = e => {
+  const b = e.target.closest(".pick");
+  if (!b) return;
+  inputs[+b.dataset.side] = +b.dataset.point;
+  render();
+};
+function evaluateLaws() {
+  const f = act;
+  const spec = binary() ? [
+    ["Idempotence", "x ⋆ x = x", x => f(x,x) === x, "Combining a point with itself leaves it unchanged."],
+    ["Associativity", "(x ⋆ y) ⋆ z = x ⋆ (y ⋆ z)", (x,y,z) => f(f(x,y),z) === f(x,f(y,z)), "Both ways of grouping three inputs give the same point."],
+    ["First and last", "(x ⋆ y) ⋆ z = x ⋆ z", (x,y,z) => f(f(x,y),z) === f(x,z), "The middle point can be dropped."],
+    ["Selection", "x ⋆ y ∈ {x, y}", (x,y) => [x,y].includes(f(x,y)), "Every result is one of its two inputs."],
+    ["Commutativity", "x ⋆ y = y ⋆ x", (x,y) => f(x,y) === f(y,x), "Swapping the inputs preserves the result."]
+  ] : [
+    ["Idempotence", "f(f(x)) = f(x)", x => f(f(x)) === f(x), "One application has the same effect as two."],
+    ["Involution law", "f(f(x)) = x", x => f(f(x)) === x, "Applying the map twice restores the input."],
+    ["Reversibility", "f(x) = f(y) ⇒ x = y", (x,y) => x === y || f(x) !== f(y), "Distinct inputs have distinct outputs. On this finite set the map is invertible."],
+    ["Homomorphism", "f(x ⋆ y) = f(x) ⋆ f(y)", (x,y) => f(join(x,y)) === join(f(x),f(y)), "Splicing before or after this map gives the same result."],
+    ["Anti-homomorphism", "f(x ⋆ y) = f(y) ⋆ f(x)", (x,y) => f(join(x,y)) === join(f(y),f(x)), "This map swaps the two roles in a splice."]
+  ];
+  if (op[0] === "rotate") spec.unshift(["Period four", "f⁴(x) = x", x => f(f(f(f(x)))) === x, "Four quarter turns restore the original point."]);
+  return spec.map(([name, eq, test, meaning]) => {
+    let total = 0, failures = 0, witness;
+    function enumerate(args) {
+      if (args.length < test.length) { for (const p of points) enumerate([...args, p]); return; }
+      total++;
+      if (!test(...args)) { failures++; if (!witness) witness = args; }
+    }
+    enumerate([]);
+    return {name, eq, meaning, total, failures, witness};
+  });
+}
+function lawText(l) {
+  if (!l.failures) return l.meaning + " All " + l.total + " cases pass.";
+  const [x,y] = l.witness, f = act;
+  const args = l.witness.map((v,i) => "xyz"[i] + " = " + label(v)).join(", ");
+  let example;
+  if (binary()) {
+    example = "The result is " + label(f(x,y)) + (l.name === "Commutativity" ? ". Reversing the inputs gives " + label(f(y,x)) : "");
+  } else if (l.name === "Reversibility") example = "Both inputs map to " + label(f(x));
+  else if (l.name === "Idempotence" || l.name === "Involution law")
+    example = "One step gives " + label(f(x)) + " and two steps give " + label(f(f(x)));
+  else example = "The left side gives " + label(f(join(x,y))) + " and the right side gives " +
+    label(l.name === "Homomorphism" ? join(f(x),f(y)) : join(f(y),f(x)));
+  return l.failures + " of " + l.total + " cases fail. Try " + args + ". " + example + ".";
+}
+function lawsView() {
+  const note = binary() ? "Here ⋆ denotes the selected operation." : "Here f denotes this map and ⋆ denotes the color–shape splice.";
+  return '<p class="detailnote">Checked on all ' + points.length + ' points. ' + note + ' Expand a row for evidence.</p>' +
+    laws.map(l => '<details><summary><span class="lawname">' + l.name + '</span><span class="equation">' + l.eq +
+      '</span><span class="tag ' + (l.failures ? 'fail' : '') + '">' + (l.failures ? 'Fails' : 'Holds') +
+      '</span></summary><div class="explain">' + lawText(l) + '</div></details>').join("");
+}
+function tableView() {
+  if (!binary()) return '<p class="detailnote">Choose a mapping to inspect it above. This map has ' + new Set(data.action).size +
+    ' distinct outputs.</p><div class="mapping">' + points.map(x => '<button data-args="' + x + '" aria-label="' + label(x) +
+      ' becomes ' + label(act(x)) + '" aria-pressed="' + (inputs[0] === x) + '">' + icon(x) + arrow + icon(act(x)) + '</button>').join("") + '</div>';
+  const heading = x => '<th title="' + nameOf(x) + '" aria-label="' + label(x) + '">' + icon(x) + '</th>';
+  return '<p class="detailnote">Rows give the left input and columns give the right input. Choose any cell to try it.</p>' +
+    '<table aria-label="Operation table"><tbody><tr><th>x ⋆ y</th>' + points.map(heading).join("") + '</tr>' +
+    points.map(x => '<tr>' + heading(x) + points.map(y => '<td><button data-args="' + x + ',' + y + '" aria-label="' +
+      label(x) + ' and ' + label(y) + ' give ' + label(act(x,y)) + '" aria-pressed="' + (inputs[0] === x && inputs[1] === y) + '">' +
+      icon(act(x,y)) + '</button></td>').join("") + '</tr>').join("") + '</tbody></table>';
+}
+function skView() {
+  const legend = data.n === 3 ? "Colors are red, blue, gold. Shapes are circle, square, triangle. Both lists start at 0. The map u sends 0 to 1 and fixes 1 and 2." : "Red and blue have indices 0 and 1. Circle and square use the same indices.";
+  return '<p class="detailnote">' + legend + '</p><div class="skstats"><span>SK leaves <strong>' + data.leaves +
+    '</strong></span><span>Reduction steps <strong>' + data.steps[index(...inputs)] +
+    '</strong></span></div><pre>' + data.term + '</pre><p class="equation">' + inputs.map(pair).join(" , ") + ' → ' + pair(act(...inputs)) +
+    '</p><p class="detailnote">The experiment applies this term to encoded pairs in normal form. It rewrites the leftmost outermost matching expression first. Step counts are precomputed for the selected inputs.</p>' +
+    '<p class="detailnote">K x y → x<br>S f g x → f x (g x)</p>';
+}
+function renderTab() {
+  document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tab === tab));
+  $("detail").dataset.display = op[0] + tab;
+  $("detail").innerHTML = tab === "laws" ? lawsView() : tab === "table" ? tableView() : skView();
+}
+document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; renderTab(); });
+$("detail").onclick = e => {
+  const button = e.target.closest("[data-args]");
+  if (!button) return;
+  inputs = button.dataset.args.split(",").map(Number);
+  render();
+  $("detail").querySelector('[data-args="' + button.dataset.args + '"]').focus({preventScroll:true});
+  if ($("diagram").getBoundingClientRect().top < 0) document.querySelector(".lab").scrollIntoView({block:"start"});
+};
+window.addEventListener("hashchange", select);
+select();

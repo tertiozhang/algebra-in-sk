@@ -2,6 +2,10 @@
 
 [English](README.md) · [研究日志](研究日志.md) · [实验方法与原始数据](EXPERIMENTS.zh-CN.md)
 
+[打开英文交互图谱](https://tertiozhang.github.io/algebra-in-sk/) · [矩形带](https://tertiozhang.github.io/algebra-in-sk/#splice) · [半加器](https://tertiozhang.github.io/algebra-in-sk/#half)
+
+切换输入，查看运算表，展开规律查看反例，或阅读闭合 SK 项。网页数据由[生成程序](research/atlas.py)使用两个规约器逐步交叉核对。修改算子后运行 `python3 -B research/atlas.py --write` 更新数据。
+
 **两个程序都只会从输入中挑一个。把它们共同满足的等式全部留下，我们还能造出第三种行为吗？**
 
 ![红圆与蓝方拼出红方，颜色取自左边，形状取自右边。](docs/splice.svg)
@@ -74,7 +78,7 @@ python3 -B verify.py
 
 第一条命令会找到 K 和 S K，并打印规约过程。第二条同时寻找一种打包方式和两个解包算子。[求解器](research/synthesize.py)默认搜索至多三个叶子的函数体，每侧至多规约 64 步。找到公共规约结果可以作为证明，预算耗尽时结论仍然是未知。
 
-`verify.py` 依次运行 15 组 Python 实验，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 依次运行 16 组 Python 实验，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

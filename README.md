@@ -4,6 +4,10 @@
 
 [中文版](README.zh-CN.md) · [Research notebook / 研究日志](研究日志.md) · [Methods and data / 实验方法](EXPERIMENTS.zh-CN.md)
 
+[Explore the interactive operator atlas](https://tertiozhang.github.io/algebra-in-sk/) · [Rectangular band](https://tertiozhang.github.io/algebra-in-sk/#splice) · [Half adder](https://tertiozhang.github.io/algebra-in-sk/#half)
+
+Choose an input to see its result, inspect a finite counterexample or read the closed SK term. The [data generator](research/atlas.py) replays every input with two reducers. Regenerate the tables with `python3 -B research/atlas.py --write` after changing an operator.
+
 Take two tiny programs. One always returns its left input. The other always returns its right input. Write down **every equation** that holds for both. Must a program satisfying those equations always return one of its inputs?
 
 ![A red circle combined with a blue square produces a red square. The color comes from the left and the shape from the right.](docs/splice.svg)
@@ -70,7 +74,7 @@ python3 -B verify.py
 
 The first query returns `K` and `S K`. The second searches for a constructor and two projections together. A common reduct is evidence for an equation under arbitrary substitution. Exhausting the search budget leaves the question open. The [solver](research/synthesize.py) defaults to bodies with at most three leaves and 64 reduction steps per side.
 
-`verify.py` runs 15 Python experiments, including independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 16 Python experiments, including independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 
