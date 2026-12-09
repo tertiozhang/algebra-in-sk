@@ -89,3 +89,52 @@ for (const variant of orders.variants) {
   $("orders").append(button);
 }
 $("orders").firstElementChild.click();
+
+const {scan} = SK_DATA.right.cycle;
+$("scanTitle").textContent = "Show the program (" + scan.size + " SK leaves)";
+$("scanCode").textContent = scan.program;
+function choices(id, items, label, select) {
+  const box = $(id);
+  items.forEach((item, i) => {
+    const button = document.createElement("button");
+    button.textContent = label(item, i);
+    button.onclick = () => {
+      for (const other of box.children) other.setAttribute("aria-pressed", other === button);
+      select(item);
+    };
+    box.append(button);
+  });
+  box.firstElementChild.click();
+}
+
+for (let i = 0; i < scan.examples[0].word.length; i++) $("start").add(new Option(i, i));
+$("start").value = "1";
+function journey(example) {
+  const i = Number($("start").value);
+  const n = example.word.length;
+  const target = example.targets?.[i];
+  const distance = target === undefined ? n : (target - i + n) % n;
+  const path = Array.from({length: distance + 1}, (_, j) => (i + j) % n);
+  $("route").textContent = path.join(" → ");
+  if (target === undefined) {
+    $("outcome").textContent = "Same recursive call after one lap";
+    $("work").textContent = "Staged schedule · " + example.entry + " setup steps, then " +
+      format(example.lap) + " steps per lap";
+  } else {
+    $("outcome").textContent = "First mark at position " + target;
+    $("work").textContent = "Staged: " + format(example.staged[i]) +
+      " steps · Leftmost outermost: " + format(example.leftmost[i]) + " steps";
+  }
+}
+choices("patterns", scan.examples, e => e.word, e => {
+  $("start").onchange = () => journey(e);
+  journey(e);
+});
+
+const nameOf = i => "ABCD"[i];
+$("sideA").textContent = scan.pair.left.map(nameOf).join(", ");
+$("sideB").textContent = scan.pair.right.map(nameOf).join(", ");
+choices("answers", scan.pair.outputs, (_, i) => "f(0) = f(1) = " + i, ([a, b]) => {
+  $("conflict").innerHTML = "Input B must return <strong>" + nameOf(a) +
+    "</strong> in the first encoding and <strong>" + nameOf(b) + "</strong> in the second.";
+});

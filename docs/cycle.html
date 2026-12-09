@@ -6,9 +6,9 @@
   <title>One mark on a cycle · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=cycle1">
-  <link rel="stylesheet" href="cycle.css?v=order1">
-  <script defer src="actions.js?v=order1"></script>
-  <script defer src="cycle.js?v=order1"></script>
+  <link rel="stylesheet" href="cycle.css?v=scan1">
+  <script defer src="actions.js?v=scan1"></script>
+  <script defer src="cycle.js?v=scan1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -37,7 +37,7 @@
         <button data-word="00010111">de Bruijn cycle</button>
       </div>
     </section>
-    <p>Tap a number to toggle its mark. Mint means marked (1). Numbers are for you only. The program knows the pattern but receives an unknown state, without its position number.</p>
+    <p>Tap a number to toggle its mark. Mint means marked (1). Numbers are for you only. The program knows the pattern but receives an unknown state, without its position number. <a class="paper" href="#scan">Try a program that knows neither the pattern nor the cycle length.</a></p>
     <section id="detail">
       <h2>Which starting positions look the same?</h2>
       <label id="readControl">Consecutive reads <input type="range" min="0" max="7" value="3" id="reads"><output id="length" for="reads"></output></label>
@@ -68,6 +68,31 @@
         <p>Across the 240 patterns that allow a reset, the search covers 14,991,360 trees by solving 19,216 distinct subproblems. Each internal node tests a mark at offset 0 through 7 that splits the remaining starts. Each terminal node shifts the input directly to 0. The search minimizes total steps, then program size, for this encoding and tree compiler. Other SK programs may cost less.</p>
         <p>For 64 patterns, choosing the next offset based on earlier answers beats testing offsets in ascending order. For example, the total for <code>00000110</code> falls from 13,954 to 13,247 steps. <a class="paper" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/cycle_order.py">Inspect the search and its cost checks</a>.</p>
       </details>
+      <h2 id="scan">One program for every cycle length</h2>
+      <p>Stop at the first marked position, including the start. Otherwise take one step and ask the same question again. This fixed SK program takes only the starting state. Try these three test patterns.</p>
+      <section class="lab" aria-label="Search for a mark">
+        <div class="groupcontrols" id="patterns" role="group" aria-label="Test pattern"></div>
+        <label id="startLabel">Starting position <select id="start"></select></label>
+        <div id="journey" role="status">
+          <div id="route"></div>
+          <strong id="outcome"></strong>
+          <div id="work"></div>
+        </div>
+      </section>
+      <details><summary>Why can the same program take different numbers of steps?</summary>
+        <p>The staged schedule evaluates the next state completely before the recursive call. Leftmost outermost reduction can copy an unfinished computation and repeat its work. Both schedules use only S and K, without sharing. Starting at a mark, leftmost outermost reduction is cheaper here.</p>
+        <p>On an unmarked cycle the staged schedule returns to the exact same recursive call. The step count for one lap excludes the initial setup. This records a repeatable reduction path.</p>
+      </details>
+      <details><summary id="scanTitle">Show the SK program</summary><pre id="scanCode"></pre></details>
+      <h2 id="equation">Can an equation have answers that no uniform program can choose?</h2>
+      <p>Consider three states. States 0 and 1 point to each other. State 2 is marked and points to 0. Require f(2) = 2 and f(0) = f(1). All three choices below solve the equations.</p>
+      <p>Two valid encodings represent states 0, 1, 2 by <strong id="sideA"></strong> and <strong id="sideB"></strong>. The letters stand for distinct closed SK normal forms. The same input B means state 1 in the first encoding and state 0 in the second.</p>
+      <section class="lab" aria-label="Compare required outputs">
+        <div id="answers" class="groupcontrols" role="group" aria-label="Value of f on the two-cycle"></div>
+        <div id="conflict" role="status"></div>
+      </section>
+      <p>Each choice demands two different outputs on the identical input. A single SK program cannot satisfy both. On any finite transition graph, a solution that works across all valid encodings exists exactly when every cycle of length greater than one contains a mark. An unmarked self-loop can use its own state as the answer, even though the search above keeps going.</p>
+      <a class="paper" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/first_mark.py">Check the SK constructions and finite tests</a>
     </section>
     <footer><a href="groups.html#uniform">Recovery across encodings</a><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/marked_cycle.py">Experiment source</a></footer>
   </main>
