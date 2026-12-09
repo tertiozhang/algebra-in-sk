@@ -8,6 +8,12 @@
 
 Starting from the two basic combinators S and K, we aim to reconstruct mathematics through experiments, investigate how mathematical objects, operations and laws arise, find simpler and more unified ways to organize mathematical knowledge, and systematically explore structures that mathematics has yet to study in depth.
 
+## Start from scratch
+
+**[Mathematics from S and K · Book One](book/en/README.md)** · [中文版](book/zh/README.md)
+
+Bring a pencil, paper and two cards. [Start with Lesson 1](book/en/01-reading.md), build choices and pairs, write your first proof, meet a group by flipping a card, and read a sequence with no last entry. Seven lessons include 21 exercises with worked answers.
+
 ## Verified experiments
 
 [Explore the interactive operator atlas](https://tertiozhang.github.io/algebra-in-sk/) · [Rectangular band](https://tertiozhang.github.io/algebra-in-sk/#splice) · [Half adder](https://tertiozhang.github.io/algebra-in-sk/#half)
@@ -157,7 +163,7 @@ We distinguish a search over a finite space, an executable SK witness and a proo
 | Material | Terms |
 |---|---|
 | Project software, including the historical source, build scripts and code examples | [MIT](LICENSE). Retain the copyright and permission notices when redistributing copies or substantial portions. |
-| Original prose in the READMEs, experiment guide and research notebook, and original diagrams | [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Credit the creators, link to the license and indicate changes when sharing. |
+| Original prose in the READMEs, introductory textbook, experiment guide and research notebook, and original diagrams | [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Credit the creators, link to the license and indicate changes when sharing. |
 
 Suggested credit for the documentation: [Algebra in SK](https://github.com/tertiozhang/algebra-in-sk) by tertiozhang and contributors, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Preserve any specific credits. Third-party works retain their own terms. These notices impose no restrictions on mathematical facts or raw results outside copyright and related rights. No separate license is granted here for standalone datasets.
 

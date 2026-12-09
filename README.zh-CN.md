@@ -6,6 +6,12 @@
 
 从 S、K 两个基本组合子出发，实验性地重构数学，探索数学对象、运算与规律的产生机制，寻找更简单、更统一的数学知识组织方式，并系统地探索现有数学尚未充分涉足的结构。
 
+## 从零开始读
+
+**[《从 S 和 K 开始的数学》第一册](book/zh/README.md)** · [English edition](book/en/README.md)
+
+只要纸笔和两张卡片。从[第一课](book/zh/01-reading.md)开始，自己造出选择和拼接，给出第一个证明，用翻纸认识群，最后读出一列没有尽头的纸条。七课共 21 道练习，附解答。
+
 ## 已验证的实验
 
 [打开英文交互图谱](https://tertiozhang.github.io/algebra-in-sk/) · [矩形带](https://tertiozhang.github.io/algebra-in-sk/#splice) · [半加器](https://tertiozhang.github.io/algebra-in-sk/#half)
@@ -157,7 +163,7 @@ python3 -B verify.py
 | 内容 | 适用条款 |
 |---|---|
 | 项目软件，包括历史源码、构建脚本和文档中的代码示例 | [MIT](LICENSE)。分发副本或实质性部分时，保留版权与许可声明。 |
-| 中英文首页、实验指南、研究日志的原创文字和原创图解 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt)。分享时请署名、链接许可证并注明所做的修改。 |
+| 中英文首页、入门教材、实验指南、研究日志的原创文字和原创图解 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt)。分享时请署名、链接许可证并注明所做的修改。 |
 
 文档建议署名为「[Algebra in SK](https://github.com/tertiozhang/algebra-in-sk)，tertiozhang 与项目贡献者，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)」。请保留各自的具体署名。第三方作品仍适用原有条款。对不受版权及相关权利保护的数学事实和原始结果，上述声明不增加任何限制。独立数据集未另行授权。
 
