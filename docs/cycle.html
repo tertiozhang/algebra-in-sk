@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One mark on a cycle · Algebra in SK</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="atlas.css?v=cycle1">
+  <link rel="stylesheet" href="cycle.css?v=cycle1">
+  <script defer src="actions.js?v=cycle1"></script>
+  <script defer src="cycle.js?v=cycle1"></script>
+</head>
+<body>
+  <header><div class="bar">
+    <a class="brand" href="./#right"><img src="mark.svg" alt="" width="34" height="34">Algebra in SK</a>
+    <span class="brandnote">State observations</span>
+  </div></header>
+  <main class="experiment">
+    <a href="./#right">← Back to right projection</a>
+    <h1>One mark on a cycle</h1>
+    <p>A state can move one step clockwise. A reader reports only whether the current position is marked. How many functions on the eight positions can an SK program implement across all encodings that obey those rules?</p>
+    <section class="lab" aria-label="Explore the cycle">
+      <div class="stage">
+        <div id="ring" role="group" aria-label="Toggle marks by position">
+          <span id="word"></span>
+        </div>
+        <div id="status" role="status">
+          <span>Uniform unary functions</span><strong id="functions"></strong>
+          <span id="period"></span>
+          <span id="depth"></span>
+        </div>
+      </div>
+      <div class="groupcontrols" id="examples">
+        <button data-word="00000000">No marks</button>
+        <button data-word="01010101">Alternating</button>
+        <button data-word="10000000">One mark</button>
+        <button data-word="00010111">de Bruijn cycle</button>
+      </div>
+    </section>
+    <p>Tap a number to toggle its mark. Mint means marked (1). Numbers are for you only. The program knows the pattern but receives an unknown state, without its position number.</p>
+    <section id="detail">
+      <h2>Which starting positions look the same?</h2>
+      <label id="readControl">Consecutive reads <input type="range" min="0" max="7" value="3" id="reads"><output id="length" for="reads"></output></label>
+      <div id="classes" aria-live="polite"></div>
+      <p>Start at any position, read its mark, then advance and repeat. Matching strings leave the same uncertainty about where you started. The function count above allows as many reads as needed.</p>
+      <h2>Why the function count changes</h2>
+      <p>With no marks, every rotation preserves what the program can observe. Only the eight fixed rotations work across all encodings. A single mark identifies an origin. Once a program knows where it started, it can choose a different shift at every position.</p>
+      <details><summary>Why exactly 8 raised to the period?</summary>
+        <p>Let d be the smallest positive rotation that preserves every mark. Renaming the states by d leaves a valid encoding. Any uniform function must satisfy f(i + d) = f(i) + d modulo 8. This leaves one independent shift for each of d distinct views. Reading the cycle distinguishes those views, and each shift has eight choices.</p>
+        <p>The SK state terms use E x = x I for the next step and x y = y for direct application on states. The same fixed reader returns K or K I. Program outputs must reduce to the actual state in the chosen encoding.</p>
+      </details>
+      <h2>Same functions, different costs</h2>
+      <p>Both patterns below allow all 16,777,216 functions. Here one compiler builds a program that returns position 0 from every start. Steps are summed over eight inputs using leftmost outermost reduction without sharing.</p>
+      <table aria-label="Cost of returning to position zero">
+        <thead><tr><th scope="col">Pattern</th><th scope="col">Reads to identify</th><th scope="col">SK leaves</th><th scope="col">Total steps</th></tr></thead>
+        <tbody id="costs"></tbody>
+      </table>
+      <p>Try three reads with each pattern. The <a class="paper" href="https://dwc.knaw.nl/DL/publications/PU00018235.pdf">de Bruijn cycle</a> contains each possible three-symbol string once, including across the end of the pattern.</p>
+    </section>
+    <footer><a href="groups.html#uniform">Recovery across encodings</a><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/marked_cycle.py">Experiment source</a></footer>
+  </main>
+</body>
+</html>

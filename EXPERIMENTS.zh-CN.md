@@ -26,6 +26,8 @@
 
 [跨编码恢复](research/uniform_recovery.py) 让两套 SK 表示只在给定闭包内共用相同状态。固定公开读出器，用另一个选择器验证其余状态确实不同。两套规约器检查九个正规形和 81 个直接乘积。[英文演示](https://tertiozhang.github.io/algebra-in-sk/groups.html#uniform)给出六个状态的全部 64 种起始选择及其生成步骤。
 
+[标记环](research/marked_cycle.py)把公开编号换成“当前位置是否有标记”。对 1 至 4 个位置的每种标记和每个一元映射，比对保留标记的旋转与编译器的结果。两个规约器复核三位置单标记环的全部 27 个函数和八位置两种布局的归零程序。[英文演示](https://tertiozhang.github.io/algebra-in-sk/cycle.html)包含八位置全部 256 种标记，可改变连续读取次数，查看仍然无法区分的起点。
+
 单独的[五条规律兼容性实验](research/law_bundles.py)临时组合五种性质，独立于正方形对称群的复现。它直接计算任意非空有限矩形上 32 组要求各自的解数。实验在六个小网格上用全部映射独立对照，再用三个闭合 SK 程序覆盖四点正方形上的全部可行目标。[交互核对](https://tertiozhang.github.io/algebra-in-sk/compatibility.html)中可以逐条勾选要求。程序以 1、2、4、8、16 分别代表幂等、对合、可逆、同态、反同态，输出中 19 表示 1 + 2 + 16。空集也计为一组要求。
 
 [允许不可逆变换](research/folds.py) 后，四点上的合法变换扩展为 28 个。旋转、反射和一个擦除操作能生成全部变换。研究日志给出任意矩形网格上的分类证明。
@@ -175,6 +177,7 @@ python3 -B research/hidden_groups.py
 python3 -B research/color_capacity.py
 python3 -B research/recover_builder.py
 python3 -B research/uniform_recovery.py
+python3 -B research/marked_cycle.py
 python3 -B research/law_bundles.py
 python3 -B research/folds.py
 python3 -B research/merge_cost.py

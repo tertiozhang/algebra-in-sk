@@ -28,6 +28,7 @@ from hidden_groups import build as hidden_groups
 from color_capacity import build as color_capacity
 from recover_builder import build as recover_builder
 from uniform_recovery import build as uniform_recovery
+from marked_cycle import build as cycle_profiles, reset_cost
 
 
 OUT = Path(__file__).resolve().parents[1] / "docs" / "actions.js"
@@ -116,6 +117,8 @@ def build():
     data["splice"]["capacity"] = color_capacity()
     data["splice"]["recovery"] = recover_builder()
     data["splice"]["uniform"] = uniform_recovery()
+    data["right"]["cycle"] = dict(profiles=cycle_profiles(), costs=[
+        reset_cost(word) for word in ("10000000", "00010111")])
     for name in ("swap", "rotate"):
         action = tuple(data[name]["action"])
         if action not in allowed:
