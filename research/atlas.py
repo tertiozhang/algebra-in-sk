@@ -18,7 +18,7 @@ from internal_observation import demonstrate as guarded
 from coupled_holes import replay as replay_product
 from merge_cost import gates
 from square import compose, five_laws, rectangle, symmetries
-from law_bundles import profile
+from law_bundles import profile, signature
 
 
 OUT = Path(__file__).resolve().parents[1] / "docs" / "actions.js"
@@ -86,6 +86,14 @@ def build():
     }
     assert stricter["Idempotence"] == {identity}
     assert len(allowed) == 8 and len(direct) == len(reverse) == 4
+    # Check the actual two displayed SK actions as generators of the whole group.
+    r, s = (tuple(data[k]["action"]) for k in ("rotate", "swap"))
+    powers = [identity]
+    for _ in range(3):
+        powers.append(compose(r, powers[-1]))
+    assert compose(r, powers[-1]) == compose(s, s) == identity
+    assert compose(s, compose(r, s)) == powers[-1]
+    assert set(powers) | {compose(s, p) for p in powers} == allowed
     for name in ("swap", "rotate"):
         action = tuple(data[name]["action"])
         if action not in allowed:
@@ -95,6 +103,7 @@ def build():
         })
     data["swap"]["fiveLaws"] = five_laws()
     data["swap"]["bundles"] = profile(2, 2)
+    data["swap"]["bundles"]["reflection"] = signature(s, rectangle(2, 2))
     assert data["swap"]["bundles"]["counts"][-1] == data["swap"]["fiveLaws"]["matches"]
     models = []
     for order, f, g in examples():

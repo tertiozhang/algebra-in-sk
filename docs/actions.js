@@ -272,7 +272,8 @@ const SK_DATA = {
         15,
         22,
         25
-      ]
+      ],
+      "reflection": 22
     }
   },
   "rotate": {

@@ -8,7 +8,7 @@
 
 Choose an input to see its result, inspect a finite counterexample or read the closed SK term. The [data generator](research/atlas.py) replays every input with two reducers. Regenerate the tables with `python3 -B research/atlas.py --write` after changing an operator.
 
-**A candidate must satisfy every required law.** A single counterexample rejects it for that target. The Laws tab shows the requirements and any additional verified properties. The [Archive](https://tertiozhang.github.io/algebra-in-sk/#swap/archive) shows why none of the 256 maps on the four points satisfies all five proposed laws together.
+**Reproducing a known structure.** The [square symmetry search](https://tertiozhang.github.io/algebra-in-sk/#swap) recovered all eight maps. The displayed quarter turn and reflection generate the group D₄. Each result must meet every requirement of its own search. The Archive keeps counterexamples to additional properties separate.
 
 ## Objects and operations share one language
 
@@ -96,7 +96,7 @@ This change of domain matters. On arbitrary opaque inputs, a closed SK term redu
 | Question | Result to check | Program |
 |---|---|---|
 | Can we recover geometry from the operation table? | Allowing either input order leaves the eight symmetries of a square among 24 permutations. | [square.py](research/square.py) |
-| [Can every pair of laws work while a triple fails?](https://tertiozhang.github.io/algebra-in-sk/#swap/archive) | On the four-point splice, four triples are minimally inconsistent. Three SK programs cover all 23 feasible targets. | [law_bundles.py](research/law_bundles.py) |
+| [Can every pair of laws work while a triple fails?](https://tertiozhang.github.io/algebra-in-sk/compatibility.html) | On the four-point splice, four triples are minimally inconsistent. Three SK programs cover all 23 feasible targets. | [law_bundles.py](research/law_bundles.py) |
 | What changes if a transformation may lose information? | A rotation, a reflection and a reset generate all 28 allowed maps on four points. | [folds.py](research/folds.py) |
 | Does resetting a whole attribute still suffice with three colors? | Reset reaches 153 maps. Merging just two colors reaches all 1,449 when combined with the reversible generators. | [merge_cost.py](research/merge_cost.py) |
 | Can copying combine two independent inputs? | Copying expands the four-point set of maps from 28 to 36. Each output field still reads at most one input field. | [duplicate.py](research/duplicate.py) |

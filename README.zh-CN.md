@@ -6,7 +6,7 @@
 
 切换输入，查看运算表，或阅读闭合 SK 项。网页数据由[生成程序](research/atlas.py)使用两个规约器逐步交叉核对。修改算子后运行 `python3 -B research/atlas.py --write` 更新数据。
 
-**一组候选必须同时满足目标中的全部要求。** 任一反例足以淘汰这组候选。图谱的 Laws 页列出必需条件和额外验证成立的性质。[Archive 存档](https://tertiozhang.github.io/algebra-in-sk/#swap/archive)保留反例，并解释为什么四点拼接上的 256 种映射都无法同时满足提出的五条规律。
+**复现已有数学时，先写清要复现的结构和必需条件。** [正方形对称](https://tertiozhang.github.io/algebra-in-sk/#swap)的八个变换全部找到了。图谱中的四分之一转和反射一起生成整个 D₄。每组候选必须满足该目标的全部要求。额外性质的反例保存在 Archive。
 
 在 `F a b →* c` 中，F、a、b、c 都可以是由 S、K 和应用构成的项。同一项能扮演不同角色。K 可以表示布尔真，也能充当左投影。运算本身也可以成为输入或输出，如 `G F →* H`。只靠这种统一的表达形式和两条规约规则，能在 SK 内部复现和探索多少数学？这里讨论可表示的对象和可计算的运算。有限项无法逐个表示所有实数，也无法实现不可计算函数。
 
@@ -98,7 +98,7 @@ S f g x  → f x (g x)
 | 问题 | 可以复核的结果 | 实验 |
 |---|---|---|
 | 只看拼接表，能读出几何吗？ | 允许交换输入顺序，24 个排列中剩下正方形的 8 种对称。 | [square.py](research/square.py) |
-| [任意两条规律都有解，三条就一定有解吗？](https://tertiozhang.github.io/algebra-in-sk/#swap/archive) | 四点拼接有四组最小冲突，每组恰好三条。三个 SK 程序足以覆盖全部 23 组可满足的目标。 | [law_bundles.py](research/law_bundles.py) |
+| [任意两条规律都有解，三条就一定有解吗？](https://tertiozhang.github.io/algebra-in-sk/compatibility.html) | 四点拼接有四组最小冲突，每组恰好三条。三个 SK 程序足以覆盖全部 23 组可满足的目标。 | [law_bundles.py](research/law_bundles.py) |
 | 允许丢失信息会怎样？ | 旋转、反射、擦除能生成四点上的全部 28 种合法变换。 | [folds.py](research/folds.py) |
 | 加入第三种颜色呢？ | 同样配合可逆操作，完全擦除只生成 153 种变换，合并两色却能生成全部 1,449 种。 | [merge_cost.py](research/merge_cost.py) |
 | 复制能让一个输出同时读取两个输入吗？ | 四点上的变换从 28 种增至 36 种，每个输出属性仍至多依赖一个输入属性。 | [duplicate.py](research/duplicate.py) |

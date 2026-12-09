@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Law compatibility experiment · Algebra in SK</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="atlas.css?v=targets1">
+  <script defer src="actions.js?v=targets1"></script>
+  <script defer src="compatibility.js?v=targets1"></script>
+</head>
+<body>
+  <header><div class="bar">
+    <a class="brand" href="./#swap"><img src="mark.svg" alt="" width="34" height="34">Algebra in SK</a>
+    <span class="brandnote">Search experiments</span>
+  </div></header>
+  <main class="experiment">
+    <a href="./#swap">← Back to square symmetries</a>
+    <h1>Which laws can coexist?</h1>
+    <p>The original search recovered all eight symmetries of the square. This separate experiment combines five optional tests into new targets. Selecting a law here leaves the original search unchanged.</p>
+    <p>Consider all maps f on four points. The splice x ⋆ y takes the color of x and the shape of y. Count a map only if it satisfies every selected law on every input.</p>
+    <fieldset class="bundles">
+      <legend>Required laws for this experiment</legend>
+      <div id="options"></div>
+      <div id="bundleResult" role="status"></div>
+    </fieldset>
+    <section id="detail">
+      <h2>Why all five together are impossible</h2>
+      <p>Idempotence and involution force f(x) = f(f(x)) = x. For the identity to reverse the splice, the splice would have to commute. The order of these two points gives a counterexample.</p>
+      <div class="explain" id="witness"></div>
+      <p>Each pair of laws has a solution. Each minimal conflict listed above is a triple that becomes feasible when any one of its own laws is removed.</p>
+    </section>
+    <footer><a href="./#swap/archive">Reflection archive</a><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/law_bundles.py">Experiment source</a></footer>
+  </main>
+</body>
+</html>

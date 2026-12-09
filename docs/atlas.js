@@ -239,45 +239,16 @@ function lawRows(rows) {
       '</span><span class="tag ' + (l.failures ? 'fail' : '') + '">' + (l.failures ? 'Does not hold' : 'Holds') +
       '</span></summary><div class="explain">' + lawText(l) + '</div></details>').join("");
 }
-function bundleResult(mask) {
-  const {names, counts, conflicts} = data.bundles;
-  const count = counts[mask];
-  const rejected = conflicts.filter(c => (mask & c) === c);
-  const phrase = c => names.filter((_, i) => c & (1 << i)).join(" + ");
-  const heading = '<strong>' + count + ' of ' + counts[0] + ' maps ' +
-    (count === 1 ? 'qualifies.' : 'qualify.') + '</strong> ';
-  if (rejected.length) {
-    return heading + (rejected.length === 1 ? 'One minimal conflict' : rejected.length + ' minimal conflicts') +
-      '<ul>' + rejected.map(c => '<li>' + phrase(c) + '</li>').join('') + '</ul>';
-  }
-  const fails = names.some((name, i) => (mask & (1 << i)) && laws.find(l => l.name === name).failures);
-  return heading + (fails ? 'Reflection is excluded.' : 'Reflection is among them.');
-}
-function bundleView() {
-  const {names, counts} = data.bundles;
-  return '<fieldset class="bundles"><legend>Compare a separate target</legend>' +
-    '<p class="detailnote">Select the required laws. Every pair is possible, but some triples are impossible. ' +
-    'Each conflict below disappears if you remove any one of its three laws.</p>' +
-    '<div>' + names.map((name, i) => '<label><input type="checkbox" value="' + (1 << i) +
-      '" checked> ' + name + '</label>').join('') + '</div>' +
-    '<div id="bundleResult" role="status">' + bundleResult(counts.length - 1) + '</div></fieldset>';
-}
 function archiveView() {
   const failed = laws.filter(l => l.failures);
   if (!failed.length) return '<h2>Archive</h2><p>No rejected checks for this operator.</p>';
-  let note = '<h2>Rejected candidates</h2><p class="detailnote">Each counterexample rules out this operator for any target requiring that law.</p>';
-  if (data.fiveLaws) {
-    const {tested, matches, witness: [x,y,u,v]} = data.fiveLaws;
-    note = '<h2>All five laws together <span class="tag fail">No solution</span></h2>' +
-      '<p class="detailnote">Reflection is rejected for this target. We required idempotence, involution, reversibility, homomorphism and anti-homomorphism together. ' +
-      matches + ' of ' + tested + ' maps qualify.</p>' +
-      '<p class="detailnote">Idempotence and involution force f(x) = x. The identity could reverse the splice only if the splice were commutative. Splicing ' +
-      label(x) + ' with ' + label(y) + ' gives ' + label(u) + '. Reversing the order gives ' + label(v) + '.</p>' +
-      bundleView() + '<h2>Counterexamples for reflection</h2>';
-  }
+  const rejected = failed.some(l => l.required);
+  let note = rejected ? '<h2>Rejected candidate</h2>' :
+    '<h2>Counterexamples to extra properties</h2><p class="detailnote">All original requirements passed. Each example below rules out an extra property for this operator.</p>';
   if (op[0] === "carrier") note = '<h2>Associativity on the union <span class="tag fail">Rejected</span></h2>' +
     '<p class="detailnote">Both subsets are associative separately. A single mixed triple rejects this candidate on all three elements.</p>';
-  return note + lawRows(failed) + (op[0] === "carrier" ? '<a class="compare" href="#zero">See the corrected operation →</a>' : '');
+  const experiment = data.fiveLaws ? '<a class="compare" href="compatibility.html">Separate experiment · Which laws can coexist? →</a>' : '';
+  return note + lawRows(failed) + experiment + (op[0] === "carrier" ? '<a class="compare" href="#zero">See the corrected operation →</a>' : '');
 }
 function lawsView() {
   const required = laws.filter(l => l.required);
@@ -286,7 +257,10 @@ function lawsView() {
   let title = "Required checks", note = "The SK program must match its definition on every input.", links = "";
   if (data.symmetry) {
     title = "Square symmetry";
-    note = "The search accepts reversible maps that preserve the splice in either order. The definition specifies which symmetry is shown.";
+    note = "The search recovered all " + data.symmetry.total + " symmetries of the square. Each map is reversible and preserves the splice in either order. The definition checks the specific SK program shown here.";
+    links = '<h2>Symmetry group of the square (D₄)</h2><p class="detailnote">The ' +
+      '<a href="#rotate"><u>quarter turn ρ</u></a> and <a href="#swap"><u>reflection σ</u></a> generate all eight maps. ' +
+      'On all four points, ρ⁴ = σ² = id and σρσ = ρ⁻¹.</p>';
   } else if (op[0] === "partial") {
     title = "Reading the inner program";
     note = "Here ⋆ combines the values carried by two programs. Set both inputs to the same value to see a program read itself.";
@@ -309,7 +283,7 @@ function lawsView() {
   return '<h2>' + title + ' <span class="tag">' + required.length + ' of ' + required.length + ' hold</span></h2>' +
     '<p class="detailnote">' + note + '</p>' + lawRows(required) +
     (extra.length ? '<h2>Other verified properties</h2>' + lawRows(extra) : '') +
-    (data.fiveLaws ? '<a class="compare" href="#swap/archive">Five simultaneous laws · no solution. See proof →</a><br>' : '') + links;
+    links;
 }
 function tableView() {
   if (!binary()) return '<p class="detailnote">Choose a mapping to inspect it above. This map has ' + new Set(data.action).size +
@@ -379,12 +353,6 @@ document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
   history.replaceState(null, "", "#" + op[0] + (tab === "archive" ? "/archive" : ""));
   renderTab();
 });
-$("detail").onchange = e => {
-  const box = e.target.closest(".bundles");
-  if (!box) return;
-  const mask = [...box.querySelectorAll("input:checked")].reduce((m, input) => m | Number(input.value), 0);
-  $("bundleResult").innerHTML = bundleResult(mask);
-};
 $("detail").onclick = e => {
   const button = e.target.closest("[data-args]");
   if (!button) return;
