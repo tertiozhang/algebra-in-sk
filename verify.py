@@ -1,0 +1,27 @@
+"""Run independent, assertion-enabled experiments from any working directory."""
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+
+ROOT = Path(__file__).resolve().parent
+EXPERIMENTS = (
+    "first_last", "square", "folds", "merge_cost", "duplicate",
+    "semigroups", "laws", "check_synthesis", "paradox", "clock_bit",
+    "adic_clock", "reuse/check", "transfer/verify",
+)
+
+
+def main():
+    env = os.environ.copy()
+    env.pop("PYTHONOPTIMIZE", None)
+    for name in EXPERIMENTS:
+        path = ROOT / "research" / (name + ".py")
+        print(f"\n--- {name} ---", flush=True)
+        subprocess.run([sys.executable, "-B", str(path)], cwd=ROOT, env=env, check=True)
+    print(f"\nPassed {len(EXPERIMENTS)} experiments.")
+
+
+if __name__ == "__main__":
+    main()

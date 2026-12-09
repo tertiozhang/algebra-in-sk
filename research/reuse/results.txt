@@ -1,0 +1,236 @@
+hit base 3 2 21 K K
+hit base 5 4 41 (SK) (SK)
+hit base 15 14 96 (K(KK)) (K(KK))
+hit base 1 16 145 ((SS)K) ((SS)K)
+hit base 0 44 403 (K(K(SK))) (K(K(SK)))
+hit base 13 270 2390 ((SS)(K(KK))) ((SS)(K(KK)))
+hit base 4 393 3732 ((S(S(SK)))S) ((S(S(SK)))S)
+budget base 1000 10479 1 811
+hit base 7 2030 21424 ((S(S(SK)))(KK)) ((S(S(SK)))(KK))
+budget base 10000 108571 12 8212
+hit base 10 48885 565190 (K((S((SS)(K(KK))))S)) (K((S((SS)(K(KK))))S))
+budget base 100000 1277873 268 78453
+hit base 11 648182 8718276 ((S(K(S((SS)(K(KK))))))K) ((S(K(S((SS)(K(KK))))))K)
+hit base 2 648428 8722476 ((S(K(S((S(S(SK)))S))))K) ((S(K(S((S(S(SK)))S))))K)
+budget base 862118 12530803 4317 662196
+hit (S(SS)) 3 2 21 K K
+hit (S(SS)) 5 5 46 (SK) (SK)
+hit (S(SS)) 15 26 201 (K(KK)) (K(KK))
+hit (S(SS)) 1 41 509 ((SS)K) ((SS)K)
+hit (S(SS)) 0 131 1894 (K(K(SK))) (K(K(SK)))
+hit (S(SS)) 4 185 2675 (M(K(SK))) ((S(SS))(K(SK)))
+hit (S(SS)) 7 284 4455 ((MS)(SK)) (((S(SS))S)(SK))
+budget (S(SS)) 1000 19025 105 802
+hit (S(SS)) 13 1700 37718 ((SS)(K(KK))) ((SS)(K(KK)))
+budget (S(SS)) 10000 231393 1610 7537
+hit (S(SS)) 10 79298 2194669 (K((S(MS))(K(KK)))) (K((S((S(SS))S))(K(KK))))
+budget (S(SS)) 100000 2823791 22103 69363
+hit (S(SS)) 11 324107 10792537 (S(S(S(M(M(K(KK))))))) (S(S(S((S(SS))((S(SS))(K(KK)))))))
+budget (S(SS)) 862118 26667407 230013 563593
+hit (S(SK)) 3 2 21 K K
+hit (S(SK)) 5 5 46 (SK) (SK)
+hit (S(SK)) 15 26 244 (K(KK)) (K(KK))
+hit (S(SK)) 1 41 508 ((SS)K) ((SS)K)
+hit (S(SK)) 4 46 558 ((SM)S) ((S(S(SK)))S)
+hit (S(SK)) 7 48 612 ((SM)M) ((S(S(SK)))(S(SK)))
+hit (S(SK)) 0 131 1581 (K(K(SK))) (K(K(SK)))
+budget (S(SK)) 1000 13717 0 806
+hit (S(SK)) 13 1700 27030 ((SS)(K(KK))) ((SS)(K(KK)))
+budget (S(SK)) 10000 155860 1 8020
+hit (S(SK)) 10 82178 1420961 (K((S((SM)S))(KK))) (K((S((S(S(SK)))S))(KK)))
+budget (S(SK)) 100000 1744070 65 80659
+hit (S(SK)) 2 232637 4787814 ((S(K(S((SM)S))))K) ((S(K(S((S(S(SK)))S))))K)
+hit (S(SK)) 11 324512 7203815 (S(S(S((SM)(K(KK)))))) (S(S(S((S(S(SK)))(K(KK))))))
+budget (S(SK)) 862118 16386055 1425 698079
+hit (S(KS)) 3 2 21 K K
+hit (S(KS)) 5 5 46 (SK) (SK)
+hit (S(KS)) 15 26 203 (K(KK)) (K(KK))
+hit (S(KS)) 1 41 355 ((SS)K) ((SS)K)
+hit (S(KS)) 0 131 1174 (K(K(SK))) (K(K(SK)))
+budget (S(KS)) 1000 10127 0 922
+hit (S(KS)) 7 1298 12715 (M(S(K(MK)))) ((S(KS))(S(K((S(KS))K))))
+hit (S(KS)) 4 1537 15827 (M((S(KK))S)) ((S(KS))((S(KK))S))
+hit (S(KS)) 13 1700 18207 ((SS)(K(KK))) ((SS)(K(KK)))
+budget (S(KS)) 10000 111985 8 9264
+budget (S(KS)) 100000 1263218 298 92874
+hit (S(KS)) 10 812374 11447145 (K((S((SS)(K(KK))))S)) (K((S((SS)(K(KK))))S))
+budget (S(KS)) 862118 12071876 5737 801344
+hit (S(KK)) 3 2 21 K K
+hit (S(KK)) 5 5 55 (SK) (SK)
+hit (S(KK)) 15 26 202 (K(KK)) (K(KK))
+hit (S(KK)) 1 41 338 ((SS)K) ((SS)K)
+hit (S(KK)) 0 131 1241 (K(K(SK))) (K(K(SK)))
+hit (S(KK)) 13 507 5366 (S(S((SM)M))) (S(S((S(S(KK)))(S(KK)))))
+budget (S(KK)) 1000 10509 0 884
+hit (S(KK)) 4 2206 22752 ((S(KS))(MS)) ((S(KS))((S(KK))S))
+budget (S(KK)) 10000 109306 1 8955
+hit (S(KK)) 7 20654 237122 ((S(S(SK)))(KK)) ((S(S(SK)))(KK))
+budget (S(KK)) 100000 1197602 24 89545
+hit (S(KK)) 12 157941 1917227 ((S(SM))((SS)(KM))) ((S(S(S(KK))))((SS)(K(S(KK)))))
+hit (S(KK)) 10 446625 5942965 (S((S(SM))((SS)(KM)))) (S((S(S(S(KK))))((SS)(K(S(KK))))))
+budget (S(KK)) 862118 11029483 374 775582
+hit (K(SS)) 3 2 21 K K
+hit (K(SS)) 5 5 44 (SK) (SK)
+hit (K(SS)) 15 26 158 (K(KK)) (K(KK))
+hit (K(SS)) 1 41 285 ((SS)K) ((SS)K)
+hit (K(SS)) 0 131 1150 (K(K(SK))) (K(K(SK)))
+budget (K(SS)) 1000 8574 0 916
+hit (K(SS)) 13 1700 13696 ((SS)(K(KK))) ((SS)(K(KK)))
+hit (K(SS)) 4 2662 26325 ((S(S(SK)))S) ((S(S(SK)))S)
+budget (K(SS)) 10000 97755 4 9118
+hit (K(SS)) 7 20654 214854 ((S(S(SK)))(KK)) ((S(S(SK)))(KK))
+budget (K(SS)) 100000 1051920 214 92033
+hit (K(SS)) 10 812374 9653793 (K((S((SS)(K(KK))))S)) (K((S((SS)(K(KK))))S))
+budget (K(SS)) 862118 10200335 4471 790592
+hit (K(SK)) 3 2 21 K K
+hit (K(SK)) 5 5 44 (SK) (SK)
+hit (K(SK)) 0 9 70 (KM) (K(K(SK)))
+hit (K(SK)) 15 26 236 (K(KK)) (K(KK))
+hit (K(SK)) 1 41 462 ((SS)K) ((SS)K)
+hit (K(SK)) 4 312 3592 ((S(SS))M) ((S(SS))(K(SK)))
+budget (K(SK)) 1000 10410 0 733
+hit (K(SK)) 13 1700 21319 ((SS)(K(KK))) ((SS)(K(KK)))
+hit (K(SK)) 7 2747 34155 ((S((SS)M))K) ((S((SS)(K(SK))))K)
+budget (K(SK)) 10000 115056 1 7083
+budget (K(SK)) 100000 1266488 12 67327
+hit (K(SK)) 10 780281 9738394 (K((S((S(SS))M))(KK))) (K((S((S(SS))(K(SK))))(KK)))
+budget (K(SK)) 862118 11071798 152 612348
+hit (K(KS)) 3 2 21 K K
+hit (K(KS)) 5 5 43 (SK) (SK)
+hit (K(KS)) 15 26 149 (K(KK)) (K(KK))
+hit (K(KS)) 1 41 256 ((SS)K) ((SS)K)
+hit (K(KS)) 0 131 1003 (K(K(SK))) (K(K(SK)))
+budget (K(KS)) 1000 7855 0 935
+hit (K(KS)) 13 1700 11664 ((SS)(K(KK))) ((SS)(K(KK)))
+hit (K(KS)) 4 2662 22103 ((S(S(SK)))S) ((S(S(SK)))S)
+budget (K(KS)) 10000 81745 1 9331
+hit (K(KS)) 7 20654 179228 ((S(S(SK)))(KK)) ((S(S(SK)))(KK))
+budget (K(KS)) 100000 843774 12 94011
+hit (K(KS)) 10 812374 7397495 (K((S((SS)(K(KK))))S)) (K((S((SS)(K(KK))))S))
+budget (K(KS)) 862118 7774375 215 810639
+hit (K(KK)) 3 2 21 K K
+hit (K(KK)) 15 3 33 M (K(KK))
+hit (K(KK)) 5 5 53 (SK) (SK)
+hit (K(KK)) 1 41 343 ((SS)K) ((SS)K)
+hit (K(KK)) 13 42 366 ((SS)M) ((SS)(K(KK)))
+hit (K(KK)) 0 131 1556 (K(K(SK))) (K(K(SK)))
+budget (K(KK)) 1000 11988 0 682
+hit (K(KK)) 4 2662 28940 ((S(S(SK)))S) ((S(S(SK)))S)
+hit (K(KK)) 10 9550 122081 (K((S((SS)M))S)) (K((S((SS)(K(KK))))S))
+budget (K(KK)) 10000 126388 1 6524
+hit (K(KK)) 7 19292 213438 (((SS)M)(S(SK))) (((SS)(K(KK)))(S(SK)))
+budget (K(KK)) 100000 1258944 12 67803
+hit (K(KK)) 11 232625 2873482 ((S(K(S((SS)M))))K) ((S(K(S((SS)(K(KK))))))K)
+budget (K(KK)) 862118 11802271 152 567233
+hit ((SS)S) 3 2 21 K K
+hit ((SS)S) 5 3 47 M ((SS)S)
+hit ((SS)S) 15 26 232 (K(KK)) (K(KK))
+hit ((SS)S) 1 41 567 ((SS)K) ((SS)K)
+hit ((SS)S) 0 131 2407 (K(K(SK))) (K(K(SK)))
+hit ((SS)S) 4 331 6778 ((S(MK))S) ((S(((SS)S)K))S)
+budget ((SS)S) 1000 19995 125 765
+hit ((SS)S) 13 1700 41156 ((SS)(K(KK))) ((SS)(K(KK)))
+hit ((SS)S) 7 2195 55723 ((S(SM))(KK)) ((S(S((SS)S)))(KK))
+budget ((SS)S) 10000 258080 1882 6770
+hit ((SS)S) 10 84743 2455824 (K(((M(MK))S)(KK))) (K(((((SS)S)(((SS)S)K))S)(KK)))
+budget ((SS)S) 100000 2969712 25054 64406
+hit ((SS)S) 12 157994 5116552 ((S(SM))((MS)(KK))) ((S(S((SS)S)))((((SS)S)S)(KK)))
+hit ((SS)S) 2 233492 7817207 ((S(K((M(MK))S)))K) ((S(K((((SS)S)(((SS)S)K))S)))K)
+hit ((SS)S) 11 468881 16170780 (S((S(M(MK)))(K(KK)))) (S((S(((SS)S)(((SS)S)K)))(K(KK))))
+budget ((SS)S) 862118 28030990 249642 521055
+hit ((SS)K) 3 2 21 K K
+hit ((SS)K) 1 3 44 M ((SS)K)
+hit ((SS)K) 5 5 64 (SK) (SK)
+hit ((SS)K) 15 26 209 (K(KK)) (K(KK))
+hit ((SS)K) 0 131 1789 (K(K(SK))) (K(K(SK)))
+hit ((SS)K) 4 290 4679 ((MS)(MK)) ((((SS)K)S)(((SS)K)K))
+budget ((SS)K) 1000 16412 58 815
+hit ((SS)K) 13 1700 33524 ((SS)(K(KK))) ((SS)(K(KK)))
+hit ((SS)K) 7 2195 44207 ((S(SM))(KK)) ((S(S((SS)K)))(KK))
+budget ((SS)K) 10000 207113 1023 7653
+budget ((SS)K) 100000 2485881 14803 73286
+hit ((SS)K) 11 327914 9811564 (S(S(K((SM)(K(KK)))))) (S(S(K((S((SS)K))(K(KK))))))
+hit ((SS)K) 10 725354 19907469 (K((MS)((SS)(K(KK))))) (K((((SS)K)S)((SS)(K(KK)))))
+budget ((SS)K) 862118 23546141 148800 612226
+hit ((SK)S) 3 2 21 K K
+hit ((SK)S) 5 5 45 (SK) (SK)
+hit ((SK)S) 15 26 219 (K(KK)) (K(KK))
+hit ((SK)S) 1 41 438 ((SS)K) ((SS)K)
+hit ((SK)S) 4 46 483 ((SM)S) ((S((SK)S))S)
+hit ((SK)S) 7 48 528 ((SM)M) ((S((SK)S))((SK)S))
+hit ((SK)S) 0 131 1384 (K(K(SK))) (K(K(SK)))
+budget ((SK)S) 1000 11967 0 799
+hit ((SK)S) 13 1700 22836 ((SS)(K(KK))) ((SS)(K(KK)))
+budget ((SK)S) 10000 134337 1 7952
+hit ((SK)S) 10 82178 1218418 (K((S((SM)S))(KK))) (K((S((S((SK)S))S))(KK)))
+budget ((SK)S) 100000 1490647 65 80004
+hit ((SK)S) 2 232637 4032178 ((S(K(S((SM)S))))K) ((S(K(S((S((SK)S))S))))K)
+hit ((SK)S) 11 324512 6058720 (S(S(S((SM)(K(KK)))))) (S(S(S((S((SK)S))(K(KK))))))
+budget ((SK)S) 862118 13983353 1416 692423
+hit ((SK)K) 3 2 21 K K
+hit ((SK)K) 5 5 45 (SK) (SK)
+hit ((SK)K) 15 26 219 (K(KK)) (K(KK))
+hit ((SK)K) 1 41 438 ((SS)K) ((SS)K)
+hit ((SK)K) 4 46 483 ((SM)S) ((S((SK)K))S)
+hit ((SK)K) 7 48 528 ((SM)M) ((S((SK)K))((SK)K))
+hit ((SK)K) 0 131 1384 (K(K(SK))) (K(K(SK)))
+budget ((SK)K) 1000 11967 0 799
+hit ((SK)K) 13 1700 22836 ((SS)(K(KK))) ((SS)(K(KK)))
+budget ((SK)K) 10000 134337 1 7952
+hit ((SK)K) 10 82178 1218418 (K((S((SM)S))(KK))) (K((S((S((SK)K))S))(KK)))
+budget ((SK)K) 100000 1490647 65 80004
+hit ((SK)K) 2 232637 4032178 ((S(K(S((SM)S))))K) ((S(K(S((S((SK)K))S))))K)
+hit ((SK)K) 11 324512 6058720 (S(S(S((SM)(K(KK)))))) (S(S(S((S((SK)K))(K(KK))))))
+budget ((SK)K) 862118 13983353 1416 692423
+hit ((KS)S) 3 2 21 K K
+hit ((KS)S) 5 5 55 (SK) (SK)
+hit ((KS)S) 15 26 190 (K(KK)) (K(KK))
+hit ((KS)S) 1 41 326 ((SS)K) ((SS)K)
+hit ((KS)S) 0 131 1381 (K(K(SK))) (K(K(SK)))
+budget ((KS)S) 1000 10192 0 893
+hit ((KS)S) 13 1700 17572 ((SS)(K(KK))) ((SS)(K(KK)))
+hit ((KS)S) 4 2662 31741 ((S(S(SK)))S) ((S(S(SK)))S)
+budget ((KS)S) 10000 123540 32 8653
+hit ((KS)S) 7 20654 275048 ((S(S(SK)))(KK)) ((S(S(SK)))(KK))
+budget ((KS)S) 100000 1361369 928 87926
+hit ((KS)S) 10 812374 12674763 (K((S((SS)(K(KK))))S)) (K((S((SS)(K(KK))))S))
+budget ((KS)S) 862118 13390698 14009 749570
+hit ((KS)K) 3 2 21 K K
+hit ((KS)K) 5 5 55 (SK) (SK)
+hit ((KS)K) 15 26 190 (K(KK)) (K(KK))
+hit ((KS)K) 1 41 326 ((SS)K) ((SS)K)
+hit ((KS)K) 0 131 1381 (K(K(SK))) (K(K(SK)))
+budget ((KS)K) 1000 10192 0 893
+hit ((KS)K) 13 1700 17572 ((SS)(K(KK))) ((SS)(K(KK)))
+hit ((KS)K) 4 2662 31741 ((S(S(SK)))S) ((S(S(SK)))S)
+budget ((KS)K) 10000 123540 32 8653
+hit ((KS)K) 7 20654 275048 ((S(S(SK)))(KK)) ((S(S(SK)))(KK))
+budget ((KS)K) 100000 1361369 928 87926
+hit ((KS)K) 10 812374 12674763 (K((S((SS)(K(KK))))S)) (K((S((SS)(K(KK))))S))
+budget ((KS)K) 862118 13390698 14009 749570
+hit ((KK)S) 3 2 21 K K
+hit ((KK)S) 5 5 55 (SK) (SK)
+hit ((KK)S) 15 26 213 (K(KK)) (K(KK))
+hit ((KK)S) 1 41 417 ((SS)K) ((SS)K)
+hit ((KK)S) 0 131 1564 (K(K(SK))) (K(K(SK)))
+budget ((KK)S) 1000 11522 0 767
+hit ((KK)S) 13 1700 19103 ((SS)(K(KK))) ((SS)(K(KK)))
+hit ((KK)S) 4 2662 31666 ((S(S(SK)))S) ((S(S(SK)))S)
+budget ((KK)S) 10000 127668 1 7265
+hit ((KK)S) 7 20654 268824 ((S(S(SK)))(KK)) ((S(S(SK)))(KK))
+budget ((KK)S) 100000 1330392 12 75098
+hit ((KK)S) 10 812374 11666575 (K((S((SS)(K(KK))))S)) (K((S((SS)(K(KK))))S))
+budget ((KK)S) 862118 12335867 228 643269
+hit ((KK)K) 3 2 21 K K
+hit ((KK)K) 5 5 55 (SK) (SK)
+hit ((KK)K) 15 26 213 (K(KK)) (K(KK))
+hit ((KK)K) 1 41 417 ((SS)K) ((SS)K)
+hit ((KK)K) 0 131 1564 (K(K(SK))) (K(K(SK)))
+budget ((KK)K) 1000 11522 0 767
+hit ((KK)K) 13 1700 19103 ((SS)(K(KK))) ((SS)(K(KK)))
+hit ((KK)K) 4 2662 31666 ((S(S(SK)))S) ((S(S(SK)))S)
+budget ((KK)K) 10000 127668 1 7265
+hit ((KK)K) 7 20654 268824 ((S(S(SK)))(KK)) ((S(S(SK)))(KK))
+budget ((KK)K) 100000 1330392 12 75098
+hit ((KK)K) 10 812374 11666575 (K((S((SS)(K(KK))))S)) (K((S((SS)(K(KK))))S))
+budget ((KK)K) 862118 12335867 228 643269

@@ -1,0 +1,13 @@
+.DS_Store
+.idea/
+.vscode/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.o
+*.dSYM/
+/build/
+/cycles.txt
+*.result

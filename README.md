@@ -1,0 +1,75 @@
+# Algebra in SK
+
+**What can two programs have in common that neither program can do on its own?**
+
+[中文版](README.zh-CN.md) · [Research notebook / 研究日志](研究日志.md) · [Methods and data / 实验方法](EXPERIMENTS.zh-CN.md)
+
+Take two tiny programs. One always returns its left input. The other always returns its right input. Write down **every equation** that holds for both. Must a program satisfying those equations always return one of its inputs?
+
+![A red circle combined with a blue square produces a red square. The color comes from the left and the shape from the right.](docs/splice.svg)
+
+No. The red square is a third object. The operation that takes the left color and the right shape satisfies every shared equation. The missing word was **or**. “The result equals the left input **or** the right input” expresses a choice that those equations cannot capture.
+
+This repository explores how mathematics grows by abstracting from examples. We start with executable programs, extract laws, search for other structures obeying those laws, then build programs for the new structures. The first goal is to reconstruct known mathematics deliberately. The [notebook](研究日志.md) records what we knew going in, what the search found, proofs, failed attempts and open questions.
+
+## Try the first experiment
+
+Use Python 3.11 or newer and the standard library. No installation or network access is needed after cloning. Leave Python assertions enabled.
+
+```sh
+git clone https://github.com/tertiozhang/algebra-in-sk.git
+cd algebra-in-sk
+python3 -B research/first_last.py
+```
+
+Look for `66 9 210` on the first line. The program builds 66 expressions with up to three variable occurrences. It groups them into nine classes by the two programs' outputs, giving 210 pairs of expressions that agree. It selects three rules and searches operation tables on one to four elements.
+
+| Rule | What disappears |
+|---|---|
+| x ⋆ x = x | A repeated input |
+| (x ⋆ y) ⋆ z = x ⋆ z | The middle input, left grouping |
+| x ⋆ (y ⋆ z) = x ⋆ z | The middle input, right grouping |
+
+Why does a finite experiment say anything about **all** equations? The two programs read the first and last variables of any expression. Repeatedly applying the last two rules leaves just those endpoints. The first rule handles matching endpoints. This argument covers arbitrary lengths, independently of the search bound.
+
+Four is the smallest size where both inputs can contribute. The structure is called a **rectangular band**. Every element has a row and a column, and `(a,b) ⋆ (c,d) = (a,d)`. The [full argument](研究日志.md) explains how to recover those coordinates from the table alone.
+
+## What is SK?
+
+An SK program is a tree built from two symbols and function application. Application groups to the left. Evaluation repeatedly replaces a matching subtree using one of two rules.
+
+```text
+K x y    → x
+S f g x  → f x (g x)
+```
+
+Our starting programs are `K` and `S K`. For instance, `S K x y → K y (x y) → y`. The new program operates on **pairs**. Encode a pair by how it answers a selector, `P a b u = u a b`. Then `p K` reads the first field and `p (S K)` reads the second. The program `J p q = P (p K) (q (S K))` splices them. The experiment compiles J into 42 occurrences of S and K, then checks all 16 input pairs and a symbolic reduction with four free variables.
+
+This change of domain matters. On arbitrary opaque inputs, a closed SK term reducing `F x x` to a free `x` can only select one input when given two arguments. The same reduction steps still work after distinguishing the two copies. Encoded pairs give the program observable structure to work with.
+
+## Follow the experiments
+
+| Question | Result to check | Program |
+|---|---|---|
+| Can we recover geometry from the operation table? | Allowing either input order leaves the eight symmetries of a square among 24 permutations. | [square.py](research/square.py) |
+| What changes if a transformation may lose information? | A rotation, a reflection and a reset generate all 28 allowed maps on four points. | [folds.py](research/folds.py) |
+| Does resetting a whole attribute still suffice with three colors? | Reset reaches 153 maps. Merging just two colors reaches all 1,449 when combined with the reversible generators. | [merge_cost.py](research/merge_cost.py) |
+| Can copying combine two independent inputs? | Copying expands the four-point set of maps from 28 to 36. Each output field still reads at most one input field. | [duplicate.py](research/duplicate.py) |
+| How many operations satisfy associativity and commutativity? | Four named elements give 1,140 tables and 58 classes up to renaming. | [semigroups.py](research/semigroups.py) |
+| Can a closed term keep time and retain a value? | Two disjoint 81-step cycles under one fixed reduction strategy. | [clock_bit.py](research/clock_bit.py) |
+
+## Ask for a program by its laws
+
+```sh
+python3 -B research/synthesize.py F 'F(x,x)=x' 'F(F(x,y),z)=F(x,F(y,z))' --trace
+python3 -B research/synthesize.py F,G,H 'F(G(x,y))=x' 'H(G(x,y))=y'
+python3 -B verify.py
+```
+
+The first query returns `K` and `S K`. The second searches for a constructor and two projections together. A common reduct is evidence for an equation under arbitrary substitution. Exhausting the search budget leaves the question open. The [solver](research/synthesize.py) defaults to bodies with at most three leaves and 64 reduction steps per side.
+
+`verify.py` runs 13 Python experiments, including independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+
+## How to read a claim
+
+We distinguish a search over a finite space, an executable SK witness and a proof for all sizes. We choose starting operators, useful representations and mathematical targets with prior knowledge. The code makes the enumerations and checks reproducible. The notes identify the remaining reasoning and where an experiment can fail. This is an ongoing research project developed with AI assistance. Corrections, smaller witnesses and counterexamples are welcome in [Issues](https://github.com/tertiozhang/algebra-in-sk/issues).

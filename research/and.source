@@ -1,0 +1,7 @@
+(define true k)
+(define false (s k))
+(var f 2)
+(eval (f true true) true)
+(eval (f true false) false)
+(eval (f false true) false)
+(eval (f false false) false)

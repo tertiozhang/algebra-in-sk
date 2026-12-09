@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="226" viewBox="0 0 960 226" role="img" aria-labelledby="title desc">
+  <title id="title">Splicing two attributes</title>
+  <desc id="desc">Take the color from a red circle and the shape from a blue square to form a red square.</desc>
+  <rect width="960" height="226" rx="16" fill="#f6f6f1"/>
+  <rect x="635" y="16" width="309" height="194" rx="12" fill="#e5ebe3"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">
+    <g font-size="15" letter-spacing="2" fill="#47554b">
+      <text x="159" y="49">LEFT</text>
+      <text x="438" y="49">RIGHT</text>
+      <text x="790" y="49">RESULT</text>
+    </g>
+    <circle cx="159" cy="111" r="35" fill="#ca4137"/>
+    <rect x="405" y="78" width="66" height="66" rx="3" fill="#3169ac"/>
+    <rect x="757" y="78" width="66" height="66" rx="3" fill="#ca4137"/>
+    <g stroke="#304439" fill="none" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M299 96v30m-13-23 26 16m-26 0 26-16"/>
+      <path d="M547 111h54m-13-13 13 13-13 13"/>
+    </g>
+    <g font-size="20" fill="#465449">
+      <text x="159" y="184">(<tspan font-weight="bold" fill="#ad3029">red</tspan>, circle)</text>
+      <text x="438" y="184">(blue, <tspan font-weight="bold" fill="#235390">square</tspan>)</text>
+      <text x="790" y="184">(<tspan font-weight="bold" fill="#ad3029">red</tspan>, <tspan font-weight="bold" fill="#235390">square</tspan>)</text>
+    </g>
+  </g>
+</svg>
