@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One SK multiplier, four rings · Algebra in SK</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="atlas.css?v=group1">
+  <link rel="stylesheet" href="integers.css?v=1">
+  <style>
+    #products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:15px}
+    #products section{padding:14px;border:1px solid #435277;border-radius:11px;background:#242f50;display:grid;text-align:center;gap:3px}
+    #products h2{font-size:.94rem;color:#e5ebfd;margin:0}
+    #products span{font:1.1rem var(--math)}
+    #products strong{font:600 1.9rem/1.35 var(--math);color:#99f4d6}
+    #products code{font:.86rem var(--mono);color:#bdc9e6;overflow-wrap:anywhere}
+    #expression{margin:0;text-align:center;font:600 1.4rem var(--math);padding:10px 0 16px}
+    .inputs{flex-wrap:wrap;gap:10px}
+    #how strong{color:var(--accent)}
+    @media(max-width:540px){#products{gap:8px;padding:9px}#products section{padding:12px 4px}#products h2{font-size:.81rem}#products code{font-size:.77rem}.inputs{padding:15px 3px 4px;gap:6px}select{max-width:125px}}
+  </style>
+  <script defer src="actions.js?v=quadratic1"></script>
+  <script defer src="quadratic.js?v=1"></script>
+</head>
+<body>
+  <header><div class="bar">
+    <a class="brand" href="./#reader"><img src="mark.svg" alt="" width="34" height="34">Algebra in SK</a>
+    <span class="brandnote">Quadratic rings</span>
+  </div></header>
+  <main class="experiment">
+    <a href="integers.html">← Integers from streams</a>
+    <h1>One SK multiplier, four rings</h1>
+    <p>Choose two words. Each represents a number x + yt. The same SK program multiplies them in four rings. Only the input that tells it what t² means changes.</p>
+    <section class="lab" aria-label="Compare multiplication in four rings">
+      <div class="inputs">
+        <label>u <select id="u"></select></label>
+        <label>v <select id="v"></select></label>
+      </div>
+      <div class="groupcontrols" id="examples"><button>Find 1 − t²</button><button>Square t</button><button>Test cancellation</button></div>
+      <div id="expression"></div>
+      <div class="stage" id="products" role="status"></div>
+    </section>
+    <p id="how"></p>
+    <p>The letters A, B, a, b contribute 1, t, −1, −t respectively. The small text in each panel is the actual word returned by SK reduction on free inputs. The empty word ε represents zero.</p>
+    <section id="detail">
+      <h2>Why does order disappear?</h2>
+      <p>Start with a stream. A and B push their own letters. A lowercase letter removes its matching capital at the front. If it does not match, it pushes itself. Words act from right to left. Thus aA and bB always cancel, but AB and BA leave different streams.</p>
+      <p>Exchanging upper and lower case without reversing the word forces Aa and Bb to cancel as well if equal programs must remain equal. At this stage order still matters. The resulting group is free on A and B.</p>
+      <p>Now multiply aA by AB. Substitution replaces A with AB and a with ab, giving abAB. Because aA was already equal to ε, its product must also equal ε.</p>
+      <pre>abAB = ε    ⟹    AB = BA</pre>
+      <p>So multiplication forces commutativity of addition. Counting A minus a and B minus b proves that no other coordinates need to merge.</p>
+      <h2>How can a word set the square?</h2>
+      <p>Choose a rule word r for t². To multiply a word v by t, replace A, B, a, b by B, r, b and the case swap of r. Call the result T(v). To multiply u by v, replace those four letters in u by v, T(v) and their two case swaps.</p>
+      <p>For r = a, A, ε and AB the four squares are −1, 1, 0 and 1 + t. In general, if r represents p + qt, this gives the ring ℤ[t]/(t² − qt − p).</p>
+      <details><summary>Inspect the SK operators</summary><div id="terms"></div></details>
+      <details><summary>What did the program check?</summary>
+        <p>All 21 words of length at most two are available. The exporter reduces each of the 441 ordered pairs with all four square rules, then checks all 1,764 products against word substitution and coordinate arithmetic. The general result follows from the algebraic argument.</p>
+      </details>
+    </section>
+    <footer><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/quadratic_words.py">Experiment source</a><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/研究日志.md">Research notebook</a></footer>
+  </main>
+</body>
+</html>
