@@ -23,10 +23,19 @@
     #questions b{color:#b1efd9}
     .pairs span{border-top:1px solid #586583;padding:14px 0 0;text-align:center}
     .pairs b{display:block;font:600 1.25rem var(--mono);margin-top:6px;color:#a1f3d7}
+    #direction{scroll-margin-top:80px}
+    #direction .inputs{flex-wrap:wrap}
+    #targets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+    #targets span{display:grid;gap:3px;text-align:center;font:600 clamp(.68rem,2.85vw,.95rem) var(--mono);background:#283455;border:1px solid #506486;border-radius:8px;padding:10px 0}
+    #targets small{font:400 .74rem var(--mono)}
+    #targets .chosen{color:#14243d;background:#a1f3d7;border-color:#a1f3d7}
+    #pairRule{overflow-wrap:anywhere;display:block;margin:14px 0 8px;color:#a1f3d7}
+    #pairNote{font-size:.87rem}
+    #shortTerm{font-size:.88rem}
     @media(max-width:520px){.stage{padding:16px 12px}#questions div{font-size:.85rem;grid-template-columns:1fr 34px 86px;gap:6px}.pairs span{font-size:.85rem}.pairs b{font-size:1rem}#choices small{font-size:.78rem}}
   </style>
-  <script defer src="actions.js?v=copy1"></script>
-  <script defer src="copy.js?v=1"></script>
+  <script defer src="actions.js?v=direction2"></script>
+  <script defer src="copy.js?v=2"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -46,6 +55,28 @@
       </div>
     </section>
     <p>Each green tile is a yes. J asks whether a <a href="quadratic.html#order">multiplication rule is associative</a>. The same unknown word x can now appear several times. X means its inverse. Lowercase a and b are the inverses of A and B. The number under each word counts SK steps for that input.</p>
+    <section id="direction">
+      <h2>Does copying alone help?</h2>
+      <p>On this grid, a word containing any positive number of x letters and no X can select only a row, a column, a single word or nothing. With one x and one X you can select any pair in different rows and columns.</p>
+      <div class="lab">
+        <div class="inputs"><label>First <select id="first"></select></label><label>Second <select id="second"></select></label></div>
+        <div class="stage" aria-live="polite">
+          <div id="targets"></div>
+          <code id="pairRule"></code>
+          <div id="pairNote"></div>
+        </div>
+      </div>
+      <p>Green marks the two accepted words. The small numbers count SK steps. The second menu offers the nine choices outside the first word’s row and column. All 72 unordered pairs were checked on all 16 inputs.</p>
+      <details><summary>Why do two occurrences suffice?</summary>
+        <p>Any test accepting two words in different rows and columns must use equally many x and X letters. Counting alone is insufficient. Each forward step across a level of the net A count must be balanced by a backward step across that same level.</p>
+        <p>Choose words u and v in different rows and columns. Put c = u⁻¹v. Both solve x c x⁻¹ = v u⁻¹. Another solution would require u⁻¹x to commute with c. Comparing the reduced words rules out every other grid point.</p>
+        <p>The compiler turns this equation into a single question and shortens it by cyclically moving letters and absorbing a trailing constant into the acceptance test. This optimizes within a small family of expressions.</p>
+      </details>
+      <details><summary>Compare two programs for the 2 × 2 diagonal</summary>
+        <p>For A and BAB, the general subset construction above uses six occurrences. The shorter J(ABXAbabxa) uses two. The four inputs A, AB, BA and BAB cost 9,229 steps in total for the first implementation and 3,468 for the second. The term below implements the second test.</p>
+        <pre id="shortTerm"></pre>
+      </details>
+    </section>
     <h2>Four questions distinguish sixteen words</h2>
     <p>Choose a word and read its four answers. Every word gives a different sequence. Each question accepts two rows or two columns, numbered from zero.</p>
     <section class="lab" aria-label="Identify a word by four answers">

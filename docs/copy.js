@@ -32,6 +32,41 @@ $("all").onclick = () => render(15);
 $("none").onclick = () => render(0);
 render(mask);
 
+const gridWords = SK_DATA.reader.probeGrid.words;
+const direction = SK_DATA.reader.directionalWords;
+function selectPair() {
+  const a = Number($("first").value), b = Number($("second").value);
+  const question = direction.pairs.find(t => t.yes.includes(a) && t.yes.includes(b));
+  $("targets").replaceChildren(...gridWords.map((w, i) => {
+    const tile = document.createElement("span");
+    const cost = document.createElement("small");
+    cost.textContent = question.costs[i].toLocaleString("en-US");
+    tile.append(w, cost);
+    const accepted = question.yes.includes(i);
+    tile.classList.toggle("chosen", accepted);
+    tile.setAttribute("aria-label", w + (accepted ? " yes, " : " no, ") + steps(question.costs[i]));
+    return tile;
+  }));
+  $("pairRule").textContent = "J(" + question.pattern + ")";
+  $("pairNote").textContent = "Yes for " + gridWords[a] + " and " + gridWords[b] +
+    " · " + question.leaves.toLocaleString("en-US") + " SK leaves";
+}
+function selectFirst() {
+  const a = Number($("first").value);
+  const previous = $("second").value;
+  $("second").replaceChildren();
+  gridWords.forEach((w, i) => {
+    if ((a >> 2) !== (i >> 2) && a % 4 !== i % 4) $("second").add(new Option(w, i));
+  });
+  if (Array.from($("second").options).some(o => o.value === previous)) $("second").value = previous;
+  selectPair();
+}
+gridWords.forEach((w, i) => $("first").add(new Option(w, i)));
+$("first").onchange = selectFirst;
+$("second").onchange = selectPair;
+$("shortTerm").textContent = direction.term;
+selectFirst();
+
 function identify() {
   const i = $("word").selectedIndex;
   $("questions").replaceChildren();

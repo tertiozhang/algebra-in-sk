@@ -46,6 +46,8 @@
 
 [复制与求逆](research/copy_grid.py)将有限集合上的析取合成为一个串。检查两组各六个候选的 128 个子集及换位子误判的修复。两个规约器逐步复核 2×2 网格所有选法与 4×4 两套辨认方案。[英文演示](https://tertiozhang.github.io/algebra-in-sk/copy.html)可以点选任意子集，比较提问次数和实际规约成本。
 
+[同向与反向复制](research/directional_words.py)用分层净计数剪枝，对长度至多七的 8,927 个预筛模板逐格与直接规约比较。再用两个 SK 规约器检查 4×4 网格上全部 72 对不同行且不同列的目标。[英文演示](https://tertiozhang.github.io/algebra-in-sk/copy.html#direction)可以选择两个目标并查看各输入的步数。
+
 单独的[五条规律兼容性实验](research/law_bundles.py)临时组合五种性质，独立于正方形对称群的复现。它直接计算任意非空有限矩形上 32 组要求各自的解数。实验在六个小网格上用全部映射独立对照，再用三个闭合 SK 程序覆盖四点正方形上的全部可行目标。[交互核对](https://tertiozhang.github.io/algebra-in-sk/compatibility.html)中可以逐条勾选要求。程序以 1、2、4、8、16 分别代表幂等、对合、可逆、同态、反同态，输出中 19 表示 1 + 2 + 16。空集也计为一组要求。
 
 [允许不可逆变换](research/folds.py) 后，四点上的合法变换扩展为 28 个。旋转、反射和一个擦除操作能生成全部变换。研究日志给出任意矩形网格上的分类证明。
@@ -205,6 +207,7 @@ python3 -B research/free_products.py
 python3 -B research/associativity_probe.py
 python3 -B research/probe_grid.py
 python3 -B research/copy_grid.py
+python3 -B research/directional_words.py
 python3 -B research/law_bundles.py
 python3 -B research/folds.py
 python3 -B research/merge_cost.py

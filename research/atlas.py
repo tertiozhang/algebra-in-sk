@@ -38,6 +38,7 @@ from free_products import build as free_products
 from associativity_probe import build as associativity_probe
 from probe_grid import build as probe_grid
 from copy_grid import build as copy_grid
+from directional_words import build as directional_words
 
 
 OUT = Path(__file__).resolve().parents[1] / "docs" / "actions.js"
@@ -189,6 +190,7 @@ def build():
     data["reader"]["assocProbe"] = associativity_probe()
     data["reader"]["probeGrid"] = probe_grid()
     data["reader"]["copyGrid"] = copy_grid()
+    data["reader"]["directionalWords"] = directional_words()
     costs = [compare(p, q) for p, q in product(points, repeat=2)]
     data["partial"] = dict(arity=2, elements=list(map(fmt, points)), term=fmt(L),
                            leaves=size(L), action=[points.index(q) for p, q in product(points, repeat=2)],
