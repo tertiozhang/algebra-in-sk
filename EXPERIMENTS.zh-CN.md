@@ -152,6 +152,7 @@ python3 -B research/duplicate.py
 python3 -B research/local_gates.py
 python3 -B research/final_join.py
 python3 -B research/shared_state.py
+python3 -B research/probes.py
 python3 -B research/atlas.py
 python3 -B research/semigroups.py
 python3 -B research/check_synthesis.py

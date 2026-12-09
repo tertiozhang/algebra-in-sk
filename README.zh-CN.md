@@ -66,6 +66,7 @@ S f g x  → f x (g x)
 | 要让串行复合生成全部自映射，还差几个操作？ | 至少两个。局部交换和单点合并就足够。 | [local_gates.py](research/local_gates.py) |
 | 两条串行分支最后仅拼接一次呢？ | 只需补一个操作。四点上有 48 种选法，半加器是其中一种。 | [final_join.py](research/final_join.py) |
 | 一个是非问题需要多少状态？ | 判断两个属性的编号是否相同只需两种答案，若还要支持后续拼接，就必须保留全部 n² 个状态。 | [shared_state.py](research/shared_state.py) |
+| 同样多的状态是否同样容易区分？ | 在 16×16 网格上，两种是非观察都要保留全部 256 个状态，一种需 15 个固定双向探针，另一种只需 4 个。 | [probes.py](research/probes.py) |
 | 只规定结合律和交换律呢？ | 四元素上有 1,140 张表，消去重命名后剩 58 类。 | [semigroups.py](research/semigroups.py) |
 | 自指计算能否充当时钟和记忆？ | 在指定的规约顺序下，两条互不相交的轨道各经过 81 步精确回返。 | [clock_bit.py](research/clock_bit.py) |
 
@@ -79,7 +80,7 @@ python3 -B verify.py
 
 第一条命令会找到 K 和 S K，并打印规约过程。第二条同时寻找一种打包方式和两个解包算子。[求解器](research/synthesize.py)默认搜索至多三个叶子的函数体，每侧至多规约 64 步。找到公共规约结果可以作为证明，预算耗尽时结论仍然是未知。
 
-`verify.py` 依次运行 17 组 Python 实验，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 依次运行 18 组 Python 实验，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 
