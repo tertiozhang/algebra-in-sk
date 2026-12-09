@@ -2904,6 +2904,118 @@ const SK_DATA = {
       "total": 46426,
       "complete": 2956,
       "certified": 11
+    },
+    "integers": {
+      "words": [
+        "",
+        "P",
+        "D",
+        "PP",
+        "PD",
+        "DP",
+        "DD",
+        "PPP",
+        "PPD",
+        "PDP",
+        "PDD",
+        "DPP",
+        "DPD",
+        "DDP",
+        "DDD"
+      ],
+      "table": [
+        {
+          "neg": "",
+          "add": ",P,D,PP,PD,DP,DD,PPP,PPD,PDP,PDD,DPP,DPD,DDP,DDD",
+          "mul": ",,,,,,,,,,,,,,"
+        },
+        {
+          "neg": "D",
+          "add": "P,PP,PD,PPP,PPD,PDP,PDD,PPPP,PPPD,PPDP,PPDD,PDPP,PDPD,PDDP,PDDD",
+          "mul": ",P,D,PP,PD,DP,DD,PPP,PPD,PDP,PDD,DPP,DPD,DDP,DDD"
+        },
+        {
+          "neg": "P",
+          "add": "D,DP,DD,DPP,DPD,DDP,DDD,DPPP,DPPD,DPDP,DPDD,DDPP,DDPD,DDDP,DDDD",
+          "mul": ",D,P,DD,DP,PD,PP,DDD,DDP,DPD,DPP,PDD,PDP,PPD,PPP"
+        },
+        {
+          "neg": "DD",
+          "add": "PP,PPP,PPD,PPPP,PPPD,PPDP,PPDD,PPPPP,PPPPD,PPPDP,PPPDD,PPDPP,PPDPD,PPDDP,PPDDD",
+          "mul": ",PP,DD,PPPP,PDPD,DPDP,DDDD,PPPPPP,PPDPPD,PDPPDP,PDDPDD,DPPDPP,DPDDPD,DDPDDP,DDDDDD"
+        },
+        {
+          "neg": "DP",
+          "add": "PD,PDP,PDD,PDPP,PDPD,PDDP,PDDD,PDPPP,PDPPD,PDPDP,PDPDD,PDDPP,PDDPD,PDDDP,PDDDD",
+          "mul": ",PD,DP,PPDD,PDDP,DPPD,DDPP,PPPDDD,PPDDDP,PDPDPD,PDDDPP,DPPPDD,DPDPDP,DDPPPD,DDDPPP"
+        },
+        {
+          "neg": "PD",
+          "add": "DP,DPP,DPD,DPPP,DPPD,DPDP,DPDD,DPPPP,DPPPD,DPPDP,DPPDD,DPDPP,DPDPD,DPDDP,DPDDD",
+          "mul": ",DP,PD,DDPP,DPPD,PDDP,PPDD,DDDPPP,DDPPPD,DPDPDP,DPPPDD,PDDDPP,PDPDPD,PPDDDP,PPPDDD"
+        },
+        {
+          "neg": "PP",
+          "add": "DD,DDP,DDD,DDPP,DDPD,DDDP,DDDD,DDPPP,DDPPD,DDPDP,DDPDD,DDDPP,DDDPD,DDDDP,DDDDD",
+          "mul": ",DD,PP,DDDD,DPDP,PDPD,PPPP,DDDDDD,DDPDDP,DPDDPD,DPPDPP,PDDPDD,PDPPDP,PPDPPD,PPPPPP"
+        },
+        {
+          "neg": "DDD",
+          "add": "PPP,PPPP,PPPD,PPPPP,PPPPD,PPPDP,PPPDD,PPPPPP,PPPPPD,PPPPDP,PPPPDD,PPPDPP,PPPDPD,PPPDDP,PPPDDD",
+          "mul": ",PPP,DDD,PPPPPP,PDPDPD,DPDPDP,DDDDDD,PPPPPPPPP,PPDPPDPPD,PDPPDPPDP,PDDPDDPDD,DPPDPPDPP,DPDDPDDPD,DDPDDPDDP,DDDDDDDDD"
+        },
+        {
+          "neg": "DDP",
+          "add": "PPD,PPDP,PPDD,PPDPP,PPDPD,PPDDP,PPDDD,PPDPPP,PPDPPD,PPDPDP,PPDPDD,PPDDPP,PPDDPD,PPDDDP,PPDDDD",
+          "mul": ",PPD,DDP,PPPPDD,PDPDDP,DPDPPD,DDDDPP,PPPPPPDDD,PPDPPDDDP,PDPPDPDPD,PDDPDDDPP,DPPDPPPDD,DPDDPDPDP,DDPDDPPPD,DDDDDDPPP"
+        },
+        {
+          "neg": "DPD",
+          "add": "PDP,PDPP,PDPD,PDPPP,PDPPD,PDPDP,PDPDD,PDPPPP,PDPPPD,PDPPDP,PDPPDD,PDPDPP,PDPDPD,PDPDDP,PDPDDD",
+          "mul": ",PDP,DPD,PPDDPP,PDDPPD,DPPDDP,DDPPDD,PPPDDDPPP,PPDDDPPPD,PDPDPDPDP,PDDDPPPDD,DPPPDDDPP,DPDPDPDPD,DDPPPDDDP,DDDPPPDDD"
+        },
+        {
+          "neg": "DPP",
+          "add": "PDD,PDDP,PDDD,PDDPP,PDDPD,PDDDP,PDDDD,PDDPPP,PDDPPD,PDDPDP,PDDPDD,PDDDPP,PDDDPD,PDDDDP,PDDDDD",
+          "mul": ",PDD,DPP,PPDDDD,PDDPDP,DPPDPD,DDPPPP,PPPDDDDDD,PPDDDPDDP,PDPDPDDPD,PDDDPPDPP,DPPPDDPDD,DPDPDPPDP,DDPPPDPPD,DDDPPPPPP"
+        },
+        {
+          "neg": "PDD",
+          "add": "DPP,DPPP,DPPD,DPPPP,DPPPD,DPPDP,DPPDD,DPPPPP,DPPPPD,DPPPDP,DPPPDD,DPPDPP,DPPDPD,DPPDDP,DPPDDD",
+          "mul": ",DPP,PDD,DDPPPP,DPPDPD,PDDPDP,PPDDDD,DDDPPPPPP,DDPPPDPPD,DPDPDPPDP,DPPPDDPDD,PDDDPPDPP,PDPDPDDPD,PPDDDPDDP,PPPDDDDDD"
+        },
+        {
+          "neg": "PDP",
+          "add": "DPD,DPDP,DPDD,DPDPP,DPDPD,DPDDP,DPDDD,DPDPPP,DPDPPD,DPDPDP,DPDPDD,DPDDPP,DPDDPD,DPDDDP,DPDDDD",
+          "mul": ",DPD,PDP,DDPPDD,DPPDDP,PDDPPD,PPDDPP,DDDPPPDDD,DDPPPDDDP,DPDPDPDPD,DPPPDDDPP,PDDDPPPDD,PDPDPDPDP,PPDDDPPPD,PPPDDDPPP"
+        },
+        {
+          "neg": "PPD",
+          "add": "DDP,DDPP,DDPD,DDPPP,DDPPD,DDPDP,DDPDD,DDPPPP,DDPPPD,DDPPDP,DDPPDD,DDPDPP,DDPDPD,DDPDDP,DDPDDD",
+          "mul": ",DDP,PPD,DDDDPP,DPDPPD,PDPDDP,PPPPDD,DDDDDDPPP,DDPDDPPPD,DPDDPDPDP,DPPDPPPDD,PDDPDDDPP,PDPPDPDPD,PPDPPDDDP,PPPPPPDDD"
+        },
+        {
+          "neg": "PPP",
+          "add": "DDD,DDDP,DDDD,DDDPP,DDDPD,DDDDP,DDDDD,DDDPPP,DDDPPD,DDDPDP,DDDPDD,DDDDPP,DDDDPD,DDDDDP,DDDDDD",
+          "mul": ",DDD,PPP,DDDDDD,DPDPDP,PDPDPD,PPPPPP,DDDDDDDDD,DDPDDPDDP,DPDDPDDPD,DPPDPPDPP,PDDPDDPDD,PDPPDPPDP,PPDPPDPPD,PPPPPPPPP"
+        }
+      ],
+      "terms": {
+        "P": "((S (K (S ((S ((S K) K)) (K K))))) K)",
+        "D": "((S ((S K) K)) (K (K ((S K) K))))",
+        "Add": "((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) (S (K (S (K K)))))))",
+        "Neg": "((S ((S (K S)) ((S (K K)) S))) (K K))",
+        "Mul": "((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K S)) ((S (K K)) ((S (K S)) K))))))) (K ((S ((S (K S)) ((S (K K)) S))) (K K))))",
+        "Stream": "((((S (K (S ((S (K S)) ((S (K (S ((S K) K)))) K))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S ((S K) K)) ((S K) K))))) (K K)))) ((S (K (S ((S (K S)) ((S (K (S ((S K) K)))) K))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S ((S K) K)) ((S K) K))))) (K K))))) ((S K) K))"
+      },
+      "sizes": {
+        "P": 10,
+        "D": 9,
+        "Add": 20,
+        "Neg": 10,
+        "Mul": 37,
+        "Stream": 71
+      }
     }
   },
   "partial": {

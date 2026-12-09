@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Integers from two stream operations · Algebra in SK</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="atlas.css?v=group1">
+  <link rel="stylesheet" href="integers.css?v=1">
+  <script defer src="actions.js?v=integers1"></script>
+  <script defer src="integers.js?v=1"></script>
+</head>
+<body>
+  <header><div class="bar">
+    <a class="brand" href="./#reader"><img src="mark.svg" alt="" width="34" height="34">Algebra in SK</a>
+    <span class="brandnote">The integer ring</span>
+  </div></header>
+  <main class="experiment">
+    <a href="streams.html">← Infinite streams</a>
+    <h1>Integers from two stream operations</h1>
+    <p><b>P</b> puts K at the front. <b>D</b> drops the first entry. Read from right to left. DP always restores the input. What happens if we exchange the roles of P and D?</p>
+    <section class="lab" aria-label="Compare the two orders">
+      <div class="groupcontrols" id="directions">
+        <button>DP · Push then drop</button><button>PD · Drop then push</button>
+      </div>
+      <div class="stage" id="comparison" role="status"></div>
+    </section>
+    <p>Here X₀ = I and Xᵢ₊₁ = K Xᵢ. These labels are distinct SK normal forms. The empty word ε leaves everything unchanged.</p>
+    <section id="detail">
+      <h2>What must count as equal?</h2>
+      <p>DP and ε agree everywhere. To keep them equal when exchanging P and D, we must also identify PD with ε. Applying the same rule deeper in a stream lets us ignore any finite initial segment. Two streams then agree if they match at every sufficiently large <em>same</em> index.</p>
+      <p>Both DP and PD can now cancel. Only the number of pushes minus the number of drops remains. Each possible difference gives a distinct shift on the stream above.</p>
+      <h2 id="calculator">Calculate with programs</h2>
+      <p>Choose a word for each input. The numbers in parentheses show their net shifts. Try different programs for the same integer.</p>
+      <section class="lab" aria-label="Arithmetic with stream programs">
+        <div class="inputs">
+          <label>u <select id="u"></select></label>
+          <label>v <select id="v"></select></label>
+        </div>
+        <div class="groupcontrols" id="ops">
+          <button data-op="add">u + v</button><button data-op="neg">−u</button><button data-op="mul">u × v</button>
+        </div>
+        <div class="stage" id="calculation" role="status">
+          <strong id="equation"></strong>
+          <div id="raw"></div><div id="exact"></div><div id="integer"></div>
+        </div>
+      </section>
+      <p id="method"></p>
+      <p>Every displayed result word comes from a pure SK reduction with two free operation symbols. The first simplification cancels DP alone. The integer representative also cancels PD.</p>
+      <h2>Where do the numbers live?</h2>
+      <p>A word is a program taking operations p, d and input x. For instance, PPD means p(p(d x)). The same K that selects the first argument now represents +1. K I represents −1, and K (K I) represents zero.</p>
+      <pre>Add u v p d x  →*  u p d (v p d x)
+Neg u p d      →*  u d p
+Mul u v p d    →*  u (v p d) (v d p)</pre>
+      <details><summary>Inspect the closed SK terms</summary><div id="terms"></div></details>
+      <details><summary>How can one stream distinguish all integers?</summary>
+        <p>After a word with net shift z, every sufficiently late entry at index i is X<sub>i−z</sub>. Distinct shifts therefore disagree at every sufficiently late index. If the word has at most m letters, reading position m already suffices. A periodic input could conceal a difference of one full period.</p>
+        <p>For words of length at most ten, 2,047 words give 66 distinct actions before the exchange rule and 21 integer classes after it. The general argument works for every finite length.</p>
+      </details>
+    </section>
+    <footer><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/stream_integers.py">Experiment source</a><a href="https://arxiv.org/pdf/1810.03208#page=19">Bicyclic monoid · §7</a></footer>
+  </main>
+</body>
+</html>

@@ -32,6 +32,7 @@ from marked_cycle import build as cycle_profiles, reset_cost
 from cycle_order import orders
 from first_mark import build as first_mark
 from stream_equality import build as streams
+from stream_integers import build as integers
 
 
 OUT = Path(__file__).resolve().parents[1] / "docs" / "actions.js"
@@ -177,6 +178,7 @@ def build():
     data["reader"] = dict(arity=2, elements=list(map(fmt, points)), action=table,
                           models=variants, reader=fmt(READER), probe=fmt(PROBE))
     data["reader"]["streams"] = streams()
+    data["reader"]["integers"] = integers()
     costs = [compare(p, q) for p, q in product(points, repeat=2)]
     data["partial"] = dict(arity=2, elements=list(map(fmt, points)), term=fmt(L),
                            leaves=size(L), action=[points.index(q) for p, q in product(points, repeat=2)],

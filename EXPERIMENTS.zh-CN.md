@@ -34,6 +34,8 @@
 
 [无限流的相等](research/stream_equality.py)对比两种按相同有序对展开的程序和两种另带隐藏值的程序，核对前 17 个位置与含自由尾项的测试。部分项搜索与 46,426 个闭合正规形的对照搜索找到相同的两个 9 叶选择器，11 个超限项另由规约封闭的树文法排除。任意上下文的有限前缀上界由[研究日志](研究日志.md)中的平行规约论证给出。[英文演示](https://tertiozhang.github.io/algebra-in-sk/streams.html)可比较读取位置、规约步数和直接应用 S 的结果。
 
+[流上的整数环](research/stream_integers.py)把操作串编译成以两个操作和一个输入为参数的 SK 项。用自由符号核对长度至多三的 15 个串及全部 225 对串的加法和乘法。另对长度至多十的 2,047 个串，用逐项观测和消去 DP 两条路径识别 66 种作用，再合并换向要求相等的作用，得到 21 类。66 个代表还在同一条闭合 SK 流上实测位置 10。[英文计算器](https://tertiozhang.github.io/algebra-in-sk/integers.html#calculator)可逐个检查 465 个结果。
+
 单独的[五条规律兼容性实验](research/law_bundles.py)临时组合五种性质，独立于正方形对称群的复现。它直接计算任意非空有限矩形上 32 组要求各自的解数。实验在六个小网格上用全部映射独立对照，再用三个闭合 SK 程序覆盖四点正方形上的全部可行目标。[交互核对](https://tertiozhang.github.io/algebra-in-sk/compatibility.html)中可以逐条勾选要求。程序以 1、2、4、8、16 分别代表幂等、对合、可逆、同态、反同态，输出中 19 表示 1 + 2 + 16。空集也计为一组要求。
 
 [允许不可逆变换](research/folds.py) 后，四点上的合法变换扩展为 28 个。旋转、反射和一个擦除操作能生成全部变换。研究日志给出任意矩形网格上的分类证明。
@@ -187,6 +189,7 @@ python3 -B research/marked_cycle.py
 python3 -B research/cycle_order.py
 python3 -B research/first_mark.py
 python3 -B research/stream_equality.py
+python3 -B research/stream_integers.py
 python3 -B research/law_bundles.py
 python3 -B research/folds.py
 python3 -B research/merge_cost.py
