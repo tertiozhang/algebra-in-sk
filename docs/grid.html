@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finding a word with yes or no questions · Algebra in SK</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="atlas.css?v=group1">
+  <link rel="stylesheet" href="integers.css?v=1">
+  <style>
+    .inputs{padding:18px;flex-wrap:wrap}
+    .stage{display:grid;gap:14px}
+    .cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+    .cells span{font:500 1rem var(--mono);padding:13px 0;border:1px solid #4a597d;background:#253252;text-align:center;border-radius:8px}
+    .cells .row{background:#504ba0;border-color:#a8a4fb}
+    .cells .column{background:#125979;border-color:#67c3e9}
+    .cells .hit{background:#a1f3d7;border-color:#a1f3d7;color:#10233d;font-weight:700}
+    .cells .out{background:transparent;opacity:.36}
+    .stage strong{text-align:center;color:#a1f3d7;font:600 1.1rem var(--mono)}
+    #plan{padding:16px;text-align:center}
+    #plan select{max-width:100%;font:500 .96rem var(--sans, sans-serif)}
+    #probe{text-align:center;font:500 1rem var(--mono)}
+    #position{text-align:center;font-size:.91rem}
+    button:disabled{opacity:.45;cursor:default}
+    .experiment h2{margin-top:30px}
+    .legend{display:flex;justify-content:center;gap:24px;font-size:.91rem}
+    .legend b:first-child{color:#cbc9ff}
+    .legend b:last-child{color:#90d9fa}
+    @media(max-width:520px){.inputs{gap:12px;padding:14px 4px}.stage{padding:16px 10px}.cells{gap:4px}.cells span{font-size:clamp(.67rem,2.9vw,.9rem);padding:11px 0}.stage strong{font-size:.93rem}.legend{gap:14px}.groupcontrols button{font-size:.85rem}#plan select{font-size:.86rem}}
+  </style>
+  <script defer src="actions.js?v=grid1"></script>
+  <script defer src="grid.js?v=1"></script>
+</head>
+<body>
+  <header><div class="bar">
+    <a class="brand" href="./#reader"><img src="mark.svg" alt="" width="34" height="34">Algebra in SK</a>
+    <span class="brandnote">Free group</span>
+  </div></header>
+  <main class="experiment">
+    <a href="probe.html">← The associativity test</a>
+    <h1>How many questions identify a word?</h1>
+    <p>Each word contains one A. The number of B letters before A gives its row. The number after A gives its column. The SK reader cannot inspect the word directly. It can only ask whether a square rule gives associative multiplication.</p>
+    <h2>Take a row from x and a column from y</h2>
+    <section class="lab" aria-label="Splice two free group words">
+      <div class="inputs"><label>x <select id="x"></select></label><label>y <select id="y"></select></label></div>
+      <div class="stage">
+        <div class="legend"><b>Row of x</b><b>Column of y</b></div>
+        <div class="cells" id="splice"></div>
+        <strong id="output" role="status"></strong>
+      </div>
+    </section>
+    <p>This is the <a href="./#splice">rectangular band</a> again. The highlighted intersection is computed by a closed SK program. It recovers the two coordinates from answers about associativity.</p>
+    <h2>Identify x one answer at a time</h2>
+    <p>Use the x chosen above. Dimmed words have been ruled out. A fixed plan commits to the full list in advance. An adaptive plan can change its next question after seeing an answer.</p>
+    <section class="lab" aria-label="Replay an identification strategy">
+      <div id="plan"><label>Plan <select id="mode">
+        <option value="adaptive">Adaptive prefixes · at most 6</option>
+        <option value="fixed">Fixed prefixes · 15</option>
+        <option value="both">Fixed prefixes and suffixes · 6</option>
+      </select></label></div>
+      <div class="stage" aria-live="polite">
+        <div id="probe"></div>
+        <div class="cells" id="remain"></div>
+        <div id="position"></div>
+      </div>
+      <div class="groupcontrols"><button id="reset">Reset</button><button id="back">Back</button><button id="next">Next answer</button><button id="last">Finish</button></div>
+    </section>
+    <p>J(r) asks whether the rule B × B = r is associative in the <a href="quadratic.html#order">substitution model</a>. It accepts A and all powers of B, including the empty word. Lowercase letters denote inverses. Each question uses x exactly once.</p>
+    <details><summary>Why are 15 and 6 optimal?</summary>
+      <p>A prefix test can pick out one row or one word. Within each row at least three words need their own tests. The four remaining words still need three more tests to separate them. Testing 15 individual words attains the bound.</p>
+      <p>Adaptively, find the row in at most three questions, then test up to three words in it. Allowing suffixes makes each column directly testable, so three fixed row tests and three fixed column tests suffice.</p>
+      <p>Even a two-sided question J(p x q) can select only a row, a column, a singleton or nothing. An adversary can keep a rectangle of possibilities and remove at most one row or one column per answer. Reducing a 4 by 4 rectangle to one word needs at least six answers.</p>
+    </details>
+    <details><summary>What was verified in SK?</summary>
+      <p>The exporter checks 24 questions on each word, the adaptive reader on all 16 inputs and the splice program on all 256 ordered pairs. The browser replays these checked answers. The counts refer to yes or no questions, not the number of S and K reductions.</p>
+      <div id="terms"></div>
+    </details>
+    <footer><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/probe_grid.py">Experiment source</a><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/研究日志.md">Research notebook</a></footer>
+  </main>
+</body>
+</html>
