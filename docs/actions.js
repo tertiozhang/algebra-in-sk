@@ -401,6 +401,246 @@ const SK_DATA = {
           "((S ((S (K (S S))) ((S (K (S S))) K))) K)",
           "((S (K ((S S) ((S (S S)) (S (S K)))))) K)"
         ]
+      },
+      "states": {
+        "operator": "((S ((S K) K)) (K ((S K) K)))",
+        "reader": "((S ((S K) K)) (K (K ((S (K K)) ((S ((S K) K)) (K ((S (K K)) ((S (K K)) ((S (K K)) K)))))))))",
+        "builder": "((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S ((S ((S K) K)) (K ((S ((S K) K)) (K (K (K (K (K ((S K) K)))))))))))))))) ((S (K (S (K (S (K K)))))) ((S (K (S (K (S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) ((S (K (S ((S K) K)))) K))) (K (K K))))) (K (K K))))) (K (K K))))))))) ((S (K (S (K (S (K K)))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K S)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S ((S (K S)) ((S (K (S ((S K) K)))) K))) K))))) (K K))))))) (K (S (K K)))))))))))) (K (K (K ((S K) K)))))",
+        "table": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "examples": [
+          {
+            "action": [
+              0,
+              0,
+              0
+            ],
+            "transition": "((S ((S ((S ((S K) K)) (K ((S (K K)) K)))) (K ((S (K K)) K)))) (K ((S (K K)) K)))"
+          },
+          {
+            "action": [
+              0,
+              0,
+              1
+            ],
+            "transition": "((S ((S ((S ((S K) K)) (K ((S (K K)) K)))) (K ((S (K K)) K)))) (K (K K)))"
+          },
+          {
+            "action": [
+              0,
+              0,
+              2
+            ],
+            "transition": "((S ((S ((S ((S K) K)) (K ((S (K K)) K)))) (K ((S (K K)) K)))) (K (K (K ((S K) K)))))"
+          },
+          {
+            "action": [
+              0,
+              1,
+              0
+            ],
+            "transition": "((S ((S ((S ((S K) K)) (K ((S (K K)) K)))) (K (K K)))) (K ((S (K K)) K)))"
+          },
+          {
+            "action": [
+              0,
+              1,
+              1
+            ],
+            "transition": "((S ((S ((S ((S K) K)) (K ((S (K K)) K)))) (K (K K)))) (K (K K)))"
+          },
+          {
+            "action": [
+              0,
+              1,
+              2
+            ],
+            "transition": "((S ((S ((S ((S K) K)) (K ((S (K K)) K)))) (K (K K)))) (K (K (K ((S K) K)))))"
+          },
+          {
+            "action": [
+              0,
+              2,
+              0
+            ],
+            "transition": "((S ((S ((S ((S K) K)) (K ((S (K K)) K)))) (K (K (K ((S K) K)))))) (K ((S (K K)) K)))"
+          },
+          {
+            "action": [
+              0,
+              2,
+              1
+            ],
+            "transition": "((S ((S ((S ((S K) K)) (K ((S (K K)) K)))) (K (K (K ((S K) K)))))) (K (K K)))"
+          },
+          {
+            "action": [
+              0,
+              2,
+              2
+            ],
+            "transition": "((S ((S ((S ((S K) K)) (K ((S (K K)) K)))) (K (K (K ((S K) K)))))) (K (K (K ((S K) K)))))"
+          },
+          {
+            "action": [
+              1,
+              0,
+              0
+            ],
+            "transition": "((S ((S ((S ((S K) K)) (K (K K)))) (K ((S (K K)) K)))) (K ((S (K K)) K)))"
+          },
+          {
+            "action": [
+              1,
+              0,
+              1
+            ],
+            "transition": "((S ((S ((S ((S K) K)) (K (K K)))) (K ((S (K K)) K)))) (K (K K)))"
+          },
+          {
+            "action": [
+              1,
+              0,
+              2
+            ],
+            "transition": "((S ((S ((S ((S K) K)) (K (K K)))) (K ((S (K K)) K)))) (K (K (K ((S K) K)))))"
+          },
+          {
+            "action": [
+              1,
+              1,
+              0
+            ],
+            "transition": "((S ((S ((S ((S K) K)) (K (K K)))) (K (K K)))) (K ((S (K K)) K)))"
+          },
+          {
+            "action": [
+              1,
+              1,
+              1
+            ],
+            "transition": "((S ((S ((S ((S K) K)) (K (K K)))) (K (K K)))) (K (K K)))"
+          },
+          {
+            "action": [
+              1,
+              1,
+              2
+            ],
+            "transition": "((S ((S ((S ((S K) K)) (K (K K)))) (K (K K)))) (K (K (K ((S K) K)))))"
+          },
+          {
+            "action": [
+              1,
+              2,
+              0
+            ],
+            "transition": "((S ((S ((S ((S K) K)) (K (K K)))) (K (K (K ((S K) K)))))) (K ((S (K K)) K)))"
+          },
+          {
+            "action": [
+              1,
+              2,
+              1
+            ],
+            "transition": "((S ((S ((S ((S K) K)) (K (K K)))) (K (K (K ((S K) K)))))) (K (K K)))"
+          },
+          {
+            "action": [
+              1,
+              2,
+              2
+            ],
+            "transition": "((S ((S ((S ((S K) K)) (K (K K)))) (K (K (K ((S K) K)))))) (K (K (K ((S K) K)))))"
+          },
+          {
+            "action": [
+              2,
+              0,
+              0
+            ],
+            "transition": "((S ((S ((S ((S K) K)) (K (K (K ((S K) K)))))) (K ((S (K K)) K)))) (K ((S (K K)) K)))"
+          },
+          {
+            "action": [
+              2,
+              0,
+              1
+            ],
+            "transition": "((S ((S ((S ((S K) K)) (K (K (K ((S K) K)))))) (K ((S (K K)) K)))) (K (K K)))"
+          },
+          {
+            "action": [
+              2,
+              0,
+              2
+            ],
+            "transition": "((S ((S ((S ((S K) K)) (K (K (K ((S K) K)))))) (K ((S (K K)) K)))) (K (K (K ((S K) K)))))"
+          },
+          {
+            "action": [
+              2,
+              1,
+              0
+            ],
+            "transition": "((S ((S ((S ((S K) K)) (K (K (K ((S K) K)))))) (K (K K)))) (K ((S (K K)) K)))"
+          },
+          {
+            "action": [
+              2,
+              1,
+              1
+            ],
+            "transition": "((S ((S ((S ((S K) K)) (K (K (K ((S K) K)))))) (K (K K)))) (K (K K)))"
+          },
+          {
+            "action": [
+              2,
+              1,
+              2
+            ],
+            "transition": "((S ((S ((S ((S K) K)) (K (K (K ((S K) K)))))) (K (K K)))) (K (K (K ((S K) K)))))"
+          },
+          {
+            "action": [
+              2,
+              2,
+              0
+            ],
+            "transition": "((S ((S ((S ((S K) K)) (K (K (K ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) K)))"
+          },
+          {
+            "action": [
+              2,
+              2,
+              1
+            ],
+            "transition": "((S ((S ((S ((S K) K)) (K (K (K ((S K) K)))))) (K (K (K ((S K) K)))))) (K (K K)))"
+          },
+          {
+            "action": [
+              2,
+              2,
+              2
+            ],
+            "transition": "((S ((S ((S ((S K) K)) (K (K (K ((S K) K)))))) (K (K (K ((S K) K)))))) (K (K (K ((S K) K)))))"
+          }
+        ]
       }
     },
     "symmetry": {

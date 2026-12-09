@@ -65,3 +65,34 @@ function compareSets() {
 }
 $("arity").onchange = compareSets;
 compareSets();
+
+const states = SK_DATA.swap.group.states;
+let current = 0, selected;
+const choices = states.table.map((_, i) => {
+  const label = document.createElement("label");
+  label.textContent = i + " → ";
+  const select = document.createElement("select");
+  select.setAttribute("aria-label", "Successor of " + i);
+  states.table.forEach((_, j) => select.add(new Option(String(j), String(j))));
+  select.selectedIndex = (i + 1) % states.table.length;
+  select.onchange = chooseMap;
+  label.append(select);
+  $("successors").append(label);
+  return select;
+});
+
+function renderState() {
+  $("stateStep").textContent = "One input · E " + current + " → " + selected.action[current];
+  $("binaryStep").textContent = states.table[current].map((out, j) =>
+    "E " + current + " " + j + " → " + out).join("  ·  ");
+}
+function chooseMap() {
+  selected = states.examples.find(m => m.action.every((target, i) => target === choices[i].selectedIndex));
+  $("stateTerms").textContent = "Chosen rule\nH = " + selected.transition +
+    "\n\nFixed programs\nE = " + states.operator + "\nR = " + states.reader + "\nW = " + states.builder;
+  current = 0;
+  renderState();
+}
+$("advance").onclick = () => { current = selected.action[current]; renderState(); };
+$("restart").onclick = () => { current = 0; renderState(); };
+chooseMap();

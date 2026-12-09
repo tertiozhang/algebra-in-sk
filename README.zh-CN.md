@@ -101,6 +101,7 @@ S f g x  → f x (g x)
 | [程序本身能组成群吗？](https://tertiozhang.github.io/algebra-in-sk/square.html) | 在四个顶点上作用相同的程序视为同一元素。两个搜出的 SK 项负责八种对称的乘法与求逆。 | [program_group.py](research/program_group.py) |
 | [程序能比完成同一任务的所有正规形都短吗？](https://tertiozhang.github.io/algebra-in-sk/square.html#iteration) | 通用三次迭代的闭合正规形至少 11 叶。允许内部规约时，10 叶的项可以展开成 16 叶。 | [cube_certificate.py](research/cube_certificate.py) |
 | [同一个程序少给一个参数会怎样？](https://tertiozhang.github.io/algebra-in-sk/square.html#extensions) | 同一 SK 项在 139 个五元素集合上都实现右投影。按正规形判等，保留其部分应用后分出 4 个同构类。 | [partial_extensions.py](research/partial_extensions.py) |
+| [同一个右投影能带有任意的有限状态转移吗？](https://tertiozhang.github.io/algebra-in-sk/square.html#states) | 状态携带转移规则，固定的 SK 读出器区分各个状态。三状态上的 27 种自映射共享同一张二元运算表。 | [observable_states.py](research/observable_states.py) |
 | [任意两条规律都有解，三条就一定有解吗？](https://tertiozhang.github.io/algebra-in-sk/compatibility.html) | 四点拼接有四组最小冲突，每组恰好三条。三个 SK 程序足以覆盖全部 23 组可满足的目标。 | [law_bundles.py](research/law_bundles.py) |
 | 允许丢失信息会怎样？ | 旋转、反射、擦除能生成四点上的全部 28 种合法变换。 | [folds.py](research/folds.py) |
 | 加入第三种颜色呢？ | 同样配合可逆操作，完全擦除只生成 153 种变换，合并两色却能生成全部 1,449 种。 | [merge_cost.py](research/merge_cost.py) |
@@ -122,7 +123,7 @@ python3 -B verify.py
 
 第一条命令会找到 K 和 S K，并打印规约过程。第二条同时寻找一种打包方式和两个解包算子。[求解器](research/synthesize.py)默认搜索至多三个叶子的函数体，每侧至多规约 64 步。找到公共规约结果可以作为证明，预算耗尽时结论仍然是未知。
 
-`verify.py` 依次运行 32 组 Python 实验，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 依次运行 33 组 Python 实验，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

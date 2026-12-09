@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>A group of SK programs · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="atlas.css?v=group1">
-  <script defer src="actions.js?v=partial1"></script>
-  <script defer src="square.js?v=partial1"></script>
+  <link rel="stylesheet" href="atlas.css?v=states1">
+  <script defer src="actions.js?v=states1"></script>
+  <script defer src="square.js?v=states1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -64,6 +64,26 @@
       <details><summary>Inspect the programs in both sets</summary>
         <pre id="extensionTerms"></pre>
         <a class="compare" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/partial_extensions.py">Check all 139 closed sets →</a>
+      </details>
+      <h2 id="states">One projection, any finite transition map</h2>
+      <p>Keep E x = x I. This time, each state carries its own label and a copy of the transition rule. A fixed SK program R reads the label. With one argument, E advances the state. With two states as arguments, E always returns the second.</p>
+      <p>Choose where each state goes. Try the cycle below, then send all three states to 0. Each change rebuilds the state representation and resets the starting label to 0.</p>
+      <div class="lab">
+        <div class="groupcontrols" id="successors" role="group" aria-label="Next state for each label"></div>
+        <div class="stage" role="status">
+          <div class="groupcontrols"><strong id="stateStep"></strong></div>
+          <div class="groupcontrols" id="binaryStep"></div>
+        </div>
+        <div class="groupcontrols">
+          <button id="advance">Step once</button>
+          <button id="restart">Reset to 0</button>
+        </div>
+      </div>
+      <p>The numbers stand for encoded SK states. This demo replays all 27 three-state maps checked by two reducers. The construction works for any nonempty finite set. Only the state encoding changes when you choose a different rule.</p>
+      <details><summary>Inspect the fixed programs and the chosen rule</summary>
+        <p>State i is W W H qᵢ. The selector qᵢ picks argument i, counting from zero. H encodes your choices. R returns qᵢ when applied to state i.</p>
+        <pre id="stateTerms"></pre>
+        <a class="compare" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/observable_states.py">Check the construction →</a>
       </details>
     </section>
     <footer><a href="./#rotate">Quarter turn</a><a href="./#swap">Reflection</a><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/program_group.py">Experiment source</a></footer>

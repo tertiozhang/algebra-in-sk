@@ -22,6 +22,7 @@ from law_bundles import profile, signature
 from program_group import build as program_group
 from cube_certificate import compare as cube_costs
 from partial_extensions import build as extensions
+from observable_states import build as observable_states
 
 
 OUT = Path(__file__).resolve().parents[1] / "docs" / "actions.js"
@@ -100,6 +101,7 @@ def build():
     group = program_group()
     group["iterators"] = cube_costs()
     group["extensions"] = extensions()
+    group["states"] = observable_states()
     assert group["iterators"][0]["term"] == group["invert"]
     assert group["programs"][1] == data["rotate"]["term"]
     assert group["programs"][4] == data["swap"]["term"]
