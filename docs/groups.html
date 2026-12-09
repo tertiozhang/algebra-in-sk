@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two groups behind one splice · Algebra in SK</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="atlas.css?v=hidden1">
+  <script defer src="actions.js?v=hidden1"></script>
+  <script defer src="groups.js?v=hidden1"></script>
+</head>
+<body>
+  <header><div class="bar">
+    <a class="brand" href="./#splice"><img src="mark.svg" alt="" width="34" height="34">Algebra in SK</a>
+    <span class="brandnote">Direct application</span>
+  </div></header>
+  <main class="experiment" id="groups">
+    <a href="./#splice">← Back to the rectangular band</a>
+    <h1>Two groups behind one splice</h1>
+    <p>Take two colors and four shapes. In both encodings, E x resets the shape to a circle. E x y combines the color of x with the shape of y. What happens when we apply x directly to y?</p>
+    <div class="lab">
+      <div class="stage" aria-live="polite">
+        <div id="inputsPair"></div>
+        <div class="duo"><span>Both · E x <b id="resetShape"></b></span><span>Both · E x y <b id="spliceShape"></b></span></div>
+        <div class="duo"><span>C₄ · x y <b id="cyclicShape"></b></span><span>V₄ · x y <b id="kleinShape"></b></span></div>
+      </div>
+      <div class="groupcontrols"><button id="squareShape">Use the same shape twice</button></div>
+    </div>
+    <p>Choose a cell. The row sets the red input, the column the blue input. Each cell shows the output shapes for C₄ and V₄, in that order. Both outputs are red.</p>
+    <table id="products" aria-label="Direct application in the cyclic and Klein four groups"></table>
+    <section id="detail">
+      <h2>What does one observation tell us?</h2>
+      <p>Suppose we know the circle is the identity and the four labeled group tables are equally likely. Three are copies of the cyclic group C₄. The other is the Klein four group V₄. The comparison above shows one representative of each.</p>
+      <div class="lab" role="status">
+        <div class="groupcontrols" id="answers"></div>
+        <div class="duo" id="gain"><span>About the table <b id="labelBits"></b></span><span>About its group type <b id="classBits"></b></span></div>
+      </div>
+      <p>These are expected reductions in uncertainty before we see the answer. A product can reveal how shapes are labeled while leaving the group type uncertain. The results depend on the chosen prior.</p>
+      <details><summary>Why try two different squares?</summary>
+        <p>In V₄ every shape squares to the circle. In C₄ exactly one nonidentity shape squares to the circle. With unknown labels, a single fixed product cannot always identify the group. Squaring both the triangle and the square identifies even the labeled table.</p>
+      </details>
+      <details><summary>What is fixed in SK?</summary>
+        <p>I = S K K and E = S I (K I) in both encodings. The eight SK states change. The direct product of (color a, shape i) and (color b, shape j) is (a, i · j), where · is the chosen group operation. Within either color, the circle acts as the identity.</p>
+        <p>Requiring associative application and a group on just one color forces this formula for all colors. Two SK reducers verify the reset and the direct application table. A reset followed by direct application verifies the splice.</p>
+      </details>
+    </section>
+    <footer><a href="square.html#addition">Partial application</a><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/hidden_groups.py">Experiment source</a></footer>
+  </main>
+</body>
+</html>

@@ -24,6 +24,7 @@ from cube_certificate import compare as cube_costs
 from partial_extensions import build as extensions
 from observable_states import build as observable_states
 from row_factor import build as addition_cases
+from hidden_groups import build as hidden_groups
 
 
 OUT = Path(__file__).resolve().parents[1] / "docs" / "actions.js"
@@ -108,6 +109,7 @@ def build():
     assert group["programs"][1] == data["rotate"]["term"]
     assert group["programs"][4] == data["swap"]["term"]
     data["swap"]["group"] = group
+    data["splice"]["hidden"] = hidden_groups()
     for name in ("swap", "rotate"):
         action = tuple(data[name]["action"])
         if action not in allowed:

@@ -51,13 +51,18 @@ def encode(values):
     return abstract("u", app("u", *values))
 
 
-def realize(table, action, native):
-    labels = [selector(len(table), i) for i in range(len(table))]
+def compile_states(action, native):
+    labels = [selector(len(action), i) for i in range(len(action))]
     h = encode([labels[j] for j in action])
     m = encode([encode([labels[j] for j in row]) for row in native])
     w = builder(h, m)
     states = [normalize(app(w, w, q)) for q in labels]
     assert len(set(states)) == len(labels)
+    return labels, states
+
+
+def realize(table, action, native):
+    labels, states = compile_states(action, native)
     for i, a in enumerate(states):
         assert leaves(a) and normalize((READ, a)) == labels[i]
         assert normalize((E, a)) == states[action[i]]

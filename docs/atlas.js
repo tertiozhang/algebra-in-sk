@@ -262,6 +262,8 @@ function lawsView() {
       '<a href="#rotate"><u>quarter turn ρ</u></a> and <a href="#swap"><u>reflection σ</u></a> generate all eight maps. ' +
       'On all four points, ρ⁴ = σ² = id and σρσ = ρ⁻¹.</p>' +
       '<a class="compare" href="square.html">Compose and invert the eight programs →</a>';
+  } else if (op[0] === "splice") {
+    links = '<a class="compare" href="groups.html">Explore two groups behind one splice →</a>';
   } else if (op[0] === "partial") {
     title = "Reading the inner program";
     note = "Here ⋆ combines the values carried by two programs. Set both inputs to the same value to see a program read itself.";
