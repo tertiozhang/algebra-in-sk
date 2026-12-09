@@ -66,3 +66,18 @@ function renderColors() {
 $("palette").onchange = renderColors;
 $("tests").onchange = renderColors;
 renderColors();
+
+const recovery = SK_DATA.splice.recovery;
+const labels = ["Red circle", "Red square", "Red triangle", "Blue circle", "Blue square", "Blue triangle"];
+const variants = ["Full state", "One builder", "From input"];
+labels.forEach((label, i) => $("probeInput").add(new Option(label, String(i))));
+$("recoveredTerms").textContent = "U = " + recovery.extractor + "\n\nProbe = " + recovery.probe;
+function showCost() {
+  const i = $("probeInput").selectedIndex;
+  $("probeOutput").textContent = "Output · " + labels[Math.floor(i / 3)];
+  $("probeCosts").innerHTML = recovery.costs.map((r, k) =>
+    '<tr><th scope="row">' + variants[k] + '</th><td>' + r.leaves.toLocaleString("en-US") +
+    "</td><td>" + r.steps[i] + "</td></tr>").join("");
+}
+$("probeInput").onchange = showCost;
+showCost();

@@ -22,6 +22,8 @@
 
 [结合律与颜色辨认](research/color_capacity.py) 撤去局部群条件。按右输入的颜色把直接应用拆成形状表，独立枚举一至三种形状的所有相容表对。用两个 SK 规约器检验两色三形的闭合探针，再用有限表核对五形状的[英文演示](https://tertiozhang.github.io/algebra-in-sk/groups.html#capacity)。
 
+[取回状态构造程序](research/recover_builder.py) 固定带自由变量的状态模板，联合合成一串总计至多八叶的闭合 SK 参数。空位按需展开，候选允许内部有可规约项。两套规约器重放命中的取回方式，并比较完整嵌入、运行时复制和从输入复用三种[探针](https://tertiozhang.github.io/algebra-in-sk/groups.html#reuse)的大小和步数。
+
 单独的[五条规律兼容性实验](research/law_bundles.py)临时组合五种性质，独立于正方形对称群的复现。它直接计算任意非空有限矩形上 32 组要求各自的解数。实验在六个小网格上用全部映射独立对照，再用三个闭合 SK 程序覆盖四点正方形上的全部可行目标。[交互核对](https://tertiozhang.github.io/algebra-in-sk/compatibility.html)中可以逐条勾选要求。程序以 1、2、4、8、16 分别代表幂等、对合、可逆、同态、反同态，输出中 19 表示 1 + 2 + 16。空集也计为一组要求。
 
 [允许不可逆变换](research/folds.py) 后，四点上的合法变换扩展为 28 个。旋转、反射和一个擦除操作能生成全部变换。研究日志给出任意矩形网格上的分类证明。
@@ -169,6 +171,7 @@ python3 -B research/observable_states.py
 python3 -B research/row_factor.py
 python3 -B research/hidden_groups.py
 python3 -B research/color_capacity.py
+python3 -B research/recover_builder.py
 python3 -B research/law_bundles.py
 python3 -B research/folds.py
 python3 -B research/merge_cost.py

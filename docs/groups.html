@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Two groups behind one splice · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="atlas.css?v=capacity1">
-  <script defer src="actions.js?v=capacity1"></script>
-  <script defer src="groups.js?v=capacity1"></script>
+  <link rel="stylesheet" href="atlas.css?v=reuse1">
+  <script defer src="actions.js?v=reuse1"></script>
+  <script defer src="groups.js?v=reuse1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -64,6 +64,26 @@
         <p>Let q be the number of shapes that can appear as answers across all tests and colors. Associativity forces each of these q shapes to return itself when used as a test. Only the other 5 − q shapes can vary with the hidden color.</p>
         <p>With d tests, at most q raised to the power min(d, 5 − q) different answer sequences can occur. The examples attain this bound. Once the informative tests run out, we repeat the constant test 0.</p>
         <a class="compare" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/color_capacity.py">Check the bounds and the six-state SK example →</a>
+      </details>
+      <h2 id="reuse">A state can supply its own constructor</h2>
+      <p>Take two colors and three shapes. The probe applies a fixed triangle to the reset input. All three programs below produce exactly the same SK normal form for each input. They differ in how they obtain the triangle.</p>
+      <div class="lab" id="reuseLab">
+        <div class="groupcontrols">
+          <label for="probeInput">Input</label>
+          <select id="probeInput"></select>
+          <span role="status" id="probeOutput"></span>
+        </div>
+        <table aria-label="Probe source size and reduction steps">
+          <thead><tr><th scope="col">Source of triangle</th><th scope="col">Leaves</th><th scope="col">Steps</th></tr></thead>
+          <tbody id="probeCosts"></tbody>
+        </table>
+      </div>
+      <p>The first program embeds the whole state. The second stores one copy of the builder and duplicates it during reduction. The third recovers the builder from the input. It needs 37 leaves but takes 176 more steps than the first program.</p>
+      <p>Leaves count S and K in the program tree. The common input is excluded. Steps count leftmost outermost reductions without sharing. The third program depends on the internal encoding. The abstract splice laws alone do not guarantee this shortcut.</p>
+      <details><summary>Inspect the extractor and the short probe</summary>
+        <p>Each state has the form W W q, where q is a label. The extractor U recovers W W. Supplying the triangle label to U x rebuilds the triangle without storing W in the probe.</p>
+        <pre id="recoveredTerms"></pre>
+        <a class="compare" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/recover_builder.py">Replay the search and all six inputs →</a>
       </details>
     </section>
     <footer><a href="square.html#addition">Partial application</a><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/hidden_groups.py">Experiment source</a></footer>

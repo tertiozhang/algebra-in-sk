@@ -76,7 +76,7 @@ def narrow(tests, bound=8):
     return refine([((x, y), z) for x, y, z in tests], bound, complete)
 
 
-def refine(tests, bound, complete, fuel=32, *, normal=True):
+def refine(tests, bound, complete, fuel=32, *, normal=True, arguments_to=None):
     """Refine normal forms or all syntax trees. Copies share a hole name."""
     stats = Counter()
     answers = []
@@ -120,7 +120,16 @@ def refine(tests, bound, complete, fuel=32, *, normal=True):
             if cost <= bound:
                 visit(fill(t, h, value), (holes - {h}).union(children), cost)
 
-    visit("?", {"?"}, 1)
+    if arguments_to is None:
+        visit("?", {"?"}, 1)
+    else:
+        # Synthesize a nonempty argument list. Only its leaves count toward bound.
+        term, holes = arguments_to, set()
+        for count in range(1, bound + 1):
+            hole = f"?{count}:"
+            term = term, hole
+            holes.add(hole)
+            visit(term, holes, count)
     return sorted(answers, key=size), stats
 
 
