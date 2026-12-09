@@ -126,6 +126,7 @@ function evaluateLaws() {
   if (op[0] === "rotate") spec.unshift(["Period four", "f⁴(x) = x", x => f(f(f(f(x)))) === x, "Four quarter turns restore the original point."]);
   if (data.models) {
     const g = x => data.models[0].inverse[x];
+    // The other binary entries also test selection and endpoint laws.
     spec.splice(2, 2);
     spec.unshift(["Closure", "x ⋆ y ∈ {e, a}", (x,y) => points.includes(f(x,y)), "Every product stays in the carrier."],
       ["Two-sided identity", "e ⋆ x = x ⋆ e = x", x => f(0,x) === x && f(x,0) === x, "The identity leaves either input unchanged."],
@@ -139,7 +140,8 @@ function evaluateLaws() {
       if (!test(...args)) { failures++; if (!witness) witness = args; }
     }
     enumerate([]);
-    return {name, eq, meaning, total, failures, witness};
+    const required = data.models && ["Closure", "Associativity", "Two-sided identity", "Two-sided inverse"].includes(name);
+    return {name, eq, meaning, total, failures, witness, required};
   });
 }
 function lawText(l) {
@@ -148,6 +150,7 @@ function lawText(l) {
   const args = l.witness.map((v,i) => "xyz"[i] + " = " + label(v)).join(", ");
   let example;
   if (binary() && l.name === "Idempotence") {
+    if (data.models) return "For e, we have e ⋆ e = e. For a, we have a ⋆ a = e ≠ a. This one counterexample disproves idempotence. In fact, only the identity can satisfy x ⋆ x = x in a group. Multiply both sides by the inverse of x to get x = e.";
     example = "Combining " + label(x) + " with itself gives " + label(f(x,x));
   } else if (binary()) {
     example = "The result is " + label(f(x,y)) + (l.name === "Commutativity" ? ". Reversing the inputs gives " + label(f(y,x)) : "");
@@ -158,12 +161,24 @@ function lawText(l) {
     label(l.name === "Homomorphism" ? join(f(x),f(y)) : join(f(y),f(x)));
   return l.failures + " of " + l.total + " cases " + (l.failures === 1 ? "fails" : "fail") + ". Try " + args + ". " + example + ".";
 }
-function lawsView() {
-  const note = binary() ? "Here ⋆ denotes the selected operation." : "Here f denotes this map and ⋆ denotes the color–shape splice.";
-  return '<p class="detailnote">Checked on all ' + points.length + ' points. ' + note + ' Expand a row for evidence.</p>' +
-    laws.map(l => '<details><summary><span class="lawname">' + l.name + '</span><span class="equation">' + l.eq +
-      '</span><span class="tag ' + (l.failures ? 'fail' : '') + '">' + (l.failures ? 'Fails' : 'Holds') +
+function lawRows(rows) {
+  return rows.map(l => '<details><summary><span class="lawname">' + l.name + '</span><span class="equation">' + l.eq +
+      '</span><span class="tag ' + (l.failures ? 'fail' : '') + '">' + (l.failures ? 'Does not hold' : 'Holds') +
       '</span></summary><div class="explain">' + lawText(l) + '</div></details>').join("");
+}
+function lawsView() {
+  if (data.models) {
+    const required = laws.filter(l => l.required);
+    const passed = required.filter(l => !l.failures).length;
+    return '<h2>Group axioms <span class="tag ' + (passed < required.length ? 'fail' : '') + '">' +
+      passed + ' of ' + required.length + ' hold</span></h2>' +
+      '<p class="detailnote">Every axiom must hold for all inputs. One counterexample would rule out a group.</p>' +
+      lawRows(required) + '<h2>Additional properties</h2>' +
+      '<p class="detailnote">Neither property is required for a group. A counterexample rules out only that property.</p>' +
+      lawRows(laws.filter(l => !l.required));
+  }
+  const note = binary() ? "Here ⋆ denotes the selected operation." : "Here f denotes this map and ⋆ denotes the color–shape splice.";
+  return '<p class="detailnote">Each row is a separate question about all ' + points.length + ' points. One counterexample disproves that law. ' + note + '</p>' + lawRows(laws);
 }
 function tableView() {
   if (!binary()) return '<p class="detailnote">Choose a mapping to inspect it above. This map has ' + new Set(data.action).size +
