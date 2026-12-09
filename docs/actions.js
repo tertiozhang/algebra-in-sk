@@ -357,7 +357,24 @@ const SK_DATA = {
         "((S ((S (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)))) ((S ((S K) K)) (K K)))) ((S (K ((S ((S ((S K) K)) (K (S K)))) (K K)))) ((S ((S K) K)) (K (S K)))))"
       ],
       "multiply": "((S (K S)) K)",
-      "invert": "((S ((S (K ((S (K (S S))) (S S)))) K)) K)"
+      "invert": "((S ((S (K ((S (K (S S))) (S S)))) K)) K)",
+      "iterators": [
+        {
+          "term": "((S ((S (K ((S (K (S S))) (S S)))) K)) K)",
+          "leaves": 11,
+          "steps": 5680
+        },
+        {
+          "term": "(((S S) ((S S) (S K))) ((S (K S)) K))",
+          "leaves": 10,
+          "steps": 5872
+        },
+        {
+          "term": "((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) ((S (K S)) K))))",
+          "leaves": 16,
+          "steps": 5776
+        }
+      ]
     },
     "symmetry": {
       "total": 8,

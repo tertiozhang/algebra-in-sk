@@ -33,7 +33,7 @@ def incompatible(u, goal):
             any(incompatible(a, b) for a, b in zip(args, expected)))
 
 
-def synthesize(spec, audit=False):
+def candidates(spec, *, normal=True):
     args, goal, bound = spec
     unknown = set()
 
@@ -43,9 +43,15 @@ def synthesize(spec, audit=False):
             unknown.add(t)
         return answer is True
 
-    hits, stats = refine([(args, goal)], bound, complete, FUEL)
+    hits, stats = refine([(args, goal)], bound, complete, FUEL, normal=normal)
     for t in hits:
         assert normalize(app(lower(t), *args)) == goal
+    return hits, stats, unknown
+
+
+def synthesize(spec, audit=False):
+    args, goal, bound = spec
+    hits, stats, unknown = candidates(spec)
     if audit:
         # Independent full traversal without pruning, including unresolved terms.
         confirmed, unresolved = set(), set()

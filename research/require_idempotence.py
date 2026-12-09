@@ -76,8 +76,8 @@ def narrow(tests, bound=8):
     return refine([((x, y), z) for x, y, z in tests], bound, complete)
 
 
-def refine(tests, bound, complete, fuel=32):
-    """Refine partial normal forms. All copies of a hole share its name."""
+def refine(tests, bound, complete, fuel=32, *, normal=True):
+    """Refine normal forms or all syntax trees. Copies share a hole name."""
     stats = Counter()
     answers = []
 
@@ -109,9 +109,14 @@ def refine(tests, bound, complete, fuel=32):
         # tree-size limit. Running out of symbolic fuel never proves failure.
         h = needed or min(holes)
         a, b = h + "0", h + "1"
-        for value, children in (("S", ()), ("K", ()), (("S", a), (a,)),
-                                (("K", a), (a,)), ((("S", a), b), (a, b))):
-            cost = minimum + len(children)
+        branches = [("S", ()), ("K", ())]
+        if normal:
+            branches.extend([(("S", a), (a,)), (("K", a), (a,)), ((("S", a), b), (a, b))])
+        else:
+            branches.append(((a, b), (a, b)))
+        for value, children in branches:
+            # A raw application replaces one hole by two, with no new S/K head.
+            cost = minimum + (len(children) if normal else int(bool(children)))
             if cost <= bound:
                 visit(fill(t, h, value), (holes - {h}).union(children), cost)
 

@@ -6,8 +6,8 @@
   <title>A group of SK programs · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <script defer src="actions.js?v=group1"></script>
-  <script defer src="square.js?v=group1"></script>
+  <script defer src="actions.js?v=cube1"></script>
+  <script defer src="square.js?v=cube1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -38,6 +38,13 @@
       <details><summary>How the SK programs work</summary>
         <p>B f g x reduces to f (g x). The program C applies f three times. Every symmetry in D₄ has fourth power e, so C computes its inverse here.</p>
         <pre id="terms"></pre>
+      </details>
+      <h2 id="iteration">Can a shorter program take more steps?</h2>
+      <p>All three programs compute f(f(f(x))) for arbitrary f and x. The shortest closed SK normal forms for this task have 11 leaves. Allowing a program to contain a pending reduction gives a 10-leaf example. Its own normal form has 16 leaves.</p>
+      <table aria-label="Three ways to invert a symmetry" id="iterators"></table>
+      <p>Leaves count occurrences of S and K. Steps sum leftmost outermost reductions across eight symmetries and four corners. Each run starts with the displayed program. The minimum for unrestricted expressions remains open.</p>
+      <details><summary>Inspect the three SK expressions</summary><pre id="expressions"></pre>
+        <a class="compare" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/cube_certificate.py">Check the lower bound →</a>
       </details>
     </section>
     <footer><a href="./#rotate">Quarter turn</a><a href="./#swap">Reflection</a><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/program_group.py">Experiment source</a></footer>

@@ -2,6 +2,12 @@
 const {actions, table, inverse, programs, multiply, invert} = SK_DATA.swap.group;
 const names = ["e", "ρ", "ρ²", "ρ³", "σ", "σρ", "σρ²", "σρ³"];
 const $ = id => document.getElementById(id);
+const versions = ["Original C", "Shorter term", "Shorter term after reduction"];
+const rows = SK_DATA.swap.group.iterators;
+$("iterators").innerHTML = '<thead><tr><th scope="col">Program</th><th scope="col">Leaves</th><th scope="col">Steps</th></tr></thead><tbody>' +
+  rows.map((r, i) => '<tr><th scope="row">' + versions[i] + '</th><td>' + r.leaves +
+    '</td><td>' + r.steps.toLocaleString("en-US") + '</td></tr>').join("") + '</tbody>';
+$("expressions").textContent = rows.map((r, i) => versions[i] + "\n" + r.term).join("\n\n");
 let row = 4, col = 1;
 $("cayley").innerHTML = '<thead><tr><th>∘</th>' +
   names.map(n => '<th scope="col">' + n + '</th>').join("") + '</tr></thead><tbody>' +
