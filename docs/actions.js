@@ -8937,6 +8937,918 @@ const SK_DATA = {
         1570,
         1477
       ]
+    },
+    "wordPolynomials": {
+      "samples": [
+        {
+          "i": -6,
+          "j": 4,
+          "t": -2,
+          "x": "bbbbbbABBBB",
+          "cases": [
+            {
+              "target": -4,
+              "reduced": "bbbbbbABBBBBBBBa",
+              "yes": false,
+              "steps": 1721
+            },
+            {
+              "target": 4,
+              "reduced": "bbbbbb",
+              "yes": true,
+              "steps": 6590
+            }
+          ]
+        },
+        {
+          "i": -5,
+          "j": 4,
+          "t": -1,
+          "x": "bbbbbABBBB",
+          "cases": [
+            {
+              "target": -2,
+              "reduced": "bbbbbABBBBBBa",
+              "yes": false,
+              "steps": 1587
+            },
+            {
+              "target": 1,
+              "reduced": "bbbbbABBBa",
+              "yes": false,
+              "steps": 5409
+            }
+          ]
+        },
+        {
+          "i": -4,
+          "j": 4,
+          "t": 0,
+          "x": "bbbbABBBB",
+          "cases": [
+            {
+              "target": 0,
+              "reduced": "bbbbABBBBa",
+              "yes": false,
+              "steps": 1453
+            },
+            {
+              "target": 0,
+              "reduced": "bbbbABBBBa",
+              "yes": false,
+              "steps": 4355
+            }
+          ]
+        },
+        {
+          "i": -3,
+          "j": 4,
+          "t": 1,
+          "x": "bbbABBBB",
+          "cases": [
+            {
+              "target": 2,
+              "reduced": "bbbABBa",
+              "yes": false,
+              "steps": 1319
+            },
+            {
+              "target": 1,
+              "reduced": "bbbABBBa",
+              "yes": false,
+              "steps": 3459
+            }
+          ]
+        },
+        {
+          "i": -2,
+          "j": 4,
+          "t": 2,
+          "x": "bbABBBB",
+          "cases": [
+            {
+              "target": 4,
+              "reduced": "bb",
+              "yes": true,
+              "steps": 1221
+            },
+            {
+              "target": 4,
+              "reduced": "bb",
+              "yes": true,
+              "steps": 2736
+            }
+          ]
+        },
+        {
+          "i": -5,
+          "j": 3,
+          "t": -2,
+          "x": "bbbbbABBB",
+          "cases": [
+            {
+              "target": -4,
+              "reduced": "bbbbbABBBBBBBa",
+              "yes": false,
+              "steps": 1424
+            },
+            {
+              "target": 4,
+              "reduced": "bbbbbAba",
+              "yes": false,
+              "steps": 4393
+            }
+          ]
+        },
+        {
+          "i": -4,
+          "j": 3,
+          "t": -1,
+          "x": "bbbbABBB",
+          "cases": [
+            {
+              "target": -2,
+              "reduced": "bbbbABBBBBa",
+              "yes": false,
+              "steps": 1290
+            },
+            {
+              "target": 1,
+              "reduced": "bbbbABBa",
+              "yes": false,
+              "steps": 3513
+            }
+          ]
+        },
+        {
+          "i": -3,
+          "j": 3,
+          "t": 0,
+          "x": "bbbABBB",
+          "cases": [
+            {
+              "target": 0,
+              "reduced": "bbbABBBa",
+              "yes": false,
+              "steps": 1156
+            },
+            {
+              "target": 0,
+              "reduced": "bbbABBBa",
+              "yes": false,
+              "steps": 2688
+            }
+          ]
+        },
+        {
+          "i": -2,
+          "j": 3,
+          "t": 1,
+          "x": "bbABBB",
+          "cases": [
+            {
+              "target": 2,
+              "reduced": "bbABa",
+              "yes": false,
+              "steps": 1022
+            },
+            {
+              "target": 1,
+              "reduced": "bbABBa",
+              "yes": false,
+              "steps": 2015
+            }
+          ]
+        },
+        {
+          "i": -1,
+          "j": 3,
+          "t": 2,
+          "x": "bABBB",
+          "cases": [
+            {
+              "target": 4,
+              "reduced": "bAba",
+              "yes": false,
+              "steps": 870
+            },
+            {
+              "target": 4,
+              "reduced": "bAba",
+              "yes": false,
+              "steps": 1462
+            }
+          ]
+        },
+        {
+          "i": -4,
+          "j": 2,
+          "t": -2,
+          "x": "bbbbABB",
+          "cases": [
+            {
+              "target": -4,
+              "reduced": "bbbbABBBBBBa",
+              "yes": false,
+              "steps": 1127
+            },
+            {
+              "target": 4,
+              "reduced": "bbbbAbba",
+              "yes": false,
+              "steps": 2698
+            }
+          ]
+        },
+        {
+          "i": -3,
+          "j": 2,
+          "t": -1,
+          "x": "bbbABB",
+          "cases": [
+            {
+              "target": -2,
+              "reduced": "bbbABBBBa",
+              "yes": false,
+              "steps": 993
+            },
+            {
+              "target": 1,
+              "reduced": "bbbABa",
+              "yes": false,
+              "steps": 2049
+            }
+          ]
+        },
+        {
+          "i": -2,
+          "j": 2,
+          "t": 0,
+          "x": "bbABB",
+          "cases": [
+            {
+              "target": 0,
+              "reduced": "bbABBa",
+              "yes": false,
+              "steps": 859
+            },
+            {
+              "target": 0,
+              "reduced": "bbABBa",
+              "yes": false,
+              "steps": 1453
+            }
+          ]
+        },
+        {
+          "i": -1,
+          "j": 2,
+          "t": 1,
+          "x": "bABB",
+          "cases": [
+            {
+              "target": 2,
+              "reduced": "b",
+              "yes": true,
+              "steps": 757
+            },
+            {
+              "target": 1,
+              "reduced": "bABa",
+              "yes": false,
+              "steps": 1003
+            }
+          ]
+        },
+        {
+          "i": 0,
+          "j": 2,
+          "t": 2,
+          "x": "ABB",
+          "cases": [
+            {
+              "target": 4,
+              "reduced": "Abba",
+              "yes": false,
+              "steps": 553
+            },
+            {
+              "target": 4,
+              "reduced": "Abba",
+              "yes": false,
+              "steps": 645
+            }
+          ]
+        },
+        {
+          "i": -3,
+          "j": 1,
+          "t": -2,
+          "x": "bbbAB",
+          "cases": [
+            {
+              "target": -4,
+              "reduced": "bbbABBBBBa",
+              "yes": false,
+              "steps": 810
+            },
+            {
+              "target": 4,
+              "reduced": "bbbAbbba",
+              "yes": false,
+              "steps": 1376
+            }
+          ]
+        },
+        {
+          "i": -2,
+          "j": 1,
+          "t": -1,
+          "x": "bbAB",
+          "cases": [
+            {
+              "target": -2,
+              "reduced": "bbABBBa",
+              "yes": false,
+              "steps": 676
+            },
+            {
+              "target": 1,
+              "reduced": "bb",
+              "yes": true,
+              "steps": 1009
+            }
+          ]
+        },
+        {
+          "i": -1,
+          "j": 1,
+          "t": 0,
+          "x": "bAB",
+          "cases": [
+            {
+              "target": 0,
+              "reduced": "bABa",
+              "yes": false,
+              "steps": 542
+            },
+            {
+              "target": 0,
+              "reduced": "bABa",
+              "yes": false,
+              "steps": 610
+            }
+          ]
+        },
+        {
+          "i": 0,
+          "j": 1,
+          "t": 1,
+          "x": "AB",
+          "cases": [
+            {
+              "target": 2,
+              "reduced": "Aba",
+              "yes": false,
+              "steps": 390
+            },
+            {
+              "target": 1,
+              "reduced": "",
+              "yes": true,
+              "steps": 417
+            }
+          ]
+        },
+        {
+          "i": 1,
+          "j": 1,
+          "t": 2,
+          "x": "BAB",
+          "cases": [
+            {
+              "target": 4,
+              "reduced": "BAbbba",
+              "yes": false,
+              "steps": 517
+            },
+            {
+              "target": 4,
+              "reduced": "BAbbba",
+              "yes": false,
+              "steps": 593
+            }
+          ]
+        },
+        {
+          "i": -2,
+          "j": 0,
+          "t": -2,
+          "x": "bbA",
+          "cases": [
+            {
+              "target": -4,
+              "reduced": "bbABBBBa",
+              "yes": false,
+              "steps": 505
+            },
+            {
+              "target": 4,
+              "reduced": "bbAbbbba",
+              "yes": false,
+              "steps": 555
+            }
+          ]
+        },
+        {
+          "i": -1,
+          "j": 0,
+          "t": -1,
+          "x": "bA",
+          "cases": [
+            {
+              "target": -2,
+              "reduced": "bABBa",
+              "yes": false,
+              "steps": 375
+            },
+            {
+              "target": 1,
+              "reduced": "bAba",
+              "yes": false,
+              "steps": 363
+            }
+          ]
+        },
+        {
+          "i": 0,
+          "j": 0,
+          "t": 0,
+          "x": "A",
+          "cases": [
+            {
+              "target": 0,
+              "reduced": "",
+              "yes": true,
+              "steps": 271
+            },
+            {
+              "target": 0,
+              "reduced": "",
+              "yes": true,
+              "steps": 281
+            }
+          ]
+        },
+        {
+          "i": 1,
+          "j": 0,
+          "t": 1,
+          "x": "BA",
+          "cases": [
+            {
+              "target": 2,
+              "reduced": "BAbba",
+              "yes": false,
+              "steps": 380
+            },
+            {
+              "target": 1,
+              "reduced": "BAba",
+              "yes": false,
+              "steps": 385
+            }
+          ]
+        },
+        {
+          "i": 2,
+          "j": 0,
+          "t": 2,
+          "x": "BBA",
+          "cases": [
+            {
+              "target": 4,
+              "reduced": "BBAbbbba",
+              "yes": false,
+              "steps": 507
+            },
+            {
+              "target": 4,
+              "reduced": "BBAbbbba",
+              "yes": false,
+              "steps": 591
+            }
+          ]
+        },
+        {
+          "i": -1,
+          "j": -1,
+          "t": -2,
+          "x": "bAb",
+          "cases": [
+            {
+              "target": -4,
+              "reduced": "bABBBa",
+              "yes": false,
+              "steps": 515
+            },
+            {
+              "target": 4,
+              "reduced": "bAbbbbba",
+              "yes": false,
+              "steps": 539
+            }
+          ]
+        },
+        {
+          "i": 0,
+          "j": -1,
+          "t": -1,
+          "x": "Ab",
+          "cases": [
+            {
+              "target": -2,
+              "reduced": "ABa",
+              "yes": false,
+              "steps": 385
+            },
+            {
+              "target": 1,
+              "reduced": "Abba",
+              "yes": false,
+              "steps": 351
+            }
+          ]
+        },
+        {
+          "i": 1,
+          "j": -1,
+          "t": 0,
+          "x": "BAb",
+          "cases": [
+            {
+              "target": 0,
+              "reduced": "BAba",
+              "yes": false,
+              "steps": 546
+            },
+            {
+              "target": 0,
+              "reduced": "BAba",
+              "yes": false,
+              "steps": 618
+            }
+          ]
+        },
+        {
+          "i": 2,
+          "j": -1,
+          "t": 1,
+          "x": "BBAb",
+          "cases": [
+            {
+              "target": 2,
+              "reduced": "BBAbbba",
+              "yes": false,
+              "steps": 685
+            },
+            {
+              "target": 1,
+              "reduced": "BBAbba",
+              "yes": false,
+              "steps": 982
+            }
+          ]
+        },
+        {
+          "i": 3,
+          "j": -1,
+          "t": 2,
+          "x": "BBBAb",
+          "cases": [
+            {
+              "target": 4,
+              "reduced": "BBBAbbbbba",
+              "yes": false,
+              "steps": 824
+            },
+            {
+              "target": 4,
+              "reduced": "BBBAbbbbba",
+              "yes": false,
+              "steps": 1438
+            }
+          ]
+        },
+        {
+          "i": 0,
+          "j": -2,
+          "t": -2,
+          "x": "Abb",
+          "cases": [
+            {
+              "target": -4,
+              "reduced": "ABBa",
+              "yes": false,
+              "steps": 551
+            },
+            {
+              "target": 4,
+              "reduced": "Abbbbbba",
+              "yes": false,
+              "steps": 571
+            }
+          ]
+        },
+        {
+          "i": 1,
+          "j": -2,
+          "t": -1,
+          "x": "BAbb",
+          "cases": [
+            {
+              "target": -2,
+              "reduced": "B",
+              "yes": true,
+              "steps": 766
+            },
+            {
+              "target": 1,
+              "reduced": "BAbbba",
+              "yes": false,
+              "steps": 984
+            }
+          ]
+        },
+        {
+          "i": 2,
+          "j": -2,
+          "t": 0,
+          "x": "BBAbb",
+          "cases": [
+            {
+              "target": 0,
+              "reduced": "BBAbba",
+              "yes": false,
+              "steps": 871
+            },
+            {
+              "target": 0,
+              "reduced": "BBAbba",
+              "yes": false,
+              "steps": 1489
+            }
+          ]
+        },
+        {
+          "i": 3,
+          "j": -2,
+          "t": 1,
+          "x": "BBBAbb",
+          "cases": [
+            {
+              "target": 2,
+              "reduced": "BBBAbbbba",
+              "yes": false,
+              "steps": 1010
+            },
+            {
+              "target": 1,
+              "reduced": "BBBAbbba",
+              "yes": false,
+              "steps": 2098
+            }
+          ]
+        },
+        {
+          "i": 4,
+          "j": -2,
+          "t": 2,
+          "x": "BBBBAbb",
+          "cases": [
+            {
+              "target": 4,
+              "reduced": "BBBBAbbbbbba",
+              "yes": false,
+              "steps": 1149
+            },
+            {
+              "target": 4,
+              "reduced": "BBBBAbbbbbba",
+              "yes": false,
+              "steps": 2792
+            }
+          ]
+        },
+        {
+          "i": 1,
+          "j": -3,
+          "t": -2,
+          "x": "BAbbb",
+          "cases": [
+            {
+              "target": -4,
+              "reduced": "BABa",
+              "yes": false,
+              "steps": 880
+            },
+            {
+              "target": 4,
+              "reduced": "BAbbbbbbba",
+              "yes": false,
+              "steps": 1386
+            }
+          ]
+        },
+        {
+          "i": 2,
+          "j": -3,
+          "t": -1,
+          "x": "BBAbbb",
+          "cases": [
+            {
+              "target": -2,
+              "reduced": "BBAba",
+              "yes": false,
+              "steps": 1037
+            },
+            {
+              "target": 1,
+              "reduced": "BBAbbbba",
+              "yes": false,
+              "steps": 2022
+            }
+          ]
+        },
+        {
+          "i": 3,
+          "j": -3,
+          "t": 0,
+          "x": "BBBAbbb",
+          "cases": [
+            {
+              "target": 0,
+              "reduced": "BBBAbbba",
+              "yes": false,
+              "steps": 1176
+            },
+            {
+              "target": 0,
+              "reduced": "BBBAbbba",
+              "yes": false,
+              "steps": 2768
+            }
+          ]
+        },
+        {
+          "i": 4,
+          "j": -3,
+          "t": 1,
+          "x": "BBBBAbbb",
+          "cases": [
+            {
+              "target": 2,
+              "reduced": "BBBBAbbbbba",
+              "yes": false,
+              "steps": 1315
+            },
+            {
+              "target": 1,
+              "reduced": "BBBBAbbbba",
+              "yes": false,
+              "steps": 3612
+            }
+          ]
+        },
+        {
+          "i": 5,
+          "j": -3,
+          "t": 2,
+          "x": "BBBBBAbbb",
+          "cases": [
+            {
+              "target": 4,
+              "reduced": "BBBBBAbbbbbbba",
+              "yes": false,
+              "steps": 1454
+            },
+            {
+              "target": 4,
+              "reduced": "BBBBBAbbbbbbba",
+              "yes": false,
+              "steps": 4535
+            }
+          ]
+        },
+        {
+          "i": 2,
+          "j": -4,
+          "t": -2,
+          "x": "BBAbbbb",
+          "cases": [
+            {
+              "target": -4,
+              "reduced": "BB",
+              "yes": true,
+              "steps": 1243
+            },
+            {
+              "target": 4,
+              "reduced": "BBAbbbbbbbba",
+              "yes": false,
+              "steps": 2642
+            }
+          ]
+        },
+        {
+          "i": 3,
+          "j": -4,
+          "t": -1,
+          "x": "BBBAbbbb",
+          "cases": [
+            {
+              "target": -2,
+              "reduced": "BBBAbba",
+              "yes": false,
+              "steps": 1342
+            },
+            {
+              "target": 1,
+              "reduced": "BBBAbbbbba",
+              "yes": false,
+              "steps": 3508
+            }
+          ]
+        },
+        {
+          "i": 4,
+          "j": -4,
+          "t": 0,
+          "x": "BBBBAbbbb",
+          "cases": [
+            {
+              "target": 0,
+              "reduced": "BBBBAbbbba",
+              "yes": false,
+              "steps": 1481
+            },
+            {
+              "target": 0,
+              "reduced": "BBBBAbbbba",
+              "yes": false,
+              "steps": 4495
+            }
+          ]
+        },
+        {
+          "i": 5,
+          "j": -4,
+          "t": 1,
+          "x": "BBBBBAbbbb",
+          "cases": [
+            {
+              "target": 2,
+              "reduced": "BBBBBAbbbbbba",
+              "yes": false,
+              "steps": 1620
+            },
+            {
+              "target": 1,
+              "reduced": "BBBBBAbbbbba",
+              "yes": false,
+              "steps": 5574
+            }
+          ]
+        },
+        {
+          "i": 6,
+          "j": -4,
+          "t": 2,
+          "x": "BBBBBBAbbbb",
+          "cases": [
+            {
+              "target": 4,
+              "reduced": "BBBBBBAbbbbbbbba",
+              "yes": false,
+              "steps": 1759
+            },
+            {
+              "target": 4,
+              "reduced": "BBBBBBAbbbbbbbba",
+              "yes": false,
+              "steps": 6706
+            }
+          ]
+        }
+      ],
+      "leaves": [
+        1466,
+        1502
+      ],
+      "terms": [
+        "((S (K ((S (K ((S ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K K))) (K K))) (K K))) (K K))) (K (S K)))) (K (S K)))) (K (S K)))) (K (S K))))) ((S ((S ((S ((S ((S ((S K) K)) (K ((S ((S K) K)) (K ((S ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K ((S (K (S (K (S ((S ((S K) K)) (K (K ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) ((S K) K))))))) (K ((S ((S K) K)) (K ((S ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) ((S K) K))))))) (K ((S ((S K) K)) (K ((S ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) ((S K) K))))))) (K ((S ((S K) K)) (K ((S ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K ((S (K K)) ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K (K ((S K) K))))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K ((S (K K)) ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K (K ((S K) K))))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K (K ((S K) K))))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K (K ((S K) K))))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) ((S K) K))))))) (K ((S ((S ((S K) K)) (K ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) K))))))))) (K ((S K) K)))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) ((S (K (S (K (S (K (S (K (S (K S)))))))))) (S (K (S (K (S (K (S (K K)))))))))))))) ((S (K K)) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K K)))))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) ((S (K K)) ((S ((S K) K)) (K ((S K) K)))))) (K ((S ((S (K S)) K)) ((S K) K)))))) (K (K ((S K) K)))))))) (K ((S (K K)) ((S ((S (K S)) K)) ((S K) K)))))))))))) (K (K K))))))",
+        "((S (K ((S (K ((S ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K K))) (K K))) (K K))) (K K))) (K (S K)))) (K (S K)))) (K (S K)))) (K (S K))))) ((S ((S ((S ((S ((S ((S K) K)) (K ((S ((S K) K)) (K ((S ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K ((S (K (S (K (S ((S ((S K) K)) (K (K ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) ((S K) K))))))) (K ((S ((S K) K)) (K ((S ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) ((S K) K))))))) (K ((S ((S K) K)) (K ((S ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) ((S K) K))))))) (K ((S ((S K) K)) (K ((S ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K ((S (K K)) ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K (K ((S K) K))))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K ((S (K K)) ((S (K K)) ((S (K K)) K))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K (K ((S K) K))))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K ((S K) K))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K (K ((S K) K))))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K ((S (K (S (K (S ((S ((S K) K)) (K (K (K (K (K (K (K (K ((S K) K))))))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) ((S K) K))))))) (K ((S ((S ((S K) K)) (K ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) K))))))))) (K ((S K) K)))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) ((S (K (S (K (S (K (S (K (S (K S)))))))))) (S (K (S (K (S (K (S (K K)))))))))))))) ((S (K K)) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K K)))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S ((S (K S)) ((S (K (S (K S)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S ((S K) K)) (K ((S K) K)))))))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S ((S (K S)) ((S ((S K) K)) (K ((S K) K))))) (K (K ((S K) K)))))))) (K K)))))) (K (K (K ((S K) K)))))))) ((S ((S (K S)) ((S ((S K) K)) (K ((S K) K))))) (K (K ((S K) K)))))))))))) (K (K K))))))"
+      ]
     }
   },
   "partial": {

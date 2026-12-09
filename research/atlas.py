@@ -41,6 +41,7 @@ from copy_grid import build as copy_grid
 from directional_words import build as directional_words
 from four_copies import build as four_copies
 from infinite_grid import build as infinite_grid
+from word_polynomials import build as word_polynomials
 
 
 OUT = Path(__file__).resolve().parents[1] / "docs" / "actions.js"
@@ -195,6 +196,7 @@ def build():
     data["reader"]["directionalWords"] = directional_words()
     data["reader"]["fourCopies"] = four_copies()
     data["reader"]["infiniteGrid"] = infinite_grid()
+    data["reader"]["wordPolynomials"] = word_polynomials()
     costs = [compare(p, q) for p, q in product(points, repeat=2)]
     data["partial"] = dict(arity=2, elements=list(map(fmt, points)), term=fmt(L),
                            leaves=size(L), action=[points.index(q) for p, q in product(points, repeat=2)],

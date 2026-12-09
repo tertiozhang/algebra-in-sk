@@ -126,6 +126,7 @@ S f g x  → f x (g x)
 | [同向复制多少次才能选出对角线？](https://tertiozhang.github.io/algebra-in-sk/copy.html#direction) | 在自由群网格上，任意正次数的同向复制都不能扩充可选集合。正反各一次则能选出任意两个行列都不同的点。 | [directional_words.py](research/directional_words.py) |
 | [多问一次能少用几次未知项？](https://tertiozhang.github.io/algebra-in-sk/budget.html) | 在 4×4 网格上限定四问，固定列表最少用 16 次未知项或其逆，按回答选择问题最坏只需 9 次。放宽到六问，两者都只需 6 次。 | [four_copies.py](research/four_copies.py) |
 | [一次能选出无限对角线吗？](https://tertiozhang.github.io/algebra-in-sk/copy.html#infinite) | 只拼接常量、输入和群逆元，有统一问数上限就无法判定 i = j。让同一个输入程序换一套字母运行，一问就够。 | [infinite_grid.py](research/infinite_grid.py) |
+| [从直线到抛物线](https://tertiozhang.github.io/algebra-in-sk/polynomial.html) | 用固定群字代入，一问恰能选出有限组直线和点的并或全平面。让输入自己生成下一次的字母，就能判定任意整数系数多项式关系 j = P(i + j)。 | [word_polynomials.py](research/word_polynomials.py) |
 | [任意两条规律都有解，三条就一定有解吗？](https://tertiozhang.github.io/algebra-in-sk/compatibility.html) | 四点拼接有四组最小冲突，每组恰好三条。三个 SK 程序足以覆盖全部 23 组可满足的目标。 | [law_bundles.py](research/law_bundles.py) |
 | 允许丢失信息会怎样？ | 旋转、反射、擦除能生成四点上的全部 28 种合法变换。 | [folds.py](research/folds.py) |
 | 加入第三种颜色呢？ | 同样配合可逆操作，完全擦除只生成 153 种变换，合并两色却能生成全部 1,449 种。 | [merge_cost.py](research/merge_cost.py) |
@@ -147,7 +148,7 @@ python3 -B verify.py
 
 第一条命令会找到 K 和 S K，并打印规约过程。第二条同时寻找一种打包方式和两个解包算子。[求解器](research/synthesize.py)默认搜索至多三个叶子的函数体，每侧至多规约 64 步。找到公共规约结果可以作为证明，预算耗尽时结论仍然是未知。
 
-`verify.py` 依次运行 51 组 Python 实验，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 依次运行 52 组 Python 实验，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

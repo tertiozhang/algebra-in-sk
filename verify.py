@@ -12,7 +12,7 @@ EXPERIMENTS = (
     "recover_builder", "uniform_recovery", "marked_cycle", "cycle_order", "first_mark",
     "stream_equality", "stream_integers", "quadratic_words", "free_products", "associativity_probe",
     "probe_grid", "copy_grid", "directional_words", "four_copies", "infinite_grid",
-    "law_bundles", "folds", "merge_cost",
+    "word_polynomials", "law_bundles", "folds", "merge_cost",
     "duplicate", "local_gates", "final_join",
     "shared_state", "probes", "joint_groups", "require_idempotence", "carrier_change",
     "adjoin_zero", "hole_order", "coupled_holes", "rewrite_scope", "selector_quotient",

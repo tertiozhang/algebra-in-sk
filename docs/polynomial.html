@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From a line to a parabola · Algebra in SK</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="atlas.css?v=group1">
+  <link rel="stylesheet" href="integers.css?v=1">
+  <style>
+    .stage{display:grid;grid-template-columns:minmax(0,285px) minmax(0,1fr);gap:28px;align-items:center}
+    #plot{display:grid;grid-template-columns:24px repeat(5,1fr);gap:5px;align-items:center;text-align:center;font:.86rem var(--mono)}
+    #plot span{color:#cad7f8}
+    #plot button{border-radius:6px;background:#304061;color:#b9c8e5;height:31px}
+    #plot button.yes{background:#98f2d5;color:#12203a}
+    #plot button[aria-pressed=true]{outline:2px solid white;outline-offset:1px}
+    #plot button:focus-visible{box-shadow:inset 0 0 0 3px #958dff}
+    #trace{display:grid;gap:9px;font-size:.92rem;overflow-wrap:anywhere}
+    #trace strong{font-size:1.4rem;color:#a1f3d7}
+    #trace code{font:1rem/1.5 var(--mono)}
+    #trace small{color:#c8d3f9;font-size:.87rem}
+    #trace hr{margin:4px 0;width:100%;border:0;border-top:1px solid #586383}
+    @media(max-width:630px){.stage{grid-template-columns:minmax(0,1fr);gap:15px}#plot{width:min(100%,285px);margin:auto}#trace{gap:5px}#plot button{height:29px}}
+  </style>
+  <script defer src="actions.js?v=polynomial1"></script>
+  <script defer src="polynomial.js?v=1"></script>
+</head>
+<body>
+  <header><div class="bar">
+    <a class="brand" href="./#reader"><img src="mark.svg" alt="" width="34" height="34">Algebra in SK</a>
+    <span class="brandnote">Free group</span>
+  </div></header>
+  <main class="experiment">
+    <a href="copy.html#infinite">← The infinite diagonal</a>
+    <h1>From a line to a parabola</h1>
+    <p>The same word x can supply the alphabet for its next run. Select a point, then switch between a fixed alphabet and one computed by x. Green points pass the test.</p>
+    <section class="lab" aria-label="Select an integer point and a substitution">
+      <div class="groupcontrols">
+        <button id="line">Fixed · j = 2t</button>
+        <button id="curve">Computed · j = t²</button>
+      </div>
+      <div class="stage">
+        <div id="plot" role="group" aria-label="Horizontal axis t, vertical axis j"></div>
+        <div id="trace" aria-live="polite">
+          <strong id="coordinates"></strong>
+          <code id="input"></code>
+          <small id="alphabet"></small>
+          <code id="exponent"></code>
+          <hr>
+          <code id="rule"></code>
+          <strong id="answer"></strong>
+          <small id="stats"></small>
+        </div>
+      </div>
+    </section>
+    <p>Read t horizontally and j vertically. Each point represents the word x = Bⁱ A Bʲ, where t = i + j. The letters a and b are the inverses of A and B. The empty word is ε.</p>
+    <h2>How does a word square a number?</h2>
+    <p>Erase A and a. Let B stand for a word u and b for its inverse. Running x now gives uᵗ. Start with u = B² and you get B raised to 2t. Start with u = B and run x twice, feeding the first result into the second run, and you get B raised to t².</p>
+    <p>Call the resulting exponent m. The question J(x B⁻ᵐ a) asks whether a multiplication rule is associative. This word has net A count zero, so it passes exactly when it reduces to a power of B. The middle A and a cancel precisely when j = m.</p>
+    <details><summary>Could a different fixed alphabet do this?</summary>
+      <p>Even with finitely many fixed substitutions of group words for A and B, one question can select only the whole plane or a finite union of lines and points. Any line meets the parabola in at most two points. Every bounded decision tree built from these questions therefore misses some distinction on the infinite grid.</p>
+      <p>The proof uses the big powers property of free groups. It applies to this question language. More general SK programs can use the input to compute the next substitution.</p>
+    </details>
+    <details><summary>Inspect the selected SK term</summary>
+      <p>Two independent SK reducers checked both tests at all 45 displayed points. The step counts refer to leftmost outermost tree reduction. The general claim follows from the algebraic proof.</p>
+      <pre id="term"></pre>
+    </details>
+    <footer><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/word_polynomials.py">Experiment source</a><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/研究日志.md#L1825">Proof in Chinese</a></footer>
+  </main>
+</body>
+</html>
