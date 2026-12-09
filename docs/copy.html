@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One question, any subset · Algebra in SK</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="atlas.css?v=group1">
+  <link rel="stylesheet" href="integers.css?v=1">
+  <style>
+    #choices,.pairs{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    #choices button{color:#d6dff6;background:#273657;padding:13px 4px;border:1px solid #54658b;border-radius:10px}
+    #choices button[aria-pressed=true]{color:#112743;background:#a1f3d7;border-color:#a1f3d7}
+    #choices b{display:block;font:600 1.24rem var(--mono)}
+    #choices small{display:block;margin-top:5px;font-size:.85rem}
+    #formulaText{font:1rem/1.45 var(--mono);overflow-wrap:anywhere;color:#cbd8ff;margin-top:16px}
+    #formulaText b{color:#a1f3d7}
+    #detail{font-size:.91rem;margin:12px 0 0}
+    .inputs{padding:17px 12px}
+    #questions{display:grid;gap:6px;margin-bottom:14px}
+    #questions div{display:grid;grid-template-columns:1fr 54px 100px;gap:9px;align-items:center}
+    #questions code{text-align:right}
+    #questions b{color:#b1efd9}
+    .pairs span{border-top:1px solid #586583;padding:14px 0 0;text-align:center}
+    .pairs b{display:block;font:600 1.25rem var(--mono);margin-top:6px;color:#a1f3d7}
+    @media(max-width:520px){.stage{padding:16px 12px}#questions div{font-size:.85rem;grid-template-columns:1fr 34px 86px;gap:6px}.pairs span{font-size:.85rem}.pairs b{font-size:1rem}#choices small{font-size:.78rem}}
+  </style>
+  <script defer src="actions.js?v=copy1"></script>
+  <script defer src="copy.js?v=1"></script>
+</head>
+<body>
+  <header><div class="bar">
+    <a class="brand" href="./#reader"><img src="mark.svg" alt="" width="34" height="34">Algebra in SK</a>
+    <span class="brandnote">Free group</span>
+  </div></header>
+  <main class="experiment">
+    <a href="grid.html">← Questions with one occurrence</a>
+    <h1>One question, any subset</h1>
+    <p>Pick the words that should get a yes. The question below accepts exactly those words among the four shown. Try the diagonal. No question using x just once can select it.</p>
+    <section class="lab" aria-label="Choose a subset">
+      <div class="groupcontrols"><button id="diag">Diagonal</button><button id="all">All</button><button id="none">None</button></div>
+      <div class="stage">
+        <div id="choices"></div>
+        <div id="formulaText" role="status"></div>
+        <div id="detail"></div>
+      </div>
+    </section>
+    <p>Each green tile is a yes. J asks whether a <a href="quadratic.html#order">multiplication rule is associative</a>. The same unknown word x can now appear several times. X means its inverse. Lowercase a and b are the inverses of A and B. The number under each word counts SK steps for that input.</p>
+    <h2>Four questions distinguish sixteen words</h2>
+    <p>Choose a word and read its four answers. Every word gives a different sequence. Each question accepts two rows or two columns, numbered from zero.</p>
+    <section class="lab" aria-label="Identify a word by four answers">
+      <div class="inputs"><label>x <select id="word"></select></label></div>
+      <div class="stage" aria-live="polite">
+        <div id="questions"></div>
+        <div class="pairs">
+          <span>6 single-use tests<b id="six"></b></span>
+          <span>4 tests with copies<b id="four"></b></span>
+        </div>
+      </div>
+    </section>
+    <p>Four is the minimum because three yes or no questions have only eight possible answer sequences. Across all sixteen words, the four tests took 214,228 SK steps. The six simpler tests took 37,242. Each plan runs all its tests independently.</p>
+    <details><summary>How does a word express “or”?</summary>
+      <p>Write [u,v] for u v u⁻¹ v⁻¹. It becomes empty when either input is empty. The converse can fail when nonempty inputs commute. On a known finite domain the compiler can shift one input by conjugating it with a sufficiently large power of B to avoid these collisions.</p>
+      <p>For the four tiles above, [x z⁻¹,A] is empty exactly at z. Combine these tests for the selected tiles. The result has zero net counts of A and B, so J accepts it exactly when it is empty. A constant rejection handles the empty selection.</p>
+    </details>
+    <details><summary>Scope and verification</summary>
+      <p>The construction works for any promised finite set of distinct free group elements. It makes no promises outside that set. Query length and the cost of evaluating a query are unrestricted in the question count.</p>
+      <p>Two SK reducers checked all 64 results for the subset picker and all 160 results for the two fixed plans. The interactive page replays the exported data. Counts use leftmost outermost reductions on trees without sharing.</p>
+    </details>
+    <details><summary>Inspect the four SK questions</summary><div id="terms"></div></details>
+    <footer><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/copy_grid.py">Experiment source</a><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/研究日志.md">Research notebook</a></footer>
+  </main>
+</body>
+</html>
