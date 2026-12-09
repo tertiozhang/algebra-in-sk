@@ -54,6 +54,24 @@ def rectangle(m, n):
     return tuple(tuple(points.index((a, d)) for c, d in points) for a, b in points)
 
 
+def five_laws():
+    """Require the five unary tests simultaneously on the four-point splice."""
+    t = rectangle(2, 2)
+    xs = range(4)
+    ident = tuple(xs)
+    # Idempotence and involution force f(x) = x. Reversing the splice then fails.
+    x, y = next((i, j) for i, j in product(xs, repeat=2) if t[i][j] != t[j][i])
+    assert (x, y, t[x][y], t[y][x]) == (0, 1, 1, 0)
+    # Independent finite audit. Short-circuit on the first failed requirement.
+    def accepts(f):
+        return (compose(f, f) == f and compose(f, f) == ident and len(set(f)) == 4
+                and all(f[t[i][j]] == t[f[i]][f[j]] == t[f[j]][f[i]]
+                        for i, j in product(xs, repeat=2)))
+    matches = [f for f in product(xs, repeat=4) if accepts(f)]
+    assert not matches
+    return dict(tested=4**4, matches=len(matches), witness=[x, y, t[x][y], t[y][x]])
+
+
 def check_tables():
     hybrids = [t for t in models(4) if grid(t) == (2, 2)]
     assert len(hybrids) == 6
@@ -92,5 +110,6 @@ def check_sk():
 
 
 if __name__ == "__main__":
+    print("five simultaneous laws", five_laws())
     check_tables()
     check_sk()

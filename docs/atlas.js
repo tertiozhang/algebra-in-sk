@@ -6,7 +6,6 @@ const catalog = [
     ["idem", "∨", "Semilattice", "Keep the same elements and identity. Replace the inverse axiom with idempotence. The search finds a new operation where a combined with itself gives a. It also turns out to be commutative.", "e ⋆ x = x ⋆ e = x,   a ⋆ a = a", "require_idempotence", 1, 1]
   ]],
   ["Changing the carrier", [
-    ["carrier", "F", "One term, two laws", "Keep F and e fixed. On {e, a} the operation forms a group. On {e, z} it forms a semilattice. Try mixing a and z, then reverse the inputs.", "F x y →* x K y x", "carrier_change", 1, 2],
     ["zero", "H", "Group with zero", "Keep all three elements. Changing just a ⋆ z from a to z makes the whole table associative. The original group sits inside a monoid with an absorbing zero.", "a ⋆ a = e,   x ⋆ z = z ⋆ x = z", "adjoin_zero", 1, 2],
     ["reader", "D", "Beyond the table", "H and J multiply the same three elements. Choose a stored value below. The external reader D retrieves it from both programs. What happens when each program reads itself?", "D F →* F d e", "internal_observation", 1, 1],
     ["partial", "L", "Partial application", "Each program Hₓ implements the same multiplication table and carries a value x. Give Hᵧ just one input, a. Pass that unfinished call to Hₓ. Which value comes back?", "x ⋆ y = Hₓ e (Hᵧ a)", "partial_reader", 1, 2]
@@ -29,6 +28,9 @@ const catalog = [
     ["flip", "R", "Local swap", "Switch circles and squares only in the blue row. Both red objects stay fixed.", "R(a, b) = (a, a ⊕ b)", "local_gates", 2],
     ["reset", "M", "Point merge", "Turn the blue square into a blue circle. All three other points stay fixed.", "M(a, b) = (a, ¬a ∧ b)", "local_gates", 3],
     ["half", "H", "Half adder", "Read the two coordinates as truth values. The output color records AND and the output shape records XOR.", "H(a, b) = (a ∧ b, a ⊕ b)", "final_join", 3]
+  ]],
+  ["Archive", [
+    ["carrier", "F", "One term, two laws", "Keep F and e fixed. On {e, a} the operation forms a group. On {e, z} it forms a semilattice. Try mixing a and z, then reverse the inputs.", "F x y →* x K y x", "carrier_change", 1, 2]
   ]]
 ];
 const ops = new Map(catalog.flatMap(([, items]) => items.map(item => [item[0], item])));
@@ -59,7 +61,7 @@ $("browse").onclick = () => $("drawer").showModal();
 $("close").onclick = () => $("drawer").close();
 $("drawer").onclick = e => { if (e.target === $("drawer") || e.target.closest("a")) $("drawer").close(); };
 function select() {
-  const key = location.hash.slice(1);
+  const [key, view] = location.hash.slice(1).split("/");
   const comparing = (data?.models && !data.elements && SK_DATA[key]?.models && !SK_DATA[key].elements) ||
     (data?.elements && SK_DATA[key]?.elements);
   op = ops.get(key) || ops.get("splice");
@@ -82,6 +84,12 @@ function select() {
     '</span><div class="picks">' + points.map(i => '<button class="pick" data-side="' + side + '" data-point="' + i +
     '" title="' + nameOf(i) + '" aria-label="' + (binary() ? ["Left", "Right"][side] : "Input") + ' ' + label(i) + '">' + icon(i) + '</button>').join("") + '</div></div>').join("");
   laws = evaluateLaws();
+  const rejected = laws.some(l => l.required && l.failures);
+  $("kind").classList.toggle("archived", rejected);
+  if (rejected) $("kind").textContent = "Archived";
+  document.querySelector('[data-tab="laws"]').hidden = rejected;
+  if (rejected || view === "archive") tab = "archive";
+  else if (tab === "archive") tab = "laws";
   if (comparing) render();
   else reset();
   window.scrollTo(0, 0);
@@ -147,6 +155,15 @@ function evaluateLaws() {
     ["Anti-homomorphism", "f(x ⋆ y) = f(y) ⋆ f(x)", (x,y) => f(join(x,y)) === join(f(y),f(x)), "This map swaps the two roles in a splice."]
   ];
   if (op[0] === "rotate") spec.unshift(["Period four", "f⁴(x) = x", x => f(f(f(f(x)))) === x, "Four quarter turns restore the original point."]);
+  if (data.symmetry) {
+    spec.unshift(["Splice in either order", "f(x ⋆ y) ∈ {f(x) ⋆ f(y), f(y) ⋆ f(x)}",
+      (x,y) => [join(f(x),f(y)), join(f(y),f(x))].includes(f(join(x,y))),
+      "Each pair may preserve or reverse the order of the color–shape splice."]);
+  }
+  if (data.target) {
+    spec.unshift(["Definition", op[4], binary() ? (x,y) => f(x,y) === data.target[index(x,y)] :
+      x => f(x) === data.target[x], "The SK program returns the specified output for every input."]);
+  }
   if (op[0] === "partial") {
     spec.unshift(["Right projection", "x ⋆ y = y", (x,y) => f(x,y) === y, "The inner program supplies the result."]);
   } else if (data.elements) {
@@ -175,14 +192,23 @@ function evaluateLaws() {
       if (!test(...args)) { failures++; if (!witness) witness = args; }
     }
     enumerate([]);
-    const required = data.models && !data.elements && ["Closure", "Associativity", "Two-sided identity",
-      op[0] === "group" ? "Two-sided inverse" : "Idempotence"].includes(name);
+    const required = name === "Definition" ||
+      (op[0] === "partial" && name === "Right projection") ||
+      (data.elements && op[0] !== "partial" &&
+        ["Closure", "Two-sided identity", "Associativity", "Absorbing zero"].includes(name)) ||
+      (data.symmetry && ["Reversibility", "Splice in either order"].includes(name)) ||
+      (data.models && !data.elements && ["Closure", "Associativity", "Two-sided identity",
+        op[0] === "group" ? "Two-sided inverse" : "Idempotence"].includes(name));
     return {name, eq, meaning, total, failures, witness, required};
   });
 }
 function lawText(l) {
   if (!l.failures) return l.meaning + " All " + l.total + " cases pass.";
   const [x,y] = l.witness, f = act;
+  if (l.name === "Definition") return "Rejected. For " + l.witness.map(label).join(" and ") +
+    ", the expected output is " + label(data.target[index(x,y)]) + " but this term gives " + label(f(x,y)) + ".";
+  if (l.name === "Splice in either order") return "Rejected. For " + label(x) + " and " + label(y) +
+    ", neither order produces " + label(f(join(x,y))) + ".";
   if (l.name === "Absorbing zero") return "The left product z ⋆ a is z, but a ⋆ z gives a.";
   if (data.elements && l.name === "Associativity")
     return "The two subsets are each associative. On their union, (a ⋆ a) ⋆ z = e ⋆ z = z, but a ⋆ (a ⋆ z) = a ⋆ a = e.";
@@ -200,49 +226,67 @@ function lawText(l) {
     example = "One step gives " + label(f(x)) + " and two steps give " + label(f(f(x)));
   else example = "The left side gives " + label(f(join(x,y))) + " and the right side gives " +
     label(l.name === "Homomorphism" ? join(f(x),f(y)) : join(f(y),f(x)));
-  return l.failures + " of " + l.total + " cases " + (l.failures === 1 ? "fails" : "fail") + ". Try " + args + ". " + example + ".";
+  let text = l.failures + " of " + l.total + " cases " + (l.failures === 1 ? "fails" : "fail") + ". Try " + args + ". " + example + ".";
+  const kept = data.symmetry?.remaining[l.name];
+  if (kept !== undefined) {
+    text += " If required, this law would rule out the current map. " + kept + " of " + data.symmetry.total +
+      " square symmetries " + (kept === 1 ? "would remain, the identity map S K K." : "would remain.");
+  }
+  return text;
 }
 function lawRows(rows) {
   return rows.map(l => '<details><summary><span class="lawname">' + l.name + '</span><span class="equation">' + l.eq +
       '</span><span class="tag ' + (l.failures ? 'fail' : '') + '">' + (l.failures ? 'Does not hold' : 'Holds') +
       '</span></summary><div class="explain">' + lawText(l) + '</div></details>').join("");
 }
-function lawsView() {
-  if (op[0] === "partial") return '<h2>Reading the inner program</h2>' +
-    '<p class="detailnote">Here ⋆ combines the values carried by two programs. It always returns the right value. Set both inputs to the same value to see one program read itself.</p>' +
-    lawRows(laws.slice(0, 1)) + '<h2>Additional properties</h2>' + lawRows(laws.slice(1)) +
-    '<a class="compare" href="#reader">See the shared multiplication table →</a>';
-  if (data.reader) return '<h2>What can the program read?</h2>' +
-    '<p class="detailnote">D supplies a term d from outside the carrier. The last column uses only the program and two of its elements. H retrieves the stored value. J always returns e. In fact, no expression built solely from J, e, a, z and application can recover every stored value.</p>' +
-    '<h2>Shared multiplication laws</h2>' +
-    lawRows(laws.filter(l => !["Idempotence", "Commutativity"].includes(l.name))) +
-    '<h2>Additional properties</h2>' + lawRows(laws.filter(l => ["Idempotence", "Commutativity"].includes(l.name))) +
-    '<a class="compare" href="#partial">Let one program read another →</a><br>' +
-    '<a class="compare" href="#zero">Compare with the group with zero →</a>';
-  if (op[0] === "zero") return '<h2>Required on the union</h2>' +
-    '<p class="detailnote">The two original subsets keep their tables. Associativity forces a ⋆ z = z because multiplying by a twice must undo itself.</p>' +
-    lawRows(laws.filter(l => !["Idempotence", "Commutativity"].includes(l.name))) +
-    '<h2>Additional properties</h2>' + lawRows(laws.filter(l => ["Idempotence", "Commutativity"].includes(l.name))) +
-    '<a class="compare" href="#carrier">Compare with the original operation →</a>';
-  if (data.elements) return '<h2>Two closed subsets</h2>' +
-    '<p class="detailnote">On {e, a}, a ⋆ a = e. On {e, z}, z ⋆ z = z. Both operations are associative and commutative on their respective subsets.</p>' +
-    '<h2>On the union {e, a, z}</h2><p class="detailnote">The mixed products are a ⋆ z = a and z ⋆ a = z. Expand Associativity to see what breaks.</p>' +
-    lawRows(laws) + '<a class="compare" href="#zero">Restore associativity by changing one product →</a>';
-  if (data.models) {
-    const required = laws.filter(l => l.required);
-    const passed = required.filter(l => !l.failures).length;
-    const group = op[0] === "group";
-    return '<h2>' + (group ? 'Group axioms' : 'Required laws') + ' <span class="tag ' + (passed < required.length ? 'fail' : '') + '">' +
-      passed + ' of ' + required.length + ' hold</span></h2>' +
-      '<p class="detailnote">Every required law must hold for all inputs. One counterexample rules out a candidate.</p>' +
-      lawRows(required) + '<h2>Additional properties</h2>' +
-      '<p class="detailnote">These tests describe the result. Neither was required by the search.</p>' +
-      lawRows(laws.filter(l => !l.required)) +
-      (group ? '<a class="compare" href="#idem">Require idempotence instead of inverses →</a>' :
-        '<a class="compare" href="#group">Restore the inverse axiom →</a>');
+function archiveView() {
+  const failed = laws.filter(l => l.failures);
+  if (!failed.length) return '<h2>Archive</h2><p>No rejected checks for this operator.</p>';
+  let note = '<h2>Rejected candidates</h2><p class="detailnote">Each counterexample rules out this operator for any target requiring that law.</p>';
+  if (data.fiveLaws) {
+    const {tested, matches, witness: [x,y,u,v]} = data.fiveLaws;
+    note = '<h2>All five laws together <span class="tag fail">No solution</span></h2>' +
+      '<p class="detailnote">Reflection is rejected for this target. We required idempotence, involution, reversibility, homomorphism and anti-homomorphism together. ' +
+      matches + ' of ' + tested + ' maps qualify.</p>' +
+      '<p class="detailnote">Idempotence and involution force f(x) = x. The identity could reverse the splice only if the splice were commutative. Splicing ' +
+      label(x) + ' with ' + label(y) + ' gives ' + label(u) + '. Reversing the order gives ' + label(v) + '.</p>' +
+      '<h2>Counterexamples for reflection</h2>';
   }
-  const note = binary() ? "Here ⋆ denotes the selected operation." : "Here f denotes this map and ⋆ denotes the color–shape splice.";
-  return '<p class="detailnote">Each row is a separate question about all ' + points.length + ' points. One counterexample disproves that law. ' + note + '</p>' + lawRows(laws);
+  if (op[0] === "carrier") note = '<h2>Associativity on the union <span class="tag fail">Rejected</span></h2>' +
+    '<p class="detailnote">Both subsets are associative separately. A single mixed triple rejects this candidate on all three elements.</p>';
+  return note + lawRows(failed) + (op[0] === "carrier" ? '<a class="compare" href="#zero">See the corrected operation →</a>' : '');
+}
+function lawsView() {
+  const required = laws.filter(l => l.required);
+  if (required.some(l => l.failures)) return archiveView();
+  const extra = laws.filter(l => !l.required && !l.failures);
+  let title = "Required checks", note = "The SK program must match its definition on every input.", links = "";
+  if (data.symmetry) {
+    title = "Square symmetry";
+    note = "The search accepts reversible maps that preserve the splice in either order. The definition specifies which symmetry is shown.";
+  } else if (op[0] === "partial") {
+    title = "Reading the inner program";
+    note = "Here ⋆ combines the values carried by two programs. Set both inputs to the same value to see a program read itself.";
+    links = '<a class="compare" href="#reader">See the shared multiplication table →</a>';
+  } else if (data.reader) {
+    title = "Shared multiplication laws";
+    note = "D supplies a term d from outside the carrier. The last column uses only the program and two of its elements. H retrieves the stored value. J always returns e.";
+    links = '<a class="compare" href="#partial">Let one program read another →</a><br><a class="compare" href="#zero">Compare with the group with zero →</a>';
+  } else if (op[0] === "zero") {
+    title = "Group with zero";
+    note = "The two subsets keep their tables. Associativity forces a ⋆ z = z because multiplying by a twice must undo itself.";
+    links = '<a class="compare" href="#carrier">Inspect the rejected candidate →</a>';
+  } else if (data.models) {
+    const group = op[0] === "group";
+    title = group ? "Group axioms" : "Semilattice with identity";
+    note = "All required laws must hold for every input. A single counterexample rejects the entire candidate.";
+    links = group ? '<a class="compare" href="#idem">Require idempotence instead of inverses →</a>' :
+      '<a class="compare" href="#group">Restore the inverse axiom →</a>';
+  }
+  return '<h2>' + title + ' <span class="tag">' + required.length + ' of ' + required.length + ' hold</span></h2>' +
+    '<p class="detailnote">' + note + '</p>' + lawRows(required) +
+    (extra.length ? '<h2>Other verified properties</h2>' + lawRows(extra) : '') +
+    (data.fiveLaws ? '<a class="compare" href="#swap/archive">Five simultaneous laws · no solution. See proof →</a><br>' : '') + links;
 }
 function tableView() {
   if (!binary()) return '<p class="detailnote">Choose a mapping to inspect it above. This map has ' + new Set(data.action).size +
@@ -305,9 +349,13 @@ function skView() {
 function renderTab() {
   document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tab === tab));
   $("detail").dataset.display = op[0] + tab;
-  $("detail").innerHTML = tab === "laws" ? lawsView() : tab === "table" ? tableView() : skView();
+  $("detail").innerHTML = tab === "archive" ? archiveView() : tab === "laws" ? lawsView() : tab === "table" ? tableView() : skView();
 }
-document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; renderTab(); });
+document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
+  tab = b.dataset.tab;
+  history.replaceState(null, "", "#" + op[0] + (tab === "archive" ? "/archive" : ""));
+  renderTab();
+});
 $("detail").onclick = e => {
   const button = e.target.closest("[data-args]");
   if (!button) return;

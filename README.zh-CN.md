@@ -4,7 +4,9 @@
 
 [打开英文交互图谱](https://tertiozhang.github.io/algebra-in-sk/) · [矩形带](https://tertiozhang.github.io/algebra-in-sk/#splice) · [半加器](https://tertiozhang.github.io/algebra-in-sk/#half)
 
-切换输入，查看运算表，展开规律查看反例，或阅读闭合 SK 项。网页数据由[生成程序](research/atlas.py)使用两个规约器逐步交叉核对。修改算子后运行 `python3 -B research/atlas.py --write` 更新数据。
+切换输入，查看运算表，或阅读闭合 SK 项。网页数据由[生成程序](research/atlas.py)使用两个规约器逐步交叉核对。修改算子后运行 `python3 -B research/atlas.py --write` 更新数据。
+
+**一组候选必须同时满足目标中的全部要求。** 任一反例足以淘汰这组候选。图谱的 Laws 页列出必需条件和额外验证成立的性质。[Archive 存档](https://tertiozhang.github.io/algebra-in-sk/#swap/archive)保留反例，并解释为什么四点拼接上的 256 种映射都无法同时满足提出的五条规律。
 
 在 `F a b →* c` 中，F、a、b、c 都可以是由 S、K 和应用构成的项。同一项能扮演不同角色。K 可以表示布尔真，也能充当左投影。运算本身也可以成为输入或输出，如 `G F →* H`。只靠这种统一的表达形式和两条规约规则，能在 SK 内部复现和探索多少数学？这里讨论可表示的对象和可计算的运算。有限项无法逐个表示所有实数，也无法实现不可计算函数。
 

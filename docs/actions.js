@@ -40,6 +40,24 @@ const SK_DATA = {
       1,
       1,
       1
+    ],
+    "target": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3
     ]
   },
   "right": {
@@ -82,6 +100,24 @@ const SK_DATA = {
       2,
       2,
       2
+    ],
+    "target": [
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3
     ]
   },
   "splice": {
@@ -124,6 +160,24 @@ const SK_DATA = {
       43,
       43,
       43
+    ],
+    "target": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      2,
+      3,
+      2,
+      3,
+      2,
+      3,
+      2,
+      3
     ]
   },
   "swap": {
@@ -142,7 +196,30 @@ const SK_DATA = {
       36,
       36,
       36
-    ]
+    ],
+    "target": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "symmetry": {
+      "total": 8,
+      "remaining": {
+        "Idempotence": 1,
+        "Homomorphism": 4
+      }
+    },
+    "fiveLaws": {
+      "tested": 256,
+      "matches": 0,
+      "witness": [
+        0,
+        1,
+        1,
+        0
+      ]
+    }
   },
   "rotate": {
     "n": 2,
@@ -160,7 +237,21 @@ const SK_DATA = {
       45,
       44,
       44
-    ]
+    ],
+    "target": [
+      1,
+      3,
+      0,
+      2
+    ],
+    "symmetry": {
+      "total": 8,
+      "remaining": {
+        "Idempotence": 1,
+        "Involution law": 6,
+        "Homomorphism": 4
+      }
+    }
   },
   "erase": {
     "n": 2,
@@ -178,6 +269,12 @@ const SK_DATA = {
       25,
       25,
       25
+    ],
+    "target": [
+      0,
+      1,
+      0,
+      1
     ]
   },
   "merge": {
@@ -206,6 +303,17 @@ const SK_DATA = {
       44,
       44,
       44
+    ],
+    "target": [
+      3,
+      4,
+      5,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
     ]
   },
   "copy": {
@@ -224,6 +332,12 @@ const SK_DATA = {
       69,
       69,
       69
+    ],
+    "target": [
+      0,
+      0,
+      3,
+      3
     ]
   },
   "flip": {
@@ -242,6 +356,12 @@ const SK_DATA = {
       50,
       58,
       57
+    ],
+    "target": [
+      0,
+      1,
+      3,
+      2
     ]
   },
   "reset": {
@@ -260,6 +380,12 @@ const SK_DATA = {
       50,
       39,
       39
+    ],
+    "target": [
+      0,
+      1,
+      2,
+      2
     ]
   },
   "half": {
@@ -278,6 +404,12 @@ const SK_DATA = {
       55,
       72,
       71
+    ],
+    "target": [
+      0,
+      1,
+      1,
+      2
     ]
   },
   "group": {

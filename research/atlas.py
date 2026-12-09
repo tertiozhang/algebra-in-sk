@@ -17,6 +17,7 @@ from partial_reader import L, compare
 from internal_observation import demonstrate as guarded
 from coupled_holes import replay as replay_product
 from merge_cost import gates
+from square import compose, five_laws, rectangle, symmetries
 
 
 OUT = Path(__file__).resolve().parents[1] / "docs" / "actions.js"
@@ -70,7 +71,28 @@ def build():
         "merge": list(gates(3)[2]), "copy": [0, 0, 3, 3], "flip": [0, 1, 3, 2],
         "reset": [0, 1, 2, 2], "half": [0, 1, 1, 2],
     }
-    assert {k: v["action"] for k, v in data.items()} == expected
+    for name, entry in data.items():
+        if entry["action"] != expected[name]:
+            raise ValueError(f"{name} fails its defining action")
+        entry["target"] = expected[name]
+    direct, reverse, allowed = symmetries(rectangle(2, 2))
+    identity = tuple(range(4))
+    stricter = {
+        "Idempotence": {f for f in allowed if compose(f, f) == f},
+        "Involution law": {f for f in allowed if compose(f, f) == identity},
+        "Homomorphism": direct,
+        "Anti-homomorphism": reverse,
+    }
+    assert stricter["Idempotence"] == {identity}
+    assert len(allowed) == 8 and len(direct) == len(reverse) == 4
+    for name in ("swap", "rotate"):
+        action = tuple(data[name]["action"])
+        if action not in allowed:
+            raise ValueError(f"{name} fails the square symmetry requirements")
+        data[name]["symmetry"] = dict(total=len(allowed), remaining={
+            law: len(kept) for law, kept in stricter.items() if action not in kept
+        })
+    data["swap"]["fiveLaws"] = five_laws()
     models = []
     for order, f, g in examples():
         lengths, steps, _, peak = measure(order, f, g)

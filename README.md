@@ -8,6 +8,8 @@
 
 Choose an input to see its result, inspect a finite counterexample or read the closed SK term. The [data generator](research/atlas.py) replays every input with two reducers. Regenerate the tables with `python3 -B research/atlas.py --write` after changing an operator.
 
+**A candidate must satisfy every required law.** A single counterexample rejects it for that target. The Laws tab shows the requirements and any additional verified properties. The [Archive](https://tertiozhang.github.io/algebra-in-sk/#swap/archive) shows why none of the 256 maps on the four points satisfies all five proposed laws together.
+
 ## Objects and operations share one language
 
 In `F a b →* c`, all four expressions can be trees built from S, K and application. The same term can play different roles. K can represent truth or select the left input. An operation can itself be an input or an output, as in `G F →* H`. How much mathematics can we reconstruct from just these terms and two rewrite rules? Finite terms can describe particular objects and computations. They cannot name every real number or implement uncomputable functions.
