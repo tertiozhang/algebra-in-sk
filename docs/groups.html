@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Two groups behind one splice · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="atlas.css?v=hidden1">
-  <script defer src="actions.js?v=hidden1"></script>
-  <script defer src="groups.js?v=hidden1"></script>
+  <link rel="stylesheet" href="atlas.css?v=capacity1">
+  <script defer src="actions.js?v=capacity1"></script>
+  <script defer src="groups.js?v=capacity1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -42,6 +42,28 @@
       <details><summary>What is fixed in SK?</summary>
         <p>I = S K K and E = S I (K I) in both encodings. The eight SK states change. The direct product of (color a, shape i) and (color b, shape j) is (a, i · j), where · is the chosen group operation. Within either color, the circle acts as the identity.</p>
         <p>Requiring associative application and a group on just one color forces this formula for all colors. Two SK reducers verify the reset and the direct application table. A reset followed by direct application verifies the splice.</p>
+      </details>
+      <h2 id="capacity">Is the best first test worth keeping?</h2>
+      <p>Drop the group requirement. Keep reset, splice and associative direct application. Now take nine possible colors A–I and five shapes numbered 0–4. The input color is hidden. Each test applies a chosen state to the reset input and reports only the output shape.</p>
+      <p>Choose the encoding before testing. With four possible answer shapes, the first test separates four groups. Try three answer shapes instead and compare the second test.</p>
+      <div class="lab" id="colorLab">
+        <div class="groupcontrols">
+          <label for="palette">Answer shapes</label>
+          <select id="palette"></select>
+          <label for="tests">Tests</label>
+          <select id="tests"><option>1</option><option selected>2</option><option>3</option></select>
+        </div>
+        <div class="stage" role="status">
+          <div id="totals"></div>
+          <div id="colorGroups"></div>
+        </div>
+        <div class="groupcontrols" id="testOrder"></div>
+      </div>
+      <p>Each box groups colors with the same answers so far. The digits are the answers in order. Changing the encoding changes the states. Adding a test keeps them fixed.</p>
+      <details><summary>Why does a larger answer set leave fewer tests?</summary>
+        <p>Let q be the number of shapes that can appear as answers across all tests and colors. Associativity forces each of these q shapes to return itself when used as a test. Only the other 5 − q shapes can vary with the hidden color.</p>
+        <p>With d tests, at most q raised to the power min(d, 5 − q) different answer sequences can occur. The examples attain this bound. Once the informative tests run out, we repeat the constant test 0.</p>
+        <a class="compare" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/color_capacity.py">Check the bounds and the six-state SK example →</a>
       </details>
     </section>
     <footer><a href="square.html#addition">Partial application</a><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/hidden_groups.py">Experiment source</a></footer>

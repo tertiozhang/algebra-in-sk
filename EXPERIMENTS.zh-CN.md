@@ -20,6 +20,8 @@
 
 [重置和拼接背后的群](research/hidden_groups.py) 用结合律从一个颜色内部的乘法恢复所有颜色的乘法。四形状时比较行排列剪枝与独立枚举，分别以纯 SK 重放两类代表。逐项计算一次观察对带编号的表和同构类的信息增益，先验是四张表等可能。[英文演示](https://tertiozhang.github.io/algebra-in-sk/groups.html)可选择全部 16 对形状。
 
+[结合律与颜色辨认](research/color_capacity.py) 撤去局部群条件。按右输入的颜色把直接应用拆成形状表，独立枚举一至三种形状的所有相容表对。用两个 SK 规约器检验两色三形的闭合探针，再用有限表核对五形状的[英文演示](https://tertiozhang.github.io/algebra-in-sk/groups.html#capacity)。
+
 单独的[五条规律兼容性实验](research/law_bundles.py)临时组合五种性质，独立于正方形对称群的复现。它直接计算任意非空有限矩形上 32 组要求各自的解数。实验在六个小网格上用全部映射独立对照，再用三个闭合 SK 程序覆盖四点正方形上的全部可行目标。[交互核对](https://tertiozhang.github.io/algebra-in-sk/compatibility.html)中可以逐条勾选要求。程序以 1、2、4、8、16 分别代表幂等、对合、可逆、同态、反同态，输出中 19 表示 1 + 2 + 16。空集也计为一组要求。
 
 [允许不可逆变换](research/folds.py) 后，四点上的合法变换扩展为 28 个。旋转、反射和一个擦除操作能生成全部变换。研究日志给出任意矩形网格上的分类证明。
@@ -166,6 +168,7 @@ python3 -B research/partial_extensions.py
 python3 -B research/observable_states.py
 python3 -B research/row_factor.py
 python3 -B research/hidden_groups.py
+python3 -B research/color_capacity.py
 python3 -B research/law_bundles.py
 python3 -B research/folds.py
 python3 -B research/merge_cost.py

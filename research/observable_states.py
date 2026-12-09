@@ -25,10 +25,10 @@ def state(h, i):
     return app(W, W, h, i)
 
 
-def normalize(t):
+def normalize(t, limit=500):
     """Run both reducers independently. Compare step counts and normal forms."""
     other = upper(t)
-    for _ in range(500):
+    for _ in range(limit):
         u, v = next(next_sk(t), None), step(other)
         assert (u is None) == (v is None)
         if u is None:

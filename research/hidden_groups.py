@@ -118,7 +118,8 @@ def replay(data, name):
         for j, y in enumerate(states):
             assert normalize((x, y)) == states[native[i][j]]
     assert tuple(native[k] for k in actual) == data["splice"]
-    print(name, "leaves in eight state trees:", sum(map(leaves, states)), flush=True)
+    print(name, "leaves in", len(states), "state trees:", sum(map(leaves, states)), flush=True)
+    return states
 
 
 if __name__ == "__main__":

@@ -126,6 +126,11 @@ h1{font-size:clamp(1.8rem,3.1vw,2.25rem);line-height:1.3;letter-spacing:-.035em;
 #groups #gain b{color:var(--accent);font-size:1.18rem}
 #products button,#products th{font-size:1.12rem}
 #products button{color:#aa3549;white-space:nowrap;padding:4px}
+#colorLab select{min-height:40px;min-width:44px;padding:5px;color:var(--accent);background:white;border:1px solid #cdd2e5;border-radius:8px;font:inherit}
+#colorGroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(85px,1fr));gap:8px;margin-top:15px}
+#colorGroups div{padding:9px 4px;font-size:.92rem;background:#ffffff10;border-radius:8px}
+#colorGroups b{display:block;color:#b7f0da;font:600 1.08rem var(--mono);margin-bottom:3px}
+#capacity{scroll-margin-top:16px}
 @media(max-width:480px){#cayley{font-size:1rem}.groupcontrols{font-size:.85rem}#square .stage{padding:16px 8px}}
 .experiment .bundles label{display:grid;grid-template-columns:20px minmax(145px,1fr) 1.4fr;margin:0;padding:7px 0}
 @media(max-width:560px){.experiment .bundles label{grid-template-columns:20px 1fr}.experiment .equation{grid-column:2}}

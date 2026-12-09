@@ -25,6 +25,7 @@ from partial_extensions import build as extensions
 from observable_states import build as observable_states
 from row_factor import build as addition_cases
 from hidden_groups import build as hidden_groups
+from color_capacity import build as color_capacity
 
 
 OUT = Path(__file__).resolve().parents[1] / "docs" / "actions.js"
@@ -110,6 +111,7 @@ def build():
     assert group["programs"][4] == data["swap"]["term"]
     data["swap"]["group"] = group
     data["splice"]["hidden"] = hidden_groups()
+    data["splice"]["capacity"] = color_capacity()
     for name in ("swap", "rotate"):
         action = tuple(data[name]["action"])
         if action not in allowed:

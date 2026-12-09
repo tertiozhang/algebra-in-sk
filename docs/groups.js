@@ -37,3 +37,32 @@ $("products").onclick = event => {
 };
 $("squareShape").onclick = () => render(left, left);
 render(1, 1);
+
+const encodings = SK_DATA.splice.capacity;
+for (const {q} of encodings) $("palette").add(new Option(String(q), String(q)));
+$("palette").value = "4";
+function renderColors() {
+  const {q, counts, codes} = encodings[$("palette").selectedIndex];
+  const d = Number($("tests").value);
+  const tests = Array.from({length: d}, (_, k) => q + k < 5 ? q + k : 0);
+  const groups = new Map();
+  Array.from("ABCDEFGHI").forEach((color, i) => {
+    const code = codes[i % codes.length];
+    const answer = tests.map(t => t === 0 ? 0 : code[t - q]).join("");
+    if (!groups.has(answer)) groups.set(answer, []);
+    groups.get(answer).push(color);
+  });
+  $("totals").textContent = counts.slice(0, d+1).join(" → ") + " distinguishable groups";
+  $("colorGroups").replaceChildren();
+  for (const [response, colors] of groups) {
+    const box = document.createElement("div");
+    const digits = document.createElement("b");
+    digits.textContent = response;
+    box.append(digits, colors.join(" "));
+    $("colorGroups").append(box);
+  }
+  $("testOrder").textContent = "Test shapes in order · " + tests.join(", ");
+}
+$("palette").onchange = renderColors;
+$("tests").onchange = renderColors;
+renderColors();
