@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When are two infinite streams equal? · Algebra in SK</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="atlas.css?v=stream1">
+  <link rel="stylesheet" href="streams.css?v=1">
+  <script defer src="actions.js?v=stream1"></script>
+  <script defer src="streams.js?v=1"></script>
+</head>
+<body>
+  <header><div class="bar">
+    <a class="brand" href="./#reader"><img src="mark.svg" alt="" width="34" height="34">Algebra in SK</a>
+    <span class="brandnote">Infinite streams</span>
+  </div></header>
+  <main class="experiment">
+    <a href="./#reader">← Back to the operator atlas</a>
+    <h1>When are two infinite streams equal?</h1>
+    <p>Every stream here reads K, I, K, I, forever. Each is a finite SK expression. None has a complete normal form. Can another program tell them apart?</p>
+    <section class="lab" aria-label="Compare two streams">
+      <div class="groupcontrols" id="pair" role="group" aria-label="Choose a pair">
+        <button>Same cell structure</button><button>Hidden values</button>
+      </div>
+      <div class="stage">
+        <div id="tape" aria-hidden="true"></div>
+        <div id="results" role="status"></div>
+      </div>
+      <div class="groupcontrols" id="test" role="group" aria-label="Choose an observation">
+        <button>Read an entry</button><button>Apply to S</button>
+      </div>
+      <label id="control">Position <input type="range" min="0" max="16" value="8" id="position"><output id="number" for="position">8</output></label>
+    </section>
+    <p id="explanation"></p>
+    <details><summary>Show the two SK expressions</summary><div id="terms"></div></details>
+    <section id="detail">
+      <h2>How can a finite program keep unfolding?</h2>
+      <p>Write I = S K K and C[a,b] = S (S I (K a)) (K b). A cell takes a selector q and returns q a b. Giving it K reads the head. Giving it K I returns the tail.</p>
+      <pre>M₂ →* C[K, C[I, M₂]]
+M₄ →* C[K, C[I, C[K, C[I, M₄]]]]</pre>
+      <p>Each full expansion of M₂ adds 18 leaves. If M₂ had a normal form, unfolding once and normalizing the inner M₂ would give a second, larger normal form. SK reduction cannot have two different normal forms for the same term.</p>
+      <h2>Why the cell structure matters</h2>
+      <p>For streams that always reduce to the same cell constructor, any calculation reaching a normal form in k SK steps can get that same result from the first ⌈k/2⌉ entries with an arbitrary tail. It may need fewer. This bound concerns the result, not the new running time.</p>
+      <p>For example, let F x = x x K K. Both M₂ and M₄ give I in 35 steps under leftmost outermost reduction. The bound allows 18 entries, but two already suffice. Even passing the stream to itself reveals no difference in the answer.</p>
+      <h2>How can the hidden values differ?</h2>
+      <p>A program G chooses its first argument after K or K I, and its second after S. Wrap the same stream m twice, once with d = K and once with d = I.</p>
+      <pre>W(d) q →* G q (m q) d</pre>
+      <p>The two wrappers agree on the head and return the very same tail. Applying each to S retrieves d. These wrappers satisfy the two reading rules. The stronger cell expansion used in the bound does not apply to both of them.</p>
+      <details><summary>How the selector was found</summary>
+        <p id="search"></p><pre id="gates"></pre>
+      </details>
+    </section>
+    <footer><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/研究日志.md">Research notebook</a><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/stream_equality.py">Experiment source</a></footer>
+  </main>
+</body>
+</html>

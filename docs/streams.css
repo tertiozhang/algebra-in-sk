@@ -1,0 +1,19 @@
+.groupcontrols button[aria-pressed=true]{background:var(--accent);color:white}
+#pair,#test{justify-content:center}
+#control{display:flex;align-items:center;gap:14px;max-width:480px;margin:auto;padding:2px 18px 17px}
+#control input{flex:1;min-width:45px;accent-color:var(--accent)}
+#control output{min-width:2ch;font:600 1rem var(--mono)}
+#control:has(input:disabled){opacity:.5}
+.stage{padding:24px 20px}
+#tape{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;max-width:530px;margin:0 auto 22px;text-align:center}
+#tape span{display:grid;gap:5px;color:#b4c0e2;font:500 .82rem var(--mono)}
+#tape b{background:#283455;color:#f5f8ff;border:1px solid #54628a;border-radius:10px;padding:11px 0;font:italic 1.35rem var(--math)}
+#tape .selected b{background:#98f4d4;color:#13253a;border-color:#b6f7df}
+#results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));text-align:center;color:#d1daf4;font-size:.92rem}
+#results div{display:grid;gap:3px;align-content:start;padding:0 6px}
+#results div+div{border-left:1px solid #5c688e}
+#results strong{color:#99f4d6;font:600 1.45rem/1.4 var(--math)}
+#results small{font-variant-numeric:tabular-nums;font-size:.88rem}
+#terms pre,#gates{font-size:.9rem}
+#explanation{min-height:4.8em}
+@media(max-width:540px){.stage{padding:19px 10px}#tape{gap:4px}#tape b{padding:6px 0}#pair,#test{gap:6px;padding:12px 5px}.groupcontrols button{padding:8px 7px;font-size:.82rem}#results strong{font-size:1.15rem}#results,#results small{font-size:.82rem}}

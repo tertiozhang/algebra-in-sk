@@ -32,6 +32,8 @@
 
 [首次遇到标记](research/first_mark.py)对含自由符号的规约路径做代入，再逐步核对具体的读出和后继。程序用同一个闭合 SK 正规形处理不同环长。对至多四个状态的 4,330 组后继和标记，枚举抽象函数，核对解数与两份编码给出的必要条件。另用四个实际 SK 状态构造两个三点编码，检验三种抽象解要求同一输入返回不同正规形的冲突。[英文演示](https://tertiozhang.github.io/algebra-in-sk/cycle.html#scan)可切换起点和标记，比较两种规约顺序并查看换编码的反例。
 
+[无限流的相等](research/stream_equality.py)对比两种按相同有序对展开的程序和两种另带隐藏值的程序，核对前 17 个位置与含自由尾项的测试。部分项搜索与 46,426 个闭合正规形的对照搜索找到相同的两个 9 叶选择器，11 个超限项另由规约封闭的树文法排除。任意上下文的有限前缀上界由[研究日志](研究日志.md)中的平行规约论证给出。[英文演示](https://tertiozhang.github.io/algebra-in-sk/streams.html)可比较读取位置、规约步数和直接应用 S 的结果。
+
 单独的[五条规律兼容性实验](research/law_bundles.py)临时组合五种性质，独立于正方形对称群的复现。它直接计算任意非空有限矩形上 32 组要求各自的解数。实验在六个小网格上用全部映射独立对照，再用三个闭合 SK 程序覆盖四点正方形上的全部可行目标。[交互核对](https://tertiozhang.github.io/algebra-in-sk/compatibility.html)中可以逐条勾选要求。程序以 1、2、4、8、16 分别代表幂等、对合、可逆、同态、反同态，输出中 19 表示 1 + 2 + 16。空集也计为一组要求。
 
 [允许不可逆变换](research/folds.py) 后，四点上的合法变换扩展为 28 个。旋转、反射和一个擦除操作能生成全部变换。研究日志给出任意矩形网格上的分类证明。
@@ -184,6 +186,7 @@ python3 -B research/uniform_recovery.py
 python3 -B research/marked_cycle.py
 python3 -B research/cycle_order.py
 python3 -B research/first_mark.py
+python3 -B research/stream_equality.py
 python3 -B research/law_bundles.py
 python3 -B research/folds.py
 python3 -B research/merge_cost.py

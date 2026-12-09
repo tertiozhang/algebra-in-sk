@@ -273,7 +273,7 @@ function lawsView() {
   } else if (data.reader) {
     title = "Shared multiplication laws";
     note = "D supplies a term d from outside the carrier. The last column uses only the program and two of its elements. H retrieves the stored value. J always returns e.";
-    links = '<a class="compare" href="#partial">Let one program read another →</a><br><a class="compare" href="#zero">Compare with the group with zero →</a>';
+    links = '<a class="compare" href="streams.html">Can identical infinite sequences hide different programs? →</a><br><a class="compare" href="#partial">Let one program read another →</a><br><a class="compare" href="#zero">Compare with the group with zero →</a>';
   } else if (op[0] === "zero") {
     title = "Group with zero";
     note = "The two subsets keep their tables. Associativity forces a ⋆ z = z because multiplying by a twice must undo itself.";
