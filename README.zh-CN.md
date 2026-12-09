@@ -108,6 +108,7 @@ S f g x  → f x (g x)
 | [状态能提供构造自身的程序吗？](https://tertiozhang.github.io/algebra-in-sk/groups.html#reuse) | 对这一族编码，17 叶的固定项取出构造程序。探针从 3,015 叶缩到 37 叶，六个输入各多规约 176 步。 | [recover_builder.py](research/recover_builder.py) |
 | [换掉编码，还能保证恢复哪些状态？](https://tertiozhang.github.io/algebra-in-sk/groups.html#uniform) | 恰好是由已给状态通过重置和直接应用生成的闭包。六状态实例有 5 对生成元。 | [uniform_recovery.py](research/uniform_recovery.py) |
 | [在环上标记一个位置能实现多少种运算？](https://tertiozhang.github.io/algebra-in-sk/cycle.html) | n 个位置上的标记最小周期为 d，恰好有 nᵈ 种跨编码的一元映射。八个位置中标记一个，就从 8 种增至 16,777,216 种。 | [marked_cycle.py](research/marked_cycle.py) |
+| [哪一步应该先算？](https://tertiozhang.github.io/algebra-in-sk/cycle.html#order) | 倒过来读三个位置，归零程序从 551 叶缩至 491 叶，每个输入的规约步数都不变。240 种布局共 14,991,360 棵决策树，可合并成 19,216 个子问题。 | [cycle_order.py](research/cycle_order.py) |
 | [任意两条规律都有解，三条就一定有解吗？](https://tertiozhang.github.io/algebra-in-sk/compatibility.html) | 四点拼接有四组最小冲突，每组恰好三条。三个 SK 程序足以覆盖全部 23 组可满足的目标。 | [law_bundles.py](research/law_bundles.py) |
 | 允许丢失信息会怎样？ | 旋转、反射、擦除能生成四点上的全部 28 种合法变换。 | [folds.py](research/folds.py) |
 | 加入第三种颜色呢？ | 同样配合可逆操作，完全擦除只生成 153 种变换，合并两色却能生成全部 1,449 种。 | [merge_cost.py](research/merge_cost.py) |
@@ -129,7 +130,7 @@ python3 -B verify.py
 
 第一条命令会找到 K 和 S K，并打印规约过程。第二条同时寻找一种打包方式和两个解包算子。[求解器](research/synthesize.py)默认搜索至多三个叶子的函数体，每侧至多规约 64 步。找到公共规约结果可以作为证明，预算耗尽时结论仍然是未知。
 
-`verify.py` 依次运行 39 组 Python 实验，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 依次运行 40 组 Python 实验，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

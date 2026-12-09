@@ -6,9 +6,9 @@
   <title>One mark on a cycle · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=cycle1">
-  <link rel="stylesheet" href="cycle.css?v=cycle1">
-  <script defer src="actions.js?v=cycle1"></script>
-  <script defer src="cycle.js?v=cycle1"></script>
+  <link rel="stylesheet" href="cycle.css?v=order1">
+  <script defer src="actions.js?v=order1"></script>
+  <script defer src="cycle.js?v=order1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -56,6 +56,18 @@
         <tbody id="costs"></tbody>
       </table>
       <p>Try three reads with each pattern. The <a class="paper" href="https://dwc.knaw.nl/DL/publications/PU00018235.pdf">de Bruijn cycle</a> contains each possible three-symbol string once, including across the end of the pattern.</p>
+      <h2 id="order">What if the last read comes first?</h2>
+      <p>Keep the pattern <code id="fixedWord"></code> and the goal of returning to position 0. Choose the order of three checks. Each offset counts clockwise steps from the original input.</p>
+      <section class="lab" aria-label="Reorder three checks">
+        <div class="groupcontrols" role="group" aria-label="Offset order" id="orders"></div>
+        <div id="levels"></div>
+        <div id="totals" role="status"></div>
+      </section>
+      <p>One run follows a single path, testing each offset once. The written program contains both branches, so a check appears once at the top, twice in the middle or four times at the bottom. Put the largest check first to save 60 leaves. Every input still takes exactly as many reduction steps.</p>
+      <details><summary>How far does the search go?</summary>
+        <p>Across the 240 patterns that allow a reset, the search covers 14,991,360 trees by solving 19,216 distinct subproblems. Each internal node tests a mark at offset 0 through 7 that splits the remaining starts. Each terminal node shifts the input directly to 0. The search minimizes total steps, then program size, for this encoding and tree compiler. Other SK programs may cost less.</p>
+        <p>For 64 patterns, choosing the next offset based on earlier answers beats testing offsets in ascending order. For example, the total for <code>00000110</code> falls from 13,954 to 13,247 steps. <a class="paper" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/cycle_order.py">Inspect the search and its cost checks</a>.</p>
+      </details>
     </section>
     <footer><a href="groups.html#uniform">Recovery across encodings</a><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/marked_cycle.py">Experiment source</a></footer>
   </main>

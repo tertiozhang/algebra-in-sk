@@ -8,7 +8,16 @@
 #word{font:600 1.07rem var(--mono);letter-spacing:.08em}
 #status{flex-direction:column;align-items:flex-start;gap:6px;color:#dde2f6}
 #functions{font-size:clamp(1.9rem,5vw,2.65rem);line-height:1.2;color:#99f4d6;margin-bottom:8px}
-#examples button[aria-pressed=true]{color:white;background:var(--accent)}
+.groupcontrols button[aria-pressed=true]{color:white;background:var(--accent)}
+#orders{display:grid;grid-template-columns:repeat(3,1fr)}
+#orders button{font:600 .92rem var(--mono);padding:10px 2px}
+#levels{display:grid;gap:12px;padding:14px 16px 20px}
+#levels div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 10px}
+#levels span{display:flex;gap:4px}
+#levels b{background:var(--tint);border:1px solid #d8d4fa;color:#4139a6;font:600 .9rem var(--mono);padding:7px 0;border-radius:7px;flex:1;text-align:center}
+#levels small{color:var(--sub);font-variant-numeric:tabular-nums}
+#totals{background:#161c32;color:#99f4d6;padding:13px;text-align:center;font-weight:650}
+@media(max-width:480px){#levels div{grid-template-columns:1fr}#levels small{text-align:center}#orders button{font-size:.8rem}}
 #readControl{gap:14px;padding:12px 0}
 #reads{min-width:52px;flex:1;accent-color:var(--accent)}
 #length{font-weight:650;color:var(--accent)}
