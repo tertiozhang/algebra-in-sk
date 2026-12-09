@@ -38,6 +38,8 @@
 
 [二次环](research/quadratic_words.py)在同一条无限流上实现两对操作。对长度至多六的 5,461 个串，分别用局部等式合并和独立计算核对三个阶段的分类。程序寻找大小写互换与代入组合后在自由群中失效的最短例子。对长度至多二的 21 个串，另用同一 SK 乘法程序核对四种平方规则下的 1,764 个乘积。[英文演示](https://tertiozhang.github.io/algebra-in-sk/quadratic.html)可以并排比较四个结果。
 
+[自由群代入](research/free_products.py)把反序求逆与同时代入编译为闭合 SK 项，按自由约化判等。结合律只需在两个三元组上检验。对长度至多八的 13,121 个约化规则逐一复核，对长度至多二的规则与三元组另做 83,521 次直接核对。[英文演示](https://tertiozhang.github.io/algebra-in-sk/quadratic.html#order)把符合要求的规则和有反例的存档分开。
+
 单独的[五条规律兼容性实验](research/law_bundles.py)临时组合五种性质，独立于正方形对称群的复现。它直接计算任意非空有限矩形上 32 组要求各自的解数。实验在六个小网格上用全部映射独立对照，再用三个闭合 SK 程序覆盖四点正方形上的全部可行目标。[交互核对](https://tertiozhang.github.io/algebra-in-sk/compatibility.html)中可以逐条勾选要求。程序以 1、2、4、8、16 分别代表幂等、对合、可逆、同态、反同态，输出中 19 表示 1 + 2 + 16。空集也计为一组要求。
 
 [允许不可逆变换](research/folds.py) 后，四点上的合法变换扩展为 28 个。旋转、反射和一个擦除操作能生成全部变换。研究日志给出任意矩形网格上的分类证明。
@@ -193,6 +195,7 @@ python3 -B research/first_mark.py
 python3 -B research/stream_equality.py
 python3 -B research/stream_integers.py
 python3 -B research/quadratic_words.py
+python3 -B research/free_products.py
 python3 -B research/law_bundles.py
 python3 -B research/folds.py
 python3 -B research/merge_cost.py

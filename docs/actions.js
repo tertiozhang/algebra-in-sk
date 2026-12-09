@@ -3153,6 +3153,326 @@ const SK_DATA = {
         "Neg": 50,
         "Mul": 535
       }
+    },
+    "freeProducts": {
+      "rows": [
+        {
+          "rule": "",
+          "probes": [
+            [
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "",
+              "",
+              ""
+            ]
+          ],
+          "accepted": true
+        },
+        {
+          "rule": "A",
+          "probes": [
+            [
+              "AA",
+              "AA",
+              "AA",
+              "AA"
+            ],
+            [
+              "AB",
+              "AB",
+              "AB",
+              "AB"
+            ]
+          ],
+          "accepted": true
+        },
+        {
+          "rule": "B",
+          "probes": [
+            [
+              "BB",
+              "BB",
+              "BB",
+              "BB"
+            ],
+            [
+              "BB",
+              "BB",
+              "BB",
+              "BB"
+            ]
+          ],
+          "accepted": true
+        },
+        {
+          "rule": "a",
+          "probes": [
+            [
+              "aa",
+              "aa",
+              "aa",
+              "aa"
+            ],
+            [
+              "ba",
+              "ab",
+              "ba",
+              "ab"
+            ]
+          ],
+          "accepted": false
+        },
+        {
+          "rule": "b",
+          "probes": [
+            [
+              "bb",
+              "bb",
+              "bb",
+              "bb"
+            ],
+            [
+              "Bb",
+              "bB",
+              "",
+              ""
+            ]
+          ],
+          "accepted": true
+        },
+        {
+          "rule": "AA",
+          "probes": [
+            [
+              "AAAA",
+              "AAAA",
+              "AAAA",
+              "AAAA"
+            ],
+            [
+              "ABAB",
+              "AABB",
+              "ABAB",
+              "AABB"
+            ]
+          ],
+          "accepted": false
+        },
+        {
+          "rule": "AB",
+          "probes": [
+            [
+              "AABB",
+              "ABAB",
+              "AABB",
+              "ABAB"
+            ],
+            [
+              "ABBAB",
+              "ABBAB",
+              "ABBAB",
+              "ABBAB"
+            ]
+          ],
+          "accepted": false
+        },
+        {
+          "rule": "Ab",
+          "probes": [
+            [
+              "AAbb",
+              "AbAb",
+              "AAbb",
+              "AbAb"
+            ],
+            [
+              "ABBab",
+              "AbBBa",
+              "ABBab",
+              "ABa"
+            ]
+          ],
+          "accepted": false
+        },
+        {
+          "rule": "BA",
+          "probes": [
+            [
+              "BBAA",
+              "BABA",
+              "BBAA",
+              "BABA"
+            ],
+            [
+              "BBAAB",
+              "BABAB",
+              "BBAAB",
+              "BABAB"
+            ]
+          ],
+          "accepted": false
+        },
+        {
+          "rule": "BB",
+          "probes": [
+            [
+              "BBBB",
+              "BBBB",
+              "BBBB",
+              "BBBB"
+            ],
+            [
+              "BBBBBB",
+              "BBBBBB",
+              "BBBBBB",
+              "BBBBBB"
+            ]
+          ],
+          "accepted": true
+        },
+        {
+          "rule": "Ba",
+          "probes": [
+            [
+              "BBaa",
+              "BaBa",
+              "BBaa",
+              "BaBa"
+            ],
+            [
+              "BBaba",
+              "BaBab",
+              "BBaba",
+              "BaBab"
+            ]
+          ],
+          "accepted": false
+        },
+        {
+          "rule": "aB",
+          "probes": [
+            [
+              "aaBB",
+              "aBaB",
+              "aaBB",
+              "aBaB"
+            ],
+            [
+              "baBaB",
+              "aBbaB",
+              "baBaB",
+              "aaB"
+            ]
+          ],
+          "accepted": false
+        },
+        {
+          "rule": "aa",
+          "probes": [
+            [
+              "aaaa",
+              "aaaa",
+              "aaaa",
+              "aaaa"
+            ],
+            [
+              "baba",
+              "aabb",
+              "baba",
+              "aabb"
+            ]
+          ],
+          "accepted": false
+        },
+        {
+          "rule": "ab",
+          "probes": [
+            [
+              "aabb",
+              "abab",
+              "aabb",
+              "abab"
+            ],
+            [
+              "baBAb",
+              "abbBA",
+              "baBAb",
+              "abA"
+            ]
+          ],
+          "accepted": false
+        },
+        {
+          "rule": "bA",
+          "probes": [
+            [
+              "bbAA",
+              "bAbA",
+              "bbAA",
+              "bAbA"
+            ],
+            [
+              "aBbAB",
+              "bAaBB",
+              "B",
+              "B"
+            ]
+          ],
+          "accepted": false
+        },
+        {
+          "rule": "ba",
+          "probes": [
+            [
+              "bbaa",
+              "baba",
+              "bbaa",
+              "baba"
+            ],
+            [
+              "ABbba",
+              "baABb",
+              "Aba",
+              "b"
+            ]
+          ],
+          "accepted": false
+        },
+        {
+          "rule": "bb",
+          "probes": [
+            [
+              "bbbb",
+              "bbbb",
+              "bbbb",
+              "bbbb"
+            ],
+            [
+              "BBbBBb",
+              "bbBBBB",
+              "BB",
+              "BB"
+            ]
+          ],
+          "accepted": true
+        }
+      ],
+      "terms": {
+        "Inv": "((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S (K S)))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S ((S (K S)) K)) (K ((S (K (S ((S (K S)) K)))) K))))))) (K (K ((S (K (S ((S (K S)) K)))) K))))))))) (K ((S (K K)) ((S (K K)) ((S (K (S ((S (K S)) K)))) K))))))))))) (K (K ((S (K K)) ((S (K K)) ((S (K (S ((S (K S)) K)))) K))))))))))) (K (K (K (K (K ((S K) K)))))))",
+        "Sub": "((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) ((S (K (S (K (S (K (S (K (S (K S)))))))))) ((S (K (S (K (S (K (S (K (S (K (S (K S)))))))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) ((S (K (S (K (S (K (S (K (S (K S)))))))))) ((S (K (S (K (S (K (S (K (S (K (S (K S)))))))))))) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) ((S (K (S (K (S (K (S (K (S (K S)))))))))) ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) K)))))))))))))))))) (K ((S (K K)) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S (K S)))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S ((S (K S)) K)) (K ((S (K (S ((S (K S)) K)))) K))))))) (K (K ((S (K (S ((S (K S)) K)))) K))))))))) (K ((S (K K)) ((S (K K)) ((S (K (S ((S (K S)) K)))) K))))))))))) (K (K ((S (K K)) ((S (K K)) ((S (K (S ((S (K S)) K)))) K))))))))))) (K (K (K (K (K ((S K) K))))))))))))))))) (K (K ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S (K S)))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S ((S (K S)) K)) (K ((S (K (S ((S (K S)) K)))) K))))))) (K (K ((S (K (S ((S (K S)) K)))) K))))))))) (K ((S (K K)) ((S (K K)) ((S (K (S ((S (K S)) K)))) K))))))))))) (K (K ((S (K K)) ((S (K K)) ((S (K (S ((S (K S)) K)))) K))))))))))) (K (K (K (K (K ((S K) K))))))))))",
+        "Mul": "((S (K (S ((S (K S)) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) ((S (K (S (K (S (K (S (K (S (K S)))))))))) ((S (K (S (K (S (K (S (K (S (K (S (K S)))))))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) ((S (K (S (K (S (K (S (K (S (K S)))))))))) ((S (K (S (K (S (K (S (K (S (K (S (K S)))))))))))) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) ((S (K (S (K (S (K (S (K (S (K S)))))))))) ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) K)))))))))))))))))) (K ((S (K K)) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S (K S)))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S ((S (K S)) K)) (K ((S (K (S ((S (K S)) K)))) K))))))) (K (K ((S (K (S ((S (K S)) K)))) K))))))))) (K ((S (K K)) ((S (K K)) ((S (K (S ((S (K S)) K)))) K))))))))))) (K (K ((S (K K)) ((S (K K)) ((S (K (S ((S (K S)) K)))) K))))))))))) (K (K (K (K (K ((S K) K))))))))))))))))) (K (K ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S (K S)))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S ((S (K S)) K)) (K ((S (K (S ((S (K S)) K)))) K))))))) (K (K ((S (K (S ((S (K S)) K)))) K))))))))) (K ((S (K K)) ((S (K K)) ((S (K (S ((S (K S)) K)))) K))))))))))) (K (K ((S (K K)) ((S (K K)) ((S (K (S ((S (K S)) K)))) K))))))))))) (K (K (K (K (K ((S K) K)))))))))))))) ((S (K K)) ((S (K (S ((S ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) ((S (K (S (K (S (K (S (K (S (K S)))))))))) ((S (K (S (K (S (K (S (K (S (K (S (K S)))))))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) ((S (K (S (K (S (K (S (K (S (K S)))))))))) ((S (K (S (K (S (K (S (K (S (K (S (K S)))))))))))) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) ((S (K (S (K (S (K (S (K (S (K S)))))))))) ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) K)))))))))))))))))) (K ((S (K K)) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S (K S)))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S ((S (K S)) K)) (K ((S (K (S ((S (K S)) K)))) K))))))) (K (K ((S (K (S ((S (K S)) K)))) K))))))))) (K ((S (K K)) ((S (K K)) ((S (K (S ((S (K S)) K)))) K))))))))))) (K (K ((S (K K)) ((S (K K)) ((S (K (S ((S (K S)) K)))) K))))))))))) (K (K (K (K (K ((S K) K))))))))))))))))) (K (K ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S (K S)))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S ((S (K S)) K)) (K ((S (K (S ((S (K S)) K)))) K))))))) (K (K ((S (K (S ((S (K S)) K)))) K))))))))) (K ((S (K K)) ((S (K K)) ((S (K (S ((S (K S)) K)))) K))))))))))) (K (K ((S (K K)) ((S (K K)) ((S (K (S ((S (K S)) K)))) K))))))))))) (K (K (K (K (K ((S K) K))))))))))) (K (K ((S (K K)) K))))))) K)))"
+      },
+      "sizes": {
+        "Inv": 143,
+        "Sub": 444,
+        "Mul": 908
+      }
     }
   },
   "partial": {

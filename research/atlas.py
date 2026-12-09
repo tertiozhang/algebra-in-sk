@@ -34,6 +34,7 @@ from first_mark import build as first_mark
 from stream_equality import build as streams
 from stream_integers import build as integers
 from quadratic_words import build as quadratic
+from free_products import build as free_products
 
 
 OUT = Path(__file__).resolve().parents[1] / "docs" / "actions.js"
@@ -181,6 +182,7 @@ def build():
     data["reader"]["streams"] = streams()
     data["reader"]["integers"] = integers()
     data["reader"]["quadratic"] = quadratic()
+    data["reader"]["freeProducts"] = free_products()
     costs = [compare(p, q) for p, q in product(points, repeat=2)]
     data["partial"] = dict(arity=2, elements=list(map(fmt, points)), term=fmt(L),
                            leaves=size(L), action=[points.index(q) for p, q in product(points, repeat=2)],

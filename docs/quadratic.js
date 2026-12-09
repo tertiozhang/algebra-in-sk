@@ -56,9 +56,50 @@ Array.from($("examples").children).forEach((button, k) => {
     render();
   };
 });
-for (const [name, term] of Object.entries(terms)) {
-  const pre = document.createElement("pre");
-  pre.textContent = name + " · " + sizes[name] + " leaves\n" + term;
-  $("terms").append(pre);
+function displayTerms(id, terms, sizes) {
+  for (const [name, term] of Object.entries(terms)) {
+    const pre = document.createElement("pre");
+    pre.textContent = name + " · " + sizes[name] + " leaves\n" + term;
+    $(id).append(pre);
+  }
 }
+displayTerms("terms", terms, sizes);
 $("examples").firstElementChild.click();
+
+const free = SK_DATA.reader.freeProducts;
+displayTerms("freeTerms", free.terms, free.sizes);
+for (const accepted of [true, false]) {
+  const group = document.createElement("optgroup");
+  group.label = accepted ? "Associative rules" : "Archive · counterexamples";
+  for (const row of free.rows) {
+    if (row.accepted === accepted) group.append(new Option(show(row.rule), row.rule));
+  }
+  $("rule").append(group);
+}
+
+function renderProbes() {
+  const row = free.rows.find(r => r.rule === $("rule").value);
+  const names = ["AA", "AB"];
+  const bad = row.probes.findIndex(([, , l, r]) => l !== r);
+  $("verdict").textContent = row.accepted
+    ? "Associative for all words by the two-test proof."
+    : "Archive · Rejected because the two results differ at w = " + names[bad] + ".";
+  $("witnesses").replaceChildren();
+  row.probes.forEach(([left, right, l, r], index) => {
+    const line = document.createElement("div");
+    const title = document.createElement("b");
+    title.textContent = "w = " + names[index] + (l === r ? " · Equal" : " · Different");
+    line.append(title);
+    for (const [label, raw, reduced] of [["(B × B) × w", left, l], ["B × (B × w)", right, r]]) {
+      const output = document.createElement("code");
+      const caption = document.createElement("small");
+      caption.textContent = label;
+      output.append(caption, show(raw) + (raw === reduced ? "" : " → " + show(reduced)));
+      line.append(output);
+    }
+    $("witnesses").append(line);
+  });
+}
+$("rule").onchange = renderProbes;
+$("rule").value = "b";
+renderProbes();

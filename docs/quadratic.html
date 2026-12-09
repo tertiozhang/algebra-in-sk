@@ -17,10 +17,18 @@
     #expression{margin:0;text-align:center;font:600 1.4rem var(--math);padding:10px 0 16px}
     .inputs{flex-wrap:wrap;gap:10px}
     #how strong{color:var(--accent)}
+    #order{scroll-margin-top:85px}
+    #witnesses{display:grid;gap:10px}
+    #witnesses div{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center}
+    #witnesses b{grid-column:1/-1;color:#a9f0df}
+    #witnesses code{padding:10px 4px;background:#27365c;border-radius:7px;overflow-wrap:anywhere}
+    #witnesses small{display:block;color:#c3cde5;margin-bottom:6px}
+    #verdict{font-weight:600;line-height:1.5;padding:0 16px}
+    #freeTerms pre{font-size:.88rem}
     @media(max-width:540px){#products{gap:8px;padding:9px}#products section{padding:12px 4px}#products h2{font-size:.81rem}#products code{font-size:.77rem}.inputs{padding:15px 3px 4px;gap:6px}select{max-width:125px}}
   </style>
-  <script defer src="actions.js?v=quadratic1"></script>
-  <script defer src="quadratic.js?v=1"></script>
+  <script defer src="actions.js?v=free1"></script>
+  <script defer src="quadratic.js?v=2"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -57,7 +65,32 @@
         <p>All 21 words of length at most two are available. The exporter reduces each of the 441 ordered pairs with all four square rules, then checks all 1,764 products against word substitution and coordinate arithmetic. The general result follows from the algebraic argument.</p>
       </details>
     </section>
-    <footer><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/quadratic_words.py">Experiment source</a><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/研究日志.md">Research notebook</a></footer>
+    <section id="order">
+      <h2>What if AB and BA stay different?</h2>
+      <p>Keep the free group and use its actual inverse. The inverse of AB is ba. Concatenation is now a noncommutative addition. We still want multiplication to be associative. For this substitution, two tests decide every square rule, even for arbitrarily long words.</p>
+      <div class="lab">
+        <div class="inputs"><label>B × B = <select id="rule"></select></label></div>
+        <div aria-live="polite">
+          <p id="verdict"></p>
+          <div class="stage" id="witnesses"></div>
+        </div>
+      </div>
+      <p>Each column shows the word returned by SK. An arrow marks cancellation of adjacent inverse pairs. Compare the final words. Try the archived rules a and AB to see why neither test alone suffices.</p>
+      <details><summary>Why do two tests suffice?</summary>
+        <p>Let T replace A by B and B by the reduced rule r. To form u × v, replace A and B in u by v and T(v). Both substitutions send inverse letters to inverse words. Thus (u + v) × w = u × w + v × w.</p>
+        <p>For each w, multiplication on the right is a group homomorphism. Comparing the two associations on the generators twice leaves just r × w = T(T(w)).</p>
+        <p>With w = AA, the left side doubles every letter in r and the right side repeats the whole word. Cancellation on the right would make it shorter. Without cancellation, a mixed word has a longer initial run on the left. Only powers of A or B survive.</p>
+        <p>With w = AB, a rule Aⁿ requires (AB)ⁿ = AⁿBⁿ. This leaves only n = 0 or 1. For r = A, T swaps A and B. For r = Bⁿ, T sends every word to a power of B and applying T again raises that power to n. Both families work for all w.</p>
+        <p>These are right near-rings. The other distributive law fails in general. For instance, a × (A + B) gives ba while (a × A) + (a × B) gives ab.</p>
+      </details>
+      <details><summary>Which rules describe the same structure?</summary>
+        <p>For r = Bⁿ, the exponent counts copies under concatenation, with b for negative copies. Replacing every B by b and every b by B gives an isomorphism between n and −n. Distinct absolute values give different isomorphism classes.</p>
+        <p>The separate rule r = A has no such symmetry. Flipping the result of B × AB gives bA. Flipping the inputs first gives b × Ab = Ab. The two words are different.</p>
+      </details>
+      <details><summary>Inspect the new SK operators</summary><div id="freeTerms"></div></details>
+      <p><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/free_products.py">Free group experiment</a></p>
+    </section>
+    <footer><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/quadratic_words.py">Quadratic ring experiment</a><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/研究日志.md">Research notebook</a></footer>
   </main>
 </body>
 </html>
