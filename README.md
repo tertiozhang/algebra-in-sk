@@ -116,6 +116,7 @@ This change of domain matters. On arbitrary opaque inputs, a closed SK term redu
 | [How many questions identify a word?](https://tertiozhang.github.io/algebra-in-sk/grid.html) | On a 4 × 4 grid, 15 fixed prefix questions are necessary. Adaptive prefixes or fixed prefixes and suffixes need just 6. Two SK readers recover a rectangular band. | [probe_grid.py](research/probe_grid.py) |
 | [One question, any subset](https://tertiozhang.github.io/algebra-in-sk/copy.html) | Reusing a word and its inverse lets one associativity test select any subset of a promised finite domain. Four questions identify sixteen words, with a higher reduction cost in this implementation. | [copy_grid.py](research/copy_grid.py) |
 | [Does copying alone help?](https://tertiozhang.github.io/algebra-in-sk/copy.html#direction) | On the free group grid, any number of forward copies has the same selection power as one. A word and its inverse together can isolate any pair in different rows and columns. | [directional_words.py](research/directional_words.py) |
+| [What does each question cost?](https://tertiozhang.github.io/algebra-in-sk/budget.html) | On a 4 × 4 grid, the minimum worst-case uses of the unknown or its inverse fall from 16 to 9 when four questions can adapt to earlier answers. With six questions both plans need six uses. | [four_copies.py](research/four_copies.py) |
 | [Can every pair of laws work while a triple fails?](https://tertiozhang.github.io/algebra-in-sk/compatibility.html) | On the four-point splice, four triples are minimally inconsistent. Three SK programs cover all 23 feasible targets. | [law_bundles.py](research/law_bundles.py) |
 | What changes if a transformation may lose information? | A rotation, a reflection and a reset generate all 28 allowed maps on four points. | [folds.py](research/folds.py) |
 | Does resetting a whole attribute still suffice with three colors? | Reset reaches 153 maps. Merging just two colors reaches all 1,449 when combined with the reversible generators. | [merge_cost.py](research/merge_cost.py) |
@@ -137,7 +138,7 @@ python3 -B verify.py
 
 The first query returns `K` and `S K`. The second searches for a constructor and two projections together. A common reduct is evidence for an equation under arbitrary substitution. Exhausting the search budget leaves the question open. The [solver](research/synthesize.py) defaults to bodies with at most three leaves and 64 reduction steps per side.
 
-`verify.py` runs 49 Python experiments, including independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 50 Python experiments, including independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

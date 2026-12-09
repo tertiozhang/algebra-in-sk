@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What does each question cost? · Algebra in SK</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="atlas.css?v=group1">
+  <link rel="stylesheet" href="integers.css?v=1">
+  <style>
+    .inputs{padding:16px 12px 4px}
+    .stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+    .stage h2{margin:0;font-size:1.1rem;color:white}
+    .stage strong{display:block;color:#a1f3d7;font-size:1.32rem}
+    .stage small{display:block;font-size:.87rem;color:#ced8f6}
+    .ask{margin-top:12px;padding-top:9px;border-top:1px solid #536087}
+    .ask b{color:#a1f3d7}
+    .ask code{display:block;overflow-wrap:anywhere;font:.87rem/1.55 var(--mono)}
+    @media(max-width:640px){.stage{grid-template-columns:minmax(0,1fr)}}
+  </style>
+  <script defer src="actions.js?v=budget1"></script>
+  <script defer src="budget.js?v=1"></script>
+</head>
+<body>
+  <header><div class="bar">
+    <a class="brand" href="./#reader"><img src="mark.svg" alt="" width="34" height="34">Algebra in SK</a>
+    <span class="brandnote">Free group</span>
+  </div></header>
+  <main class="experiment">
+    <a href="copy.html">← Selecting subsets</a>
+    <h1>What does each question cost?</h1>
+    <p>Identify one of 16 words with yes or no questions. Count each use of the unknown word x or its inverse X. With four questions a fixed list needs 16 uses. Choosing each question after seeing the previous answers brings the worst case down to nine.</p>
+    <section class="lab" aria-label="Compare two identification strategies">
+      <div class="inputs"><label>Hidden word x <select id="word"></select></label></div>
+      <div class="groupcontrols" aria-label="Question limit">
+        <button value="4">4 questions</button><button value="5">5 questions</button><button value="6">6 questions</button>
+      </div>
+      <div class="stage" aria-live="polite">
+        <section><h2>Fixed list</h2><div id="fixed"></div></section>
+        <section><h2>Adaptive</h2><div id="adaptive"></div></section>
+      </div>
+    </section>
+    <p>The row and column give i and j in x = Bⁱ A Bʲ, both numbered from zero. Each answer narrows the set of possible words. The fixed list always runs in full. The adaptive plan can stop as soon as one word remains.</p>
+    <details><summary>What counts as one question?</summary>
+      <p>J tests associativity of a <a href="quadratic.html#order">multiplication rule</a>. It accepts a reduced word exactly when it is A or a power of B, including the empty word. The letters a and b denote inverses. Known letters cost zero in the usage count, though they can add SK steps.</p>
+      <p>Each question runs independently. Two SK reducers checked every answer for 22 questions on 16 inputs. The plans minimize worst-case uses within this question language. Step counts describe these implementations only.</p>
+    </details>
+    <details><summary>Why does an extra question help?</summary>
+      <p>Any informative question with at most three uses accepts at most four words. With only four questions, every first split must divide the grid evenly. Each fixed question must do so too. With five questions you can afford to check individual rows first.</p>
+      <p>Once a row is known, a three-use question can split its four words into two pairs. One column check finishes the search. With six questions, single row and column checks suffice throughout.</p>
+    </details>
+    <details><summary>Inspect three closed SK terms</summary><div id="terms"></div></details>
+    <footer><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/four_copies.py">Experiment source</a><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/研究日志.md#L1729">Proof in Chinese</a></footer>
+  </main>
+</body>
+</html>
