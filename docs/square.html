@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>A group of SK programs · Algebra in SK</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="atlas.css?v=group1">
+  <script defer src="actions.js?v=group1"></script>
+  <script defer src="square.js?v=group1"></script>
+</head>
+<body>
+  <header><div class="bar">
+    <a class="brand" href="./#swap"><img src="mark.svg" alt="" width="34" height="34">Algebra in SK</a>
+    <span class="brandnote">Square symmetries</span>
+  </div></header>
+  <main class="experiment" id="square">
+    <a href="./#swap">← Back to the operator atlas</a>
+    <h1>A group of SK programs</h1>
+    <p>The eight elements of D₄ are programs that move the corners of a square. A quarter turn ρ and a diagonal reflection σ generate all eight. The identity e leaves every corner in place.</p>
+    <section class="lab" aria-label="Compose two symmetries">
+      <div class="stage" aria-live="polite">
+        <div id="product"></div>
+        <div id="moves"></div>
+      </div>
+      <div class="groupcontrols">
+        <button id="exchange">Swap order</button>
+        <button id="undo">Pair with inverse</button>
+        <span id="inverse"></span>
+      </div>
+    </section>
+    <p>Choose a cell. The column acts first, then the row. Swap their order to see when the result changes.</p>
+    <table aria-label="Multiplication in D₄" id="cayley"></table>
+    <section id="detail">
+      <h2>Verified group laws <span class="tag">4 of 4 hold</span></h2>
+      <p>All 64 products stay in the group. The identity and each inverse work on both sides. All 512 triples satisfy associativity.</p>
+      <p>Two programs count as equal when they agree on all four encoded corners. Composition preserves this equality. Their SK expressions can differ.</p>
+      <details><summary>How the SK programs work</summary>
+        <p>B f g x reduces to f (g x). The program C applies f three times. Every symmetry in D₄ has fourth power e, so C computes its inverse here.</p>
+        <pre id="terms"></pre>
+      </details>
+    </section>
+    <footer><a href="./#rotate">Quarter turn</a><a href="./#swap">Reflection</a><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/program_group.py">Experiment source</a></footer>
+  </main>
+</body>
+</html>

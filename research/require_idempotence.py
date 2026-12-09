@@ -45,6 +45,8 @@ def demand(t, target, fuel, pending):
             if pending.setdefault(key, target) != target:
                 return False  # Identical residual applications cannot have distinct normal forms.
             return head
+        if head not in ("S", "K"):
+            break  # Free variables are inert, even with three or more arguments.
         arity = 2 if head == "K" else 3
         if len(args) < arity:
             break
@@ -69,6 +71,12 @@ def demand(t, target, fuel, pending):
 
 
 def narrow(tests, bound=8):
+    def complete(t):
+        return all(reduce_sk(((t, x), y))[0] == z for x, y, z in tests)
+    return refine([((x, y), z) for x, y, z in tests], bound, complete)
+
+
+def refine(tests, bound, complete, fuel=32):
     """Refine partial normal forms. All copies of a hole share its name."""
     stats = Counter()
     answers = []
@@ -81,14 +89,17 @@ def narrow(tests, bound=8):
     def visit(t, holes, minimum):
         if not holes:
             stats["complete"] += 1
-            if all(reduce_sk(((t, x), y))[0] == z for x, y, z in tests):
+            if complete(t):
                 answers.append(t)
             return
         stats["partial"] += 1
         needed = None
         pending = {}
-        for x, y, z in tests:
-            r = demand(((t, x), y), z, [32], pending)
+        for args, goal in tests:
+            call = t
+            for arg in args:
+                call = call, arg
+            r = demand(call, goal, [fuel], pending)
             if r is False:
                 stats["cut"] += 1
                 return

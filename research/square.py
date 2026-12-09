@@ -89,7 +89,7 @@ def check_tables():
             verify_group(either)
 
 
-def check_sk():
+def sk_actions():
     # Each output can copy or negate either coordinate. No rotation is preselected.
     points = [normalize(app(PAIR, a, b)) for a, b in product((F, T), repeat=2)]
     assert len(set(points)) == 4
@@ -103,6 +103,11 @@ def check_sk():
         if len(set(action)) == 4:
             programs[action] = f
     assert programs.keys() == symmetries(rectangle(2, 2))[2]
+    return points, programs
+
+
+def check_sk():
+    points, programs = sk_actions()
     for (p, f), (q, g) in product(programs.items(), repeat=2):
         for x, y in zip(points, compose(p, q)):
             assert normalize(app(f, app(g, x))) == points[y]

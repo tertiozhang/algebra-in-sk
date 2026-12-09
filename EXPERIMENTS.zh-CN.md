@@ -8,6 +8,8 @@
 
 [正方形对称群实验](research/square.py) 从四元素拼接表恢复八种对称，说明为什么逐对允许交换输入顺序，最终只能全局保序或全局反序。
 
+[程序组成的群](research/program_group.py) 搜索满足 `B f g x →* f (g x)`、`C f x →* f (f (f x))` 的算子。f、g、x 为自由符号，两个搜索分别限 4 叶、11 叶闭合正规形，48 步。独立遍历核对完整解集与未决集。再用八个程序逐点检验乘法和求逆，每次至多 500 步。可在[英文乘法表](https://tertiozhang.github.io/algebra-in-sk/square.html)交换两个因子的顺序或配上逆元。
+
 单独的[五条规律兼容性实验](research/law_bundles.py)临时组合五种性质，独立于正方形对称群的复现。它直接计算任意非空有限矩形上 32 组要求各自的解数。实验在六个小网格上用全部映射独立对照，再用三个闭合 SK 程序覆盖四点正方形上的全部可行目标。[交互核对](https://tertiozhang.github.io/algebra-in-sk/compatibility.html)中可以逐条勾选要求。程序以 1、2、4、8、16 分别代表幂等、对合、可逆、同态、反同态，输出中 19 表示 1 + 2 + 16。空集也计为一组要求。
 
 [允许不可逆变换](research/folds.py) 后，四点上的合法变换扩展为 28 个。旋转、反射和一个擦除操作能生成全部变换。研究日志给出任意矩形网格上的分类证明。
@@ -148,6 +150,7 @@ D D →* (D D) F T →* (D D) F T F T →* …
 ```sh
 python3 -B research/first_last.py
 python3 -B research/square.py
+python3 -B research/program_group.py
 python3 -B research/law_bundles.py
 python3 -B research/folds.py
 python3 -B research/merge_cost.py

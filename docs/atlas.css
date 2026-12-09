@@ -100,6 +100,19 @@ h1{font-size:clamp(1.8rem,3.1vw,2.25rem);line-height:1.3;letter-spacing:-.035em;
 .experiment>a{color:var(--accent);font-weight:600}
 .experiment h1{margin-top:20px}
 .experiment p{color:var(--sub)}
+#product{font:1.7rem var(--math);text-align:center;margin:0 0 18px}
+#moves,.groupcontrols{display:flex;align-items:center;justify-content:space-evenly;gap:8px}
+#moves{color:#dce3ff;text-align:center;font-size:.92rem}
+.tiles{width:clamp(64px,19vw,105px);display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:0 auto 7px}
+.tile{aspect-ratio:1;display:grid;place-items:center;font-weight:700;font-size:1.1rem;border-radius:7px;color:#15233d}
+.t0{background:#99cdfb}.t1{background:#ffe09b}.t2{background:#a4e8d5}.t3{background:#ecb4d2}
+.groupcontrols{padding:13px;flex-wrap:wrap;font-size:.92rem}
+.groupcontrols button{padding:7px 11px;background:var(--tint);color:var(--accent);border-radius:8px;font-weight:600}
+#cayley,#inverse{font:1.15rem var(--math)}
+#cayley th{font:inherit;font-weight:bold}
+#cayley button{padding:0;min-height:42px}
+#square summary{display:flex;justify-content:space-between;font-weight:600}
+@media(max-width:480px){#cayley{font-size:1rem}.groupcontrols{font-size:.85rem}#square .stage{padding:16px 8px}}
 .experiment .bundles label{display:grid;grid-template-columns:20px minmax(145px,1fr) 1.4fr;margin:0;padding:7px 0}
 @media(max-width:560px){.experiment .bundles label{grid-template-columns:20px 1fr}.experiment .equation{grid-column:2}}
 #bundleResult{margin-top:12px;padding:12px 14px;background:var(--tint);border-radius:9px;font-size:.92rem;overflow-wrap:anywhere}

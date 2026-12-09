@@ -19,6 +19,7 @@ from coupled_holes import replay as replay_product
 from merge_cost import gates
 from square import compose, five_laws, rectangle, symmetries
 from law_bundles import profile, signature
+from program_group import build as program_group
 
 
 OUT = Path(__file__).resolve().parents[1] / "docs" / "actions.js"
@@ -94,6 +95,10 @@ def build():
     assert compose(r, powers[-1]) == compose(s, s) == identity
     assert compose(s, compose(r, s)) == powers[-1]
     assert set(powers) | {compose(s, p) for p in powers} == allowed
+    group = program_group()
+    assert group["programs"][1] == data["rotate"]["term"]
+    assert group["programs"][4] == data["swap"]["term"]
+    data["swap"]["group"] = group
     for name in ("swap", "rotate"):
         action = tuple(data[name]["action"])
         if action not in allowed:

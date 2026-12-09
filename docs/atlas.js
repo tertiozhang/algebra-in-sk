@@ -260,7 +260,8 @@ function lawsView() {
     note = "The search recovered all " + data.symmetry.total + " symmetries of the square. Each map is reversible and preserves the splice in either order. The definition checks the specific SK program shown here.";
     links = '<h2>Symmetry group of the square (D₄)</h2><p class="detailnote">The ' +
       '<a href="#rotate"><u>quarter turn ρ</u></a> and <a href="#swap"><u>reflection σ</u></a> generate all eight maps. ' +
-      'On all four points, ρ⁴ = σ² = id and σρσ = ρ⁻¹.</p>';
+      'On all four points, ρ⁴ = σ² = id and σρσ = ρ⁻¹.</p>' +
+      '<a class="compare" href="square.html">Compose and invert the eight programs →</a>';
   } else if (op[0] === "partial") {
     title = "Reading the inner program";
     note = "Here ⋆ combines the values carried by two programs. Set both inputs to the same value to see a program read itself.";

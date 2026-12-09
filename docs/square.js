@@ -1,0 +1,41 @@
+"use strict";
+const {actions, table, inverse, programs, multiply, invert} = SK_DATA.swap.group;
+const names = ["e", "ρ", "ρ²", "ρ³", "σ", "σρ", "σρ²", "σρ³"];
+const $ = id => document.getElementById(id);
+let row = 4, col = 1;
+$("cayley").innerHTML = '<thead><tr><th>∘</th>' +
+  names.map(n => '<th scope="col">' + n + '</th>').join("") + '</tr></thead><tbody>' +
+  table.map((values, i) => '<tr><th scope="row">' + names[i] + '</th>' +
+    values.map((k, j) => '<td><button data-row="' + i + '" data-col="' + j + '" aria-label="' +
+      names[i] + ' after ' + names[j] + ' gives ' + names[k] + '">' + names[k] + '</button></td>').join("") +
+    '</tr>').join("") + '</tbody>';
+
+function frame(action, caption) {
+  // A corner moves to its image. Read the tile at each destination.
+  const tiles = action.map((_, i) => action.indexOf(i));
+  return '<div><div class="tiles">' + tiles.map(x => '<span class="tile t' + x + '">' + (x+1) +
+    '</span>').join("") + '</div>' + caption + '</div>';
+}
+
+function render() {
+  const k = table[row][col], f = names[row], g = names[col];
+  $("product").textContent = f + " ∘ " + g + " = " + names[k];
+  $("moves").innerHTML = frame(actions[0], "Start") + " → " + frame(actions[col], "Apply " + g) +
+    " → " + frame(actions[k], "Apply " + f);
+  $("inverse").textContent = "Inverse of " + f + " = " + names[inverse[row]];
+  $("terms").textContent = "B = " + multiply + "\nC = " + invert +
+    "\n\nf = " + f + " = " + programs[row] + "\ng = " + g + " = " + programs[col] +
+    "\n\nB f g acts as " + names[k] + "\nC f acts as " + names[inverse[row]];
+  $("cayley").querySelectorAll("button").forEach(b =>
+    b.setAttribute("aria-pressed", Number(b.dataset.row) === row && Number(b.dataset.col) === col));
+}
+$("cayley").onclick = event => {
+  const cell = event.target.closest("button");
+  if (!cell) return;
+  row = Number(cell.dataset.row);
+  col = Number(cell.dataset.col);
+  render();
+};
+$("exchange").onclick = () => { [row, col] = [col, row]; render(); };
+$("undo").onclick = () => { col = inverse[row]; render(); };
+render();
