@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can associativity detect equality? · Algebra in SK</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="atlas.css?v=group1">
+  <link rel="stylesheet" href="integers.css?v=1">
+  <style>
+    .stage{display:grid;gap:8px}
+    .stage div,.cost{display:grid;align-items:center;gap:12px}
+    .stage div{grid-template-columns:1fr 1fr}
+    .stage code,.stage b{text-align:right;overflow-wrap:anywhere}
+    #result{border-top:1px solid #536087;padding-top:10px;color:#99f4d6;font-size:1.15rem}
+    .cost{grid-template-columns:145px 1fr 65px;padding:4px 0}
+    .cost span{height:12px;background:#edf0f8;border-radius:6px;overflow:hidden}
+    .cost i{display:block;height:100%;background:#5750df}
+    .cost:last-child i{background:#188574}
+    .cost b{text-align:right;font:600 .97rem var(--mono)}
+    .costs{padding:16px 21px}
+    .costs h2{margin:0 0 9px;font-size:1rem}
+    #note{min-height:3.3em}
+    @media(max-width:540px){.costs{padding:12px}.cost{font-size:.86rem;grid-template-columns:108px 1fr 44px;gap:8px}.stage div{grid-template-columns:43% 1fr;font-size:.93rem}}
+  </style>
+  <script defer src="actions.js?v=probe1"></script>
+  <script defer src="probe.js?v=1"></script>
+</head>
+<body>
+  <header><div class="bar">
+    <a class="brand" href="./#reader"><img src="mark.svg" alt="" width="34" height="34">Algebra in SK</a>
+    <span class="brandnote">Free group</span>
+  </div></header>
+  <main class="experiment">
+    <a href="quadratic.html#order">← Associative square rules</a>
+    <h1>Can associativity detect equality?</h1>
+    <p>Choose two words in the free group on A and B. Lowercase letters are inverses. Adjacent inverse pairs cancel, but order matters. Can you tell whether the words are equal by asking just one question about multiplication?</p>
+    <section class="lab" aria-label="Compare two words">
+      <div class="inputs">
+        <label>u <select id="u"></select></label>
+        <label>v <select id="v"></select></label>
+      </div>
+      <div id="examples" class="groupcontrols"><button>Cancel a pair</button><button>Swap order</button><button>Extra B</button></div>
+      <div class="stage" role="status">
+        <div><span>d = u⁻¹v</span><code id="diff"></code></div>
+        <div><span>r = ddA</span><code id="query"></code></div>
+        <div><span>Associative?</span><b id="answer"></b></div>
+        <div id="result"><span>Conclusion</span><b id="equal"></b></div>
+      </div>
+      <div class="costs">
+        <h2>SK reduction steps</h2>
+        <div class="cost">One question<span><i></i></span><b></b></div>
+        <div class="cost">Up to two<span><i></i></span><b></b></div>
+        <div class="cost">Direct test<span><i></i></span><b></b></div>
+      </div>
+    </section>
+    <p id="note"></p>
+    <h2>Why does a single question work?</h2>
+    <p>Set B × B to the word r in the <a href="quadratic.html#order">free group substitution</a>. Its multiplication is associative precisely when r reduces to A or a power of B. The empty word ε is the zeroth power.</p>
+    <p>In ddA the net count of A is odd. This rules out every power of B. Only A can pass. That requires dd to cancel completely. A nonempty reduced word cannot square to the identity in a free group. So the answer is yes exactly when d is empty after cancellation, meaning u = v.</p>
+    <details><summary>Why can two questions be faster?</summary>
+      <p>The adaptive test asks about d first. A negative answer settles inequality immediately. Otherwise it asks about Ad. Both pass only for the empty group element. The one-question test duplicates d even when a quick rejection would do. The direct test can inspect the stack for emptiness without using associativity.</p>
+      <p>Over 625 ordered pairs the one-question test took 554,469 steps, the adaptive test 332,769 and the direct test 249,468. These are leftmost outermost SK steps for these programs. The bars use the largest count for the selected pair.</p>
+    </details>
+    <details><summary>What is computed inside SK?</summary>
+      <p>The word drives four stack operations. Each incoming letter removes an inverse at the top or pushes a new cell. A cell remembers whether the whole reduced suffix is A, a power of B or neither. Popping restores the earlier answer. The judge returns K for yes and S K for no.</p>
+      <p>Two reducers checked all displayed answers and step counts before export. The browser displays those records. The classifier applies to this family of word programs, with no bound on word length in the proof.</p>
+    </details>
+    <details><summary>Inspect the SK programs</summary><div id="terms"></div></details>
+    <footer><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/associativity_probe.py">Experiment source</a><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/研究日志.md">Research notebook</a></footer>
+  </main>
+</body>
+</html>

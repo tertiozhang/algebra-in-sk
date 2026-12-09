@@ -114,6 +114,7 @@ S f g x  → f x (g x)
 | [从无限流上的两个运算得到整数环](https://tertiozhang.github.io/algebra-in-sk/integers.html) | 保留原有作用相等，要求拼接和换向尊重相等，最小的等价关系恰好按净位移分类。代入给出乘法，K 本身表示 +1。 | [stream_integers.py](research/stream_integers.py) |
 | [同一个 SK 乘法程序，四个不同的环](https://tertiozhang.github.io/algebra-in-sk/quadratic.html) | 要求这套代入规则尊重相等，迫使 AB = BA。只改变代表 t² 的操作串，就能在同一加法群上得到不同的二次环。 | [quadratic_words.py](research/quadratic_words.py) |
 | [加法还能保留次序吗？](https://tertiozhang.github.io/algebra-in-sk/quadratic.html#order) | 对这套自由群代入，只需测试 AA 和 AB 即可判定任意长度平方规则的结合律。恰好 A 和 B 的所有群幂成立。 | [free_products.py](research/free_products.py) |
+| [能用结合律判定相等吗？](https://tertiozhang.github.io/algebra-in-sk/probe.html) | 纯 SK 栈判定平方规则。令 d = u⁻¹v，只问 ddA 是否给出结合乘法就能判定相等。允许提前停止的两次提问常常更快。 | [associativity_probe.py](research/associativity_probe.py) |
 | [任意两条规律都有解，三条就一定有解吗？](https://tertiozhang.github.io/algebra-in-sk/compatibility.html) | 四点拼接有四组最小冲突，每组恰好三条。三个 SK 程序足以覆盖全部 23 组可满足的目标。 | [law_bundles.py](research/law_bundles.py) |
 | 允许丢失信息会怎样？ | 旋转、反射、擦除能生成四点上的全部 28 种合法变换。 | [folds.py](research/folds.py) |
 | 加入第三种颜色呢？ | 同样配合可逆操作，完全擦除只生成 153 种变换，合并两色却能生成全部 1,449 种。 | [merge_cost.py](research/merge_cost.py) |
@@ -135,7 +136,7 @@ python3 -B verify.py
 
 第一条命令会找到 K 和 S K，并打印规约过程。第二条同时寻找一种打包方式和两个解包算子。[求解器](research/synthesize.py)默认搜索至多三个叶子的函数体，每侧至多规约 64 步。找到公共规约结果可以作为证明，预算耗尽时结论仍然是未知。
 
-`verify.py` 依次运行 45 组 Python 实验，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 依次运行 46 组 Python 实验，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 
