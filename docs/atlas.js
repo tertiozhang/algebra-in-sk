@@ -5,6 +5,9 @@ const catalog = [
     ["group", "C₂", "Cyclic group", "The inverse operator G is itself a group element in A and B. Switch between them to see it change from identity to generator. C uses a different pair with the same multiplication table.", "e ⋆ x = x ⋆ e = x,   a ⋆ a = e", "joint_groups", 1, 1],
     ["idem", "∨", "Semilattice", "Keep the same elements and identity. Replace the inverse axiom with idempotence. The search finds a new operation where a combined with itself gives a. It also turns out to be commutative.", "e ⋆ x = x ⋆ e = x,   a ⋆ a = a", "require_idempotence", 1, 1]
   ]],
+  ["Changing the carrier", [
+    ["carrier", "F", "One term, two laws", "Keep F and e fixed. On {e, a} the operation forms a group. On {e, z} it forms a semilattice. Try mixing a and z, then reverse the inputs.", "F x y →* x K y x", "carrier_change", 1, 2]
+  ]],
   ["Selection & pairing", [
     ["left", "K", "Left projection", "Return the first input. Changing the second input has no effect.", "K x y = x", "first_last", 0, 3],
     ["right", "SK", "Right projection", "Return the second input. The first input is discarded.", "S K x y = y", "first_last", 0, 3],
@@ -32,9 +35,10 @@ const arrow = '<svg class="to" viewBox="0 0 56 22" aria-hidden="true"><path d="M
 let op, data, inputs, points, tab = "laws", laws;
 const color = i => colors[Math.floor(i / data.n)];
 const shape = i => shapes[i % data.n];
-const label = i => data.models ? ["identity", op[0] === "idem" ? "absorber" : "generator"][i] : color(i) + " " + shape(i);
+const label = i => data.elements ? ["identity", "element a", "element z"][i] :
+  data.models ? ["identity", op[0] === "idem" ? "absorber" : "generator"][i] : color(i) + " " + shape(i);
 const nameOf = i => label(i)[0].toUpperCase() + label(i).slice(1);
-const icon = i => data.models ? '<i aria-hidden="true" class="element">' + "ea"[i] + '</i>' :
+const icon = i => data.models || data.elements ? '<i aria-hidden="true" class="element">' + "eaz"[i] + '</i>' :
   '<span aria-hidden="true" class="shape ' + label(i) + '"></span>';
 const pair = i => "(" + Math.floor(i / data.n) + ", " + (i % data.n) + ")";
 const binary = () => data.arity === 2;
@@ -55,7 +59,7 @@ function select() {
   const comparing = data?.models && SK_DATA[key]?.models;
   op = ops.get(key) || ops.get("splice");
   data = SK_DATA[op[0]];
-  points = Array.from({length: data.models ? data.models[0].elements.length : data.n ** 2}, (_, i) => i);
+  points = Array.from({length: data.elements?.length ?? data.models?.[0].elements.length ?? data.n ** 2}, (_, i) => i);
   $("models").hidden = !data.models;
   $("variants").innerHTML = (data.models || []).map((_, i) =>
     '<button class="variant" data-model="' + i + '">' + "ABC"[i] + '</button>').join("");
@@ -91,7 +95,7 @@ function render() {
   const out = act(a, b);
   $("diagram").className = binary() ? "" : "unary";
   $("diagram").innerHTML = (binary() ?
-    node(a, 'Left <i>x</i>') + '<span class="sign">' + (data.models || op[0] === "splice" ? "⋆" : ",") + '</span>' + node(b, 'Right <i>y</i>') + arrow :
+    node(a, 'Left <i>x</i>') + '<span class="sign">' + (data.models || data.elements || op[0] === "splice" ? "⋆" : ",") + '</span>' + node(b, 'Right <i>y</i>') + arrow :
     node(a, 'Input <i>x</i>') + '<span class="sign">' + op[1] + arrow + '</span>') + node(out, "Result", true);
   document.querySelectorAll(".pick").forEach(b => b.setAttribute("aria-pressed", inputs[+b.dataset.side] === +b.dataset.point));
   if (data.models) {
@@ -127,6 +131,11 @@ function evaluateLaws() {
     ["Anti-homomorphism", "f(x ⋆ y) = f(y) ⋆ f(x)", (x,y) => f(join(x,y)) === join(f(y),f(x)), "This map swaps the two roles in a splice."]
   ];
   if (op[0] === "rotate") spec.unshift(["Period four", "f⁴(x) = x", x => f(f(f(f(x)))) === x, "Four quarter turns restore the original point."]);
+  if (data.elements) {
+    spec.splice(2, 2);
+    spec.unshift(["Closure", "x ⋆ y ∈ {e, a, z}", (x,y) => points.includes(f(x,y)), "Every product stays in the union."],
+      ["Two-sided identity", "e ⋆ x = x ⋆ e = x", x => f(0,x) === x && f(x,0) === x, "Both subsets share e."]);
+  }
   if (data.models) {
     // Selection and endpoint laws are only shown for the grid operations.
     spec.splice(2, 2);
@@ -155,6 +164,8 @@ function evaluateLaws() {
 function lawText(l) {
   if (!l.failures) return l.meaning + " All " + l.total + " cases pass.";
   const [x,y] = l.witness, f = act;
+  if (data.elements && l.name === "Associativity")
+    return "The two subsets are each associative. On their union, (a ⋆ a) ⋆ z = e ⋆ z = z, but a ⋆ (a ⋆ z) = a ⋆ a = e.";
   if (op[0] === "idem" && l.name === "Two-sided inverse")
     return "Neither choice works for a. Both a ⋆ e and a ⋆ a give a, so no product with a can give e.";
   const args = l.witness.map((v,i) => "xyz"[i] + " = " + label(v)).join(", ");
@@ -177,6 +188,10 @@ function lawRows(rows) {
       '</span></summary><div class="explain">' + lawText(l) + '</div></details>').join("");
 }
 function lawsView() {
+  if (data.elements) return '<h2>Two closed subsets</h2>' +
+    '<p class="detailnote">On {e, a}, a ⋆ a = e. On {e, z}, z ⋆ z = z. Both operations are associative and commutative on their respective subsets.</p>' +
+    '<h2>On the union {e, a, z}</h2><p class="detailnote">The mixed products are a ⋆ z = a and z ⋆ a = z. Expand Associativity to see what breaks.</p>' +
+    lawRows(laws);
   if (data.models) {
     const required = laws.filter(l => l.required);
     const passed = required.filter(l => !l.failures).length;
@@ -205,6 +220,10 @@ function tableView() {
       icon(act(x,y)) + '</button></td>').join("") + '</tr>').join("") + '</tbody></table>';
 }
 function skView() {
+  if (data.elements) return '<p class="detailnote">This is the multiplication term from representation C of the cyclic group. Only the allowed inputs change.</p>' +
+    '<pre>' + data.elements.map((t,i) => "eaz"[i] + ' = ' + t).join("\n") + '\nF = ' + data.term + '</pre>' +
+    '<p class="detailnote">The selected product takes ' + data.steps[index(...inputs)] +
+    ' steps. All nine products were replayed by two SK reducers.</p>';
   if (data.models) {
     const m = data.models[model];
     if (op[0] === "idem") return '<p class="detailnote">With representation ' + "ABC"[model] +

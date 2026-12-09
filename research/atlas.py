@@ -10,6 +10,7 @@ from first_last import PAIR, JOIN, normalize
 from joint_groups import examples, measure, reduce_sk
 from require_idempotence import constraints, narrow, replay
 from transfer.terms import size
+from carrier_change import witness
 from merge_cost import gates
 
 
@@ -87,6 +88,9 @@ def build():
                                  leaves=size(f), matches=len(matches),
                                  complete=stats["complete"], **result))
     data["idem"] = dict(arity=2, models=alternatives, action=alternatives[0]["action"])
+    f, points, table, steps = witness()
+    data["carrier"] = dict(arity=2, elements=list(map(fmt, points)), term=fmt(f),
+                           leaves=size(f), action=table, steps=steps)
     return data
 
 
