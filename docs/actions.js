@@ -374,7 +374,34 @@ const SK_DATA = {
           "leaves": 16,
           "steps": 5776
         }
-      ]
+      ],
+      "extensions": {
+        "term": "((S ((S K) K)) (K ((S K) K)))",
+        "maps": [
+          [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            2
+          ]
+        ],
+        "elements": [
+          "((S K) K)",
+          "((S (K ((S K) K))) ((S (K ((S K) K))) ((S K) K)))",
+          "((S (K ((S K) K))) ((S ((S (S K)) (K ((S K) K)))) ((S K) K)))",
+          "((S ((S (K ((S (K (S S))) (S S)))) K)) K)",
+          "((S ((S (K (S S))) ((S (K (S S))) K))) K)",
+          "((S (K ((S S) ((S (S S)) (S (S K)))))) K)"
+        ]
+      }
     },
     "symmetry": {
       "total": 8,

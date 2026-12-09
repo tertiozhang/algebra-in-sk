@@ -21,6 +21,7 @@ from square import compose, five_laws, rectangle, symmetries
 from law_bundles import profile, signature
 from program_group import build as program_group
 from cube_certificate import compare as cube_costs
+from partial_extensions import build as extensions
 
 
 OUT = Path(__file__).resolve().parents[1] / "docs" / "actions.js"
@@ -98,6 +99,7 @@ def build():
     assert set(powers) | {compose(s, p) for p in powers} == allowed
     group = program_group()
     group["iterators"] = cube_costs()
+    group["extensions"] = extensions()
     assert group["iterators"][0]["term"] == group["invert"]
     assert group["programs"][1] == data["rotate"]["term"]
     assert group["programs"][4] == data["swap"]["term"]

@@ -45,3 +45,23 @@ $("cayley").onclick = event => {
 $("exchange").onclick = () => { [row, col] = [col, row]; render(); };
 $("undo").onclick = () => { col = inverse[row]; render(); };
 render();
+
+const extension = SK_DATA.swap.group.extensions;
+const symbols = ["I", "U", "V", "P", "Q", "R"];
+$("extensionTerms").textContent = "E = " + extension.term + "\n\n" +
+  extension.elements.map((t, i) => symbols[i] + " = " + t).join("\n\n");
+function compareSets() {
+  const unary = $("arity").value === "1";
+  const call = unary ? "E x" : "E x y";
+  $("projection").innerHTML = "<thead><tr><th>A · " + call + "</th><th>B · " + call + "</th></tr></thead><tbody>" +
+    extension.maps[0].map((_, i) => "<tr>" + extension.maps.map((map, j) => {
+      const x = symbols[i === 4 ? 4 + j : i];
+      const text = unary ? "E " + x + " → " + symbols[map[i]] : "E " + x + " y → y";
+      return "<td>" + (i === 4 ? "<strong>" + text + "</strong>" : text) + "</td>";
+    }).join("") + "</tr>").join("") + "</tbody>";
+  $("comparison").textContent = unary ? extension.maps.map((m, j) =>
+    (j ? "B" : "A") + " has " + new Set(m).size + " outputs").join(" · ") :
+    "Both sets have the same right projection for every y.";
+}
+$("arity").onchange = compareSets;
+compareSets();

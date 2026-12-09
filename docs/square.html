@@ -6,8 +6,8 @@
   <title>A group of SK programs · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <script defer src="actions.js?v=cube1"></script>
-  <script defer src="square.js?v=cube1"></script>
+  <script defer src="actions.js?v=partial1"></script>
+  <script defer src="square.js?v=partial1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -45,6 +45,25 @@
       <p>Leaves count occurrences of S and K. Steps sum leftmost outermost reductions across eight symmetries and four corners. Each run starts with the displayed program. The minimum for unrestricted expressions remains open.</p>
       <details><summary>Inspect the three SK expressions</summary><pre id="expressions"></pre>
         <a class="compare" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/cube_certificate.py">Check the lower bound →</a>
+      </details>
+      <h2 id="extensions">What if we stop after one argument?</h2>
+      <p>Take three of the shortest iterators, P, Q and R. Each applies a function three times. Give them the identity I. P and Q return the same normal form U, while R returns V. Both U and V act as identity functions.</p>
+      <p>Now compare two five-element sets. They share I, U, V and P. The last element is Q in A and R in B. We use the same SK term E on both sets, with E x = x I. Here equality means identical SK normal forms.</p>
+      <div class="lab">
+        <div class="groupcontrols">
+          <label for="arity">Arguments to E</label>
+          <select id="arity">
+            <option value="2">Two · E x y</option>
+            <option value="1">One · E x</option>
+          </select>
+        </div>
+        <table id="projection" aria-label="The same term on two sets"></table>
+        <div class="groupcontrols" role="status" id="comparison"></div>
+      </div>
+      <p>With two arguments, both operations return the second input. With one, the numbers of distinct outputs differ. No renaming can make these extended structures isomorphic. Treating all identity functions as equal would erase the distinction between U and V.</p>
+      <details><summary>Inspect the programs in both sets</summary>
+        <pre id="extensionTerms"></pre>
+        <a class="compare" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/partial_extensions.py">Check all 139 closed sets →</a>
       </details>
     </section>
     <footer><a href="./#rotate">Quarter turn</a><a href="./#swap">Reflection</a><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/program_group.py">Experiment source</a></footer>
