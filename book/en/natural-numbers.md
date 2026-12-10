@@ -580,4 +580,49 @@ When 18 acts as the exponent, each action asks for the remaining work twice. The
 
 This matters when searching for expressions. Keeping only the fastest way to read 18 would lose the faster choice for the next calculation. [See the search limits, counting rules and proof](../../研究日志.md#L2762).
 
+## What changes when we change the base?
+
+Move the parentheses in a sum. Recall that `N` adds one and `A` adds two numbers. In this section we use the local names `P` and `Q` for two ways of writing five.
+
+```text
+I := S K K       B := S (K S) K       N := S B
+A := B S (B B)   1 := I               3 := N (N 1)
+
+P := N (A 3 1)       (3 + 1) + 1
+Q := A 3 (N 1)       3 + (1 + 1)
+
+P f x →* f (f (f (f (f x))))
+Q f x →* f (f (f (f (f x))))
+```
+
+Both give five. Both take 32 steps to read in full. Look at where the steps go.
+
+| | First | Second | Third | Fourth | Fifth |
+|---|---:|---:|---:|---:|---:|
+| P | 5 | 18 | 5 | 2 | 2 |
+| Q | 18 | 5 | 2 | 5 | 2 |
+
+Now calculate `2⁵`. The **base** is 2, so we double the count each time. The **exponent** is 5, so we double five times. Give `2` to P or Q. Each doubling repeats the remaining work twice. From left to right we pay the costs in the five columns 1, 2, 4, 8 and 16 times.
+
+```text
+P    5 × 1 + 18 × 2 + 5 × 4 + 2 × 8 + 2 × 16 = 109
+Q   18 × 1 +  5 × 2 + 2 × 4 + 5 × 8 + 2 × 16 = 108
+
+P 2 f x →* f³² x        109 + 217 = 326
+Q 2 f x →* f³² x        108 + 217 = 325
+```
+
+Both calculations also pay for the doubling itself. It takes 7 steps each time and happens 1 + 2 + 4 + 8 + 16 = 31 times. That accounts for the extra 217 steps. Q finishes one step sooner.
+
+Change the base to three. The copy counts now run 1, 3, 9, 27 and 81. Try working out the totals from the table.
+
+```text
+P 3 f x →* f²⁴³ x       320 + 1,452 = 1,772
+Q 3 f x →* f²⁴³ x       348 + 1,452 = 1,800
+```
+
+Now P saves 28 steps. Look at the fourth column. P needs two steps and Q needs five. That difference counts eight times with base two and twenty-seven times with base three. **How we use five determines how often we repeat the later work.**
+
+[Change the base and replay the steps](https://tertiozhang.github.io/algebra-in-sk/#numbers/fives) · [Which expressions can the search safely discard?](../../研究日志.md#L2831)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

@@ -78,6 +78,7 @@ function select() {
     if (view === "division") $("division").scrollIntoView({block:"start"});
     if (view === "divides") $("divides").scrollIntoView({block:"start"});
     if (view === "sixes") $("sixes").scrollIntoView({block:"start"});
+    if (view === "fives") $("fives").scrollIntoView({block:"start"});
     if (view === "endless" || view === "blocks") {
       $("testN").value = view === "blocks" ? 12 : 8;
       $("tryEndless").click();

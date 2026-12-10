@@ -150,15 +150,15 @@ for (let n = 0; n <= bound; n++) {
 }
 console.log(divisibility, "divisibility traces including endless inputs");
 
+const visibleLayers = line => line.match(/^(?:f \()*(?:f )?/)[0].split("f").length-1;
 for (const [index, row] of SK_NUMBERS.sixes.entries()) {
   const read = Symbolic.six(SK_NUMBERS, index, 0);
   assert.equal(read.term.match(/[SK]/g).length, 25);
   let at = 0;
   for (const [i, gap] of row.gaps.entries()) {
     at += gap;
-    const layers = line => (line.match(/^(?:f \()*(?:f )?/) || [""])[0].split("f").length-1;
-    assert.equal(layers(read.line(at-1)), i);
-    assert.equal(layers(read.line(at)), i+1);
+    assert.equal(visibleLayers(read.line(at-1)), i);
+    assert.equal(visibleLayers(read.line(at)), i+1);
   }
   assert.equal(at, read.rules.length);
   for (let n = 1; n <= 5; n++) {
@@ -167,6 +167,28 @@ for (const [index, row] of SK_NUMBERS.sixes.entries()) {
   }
 }
 console.log("12 traces for two representations of six");
+
+for (const [index, row] of SK_NUMBERS.fives.entries()) {
+  const {A, N, numeral} = Symbolic.numbers(SK_NUMBERS);
+  const one = numeral(1), plusThree = [A, numeral(3)];
+  const term = index ? [plusThree, [N, one]] : [N, [plusThree, one]];
+  for (let task = 0; task <= 2; task++) {
+    const run = Symbolic.five(SK_NUMBERS, index, task), b = task+1;
+    assert.equal(run.term, Symbolic.write(term));
+    assert.equal(run.answer, [5, 32, 243][task]);
+    const exponent = row.gaps.reduce((s, c, i) => s+c*b**i, 0);
+    assert.equal(run.rules.length, exponent + (task ? (5*b-3)*(b**5-1)/(b-1) : 0));
+    if (!task) {
+      let at = 0;
+      for (const [i, gap] of row.gaps.entries()) {
+        at += gap;
+        assert.equal(visibleLayers(run.line(at-1)), i);
+        assert.equal(visibleLayers(run.line(at)), i+1);
+      }
+    }
+  }
+}
+console.log("6 traces for two representations of five");
 
 let decisions = 0;
 assert.equal(Object.keys(SK_NUMBERS.tests).length, 16);

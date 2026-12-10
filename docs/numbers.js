@@ -383,6 +383,45 @@
   }
   showSix();
 
+  const fiveTask = el("fiveTask"), fiveModes = el("fiveModes").querySelectorAll("button");
+  let fiveIndex = 0;
+  fiveTask.onchange = showFive;
+  fiveModes.forEach((button, i) => { button.onclick = () => { fiveIndex = i; showFive(); }; });
+  function showFive() {
+    const task = fiveTask.selectedIndex, base = task+1;
+    const run = Symbolic.five(SK_NUMBERS, fiveIndex, task);
+    const data = SK_NUMBERS.fives, costs = data.map(row => row.costs[task]);
+    const weights = data[0].gaps.map((_, i) => base**i);
+    fiveModes.forEach((button, i) => {
+      button.setAttribute("aria-pressed", i === fiveIndex);
+      button.querySelector("span").textContent = costs[i] + " steps";
+    });
+    const diff = costs[0]-costs[1], winner = diff > 0 ? "Q" : "P";
+    el("fiveCost").textContent = "Both give " + run.answer + ". " + (!diff ? "The costs are equal." :
+      winner + " saves " + Math.abs(diff) + (Math.abs(diff) === 1 ? " step." : " steps."));
+    const table = el("fiveTable").tBodies[0];
+    table.replaceChildren();
+    for (const [i, name] of ["P", "Q", "Copies"].entries()) {
+      const tr = table.insertRow(), th = document.createElement("th");
+      tr.classList.toggle("selected", fiveIndex === i);
+      th.scope = "row";
+      th.textContent = name;
+      tr.append(th);
+      const values = i === 2 ? weights : data[i].gaps;
+      for (const value of values) tr.insertCell().textContent = value;
+    }
+    const spent = data[fiveIndex].gaps.reduce((s, c, i) => s + c*weights[i], 0);
+    const name = fiveIndex ? "Q" : "P";
+    el("fiveReason").textContent = task ?
+      "Each action repeats the remaining work " + (base === 2 ? "twice" : "three times") +
+      ". Multiply each entry in row " + name + " by its copy count and add to get " + spent +
+      " steps. The base adds " + (costs[fiveIndex]-spent) + " steps to either calculation." :
+      "When you read five on its own, each cost is paid once. Each row adds up to 32.";
+    el("fiveFormula").textContent = name + (task ? " " + base : "") + " f x →* f^" + run.answer + " x";
+    Symbolic.showSteps(el("fiveSteps"), run);
+  }
+  showFive();
+
   const labels = {
     "1110":"NAND", "0001":"AND", "0111":"OR", "0110":"Exclusive OR",
     "1001":"Equivalence", "1000":"NOR", "1101":"m implies n", "1011":"n implies m",

@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=sixes1">
-  <script defer src="actions.js?v=sixes1"></script>
-  <script defer src="symbols.js?v=sixes1"></script>
-  <script defer src="numbers.js?v=sixes1"></script>
-  <script defer src="atlas.js?v=sixes1"></script>
+  <link rel="stylesheet" href="lesson.css?v=fives1">
+  <script defer src="actions.js?v=fives1"></script>
+  <script defer src="symbols.js?v=fives1"></script>
+  <script defer src="numbers.js?v=fives1"></script>
+  <script defer src="atlas.js?v=fives1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -280,6 +280,27 @@
           <div class="skline" id="sixFormula"></div>
           <details id="sixSteps" class="steps"></details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/number_profiles.py">How the search retains different ways to write six ↗</a>
+        </section>
+        <section class="logicLab" id="fives" aria-label="Two ways to write five">
+          <h2>Which five makes a faster exponent?</h2>
+          <p>Both expressions take 32 steps to read as five. Use each as an exponent and change the base. We read the entire result every time.</p>
+          <div class="skline">P := N (A 3 1)<br>Q := A 3 (N 1)</div>
+          <div class="logicInputs"><label>Calculation <select id="fiveTask">
+            <option>Read 5</option><option selected>Read 2⁵</option><option>Read 3⁵</option>
+          </select></label></div>
+          <div id="fiveModes" class="probePair" role="group" aria-label="Representation of five">
+            <button>P · (3 + 1) + 1<span></span></button>
+            <button>Q · 3 + (1 + 1)<span></span></button>
+          </div>
+          <p id="fiveCost" aria-live="polite"></p>
+          <table id="fiveTable" aria-label="Steps per action and how often each cost is paid">
+            <thead><tr><th>Action</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p id="fiveReason"></p>
+          <div class="skline" id="fiveFormula"></div>
+          <details id="fiveSteps" class="steps"></details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/number_weights.py">Check the cost comparison ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>
