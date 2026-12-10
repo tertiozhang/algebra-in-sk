@@ -651,6 +651,41 @@ const Symbolic = (() => {
     };
   }
 
+  function oneLawTools(data) {
+    const {observe} = partitionTools(data);
+    const {op,add,neg,move,examples} = data.oneLaw;
+    const m = parse(op), plus = parse(add), opposite = parse(neg), shift = parse(move);
+    const cache = new Map();
+    return (index,o) => {
+      const key = index + "/" + o;
+      if (cache.has(key)) return cache.get(key);
+      const {slots,terms,kind} = examples[index], items = terms.map(parse);
+      function read(term) {
+        let t = observe(apply(term,"h","a","b","c","d")), digits = "";
+        for (let j = 0; j < 4; j++) {
+          digits = ["a","b","c","d"].indexOf(t[1]) + digits;
+          t = t[0];
+        }
+        const i = slots.indexOf(digits);
+        if (t !== "h" || i < 0) throw Error("Result outside the four moves");
+        return i;
+      }
+      const table = items.map(x => items.map(y => read(apply(plus,m,items[o],x,y))));
+      const inverse = items.map(x => read(apply(opposite,m,items[o],x)));
+      const rename = items.map(x => read(apply(shift,m,items[0],items[o],x)));
+      const doubles = table.map((r,i) => r[i]).filter(v => v === o).length;
+      if (doubles !== (kind === "C4" ? 2 : 4) || new Set(rename).size !== 4)
+        throw Error("Wrong group or change of origin");
+      for (let i = 0; i < 4; i++) {
+        if (table[i][o] !== i || table[o][i] !== i || table[i][inverse[i]] !== o)
+          throw Error("Origin or inverse failed");
+      }
+      const result = {table,inverse,rename,kind,slots};
+      cache.set(key,result);
+      return result;
+    };
+  }
+
   function mixingRoot(data) {
     const {I,numeral} = numbers(data), {observe} = partitionTools(data);
     const wire = parse(data.subtractionRoots.wire), flags = [["K",I],"K"];
@@ -1120,5 +1155,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

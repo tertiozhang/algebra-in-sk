@@ -2597,4 +2597,102 @@ The middle rows differ. At the second step the contributions of c and d each occ
 
 [Change the range or the four slots](https://tertiozhang.github.io/algebra-in-sk/#numbers/subtract-steps) · [General construction and proof](../../research/subtraction_roots.md) · [Replay](../../research/subtraction_roots.py)
 
+## Can any move be zero?
+
+Start by composing three moves. The small letter m below can receive an operation. Add uses it for addition, Neg finds a partner that adds back to zero, and Move renames a point when we change zero. First try the specific M below.
+
+```text
+B    := S (K S) K
+M    := B (B B) B
+Add  := [moxy] m x o y
+Neg  := [mox]  m o x o
+Move := [muvx] m x u v
+
+M x y z h       →* x (y (z h))
+Add M o x y h   →* x (o (y h))
+Neg M o x h     →* o (x (o h))
+Move M u v x h  →* x (u (v h))
+```
+
+Put four objects in a row and call them a, b, c, d. The letter h receives them in order. Each move rearranges them. For example, U keeps the first and third objects in place and swaps the second and fourth.
+
+```text
+U := [habcd] h a d c b
+V := [habcd] h b a d c
+W := [habcd] h c b a d
+X := [habcd] h d c b a
+```
+
+### Doing a move twice and adding it to itself
+
+Each move on its own undoes itself when repeated. Choose U as zero. To add V to V, see what happens when we put U in the middle.
+
+```text
+V (V h) a b c d       →* V h b a d c →* h a b c d
+
+Add M U V V h a b c d →* V (U (V h)) a b c d
+                      →* U (V h) b a d c
+                      →* V h b c d a
+                      →* h c b a d
+W h a b c d           →* h c b a d
+```
+
+The last two lines hand h the same list, so we count the results as equal. We have **V plus V equals W**. Starting at U, keep adding V to the last answer. It takes four steps to return.
+
+```text
+U → V → W → X → U
+```
+
+Imagine a clock with only four marks. We advance one mark at a time and return to the start after four steps. Each “number” here is itself a move that can run.
+
+### Choose another zero
+
+Make V the new zero. To carry an equation over, apply Move to each letter in it. The symbol ≈ still means the same action on the four slots.
+
+```text
+Move M U V U ≈ V      Move M U V V ≈ W
+Move M U V W ≈ X      Move M U V X ≈ U
+
+Add M U V V  ≈ W
+Add M V W W  ≈ X
+```
+
+The old equation “V plus V equals W” becomes “W plus W equals X.” The names in the addition table change, and every equation translates along with them. Choosing zero is like deciding which mark on the clock to start counting from.
+
+### Change the collection of moves
+
+Keep M, Add and V. Replace two of the four moves.
+
+```text
+U′ := [habcd] h a b c d
+V′ := V
+W′ := [habcd] h c d a b
+X′ := X
+
+Add M U′ V′ V′ ≈ U′
+U′ → V′ → U′
+```
+
+In the first collection some moves take four additions to return to zero. In the new one every move added to itself gives zero. **Renaming alone cannot turn one addition into the other.** Choose Cycle · 1 and Pairs · 1 in the interactive lesson to compare these examples.
+
+### Why call it addition?
+
+Recall the preceding lesson. Two values a and b undergo the same change. Given the original a and the two new values, how can we recover b? We required
+
+```text
+M a (M a c d) (M b c d) = b
+```
+
+Now let M stand for any operation taking three inputs from a nonempty set and always returning a member of that set. If this equation holds for all inputs, choose any o as zero and write
+
+```text
+x + y := M x o y
+−x    := M o x o
+M x y z = x − y + z
+```
+
+The first two lines are definitions. The third is a consequence. We may swap the two addends, group three addends either way, and find a partner for every element that adds back to zero. Addition with these properties and a zero makes an **abelian group**. Keeping the ternary operation while leaving zero undecided gives an **abelian heap**.
+
+[Change zero and try the sums](https://tertiozhang.github.io/algebra-in-sk/#numbers/one-law) · [Why one equation suffices](../../research/one_law.md) · [Replay the proof and calculations](../../research/one_law.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=decrement1">
-  <script defer src="actions.js?v=decrement1"></script>
-  <script defer src="symbols.js?v=decrement1"></script>
-  <script defer src="numbers.js?v=decrement1"></script>
-  <script defer src="atlas.js?v=decrement1"></script>
+  <link rel="stylesheet" href="lesson.css?v=origin1">
+  <script defer src="actions.js?v=origin1"></script>
+  <script defer src="symbols.js?v=origin1"></script>
+  <script defer src="numbers.js?v=origin1"></script>
+  <script defer src="atlas.js?v=origin1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1112,6 +1112,35 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <strong>Mixing move</strong><div id="mixTerm" class="skline"></div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/subtraction_roots.md">The exact cutoff and a counterexample with four states ↗</a>
+        </section>
+        <section class="logicLab" id="one-law" aria-label="Addition without a fixed zero">
+          <h2>Can any move be zero?</h2>
+          <p>Each letter stands for a move on four slots. The same SK expression M combines three moves. Pick a zero O and define x + y = M x O y. Try a different zero, then switch from a cycle to a system of pairs.</p>
+          <div class="logicInputs">
+            <label>Four moves <select id="olSet"></select></label>
+            <label>Zero <select id="olZero"></select></label>
+            <label>Keep adding <select id="olStep"></select></label>
+          </div>
+          <div aria-live="polite">
+            <p id="olWalk"></p>
+            <table id="olTable" aria-label="Addition with the chosen zero"></table>
+            <p id="olMeaning"></p>
+            <p id="olShift"></p>
+          </div>
+          <details>
+            <summary>What does each letter do?</summary>
+            <p>Number the input slots 0, 1, 2, 3. The code 0321 means take the first, fourth, third and second inputs in that order. Each of the moves below undoes itself when applied twice. Adding a move to itself uses three actions, including the chosen zero in the middle.</p>
+            <div id="olCodes"></div>
+            <p>B = S (K S) K. The fixed term M = B (B B) B gives M x y z h →* x (y (z h)). The table is read by reducing SK terms on four distinct arguments.</p>
+            <strong>M</strong><div id="olM" class="skline"></div>
+          </details>
+          <details>
+            <summary>Where did the addition law come from?</summary>
+            <p class="olEquation">M a (M a c d) (M b c d) = b</p>
+            <p>This one identity recovers b from the two intermediate values and a. On every nonempty set it forces M to have the form x − y + z for a commutative group once a zero is chosen. The law needs no zero of its own.</p>
+            <p>The search allowed all four-slot moves, even those that repeat an input. Two necessary identities reduced 174,792,640 four-element sets to 222 candidates. Seven work with this M. Three give a cycle of length four and four give a group in which every element added to itself gives zero.</p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/one_law.md">How one equation recovers addition in 19 rewrites ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>

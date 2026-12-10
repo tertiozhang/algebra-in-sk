@@ -2597,4 +2597,102 @@ W h False True True False   →* h False False True False
 
 [动手切换范围和四个格子](https://tertiozhang.github.io/algebra-in-sk/#numbers/subtract-steps) · [一般构造和证明](../../研究日志.md#L5408) · [重放演算](../../research/subtraction_roots.py)
 
+## 哪个动作都能当零吗
+
+先把三个动作连起来。下面的小写字母 m 可以接收一个算子。Add 用它做加法，Neg 找出相加后回到零的那个动作，Move 在换零点时给动作改名。先试具体的 M。
+
+```text
+B    := S (K S) K
+M    := B (B B) B
+Add  := [moxy] m x o y
+Neg  := [mox]  m o x o
+Move := [muvx] m x u v
+
+M x y z h       →* x (y (z h))
+Add M o x y h   →* x (o (y h))
+Neg M o x h     →* o (x (o h))
+Move M u v x h  →* x (u (v h))
+```
+
+给四个位置各放一件东西，依次叫 a、b、c、d。字母 h 按顺序接收它们。下面四个动作各自换一下顺序。比如 U 留住第一件和第三件，交换第二件和第四件。
+
+```text
+U := [habcd] h a d c b
+V := [habcd] h b a d c
+W := [habcd] h c b a d
+X := [habcd] h d c b a
+```
+
+### 自己做两次，和自己加自己
+
+每个动作单独做两次，都会把东西放回原位。现在选 U 当零。把 V 加给 V，看看中间放了一个 U 会怎样。
+
+```text
+V (V h) a b c d       →* V h b a d c →* h a b c d
+
+Add M U V V h a b c d →* V (U (V h)) a b c d
+                      →* U (V h) b a d c
+                      →* V h b c d a
+                      →* h c b a d
+W h a b c d           →* h c b a d
+```
+
+最后两行交给 h 的顺序相同，记作相等。这次算出 **V 加 V 等于 W**。从 U 出发，每次给上次的结果加 V，四步才会回来。
+
+```text
+U → V → W → X → U
+```
+
+这就像在只有四个刻度的钟面上数数。每次向前走一格，走满四格回到起点。这里的每个“数”本身都是一个可以执行的动作。
+
+### 换一个零点
+
+让 V 当零。要把刚才的算式带过去，给算式里的每个字母都用一次 Move。下面的 ≈ 仍表示对四个位置的作用相同。
+
+```text
+Move M U V U ≈ V      Move M U V V ≈ W
+Move M U V W ≈ X      Move M U V X ≈ U
+
+Add M U V V  ≈ W
+Add M V W W  ≈ X
+```
+
+旧的“V 加 V 等于 W”，在新名字下变成“W 加 W 等于 X”。加法表的字母变了，每条等式都能跟着翻译。选择零点就像在钟面上决定从哪条刻度开始数。
+
+### 再换一组动作
+
+这次保留 M、Add 和刚才的 V，换掉四个动作中的两个。
+
+```text
+U′ := [habcd] h a b c d
+V′ := V
+W′ := [habcd] h c d a b
+X′ := X
+
+Add M U′ V′ V′ ≈ U′
+U′ → V′ → U′
+```
+
+原来的加法里，有动作要加四次才回到零。新的一组里，每个动作加给自己都回到零。**只靠改名不能把这两种加法变成同一种。** 在页面里选 Cycle · 1 或 Pairs · 1，就能比较这两个例子。
+
+### 为什么可以叫加法
+
+回想上一节。两个值 a 和 b 经历同一种变化。只知道原来的 a 和两个新值，怎样找回 b？我们当时要求
+
+```text
+M a (M a c d) (M b c d) = b
+```
+
+这里把 M 当成任意待考察的三元运算。只要它在一个非空集合上总能给出集合里的结果，且上式对所有输入都成立，就可以选任意 o 当零，定义
+
+```text
+x + y := M x o y
+−x    := M o x o
+M x y z = x − y + z
+```
+
+前两行是定义，第三行是能推出来的规律。加数可以交换，三个数可以先加前两个或先加后两个，每个数都有一个能和它相加回到零的伙伴。具备这些性质和零元的加法叫作**交换群**。保留三元运算而暂时不指定零点，得到的结构叫作**阿贝尔堆**（abelian heap）。
+
+[换零点，亲手试算](https://tertiozhang.github.io/algebra-in-sk/#numbers/one-law) · [一条等式为什么足够](../../研究日志.md#L5512) · [核对推导和演算](../../research/one_law.py)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。

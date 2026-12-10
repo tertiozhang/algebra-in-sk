@@ -17,7 +17,7 @@ EXPERIMENTS = (
     "prime_readings", "euclid", "forward_steps", "partitions", "permutation_sign", "necklaces", "pascal",
     "clock_meet", "rational_paths", "root_two", "quadratic_actions",
     "quadratic_primes", "signed_quadratics", "surjections", "period_inversion",
-    "permutation_roots", "subtraction_roots",
+    "permutation_roots", "subtraction_roots", "one_law",
     "count_separation", "parallel_counts", "carry_groups",
     "first_last", "square", "program_group", "cube_certificate", "partial_extensions",
     "observable_states", "row_factor", "hidden_groups", "color_capacity",

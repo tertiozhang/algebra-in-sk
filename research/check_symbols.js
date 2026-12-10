@@ -682,6 +682,32 @@ console.log("145 pairs of schedules and 6 triples in both forms");
   console.log(seen,"SK decisions on roots of truncated subtraction and all accepted tables");
 }
 
+{
+  const run = Symbolic.oneLawTools(SK_NUMBERS);
+  const models = SK_NUMBERS.oneLaw.examples;
+  assert.equal(models.length,7);
+  assert.equal(models.filter(x => x.kind === "C4").length,3);
+  for (let i = 0; i < models.length; i++) {
+    const original = run(i,0).table;
+    for (let o = 0; o < 4; o++) {
+      const {table,rename,inverse} = run(i,o);
+      for (let x = 0; x < 4; x++) {
+        assert.equal(table[x][inverse[x]],o);
+        for (let y = 0; y < 4; y++) {
+          assert.equal(table[x][y],table[y][x]);
+          assert.equal(rename[original[x][y]],table[rename[x]][rename[y]]);
+          for (let z = 0; z < 4; z++)
+            assert.equal(table[table[x][y]][z],table[x][table[y][z]]);
+        }
+      }
+    }
+  }
+  const square = models.findIndex(x => x.slots.join() === "0321,1032,2103,3210");
+  assert.equal(run(square,0).table[1][1],2);
+  assert.equal(run(square,1).table[2][2],3);
+  console.log("7 SK carriers, 28 addition tables and changes from the first origin");
+}
+
 const pt = Symbolic.partitionTools(SK_NUMBERS);
 let partitionsChecked = 0;
 function doublePartitions(m) {

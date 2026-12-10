@@ -1546,6 +1546,57 @@
   el("drRoot").textContent = SK_NUMBERS.subtractionRoots.root;
   showSubtractionRoot();
 
+  const olRun = Symbolic.oneLawTools(SK_NUMBERS), olSets = SK_NUMBERS.oneLaw.examples;
+  const olLetters = Array.from("UVWX"), olSet = el("olSet");
+  const olZero = el("olZero"), olStep = el("olStep");
+  for (const type of ["C4","V4"]) {
+    let count = 0;
+    for (let i = olSets.length-1; i >= 0; i--) {
+      if (olSets[i].kind === type)
+        olSet.add(new Option((type === "C4" ? "Cycle" : "Pairs") + " · " + (++count),i));
+    }
+  }
+  olLetters.forEach((s,i) => {
+    olZero.add(new Option(s,i));
+    olStep.add(new Option(s,i));
+  });
+  olStep.value = "1";
+  function showOneLaw() {
+    const o = +olZero.value, step = +olStep.value;
+    const {table,inverse,rename,slots,kind} = olRun(+olSet.value,o);
+    const path = [o];
+    for (let j = 0; j < 4 && (j === 0 || path[j] !== o); j++) path.push(table[path[j]][step]);
+    const len = path.length-1;
+    el("olWalk").textContent = path.map(x => olLetters[x]).join(" → ") +
+      "   ·   " + len + (len === 1 ? " step" : " steps") + " back to zero";
+    const grid = el("olTable");
+    grid.replaceChildren();
+    for (let i = -1; i < 4; i++) {
+      const tr = grid.insertRow();
+      for (let j = -1; j < 4; j++) {
+        const cell = document.createElement(i < 0 || j < 0 ? "th" : "td");
+        if (i < 0 || j < 0) cell.scope = i < 0 ? "col" : "row";
+        cell.textContent = i < 0 ? (j < 0 ? "+" : olLetters[j]) :
+          olLetters[j < 0 ? i : table[i][j]];
+        if (j === step) cell.classList.add("olChosen");
+        if (i >= 0 && j >= 0 && table[i][j] === o) cell.classList.add("olOrigin");
+        tr.append(cell);
+      }
+    }
+    el("olMeaning").textContent = "The highlighted column adds " + olLetters[step] +
+      ". Green cells give zero. " + olLetters[step] + " + " + olLetters[inverse[step]] +
+      " = " + olLetters[o] + ". " + (kind === "C4" ?
+        "Two moves visit all four letters by repeated addition." :
+        "Every move added to itself gives zero.");
+    el("olShift").textContent = o === 0 ? "Choose a different zero to see how the names change." :
+      "To preserve every sum when moving zero from U to " + olLetters[o] + ", rename " +
+      rename.map((x,i) => olLetters[i]+" → "+olLetters[x]).join(", ") + ".";
+    el("olCodes").textContent = slots.map((s,i) => olLetters[i]+" = "+s).join("    ");
+  }
+  el("olM").textContent = SK_NUMBERS.oneLaw.op;
+  olZero.onchange = olStep.onchange = olSet.onchange = showOneLaw;
+  showOneLaw();
+
   const partTools = Symbolic.partitionTools(SK_NUMBERS);
   const partTotal = el("partTotal"), partStart = el("partStart");
   const partText = p => p.length ? p.join(" + ") : "∅";
