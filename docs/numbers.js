@@ -1145,6 +1145,48 @@
   clockCase.onchange = showClocks;
   showClocks();
 
+  const fractions = Symbolic.rationalTools(SK_NUMBERS);
+  const ratX = el("ratX"), ratY = el("ratY");
+  for (const picker of [ratX, ratY]) {
+    for (const name of ["1/1", "1/2", "2/1", "2/3", "4/6", "3/2", "3/5", "5/3"])
+      picker.add(new Option(name, name));
+    picker.onchange = showFractions;
+  }
+  ratX.value = "1/2";
+  ratY.value = "2/1";
+  el("ratPathSK").textContent = SK_NUMBERS.rationals.path;
+  el("ratJoinSK").textContent = SK_NUMBERS.rationals.join;
+  function showFractions() {
+    const [x, y] = [ratX, ratY].map(picker => picker.value.split("/").map(Number));
+    const u = fractions.inspect(x), v = fractions.inspect(y);
+    const walk = el("ratWalk");
+    walk.replaceChildren();
+    for (const [label, result] of [["X", u], ["Y", v]]) {
+      const row = document.createElement("div");
+      row.textContent = label + "   1/1";
+      let a = 1, b = 1;
+      for (const letter of result.word) {
+        const arrow = document.createElement("span");
+        arrow.textContent = letter + " →";
+        if (letter === "L") b += a;
+        else a += b;
+        row.append(arrow, a + "/" + b);
+      }
+      if (!result.word) row.append("  (empty path)");
+      walk.append(row);
+    }
+    el("ratRead").textContent = "X in lowest terms gives " + u.reduced.join("/") +
+      ". Swap L and R to get " + u.flipped.join("/") +
+      ". Count each step instead and you get " + u.depth + ".";
+    const joined = (a, b, word) => (word || "empty") + "  →  " + fractions.combine(a, b).join("/");
+    el("ratJoin").textContent = "X then Y    " + joined(x, y, u.word + v.word) +
+      "\nY then X    " + joined(y, x, v.word + u.word);
+    el("ratWhy").textContent = !u.word || !v.word ? "Joining an empty path leaves the other path unchanged."
+      : u.word + v.word === v.word + u.word ? "Both orders give the same path here. Try 1/2 and 2/1."
+      : "Order changes the result. Ordinary multiplication of fractions would give the same answer both ways.";
+  }
+  showFractions();
+
   const partTools = Symbolic.partitionTools(SK_NUMBERS);
   const partTotal = el("partTotal"), partStart = el("partStart");
   const partText = p => p.length ? p.join(" + ") : "∅";

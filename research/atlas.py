@@ -69,6 +69,7 @@ from permutation_sign import build as permutation_terms
 from necklaces import build as necklace_terms
 from pascal import build as pascal_terms
 from clock_meet import build as clock_meet_terms
+from rational_paths import build as rational_terms
 from first_mark import build as first_mark
 from stream_equality import build as streams
 from stream_integers import build as integers
@@ -289,6 +290,7 @@ if __name__ == "__main__":
     numbers["necklaces"] = necklace_terms()
     numbers["pascal"] = pascal_terms()
     numbers["clockMeet"] = clock_meet_terms()
+    numbers["rationals"] = rational_terms()
     js += "const SK_NUMBERS = " + json.dumps(numbers, indent=2) + ";\n"
     if args.write:
         OUT.write_text(js, encoding="utf-8")

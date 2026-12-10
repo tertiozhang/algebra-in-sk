@@ -1868,4 +1868,75 @@ One route combines X and Y into a clock, then combines it with Z. The other filt
 
 [Choose two starting ticks](https://tertiozhang.github.io/algebra-in-sk/#numbers/clocks) · [General proof](../../research/clock_meet.md) · [Reproduction](../../research/clock_meet.py)
 
+## Run a fraction as a program
+
+Cut a cake into three equal pieces and take two. That is 2/3. Halve every piece and you now hold four of the six pieces, or 4/6. You still have the same amount of cake. How can both descriptions give the same program?
+
+Write `Pair a b` for a/b, with both numbers positive. Brackets translate to S and K as before. In this section L and R name two new moves. A adds two numbers.
+
+```text
+Pair := [abh] h a b
+One  := Pair 1 1
+L    := [x] x ([ab] Pair a (A a b))
+R    := [x] x ([ab] Pair (A a b) b)
+```
+
+Start at 1/1. L adds the top number to the bottom one. R adds the bottom number to the top one. Write RL for R followed by L. The arrow ⇒ shows a reading.
+
+```text
+Pair 2 3 h     →* h 2 3
+R One          →* Pair (A 1 1) 1      ⇒ 2/1
+L (R One)      ⇒ 2/3
+4/6   ←L—   4/2   ←R—   2/2
+2/3   ←L—   2/1   ←R—   1/1
+```
+
+Read the last two lines from left to right to **undo** the moves. Since 4 is smaller than 6, the last move must have changed the bottom number. Undo L by taking 4 away from 6. Then undo R by taking 2 away from 4. Stop when the numbers agree. Follow the arrows back and both lines say R then L. Each undo makes the sum smaller, so we always finish.
+
+### Three jobs for the same path
+
+`C a b` picks the first, second or third option when a is smaller than, equal to or greater than b. `a P b` counts back a times from b. `B g h z` passes the result of `h z` to g. `I` leaves its input alone.
+
+```text
+Back := [glrab] C a b
+            (B l (g g l r a (a P b)))
+            I
+            (B r (g g l r (b P a) b))
+Path := [xlr] x (Back Back l r)
+Run  := [x] Path x L R
+Join := [xy] B (Run y) (Run x) One
+```
+
+`Back` saves the move it just removed for last. The expression `g g` applies the same method to a smaller pair. Equal numbers select I and take no steps. Now try different actions in the two slots.
+
+```text
+X := Pair 4 6
+Path X l r z   →* l (r z)
+Path X L R One ⇒ 2/3
+Path X R L One ⇒ 3/2
+Path X N N 0   ⇒ 2
+```
+
+In `l (r z)`, r acts first. Supply L and R to get the fraction in lowest terms. Swap the actions to turn the fraction upside down. This gives its **reciprocal**. Put the “add one” action N in both slots and start at zero to count the steps.
+
+### Why addition appears twice
+
+`Join x y` starts at 1/1 and follows the path of x, then that of y, without going back to the start. The letters below show the moves and the fractions show where they end.
+
+```text
+Join (Pair 1 2) (Pair 2 1)  ⇒ LR  ⇒ 3/2
+Join (Pair 2 1) (Pair 1 2)  ⇒ RL  ⇒ 2/3
+
+Up   := [n] Pair (N n) 1
+Down := [n] Pair 1 (N n)
+Join (Up 2)   (Up 3)        ⇒ RRRRR ⇒ 6/1 ⇒ Up 5
+Join (Down 2) (Down 3)      ⇒ LLLLL ⇒ 1/6 ⇒ Down 5
+```
+
+The first two lines show why order matters. Now look at the last two. With R alone the top number goes up by one at each step. With L alone the bottom number goes up by one. Both count zero steps at 1/1. Both turn two steps followed by three into five steps.
+
+The same `Join` implements natural number addition in two different representations. Mixing L and R also lets us keep track of which action came first.
+
+[Join two paths](https://tertiozhang.github.io/algebra-in-sk/#numbers/rationals) · [General proof](../../research/rational_paths.md) · [Reproduction](../../research/rational_paths.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

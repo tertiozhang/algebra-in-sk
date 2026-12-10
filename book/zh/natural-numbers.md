@@ -1868,4 +1868,75 @@ Meet X All            ⇒ X
 
 [选择两只钟的起点](https://tertiozhang.github.io/algebra-in-sk/#numbers/clocks) · [一般证明](../../研究日志.md#L4615) · [复核程序](../../research/clock_meet.py)
 
+## 把一个分数当作程序
+
+把一块饼平均切成三份，拿两份，写成 2/3。把每份再切成两半，手里有六小份中的四份，写成 4/6。饼的多少没变。怎样让这两种写法交出同一段程序？
+
+用 `Pair a b` 记分数 a/b。这里上下两个数都要大于零。方括号仍按前面的规则翻译成 S 和 K。本节用 L、R 给两个新动作起名。A 是加法。
+
+```text
+Pair := [abh] h a b
+One  := Pair 1 1
+L    := [x] x ([ab] Pair a (A a b))
+R    := [x] x ([ab] Pair (A a b) b)
+```
+
+从 1/1 出发。L 把上面的数加到底下，R 把下面的数加到上面。先走 R 再走 L，简写成 RL。⇒ 表示读出结果。
+
+```text
+Pair 2 3 h     →* h 2 3
+R One          →* Pair (A 1 1) 1      ⇒ 2/1
+L (R One)      ⇒ 2/3
+4/6   ←L—   4/2   ←R—   2/2
+2/3   ←L—   2/1   ←R—   1/1
+```
+
+最后两行从左往右读是在**倒推**。4 比 6 小，最后一步一定改了下面的数。撤销 L，算出 6 − 4 = 2。再撤销 R，算出 4 − 2 = 2。上下相等就停。顺着箭头读回去，两行都是先 R 后 L。每次倒退，两个数的和都变小，所以总能走完。
+
+### 同一条路可以做三件事
+
+`C a b` 在小于、等于、大于时分别取后面三个选项中的一个。`a P b` 让 b 往回数 a 次。`B g h z` 先做 `h z`，再让 g 接手。`I` 让输入原样通过。
+
+```text
+Back := [glrab] C a b
+            (B l (g g l r a (a P b)))
+            I
+            (B r (g g l r (b P a) b))
+Path := [xlr] x (Back Back l r)
+Run  := [x] Path x L R
+Join := [xy] B (Run y) (Run x) One
+```
+
+`Back` 每次把刚拆下来的最后一步留到最后执行。`g g` 把同一个办法交给更小的一对数。两个数相等时选 I，走零步。现在给两个动作的位置填不同的内容。
+
+```text
+X := Pair 4 6
+Path X l r z   →* l (r z)
+Path X L R One ⇒ 2/3
+Path X R L One ⇒ 3/2
+Path X N N 0   ⇒ 2
+```
+
+第一行演算里，先算括号里的 r，再做外面的 l。填 L 和 R，得到最简分数。对调两个动作，得到把上下两个数交换后的分数，叫作**倒数**。两个位置都填“加一”这个动作 N，从零出发，就数出了路有多长。
+
+### 为什么加法会出现两次
+
+`Join x y` 从 1/1 出发，先走 x 的路，接着走 y 的路，中途不回起点。下面的字母串是走法，分数是终点。
+
+```text
+Join (Pair 1 2) (Pair 2 1)  ⇒ LR  ⇒ 3/2
+Join (Pair 2 1) (Pair 1 2)  ⇒ RL  ⇒ 2/3
+
+Up   := [n] Pair (N n) 1
+Down := [n] Pair 1 (N n)
+Join (Up 2)   (Up 3)        ⇒ RRRRR ⇒ 6/1 ⇒ Up 5
+Join (Down 2) (Down 3)      ⇒ LLLLL ⇒ 1/6 ⇒ Down 5
+```
+
+前两行说明顺序很重要。再看后两行。只走 R，每次上面的数加一。只走 L，每次下面的数加一。两种走法都从 1/1 数零步开始，都把两步接上三步变成五步。
+
+这样，同一个 `Join` 在两套不同的分数表示里都实现了自然数加法。允许 L 和 R 混用，还能保留“先做哪个”的信息。
+
+[试着拼接两条路径](https://tertiozhang.github.io/algebra-in-sk/#numbers/rationals) · [一般证明](../../研究日志.md#L4685) · [复核程序](../../research/rational_paths.py)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。

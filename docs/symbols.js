@@ -458,6 +458,36 @@ const Symbolic = (() => {
     };
   }
 
+  function rationalTools(data) {
+    const {numeral, N} = numbers(data), {observe, read, value} = partitionTools(data);
+    const {pair, left, right, path, run, join} = Object.fromEntries(
+      Object.entries(data.rationals).map(([k, s]) => [k, parse(s)]));
+    const reader = apply(parse(data.clockMeet.read), "pair", "f", "x");
+    function encode([a, b]) {
+      if (![a, b].every(n => Number.isSafeInteger(n) && n > 0)) throw Error("Expected a positive fraction");
+      return apply(pair, numeral(a), numeral(b));
+    }
+    const one = encode([1, 1]);
+    function fraction(t) {
+      const [[tag, a], b] = observe([t, reader]);
+      if (tag !== "pair") throw Error("Malformed fraction");
+      return [read(a), read(b)];
+    }
+    function inspect(input) {
+      const x = encode(input);
+      let t = observe(apply(path, x, "L", "R", "end"));
+      const letters = [];
+      while (t !== "end") {
+        if (!Array.isArray(t) || !["L", "R"].includes(t[0])) throw Error("Malformed path");
+        letters.push(t[0]);
+        t = t[1];
+      }
+      return {word:letters.reverse().join(""), reduced:fraction(apply(run, x, one)),
+        flipped:fraction(apply(path, x, right, left, one)), depth:value(apply(path, x, N, N, numeral(0)))};
+    }
+    return {inspect, combine:(x, y) => fraction(apply(join, encode(x), encode(y)))};
+  }
+
   function forward(data, weights, n) {
     const {numeral} = numbers(data);
     const {unit, allow, at} = data.forward;
@@ -822,5 +852,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

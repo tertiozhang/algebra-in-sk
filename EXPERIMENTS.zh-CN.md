@@ -78,6 +78,8 @@
 
 [时钟交集](research/clock_meet.py)核对 127 个时钟对和 6 组三只钟的两种合并方式，覆盖空集和周期不互素的情形。[中文推导](研究日志.md#L4615) · [英文证明](research/clock_meet.md) · [交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers/clocks)。
 
+[正有理数的可执行路径](research/rational_paths.py)核对 36 个分数输入、31 条路径、9 次直接拼接回读、27 个结合律三元组和两个较长的拼接结果。[中文推导](研究日志.md#L4685) · [英文证明](research/rational_paths.md) · [交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers/rationals)。
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。
@@ -361,6 +363,7 @@ python3 -B research/permutation_sign.py
 python3 -B research/necklaces.py
 python3 -B research/pascal.py
 python3 -B research/clock_meet.py
+python3 -B research/rational_paths.py
 python3 -B research/atlas.py
 python3 -B research/semigroups.py
 python3 -B research/check_synthesis.py

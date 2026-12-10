@@ -482,6 +482,37 @@ for (const triple of [[[1, 2], [2, 3], [1, 4]], [[1, 2], [0, 2], [1, 3]],
                       [[0, 3], [2, 3], [0, 1]], [[0, 2], [0, 3], [0, 1]],
                       [[0, 1], null, [0, 3]], [[1, 2], [1, 2], [0, 1]]]) checkClock(triple);
 console.log("145 pairs of schedules and 6 triples in both forms");
+{
+  const {inspect, combine} = Symbolic.rationalTools(SK_NUMBERS);
+  function follow(word) {
+    let a = 1, b = 1;
+    for (const letter of word) {
+      if (letter === "L") b += a;
+      else a += b;
+    }
+    return [a, b];
+  }
+  for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) {
+    const {word, reduced, flipped, depth} = inspect([a, b]);
+    const [p, q] = follow(word);
+    assert.equal(p*b, q*a);
+    assert.deepEqual(Array.from(reduced), [p, q]);
+    assert.deepEqual(Array.from(flipped), [q, p]);
+    assert.equal(depth, word.length);
+  }
+  assert.throws(() => inspect([0, 1]), /positive fraction/);
+  const examples = [[1, 1], [1, 2], [2, 1], [2, 3], [4, 6], [3, 2], [3, 5], [5, 3]];
+  const words = examples.map(x => inspect(x).word);
+  examples.forEach((x, i) => examples.forEach((y, j) => {
+    assert.deepEqual(Array.from(combine(x, y)), follow(words[i] + words[j]));
+  }));
+  for (const embed of [n => [n+1, 1], n => [1, n+1]]) {
+    for (let m = 0; m <= 3; m++) for (let n = 0; n <= 3; n++)
+      assert.deepEqual(Array.from(combine(embed(m), embed(n))), embed(m+n));
+  }
+  console.log("36 rational paths, all 64 ordered pairs in the picker and 32 embedded sums");
+}
+
 const pt = Symbolic.partitionTools(SK_NUMBERS);
 let partitionsChecked = 0;
 function doublePartitions(m) {

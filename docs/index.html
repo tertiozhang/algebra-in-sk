@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=clocks1">
-  <script defer src="actions.js?v=clocks1"></script>
-  <script defer src="symbols.js?v=clocks1"></script>
-  <script defer src="numbers.js?v=clocks1"></script>
-  <script defer src="atlas.js?v=clocks1"></script>
+  <link rel="stylesheet" href="lesson.css?v=rationals1">
+  <script defer src="actions.js?v=rationals1"></script>
+  <script defer src="symbols.js?v=rationals1"></script>
+  <script defer src="numbers.js?v=rationals1"></script>
+  <script defer src="atlas.js?v=rationals1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -836,6 +836,29 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <strong>Meet</strong><div id="meetSK" class="skline"></div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/clock_meet.md">Why the result repeats and when it is empty ↗</a>
+        </section>
+        <section class="logicLab" id="rationals" aria-label="Positive fractions as programs">
+          <h2>Run a fraction as a program</h2>
+          <p>Start at 1/1. L adds the top number to the bottom one. R adds the bottom number to the top one. Read the steps from left to right.</p>
+          <div class="logicInputs">
+            <label>Fraction X <select id="ratX"></select></label>
+            <label>Fraction Y <select id="ratY"></select></label>
+          </div>
+          <div aria-live="polite">
+            <div id="ratWalk"></div>
+            <p id="ratRead"></p>
+            <strong>Join the paths in either order</strong>
+            <div id="ratJoin" class="skline"></div>
+            <p id="ratWhy"></p>
+          </div>
+          <details>
+            <summary>Inspect the SK programs for Path and Join</summary>
+            <p>Path runs two actions of your choice. With L and R it rebuilds the fraction in lowest terms. Swap the actions to get its reciprocal, or use the successor twice as the two choices to count the steps from zero.</p>
+            <p>SK computes the letters, all three readings of X and both joined fractions. The page draws the intermediate stops from those letters.</p>
+            <strong>Path</strong><div id="ratPathSK" class="skline"></div>
+            <strong>Join</strong><div id="ratJoinSK" class="skline"></div>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/rational_paths.md">Why every positive fraction has exactly one path ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>
