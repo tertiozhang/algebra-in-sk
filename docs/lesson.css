@@ -234,6 +234,16 @@
 #pgPresets button{font-size:.9rem}
 #pgAnswer{margin:14px 0;padding:13px 15px;background:#f4f5fa;border-radius:10px;color:#374464;overflow-wrap:anywhere}
 #pgAnswer.complete{background:#e4f7ed;color:#155b45}
+#sdRule,#sdChecks{font:500 .94rem/1.75 var(--mono);overflow-wrap:anywhere}
+#sdCells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:14px 0}
+#sdCells div{display:grid;align-content:start;gap:5px;background:#f1f1fb;border-radius:10px;text-align:center;padding:10px 5px}
+#sdCells span{color:#535a79;font-size:.85rem}
+#sdCells b{font:600 1.08rem/1.45 var(--mono);color:#3b3589;overflow-wrap:anywhere}
+#sdChecks .sdOk{color:#116444}
+#sdChecks .sdBad{color:#a04418}
+#sdResult{background:#eef0fc;border-radius:10px;color:#3b328e;margin:10px 0 15px;padding:14px;overflow-wrap:anywhere}
+#sdResult.sdOff{background:#fff3e7;color:#933f12}
+@media(max-width:610px){#sdCells{grid-template-columns:repeat(2,minmax(0,1fr))}#sdSeq{max-width:100%}}
 #pgDetail{font-size:.92rem;margin-top:5px}
 @media(max-width:620px){#pgGrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 #beadGallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin:12px 0 16px}

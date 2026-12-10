@@ -128,6 +128,8 @@
 
 [杨辉三角的最大公因数](research/pascal_gcd.py) 用同一素因数记录计算逐列和整行答案。核对 130816 个前缀、2048 种固定选法，按当前最大公因数合并搜索状态，寻找单行最短选法。[中文推导](研究日志.md#L6915) · [英文证明](research/pascal_gcd.md) · [交互选列](https://tertiozhang.github.io/algebra-in-sk/#numbers/pascal-gcd)
 
+[二阶递推的强整除性](research/strong_divisibility.py) 按反例淘汰成批的检验方案，核对 145152 个等距样本。用 SK 检查系数与初值，条件满足时直接对下标求最大公因数。[中文推导](研究日志.md#L7066) · [英文证明](research/strong_divisibility.md) · [交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers/strong)
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。
@@ -436,6 +438,7 @@ python3 -B research/pythagorean.py
 python3 -B research/inverse_sigma.py
 python3 -B research/practical_numbers.py
 python3 -B research/pascal_gcd.py
+python3 -B research/strong_divisibility.py
 python3 -B research/atlas.py
 python3 -B research/semigroups.py
 python3 -B research/check_synthesis.py

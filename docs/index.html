@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=pgcd1">
-  <script defer src="actions.js?v=pgcd1"></script>
-  <script defer src="symbols.js?v=pgcd1"></script>
-  <script defer src="numbers.js?v=pgcd1"></script>
-  <script defer src="atlas.js?v=pgcd1"></script>
+  <link rel="stylesheet" href="lesson.css?v=strong1">
+  <script defer src="actions.js?v=strong1"></script>
+  <script defer src="symbols.js?v=strong1"></script>
+  <script defer src="numbers.js?v=strong1"></script>
+  <script defer src="atlas.js?v=strong1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -838,6 +838,27 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <p>The program reads the row’s prime factorization in pure SK to compute each running GCD and the final answer. The browser uses exact integers for your selection. A separate search found the shortest selections with column 1 fixed.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/pascal_gcd.md">Why every prime power is needed across rows ↗</a>
             <details><summary>Expanded SK terms</summary><div class="skline" id="pgTerms"></div></details>
+          </details>
+        </section>
+        <section class="logicLab" id="strong" aria-label="Strong divisibility">
+          <h2>Can the indices do the work?</h2>
+          <p class="guide">Pick a sequence and read every k-th term. With positive seeds and coefficients, two checks at any one stride k ≥ 2 decide whether the GCD rule holds for the entire sequence.</p>
+          <div class="logicInputs">
+            <label>Sequence <select id="sdSeq"></select></label>
+            <label>Stride k <select id="sdStride"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+          </div>
+          <div id="sdRule"></div>
+          <div id="sdCells" aria-label="Four sampled terms"></div>
+          <div id="sdChecks"></div>
+          <p id="sdReason"></p>
+          <div class="logicInputs"><label>Index pair <select id="sdPair"></select></label></div>
+          <div id="sdResult" aria-live="polite"></div>
+          <details>
+            <summary>Can the first four terms fool us?</summary>
+            <p>Choose “Changed second term” and stride 1. Both equalities pass. Switch to stride 2 and the second equality breaks. A single failed equality rules out the law for this sequence.</p>
+            <p>The four cards use exact integer arithmetic. The SK program checks that the second seed equals the first seed times a and that a and b are coprime. Only then does it move the GCD to the indices. The proof connects these two ways to decide.</p>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/strong_divisibility.md">Why two checks are enough ↗</a>
+            <details><summary>Expanded SK terms</summary><div class="skline" id="sdTerms"></div></details>
           </details>
         </section>
         <section class="logicLab" id="clocks" aria-label="Intersecting clocks">

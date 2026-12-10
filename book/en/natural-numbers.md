@@ -4119,4 +4119,92 @@ Counting mirror positions separately and allowing any three columns, there are 2
 
 [Pick your columns](https://tertiozhang.github.io/algebra-in-sk/#numbers/pascal-gcd) · [Why three is the minimum](../../research/pascal_gcd.md) · [SK terms and search](../../research/pascal_gcd.py)
 
+## Can four terms certify a whole sequence?
+
+Suppose we want the greatest common divisor of two huge numbers. If we know where they sit in a sequence, can we work with those two positions and skip the huge numbers?
+
+First write the rule that builds the sequence. `A` adds, `B` multiplies and `P` takes one step back. Start with `c` and `d`. Given neighbors `x` and `y`, keep `y` and write `a × y + b × x` next to it. Throughout this section `a, b, c, d` are positive integers. Positions start at 1.
+
+```text
+I     := S K K
+B     := S (K S) K
+A     := B S (B B)
+Step  := [abhxy] h y (A (B a y) (B b x))
+At    := [abcdn] (P n) (Step a b) K c d
+Fib   := At 1 1 1 1
+Pell  := At 2 1 1 2
+```
+
+`At` uses `P n` to count the steps and `K` to take the first number of the final pair. Starting at (1,1), three steps give (1,2), (2,3), (3,5). So the fourth number is 3. Compare the Fibonacci numbers with the Pell numbers below.
+
+```text
+n        1    2    3    4    5    6    7    8
+Fib      1    1    2    3    5    8   13   21
+Pell     1    2    5   12   29   70  169  408
+
+Fib 4 f x   →* f (f (f x))
+```
+
+### Work with the positions first
+
+Keep the first number returned by [Euclid](#which-totals-can-we-reach) and call the operation `G`. The term `Lift` accepts a whole sequence as input. The symbol `↝` shows the numbers after readout.
+
+```text
+First := [duv] d
+G     := [mn] Euclid m n First First
+Lift  := [umn] u (G m n)
+
+G (Fib 4) (Fib 8)    ↝ G 3 21  ↝ 3
+Lift Fib 4 8         ↝ Fib 4   ↝ 3
+Lift Fib 72 78       ↝ Fib 6   ↝ 8
+```
+
+The first calculation looks up two values before taking their GCD. The second takes the GCD of the positions first. Do they agree by chance? Look at the last line. The GCD of 72 and 78 is 6. We only need the sixth Fibonacci number. We can skip generating terms 72 and 78 altogether.
+
+A sequence has **strong divisibility** when this shortcut works at every pair of positive positions. How can we tell when to trust it?
+
+### Which four terms?
+
+For the rule we started with, take terms 2, 4, 6 and 8. If both equalities below hold, the shortcut works everywhere. The last two lines check the Pell numbers.
+
+```text
+G (X 4) (X 6)  =  X 2
+G (X 4) (X 8)  =  X 4
+
+G 12 70   =  2
+G 12 408  = 12
+```
+
+What happens if we change just the second term? Keep the Pell rule of doubling the latest number and adding its predecessor, but start with 1 and 1.
+
+```text
+X := At 2 1 1 1
+
+n        1    2    3    4    5    6    7    8
+X        1    1    3    7   17   41   99  239
+
+G 1 3    = 1        G 1 7    = 1
+G 7 41   = 1        G 7 239  = 1 ≠ 7
+```
+
+The first four terms pass both checks. Take every second term instead. The second check needs 7 but gets 1. That one counterexample rules out the general law for this sequence. More generally, take terms `k, 2k, 3k, 4k`. Any single stride `k` of at least 2 suffices. [How can four terms settle infinitely many questions?](../../research/strong_divisibility.md)
+
+### Let SK decide when to take the shortcut
+
+If we know the rule, we can check two things directly. The second term must equal `a` times the first, and the GCD of `a` and `b` must be 1. Using our earlier three-way comparison `C`, `Eq` gives `K` for equality and `0` otherwise. These select the first and second alternatives respectively.
+
+```text
+Eq    := [xy] C x y 0 K 0
+Check := [abcd] Eq d (B a c) (Eq (G a b) 1) 0
+Guard := [abcdmn] Check a b c d (Lift (At a b c d) m n)
+
+Guard 1 1 1 1 72 78 z  ↝ 8
+Guard 2 1 1 2 72 78 z  ↝ 70
+Guard 2 1 1 1 m n z    →* z
+```
+
+The last input to `Guard` is a fallback `z`. When the rule fails the check, it gives back `z` without needing to know `m` or `n`. The shortcut might still work by chance for a particular pair of positions.
+
+[Change the seeds and stride](https://tertiozhang.github.io/algebra-in-sk/#numbers/strong) · [Proof and counterexamples](../../research/strong_divisibility.md) · [Replay the SK calculations](../../research/strong_divisibility.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

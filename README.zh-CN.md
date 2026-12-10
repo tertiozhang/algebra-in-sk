@@ -132,6 +132,8 @@
 
 [杨辉三角里哪些列不能省](book/zh/natural-numbers.md#杨辉三角里哪些列不能省) 从素因数记录读出前几项的最大公因数。第 30 列从来不改变逐列读数，怎么会让第 60 行的选法更短？[亲手选列](https://tertiozhang.github.io/algebra-in-sk/#numbers/pascal-gcd) · [完整推导](研究日志.md#L6915)
 
+[只看四项就能判断整条数列吗](book/zh/natural-numbers.md#只看四项就能判断整条数列吗) 对正整数初值和系数的二阶线性递推，检查两条等式就能决定是否可以先对下标求最大公因数。[改动初值和步长](https://tertiozhang.github.io/algebra-in-sk/#numbers/strong) · [任意步长与最少检查次数](研究日志.md#L7066)
+
 **[《从 S 和 K 开始的数学》第一册](book/zh/README.md)** · [English edition](book/en/README.md)
 
 从[第一课](book/zh/01-reading.md)开始，先读短式，再代入和展开，用两条基本规则核对它为什么成立。借此认识有序对、结合律、群和无限序列。到[第八课](book/zh/08-counting.md)，同一个复合算子还能做乘法。八课共 24 道练习，附解答。
@@ -281,7 +283,7 @@ python3 -B verify.py
 
 第一条命令会找到 K 和 S K，并打印规约过程。第二条同时寻找一种打包方式和两个解包算子。[求解器](research/synthesize.py)默认搜索至多三个叶子的函数体，每侧至多规约 64 步。找到公共规约结果可以作为证明，预算耗尽时结论仍然是未知。
 
-`verify.py` 依次运行 118 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 依次运行 119 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

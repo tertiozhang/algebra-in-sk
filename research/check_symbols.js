@@ -513,6 +513,31 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
   }
   console.log(tested,"SK prefix gcds checked against independently added rows");
 }
+{
+  const prepare = Symbolic.strongTools(SK_NUMBERS);
+  function gcd(a,b) {
+    return b ? gcd(b,a%b) : a;
+  }
+  for (const [i,params] of SK_NUMBERS.strong.examples.entries()) {
+    const test = prepare(params), [a,b,c,d] = params;
+    assert.equal(test.valid,d === a*c && gcd(a,b) === 1);
+    for (let k=1; k<=5; k++) {
+      const {values,actual,matches} = test.sample(k);
+      assert.equal(actual[0],gcd(values[1],values[2]));
+      assert.equal(actual[1],gcd(values[1],values[3]));
+      if (k > 1) assert.equal(matches.every(Boolean),test.valid);
+      if (k === 1 && i === 3) assert.ok(!test.valid && matches.every(Boolean));
+      if (k === 2 && i < 5)
+        for (let j=1; j<=4; j++) assert.equal(BigInt(test.direct(j*k)),values[j-1]);
+    }
+    for (const [m,n] of SK_NUMBERS.strong.indices) {
+      const result = test.shortcut(m,n);
+      if (test.valid) assert.equal(BigInt(result),gcd(test.term(m),test.term(n)));
+      else assert.equal(result,null);
+    }
+  }
+  console.log("30 recurrence windows, 20 SK values and 24 guarded queries");
+}
 const meetClocks = Symbolic.clockTools(SK_NUMBERS);
 const smallClocks = [null];
 for (let m = 1; m <= 4; m++) for (let a = 0; a < m; a++) smallClocks.push([a, m]);

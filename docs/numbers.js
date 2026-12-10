@@ -1147,6 +1147,59 @@
   pgRow.value = "60";
   pgChange();
 
+  const sdData = SK_NUMBERS.strong, sdPrepare = Symbolic.strongTools(SK_NUMBERS);
+  const sdSeq = el("sdSeq"), sdStride = el("sdStride"), sdPair = el("sdPair");
+  const sdLabels = ["Fibonacci","Pell","Scaled Jacobsthal","Changed second term",
+    "Shared factor","A misleading pair of tests"];
+  sdLabels.forEach((label,i) => sdSeq.add(new Option(label,i)));
+  sdData.indices.forEach(([m,n],i) => sdPair.add(new Option(m + " and " + n,i)));
+  sdPair.value = "1";
+  el("sdTerms").textContent = Object.entries(sdData.terms).map(([key,t]) => key + " = " + t).join("\n\n");
+  function sdShow() {
+    const params = sdData.examples[+sdSeq.value], [a,b,c,d] = params;
+    const model = sdPrepare(params), k = +sdStride.value;
+    const {values,actual,matches} = model.sample(k);
+    el("sdRule").textContent = "X(1) = " + c + ", X(2) = " + d +
+      "   ·   Next = " + a + " × latest + " + b + " × previous";
+    el("sdCells").replaceChildren();
+    values.forEach((v,i) => {
+      const tile = document.createElement("div"), label = document.createElement("span");
+      const value = document.createElement("b");
+      label.textContent = "X(" + k*(i+1) + ")";
+      value.textContent = v;
+      tile.append(label,value);
+      el("sdCells").append(tile);
+    });
+    el("sdChecks").replaceChildren();
+    matches.forEach((yes,i) => {
+      const line = document.createElement("div");
+      line.className = yes ? "sdOk" : "sdBad";
+      line.textContent = "gcd(X(" + 2*k + "), X(" + (3+i)*k + ")) = " + actual[i]
+        + (yes ? " = " : " ≠ ") + "X(" + (i+1)*k + ")" + (yes ? "   ✓" : " = " + values[i]);
+      el("sdChecks").append(line);
+    });
+    let why = !matches.every(Boolean) ? "This counterexample rules out the general law."
+      : k === 1 ? "Both checks pass, but stride 1 cannot certify the rule. Try stride 2."
+      : "These two checks prove the GCD rule for every pair of positive indices.";
+    if (+sdSeq.value === 5) why += " Testing (4, 5) and (4, 8) would have missed this failure.";
+    el("sdReason").textContent = why;
+    const [m,n] = sdData.indices[+sdPair.value], answer = model.shortcut(m,n);
+    const panel = el("sdResult");
+    panel.classList.toggle("sdOff",answer === null);
+    if (answer === null) {
+      panel.textContent = "SK declined the shortcut. " + (a*c !== d
+        ? "The second seed must be " + a + " × " + c + " = " + a*c + "."
+        : "The two coefficients have a common factor greater than 1.");
+    } else {
+      let x = m, y = n;
+      while (y) [x,y] = [y,x%y];
+      panel.textContent = "gcd(X(" + m + "), X(" + n + ")) = X(gcd(" + m + ", " + n
+        + ")) = X(" + x + ") = " + answer + ". SK only needs the smaller index " + x + ".";
+    }
+  }
+  sdSeq.onchange = sdStride.onchange = sdPair.onchange = sdShow;
+  sdShow();
+
   const readClock = Symbolic.clockTools(SK_NUMBERS);
   const clockCase = el("clockCase"), clockA = el("clockA"), clockB = el("clockB");
   for (const [picker, period, start] of [[clockA, 4, 1], [clockB, 6, 3]]) {
