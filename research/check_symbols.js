@@ -411,6 +411,19 @@ for (const {n, runs} of SK_NUMBERS.brackets.examples) {
   });
 }
 console.log("12 grouped SK searches and 12 open last searches");
+const ties = SK_NUMBERS.ties.scores.map((expected, i) => {
+  const scores = Symbolic.tiedOne(SK_NUMBERS, i);
+  assert.equal(String(scores), String(expected));
+  return scores;
+});
+assert.equal(String(ties[0].slice(0, 2)), String(ties[1].slice(0, 2)));
+assert.ok(ties[0][2] > ties[0][3] && ties[1][2] < ties[1][3]);
+console.log("Two equal-cost ones reverse the cheaper grouping");
+for (let k = 0; k <= 8; k++) {
+  assert.equal(String(Symbolic.reuseOne(SK_NUMBERS, 0, k)), String([3+82*k, 79+8*k]));
+  assert.equal(String(Symbolic.reuseOne(SK_NUMBERS, 1, k)), String([3+17*k, 14+73*k]));
+}
+console.log("36 SK readings in two repeated contexts");
 
 let decisions = 0;
 assert.equal(Object.keys(SK_NUMBERS.tests).length, 16);

@@ -1311,4 +1311,62 @@ Replace v by the endless computation `(S I I) (S I I)`. Under leftmost outermost
 
 [Leave the last search blank](https://tertiozhang.github.io/algebra-in-sk/#numbers/brackets) · [Compare any number of searches](../../research/square_brackets.md) · [Replay](../../research/square_brackets.py)
 
+## Can two ways to write one change the winner?
+
+How many times does a number apply an action f to a starting point z? Once means one. Here are two ways to do that. First look at `I` and `J`. Each returns its input unchanged.
+
+```text
+I := S K K
+D := S I I
+J := D (D (D (I I)))
+
+E := [fz] J (f (I z))
+L := [fz] I (f (J z))
+
+E f z →* J (f (I z)) →* f (I z) →* f z
+L f z →* I (f (J z)) →* f (J z) →* f z
+```
+
+Why does `J` return its input? `D t` computes `t t`. If t returns any input unchanged, `t t` returns t itself, ready to do that again. Start with `I I` and repeat three times to get `J`. Returning an input takes 2 steps with `I` and 67 with `J`.
+
+`E` and `L` put the same work in different places. Each expands into 40 S and K symbols. Each takes 79 steps to reach `f z`. Now ask only to see the outer f. With `E`, we must first finish the work of `J`. With `L`, we can leave that work inside the argument of f.
+
+Try 325. It has three decompositions into squares, 1²+18², 6²+17² and 10²+15². Pick the pair with the smallest first number. Keep `Hit` from above. Write `CutX` for the version of `Cut` that compares first numbers. If the left answer already starts with zero, we can skip the right side.
+
+```text
+BestX := [xyuv] C x u (Hit x y) (Hit x y) (Hit u v)
+KeepX := [bqxy] C x b (Hit x y) (Hit x y) (q (BestX x y) (Hit x y))
+CutX  := [bpq] p (KeepX b q) q
+
+a := Hit E 18
+b := Hit 6 17
+c := Hit 10 15
+
+p ⋄ q := CutX 0 p q
+(a ⋄ b) ⋄ c ⇓ (1, 18)
+a ⋄ (b ⋄ c) ⇓ (1, 18)
+```
+
+Change only `E` in a to `L`. Start with the three answers and count SK steps for merging and reading the result.
+
+| Term for 1 | Read 1 alone | (a ⋄ b) ⋄ c | a ⋄ (b ⋄ c) |
+|---|---:|---:|---:|
+| E | 79 | 1,094 | **1,062** |
+| L | 79 | **964** | 997 |
+
+**The cheaper grouping switches sides.** Both ask all three groups and make four comparisons. On the left, 1 first competes with 6. The winning 1 then competes with 10. On the right, 6 competes with 10 before 1 enters the contest. Different parts of a number get read a different number of times.
+
+In both columns `L` still beats `E`. Can we throw `E` away? Try two uses. `F₀` ignores its input and gives `I`. The term `Fₖ₊₁ u` becomes `u (Fₖ u)`, so we can apply an identity u repeatedly.
+
+```text
+F₀ := K I
+Fₖ₊₁ := S I Fₖ
+Aₖ(X) := Fₖ (X F₀ I) z
+Bₖ(X) := X Fₖ I z
+```
+
+The first test repeats a whole call that ignores its argument. The second makes one call and uses its argument many times. Either way, substituting `E` or `L` for X gives z. At eight repetitions `L` saves 520 steps in the first test and `E` saves 455 in the second. **Each way to write one has a use where it wins.**
+
+[Switch terms for 1](https://tertiozhang.github.io/algebra-in-sk/#numbers/ties) · [Search for the pairs from scratch](../../research/square_ties.md) · [Replay](../../research/square_ties.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

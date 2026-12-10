@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=brackets1">
-  <script defer src="actions.js?v=brackets1"></script>
-  <script defer src="symbols.js?v=brackets1"></script>
-  <script defer src="numbers.js?v=brackets1"></script>
-  <script defer src="atlas.js?v=brackets1"></script>
+  <link rel="stylesheet" href="lesson.css?v=ties1">
+  <script defer src="actions.js?v=ties1"></script>
+  <script defer src="symbols.js?v=ties1"></script>
+  <script defer src="numbers.js?v=ties1"></script>
+  <script defer src="atlas.js?v=ties1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -630,6 +630,38 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <div id="bracketTerm" class="skline"></div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/square_brackets.md">From three searches to the Tamari order ↗</a>
+        </section>
+        <section class="logicLab" id="ties" aria-label="Two ways to write one">
+          <h2>Can two ways to write 1 change the winner?</h2>
+          <p>Start with the three solutions of x² + y² = 325. A gives (1, 18), B gives (6, 17) and C gives (10, 15). Keep the smallest x. Change only the SK term for the 1 in A.</p>
+          <div class="logicInputs">
+            <label>Write 1 as <select id="tiesPick"><option>Delay the first step</option><option>Delay the last step</option></select></label>
+          </div>
+          <p id="tiesSolo"></p>
+          <table id="tiesRuns" aria-label="Cost of merging three answers">
+            <thead><tr><th>Grouping</th><th>Answer</th><th>SK steps</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p id="tiesStory" aria-live="polite"></p>
+          <details>
+            <summary>Where does the work go?</summary>
+            <p>Both terms return f x when given f and x. The first puts extra work before f appears. The second puts it in the argument of f. A check against zero can stop after seeing f.</p>
+            <p>Both groupings use Cut with lower bound zero. They read all three answers and make four comparisons. The left grouping looks at the start of the first number five times, the right grouping three times.</p>
+            <p>The browser counts the merge and its final readout. The linked experiment also runs the five searches that produce the inputs.</p>
+            <strong>Selected SK term for 1</strong>
+            <div id="tiesTerm" class="skline"></div>
+          </details>
+          <h3>What if we repeat the work?</h3>
+          <p>Keep both terms fixed. E delays the first step, L the last. The two tests below always return the same input unchanged. Compare their SK steps.</p>
+          <div class="logicInputs">
+            <label>Repetitions <select id="tiesUses"><option>0</option><option>1</option><option>2</option><option selected>4</option><option>8</option></select></label>
+          </div>
+          <table id="usesRuns" aria-label="Repeated work in SK">
+            <thead><tr><th>Test</th><th>Term E</th><th>Term L</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p>The first test repeats a call that ignores its argument. The second makes one call and uses its argument repeatedly. Each extra use changes the difference by 65 steps.</p>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/square_ties.md">Why the cost difference can grow without bound ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>

@@ -931,6 +931,48 @@
   }
   bracketN.onchange = bracketLast.onchange = showBrackets;
   showBrackets();
+  const tiesPick = el("tiesPick");
+  function showTies() {
+    const i = tiesPick.selectedIndex;
+    const [size, steps, left, right] = Symbolic.tiedOne(SK_NUMBERS, i);
+    el("tiesSolo").textContent = size + " S and K symbols. Reading 1 alone takes " + steps + " SK steps.";
+    const body = el("tiesRuns").tBodies[0];
+    body.replaceChildren();
+    [left, right].forEach((cost, side) => {
+      const row = body.insertRow(), label = document.createElement("th");
+      label.scope = "row";
+      label.textContent = side ? "A ⋄ (B ⋄ C)" : "(A ⋄ B) ⋄ C";
+      row.append(label);
+      row.insertCell().textContent = starCell(SK_NUMBERS.ties.pairs[0]);
+      row.insertCell().textContent = cost.toLocaleString("en-US");
+      if (cost === Math.min(left, right)) row.classList.add("fewest");
+    });
+    el("tiesStory").textContent = (left < right ? "Left" : "Right") + " grouping saves " +
+      Math.abs(left-right) + " steps. Switch the term for 1 to reverse the result.";
+    el("tiesTerm").textContent = SK_NUMBERS.ties.terms[i];
+  }
+  tiesPick.onchange = showTies;
+  showTies();
+  const uses = el("tiesUses");
+  function showUses() {
+    const k = +uses.value;
+    const [early, late] = [0, 1].map(i => Symbolic.reuseOne(SK_NUMBERS, i, k));
+    const body = el("usesRuns").tBodies[0];
+    body.replaceChildren();
+    ["Repeat the whole call", "Repeat its argument"].forEach((name, i) => {
+      const row = body.insertRow(), label = document.createElement("th");
+      label.scope = "row";
+      label.textContent = name;
+      row.append(label);
+      [early[i], late[i]].forEach(cost => {
+        const cell = row.insertCell();
+        cell.textContent = cost;
+        if (cost < Math.max(early[i], late[i])) cell.classList.add("fewest");
+      });
+    });
+  }
+  uses.onchange = showUses;
+  showUses();
   showWindow();
   showStar();
 

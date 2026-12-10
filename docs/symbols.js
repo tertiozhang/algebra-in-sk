@@ -334,6 +334,43 @@ const Symbolic = (() => {
     return readSolution(apply(parse(search), parse(decoders[index]), numbers(data).numeral(n), observer, "m"));
   }
 
+  function reuseOne(data, index, k) {
+    const one = parse(data.ties.terms[index]), {I} = numbers(data);
+    const discard = ["K", I];
+    let f = discard;
+    for (let j = 0; j < k; j++) f = apply("S", I, f);
+    const read = t => {
+      for (let steps = 0; steps <= 2000; steps++) {
+        if (t === "z") return steps;
+        const change = next(t);
+        if (!change) throw Error("Expected the unchanged input");
+        t = change.term;
+      }
+      throw Error("Unknown: reuse budget exhausted");
+    };
+    return [read(apply(f, apply(one, discard, I), "z")), read(apply(one, f, I, "z"))];
+  }
+
+  function tiedOne(data, index) {
+    const {numeral} = numbers(data);
+    const {terms, pairs, hit, cut} = data.ties;
+    const one = parse(terms[index]), emit = parse(hit), pick = parse(cut);
+    let t = apply(one, "f", "x"), steps = 0;
+    for (;;) {
+      const change = next(t);
+      if (!change) break;
+      if (++steps > 1000) throw Error("Unknown: readout budget exhausted");
+      t = change.term;
+    }
+    if (!Array.isArray(t) || t[0] !== "f" || t[1] !== "x") throw Error("Expected one");
+    const [a, b, c] = pairs.map(([x, y], i) => apply(emit, i ? numeral(x) : one, numeral(y)));
+    const join = (p, q) => apply(pick, numeral(0), p, q);
+    const runs = [join(join(a, b), c), join(a, join(b, c))].map(tree =>
+      readSolution(apply(tree, data.squares.observer, "m")));
+    if (runs.some(r => String(r.pair) !== String(pairs[0]))) throw Error("Wrong smallest x");
+    return [terms[index].match(/[SK]/g).length, steps, ...runs.map(r => r.steps)];
+  }
+
   function brackets(data, n, right, open) {
     const {numeral} = numbers(data);
     const {search, observer} = data.squares;
@@ -591,5 +628,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, brackets, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();
