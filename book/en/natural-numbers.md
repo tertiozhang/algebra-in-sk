@@ -4580,4 +4580,87 @@ The few unmatched diagrams with distinct rows have given us a rule for counting 
 
 [Move a row](https://tertiozhang.github.io/algebra-in-sk/#numbers/franklin) · [Proof and minimal tests](../../research/franklin.md) · [Replay the programs](../../research/franklin.py)
 
+## Why are there six extra paths of even area?
+
+Walk on a grid from the bottom left to the top right. You may only step right or up. For every step to the right, shade the squares directly below it. The number of shaded squares is the **area** of the path.
+
+Use the lists and fold from earlier. Write `E` for right and `U` for up. The web demo uses the compass letter N for north. Here `N` still adds one, `A` adds two numbers, and `Eq` selects its first alternative for equal numbers and its second otherwise.
+
+```text
+E     := 1
+U     := 2
+Add   := [xgn] Eq x E (A n (g n)) (g (N n))
+Area  := [l] Fold Add (K 0) l 0
+L     := Cons E (Cons E (Cons U (Cons U Nil)))
+```
+
+The number `n` remembers how many steps went up. The function `g` handles the rest of the walk. Go up and pass it a height one greater. Go right and add the current height to the area it returns. At the end `K 0` returns zero at every height. Square brackets abbreviate a list, so `L` is `[E,E,U,U]`.
+
+```text
+Area [E,E,U,U]  ↝ 0 + 0 = 0
+Area [U,E,U,E]  ↝ 1 + 2 = 3
+Area [E,U,U,E]  ↝ 0 + 2 = 2
+```
+
+### Can an odd area cancel an even one?
+
+Compare steps 1 and 2, then 3 and 4, and so on. Skip equal pairs. Swap the first unequal pair and stop. `Walk` reads the first step, `One` reads the second, and `Test` decides whether to swap or continue. A list with zero or one step stays as it is.
+
+```text
+Test  := [gxyt] Eq x y (Cons x (Cons y (g g t))) (Cons y (Cons x t))
+One   := [gxt] t (Test g x) (Cons x Nil)
+Walk  := [gl] l (One g) Nil
+Match := Walk Walk
+```
+
+Here `++` joins two stretches of a walk.
+
+```text
+Match [E,E,U,U]  ↝ [E,E] ++ Match [U,U]  ↝ [E,E,U,U]
+Match [E,U,U,E]  ↝ [U,E,U,E]
+Match [U,E,U,E]  ↝ [E,U,U,E]
+```
+
+At a corner, going right first or up first makes a difference of exactly one square. On the second pass every earlier pair is still equal. The same two steps swap back. Every path that moves now has a partner of the opposite parity.
+
+### Shrink the paths that remain
+
+For each equal pair `Half l h z` saves one step using `Push`. An unequal pair returns the fallback `z`. On success `h` receives the short walk and a separate list containing the last unpaired step, if any. `Expand` writes every step twice and appends that final list.
+
+```text
+Push   := [hxl] h (Cons x l)
+Take   := [ghzxyt] Eq x y (g g t (Push h x) z) z
+Odd    := [ghzxt] t (Take g h z x) (h Nil (Cons x Nil))
+Cut    := [glhz] l (Odd g h z) (h Nil Nil)
+Half   := Cut Cut
+Dup    := [xt] Cons x (Cons x t)
+Expand := [lr] Fold Dup r l
+```
+
+Try `Half [U,U,E,E,E] h z ↝ h [U,E] [E]`. Use `Expand` for `h` to recover the original walk. In `Half [E,U,U,E] h z →* z` the first pair already differs, so we can skip the rest.
+
+In a 4 × 4 square each remaining path shrinks to two right steps and two up steps. Choose the two positions that go right. The six choices are 12, 13, 14, 23, 24 and 34, where 14 means positions 1 and 4. On expansion each shaded square becomes four. All six original areas are even. Set these six paths aside. The other 64 of the 70 paths form 32 pairs, giving 38 even areas and 32 odd ones.
+
+### Can different paths stay put?
+
+Take four steps. `Perm` swaps positions 2 and 4, so using it twice restores the path. Give `Match` to `Carry` and rearrange the steps once before and once after the match. Now we compare steps 1 and 4 first, then 3 and 2.
+
+```text
+Four  := [abcdt] Cons a (Cons d (Cons c (Cons b t)))
+Three := [abct] t (Four a b c) Nil
+Two   := [abt] t (Three a b) Nil
+First := [at] t (Two a) Nil
+Perm  := [t] t First Nil
+Carry := [pfx] p (f (p x))
+Nest  := Carry Perm Match
+
+Nest L  ↝ Perm (Match [E,U,U,E])
+        ↝ Perm [U,E,U,E]
+        ↝ [U,E,U,E]
+```
+
+Originally `Match L` stayed put. Now `Nest L` changes the area from 0 to 3, then back to 0 on the next pass. Meanwhile `[E,U,U,E]` stays put under the new rule. **Rearranging the input and output of the same operation can change which paths survive while preserving the excess of even areas.**
+
+[Switch the rules](https://tertiozhang.github.io/algebra-in-sk/#numbers/path-parity) · [Which rules always work?](../../research/path_parity.md) · [Replay the programs](../../research/path_parity.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

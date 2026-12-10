@@ -631,6 +631,40 @@ const Symbolic = (() => {
     };
   }
 
+  function pathParityTools(data) {
+    const {numeral} = numbers(data), {value,values,observe} = partitionTools(data);
+    const nil = parse(data.partitions.nil), cons = parse(data.partitions.cons);
+    const terms = Object.fromEntries(
+      Object.entries(data.pathParity.terms).map(([key,t]) => [key,parse(t)]));
+    const cache = new Map();
+    return (word,nested=false) => {
+      if (nested && word.length!==4) throw Error("Nested example requires four steps");
+      const key = nested + "/" + word.join();
+      if (!cache.has(key)) {
+        const t = word.reduceRight((tail,x) => apply(cons,numeral(x),tail),nil);
+        const op = nested ? terms.nest : terms.match, output = [op,t];
+        const partner = values(output), back = values([op,output]);
+        const area = value([terms.area,t]), after = value([terms.area,output]);
+        const fixed = partner.join()===word.join();
+        const grouped = nested ? [terms.perm,t] : t;
+        const cut = h => apply(terms.half,grouped,h,"miss");
+        let half,tail;
+        if (fixed) {
+          half = values(cut(parse("K")));
+          tail = values(cut(numeral(0)));
+          const rebuilt = cut(terms.expand);
+          if (values(nested ? [terms.perm,rebuilt] : rebuilt).join()!==word.join() || area%2)
+            throw Error("Path did not expand back to an even fixed point");
+        } else if (observe(cut("h"))!=="miss" || (area+after)%2!==1) {
+          throw Error("Invalid parity pair");
+        }
+        if (back.join()!==word.join()) throw Error("Path swap did not reverse");
+        cache.set(key,{word,partner,area,after,fixed,half,tail});
+      }
+      return cache.get(key);
+    };
+  }
+
   function clockTools(data) {
     const {B, numeral} = numbers(data), {observe, read} = partitionTools(data);
     const {clock, meet, read:reader} = Object.fromEntries(
@@ -1826,5 +1860,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

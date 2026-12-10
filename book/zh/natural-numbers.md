@@ -4580,4 +4580,87 @@ p(10) = p(9) + p(8) − p(5) − p(3)
 
 [移动一排格子](https://tertiozhang.github.io/algebra-in-sk/#numbers/franklin) · [证明与最少测试](../../研究日志.md#L7530) · [重放程序](../../research/franklin.py)
 
+## 为什么偶数面积的路径多出六条
+
+在方格纸上，从左下角走到右上角。每一步只能向右或向上。给向右的每一小段涂上它下面的格子。涂色的格子数就是这条路径的**面积**。
+
+沿用前面的表 `Cons`、`Nil` 和折叠 `Fold`。用 `E` 表示向右，`U` 表示向上，网页用指南针上的北方 N 表示向上。这里的 `N` 仍是加一，`A` 是加法，`Eq` 在两个数相等时选前项，否则选后项。
+
+```text
+E     := 1
+U     := 2
+Add   := [xgn] Eq x E (A n (g n)) (g (N n))
+Area  := [l] Fold Add (K 0) l 0
+L     := Cons E (Cons E (Cons U (Cons U Nil)))
+```
+
+`n` 记住已经走了几步向上，`g` 是剩下的路。向上走，就把高度加一再交给 `g`。向右走，就把当前高度加进面积。走到头时，`K 0` 在任何高度都交出 0。用方括号简写一张表，`L` 就是 `[E,E,U,U]`。
+
+```text
+Area [E,E,U,U]  ↝ 0 + 0 = 0
+Area [U,E,U,E]  ↝ 1 + 2 = 3
+Area [E,U,U,E]  ↝ 0 + 2 = 2
+```
+
+### 能不能让一个奇数和一个偶数一起消掉
+
+先看第 1、2 步，再看第 3、4 步，照这样往后看。相同就跳过，遇到第一对不同的就交换，然后停下。`Walk` 读第一步，`One` 读第二步，`Test` 决定交换还是继续。剩下零步或一步，照原样交回。
+
+```text
+Test  := [gxyt] Eq x y (Cons x (Cons y (g g t))) (Cons y (Cons x t))
+One   := [gxt] t (Test g x) (Cons x Nil)
+Walk  := [gl] l (One g) Nil
+Match := Walk Walk
+```
+
+`++` 在这里表示把两段路接起来。
+
+```text
+Match [E,E,U,U]  ↝ [E,E] ++ Match [U,U]  ↝ [E,E,U,U]
+Match [E,U,U,E]  ↝ [U,E,U,E]
+Match [U,E,U,E]  ↝ [E,U,U,E]
+```
+
+相邻的两步转弯时，先向右和先向上正好差一个格子。再做一次时，前面跳过的每一对仍然相同，所以正好换回来。凡能交换的路径都能配成一奇一偶。
+
+### 剩下的路可以折半
+
+`Half l h z` 每遇到一对相同步子，就用 `Push` 记下一步。遇到不同的就交出备用答案 `z`。全部通过后，它把缩短的路和末尾落单的一步（也可能是空表）交给 `h`。`Expand` 把每步写两遍，再接上落单的部分。
+
+```text
+Push   := [hxl] h (Cons x l)
+Take   := [ghzxyt] Eq x y (g g t (Push h x) z) z
+Odd    := [ghzxt] t (Take g h z x) (h Nil (Cons x Nil))
+Cut    := [glhz] l (Odd g h z) (h Nil Nil)
+Half   := Cut Cut
+Dup    := [xt] Cons x (Cons x t)
+Expand := [lr] Fold Dup r l
+```
+
+试一下 `Half [U,U,E,E,E] h z ↝ h [U,E] [E]`。把 `h` 换成 `Expand`，就能收回原路。换一条路，`Half [E,U,U,E] h z →* z`，第一对已经不同，后面不用看。
+
+在 4 × 4 的方格里，剩下的路恰好缩成两步向右、两步向上。只要选出哪两个位置向右就行。六种选法是 12、13、14、23、24、34，这里 14 指第 1 和第 4 个位置。放回原图，一个涂色格子变成四个，面积全是偶数。总共 70 条路，拿开这六条，余下 64 条配成 32 对。所以偶数面积有 38 条，奇数面积有 32 条。
+
+### 能换一批路径留下来吗
+
+只看四步。让 `Perm` 交换第 2、4 个位置，做两次就恢复原路。把 `Match` 交给 `Carry`，在配对前后各换一次位置。这样就会先比第 1、4 步，再比第 3、2 步。
+
+```text
+Four  := [abcdt] Cons a (Cons d (Cons c (Cons b t)))
+Three := [abct] t (Four a b c) Nil
+Two   := [abt] t (Three a b) Nil
+First := [at] t (Two a) Nil
+Perm  := [t] t First Nil
+Carry := [pfx] p (f (p x))
+Nest  := Carry Perm Match
+
+Nest L  ↝ Perm (Match [E,U,U,E])
+        ↝ Perm [U,E,U,E]
+        ↝ [U,E,U,E]
+```
+
+原来 `Match L` 不动。现在 `Nest L` 使面积从 0 变成 3，再做一次就回到 0。反过来，`[E,U,U,E]` 现在不动了。**同一个配对算子，重新安排输入和输出，就能改变留下的是谁，同时保持奇偶之差。**
+
+[切换两套规则](https://tertiozhang.github.io/algebra-in-sk/#numbers/path-parity) · [怎样找出所有可行的规则](../../研究日志.md#L7637) · [重放程序](../../research/path_parity.py)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。

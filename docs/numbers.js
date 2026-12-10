@@ -1408,6 +1408,64 @@
   frMove.onclick = () => frShow(frCurrent.partner);
   frList.onchange();
 
+  const gpData = SK_NUMBERS.pathParity, gpRun = Symbolic.pathParityTools(SK_NUMBERS);
+  const gpWord = el("gpWord"), gpRule = el("gpRule"), gpMove = el("gpMove");
+  const gpText = w => w.map(x=>x===1 ? "E" : "N").join("");
+  gpData.examples.forEach((p,i) => gpWord.add(new Option(gpText(p),i)));
+  el("gpCode").textContent = Object.entries(gpData.terms).map(([k,s]) =>
+    k[0].toUpperCase()+k.slice(1)+" = "+s).join("\n\n");
+  let gpCurrent;
+  function gpDraw(w,area) {
+    const card = document.createElement("div"), label = document.createElement("strong");
+    const footer = document.createElement("span");
+    const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
+    const a = w.filter(x=>x===1).length, b = w.length-a;
+    svg.setAttribute("viewBox",[-.12,-.12,a+.24,b+.24].join(" "));
+    svg.setAttribute("aria-hidden","true");
+    function path(d,fill,stroke,width) {
+      const p = document.createElementNS(svg.namespaceURI,"path");
+      for (const [k,v] of Object.entries({d,fill,stroke,"stroke-width":width,"stroke-linejoin":"round"}))
+        p.setAttribute(k,v);
+      svg.append(p);
+    }
+    const line = "M0 "+b+w.map(x=>x===1 ? "h1" : "v-1").join("");
+    path(line+"V"+b+"Z","#bcb6fb","none",0);
+    for (let i=0;i<=a;i++) path("M"+i+" 0V"+b,"none","#a4aac2",.024);
+    for (let i=0;i<=b;i++) path("M0 "+i+"H"+a,"none","#a4aac2",.024);
+    path(line,"none","#4638ba",.085);
+    label.textContent = gpText(w);
+    footer.textContent = "Area " + area + (area%2 ? " · odd" : " · even");
+    card.append(label,svg,footer);
+    return card;
+  }
+  function gpShow(w) {
+    gpRule.disabled = w.length!==4;
+    if (gpRule.disabled) gpRule.value = "next";
+    const nested = gpRule.value==="nest";
+    gpCurrent = gpRun(w,nested);
+    const {partner,area,after,fixed,half,tail} = gpCurrent;
+    el("gpPair").replaceChildren(gpDraw(w,area),gpDraw(partner,after));
+    const pairs = nested ? "1–4, 3–2" :
+      Array.from({length:Math.floor(w.length/2)},(_,i)=>(2*i+1)+"–"+(2*i+2)).join(", ");
+    const rule = document.createElement("strong"), note = document.createElement("p");
+    rule.textContent = "Compare positions " + pairs;
+    if (fixed) {
+      note.textContent = "Fixed. Keep one letter from each pair in the order shown to get " +
+        gpText(half) + (tail.length ? ". Keep the last " + gpText(tail) + " separately" : "") +
+        ". The SK terms expand this back to " + gpText(w) + ".";
+    } else {
+      const changed = w.flatMap((x,i)=>x===partner[i] ? [] : [i+1]);
+      const delta = Math.abs(area-after);
+      note.textContent = "Swap steps " + changed.join(" and ") + ". The area changes by " +
+        delta + (delta===1 ? " square." : " squares.") + " The same swap brings the path back.";
+    }
+    el("gpNote").replaceChildren(rule,note);
+    gpMove.disabled = fixed;
+  }
+  gpWord.onchange = gpRule.onchange = () => gpShow(gpData.examples[+gpWord.value]);
+  gpMove.onclick = () => gpShow(gpCurrent.partner);
+  gpWord.onchange();
+
   const readClock = Symbolic.clockTools(SK_NUMBERS);
   const clockCase = el("clockCase"), clockA = el("clockA"), clockB = el("clockB");
   for (const [picker, period, start] of [[clockA, 4, 1], [clockB, 6, 3]]) {

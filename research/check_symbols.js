@@ -640,6 +640,36 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
   assert.equal(count,14);
   console.log(count,"Franklin directions, both fixed-point families and direct SK compositions");
 }
+{
+  const run = Symbolic.pathParityTools(SK_NUMBERS);
+  const area = w => w.reduce((s,x,i) => s+(x===1 ? w.slice(0,i).filter(y=>y===2).length : 0),0);
+  let count = 0;
+  for (const word of SK_NUMBERS.pathParity.examples) {
+    for (const nested of (word.length===4 ? [false,true] : [false])) {
+      const out = run(word,nested), ref = [...word];
+      const order = nested ? [0,3,2,1] : word.map((_,i)=>i);
+      for (let i=0; i+1<order.length; i+=2) {
+        const a=order[i], b=order[i+1];
+        if (word[a]!==word[b]) {
+          [ref[a],ref[b]] = [ref[b],ref[a]];
+          break;
+        }
+      }
+      assert.deepEqual([...out.partner],ref);
+      assert.equal(out.area,area(word));
+      assert.equal(out.after,area(ref));
+      assert.equal(run(ref,nested).partner.join(),word.join());
+      if (out.fixed) {
+        const short = [...out.half].flatMap(x=>[x,x]).concat([...out.tail]);
+        assert.deepEqual(short,[...order].map(i=>word[i]));
+      }
+      count++;
+    }
+  }
+  assert.equal(count,10);
+  assert.throws(()=>run([1,2],true),/four steps/);
+  console.log(count,"SK path examples with areas, swaps, compression and reconstruction");
+}
 const meetClocks = Symbolic.clockTools(SK_NUMBERS);
 const smallClocks = [null];
 for (let m = 1; m <= 4; m++) for (let a = 0; a < m; a++) smallClocks.push([a, m]);

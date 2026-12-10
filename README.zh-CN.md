@@ -142,6 +142,8 @@
 
 [为什么有些阶梯找不到搭档](book/zh/natural-numbers.md#为什么有些阶梯找不到搭档) 用同一个 SK 动作来回移动一排格子。两种不动的阶梯给出欧拉五边形数递推。对指定的计分规则，31 个例子就能覆盖 2724 对图。[移动格子](https://tertiozhang.github.io/algebra-in-sk/#numbers/franklin) · [计分模型与最少测试](研究日志.md#L7530)
 
+[为什么偶数面积的路径多出六条](book/zh/natural-numbers.md#为什么偶数面积的路径多出六条) 在 4 × 4 的方格里，70 条路径配成 32 对，留下六条能缩进 2 × 2 的路径。换一套配对，留下的路径也会变。[试着交换两步](https://tertiozhang.github.io/algebra-in-sk/#numbers/path-parity) · [两步向上的反例就够了](研究日志.md#L7637)
+
 **[《从 S 和 K 开始的数学》第一册](book/zh/README.md)** · [English edition](book/en/README.md)
 
 从[第一课](book/zh/01-reading.md)开始，先读短式，再代入和展开，用两条基本规则核对它为什么成立。借此认识有序对、结合律、群和无限序列。到[第八课](book/zh/08-counting.md)，同一个复合算子还能做乘法。八课共 24 道练习，附解答。
@@ -291,7 +293,7 @@ python3 -B verify.py
 
 第一条命令会找到 K 和 S K，并打印规约过程。第二条同时寻找一种打包方式和两个解包算子。[求解器](research/synthesize.py)默认搜索至多三个叶子的函数体，每侧至多规约 64 步。找到公共规约结果可以作为证明，预算耗尽时结论仍然是未知。
 
-`verify.py` 依次运行 123 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 依次运行 124 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

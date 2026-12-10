@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=franklin1">
-  <script defer src="actions.js?v=franklin1"></script>
-  <script defer src="symbols.js?v=franklin1"></script>
-  <script defer src="numbers.js?v=franklin1"></script>
-  <script defer src="atlas.js?v=franklin1"></script>
+  <link rel="stylesheet" href="lesson.css?v=path1">
+  <script defer src="actions.js?v=path1"></script>
+  <script defer src="symbols.js?v=path1"></script>
+  <script defer src="numbers.js?v=path1"></script>
+  <script defer src="atlas.js?v=path1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -932,6 +932,25 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <p>For ordinary partitions, where repeats are allowed, this gives a short recurrence. For example p(10) = p(9) + p(8) − p(5) − p(3) = 30 + 22 − 7 − 3 = 42.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/franklin.md">Proof and a minimal set of tests for preserved scores ↗</a>
             <details><summary>Expanded SK terms</summary><div class="skline" id="frCode"></div></details>
+          </details>
+        </section>
+        <section class="logicLab" id="path-parity" aria-label="Path area parity">
+          <h2>Which paths have no partner?</h2>
+          <p class="guide">Start at the lower left. E goes right and N goes up. Each step to the right adds the shaded squares below it. Swap the first pair of unlike letters, skipping any equal pairs.</p>
+          <div class="logicInputs">
+            <label>Path <select id="gpWord"></select></label>
+            <label>Pairs <select id="gpRule"><option value="next">Neighbors</option><option value="nest">Outer, then inner</option></select></label>
+            <button type="button" id="gpMove">Apply again</button>
+          </div>
+          <div id="gpPair"></div>
+          <div id="gpNote" aria-live="polite"></div>
+          <details>
+            <summary>Why are there six paths left in a 4 × 4 square?</summary>
+            <p>Each swap changes area by the distance between the two positions. An odd distance pairs one even area with one odd area. Use disjoint pairs so a second swap undoes the first.</p>
+            <p>With neighbors, a fixed path consists of equal pairs and possibly one last step. Keep one step from each pair. In a 4 × 4 square this leaves two E steps and two N steps in any order. There are six such orders. All six original paths have even area, so the 70 paths split into 38 even and 32 odd.</p>
+            <p>On four steps, try EENN with each rule. Swapping positions 2 and 4 before and after the same SK operation changes which paths stay fixed.</p>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/path_parity.md">Proof and classification of the rules ↗</a>
+            <details><summary>Expanded SK terms</summary><div class="skline" id="gpCode"></div></details>
           </details>
         </section>
         <section class="logicLab" id="clocks" aria-label="Intersecting clocks">
