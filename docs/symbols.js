@@ -246,10 +246,10 @@ const Symbolic = (() => {
     }
     const closed = parse(row.term);
     trace(apply(closed, "n", "m", "a", "b"), direct("n", "m"), 56);
-    const costs = row.rows[m ?? row.limit+1][n];
+    const costs = m === null ? [row.rows[row.limit+1][n][0], data.blocks.costs[n]] : row.rows[m][n];
     if (costs[mode] == null) throw Error("Remainder needs a positive finite divisor");
-    const x = numeral(n), y = m === null ? parse(row.more) : numeral(m);
-    const term = mode ? apply(remainderTerm(data, x, y), ["K", "b"], "a") : direct(x, y);
+    const x = numeral(n), y = m === null ? parse(mode ? data.blocks.term : row.more) : numeral(m);
+    const term = mode && m !== null ? apply(remainderTerm(data, x, y), ["K", "b"], "a") : direct(x, y);
     const run = record(term, costs[mode]);
     if (!["a", "b"].includes(run.result)) throw Error("Expected one of two branches");
     return {...run, costs, closed:write(closed)};

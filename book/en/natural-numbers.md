@@ -497,4 +497,39 @@ Eight layers leave the answer open. Eight and nine give opposite results. Once w
 
 [Step through all 318 reductions](https://tertiozhang.github.io/algebra-in-sk/#numbers/endless) · [Why does any tail work?](../../研究日志.md#L2599)
 
+## Once, twice, four times
+
+The term `U` can always give us another `N`. Could we write it another way? Give the action “add one” to an operation that performs its input twice.
+
+```text
+B := S (K S) K       L := S B I
+L h x →* B h (I h) x →* h (h x)
+
+R := S (S (K S) (S (K K) Dup)) (K L)
+G := S (K (S I)) R
+V := G G N
+```
+
+Start with `L`. Give it `N` and `L N` adds one twice. Give this new action to `L` and `L (L N)` adds one four times. We use `Dup` from the previous section. Passing `G` to itself keeps the doubling going.
+
+```text
+G G h →* h (G G (L h))
+
+V →* N (G G (L N))
+  →* N (N (N (G G (L (L N)))))
+```
+
+The first expansion gives one `N`. The next gives two more. The following blocks contain four, eight and so on. The action in each block determines the size of the next one. Give `U` and `V` to the same test. The right column counts individual S or K reductions from the short definition of the test.
+
+```text
+Test 8 U a b →* b      318
+Test 8 V a b →* b      328
+Test 9 U a b →* b      365
+Test 9 V a b →* b      362
+```
+
+[Try changing 8 to 9](https://tertiozhang.github.io/algebra-in-sk/#numbers/blocks). Eight beans require nine layers. Nine beans require ten. That extra layer takes 21 steps for `U` and only 8 for `V`. A ten-step disadvantage turns into a three-step lead.
+
+Both `U` and `V` can keep producing `N`. Here **the choice of representation changes the cost of reaching the same answer**. The [proof](../../研究日志.md#L2673) explains why even a different pure SK expression cannot distinguish the two by their final normal forms.
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

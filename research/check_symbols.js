@@ -132,9 +132,19 @@ for (let n = 0; n <= bound; n++) {
       const via = Symbolic.divides(SK_NUMBERS, n, m, 1);
       assert.equal(direct.result, via.result);
       divisibility++;
-    } else {
+    } else if (m === 0) {
       assert.equal(direct.costs[1], null);
-      if (m === null) assert.equal(direct.rules.length, n ? n*n+30*n+14 : 4);
+    } else {
+      const blocks = Symbolic.divides(SK_NUMBERS, n, null, 1);
+      assert.equal(direct.result, blocks.result);
+      assert.equal(direct.rules.length, n ? n*n+30*n+14 : 4);
+      const depth = n ? n+1 : 0;
+      const base = n ? 26*n+12 : 4;
+      for (const [run, gaps] of [[direct, SK_NUMBERS.blocks.u], [blocks, SK_NUMBERS.blocks.v]]) {
+        assert.equal(run.rules.length, base + gaps.slice(0, depth).reduce((a, b) => a+b, 0));
+      }
+      assert.equal(blocks.rules.length < direct.rules.length, n >= 9);
+      divisibility++;
     }
   }
 }

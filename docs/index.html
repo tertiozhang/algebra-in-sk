@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=test1">
-  <script defer src="actions.js?v=test1"></script>
-  <script defer src="symbols.js?v=test1"></script>
-  <script defer src="numbers.js?v=test1"></script>
-  <script defer src="atlas.js?v=test1"></script>
+  <link rel="stylesheet" href="lesson.css?v=blocks1">
+  <script defer src="actions.js?v=blocks1"></script>
+  <script defer src="symbols.js?v=blocks1"></script>
+  <script defer src="numbers.js?v=blocks1"></script>
+  <script defer src="atlas.js?v=blocks1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -239,11 +239,18 @@
             <button>Via remainder<span></span></button>
           </div>
           <p id="testCost"></p>
+          <div id="layerPanel" hidden>
+            <table id="layerTable" aria-label="Extra SK steps to expose each successor layer"></table>
+            <p>Each column shows the extra steps to reveal one more N. U takes longer with each layer. V starts a new block at the shaded entries, then reuses its doubling rule. Try n = 8 and n = 9 to see which input takes fewer steps overall.</p>
+          </div>
           <div class="skline" id="testFormula"></div>
           <details id="endlessInfo"><summary>Try a term that never finishes expanding</summary>
             <div class="skline">Dup := S I I<br>Grow := S (K N) Dup<br>U := Grow Grow<br>U →* N U</div>
             <p>N adds one. U always has another N to show. It has no last layer and represents no finite natural number. The direct test needs at most n + 1 layers, so it can still return a branch.</p>
-            <button class="tryEndless" id="tryEndless">Use U as the input</button>
+            <div class="skline">B := S (K S) K<br>L := S B I<br>R := S (S (K S) (S (K K) Dup)) (K L)<br>G := S (K (S I)) R<br>V := G G N</div>
+            <p>V produces the same layers in blocks of 1, 2, 4, 8 and so on. L doubles an action by applying it twice. Each new block uses that doubled action. Both inputs give the same branch for every natural n.</p>
+            <button class="tryEndless" id="tryEndless">Compare U and V</button>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/number_blocks.py">Check the layer counts ↗</a>
           </details>
           <details><summary>How the direct test works</summary>
             <p>K marks a full cycle. Cell u has one step left before u. Applying a step to K starts a new cycle. Applying it to Cell u gives u.</p>

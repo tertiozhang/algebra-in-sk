@@ -77,10 +77,11 @@ function select() {
     if (view === "remainder") $("remainder").scrollIntoView({block:"start"});
     if (view === "division") $("division").scrollIntoView({block:"start"});
     if (view === "divides") $("divides").scrollIntoView({block:"start"});
-    if (view === "endless") {
-      $("testN").value = 8;
+    if (view === "endless" || view === "blocks") {
+      $("testN").value = view === "blocks" ? 12 : 8;
       $("tryEndless").click();
-      $("endlessInfo").open = true;
+      if (view === "blocks") $("testModes").querySelector("button:last-child").click();
+      $("endlessInfo").open = view === "endless";
       $("divides").scrollIntoView({block:"start"});
     }
     return;

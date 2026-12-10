@@ -43,6 +43,7 @@ from number_flip import build as number_flip
 from number_remainder import build as number_remainder
 from number_division import build as number_division
 from number_divisibility import build as number_divisibility
+from number_blocks import build as number_blocks
 from first_mark import build as first_mark
 from stream_equality import build as streams
 from stream_integers import build as integers
@@ -237,6 +238,7 @@ if __name__ == "__main__":
     numbers["division"] = number_division(numbers["remainder"]["limit"],
                                           numbers["remainder"]["divisors"])
     numbers["divisibility"] = number_divisibility(numbers["remainder"]["limit"])
+    numbers["blocks"] = number_blocks(numbers["divisibility"]["limit"])
     js += "const SK_NUMBERS = " + json.dumps(numbers, indent=2) + ";\n"
     if args.write:
         OUT.write_text(js, encoding="utf-8")

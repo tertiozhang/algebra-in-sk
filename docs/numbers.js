@@ -276,43 +276,67 @@
     testN.add(new Option(i, i));
     testM.add(new Option(i, i));
   }
-  testM.add(new Option("U · endless", "U"));
+  testM.add(new Option("U or V · endless", "U"));
   testN.value = 8;
   testM.value = 12;
   let method = 0;
-  testN.onchange = testM.onchange = divisibility;
+  testN.onchange = divisibility;
+  testM.onchange = () => { method = 0; divisibility(); };
   methods.forEach((b, i) => { b.onclick = () => { method = i; divisibility(); }; });
   el("tryEndless").onclick = () => {
     testM.value = "U";
+    method = 0;
     el("endlessInfo").open = false;
     divisibility();
   };
+  function layers(depth) {
+    el("layerPanel").hidden = !depth;
+    const table = el("layerTable");
+    table.replaceChildren();
+    if (!depth) return;
+    for (const name of ["Layer", "U", "V"]) {
+      const row = table.insertRow();
+      for (let i = 0; i <= depth; i++) {
+        const cell = document.createElement(i && name !== "Layer" ? "td" : "th");
+        if (!i) cell.scope = "row";
+        else if (name === "Layer") cell.scope = "col";
+        cell.textContent = !i ? name : name === "Layer" ? i : SK_NUMBERS.blocks[name.toLowerCase()][i-1];
+        if (name === "V" && i && !(i & (i-1))) cell.className = "blockStart";
+        row.append(cell);
+      }
+    }
+  }
   function divisibility() {
     const n = +testN.value, m = testM.value === "U" ? null : +testM.value;
-    if (!m) method = 0;
+    const endless = m === null;
+    const input = endless ? (method ? "V" : "U") : m;
+    const names = endless ? ["U · single layers", "V · doubling blocks"] : ["Direct test", "Via remainder"];
+    layers(endless && n ? n+1 : 0);
     const run = Symbolic.divides(SK_NUMBERS, n, m, method);
-    const [direct, via] = run.costs;
+    const [firstCost, secondCost] = run.costs;
     const yes = run.result === "a";
-    el("testResult").textContent = m === null ? "The test returns " + run.result + " for U" :
+    el("testResult").textContent = endless ? "The test returns " + run.result + " for " + input :
       "Does " + m + " divide " + n + "? " + (yes ? "Yes" : "No");
-    el("testReason").textContent = m === null ?
+    el("testReason").textContent = endless ?
       (n ? "The test sees " + (n+1) + " successor layers and discards the rest. The branch b is the same one chosen for every finite m greater than " + n + "." :
-      "Zero selects a without inspecting U. No layer needs to be opened.") :
+      "Zero selects a without inspecting either input. No layer needs to be opened.") :
       m === 0 ? "Zero times any natural number is zero. This tests multiplication. No division by zero is performed." :
       yes ? n + " = " + m + " × " + (n / m) + ". Nothing remains." :
       m > n ? "Even one full group would need more than " + n + " objects." :
       (n % m) + (n % m === 1 ? " object remains." : " objects remain.");
     methods.forEach((button, i) => {
+      button.firstChild.textContent = names[i];
       button.disabled = run.costs[i] == null;
       button.setAttribute("aria-pressed", method === i);
       button.querySelector("span").textContent = button.disabled ? "Unavailable" : run.costs[i] + " steps";
     });
-    el("testCost").textContent = via == null ? "The remainder method needs a positive finite divisor." :
-      via === direct ? "Both methods take the same number of steps." :
-      (direct < via ? "The direct test saves " : "The remainder method saves ") +
-      Math.abs(direct-via) + (Math.abs(direct-via) === 1 ? " step." : " steps.");
-    el("testFormula").textContent = (method ? "Rem " + n + " " + m + " (K b) a" :
-      "Test " + n + " " + (m ?? "U") + " a b") + " →* " + run.result;
+    const winner = firstCost < secondCost ? (endless ? "U" : "The direct test") :
+      (endless ? "V" : "The remainder method");
+    const delta = Math.abs(firstCost-secondCost);
+    el("testCost").textContent = secondCost == null ? "The remainder method needs a positive finite divisor." :
+      !delta ? "The step counts are equal." : winner + " saves " + delta + (delta === 1 ? " step." : " steps.");
+    el("testFormula").textContent = (method && !endless ? "Rem " + n + " " + m + " (K b) a" :
+      "Test " + n + " " + input + " a b") + " →* " + run.result;
     el("testTerm").textContent = run.closed;
     Symbolic.showSteps(el("testSteps"), run);
   }
