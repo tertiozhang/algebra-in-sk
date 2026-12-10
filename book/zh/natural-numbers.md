@@ -2970,4 +2970,117 @@ Mul C₆ C₆ h →* h Yes Yes Yes
 
 [换两张卡试试](https://tertiozhang.github.io/algebra-in-sk/#numbers/order-product) · [为什么五问已经最少](../../研究日志.md#L5740) · [演算程序](../../research/divisibility_product.py)
 
+## 不知道两个素数的名字也能求和吗
+
+先给“有答案”和“暂时认不出”各一个写法。`Some u` 把 u 交给第一个动作，`None` 交出备用答案。`Lift` 只在有答案时对它做一次运算。
+
+```text
+I       := S K K
+B       := S (K S) K
+N       := S B
+Plus    := B S (B B)
+None    := K I
+Some    := [uyz] y u
+Lift    := [gv] v (B Some g) None
+
+Some 5 y z →* y 5
+None   y z →* z
+```
+
+### 两个名字都可能，和却只有一个
+
+上节把所有数字的名字擦掉，只保留谁能整除谁。现在允许在某些数上画一个同样的圆点。我们只知道画了圆点的都是**阶乘**。比如 `7!` 表示从 1 一直乘到 7。
+
+```text
+7! = 1 × 2 × 3 × 4 × 5 × 6 × 7
+   = 2 × 2 × 2 × 2 × 3 × 3 × 5 × 7
+
+A    B    C    D
+1    4    1    2
+```
+
+第二行是给读者核对的。程序只看到最后两行。A、B、C、D 是四个不同的素数。表里的 4 表示沿 B 的链有四个数能整除这个圆点。也就是说，这个素数用了四次。我们把所有用到的素数都列出来。
+
+从 1 数到某处，2 的倍数至少和 3 的倍数一样多，4 的倍数至少和 9 的倍数一样多。数 2 的倍数能找出第一份 2，数 4 的倍数再找一份，数 8 的倍数再找一份。每个素数都能这样数。于是，**在同一个阶乘里，较小的素数出现的次数不会更少**。
+
+所以 B 是第一个素数 2，D 是第二个素数 3。A 和 C 占了第三和第四两个位置。谁是 5、谁是 7 都有可能，但 A 加 C 已经确定是 12。
+
+### 把这个推理写成程序
+
+沿用[三路选择 C](#比较的结果还可以是一段计算)、[整除测试 Test](#能不能正好分完)以及 `Nil`、`Cons` 和 `Fold`。表里的字母 C 是一个点名，公式里的 `C` 是三路选择。`[4,2]` 是 `Cons 4 (Cons 2 Nil)` 的简写。↝ 表示按约定读到的结果。
+
+每个素数在各个圆点的次数写成一行 h。`Total` 累加这一行。问某个素数排第几时，把它自己的总数 e 放在一边，把其余各行放进 t。从第一名开始，遇到比自己多的就往后退一名，一样多就无法独自确定。总数为零也无法确定，因为还有无穷多个没出现的素数。
+
+```text
+Total  := Fold Plus 0
+Count  := [ehr] C (Total h) e r None (Lift N r)
+Rank   := [et] e (K (Fold (Count e) (Some 1) t)) None
+Locate := [ht] Rank (Total h) t
+
+Locate [4] [[1],[1],[2]] ↝ Some 1
+Locate [2] [[1],[4],[1]] ↝ Some 2
+Locate [1] [[4],[1],[2]] ↝ None
+```
+
+接着让名次变成素数。`Prime n` 从 2 开始试除，找到小于 n 的因数就返回 `None`，试到 n 本身就返回 `K`。它只用于 n 至少为 2 的情形。`Advance` 每次前进到下一个素数。`AtPrime` 从 1 出发，让名次决定前进几次。
+
+```text
+Trial   := [ngd] C d n (Test n d None (g (N d))) K K
+Prime   := [n] n (Trial n) (K K) 2
+Scan    := [ghn] Prime n (h n) (g g h (N n))
+Advance := [hu] Scan Scan h (N u)
+AtPrime := [i] i Advance I 1
+Name    := [ht] Lift AtPrime (Locate h t)
+
+AtPrime 3 ↝ 5
+AtPrime 4 ↝ 7
+```
+
+### 换一下计算顺序
+
+`Apart` 先分别认出两个名字，再相加。`Joint` 接受两个**不同的点**和剩下的各行 t。总数不相等时，照旧分开算。总数相等时，暂时把这两个点都拿开，看其余的点里还有没有人跟它们并列。
+
+```text
+Both    := [gabyz] a ([u] b ([v] y (g u v)) z) z
+Add     := Both Plus
+Value   := Fold (Both B) (Some 1)
+NextTwo := [i] Plus (AtPrime i) (AtPrime (N i))
+Apart   := [abt] Add (Name a (Cons b t)) (Name b (Cons a t))
+Tied    := [at] Lift NextTwo (Rank (Total a) t)
+Joint   := [abt] C (Total a) (Total b) None K None
+                 (Tied a t) (Apart a b t)
+```
+
+A、C 都只用了一次。拿开这两行后，只剩用过四次的 B 和用过两次的 D。两者都排在前面，所以空出来的两个名次从第三开始。
+
+```text
+Apart [1] [1] [[4],[2]] ↝ None
+Rank 1 [[4],[2]]         ↝ Some 3
+NextTwo 3                ↝ 5 + 7 = 12
+Joint [1] [1] [[4],[2]] ↝ Some 12
+
+Value [Some 2, Some 2, Some 3] ↝ Some 12
+```
+
+现在连 12 在图上的位置也认得出来了，它就是 B 乘 B 再乘 D。但“算出数值”和“在图上找到那个点”有时会分开。比如 B 加 D 等于 5，这时仍然不知道应该指向 A 还是 C。
+
+### 再给一个圆点
+
+加上 `5!` 的信息。它单独分不清 A 与 D。刚才的 `7!` 单独分不清 A 与 C。把两行相加，四个总数全不同。
+
+```text
+        A    B    C    D
+5!      1    3    0    1
+7!      1    4    1    2
+        ────────────────
+        2    7    1    3
+
+Name [1,1] [[3,4],[0,1],[1,2]] ↝ Some 5
+Name [0,1] [[1,1],[3,4],[1,2]] ↝ Some 7
+```
+
+把次数相加是安全的。小素数在每行都不会输，只要有一行领先，合起来还会领先。反过来，总数打平就说明每行都打平。这里没有把圆点的名字交给程序。
+
+[选择看得见的圆点](https://tertiozhang.github.io/algebra-in-sk/#numbers/factorial-marks) · [为什么任意无穷多个阶乘就够了](../../研究日志.md#L5813) · [演算程序](../../research/factorial_marks.py)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。

@@ -63,6 +63,15 @@
 #opCompare p{margin:4px 0 10px;color:#5141c2}
 #opCompare ol{font: .93rem/1.7 var(--mono);padding-left:1.6em;margin:0}
 #opTerm{overflow-wrap:anywhere;max-height:14rem;overflow:auto;font-size:.86rem}
+#fmTable{width:100%;table-layout:fixed;border-spacing:3px;text-align:center;font-variant-numeric:tabular-nums}
+#fmTable th,#fmTable td{background:#f2f4fa;border-radius:6px;padding:8px 0;border:0}
+#fmTable .fmChosen>*{color:#4334b0;background:#e8e5ff;font-weight:600}
+#fmResults{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+#fmResults div{background:#f4f5f9;padding:12px;border-radius:10px}
+#fmResults div+div{background:#ddf5ea;color:#115744}
+#fmResults span{display:block;font:1rem/1.6 var(--mono);margin-top:6px}
+#fmTerm{overflow-wrap:anywhere;max-height:14rem;overflow:auto;font-size:.86rem}
+@media(max-width:520px){#fmTable{font-size:.8rem;border-spacing:2px}#fmResults{grid-template-columns:1fr}}
 @media(max-width:580px){#opCompare{grid-template-columns:1fr}}
 #olTable{width:100%;table-layout:fixed;border-spacing:4px;text-align:center}
 #olTable th,#olTable td{padding:7px 0;border-radius:6px;background:#f2f4fa;border:0}

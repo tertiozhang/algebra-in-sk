@@ -114,6 +114,7 @@ function select() {
     if (view === "midpoints") $("midpoints").scrollIntoView({block:"start"});
     if (view === "divisor-levels") $("divisor-levels").scrollIntoView({block:"start"});
     if (view === "order-product") $("order-product").scrollIntoView({block:"start"});
+    if (view === "factorial-marks") $("factorial-marks").scrollIntoView({block:"start"});
     if (view === "nested") {
       $("nestedTask").selectedIndex = 3;
       $("nestedTask").dispatchEvent(new Event("change"));

@@ -2970,4 +2970,117 @@ The first question gives us at least one 2 and one 3 in x. The next two tell us 
 
 [Try two other cards](https://tertiozhang.github.io/algebra-in-sk/#numbers/order-product) · [Why five questions are optimal](../../research/divisibility_product.md) · [Replay](../../research/divisibility_product.py)
 
+## Can we add two unnamed primes?
+
+First give “known” and “still unknown” their own terms. `Some u` hands u to the first action. `None` returns the fallback. `Lift` applies an operation only when a value is available.
+
+```text
+I       := S K K
+B       := S (K S) K
+N       := S B
+Plus    := B S (B B)
+None    := K I
+Some    := [uyz] y u
+Lift    := [gv] v (B Some g) None
+
+Some 5 y z →* y 5
+None   y z →* z
+```
+
+### Two possible assignments, one sum
+
+In the last lesson we erased the names and kept only divisibility. Now put identical dots on some numbers. All we know is that every marked number is a **factorial**. For example, `7!` means the product from 1 through 7.
+
+```text
+7! = 1 × 2 × 3 × 4 × 5 × 6 × 7
+   = 2 × 2 × 2 × 2 × 3 × 3 × 5 × 7
+
+A    B    C    D
+1    4    1    2
+```
+
+The expansion is for the reader. The program gets just the table. A, B, C and D are distinct primes. The 4 says that four points along the chain of B divide the marked number. In other words, this prime occurs four times. Every prime that occurs is included.
+
+Count from 1 to any stopping point. There are at least as many multiples of 2 as of 3, and at least as many multiples of 4 as of 9. Multiples of 2 supply one copy of 2, multiples of 4 supply another, multiples of 8 yet another. We can count any prime this way. So **a smaller prime occurs at least as often as a larger one in every factorial**.
+
+B must be the first prime, 2. D must be the second, 3. A and C occupy ranks three and four. Either one could be 5 and the other 7, but their sum is already fixed at 12.
+
+### Turning the argument into a program
+
+Reuse [three-way choice C](#a-comparison-can-choose-a-computation), [the divisibility test Test](#does-it-divide-evenly) and `Nil`, `Cons` and `Fold`. The letter C labels a point in the table and denotes a comparison in the formulas. `[4,2]` abbreviates `Cons 4 (Cons 2 Nil)`. The arrow ↝ shows the result read by our usual tests.
+
+Gather the counts of one prime across the marks into a row h. `Total` adds the entries. To find the rank, set aside the chosen total e and put the remaining rows in t. Start at rank one. Move back one place for each larger total. A tie leaves the name unknown. A zero total also leaves it unknown because infinitely many primes are absent.
+
+```text
+Total  := Fold Plus 0
+Count  := [ehr] C (Total h) e r None (Lift N r)
+Rank   := [et] e (K (Fold (Count e) (Some 1) t)) None
+Locate := [ht] Rank (Total h) t
+
+Locate [4] [[1],[1],[2]] ↝ Some 1
+Locate [2] [[1],[4],[1]] ↝ Some 2
+Locate [1] [[4],[1],[2]] ↝ None
+```
+
+Now turn a rank into a prime. `Prime n` tries divisors from 2 onward. A proper divisor returns `None` and reaching n itself returns `K`. We only call it for n at least 2. `Advance` moves to the next prime. `AtPrime` starts at 1 and uses the rank to decide how often to advance.
+
+```text
+Trial   := [ngd] C d n (Test n d None (g (N d))) K K
+Prime   := [n] n (Trial n) (K K) 2
+Scan    := [ghn] Prime n (h n) (g g h (N n))
+Advance := [hu] Scan Scan h (N u)
+AtPrime := [i] i Advance I 1
+Name    := [ht] Lift AtPrime (Locate h t)
+
+AtPrime 3 ↝ 5
+AtPrime 4 ↝ 7
+```
+
+### Changing the order of calculation
+
+`Apart` first names each prime and then adds. `Joint` takes two **distinct points** and the other rows t. For different totals it uses the separate reading. For equal totals, set both points aside and look for anyone else tied with them.
+
+```text
+Both    := [gabyz] a ([u] b ([v] y (g u v)) z) z
+Add     := Both Plus
+Value   := Fold (Both B) (Some 1)
+NextTwo := [i] Plus (AtPrime i) (AtPrime (N i))
+Apart   := [abt] Add (Name a (Cons b t)) (Name b (Cons a t))
+Tied    := [at] Lift NextTwo (Rank (Total a) t)
+Joint   := [abt] C (Total a) (Total b) None K None
+                 (Tied a t) (Apart a b t)
+```
+
+A and C occur once each. Setting them aside leaves B with four copies and D with two. Both rank ahead of our pair, so the two open places begin at rank three.
+
+```text
+Apart [1] [1] [[4],[2]] ↝ None
+Rank 1 [[4],[2]]         ↝ Some 3
+NextTwo 3                ↝ 5 + 7 = 12
+Joint [1] [1] [[4],[2]] ↝ Some 12
+
+Value [Some 2, Some 2, Some 3] ↝ Some 12
+```
+
+We can even point to 12 in the diagram. It is B times B times D. Finding a value and pointing to it can also come apart. B plus D is 5, yet we still cannot tell whether to point to A or C.
+
+### One more dot
+
+Add the counts from `5!`. That mark alone leaves A and D tied. The mark at `7!` leaves A and C tied. Adding the counts gives four different totals.
+
+```text
+        A    B    C    D
+5!      1    3    0    1
+7!      1    4    1    2
+        ────────────────
+        2    7    1    3
+
+Name [1,1] [[3,4],[0,1],[1,2]] ↝ Some 5
+Name [0,1] [[1,1],[3,4],[1,2]] ↝ Some 7
+```
+
+Why can we add the counts? A smaller prime never falls behind at any mark. A lead at even one mark survives in the total. Conversely a tie in the total means a tie at every mark. The program never needs the factorial indices.
+
+[Choose the visible marks](https://tertiozhang.github.io/algebra-in-sk/#numbers/factorial-marks) · [Why any infinite selection suffices](../../research/factorial_marks.md) · [Replay](../../research/factorial_marks.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

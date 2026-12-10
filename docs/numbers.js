@@ -1751,6 +1751,55 @@
   opX.onchange = opY.onchange = showOrderProduct;
   changeOrderGoal();
 
+  const fmRun = Symbolic.factorialTools(SK_NUMBERS);
+  const fmMarks = el("fmMarks"), fmPair = el("fmPair");
+  const fmLetters = "ABCD";
+  function showMarks() {
+    const mask = +fmMarks.value, [a,b] = fmPair.value.split(",").map(Number);
+    const {rows,labels,ranks,separate,sum,product} = fmRun(mask,a,b);
+    const table = el("fmTable");
+    table.replaceChildren();
+    const titles = ["I","II","III"].filter((_,j) => mask & (1<<j));
+    const totals = rows.map(r => r.reduce((u,v) => u+v,0));
+    const head = table.insertRow();
+    for (const title of ["Axis",...titles,"Total","Rank","Prime"]) {
+      const th = document.createElement("th");
+      th.scope = "col";
+      th.textContent = title;
+      head.append(th);
+    }
+    rows.forEach((row,i) => {
+      const tr = table.insertRow(), th = document.createElement("th");
+      th.scope = "row";
+      th.textContent = fmLetters[i];
+      tr.append(th);
+      if (i === a || i === b) tr.className = "fmChosen";
+      for (const v of [...row,totals[i],ranks[i],labels[i]]) tr.insertCell().textContent = v ?? "?";
+    });
+    el("fmSeparate").textContent = separate === null ? "Unknown" : labels[a]+" + "+labels[b]+" = "+separate;
+    el("fmJoint").textContent = sum === null ? "Unknown" : fmLetters[a]+" + "+fmLetters[b]+" = "+sum;
+    let why;
+    if (sum === null) {
+      why = !totals[a] || !totals[b] ? "At least one selected prime is absent from every visible mark. Its name can change the sum." :
+        "A selected prime can trade names with a prime outside the pair. This changes the sum.";
+    } else if (separate === null) {
+      const rank = 1+totals.filter(v => v > totals[a]).length;
+      why = "The selected primes tie for ranks "+rank+" and "+(rank+1)+
+        ". Swapping those two names leaves the sum unchanged.";
+    } else {
+      why = "Both selected primes now have unique positive totals. Both ways of adding agree.";
+    }
+    el("fmWhy").textContent = why;
+    el("fmProduct").textContent = "B × B × D = "+(product ?? "unknown");
+  }
+  for (let i = 0; i < 4; i++) for (let j = i+1; j < 4; j++) {
+    fmPair.add(new Option(fmLetters[i]+" + "+fmLetters[j],i+","+j));
+  }
+  fmPair.value = "0,2";
+  fmPair.onchange = fmMarks.onchange = showMarks;
+  el("fmTerm").textContent = SK_NUMBERS.factorialMarks.terms.joint;
+  showMarks();
+
   const partTools = Symbolic.partitionTools(SK_NUMBERS);
   const partTotal = el("partTotal"), partStart = el("partStart");
   const partText = p => p.length ? p.join(" + ") : "∅";

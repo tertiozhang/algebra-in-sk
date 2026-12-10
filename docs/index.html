@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=order1">
-  <script defer src="actions.js?v=order1"></script>
-  <script defer src="symbols.js?v=order1"></script>
-  <script defer src="numbers.js?v=order1"></script>
-  <script defer src="atlas.js?v=order1"></script>
+  <link rel="stylesheet" href="lesson.css?v=marks1">
+  <script defer src="actions.js?v=marks1"></script>
+  <script defer src="symbols.js?v=marks1"></script>
+  <script defer src="numbers.js?v=marks1"></script>
+  <script defer src="atlas.js?v=marks1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1237,6 +1237,38 @@ Fix j t c = c (Cut j) t</p>
             <details><summary>Expanded SK term for card multiplication</summary><p id="opTerm" class="mdFormula"></p></details>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/divisibility_product.md">Why multiplication survives renaming, why addition does not, and how few questions suffice ↗</a>
+        </section>
+        <section class="logicLab" id="factorial-marks" aria-label="Anonymous primes and factorial marks">
+          <h2>Can you know a sum before you know its terms?</h2>
+          <p>Four primes have lost their names. The marked numbers are factorials, products such as 1 × 2 × 3 × 4. Each entry counts how many copies of the row’s prime occur in a marked number. Every prime that occurs is shown.</p>
+          <div class="logicInputs">
+            <label>Visible marks <select id="fmMarks">
+              <option value="1">I</option><option value="2" selected>II</option><option value="4">III</option>
+              <option value="3">I and II</option><option value="5">I and III</option>
+              <option value="6">II and III</option><option value="7">All three</option>
+            </select></label>
+            <label>Sum <select id="fmPair"></select></label>
+          </div>
+          <div aria-live="polite">
+            <table id="fmTable" aria-label="Prime multiplicities and recovered names"></table>
+            <div id="fmResults">
+              <div><strong>Name each first</strong><span id="fmSeparate"></span></div>
+              <div><strong>Read the pair together</strong><span id="fmJoint"></span></div>
+            </div>
+            <p id="fmWhy"></p>
+          </div>
+          <details>
+            <summary>How can SK tell?</summary>
+            <p>Smaller primes occur at least as often in every factorial. Add the counts across the visible marks. Only a strictly positive total with no tie identifies a prime. SK counts the larger totals and generates the prime at that rank by testing divisors.</p>
+            <p>With exactly two tied primes, either assignment gives the same sum. Try A + C with mark II, then add mark I. An unseen prime can exchange places with infinitely many others.</p>
+            <p id="fmProduct" class="mdFormula"></p>
+            <details><summary>Expanded SK term for the joint reading</summary><p id="fmTerm" class="mdFormula"></p></details>
+          </details>
+          <details>
+            <summary>Reveal the hidden example</summary>
+            <p>I = 5!, II = 7!, III = 9!. The hidden assignment is A = 5, B = 2, C = 7, D = 3. The SK terms receive the visible counts only. The letter order and the factorial indices carry no information for the calculation.</p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/factorial_marks.md">Why any infinite selection of factorials fixes addition ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>

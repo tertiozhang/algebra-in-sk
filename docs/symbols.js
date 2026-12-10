@@ -651,6 +651,41 @@ const Symbolic = (() => {
     };
   }
 
+  function factorialTools(data) {
+    const {numeral} = numbers(data), {observe,read} = partitionTools(data);
+    const {locate,name,add,joint,value,read:reader} = Object.fromEntries(
+      Object.entries(data.factorialMarks.terms).map(([k,v]) => [k,parse(v)]));
+    const nil = parse(data.partitions.nil), cons = parse(data.partitions.cons);
+    const list = xs => xs.reduceRight((r,x) => apply(cons,x,r),nil);
+    const missing = ["K",["K",["K","none"]]];
+    function unpack(t) {
+      const r = observe(apply(t,reader,missing,"hit","f","x"));
+      if (r === "none") return null;
+      if (r[0] !== "hit") throw Error("Invalid optional numeral");
+      return read(r[1]);
+    }
+    const cache = new Map();
+    return (mask,a,b) => {
+      if (a === b) throw Error("Choose two different prime axes");
+      if (!cache.has(mask)) {
+        const rows = data.factorialMarks.rows.map(row => row.filter((_,j) => mask & (1<<j)));
+        const codes = rows.map(row => list(row.map(numeral)));
+        const tails = rows.map((_,i) => list(codes.filter((_,j) => j !== i)));
+        const names = codes.map((t,i) => apply(name,t,tails[i]));
+        const ranks = codes.map((t,i) => unpack(apply(locate,t,tails[i])));
+        const labels = names.map(unpack);
+        const product = unpack([value,list([names[1],names[1],names[3]])]);
+        cache.set(mask,{rows,codes,names,ranks,labels,product});
+      }
+      const {rows,codes,names,ranks,labels,product} = cache.get(mask);
+      const others = list(codes.filter((_,i) => i !== a && i !== b));
+      const separate = unpack(apply(add,names[a],names[b]));
+      const sum = unpack(apply(joint,codes[a],codes[b],others));
+      if (separate !== null && sum !== separate) throw Error("The two sums disagree");
+      return {rows,labels,ranks,separate,sum,product};
+    };
+  }
+
   function orderProductTools(data) {
     const {observe} = partitionTools(data), cache = new Map();
     function bit(t) {
@@ -1301,5 +1336,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

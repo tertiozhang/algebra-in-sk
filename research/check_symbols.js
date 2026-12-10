@@ -790,6 +790,37 @@ console.log("145 pairs of schedules and 6 triples in both forms");
   console.log(pairs,"divisibility products and both decision trees");
 }
 
+{
+  const run = Symbolic.factorialTools(SK_NUMBERS), actual = [5,2,7,3];
+  const marks = [5,7,9];
+  let cases = 0, rescued = 0;
+  for (let mask = 1; mask < 8; mask++) {
+    const heights = actual.map(p => marks.filter((_,i) => mask & (1<<i)).map(n => {
+      let v = 0;
+      for (let j = 2; j <= n; j++) for (let k = j; k%p === 0; k /= p) v++;
+      return v;
+    }));
+    const totals = heights.map(row => row.reduce((a,b) => a+b,0));
+    const freq = totals.map(v => totals.filter(w => w === v).length);
+    const known = actual.map((p,i) => totals[i] && freq[i] === 1 ? p : null);
+    for (let a = 0; a < 4; a++) for (let b = a+1; b < 4; b++) {
+      const {rows,labels,ranks,separate,sum,product} = run(mask,a,b);
+      assert.equal(JSON.stringify(rows),JSON.stringify(heights));
+      assert.deepEqual(Array.from(labels),known);
+      assert.deepEqual(Array.from(ranks),known.map(p => p ? [2,3,5,7].indexOf(p)+1 : null));
+      const plain = known[a] && known[b] ? actual[a]+actual[b] : null;
+      const tied = totals[a] > 0 && totals[a] === totals[b] && freq[a] === 2;
+      assert.equal(separate,plain);
+      assert.equal(sum,tied ? actual[a]+actual[b] : plain);
+      assert.equal(product,known[1] && known[3] ? 12 : null);
+      if (sum !== null && plain === null) rescued++;
+      cases++;
+    }
+  }
+  assert.equal(rescued,4);
+  console.log(cases,"pairs of anonymous primes,",rescued,"resolved together");
+}
+
 const pt = Symbolic.partitionTools(SK_NUMBERS);
 let partitionsChecked = 0;
 function doublePartitions(m) {
