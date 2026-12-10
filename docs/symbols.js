@@ -606,6 +606,31 @@ const Symbolic = (() => {
     };
   }
 
+  function franklinTools(data) {
+    const {numeral} = numbers(data), {value,values} = partitionTools(data);
+    const nil = parse(data.partitions.nil), cons = parse(data.partitions.cons);
+    const encode = xs => xs.reduceRight((t,x) => apply(cons,numeral(x),t),nil);
+    const terms = Object.fromEntries(
+      Object.entries(data.franklin.terms).map(([key,t]) => [key,parse(t)]));
+    const cache = new Map();
+    return rows => {
+      const key = rows.join();
+      if (!cache.has(key)) {
+        const t = encode(rows), output = [terms.pair,t];
+        const b = value([terms.last,t]), d = value([terms.stair,t]), rim = value([terms.rim,t]);
+        const partner = values(output), back = values([terms.pair,output]);
+        const sum = xs => xs.reduce((s,x) => s+x,0);
+        const fixed = key === partner.join();
+        if (back.join()!==key || sum(rows)!==sum(partner) ||
+            rim!==partner[0]+partner.length-1 || rim!==rows[0]+rows.length-1 ||
+            (!fixed && Math.abs(partner.length-rows.length)!==1))
+          throw Error("Franklin pair failed verification");
+        cache.set(key,{rows,partner,b,d,rim,fixed,area:sum(rows)});
+      }
+      return cache.get(key);
+    };
+  }
+
   function clockTools(data) {
     const {B, numeral} = numbers(data), {observe, read} = partitionTools(data);
     const {clock, meet, read:reader} = Object.fromEntries(
@@ -1801,5 +1826,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

@@ -611,6 +611,35 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
   assert.equal(count,38);
   console.log(count,"SK diagrams with inverse indices, transposes and fixed points");
 }
+{
+  const run = Symbolic.franklinTools(SK_NUMBERS);
+  let count = 0, fixed = 0;
+  for (const rows of SK_NUMBERS.franklin.examples) {
+    const seen = run(rows);
+    assert.equal(run(seen.partner).partner.join(),rows.join());
+    if (seen.fixed) fixed++;
+    for (const p of [rows,seen.partner]) {
+      const {b,d,partner} = run(p);
+      assert.equal(b,p.at(-1));
+      assert.equal(d,p.filter((x,i)=>x+i===p[0]).length);
+      let ref = [...p];
+      if (d!==p.length || (b!==d && b!==d+1)) {
+        if (b<=d) {
+          ref.pop();
+          for (let i=0; i<b; i++) ref[i]++;
+        } else {
+          for (let i=0; i<d; i++) ref[i]--;
+          ref.push(d);
+        }
+      }
+      assert.deepEqual([...partner],ref);
+      count++;
+    }
+  }
+  assert.equal(fixed,2);
+  assert.equal(count,14);
+  console.log(count,"Franklin directions, both fixed-point families and direct SK compositions");
+}
 const meetClocks = Symbolic.clockTools(SK_NUMBERS);
 const smallClocks = [null];
 for (let m = 1; m <= 4; m++) for (let a = 0; a < m; a++) smallClocks.push([a, m]);

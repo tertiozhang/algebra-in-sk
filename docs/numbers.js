@@ -1359,6 +1359,55 @@
   el("hkMid").onclick = () => { hkPick.value = Math.floor(hkPlan.w/2); hkShow(); };
   hkChange();
 
+  const frData = SK_NUMBERS.franklin, frRun = Symbolic.franklinTools(SK_NUMBERS);
+  const frList = el("frList"), frMove = el("frMove");
+  frData.examples.forEach((p,i) => frList.add(new Option(p.join(" + "),i)));
+  el("frCode").textContent = Object.entries(frData.terms).map(([k,s]) =>
+    k[0].toUpperCase()+k.slice(1)+" = "+s).join("\n\n");
+  let frCurrent;
+  function frDiagram(title,rows,shape,up,count) {
+    const card = document.createElement("div"), label = document.createElement("strong");
+    const grid = document.createElement("div"), footer = document.createElement("span");
+    label.textContent = title + " · " + rows.join(" + ");
+    grid.className = "frBoard";
+    grid.style.setProperty("--cols",shape[0]);
+    grid.style.setProperty("--rows",shape[1]);
+    grid.setAttribute("aria-hidden","true");
+    rows.forEach((w,i) => {
+      for (let j=0; j<w; j++) {
+        const cell = document.createElement("i");
+        cell.style.gridArea = (i+1)+" / "+(j+1);
+        if (up ? i===rows.length-1 : i<count && j===w-1) cell.textContent = "•";
+        grid.append(cell);
+      }
+    });
+    footer.textContent = rows.length + (rows.length===1 ? " row" : " rows") +
+      (rows.length%2 ? " · odd (−)" : " · even (+)");
+    card.append(label,grid,footer);
+    return card;
+  }
+  function frShow(rows) {
+    const info = frRun(rows), {partner,b,d,fixed,area,rim} = info;
+    frCurrent = info;
+    const up = b<=d, shape = [Math.max(rows[0],partner[0]),Math.max(rows.length,partner.length)];
+    el("frPair").replaceChildren(
+      frDiagram(fixed ? "Bottom" : "Input",rows,shape,fixed || up,Math.min(b,d)),
+      frDiagram(fixed ? "Edge" : "Output",partner,shape,!fixed && !up,Math.min(b,d)));
+    const rule = document.createElement("strong"), note = document.createElement("p");
+    rule.textContent = "Area " + area + " · First hook " + rim + " · Bottom " + b + " · Stair " + d;
+    note.textContent = fixed ? (b===d
+      ? "Fixed point. Removing the bottom row would leave too few rows to receive its cells."
+      : "Fixed point. Removing the edge would make the last two rows equal.")
+      : (up ? b===1 ? "Move the bottom cell to the first row." : "Add one cell to each of the first " + b + " rows."
+            : d===1 ? "Move the last cell of the first row to a new bottom row." : "Move the last cell of each of the first " + d + " rows to a new bottom row.") +
+        " The two signs cancel. Applying the same SK term again restores the input.";
+    el("frNote").replaceChildren(rule,note);
+    frMove.disabled = fixed;
+  }
+  frList.onchange = () => frShow(frData.examples[+frList.value]);
+  frMove.onclick = () => frShow(frCurrent.partner);
+  frList.onchange();
+
   const readClock = Symbolic.clockTools(SK_NUMBERS);
   const clockCase = el("clockCase"), clockA = el("clockA"), clockB = el("clockB");
   for (const [picker, period, start] of [[clockA, 4, 1], [clockB, 6, 3]]) {

@@ -142,6 +142,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [How many steps does it take to transpose a diagram?](book/en/natural-numbers.md#how-many-steps-does-it-take-to-transpose-a-diagram) Number the diagrams with the same diagonal hook lengths. Transposition reverses the numbers. An odd-sized family has one symmetric diagram in the middle. [Flip a diagram](https://tertiozhang.github.io/algebra-in-sk/#numbers/diagonal-hooks) · [Counting and decoding](research/diagonal_hooks.md)
 
+[Why do some staircases have no partner?](book/en/natural-numbers.md#why-do-some-staircases-have-no-partner) Use a single SK move in both directions. Unpaired staircases yield Euler’s pentagonal recurrence. For a specified family of scores, 31 tests cover 2,724 pairs. [Move a row](https://tertiozhang.github.io/algebra-in-sk/#numbers/franklin) · [Score model and minimal tests](research/franklin.md)
+
 **[Mathematics from S and K · Book One](book/en/README.md)** · [中文版](book/zh/README.md)
 
 [Start with Lesson 1](book/en/01-reading.md). Read a short expression, substitute your own inputs and expand the names to check each step. Meet ordered pairs, associativity, groups and infinite sequences. In [Lesson 8](book/en/08-counting.md), the same operator that composes actions also multiplies numbers. Eight lessons include 24 exercises with worked answers.
@@ -287,7 +289,7 @@ python3 -B verify.py
 
 The first query returns `K` and `S K`. The second searches for a constructor and two projections together. A common reduct is evidence for an equation under arbitrary substitution. Exhausting the search budget leaves the question open. The [solver](research/synthesize.py) defaults to bodies with at most three leaves and 64 reduction steps per side.
 
-`verify.py` runs 122 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 123 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

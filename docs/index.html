@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=hooks1">
-  <script defer src="actions.js?v=hooks1"></script>
-  <script defer src="symbols.js?v=hooks1"></script>
-  <script defer src="numbers.js?v=hooks1"></script>
-  <script defer src="atlas.js?v=hooks1"></script>
+  <link rel="stylesheet" href="lesson.css?v=franklin1">
+  <script defer src="actions.js?v=franklin1"></script>
+  <script defer src="symbols.js?v=franklin1"></script>
+  <script defer src="numbers.js?v=franklin1"></script>
+  <script defer src="atlas.js?v=franklin1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -915,6 +915,23 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <p>SK computes the count, draws both diagrams from their numbers and reads each number and hook list back from the rows. Out-of-range numbers are rejected. The middle exists exactly when all the hook lengths are odd.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/diagonal_hooks.md">Counting, decoding and the proof ↗</a>
             <details><summary>Expanded SK terms</summary><div class="skline" id="hkCode"></div></details>
+          </details>
+        </section>
+        <section class="logicLab" id="franklin" aria-label="Franklin’s involution">
+          <h2>Which rows have no partner?</h2>
+          <p class="guide">Use different positive row lengths, longest first. Franklin’s move turns the bottom row into a strip along the upper right edge, or reverses that move. Orange cells mark the strips. Count the top row and left column together to get the first hook length.</p>
+          <div class="logicInputs">
+            <label>Starting partition <select id="frList"></select></label>
+            <button type="button" id="frMove">Apply again</button>
+          </div>
+          <div id="frPair"></div>
+          <div id="frNote" aria-live="polite"></div>
+          <details>
+            <summary>How do the exceptions count all partitions?</summary>
+            <p>Give an even number of rows a plus sign and an odd number a minus sign. Partners cancel. With k rows the two unpaired staircases have sizes k(3k − 1)/2 and k(3k + 1)/2. The first few sizes are 1, 2, 5, 7, 12 and 15.</p>
+            <p>For ordinary partitions, where repeats are allowed, this gives a short recurrence. For example p(10) = p(9) + p(8) − p(5) − p(3) = 30 + 22 − 7 − 3 = 42.</p>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/franklin.md">Proof and a minimal set of tests for preserved scores ↗</a>
+            <details><summary>Expanded SK terms</summary><div class="skline" id="frCode"></div></details>
           </details>
         </section>
         <section class="logicLab" id="clocks" aria-label="Intersecting clocks">

@@ -136,6 +136,8 @@
 
 [对角钩长与转置](research/diagonal_hooks.py) 用每层的余数定位一张分拆图，再从图读回编号。独立核对 7338 张图，两个 SK 规约器重放 127 张图和四组直接复合。[中文证明](研究日志.md#L7443) · [英文证明](research/diagonal_hooks.md) · [交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers/diagonal-hooks)
 
+[Franklin 对合与计分检验](research/franklin.py) 检查 31583 份互异分拆，用两个 SK 规约器直接重放 81 份输入的两次复合。独立核对分拆数到 400，并验证计分测试集的秩。[中文证明](研究日志.md#L7530) · [英文证明](research/franklin.md) · [交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers/franklin)
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。
@@ -448,6 +450,7 @@ python3 -B research/strong_divisibility.py
 python3 -B research/lucas_triangle.py
 python3 -B research/zero_returns.py
 python3 -B research/diagonal_hooks.py
+python3 -B research/franklin.py
 python3 -B research/atlas.py
 python3 -B research/semigroups.py
 python3 -B research/check_synthesis.py

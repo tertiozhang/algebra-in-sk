@@ -4477,4 +4477,107 @@ Once we have the family size and diagram number, one subtraction gives the trans
 
 [Transpose a diagram](https://tertiozhang.github.io/algebra-in-sk/#numbers/diagonal-hooks) · [Proof and a larger example](../../research/diagonal_hooks.md) · [SK programs](../../research/diagonal_hooks.py)
 
+## Why do some staircases have no partner?
+
+Write 18 as 6 + 5 + 4 + 3. Use the [cell diagrams](#how-many-steps-does-it-take-to-transpose-a-diagram) again, this time making each row strictly shorter than the one above it. Can we match each diagram with an even number of rows to one with an odd number, keeping the same number of cells?
+
+First take some measurements in SK. `Last` reads the bottom row length. `Stair` counts the top row and continues while each next row is shorter by exactly one cell. `Rim` counts the top row and first column together, counting the corner once. We reuse lists, the row count `Len`, successor `N`, predecessor `P`, addition `A` and equality `Eq`.
+
+```text
+End    := [gxt] t (g g) x
+Last   := [l] l (End End) 0
+Look   := [gxyu] Eq x (N y) (N (g g y u)) 1
+Run    := [gxt] t (Look g x) 1
+Stair  := [l] l (Run Run) 0
+Top    := [xt] A x (Len t)
+Rim    := [l] l Top 0
+
+L      := Cons 6 (Cons 5 (Cons 4 (Cons 3 Nil)))
+Last L  ↝ 3      Stair L  ↝ 4      Rim L  ↝ 9
+```
+
+### Turn an edge into a row
+
+`Edit` takes two actions. `f` changes the first row and `g` handles the remaining rows. Applying `Edit N` three times adds one to each of the first three rows. `Init` drops the last row. `Append` adds a row at the end.
+
+```text
+Keep   := [gxyu] Cons x (g g y u)
+Drop   := [gxt] t (Keep g x) Nil
+Init   := [l] l (Drop Drop) Nil
+Append := [x] Fold Cons (Cons x Nil)
+Head   := [fgxt] Cons (f x) (g t)
+Edit   := [fgl] l (Head f g) Nil
+Up     := [bl] b (Edit N) Init l
+Down   := [dl] d (Edit P) (Append d) l
+```
+
+Lift the three dots off the bottom and put one at the end of each of the top three rows. Only three rows remain. Take the last cell from each of these rows and the original bottom row reappears.
+
+```text
+■ ■ ■ ■ ■ ■       ■ ■ ■ ■ ■ ■ ●
+■ ■ ■ ■ ■     →   ■ ■ ■ ■ ■ ●
+■ ■ ■ ■           ■ ■ ■ ■ ●
+● ● ●
+
+Up 3 L            ↝ [7,6,5]
+Down 3 [7,6,5]    ↝ [6,5,4,3]
+Rim [7,6,5]       ↝ 9
+```
+
+The first row grew from 6 to 7 and the number of rows fell from 4 to 3. Those changes cancel. Both the area 18 and the first hook length 9 stay the same.
+
+### When should we stop?
+
+Let `b` be the bottom row length, `d` the number of rows in the top staircase and `m` the number of rows in all. Normally we move the bottom row up when `b ≤ d`. Otherwise we move the last cells of the first `d` rows down. Two examples show where this goes wrong.
+
+- In `[5,4,3]` the bottom row has three cells. Removing it leaves just two rows to receive them.
+- In `[6,5,4]` removing a cell from each row and adding a new row of length 3 gives `[5,4,3,3]`. The last two rows have equal lengths, which we ruled out.
+
+Leave the diagram unchanged in these cases. `C` chooses an action according to whether the first number is smaller than, equal to or larger than the second.
+
+```text
+Decide := [lbdm] C b d (Up b l)
+                  (Eq b m l (Up b l))
+                  (Eq d m (Eq b (N d) l (Down d l)) (Down d l))
+Pair   := [l] Decide l (Last l) (Stair l) (Len l)
+
+Pair L             ↝ [7,6,5]
+Pair (Pair L)      ↝ [6,5,4,3]
+Pair [5,4,3]       ↝ [5,4,3]
+Pair [6,5,4]       ↝ [6,5,4]
+```
+
+A move that restores the input when applied twice is called an **involution**. A diagram left unchanged is a **fixed point**. This move is Franklin’s involution.
+
+### Cancel the pairs
+
+Give a diagram with an even number of rows a score of +1 and one with an odd number a score of −1. Each pair adds to zero. Exactly two nonempty shapes survive for each row count `k`. Their rows decrease by one all the way down, ending at `k` or `k+1`. Lines a and b show the shapes and the last line gives their areas.
+
+```text
+k      1         2         3           4
+a      1         3+2       5+4+3       7+6+5+4
+b      2         4+3       6+5+4       8+7+6+5
+       1, 2      5, 7      12, 15      22, 26
+```
+
+Add the first and last row lengths, multiply by the row count and divide by two. This gives `k(3k−1)/2` and `k(3k+1)/2`, the positive **generalized pentagonal numbers**. At 12 only one three-row diagram survives. So among partitions of 12 into distinct parts there is exactly one more with an odd number of parts than with an even number.
+
+### How does this count sums with repetitions?
+
+Write `p(n)` for the number of ways to express n as a sum of positive numbers, allowing repetitions and ignoring order. Imagine that for each sum we can mark any subset of its different part sizes. Each mark reverses the sign.
+
+In any nonempty sum we can toggle the mark on the smallest size. Toggling twice restores the original marking and opposite signs cancel. Now group the same marked sums differently. Take out one copy of each marked size. The removed parts are distinct and the rest can repeat. Apply Franklin’s move to the removed list, leaving the rest alone. Only the empty list and the two kinds of staircase survive.
+
+For positive n the `p(n)` choices with no marks must cancel the staircase contributions. Moving those terms to the other side gives a rule. Add the counts at distances 1 and 2 below n, subtract those at distances 5 and 7, add those at 12 and 15, and keep alternating. Omit negative arguments.
+
+```text
+p(0)  = 1
+p(10) = p(9) + p(8) − p(5) − p(3)
+      = 30   + 22   − 7    − 3    = 42
+```
+
+The few unmatched diagrams with distinct rows have given us a rule for counting all partitions.
+
+[Move a row](https://tertiozhang.github.io/algebra-in-sk/#numbers/franklin) · [Proof and minimal tests](../../research/franklin.md) · [Replay the programs](../../research/franklin.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.
