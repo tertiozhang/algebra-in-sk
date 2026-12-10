@@ -47,6 +47,15 @@
 #ratWalk span{background:#e7e3ff;color:#4430b0;border-radius:5px;padding:1px 6px;font-weight:600}
 #ratJoin{white-space:pre-wrap}
 #rootOrder{white-space:pre-wrap}
+#peSource{max-width:100%}
+#peTable{width:100%;border-collapse:separate;border-spacing:3px;text-align:center;font-variant-numeric:tabular-nums}
+#peTable th,#peTable td{padding:9px 2px;border-radius:6px;border:0;text-align:center;background:#f3f5fa}
+#peTable th:first-child{text-align:left;background:transparent;color:var(--sub);width:24%;font-weight:550}
+#peTable .chosen{background:#ebe8ff;color:#4430ad;font-weight:650}
+#peTable .impossible{background:#ffe8d9;color:#90390a;font-weight:700}
+#peReadout{margin-top:12px;white-space:pre-wrap;font:1.04rem/1.55 var(--mono)}
+#peVerdict{background:#e3f7f0;color:#065743;padding:10px 12px;border-radius:8px}
+#peVerdict.rejected{background:#fff2e8;color:#873408}
 #boxNames,#boxTriangle div{display:flex;justify-content:center;gap:6px}
 #boxNames span{flex:1;text-align:center;border:1px dashed #aab3c7;border-radius:8px;padding:10px 3px;color:var(--sub);font-size:.9rem}
 #boxNames .required{background:#efedff;color:#4430ad;border:1px solid #c7c1f8}

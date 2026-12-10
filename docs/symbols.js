@@ -621,6 +621,36 @@ const Symbolic = (() => {
     };
   }
 
+  function periodTools(data) {
+    const {numeral,B} = numbers(data), {observe,read} = partitionTools(data);
+    const {total,exact,words,cycle,either} = Object.fromEntries(
+      Object.entries(data.periods).map(([name,s]) => [name,parse(s)]));
+    const two = numeral(2), three = numeral(3), six = numeral(6);
+    const p = apply(cycle,two,six), q = apply(cycle,three,six);
+    const add = parse(data.quadratic.add);
+    const sources = {binary:[words,two], two:p, three:q,
+      larger:apply(either,two,three,six), sum:apply("S",apply(B,add,p),q)};
+    const reader = apply(parse(data.clockMeet.read), "pair", "f", "x");
+    function signed(t) {
+      const [[tag,a],b] = observe([t,reader]);
+      if (tag !== "pair") throw Error("Expected signed period counts");
+      return read(a)-read(b);
+    }
+    const cache = new Map();
+    return name => {
+      if (cache.has(name)) return cache.get(name);
+      const f = sources[name], g = [exact,f];
+      const rows = Array.from({length:6}, (_,i) => {
+        const n = i+1, j = numeral(n);
+        const fixed = signed([f,j]), first = signed([g,j]);
+        if (signed(apply(total,g,j)) !== fixed) throw Error("Divisor sum failed to recover a count");
+        return {n,fixed,first};
+      });
+      cache.set(name,rows);
+      return rows;
+    };
+  }
+
   function forward(data, weights, n) {
     const {numeral} = numbers(data);
     const {unit, allow, at} = data.forward;
@@ -985,5 +1015,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

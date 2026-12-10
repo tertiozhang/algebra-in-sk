@@ -614,6 +614,22 @@ console.log("145 pairs of schedules and 6 triples in both forms");
   console.log("20 box counts checked against assignments and every difference row");
 }
 
+{
+  const periods = Symbolic.periodTools(SK_NUMBERS);
+  for (const [name,expected] of Object.entries({
+    binary:[2,2,6,12,30,54], two:[0,6,0,0,0,0], three:[0,0,6,0,0,0],
+    larger:[0,6,6,0,0,-6], sum:[0,6,6,0,0,0]
+  })) {
+    const rows = periods(name);
+    assert.deepEqual(Array.from(rows,row => row.first),expected);
+    for (const {n,fixed,first} of rows) {
+      assert.equal(fixed,rows.filter(d => n%d.n === 0).reduce((acc,d) => acc+d.first,0));
+      assert.equal(first < 0 || first%n !== 0,name === "larger" && n === 6);
+    }
+  }
+  console.log("30 period counts and inverse sums, including the rejected maximum");
+}
+
 const pt = Symbolic.partitionTools(SK_NUMBERS);
 let partitionsChecked = 0;
 function doublePartitions(m) {

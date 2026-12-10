@@ -2341,4 +2341,81 @@ Decode := [fj] j Join f 0
 
 [亲手改变盒子的要求](https://tertiozhang.github.io/algebra-in-sk/#numbers/boxes) · [为什么一定能还原](../../研究日志.md#L5163) · [复核程序](../../research/surjections.py)
 
+## 第几步才是第一次回来
+
+想象一颗珠子沿圆圈一步走一格。圆圈有两格，珠子走到第 6 步时回到了起点，但它在第 2 步就已经回来过了。我们想从“第几步回到了起点”算出“第几步是第一次回来”。
+
+先给两个动作起名字。`Total` 把第一次回来的数目加起来，`Exact` 倒过来算。沿用前面的带符号数对、加法 `Add`、取相反数 `Neg`、后继 `N` 和前驱 `P`。`Test n j` 在 j 能整除 n 时选第一个分支，否则选第二个。
+
+```text
+O     := Pair 0 0
+Step  := [nfgj] Test n j (Add (f j)) I (g (N j))
+Below := [fn] (P n) (Step n f) (K O) 1
+Total := [fn] Add (f n) (Below f n)
+Loop  := [hfn] Add (f n) (Neg (Below (h h f) n))
+Exact := Loop Loop
+```
+
+`Step` 每次看一个数 j。若它整除 n，就把 `f j` 加进去，否则原样传回剩下的和。`Below` 从 1 查到 n−1。以 6 为例，只会用到 1、2、3，跳过 4 和 5。
+
+```text
+Exact f 6 →* Add (f 6) (Neg (Below (Exact f) 6))
+Below g 6 ⇒ g(1) + g(2) + g(3)
+Total g 6 ⇒ g(1) + g(2) + g(3) + g(6)
+```
+
+这里 f 记录每一步回到起点的状态数，g 记录第一次回来的状态数。`Loop Loop` 展开后又出现了 `Exact` 自己。看起来会一直算下去，为什么能停？因为它每次只向更小的数提问。到 1 时，没有更小的正数，`Below` 就给出零。
+
+### 两种颜色，六个位置
+
+让一条不断重复的彩色带子每次左移一格。约定起始位置，比较移动前后的整条带子。移动 6 格后能完全对齐，前 6 格就决定了整条带子。每格有两种颜色，共有 2⁶ = 64 种。`n q` 在这里读作 q 的 n 次方。
+
+```text
+Words := [qn] Pair (n q) 0
+W     := Words 2
+
+n             1   2   3   4   5   6
+W             2   4   8  16  32  64
+Exact W       2   2   6  12  30  54
+
+Exact W 6         ⇒ Pair 68 14
+68 − 14 = 64 − 2 − 2 − 6 = 54
+Total (Exact W) 6 ⇒ 2 + 2 + 6 + 54 = 64
+```
+
+先扣掉每一步就对齐的 2 种，再扣掉第 2 步、第 3 步才首次对齐的 2 种和 6 种。留下的 54 种必须移满 6 格才第一次对齐。每 6 种互为旋转的写法组成一圈，所以有 9 圈。
+
+你也许注意到 SK 给出的是 68 − 14。算更短的周期时已经出现的负号，再被减一次就变成正号了。两份计数不同，差仍然是 54。
+
+### 一份不可能的记录
+
+让 6 个状态分成 3 个两格圈，得到 A₂。也可以分成 2 个三格圈，得到 A₃。试两种合并方法。Max 每一步取两份记录中较大的数，Both 让两个系统各自运行，数目相加。
+
+```text
+Cycle  := [amn] Test n a (Pair m 0) O
+Either := [abmn] Test n a (Pair m 0) (Cycle b m n)
+A₂     := Cycle 2 6
+A₃     := Cycle 3 6
+Max    := Either 2 3 6
+Both   := [n] Add (A₂ n) (A₃ n)
+```
+
+```text
+n             1   2   3   4   5   6
+A₂            0   6   0   6   0   6
+A₃            0   0   6   0   0   6
+Max           0   6   6   6   0   6
+Exact Max     0   6   6   0   0  −6
+Both          0   6   6   6   0  12
+Exact Both    0   6   6   0   0   0
+
+Exact Max 6 ⇒ Pair 6 12
+```
+
+Max 在第 2 步和第 3 步各有 6 个状态首次回来。这两批不可能有重叠，到第 6 步至少要有 12 个状态回来。Max 只给了 6 个，倒推就会得到 −6。**这一个矛盾就排除了整份 Max 记录。** Both 则给出了 12，恰好够用。
+
+还可以问，最早在第 n 步回来的状态，能不能恰好有 5 个？只有 n 能整除 5 才有可能。因为这些状态总会排成一个个完整的 n 格圈。
+
+[切换五种记录](https://tertiozhang.github.io/algebra-in-sk/#numbers/periods) · [为什么最小反例在 6](../../研究日志.md#L5248) · [复核程序](../../research/period_inversion.py)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。

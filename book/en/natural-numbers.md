@@ -2341,4 +2341,81 @@ Read the new left edge and 0, 1, 8, 27 are back! `Encode` and `Decode` each take
 
 [Change the requirements](https://tertiozhang.github.io/algebra-in-sk/#numbers/boxes) · [Why recovery always works](../../research/surjections.md) · [Replay the calculations](../../research/surjections.py)
 
+## When is a return really the first?
+
+Move a bead one place at a time around a circle with two positions. After six steps it is back at the start, but it first came back after two. Can we recover first returns from a record of all returns?
+
+Name two operations. `Total` adds up the first-return counts. `Exact` works backwards. Reuse signed pairs, addition `Add`, negation `Neg`, successor `N` and predecessor `P`. The test `Test n j` chooses its first branch if j divides n and the second otherwise.
+
+```text
+O     := Pair 0 0
+Step  := [nfgj] Test n j (Add (f j)) I (g (N j))
+Below := [fn] (P n) (Step n f) (K O) 1
+Total := [fn] Add (f n) (Below f n)
+Loop  := [hfn] Add (f n) (Neg (Below (h h f) n))
+Exact := Loop Loop
+```
+
+`Step` examines one number j. If j divides n, it adds `f j` to the remaining sum. Otherwise it passes the sum through unchanged. `Below` examines 1 through n−1. For 6 it uses 1, 2 and 3, skipping 4 and 5.
+
+```text
+Exact f 6 →* Add (f 6) (Neg (Below (Exact f) 6))
+Below g 6 ⇒ g(1) + g(2) + g(3)
+Total g 6 ⇒ g(1) + g(2) + g(3) + g(6)
+```
+
+Here f counts states back at their starting points and g counts states back for the first time. Expanding `Loop Loop` brings back `Exact` itself. Why does the calculation stop? Each question it needs to answer refers to a smaller positive number. At 1 there are none left and `Below` gives zero.
+
+### Two colors and six positions
+
+Shift a repeating strip of colors one place to the left. Mark a starting position and compare the whole strip before and after the shift. If it matches after six shifts, the first six positions determine the strip. Two choices at each position give 2⁶ = 64 possibilities. Here `n q` reads as q to the power n.
+
+```text
+Words := [qn] Pair (n q) 0
+W     := Words 2
+
+n             1   2   3   4   5   6
+W             2   4   8  16  32  64
+Exact W       2   2   6  12  30  54
+
+Exact W 6         ⇒ Pair 68 14
+68 − 14 = 64 − 2 − 2 − 6 = 54
+Total (Exact W) 6 ⇒ 2 + 2 + 6 + 54 = 64
+```
+
+Remove the 2 strips matching after one shift, then the 2 and 6 strips first matching after two and three shifts. The remaining 54 first match after six shifts. They fall into groups of six rotations, giving nine cycles.
+
+Why does SK give 68 − 14? Shorter periods already carry negative contributions. Subtracting those makes them positive. The two counts change but the difference stays 54.
+
+### A record no system can produce
+
+Arrange six states into three cycles of length two to get A₂. Alternatively arrange six states into two cycles of length three to get A₃. Try two ways to combine them. Max takes the larger count at every step. Both runs the systems side by side and adds their counts.
+
+```text
+Cycle  := [amn] Test n a (Pair m 0) O
+Either := [abmn] Test n a (Pair m 0) (Cycle b m n)
+A₂     := Cycle 2 6
+A₃     := Cycle 3 6
+Max    := Either 2 3 6
+Both   := [n] Add (A₂ n) (A₃ n)
+```
+
+```text
+n             1   2   3   4   5   6
+A₂            0   6   0   6   0   6
+A₃            0   0   6   0   0   6
+Max           0   6   6   6   0   6
+Exact Max     0   6   6   0   0  −6
+Both          0   6   6   6   0  12
+Exact Both    0   6   6   0   0   0
+
+Exact Max 6 ⇒ Pair 6 12
+```
+
+Max needs six states returning for the first time at step 2 and six others at step 3. Those groups cannot overlap. At least twelve states must return at step 6. Max reports just six, leaving −6 first returns. **This single contradiction rules out the entire Max record.** Both gives twelve, exactly enough.
+
+Could exactly five states first return at step n? Only if n divides five. Those states must come in complete cycles of length n.
+
+[Switch between five records](https://tertiozhang.github.io/algebra-in-sk/#numbers/periods) · [Why six is the first obstruction](../../research/period_inversion.md) · [Replay the calculations](../../research/period_inversion.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

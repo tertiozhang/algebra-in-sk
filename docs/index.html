@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=boxes1">
-  <script defer src="actions.js?v=boxes1"></script>
-  <script defer src="symbols.js?v=boxes1"></script>
-  <script defer src="numbers.js?v=boxes1"></script>
-  <script defer src="atlas.js?v=boxes1"></script>
+  <link rel="stylesheet" href="lesson.css?v=period1">
+  <script defer src="actions.js?v=period1"></script>
+  <script defer src="symbols.js?v=period1"></script>
+  <script defer src="numbers.js?v=period1"></script>
+  <script defer src="atlas.js?v=period1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1008,6 +1008,36 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <strong>Fill</strong><div id="boxFill" class="skline"></div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/surjections.md">How to reverse the differences and recover the original row ↗</a>
+        </section>
+        <section class="logicLab" id="periods" aria-label="First returns">
+          <h2>When is a return really the first?</h2>
+          <p>A state that returns after two steps also returns after six. To find first returns at step six, subtract the states whose shortest return times are 1, 2 or 3. Each state belongs to just one group.</p>
+          <div class="logicInputs">
+            <label>Return counts <select id="peSource">
+              <option value="binary">Two-color sequences</option>
+              <option value="two">Three cycles of length 2</option>
+              <option value="three">Two cycles of length 3</option>
+              <option value="larger" selected>Larger of the two counts</option>
+              <option value="sum">Both systems side by side</option>
+            </select></label>
+            <label>Step <select id="peStep">
+              <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option>
+            </select></label>
+          </div>
+          <div aria-live="polite">
+            <p id="peIntro"></p>
+            <table id="peTable" aria-label="All returns and first returns by step"></table>
+            <div id="peReadout"></div>
+            <p id="peVerdict"></p>
+          </div>
+          <details>
+            <summary>How does SK recover the shortest periods?</summary>
+            <p>Exact uses only earlier entries at proper divisors. Total adds entries at every divisor to rebuild the original count. The page runs both SK terms on all six columns, then checks whether each first-return count is a nonnegative multiple of its step.</p>
+            <p>One bad column rules out the entire proposal. Six good columns alone cannot certify an infinite sequence. The four working examples each have an explicit construction.</p>
+            <strong>Exact</strong><div id="peExact" class="skline"></div>
+            <strong>Total</strong><div id="peTotal" class="skline"></div>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/period_inversion.md">Why six is the first obstruction for these two-valued counts ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>

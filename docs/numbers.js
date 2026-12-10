@@ -1371,6 +1371,53 @@
   el("boxItems").onchange = el("boxRequired").onchange = showBoxes;
   showBoxes();
 
+  const periodRows = Symbolic.periodTools(SK_NUMBERS);
+  const peNotes = {
+    binary:"Shift a repeating two-color sequence by one place. A return after n shifts is determined by the first n colors, so there are 2ⁿ returning states.",
+    two:"Each of the six states alternates with a partner. All six return at even steps.",
+    three:"Each state belongs to a group of three. All six return at multiples of three.",
+    larger:"Take the larger count at each step from the length-2 and length-3 systems. The proposal gives six returns at every multiple of 2 or 3, including step 6.",
+    sum:"Keep the systems separate and add their counts. At step 6 all twelve states return. None is returning for the first time."
+  };
+  function showPeriods() {
+    const name = el("peSource").value, n = +el("peStep").value;
+    const rows = periodRows(name), row = rows[n-1];
+    const earlier = rows.filter(d => d.n < n && n%d.n === 0);
+    const invalid = d => d.first < 0 || d.first%d.n !== 0;
+    const bad = rows.find(invalid);
+    el("peIntro").textContent = peNotes[name];
+    const table = el("peTable");
+    table.replaceChildren();
+    for (const [key,label] of [["n","Step"],["fixed","All returns"],["first","First only"]]) {
+      const tr = table.insertRow();
+      const title = document.createElement("th");
+      title.scope = "row";
+      title.textContent = label;
+      tr.append(title);
+      for (const d of rows) {
+        const cell = document.createElement(key === "n" ? "th" : "td");
+        if (key === "n") cell.scope = "col";
+        cell.textContent = String(d[key]).replace("-", "−");
+        if (d.n === n) cell.classList.add("chosen");
+        if (key === "first" && invalid(d)) cell.classList.add("impossible");
+        tr.append(cell);
+      }
+    }
+    const equation = row.fixed + earlier.map(d => " − " + d.first).join("") + " = " +
+      String(row.first).replace("-", "−");
+    el("peReadout").textContent = "Step " + n + "     " + equation +
+      (invalid(row) ? "     impossible" : "     (" + row.first/n + (row.first === n ? " cycle)" : " cycles)"));
+    el("peVerdict").classList.toggle("rejected",Boolean(bad));
+    el("peVerdict").textContent = bad ?
+      "Rejected at step " + bad.n + ". Six states first return at step 2 and six others at step 3. Step 6 must include all twelve. Taking the larger count leaves room for only six." :
+      "Realized by this system. Each cycle of length " + n + " accounts for " + n +
+      (n === 1 ? " state." : " states.");
+  }
+  el("peExact").textContent = SK_NUMBERS.periods.exact;
+  el("peTotal").textContent = SK_NUMBERS.periods.total;
+  el("peSource").onchange = el("peStep").onchange = showPeriods;
+  showPeriods();
+
   const partTools = Symbolic.partitionTools(SK_NUMBERS);
   const partTotal = el("partTotal"), partStart = el("partStart");
   const partText = p => p.length ? p.join(" + ") : "∅";
