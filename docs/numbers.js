@@ -2137,6 +2137,50 @@
   ufChange();
   ufInverse();
 
+  const pyData = SK_NUMBERS.pythagorean, pyRun = Symbolic.triangleTools(SK_NUMBERS);
+  const pyTarget = el("pyTarget");
+  const pyRules = {L:"u, u + v", M:"u + 2v, u + v", R:"u + 2v, v", D:"u, 2v",
+                   A:"u, u + 2v", Q:"u + 2v, u", T:"u + 2v, 2v"};
+  let pyTree = 1, pyStep = 0;
+  const pyRow = () => pyData.examples[pyTarget.selectedIndex];
+  const pyWord = () => pyRow().words[pyTree];
+  for (const row of pyData.examples) pyTarget.add(new Option(row.sides.join(", "),row.sides.join("-")));
+  const pyButtons = pyData.trees.map((name,i) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.onclick = () => { pyTree = i; pyStep = 0; pyDraw(); };
+    el("pyTrees").append(button);
+    return button;
+  });
+  function pyDraw() {
+    const word = pyWord(), tree = pyData.trees[pyTree], prefix = word.slice(0,pyStep);
+    pyButtons.forEach((b,i) => {
+      const w = pyRow().words[i], length = pyRun.depth(w);
+      b.textContent = pyData.trees[i] + "\n" + (w || "root") + "\n" + length + (length === 1 ? " move" : " moves");
+      b.setAttribute("aria-pressed",String(i === pyTree));
+    });
+    const {pair:[u,v], sides:[x,y,z]} = pyRun.run(tree,prefix);
+    el("pyProgress").textContent = tree + (word ? " · Move " + pyStep + " of " + word.length : " · Root");
+    el("pyChange").textContent = (pyStep ? "Move " + tree[+prefix.at(-1)-1] : "Start") + " → (" + u + ", " + v + ")";
+    el("pyEquation").textContent = x + "² + " + y + "² = " + z + "²";
+    const a = Math.max(x,y), b = Math.min(x,y), scale = Math.min(196/a,126/b);
+    const w = scale*a, h = scale*b, l = (220-w)/2, base = (150+h)/2, r = Math.min(10,h/3);
+    el("pyOutline").setAttribute("d","M"+l+" "+base+"h"+w+"l-"+w+" -"+h+"Z");
+    el("pyCorner").setAttribute("d","M"+l+" "+(base-r)+"h"+r+"v"+r);
+    el("pyPrev").disabled = !pyStep;
+    el("pyNext").disabled = el("pyFinish").disabled = pyStep === word.length;
+    el("pyRule").textContent = Array.from(tree,(k,i) => (i+1) + " · " + k + " → (" + pyRules[k] + ")").join("     ");
+    el("pyTerms").textContent = ["Route = " + pyData.routes[prefix],...Array.from(tree,k => k + " = " + pyData.ops[k]),
+      "Shape = " + pyData.shape].join("\n\n");
+  }
+  pyTarget.onchange = () => { pyStep = 0; pyDraw(); };
+  el("pyPrev").onclick = () => { pyStep--; pyDraw(); };
+  el("pyNext").onclick = () => { pyStep++; pyDraw(); };
+  el("pyFinish").onclick = () => { pyStep = pyWord().length; pyDraw(); };
+  pyTarget.value = "17-144-145";
+  pyStep = pyWord().length;
+  pyDraw();
+
   const partTools = Symbolic.partitionTools(SK_NUMBERS);
   const partTotal = el("partTotal"), partStart = el("partStart");
   const partText = p => p.length ? p.join(" + ") : "∅";

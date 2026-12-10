@@ -3778,4 +3778,92 @@ The word **exactly** matters. If we wanted **at least** 121 splits, 1680 would a
 
 [Choose a split](https://tertiozhang.github.io/algebra-in-sk/#numbers/unit-fractions) · [Proof and search bounds](../../research/unit_fractions.md) · [Construction and checks](../../research/unit_fractions.py)
 
+## What two triangles can one route draw?
+
+Write “take the first turn three times” as one SK expression. It can give the number 3 or draw different triangles.
+
+### Let a route run itself
+
+Here I is the numeral 1, B multiplies, N adds one and Plus adds two numbers. Pair holds two numbers until an action h asks for them. Use Lesson 5 to eliminate the letters in brackets.
+
+```text
+I     := S K K
+B     := S (K S) K
+N     := S B
+Plus  := B S (B B)
+Pair  := [uvh] h u v
+Seed  := Pair I I
+L     := [p] p ([uv] Pair u (Plus u v))
+D     := [p] p ([uv] Pair u (Plus v v))
+Route := [ijoz] i (i (i z))
+```
+
+Seed holds (1,1). Give Route three actions i, j, o and a starting point z. It uses i three times and ignores the other two actions. Write these choices as `111`. Read each 1 separately as “take the first turn.”
+
+```text
+Route L M R Seed  →*  L (L (L Seed))
+(1,1) → (1,2) → (1,3) → (1,4)
+
+Route D A Q Seed  →*  D (D (D Seed))
+(1,1) → (1,2) → (1,4) → (1,8)
+
+Route N N N 0 f x  →*  f (f (f x))
+```
+
+In the first run L keeps the number on the left and adds it to the one on the right. In the second run D doubles the number on the right. In the third, supply the successor in all three positions and start at zero. This reads the length of the route. **The route itself is an SK expression that takes operations as inputs.**
+
+### Draw a triangle from a pair
+
+A right angle looks like the corner of a sheet of paper. The sides that meet there are the legs. The longest side, opposite the right angle, is the hypotenuse. If all three lengths are positive integers, they form a Pythagorean triple. Shape uses the two numbers in a pair to compute three lengths and hands them to h.
+
+```text
+Shape := [p] p ([uvh] h
+    (B u (Plus u (Plus v v)))
+    (B (Plus v v) (Plus u v))
+    (Plus (B (Plus u v) (Plus u v)) (B v v)))
+
+a = u(u + 2v)      b = 2v(u + v)      c = (u + v)² + v²
+```
+
+In the formulas below Shape, adjacent quantities multiply. Squaring a number means multiplying it by itself. For (1,4) the first leg is 1 × (1 + 8) = 9, the second is 8 × 5 = 40 and the hypotenuse is 5² + 4² = 41. The arrows below show the three numbers we read out.
+
+```text
+Shape (Route L M R Seed)   →   (9,40,41)
+Shape (Route D A Q Seed)   →   (17,144,145)
+
+ 9² +  40² =    81 +  1600 =  1681 =  41²
+17² + 144² =   289 + 20736 = 21025 = 145²
+```
+
+Imagine drawing a square on each side of a triangle. The areas of the two squares on the legs add up to the area of the square on the hypotenuse. Double every side of the second triangle. The equation still holds, but now all three lengths are divisible by 2. We begin with **primitive triples**, where no integer greater than 1 divides all three lengths. Write the odd leg first.
+
+### Three sets of rules reach every target
+
+Here are the other five moves. Each updates a pair using only addition. Choose L, M, R together, or D, A, Q, or L, T, Q. Always start at Seed.
+
+```text
+M := [p] p ([uv] Pair (Plus u (Plus v v)) (Plus u v))
+R := [p] p ([uv] Pair (Plus u (Plus v v)) v)
+A := [p] p ([uv] Pair u (Plus u (Plus v v)))
+Q := [p] p ([uv] Pair (Plus u (Plus v v)) u)
+T := [p] p ([uv] Pair (Plus u (Plus v v)) (Plus v v))
+```
+
+Each set of rules reaches every primitive triple exactly once. Changing the rules can change the length of a route. Read `31` as the third move followed by the first.
+
+```text
+                 (17,144,145)       (21,20,29)
+L M R               1111111              2
+D A Q               111                 31
+L T Q               1111111              2
+```
+
+Try running D, A, Q backwards. An even number on the right means the previous move was D. Halve that number. If the right entry is odd, compare the two entries. A larger right entry means A, a larger left one means Q. The smaller number was the first entry and half the difference was the second. Equal entries occur only at the start. From (3,2) go back to (3,1), then to (1,1). Read the moves in forward order to get `31`.
+
+Why do D, A, Q keep routes short? Every move at least doubles the product of the entries. After ten moves the product is at least 1024. This limits how many moves could have led to a given pair. Other rules can still win on individual targets, as the second triangle in the table shows. We count turns here. Each turn can take many SK reductions.
+
+The distinction matters. Reading all three sides of (17,144,145) with this evaluator took 7,387 reductions for seven L moves and 7,697 for three D moves. D uses the same input twice, and the evaluator reduces the two copies separately. A short route alone cannot predict the cost of running it.
+
+[Switch trees](https://tertiozhang.github.io/algebra-in-sk/#numbers/pythagorean) · [How four targets force three trees](../../research/pythagorean.md) · [Search and replay](../../research/pythagorean.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

@@ -122,6 +122,7 @@ function select() {
     if (view === "fibonacci") $("fibonacci").scrollIntoView({block:"start"});
     if (view === "addition-chains") $("addition-chains").scrollIntoView({block:"start"});
     if (view === "unit-fractions") $("unit-fractions").scrollIntoView({block:"start"});
+    if (view === "pythagorean") $("pythagorean").scrollIntoView({block:"start"});
     if (view === "nested") {
       $("nestedTask").selectedIndex = 3;
       $("nestedTask").dispatchEvent(new Event("change"));

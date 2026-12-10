@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=unit1">
-  <script defer src="actions.js?v=unit1"></script>
-  <script defer src="symbols.js?v=unit1"></script>
-  <script defer src="numbers.js?v=unit1"></script>
-  <script defer src="atlas.js?v=unit1"></script>
+  <link rel="stylesheet" href="lesson.css?v=tri1">
+  <script defer src="actions.js?v=tri1"></script>
+  <script defer src="symbols.js?v=tri1"></script>
+  <script defer src="numbers.js?v=tri1"></script>
+  <script defer src="atlas.js?v=tri1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1473,6 +1473,35 @@ Fix j t c = c (Cut j) t</p>
             <p>Python finds the minimum and supplies the reduced ratios. In your browser, Side computes both denominators from each selected ratio. Count reads the prime exponents of each example using only S and K.</p>
             <p><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/unit_fractions.md">Why the search is complete and how large the jumps can be</a></p>
             <details><summary>Expanded SK terms</summary><p class="mdFormula" id="ufTerms"></p></details>
+          </details>
+        </section>
+        <section class="logicLab" id="pythagorean" aria-label="Pythagorean trees">
+          <h2>Three paths to the same right triangle</h2>
+          <p class="guide">Start at (3, 4, 5). Each tree reaches every primitive right triangle exactly once. Primitive means that no integer greater than 1 divides all three sides. The odd leg comes first.</p>
+          <div class="logicInputs">
+            <label>Target sides <select id="pyTarget"></select></label>
+          </div>
+          <p>Choose a tree. Each digit picks its first, second or third move.</p>
+          <div id="pyTrees" role="group" aria-label="Choose a tree"></div>
+          <div id="pyView" aria-live="polite">
+            <svg viewBox="0 0 220 150" aria-hidden="true">
+              <path id="pyOutline" fill="#dedaff" stroke="#5145cd" stroke-width="2.5" stroke-linejoin="round"></path>
+              <path id="pyCorner" fill="none" stroke="#5145cd" stroke-width="1.5"></path>
+            </svg>
+            <div><strong id="pyProgress"></strong><p id="pyChange"></p><p id="pyEquation"></p></div>
+          </div>
+          <div class="logicInputs" id="pyControls">
+            <button type="button" id="pyPrev">Previous move</button>
+            <button type="button" id="pyNext">Next move</button>
+            <button type="button" id="pyFinish">Finish</button>
+          </div>
+          <p id="pyRule"></p>
+          <details>
+            <summary>How can one route give two answers?</summary>
+            <p>The route 111 applies the first move three times. On the pair (1, 1), L adds 1 to the second entry each time, reaching (1, 4). D doubles it, reaching (1, 8). The resulting triangles are (9, 40, 41) and (17, 144, 145).</p>
+            <p>Supply the successor for all three moves and zero as the starting point. The same route now returns its length. Python supplies the routes. The SK evaluator runs them and computes the sides. A move can take many reductions.</p>
+            <p><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/pythagorean.md">How four required outputs force three trees</a></p>
+            <details><summary>Expanded SK terms for this prefix</summary><p class="mdFormula" id="pyTerms"></p></details>
           </details>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">

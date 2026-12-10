@@ -651,6 +651,28 @@ const Symbolic = (() => {
     };
   }
 
+  function triangleTools(data) {
+    const {I,N,numeral} = numbers(data), {observe,read,value} = partitionTools(data);
+    const {shape,reader,ops,routes} = data.pythagorean;
+    const root = apply(parse(data.rationals.pair),I,I);
+    const seePair = apply(parse(data.clockMeet.read),"pair","f","x");
+    const seeSides = apply(parse(reader),"triple","f","x");
+    const toSides = parse(shape);
+    const parseAll = src => Object.fromEntries(Object.entries(src).map(([k,v]) => [k,parse(v)]));
+    const moves = parseAll(ops), paths = parseAll(routes);
+    function depth(word) {
+      return value(apply(paths[word],N,N,N,numeral(0)));
+    }
+    function run(tree,word) {
+      const state = apply(paths[word],...Array.from(tree,k => moves[k]),root);
+      const [[tag,u],v] = observe([state,seePair]);
+      const [[[triple,x],y],z] = observe(apply(toSides,state,seeSides));
+      if (tag !== "pair" || triple !== "triple") throw Error("Malformed triangle");
+      return {pair:[read(u),read(v)], sides:[read(x),read(y),read(z)]};
+    }
+    return {run,depth};
+  }
+
   function fractionTools(data) {
     const {numeral} = numbers(data);
     const {value} = partitionTools(data);
@@ -1534,5 +1556,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

@@ -1005,6 +1005,31 @@ console.log("145 pairs of schedules and 6 triples in both forms");
   console.log(Object.keys(samples).length,"unit fractions and",Object.keys(targets).length,"exact counts");
 }
 
+{
+  const triangles = Symbolic.triangleTools(SK_NUMBERS);
+  const {trees,examples} = SK_NUMBERS.pythagorean;
+  assert.equal(examples.length,23);
+  for (const row of examples) {
+    for (const [i,tree] of trees.entries()) {
+      const word = row.words[i];
+      assert.equal(triangles.depth(word),word.length);
+      for (let j=0; j<=word.length; j++) {
+        const prefix = word.slice(0,j);
+        const {pair:[u,v],sides} = triangles.run(tree,prefix);
+        const [x,y,z] = sides;
+        assert.equal(x*x+y*y,z*z);
+        assert.equal(x,u*(u+2*v));
+        assert.equal(y,2*v*(u+v));
+        const expected = examples.find(other => other.words[i] === prefix);
+        assert.deepEqual(sides,expected.sides);
+      }
+    }
+  }
+  assert.deepEqual(Array.from(triangles.run("LMR","111").sides),[9,40,41]);
+  assert.deepEqual(Array.from(triangles.run("DAQ","111").sides),[17,144,145]);
+  console.log(3*examples.length,"triangle routes, lengths and all prefixes");
+}
+
 const pt = Symbolic.partitionTools(SK_NUMBERS);
 let partitionsChecked = 0;
 function doublePartitions(m) {

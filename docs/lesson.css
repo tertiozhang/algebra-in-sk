@@ -74,7 +74,7 @@
 #scTable,#rpTable,#csTable,#cfTable{width:100%;border-spacing:3px;table-layout:fixed;text-align:center;font-variant-numeric:tabular-nums}
 #scTable td,#scTable th,#rpTable td,#rpTable th,#csTable td,#csTable th,#cfTable td,#cfTable th{border:0;background:#f2f4fa;padding:8px 3px;border-radius:6px}
 #scTable tr>:last-child,#rpTable tr>:last-child,#csTable tr>:last-child{color:#115744;background:#ddf5ea;font-weight:600}
-#csControls button,#cfControls button,#zfControls button,#acMoves button{border:1px solid #c9cede;border-radius:8px;padding:8px 12px;font:inherit;color:var(--ink);background:white;cursor:pointer}
+#csControls button,#cfControls button,#zfControls button,#acMoves button,#pyControls button,#pyTrees button{border:1px solid #c9cede;border-radius:8px;padding:8px 12px;font:inherit;color:var(--ink);background:white;cursor:pointer}
 #cfResults{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 #cfResults div{background:#f2f4fa;padding:12px;border-radius:10px}
 #cfResults span{display:block;font:1rem/1.6 var(--mono);margin-top:4px;color:#4334b0}
@@ -96,6 +96,17 @@
 #unit-fractions .mdFormula{overflow-wrap:anywhere}
 #ufEquation,#ufLeast{background:#f3f2ff;padding:12px 14px;border-radius:10px}
 #unit-fractions h3{font-size:1.02rem;margin:22px 0 12px}
+#pyTrees{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#pyTrees button{white-space:pre-line;line-height:1.65;padding:8px 2px;font-size:.88rem}
+#pyTrees button[aria-pressed=true],#pyNext:enabled{color:white;background:#5145cd;border-color:#5145cd}
+#pyControls button:disabled{color:#737990;background:#f2f3f8;border-color:#ddd;cursor:default}
+#pyView{display:flex;align-items:center;gap:16px;margin:14px 0;background:#f5f6fb;padding:12px;border-radius:12px}
+#pyView svg{width:35%;max-width:220px}
+#pyView p{margin:4px 0}
+#pyView #pyEquation{font:600 1rem/1.6 var(--mono);color:#4334b0}
+#pyTerms{overflow-wrap:anywhere}
+@media(max-width:500px){#pyView{flex-direction:column;gap:4px}#pyView svg{width:48%}#pyTrees button{font-size:.78rem}}
+#pyRule{white-space:pre-wrap;font-family:var(--mono)}
 @media(max-width:520px){#cfResults{grid-template-columns:1fr}#cfTable{font-size:.8rem}#cfTable th{overflow-wrap:anywhere}}
 #csControls #csNext{color:white;background:#5145cd;border-color:#5145cd}
 #csControls #csNext:disabled{background:#eff0f5;border-color:#eff0f5;color:#666d84;cursor:default}
