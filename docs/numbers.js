@@ -605,6 +605,33 @@
   quarterTarget.onchange = showQuarter;
   showQuarter();
 
+  const factors = SK_NUMBERS.guard, fc = el("factorBase"), fk = el("factorPower"), fm = el("factorMode");
+  for (const c of factors.bases) fc.add(new Option(c, c));
+  for (const k of factors.depths) fk.add(new Option(k, k));
+  fc.value = 50;
+  fk.value = 4;
+  el("factorTerms").textContent = ["p := Pair c k", "j := Search d", "BaseOnly j p (K (K yes)) no",
+    "Full j p Read m", "Pair := " + factors.pair, "Value := " + factors.evaluate,
+    "BaseOnly := " + factors.baseOnly, "Full := " + factors.full].join("\n\n");
+  function showFactors() {
+    const c = +fc.value, k = +fk.value, n = c * 4**k;
+    const {decision, answer} = Symbolic.factored(SK_NUMBERS, fm.selectedIndex, c, k);
+    const fmt = v => v.toLocaleString("en-US");
+    el("factorEquation").textContent = "x² + y² = " + c + " × 4" +
+      String(k).split("").map(v => "⁰¹²³⁴⁵⁶⁷⁸⁹"[v]).join("") + " = " + fmt(n);
+    el("factorYes").textContent = decision.verdict ? "Yes" : "No";
+    el("factorDecision").textContent = fmt(decision.steps);
+    el("factorPair").textContent = answer.pair ? "(" + answer.pair.join(", ") + ")" : "None";
+    el("factorFull").textContent = fmt(answer.steps);
+    el("factorReading").textContent = "Multiplying by four preserves solvability. The yes/no program skips k entirely. " +
+      (decision.verdict ? "The full program multiplies each entry by " + fmt(2**k) + "." :
+        "The full program passes a miss back through each layer.");
+    el("factorBound").textContent = "Unary input · at least " + fmt(5*(n-1)+2) +
+      " steps just to decide. This is a proved lower bound for a different input format. The table shows measured counts on (c, k).";
+  }
+  fc.onchange = fk.onchange = fm.onchange = showFactors;
+  showFactors();
+
   const labels = {
     "1110":"NAND", "0001":"AND", "0111":"OR", "0110":"Exclusive OR",
     "1001":"Equivalence", "1000":"NOR", "1101":"m implies n", "1011":"n implies m",

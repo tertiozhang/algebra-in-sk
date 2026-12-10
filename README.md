@@ -46,6 +46,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [Two halvings in one step](book/en/natural-numbers.md#two-halvings-in-one-step) A solver quarters the target whenever possible and doubles the returning pair. For positive powers of four we can predict the exact cost. [Check the counts](https://tertiozhang.github.io/algebra-in-sk/#numbers/quarters) · [Read the proof](research/square_quarter.md).
 
+[Which part of a number can we skip?](book/en/natural-numbers.md#which-part-of-a-number-can-we-skip) Deciding existence at 12,800 requires at least 63,997 reductions on the unary input. Keep the factors and one program answers in 5,365. [Change the exponent](https://tertiozhang.github.io/algebra-in-sk/#numbers/factors) · [Input and output bounds](research/square_guard.md).
+
 **[Mathematics from S and K · Book One](book/en/README.md)** · [中文版](book/zh/README.md)
 
 [Start with Lesson 1](book/en/01-reading.md). Read a short expression, substitute your own inputs and expand the names to check each step. Meet ordered pairs, associativity, groups and infinite sequences. In [Lesson 8](book/en/08-counting.md), the same operator that composes actions also multiplies numbers. Eight lessons include 24 exercises with worked answers.
@@ -191,7 +193,7 @@ python3 -B verify.py
 
 The first query returns `K` and `S K`. The second searches for a constructor and two projections together. A common reduct is evidence for an equation under arbitrary substitution. Exhausting the search budget leaves the question open. The [solver](research/synthesize.py) defaults to bodies with at most three leaves and 64 reduction steps per side.
 
-`verify.py` runs 74 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 75 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

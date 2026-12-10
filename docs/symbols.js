@@ -347,6 +347,17 @@ const Symbolic = (() => {
     return readSolution(apply(parse(data.quarters.term), solver, numbers(data).numeral(4**k), observer, "m"));
   }
 
+  function factored(data, index, c, k) {
+    const {search, decoders, observer} = data.squares;
+    const {pair, baseOnly, full} = data.guard, {numeral} = numbers(data);
+    const solver = [parse(search), parse(decoders[index])];
+    const input = apply(parse(pair), numeral(c), numeral(k));
+    const decision = readSolution(apply(parse(baseOnly), solver, input, ["K", ["K", "yes"]], "no"));
+    const answer = readSolution(apply(parse(full), solver, input, observer, "m"));
+    if (decision.verdict !== Boolean(answer.pair)) throw Error("Decision and witness disagree");
+    return {decision, answer};
+  }
+
   function readSolution(t) {
     function read(value, f, end) {
       let k = 0;
@@ -363,6 +374,7 @@ const Symbolic = (() => {
         t = change.term;
         continue;
       }
+      if (t === "yes" || t === "no") return {verdict:t === "yes", steps};
       if (t === "m") return {pair:null, steps};
       if (t[0][0] !== "p") throw Error("Malformed search result");
       return {pair:[read(t[0][1], "f", "a"), read(t[1], "g", "b")], steps};
@@ -392,5 +404,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, descent, quarters, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, descent, quarters, factored, logic, calculate, write, showSteps};
 })();

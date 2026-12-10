@@ -83,6 +83,7 @@ function select() {
     if (view === "squares") $("squares").scrollIntoView({block:"start"});
     if (view === "descent") $("descent").scrollIntoView({block:"start"});
     if (view === "quarters") $("quarters").scrollIntoView({block:"start"});
+    if (view === "factors") $("factors").scrollIntoView({block:"start"});
     if (view === "nested") {
       $("nestedTask").selectedIndex = 3;
       $("nestedTask").dispatchEvent(new Event("change"));

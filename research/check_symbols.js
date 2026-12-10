@@ -262,6 +262,23 @@ for (const [k, control, direct, gap] of SK_NUMBERS.quarters.rows) {
 }
 console.log("12 automatic quarter searches with exact costs");
 
+let factoredRuns = 0;
+for (const [c, index, rows] of SK_NUMBERS.guard.rows) {
+  const fixed = rows[0][2];
+  for (const [k, [pair, cost, yesNo]] of rows.entries()) {
+    const {decision, answer} = Symbolic.factored(SK_NUMBERS, index, c, k);
+    assert.equal(decision.steps, fixed);
+    assert.equal(decision.steps, yesNo);
+    assert.equal(decision.verdict, Boolean(pair));
+    assert.equal(JSON.stringify(answer.pair), JSON.stringify(pair));
+    assert.equal(answer.steps, cost);
+    if (pair) assert.equal(pair[0]**2 + pair[1]**2, c * 4**k);
+    factoredRuns++;
+  }
+}
+assert.equal(factoredRuns, 42);
+console.log(factoredRuns, "factored decisions and full answers");
+
 let decisions = 0;
 assert.equal(Object.keys(SK_NUMBERS.tests).length, 16);
 for (const bits of Object.keys(SK_NUMBERS.tests)) {

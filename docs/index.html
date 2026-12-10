@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=quarter1">
-  <script defer src="actions.js?v=quarter1"></script>
-  <script defer src="symbols.js?v=quarter1"></script>
-  <script defer src="numbers.js?v=quarter1"></script>
-  <script defer src="atlas.js?v=quarter1"></script>
+  <link rel="stylesheet" href="lesson.css?v=factor1">
+  <script defer src="actions.js?v=factor1"></script>
+  <script defer src="symbols.js?v=factor1"></script>
+  <script defer src="numbers.js?v=factor1"></script>
+  <script defer src="atlas.js?v=factor1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -423,6 +423,36 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <div class="skline" id="quarterTerms"></div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/square_quarter.md">Check the exact counts and the growth bound ↗</a>
+        </section>
+        <section class="logicLab" id="factors" aria-label="Factored input">
+          <h2>Which part of a number can we skip?</h2>
+          <p>Keep the target as a pair (c, k) meaning c × 4ᵏ. Change k and watch the two step counts. Try c = 3 for an entire family with no solution.</p>
+          <div class="logicInputs">
+            <label>Base c <select id="factorBase"></select></label>
+            <label>Exponent k <select id="factorPower"></select></label>
+            <label>Goal <select id="factorMode"><option>Smallest x</option><option>Closest pair</option></select></label>
+          </div>
+          <div id="factorEquation" aria-live="polite"></div>
+          <table id="factorRuns" aria-label="Two questions on factored input">
+            <thead><tr><th scope="col">Question</th><th scope="col">Answer</th><th scope="col">SK steps</th></tr></thead>
+            <tbody><tr><th scope="row">Any solution?</th><td id="factorYes"></td><td id="factorDecision"></td></tr>
+              <tr><th scope="row">First pair</th><td id="factorPair"></td><td id="factorFull"></td></tr></tbody>
+          </table>
+          <p id="factorReading"></p>
+          <div id="factorBound"></div>
+          <details>
+            <summary>Why must a unary solver look further?</summary>
+            <p>The unary input starts with n − 1 successors followed by I. Every unfinished prefix can lead to a square, which has a solution, or a number leaving remainder three on division by four, which has none.</p>
+            <div class="skline">N u f z → B f (u f) z →* f (u f z)</div>
+            <p>Each layer takes five head steps before the next layer can matter. The last I needs two more. This lower bound applies to every fixed pure SK solver that answers all natural inputs with distinct output markers in normal order.</p>
+            <p>Here the factors are supplied at the start. Recovering them from an already expanded unary input would cost extra.</p>
+          </details>
+          <details>
+            <summary>Inspect the programs</summary>
+            <p>Pair stores the base and the exponent. Applying it to Value yields a Church numeral. Neither measured program expands the target first. BaseOnly supplies a solution of the base equation solely to the yes/no reader.</p>
+            <div class="skline" id="factorTerms"></div>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/square_guard.md">Prove the input and output bounds ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>

@@ -935,4 +935,50 @@ Going from 64 to 4,096, the difference between the two counts grows from 1,618 t
 
 [How to predict the number of steps](../../research/square_quarter.md) · [Check each calculation](../../research/square_quarter.py)
 
+## Which part of a number can we skip?
+
+Can 12,800 be written as a sum of two squares? If so, which two numbers work? Keep both questions in mind as we change how we write the target.
+
+```text
+Pair  := [uvh] h u v
+Value := [uv] v (B 4) u
+
+Pair 50 0 Value ⇓ 50
+Pair 50 1 Value ⇓ 200
+Pair 50 4 Value ⇓ 12800
+Pair 200 3 Value ⇓ 12800
+```
+
+Pair holds two numbers. The first is our starting value. The second tells us how often to multiply by four. The expression `B 4` performs that multiplication. The last two lines read as the same number.
+
+The previous section showed that multiplying by four preserves the answer to the first question in both directions. To decide existence we can ignore the number of multiplications. To write down the two numbers, we need to double them the right number of times.
+
+```text
+Up       := [z] z Twice Miss
+Full     := [jp] p ([uv] v Up (j u))
+BaseOnly := [jp] p ([uv] j u)
+j := Search Gap
+
+BaseOnly j (Pair 50 4) (K (K yes)) no ⇓ yes
+Full     j (Pair 50 4) Read m          ⇓ (80, 80)
+```
+
+Here j looks for the closest pair. BaseOnly solves the starting problem. When it finds (5,5), `K (K yes)` drops both numbers and leaves yes. Full applies Twice four times, producing (10,10), (20,20), (40,40) and (80,80). Check the answer yourself. The sum 80² + 80² is exactly 12,800.
+
+[Change the exponent from 4 to 6](https://tertiozhang.github.io/algebra-in-sk/#numbers/factors) with Closest pair selected. The decision still costs 5,365 steps. Reading the pair goes from 7,964 steps to 15,344. Now try 3 as the starting value. Does a negative answer carry over too?
+
+**What if we only have a long string of successors?** Imagine reading `N (N (N □))` with the end hidden. Fill the hole with one and we get four, which has a solution. Fill it with four and we get seven, which has none. However many successors we uncover, we can still complete the string to a perfect square or to a number leaving remainder three on division by four.
+
+```text
+N u f z → B f (u f) z
+        → K S f (K f) (u f) z
+        → S (K f) (u f) z
+        → K f z (u f z)
+        → f (u f z)
+```
+
+Each layer takes these five steps before the hidden u can affect the answer. Writing 12,800 this way takes 12,799 successors on one, and the final one needs two more steps. Just deciding existence then takes at least 63,997 steps. The earlier program can do it in 5,365 because the original input retains the multiplication history. Recovering that history from the long string would cost extra.
+
+[Which questions require reaching the end?](../../research/square_guard.md) · [Check the reductions](../../research/square_guard.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.
