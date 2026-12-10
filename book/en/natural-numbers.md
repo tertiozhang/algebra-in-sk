@@ -2798,4 +2798,86 @@ Three layers of pairwise averages can average eight numbers. No power of 2 conta
 
 [Try midpoints and averages](https://tertiozhang.github.io/algebra-in-sk/#numbers/midpoints) · [Why a finite depth check suffices](../../research/midpoints.md#a-prime-factor-test-for-averages-of-other-sizes) · [Replay](../../research/midpoints.py)
 
+## What if we erase the divisors?
+
+First name the operations. Reuse `Unit`, `Allow`, `Right`, `Pad` and `At` from counting walks. `P` takes one step back and leaves zero at zero. `Sub a b` takes b steps back from a.
+
+```text
+Sub  := [ab] b P a
+Fore := [r] r (Allow 1) Unit
+Diff := [gabh] h (Sub (a K) (b K)) (g g (a Right) (b Right))
+Cut  := [jt] Diff Diff t (j Pad t)
+Gap  := [jtw] Sub (At j t) w
+Fix  := [jtc] c (Cut j) t
+```
+
+`Fore r` forecasts a sequence of counts. `At j t` reads entry j, starting at 0. `Gap` subtracts the observed count w from the forecast. `Cut` shifts the sequence j places to the right, fills the gap with zeros and subtracts this copy from the original entry by entry. `Fix` makes that correction c times. The arrow ↝ gives the number or list read by our usual tests.
+
+### Put 12 and 18 in two rows
+
+A positive integer that divides 12 evenly is a divisor of 12. Start at 1. At each step multiply by one prime, staying among the divisors of 12. Put numbers reached in the same number of steps in the same column, writing each number only once. Repeat for 18.
+
+```text
+12     1     2, 3     4, 6     12
+18     1     2, 3     6, 9     18
+       1       2        2       1
+```
+
+Erase the top two rows. The counts cannot tell us which number we started with. But there are two choices on the first step, so there are two distinct primes. Call them a and b.
+
+### The missing choice
+
+Imagine that a and b are available without limit. Two steps give three products, aa, ab and bb. We count ab and ba together. Only two products appeared. We must have ab because both primes occur. Exactly one of aa and bb is missing. **One prime can be used only once.**
+
+```text
+t := Fore 2
+At 2 t       ↝ 3
+Gap 2 t 2    ↝ 1
+u := Fix 2 t 1
+At 2 u       ↝ 2
+At 3 u       ↝ 2
+Gap 3 u 1    ↝ 1
+```
+
+Suppose a is the limited prime. Remove every choice containing aa. Taking two copies of a away from each removed choice leaves exactly the choices from two steps earlier. That is why `Cut 2` corrects every later column at once. After the correction we expect abb and bbb at step three. We see only one, so the other prime occurs exactly twice. We call these counts **multiplicities**. The last row cannot say which prime occurs twice.
+
+### Give the result to another operation
+
+Reuse `Nil`, `Cons` and `Fold` to build and read lists. `N` adds one and `B` acts as multiplication. `Push` puts a count at the front of the input. `Step` reads the next level and `Emit` writes the newly found multiplicity e exactly c times.
+
+```text
+Push    := [uwhz] h u (w h z)
+Emit    := [heutc] c (Cons e) (h u (Fix u t c))
+Step    := [whet] Emit h e (N e) t (Gap (N e) t w)
+Stop    := [et] Nil
+Recover := [rw] w Step Stop 1 (Fore r)
+Factor  := [het] B (N (B e h)) t
+Power   := [ht] Fold (Factor h) 1 t
+```
+
+Give the first count after 1 to `Recover` separately. The next levels have sizes 2 and 1. Append a zero because another step reaches nothing. `W` is a program that supplies those counts in order.
+
+```text
+W := Push 2 (Push 1 (Push 0 Nil))
+W Step Stop →* Step 2 (Step 1 (Step 0 Stop))
+
+Recover 2 W             ↝ (1, 2)
+Power 2 (Recover 2 W)   ↝ (2 × 1 + 1) × (2 × 2 + 1) = 15
+```
+
+Why does 15 count the divisors of the square? Squaring doubles both multiplicities. We can use the first prime 0, 1 or 2 times, giving three choices. The other can occur 0 through 4 times, giving five choices. Each pair gives a different divisor. We can answer this question without knowing the original number.
+
+### How long must we wait?
+
+Knowing the total number of steps can let us stop early. Above we have three steps and two primes. Each must occur at least once, leaving just one step to distribute. Even before seeing level 2 we know the multiplicities are 1 and 2. Here is a case that needs the middle level.
+
+```text
+144 = 2⁴ × 3²     1  2  3  3  3  2  1
+216 = 2³ × 3³     1  2  3  4  3  2  1
+```
+
+Both rows start with 1, 2, 3. Level 3 separates them. The first row is missing one way to use the same prime three times. In the second row either prime can occur three times. Given the total number of steps, the counts through the middle always determine all multiplicities.
+
+[Reveal the levels](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-levels) · [What if the counts are shuffled?](../../research/divisor_levels.md) · [Replay](../../research/divisor_levels.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

@@ -1663,6 +1663,53 @@
   };
   changeMidClock();
 
+  const dlRun = Symbolic.divisorLevelTools(SK_NUMBERS);
+  const dlCase = el("dlCase"), dlThrough = el("dlThrough");
+  const dlCases = Object.entries(SK_NUMBERS.divisorLevels.examples);
+  const dlName = i => String.fromCharCode(65+i);
+  function showLevels() {
+    const [n,levels] = dlCases[+dlCase.value], d = levels.length-1, j = +dlThrough.value;
+    const widths = levels.slice(0,j+1).map(a => a.length);
+    const {first,second,steps,square} = dlRun(d,widths);
+    el("dlLevels").replaceChildren();
+    levels.forEach((_,i) => {
+      const row = document.createElement("div"), bar = document.createElement("span");
+      const value = document.createElement("strong");
+      row.append("Level " + i,bar,value);
+      for (let k = 0; k < widths[i]; k++) bar.append(document.createElement("i"));
+      value.textContent = i <= j ? widths[i] : "?";
+      if (i > j) row.className = "dlHidden";
+      el("dlLevels").append(row);
+    });
+    const list = a => "(" + a.join(", ") + ")";
+    el("dlResult").textContent = second ?
+      "Still possible   " + list(first) + "  or  " + list(second) :
+      "Only one list   " + list(first) + "   ·   Divisors of the square   " + square;
+    const reasons = steps.map(({i,prediction,count}) =>
+      "Level " + i + " has " + widths[i] + " of " + prediction + " predicted choices. " +
+      (count === 0 ? "No prime" : count === 1 ? "One prime" : count + " primes") +
+      " with exponent " + (i-1) + ".");
+    el("dlWhy").textContent = ["The " + widths[1] + " exponents add up to " + d + "."].concat(
+      reasons, second ? "Reveal one more level." : "The visible counts already settle the question.").join(" ");
+    el("dlGroups").textContent = dlName(+dlCase.value) + " = " + n + "\n" +
+      levels.map((a,i) => "Level " + i + "   " + a.join(", ")).join("\n");
+    el("dlReveal").open = false;
+  }
+  function changeLevels() {
+    const stop = Math.floor((dlCases[+dlCase.value][1].length-1)/2);
+    const j = Math.min(+dlThrough.value || 1,stop);
+    dlThrough.replaceChildren();
+    for (let i = 1; i <= stop; i++) dlThrough.add(new Option(i,i));
+    dlThrough.value = String(j);
+    showLevels();
+  }
+  dlCases.forEach((_,i) => dlCase.add(new Option(dlName(i),i)));
+  dlCase.value = "2";
+  dlCase.onchange = changeLevels;
+  dlThrough.onchange = showLevels;
+  el("dlTerm").textContent = SK_NUMBERS.divisorLevels.terms.recover;
+  changeLevels();
+
   const partTools = Symbolic.partitionTools(SK_NUMBERS);
   const partTotal = el("partTotal"), partStart = el("partStart");
   const partText = p => p.length ? p.join(" + ") : "∅";

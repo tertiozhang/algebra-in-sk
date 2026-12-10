@@ -52,6 +52,12 @@
 #mdTable th:first-child{width:4em;font-size:.9em}
 #mdTable .mdHit{background:#daf4eb;color:#075640;font-weight:700}
 #mdAnswer,.mdFormula{font:1rem/1.6 var(--mono);white-space:pre-wrap;color:#4334b0}
+#dlLevels{display:grid;gap:4px;margin:12px 0 16px;font-variant-numeric:tabular-nums}
+#dlLevels div{display:grid;grid-template-columns:5em 1fr 1.5em;align-items:center;padding:6px 12px;border-radius:6px;background:#f1f0ff;color:#4334b0}
+#dlLevels span{display:flex;gap:4px}
+#dlLevels i{height:14px;width:12%;max-width:38px;background:#6355de;border-radius:3px}
+#dlLevels .dlHidden{background:#f5f6f9;color:#647087}
+#dlTerm{overflow-wrap:anywhere;max-height:14rem;overflow:auto;font-size:.86rem}
 #olTable{width:100%;table-layout:fixed;border-spacing:4px;text-align:center}
 #olTable th,#olTable td{padding:7px 0;border-radius:6px;background:#f2f4fa;border:0}
 #olTable th{color:#364664;background:#e6ebf4}

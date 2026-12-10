@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=middle1">
-  <script defer src="actions.js?v=middle1"></script>
-  <script defer src="symbols.js?v=middle1"></script>
-  <script defer src="numbers.js?v=middle1"></script>
-  <script defer src="atlas.js?v=middle1"></script>
+  <link rel="stylesheet" href="lesson.css?v=levels1">
+  <script defer src="actions.js?v=levels1"></script>
+  <script defer src="symbols.js?v=levels1"></script>
+  <script defer src="numbers.js?v=levels1"></script>
+  <script defer src="atlas.js?v=levels1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1186,6 +1186,33 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <p>Each layer divides the weights by n. A new prime cannot enter the denominator. The SK divisibility test checks whether m divides a power of n. Checking the exponent ⌊m/2⌋ suffices for m ≥ 2.</p>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/midpoints.md">When the formulas translate both ways and how short they can be ↗</a>
+        </section>
+        <section class="logicLab" id="divisor-levels" aria-label="Recover prime multiplicities">
+          <h2>What if we erase the divisors?</h2>
+          <p>Start at 1. Each step multiplies by one prime and stays among the divisors of the hidden number. Keep only the number of steps to the top and the size of each visible level. Can you tell how many times each prime occurs?</p>
+          <div class="logicInputs">
+            <label>Hidden number <select id="dlCase"></select></label>
+            <label>Show through level <select id="dlThrough"></select></label>
+          </div>
+          <div id="dlLevels" aria-label="Visible counts by level"></div>
+          <div aria-live="polite">
+            <p class="mdFormula" id="dlResult"></p>
+            <p id="dlWhy"></p>
+          </div>
+          <details id="dlReveal">
+            <summary>Reveal the divisors and check the answer</summary>
+            <p id="dlGroups" class="mdFormula"></p>
+            <p>Try A and B. They give identical counts at every level, so the counts cannot name the primes or tell which one is repeated. Try F and G to see why the middle level can matter.</p>
+          </details>
+          <details>
+            <summary>How does SK recover the exponents?</summary>
+            <p>Level 1 counts the distinct primes. First allow each prime to occur without limit. At level j, each missing choice reveals one prime capped at j − 1 copies. Correct the forecast before reading the next level.</p>
+            <p class="mdFormula">Gap j t w = w P (At j t)
+Fix j t c = c (Cut j) t</p>
+            <p>Recover runs on the visible counts. The page uses the known height to finish the list when only one possibility remains. Power then reads the list in SK to count the divisors of the square.</p>
+            <details><summary>Expanded SK term for Recover</summary><p class="mdFormula" id="dlTerm"></p></details>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/divisor_levels.md">Why half the levels suffice and when to stop earlier ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>

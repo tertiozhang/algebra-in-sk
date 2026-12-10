@@ -80,6 +80,7 @@ from permutation_roots import build as permutation_root_terms
 from subtraction_roots import build as subtraction_root_terms
 from one_law import build as one_law_terms
 from midpoints import build as midpoint_terms
+from divisor_levels import build as level_terms
 from first_mark import build as first_mark
 from stream_equality import build as streams
 from stream_integers import build as integers
@@ -311,6 +312,7 @@ if __name__ == "__main__":
     numbers["subtractionRoots"] = subtraction_root_terms()
     numbers["oneLaw"] = one_law_terms()
     numbers["midpoints"] = midpoint_terms()
+    numbers["divisorLevels"] = level_terms()
     js += "const SK_NUMBERS = " + json.dumps(numbers, indent=2) + ";\n"
     if args.write:
         OUT.write_text(js, encoding="utf-8")

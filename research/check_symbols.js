@@ -726,6 +726,46 @@ console.log("145 pairs of schedules and 6 triples in both forms");
   console.log(pairs,"clock pairs and four rational SK readings");
 }
 
+{
+  const infer = Symbolic.divisorLevelTools(SK_NUMBERS);
+  let tested = 0;
+  for (const [key,levels] of Object.entries(SK_NUMBERS.divisorLevels.examples)) {
+    const n = Number(key), d = levels.length-1;
+    let m = n, exps = [], divisors = 0;
+    for (let p = 2; p <= m; p++) {
+      let e = 0;
+      while (m%p === 0) {e++; m /= p;}
+      if (e) exps.push(e);
+    }
+    exps.sort((a,b) => a-b);
+    for (let i = 1; i <= n; i++) if (n*n%i === 0) divisors += i === n ? 1 : 2;
+    for (let j = 1; j <= Math.floor(d/2); j++) {
+      const prefix = levels.slice(0,j+1).map(row => row.length);
+      const {first,second,square} = infer(d,prefix);
+      if (second) {
+        assert.notEqual(String(first),String(second));
+        assert(j < Math.floor(d/2));
+        for (const p of [first,second]) {
+          let a = [1];
+          for (const e of p) {
+            const b = Array(a.length+e).fill(0);
+            a.forEach((v,i) => {for (let u = 0; u <= e; u++) b[i+u] += v;});
+            a = b;
+          }
+          assert.equal(a.length,d+1);
+          assert.equal(String(a.slice(0,j+1)),String(prefix));
+        }
+      } else {
+        assert.equal(String(first),String(exps));
+        assert.equal(square,divisors);
+      }
+      tested++;
+    }
+  }
+  assert.equal(tested,17);
+  console.log(tested,"divisor prefixes with SK recovery and square counts");
+}
+
 const pt = Symbolic.partitionTools(SK_NUMBERS);
 let partitionsChecked = 0;
 function doublePartitions(m) {

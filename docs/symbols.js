@@ -651,6 +651,42 @@ const Symbolic = (() => {
     };
   }
 
+  function divisorLevelTools(data) {
+    const {numeral} = numbers(data), {values,value} = partitionTools(data);
+    const {fore,gap,fix,recover,power,push} = Object.fromEntries(
+      Object.entries(data.divisorLevels.terms).map(([k,s]) => [k,parse(s)]));
+    const {nil,cons} = data.partitions;
+    const at = parse(data.forward.at);
+    // Only the visible prefix and the total height enter this computation.
+    return (d,widths) => {
+      const j = widths.length-1, r = numeral(widths[1]);
+      const tail = widths.slice(2).reduceRight((w,u) => apply(push,numeral(u),w),parse(nil));
+      const known = values(apply(recover,r,tail));
+      let t = [fore,r], steps = [];
+      for (let i = 2; i <= j; i++) {
+        const pos = numeral(i), prediction = value(apply(at,pos,t));
+        const count = value(apply(gap,pos,t,numeral(widths[i])));
+        if (prediction-widths[i] !== count || known.filter(e => e === i-1).length !== count)
+          throw Error("The two SK readings disagree");
+        steps.push({i,prediction,count});
+        t = apply(fix,pos,t,numeral(count));
+      }
+      const k = widths[1]-known.length;
+      const slack = d-known.reduce((a,b) => a+b,0)-j*k;
+      if (slack < 0 || k < 0 || (!k && slack)) throw Error("Invalid divisor levels");
+      const first = known.concat(Array(k).fill(j));
+      if (k) first[first.length-1] += slack;
+      if (k > 1 && slack > 1) {
+        const second = first.slice();
+        second[second.length-2]++;
+        second[second.length-1]--;
+        return {steps,first,second};
+      }
+      const list = first.reduceRight((w,e) => apply(parse(cons),numeral(e),w),parse(nil));
+      return {steps,first,square:value(apply(power,numeral(2),list))};
+    };
+  }
+
   function midpointTools(data) {
     const {observe,read} = partitionTools(data), {numeral} = numbers(data);
     const {clocks,ref,avg,reader,zero,one,repeat} = data.midpoints;
@@ -1217,5 +1253,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();
