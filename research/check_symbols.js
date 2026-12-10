@@ -572,6 +572,27 @@ console.log("145 pairs of schedules and 6 triples in both forms");
   console.log("9 prime classifications and 4 SK divisibility witnesses");
 }
 
+{
+  const multiply = Symbolic.signedTools(SK_NUMBERS);
+  for (const [p,q,raw,trimmed] of [
+    [[1,0,1,0],[0,1,1,0],[2,1,1,1],[1,0,0,0]],
+    [[1,0,2,0],[0,1,1,0],[4,1,1,2],[3,0,0,1]],
+    [[3,0,1,0],[3,0,0,1],[9,2,3,3],[7,0,0,0]],
+    [[3,0,2,0],[3,0,0,2],[9,8,6,6],[1,0,0,0]],
+    [[3,0,1,0],[1,0,2,0],[7,0,7,0],[7,0,7,0]]
+  ]) {
+    for (const extra of [0,1]) {
+      const [a,b,c,d] = p, [e,f,g,h] = q;
+      const result = multiply([a+extra,b+extra,c,d],q);
+      const expected = raw.map((n,i) => n + extra*(i < 2 ? e+f : g+h));
+      assert.deepEqual(Array.from(result.left), expected);
+      assert.deepEqual(Array.from(result.right), expected);
+      assert.deepEqual(Array.from(result.trimmed), trimmed);
+    }
+  }
+  console.log("5 signed products in two representations and two construction orders");
+}
+
 const pt = Symbolic.partitionTools(SK_NUMBERS);
 let partitionsChecked = 0;
 function doublePartitions(m) {

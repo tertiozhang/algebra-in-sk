@@ -2176,4 +2176,86 @@ The first line shows that 1 + √2 divides the square. To divide the original nu
 
 [Try another prime](https://tertiozhang.github.io/algebra-in-sk/#numbers/quadratic-primes) · [Proof of the complete classification](../../research/quadratic_primes.md) · [Reproduction](../../research/quadratic_primes.py)
 
+## What changes when we allow subtraction?
+
+Keep two natural counts. The first records what you received and the second what you spent. Reuse `A` for natural addition, `B` for multiplication and `P` for stepping back once, with `P 0` still zero.
+
+```text
+Pair := [abh] h a b
+Neg  := [p] p ([ab] Pair b a)
+Trim := [p] p ([ab] Pair (b P a) (a P b))
+Add  := [pq] p ([ab] q ([cd] Pair (A a c) (A b d)))
+```
+
+`Pair 3 1` stands for 3 − 1, or 2. Exchange the counts to get 1 − 3, written −2. `Trim` steps each count back as many times as the other count says. The letter h lets us see the two positions. The arrow ⇒ shows the counts we read out.
+
+```text
+Neg (Pair 3 1) h   →* h 1 3
+Trim (Pair 1 3) h  →* h (3 P 1) (1 P 3)
+Trim (Pair 1 3)    ⇒ Pair 0 2
+Add (Pair 3 1) (Pair 1 3) ⇒ Pair 4 4
+Trim (Pair 4 4)    ⇒ Pair 0 0
+```
+
+So `Pair 4 4` and `Pair 0 0` both represent zero. Adding the same amount to both counts leaves the difference unchanged. Treat all pairs with the same difference as one number and we have the **integers**.
+
+### Give a multiplication to another multiplication
+
+```text
+Mix   := [wampq] p ([xy] q ([uv]
+           Pair (a (m x u) (w (m y v))) (a (m x v) (m y u))))
+ZMul  := Mix I A B
+Twice := [p] Add p p
+First := Mix Twice Add ZMul
+Other := Mix I Add Act
+```
+
+`Mix` asks for three things. The term `a` adds, `m` multiplies and `w` handles the contribution from multiplying the two second entries. First build integer multiplication `ZMul`. Two negatives make a positive, so `I` passes that contribution unchanged to the positive side.
+
+```text
+ZMul (Pair 3 1) (Pair 1 3)
+  ⇒ Pair (3 × 1 + 1 × 3) (3 × 3 + 1 × 1)
+  ⇒ Pair 6 10
+Trim (Pair 6 10) ⇒ Pair 0 4
+```
+
+This says 2 × (−2) = −4. Now give `ZMul` back to `Mix` to multiply integer coefficients. The second coefficient counts copies of √2. Two factors of √2 give 2, so use `Twice` this time. This builds `First`.
+
+We could also start with `Act` from the previous section to multiply numbers containing √2, then take a difference of two whole numbers of that kind. This builds `Other`. To switch layouts, `Flip` exchanges the middle two counts.
+
+```text
+R     := [abcd] Pair (Pair a b) (Pair c d)
+Flip  := [p] p ([ab] a ([cd] b ([ef] R c e d f)))
+Clean := [p] p ([ab] Pair (Trim a) (Trim b))
+X     := R 3 0 1 0
+Y     := R 3 0 0 1
+
+First X Y                        ⇒ R 9 2 3 3
+Flip (Other (Flip X) (Flip Y))   ⇒ R 9 2 3 3
+Clean (First X Y)                ⇒ R 7 0 0 0
+```
+
+In the first layout `R a b c d` means (a−b) + (c−d)√2. So X is 3 + √2 and Y is 3 − √2. Both routes give (9−2) + (3−3)√2. **Seven can now split.**
+
+Which counts can cancel? In the second layout 1 + √2 becomes `R 1 1 0 0`. The first two counts refer to different things, ones and copies of √2. Applying `Clean` here would wrongly give zero. Use `Flip` to switch back before applying `Clean`.
+
+### Where did the extra factor go?
+
+```text
+U := R 1 0 1 0
+V := R 0 1 1 0
+
+First U V                     ⇒ R 2 1 1 1
+Clean (First U V)             ⇒ R 1 0 0 0
+Clean (First (R 1 0 2 0) V)   ⇒ R 3 0 0 1
+
+(1 + √2)(√2 − 1)  = 1
+(1 + 2√2)(√2 − 1) = 3 − √2
+(3 + √2)(3 − √2)  = 7
+```
+
+Multiplying by U and then by V gets us back to the start. We call V the **multiplicative inverse** of U. Multiply both sides of the earlier equation 7(1 + √2) = (3 + √2)(1 + 2√2) by V. The left side becomes 7 and the right side becomes (3 + √2)(3 − √2). Allowing negative coefficients connects the two earlier factorizations.
+
+[Add a cancelling pair](https://tertiozhang.github.io/algebra-in-sk/#numbers/signed) · [Why the routes always agree](../../research/signed_quadratics.md) · [Replay the calculations](../../research/signed_quadratics.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

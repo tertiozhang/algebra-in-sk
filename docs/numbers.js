@@ -1295,6 +1295,39 @@
   qpSelect.onchange = showPrimeChange;
   showPrimeChange();
 
+  const signedProduct = Symbolic.signedTools(SK_NUMBERS);
+  const sqCases = [
+    [[1,0,1,0],[0,1,1,0],"A number with a multiplicative inverse is called a unit. Multiplying by √2 − 1 undoes multiplication by 1 + √2."],
+    [[1,0,2,0],[0,1,1,0],"Dividing by 1 + √2 means multiplying by its inverse. This exposes the missing factor of 7."],
+    [[3,0,1,0],[3,0,0,1],"The two √2 contributions cancel. Both factors are prime when coefficients can be negative."],
+    [[3,0,2,0],[3,0,0,2],"The interval step multiplies by 3 + 2√2. Its inverse needs the negative coefficient −2."],
+    [[3,0,1,0],[1,0,2,0],"This is 7 × (1 + √2). The second factor is now a unit. Choose the division example to remove it."]
+  ];
+  const sqRaw = ([a,b,c,d]) => "(" + a + " − " + b + ") + (" + c + " − " + d + ")√2";
+  function sqName([a,b,c,d]) {
+    const x = a-b, y = c-d;
+    if (!y) return String(x);
+    const root = (Math.abs(y) === 1 ? "" : Math.abs(y)) + "√2";
+    if (!x) return (y < 0 ? "−" : "") + root;
+    if (x < 0 && y > 0) return root + " − " + (-x);
+    return x + (y < 0 ? " − " : " + ") + root;
+  }
+  function showSigned() {
+    const [p,q,note] = sqCases[el("sqCase").value];
+    const extra = Number(el("sqExtra").checked);
+    const x = [p[0]+extra,p[1]+extra,p[2],p[3]];
+    const {left,right,trimmed} = signedProduct(x,q);
+    el("sqInput").textContent = "[" + sqRaw(x) + "] × (" + sqName(q) + ")";
+    el("sqFirst").textContent = sqRaw(left);
+    el("sqOther").textContent = sqRaw(right);
+    el("sqValue").textContent = "(" + sqName(p) + ") × (" + sqName(q) + ") = " + sqName(trimmed);
+    el("sqMeaning").textContent = note;
+  }
+  el("sqMix").textContent = SK_NUMBERS.signed.mix;
+  el("sqFlip").textContent = SK_NUMBERS.signed.flip;
+  el("sqCase").onchange = el("sqExtra").onchange = showSigned;
+  showSigned();
+
   const partTools = Symbolic.partitionTools(SK_NUMBERS);
   const partTotal = el("partTotal"), partStart = el("partStart");
   const partText = p => p.length ? p.join(" + ") : "∅";

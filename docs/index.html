@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=qprime1">
-  <script defer src="actions.js?v=qprime1"></script>
-  <script defer src="symbols.js?v=qprime1"></script>
-  <script defer src="numbers.js?v=qprime1"></script>
-  <script defer src="atlas.js?v=qprime1"></script>
+  <link rel="stylesheet" href="lesson.css?v=signed1">
+  <script defer src="actions.js?v=signed1"></script>
+  <script defer src="symbols.js?v=signed1"></script>
+  <script defer src="numbers.js?v=signed1"></script>
+  <script defer src="atlas.js?v=signed1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -946,6 +946,37 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <p>The proof gives such a square for every pair of positive coefficients. The full list of primes consists of √2 and the natural primes with remainder 3 or 5 modulo 8.</p>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/quadratic_primes.md">How to classify all primes in this number system ↗</a>
+        </section>
+        <section class="logicLab" id="signed" aria-label="Signed coefficients">
+          <h2>What changes when we allow subtraction?</h2>
+          <p>Now 3 − √2 is available, so 7 can split. We can give each coefficient a sign first, or build two numbers with √2 and subtract them. Try both routes on the same product.</p>
+          <div class="logicInputs">
+            <label>Product <select id="sqCase">
+              <option value="0">Undo 1 + √2</option>
+              <option value="1">Divide 1 + 2√2 by 1 + √2</option>
+              <option value="2" selected>Factor 7</option>
+              <option value="3">Undo the interval step</option>
+              <option value="4">Revisit the original product</option>
+            </select></label>
+            <label><input type="checkbox" id="sqExtra"> Add a cancelling pair to the first factor</label>
+          </div>
+          <div aria-live="polite">
+            <p id="sqInput"></p>
+            <div id="sqRoutes">
+              <div><strong>Signs first</strong><span id="sqFirst"></span></div>
+              <div><strong>√2 first, reordered</strong><span id="sqOther"></span></div>
+              <div><strong>After cancellation</strong><span id="sqValue"></span></div>
+            </div>
+            <p id="sqMeaning"></p>
+          </div>
+          <details>
+            <summary>Why do all four counts agree?</summary>
+            <p>Each product of two contributions gets its sign from their signs. Two √2 factors double the count and leave no √2. Either decision can be made first. Flip puts the counts in the same order before we compare them.</p>
+            <p>Only cancel like terms. In 1 + √2 the two counts of 1 belong to different quantities. Cancelling them would give zero.</p>
+            <strong>Mix</strong><div id="sqMix" class="skline"></div>
+            <strong>Flip</strong><div id="sqFlip" class="skline"></div>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/signed_quadratics.md">Why the two factorizations agree up to a unit ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>

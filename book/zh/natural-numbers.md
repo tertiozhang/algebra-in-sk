@@ -2176,4 +2176,86 @@ Factors 7 (Seek 7) Act   ⇒ Pair 7 7
 
 [换一个素数试试](https://tertiozhang.github.io/algebra-in-sk/#numbers/quadratic-primes) · [为什么这就是全部素元](../../研究日志.md#L4962) · [复核程序](../../research/quadratic_primes.py)
 
+## 允许相减后会发生什么
+
+先把两份自然数放在一起。第一份记录得到多少，第二份记录用掉多少。沿用前面的自然数加法 `A`、乘法 `B` 和退一步的 `P`，其中 `P 0` 仍为 0。
+
+```text
+Pair := [abh] h a b
+Neg  := [p] p ([ab] Pair b a)
+Trim := [p] p ([ab] Pair (b P a) (a P b))
+Add  := [pq] p ([ab] q ([cd] Pair (A a c) (A b d)))
+```
+
+`Pair 3 1` 表示 3 − 1，也就是 2。把两份交换，就得到 1 − 3，记作 −2。`Trim` 让两边各退去对方的份数。下面的 h 让我们直接看到两个位置，⇒ 表示把数读出来。
+
+```text
+Neg (Pair 3 1) h   →* h 1 3
+Trim (Pair 1 3) h  →* h (3 P 1) (1 P 3)
+Trim (Pair 1 3)    ⇒ Pair 0 2
+Add (Pair 3 1) (Pair 1 3) ⇒ Pair 4 4
+Trim (Pair 4 4)    ⇒ Pair 0 0
+```
+
+所以 `Pair 4 4` 和 `Pair 0 0` 都表示零。两份同时增加一样多，差就不变。这样把表示同一个差的数对看成一个数，就得到了**整数**。
+
+### 把乘法交给乘法
+
+```text
+Mix   := [wampq] p ([xy] q ([uv]
+           Pair (a (m x u) (w (m y v))) (a (m x v) (m y u))))
+ZMul  := Mix I A B
+Twice := [p] Add p p
+First := Mix Twice Add ZMul
+Other := Mix I Add Act
+```
+
+`Mix` 要我们交给它三件东西。`a` 负责加，`m` 负责乘，`w` 处理第二个位置乘第二个位置得到的那一份。先用它制作整数乘法 `ZMul`。两个负号相乘得正，这一份原样计入正数，所以用 `I`。
+
+```text
+ZMul (Pair 3 1) (Pair 1 3)
+  ⇒ Pair (3 × 1 + 1 × 3) (3 × 3 + 1 × 1)
+  ⇒ Pair 6 10
+Trim (Pair 6 10) ⇒ Pair 0 4
+```
+
+这就是 2 × (−2) = −4。现在把做好的 `ZMul` 交回 `Mix`，让它乘两个整数系数。第二个系数跟着 √2，两份 √2 相乘得 2，所以这次用 `Twice`。这给出了 `First`。
+
+也可以先用上节的 `Act` 乘两个带 √2 的数，再把整个数分成正负两份。这给出了 `Other`。两种写法只需交换中间两个位置，`Flip` 就做这件事。
+
+```text
+R     := [abcd] Pair (Pair a b) (Pair c d)
+Flip  := [p] p ([ab] a ([cd] b ([ef] R c e d f)))
+Clean := [p] p ([ab] Pair (Trim a) (Trim b))
+X     := R 3 0 1 0
+Y     := R 3 0 0 1
+
+First X Y                        ⇒ R 9 2 3 3
+Flip (Other (Flip X) (Flip Y))   ⇒ R 9 2 3 3
+Clean (First X Y)                ⇒ R 7 0 0 0
+```
+
+按第一种写法，`R a b c d` 表示 (a−b) + (c−d)√2。所以 X 是 3 + √2，Y 是 3 − √2。两条路都给出 (9−2) + (3−3)√2。**原来不能拆开的 7，现在能拆开了。**
+
+抵消前要先认清哪两份可以相减。例如 1 + √2 换到第二种写法是 `R 1 1 0 0`。前两个 1 各自数的是 1 和 √2，直接用 `Clean` 会误得零。先用 `Flip` 换回来，才能用 `Clean`。
+
+### 上节多出来的因子去了哪里
+
+```text
+U := R 1 0 1 0
+V := R 0 1 1 0
+
+First U V                     ⇒ R 2 1 1 1
+Clean (First U V)             ⇒ R 1 0 0 0
+Clean (First (R 1 0 2 0) V)   ⇒ R 3 0 0 1
+
+(1 + √2)(√2 − 1)  = 1
+(1 + 2√2)(√2 − 1) = 3 − √2
+(3 + √2)(3 − √2)  = 7
+```
+
+乘以 U，再乘以 V，结果回到原处。我们称 V 是 U 的**乘法逆元**。上节等式 7(1 + √2) = (3 + √2)(1 + 2√2) 两边同乘 V，左边就剩 7，右边变成 (3 + √2)(3 − √2)。允许负系数后，原先两种不同的分解就这样联系起来了。
+
+[试试再加一对能抵消的数](https://tertiozhang.github.io/algebra-in-sk/#numbers/signed) · [为什么两条路总会相遇](../../研究日志.md#L5070) · [复核程序](../../research/signed_quadratics.py)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。

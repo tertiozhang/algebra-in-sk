@@ -564,6 +564,36 @@ const Symbolic = (() => {
     return {twice, combine, classify};
   }
 
+  function signedTools(data) {
+    const {I, A, B, numeral} = numbers(data), {observe, read} = partitionTools(data);
+    const {mix, double, flip, clean} = Object.fromEntries(
+      Object.entries(data.signed).map(([k,s]) => [k,parse(s)]));
+    const add = parse(data.quadratic.add), act = parse(data.quadratic.act);
+    const first = apply(mix, double, add, apply(mix, I, A, B));
+    const other = apply(mix, I, add, act);
+    const pair = parse(data.rationals.pair);
+    const handler = apply(parse(data.rootTwo.both), "out", "pair", "f", "x");
+    const two = (a,b) => apply(pair, numeral(a), numeral(b));
+    const encode = ([a,b,c,d]) => apply(pair, two(a,b), two(c,d));
+    function unpack([[name,a],b]) {
+      if (name !== "pair") throw Error("Expected two counts");
+      return [read(a),read(b)];
+    }
+    function counts(t) {
+      const [[tag,x],y] = observe([t,handler]);
+      if (tag !== "out") throw Error("Expected two differences");
+      return [...unpack(x), ...unpack(y)];
+    }
+    return (p,q) => {
+      const x = encode(p), y = encode(q);
+      const product = apply(first,x,y);
+      const left = counts(product);
+      const right = counts([flip,apply(other,[flip,x],[flip,y])]);
+      if (String(left) !== String(right)) throw Error("Raw counts disagree");
+      return {left, right, trimmed:counts([clean,product])};
+    };
+  }
+
   function forward(data, weights, n) {
     const {numeral} = numbers(data);
     const {unit, allow, at} = data.forward;
@@ -928,5 +958,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();
