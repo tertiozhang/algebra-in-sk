@@ -146,6 +146,8 @@
 
 [直接求 Wythoff 配对和识别移位的最少检查点](research/wythoff.py) 对照前 50000 对，重放 289 次 SK 观察。按未来的强制取值搜索合法前缀，另查 4096 种改动组合。[中文证明](研究日志.md#L7882) · [英文证明](research/wythoff.md) · [交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers/wythoff)
 
+[整值多项式和循环灯号](research/difference_clocks.py) 用整圈差分核对 2760 个图样与模数组合，按目标最低次数直接构造 273 例。两个规约器检查 160 次 SK 观察，含模 6 的非零循环。[中文证明](研究日志.md#L7949) · [英文证明](research/difference_clocks.md) · [交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers/differences)
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。

@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=wythoff1">
-  <script defer src="actions.js?v=wythoff1"></script>
-  <script defer src="symbols.js?v=wythoff1"></script>
-  <script defer src="numbers.js?v=wythoff1"></script>
-  <script defer src="atlas.js?v=wythoff1"></script>
+  <link rel="stylesheet" href="lesson.css?v=diffclock1">
+  <script defer src="actions.js?v=diffclock1"></script>
+  <script defer src="symbols.js?v=diffclock1"></script>
+  <script defer src="numbers.js?v=diffclock1"></script>
+  <script defer src="atlas.js?v=diffclock1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1013,6 +1013,30 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <p>Each label z names input U(U(z)) + 1. The change is compatible with the equation exactly when no two selected labels are z and U(z). The two valid policies give alternative functions. Neither is the original shift.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/wythoff.md">Proof of the pairing and minimal tests ↗</a>
             <details><summary>Expanded SK terms</summary><div class="skline" id="wyCode"></div></details>
+          </details>
+        </section>
+        <section class="logicLab" id="differences" aria-label="Polynomial clocks">
+          <h2>Can addition replay a blinking light?</h2>
+          <p class="guide">A 1 turns the light on. A 0 turns it off. Pick a repeating pattern and a modulus. An SK operator subtracts neighbors around the loop. When a whole row reaches zero, the first entries of the earlier rows give a polynomial that plays the pattern forever.</p>
+          <div class="logicInputs">
+            <label>Light pattern <select id="dfPattern">
+              <option>00001111</option><option>00011011</option><option>00010111</option><option>00000001</option>
+              <option>0011</option><option>01</option><option>000000111</option><option>000001011</option><option>000000001</option>
+            </select></label>
+            <label>Modulus <select id="dfMod"></select></label>
+          </div>
+          <div id="dfResult" aria-live="polite"></div>
+          <div id="dfPlayback">
+            <div id="dfLights" aria-label="One lap of the reconstructed pattern"></div>
+            <div class="logicInputs"><button type="button" id="dfNext">Add neighbors</button><span id="dfPhase"></span></div>
+            <p id="dfState"></p>
+          </div>
+          <details>
+            <summary>See the difference rows</summary>
+            <p>Subtract the current entry from the next, wrapping at the end. Keep each remainder. If a zero row appears, read the bold column above it.</p>
+            <div id="dfRows"></div>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/difference_clocks.md">How the pattern sets the degree ↗</a>
+            <details><summary>Expanded SK terms</summary><div class="skline" id="dfCode"></div></details>
           </details>
         </section>
         <section class="logicLab" id="clocks" aria-label="Intersecting clocks">

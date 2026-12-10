@@ -765,6 +765,30 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
   }
   console.log("102 Wythoff rows, both mate directions and 36 shift tests");
 }
+{
+  const run = Symbolic.differenceTools(SK_NUMBERS);
+  let cases = 0;
+  for (const [word,p,d] of [["01",2,1],["0011",2,2],["00001111",2,4],["00011011",2,5],
+          ["00010111",2,6],["00000001",2,7],["000000111",3,6],["000001011",3,7],["000000001",3,8]]) {
+    for (const m of [p,p*p]) {
+      const {rows,c,outputs,states} = run(word,m);
+      assert.equal(c.length-1,d+(m===p ? 0 : word.length-word.length/p));
+      assert.equal(outputs.join(""),word);
+      for (let i=1;i<rows.length;i++) {
+        const prev = rows[i-1];
+        assert.equal(String(rows[i]),String(prev.map((x,j)=>(m+prev[(j+1)%prev.length]-x)%m)));
+      }
+      for (const [i,v] of states.entries()) {
+        assert.equal(String(states[(i+1)%states.length]),String(v.map((x,j)=>(x+(v[j+1]||0))%m)));
+      }
+      cases++;
+    }
+  }
+  const bad = run("01",6);
+  assert.equal(bad.repeat,2);
+  assert.equal(String(bad.rows.at(-1)),"4,2");
+  console.log(cases,"SK difference clocks and a nonzero cycle modulo 6");
+}
 const meetClocks = Symbolic.clockTools(SK_NUMBERS);
 const smallClocks = [null];
 for (let m = 1; m <= 4; m++) for (let a = 0; a < m; a++) smallClocks.push([a, m]);

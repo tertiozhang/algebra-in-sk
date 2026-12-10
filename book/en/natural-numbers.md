@@ -4932,4 +4932,85 @@ Suppose the candidate is already known to increase strictly and satisfy the equa
 
 [Change one output](https://tertiozhang.github.io/algebra-in-sk/#numbers/wythoff) · [Replay the calculations](../../research/wythoff.py)
 
+## How can a row of additions make a light blink?
+
+Four people shake hands once with each other. Each person counts three handshakes, so the total of 12 counts every handshake twice. That gives 6. For n people the formula is `n(n−1)/2`. Can we do the whole calculation without division?
+
+Here are the SK abbreviations. `A` adds, `Cons` puts an entry at the front of a list and `Nil` is empty. `First z` takes the first entry, using z when the list is empty.
+
+```text
+First := [zl] l K z
+Cell  := [ozgxt] Cons (o x (First z t)) (g t)
+Walk  := [gozl] l (Cell o z (g g o z)) Nil
+Sweep := Walk Walk
+Tick  := Sweep A 0
+At    := [ln] First 0 (n Tick l)
+```
+
+`Sweep o z` applies o to each entry and its right neighbor. The last entry borrows z as its neighbor. Everyone reads the **old row**. `Cell` handles one entry and `Walk Walk` passes the job down the list. `Tick` chooses addition with zero at the far end. `At` uses the natural number n to repeat that action, then reads the first entry.
+
+```text
+Tick [0,0,1] ↝ [0,1,1]
+Tick [0,1,1] ↝ [1,2,1]
+Tick [1,2,1] ↝ [3,3,1]
+Tick [3,3,1] ↝ [6,4,1]
+At [0,0,1] 4 ↝ 6
+```
+
+The first entries are 0, 0, 1, 3 and 6. The second entry tells us how many handshakes the next person will add. That count goes up by one each time, so the third entry holds a steady 1. These additions give exactly the answer we got by dividing by two.
+
+### Recovering the starting row
+
+Write down the handshake counts. Subtract each from the next to get 0, 1, 2, 3. Repeat to get 1, 1, 1. The first entries of the three rows give the starting list `[0,0,1]`. Subtracting neighbors like this is called **taking differences**. The handshake formula has degree two. After three rounds of differences, only zeros remain.
+
+Why can we check just the first few values? A polynomial of degree at most d reaches zero after d + 1 rounds of differences. The first d + 1 values give the first entry at every level. If those values are integers, addition keeps all future values integral. For negative differences, use [two counts for a signed number](#how-many-ways-can-we-fill-the-boxes). Without a degree bound the first few values cannot determine the future.
+
+### Designing a light in reverse
+
+Ask for two steps off and two steps on, repeating forever. Write 0 for off and 1 for on. `Rem x m` gives the remainder on dividing x by m, `P m` is the predecessor of positive m and `B` acts here as multiplication.
+
+```text
+Sum   := [mxy] Rem (A x y) m
+Sub   := [mxy] Rem (A y (B (P m) x)) m
+Clock := [m] Sweep (Sum m) 0
+Ring  := [ml] Sweep (Sub m) (First 0 l) l
+Emit  := [mgw] Cons (First 0 w) (g (Ring m w))
+Take  := [mrw] r (Emit m) (K Nil) w
+```
+
+`Sub m x y` adds m−1 copies of x to y and takes the remainder. This has the same effect as subtracting x from y modulo m. `Ring` makes the last entry a neighbor of the first because the pattern repeats. `Take` collects the first entries of a specified number of rows.
+
+```text
+Ring 2 [0,0,1,1] ↝ [0,1,0,1]
+Ring 2 [0,1,0,1] ↝ [1,1,1,1]
+Ring 2 [1,1,1,1] ↝ [0,0,0,0]
+Take 2 3 [0,0,1,1] ↝ [0,0,1]
+```
+
+Numbering from zero, row 2 is the last nonzero row. So we need at least degree two. Read the first entries of the first three rows. They give the starting list for handshakes again! Let `Clock` add like `Tick`, keeping only remainders modulo 2 at each step.
+
+```text
+Clock 2 [0,0,1] ↝ [0,1,1]
+Clock 2 [0,1,1] ↝ [1,0,1]
+Clock 2 [1,0,1] ↝ [1,1,1]
+Clock 2 [1,1,1] ↝ [0,0,1]
+```
+
+The first entry goes through 0, 0, 1, 1 and the entire row returns to its starting point. **The parity of the handshake count gives two steps off and two on.** The three entries store the current value, its next increase and the change in that increase.
+
+Now alternate off and on. Modulo 4, the list `[0,1,2]` gives the remainders of the squares, which alternate as required. What happens modulo 6?
+
+```text
+Take 4 3 [0,1] ↝ [0,1,2]
+Ring 6 [0,1] ↝ [1,5]
+Ring 6 [1,5] ↝ [4,2]
+Ring 6 [4,2] ↝ [4,2]
+```
+
+The row `[4,2]` can never reach zero. Every polynomial of finite degree must eventually have zero differences. This rules out all polynomials taking integer values on the natural numbers for this particular task. An ordinary SK toggle can still blink the light.
+
+**Try it.** In the [interactive example](https://tertiozhang.github.io/algebra-in-sk/#numbers/differences), choose modulus 2. Both `00001111` and `00010111` light up four times in eight steps. Their least degrees are 4 and 6. Place the first four positions above the last four. The first pattern has one light in every column. The second has 0, 1, 1 and 2. The total alone misses this distinction.
+
+[Why the arrangement determines the degree](../../research/difference_clocks.md) · [Replay the calculations](../../research/difference_clocks.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

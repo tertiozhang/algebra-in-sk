@@ -317,6 +317,19 @@
 .wySecond{background:#e2f5ed;color:#165c4a}
 #wyResult{padding:14px;background:#eff0fe;border-radius:10px;color:#392d86;margin:10px 0}
 #wyResult.wyRejected{background:#fff1e6;color:#8b3b10}
+#dfResult{margin:14px 0 10px;padding:14px;background:#eff0fe;border-radius:10px;color:#392d86}
+#dfResult p{margin:6px 0 0}
+#dfResult.dfRejected{background:#fff1e6;color:#8b3b10}
+#dfLights{display:flex;gap:7px;margin:16px 4px}
+#dfLights span{width:clamp(19px,6vw,38px);height:34px;display:grid;place-items:center;font-weight:700;background:#eef0f6;color:#4e5870;border-radius:8px}
+#dfLights .dfOn{background:#c7f3e6;color:#095446}
+#dfLights .dfNow{outline:2px solid #5147cd;outline-offset:2px}
+#dfState,#dfRows{font-family:ui-monospace,monospace;overflow-wrap:anywhere}
+#dfRows{line-height:1.65;margin:12px 0;font-variant-numeric:tabular-nums}
+#dfRows strong{background:#efedff;color:#4735b0;padding:2px 5px}
+#dfPlayback[hidden]{display:none}
+#dfNext{border-radius:8px;background:#5147cd;color:white;padding:8px 13px;font-weight:600;cursor:pointer}
+#dfNext:hover{background:#3f35ae}
 #wyResult p{margin:5px 0 0}
 @media(max-width:480px){#frPair strong,#frPair span{font-size:.79rem}.frBoard{gap:1px}}
 @media(max-width:460px){#hkPair strong,#hkPair span{font-size:.8rem}.hkBoard{gap:1px}}

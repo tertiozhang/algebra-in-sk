@@ -1550,6 +1550,63 @@
     rdObserver.observe(el("repetends"));
   } else rdShow();
 
+  const dfRun = Symbolic.differenceTools(SK_NUMBERS);
+  const dfPattern = el("dfPattern"), dfMod = el("dfMod");
+  let dfData, dfStep = 0;
+  el("dfCode").textContent = Object.entries(SK_NUMBERS.differenceClocks).map(([k,s]) =>
+    k[0].toUpperCase()+k.slice(1)+" = "+s).join("\n\n");
+  function dfPaint() {
+    const {states,outputs} = dfData, state = states[dfStep];
+    el("dfLights").replaceChildren(...outputs.map((x,i)=>{
+      const v = document.createElement("span");
+      v.textContent = x;
+      v.classList.toggle("dfOn",!!x);
+      v.classList.toggle("dfNow",i===dfStep);
+      return v;
+    }));
+    el("dfPhase").textContent = "Step "+dfStep+" of "+outputs.length+" · Light "+(state[0] ? "on" : "off");
+    el("dfState").textContent = "State ["+state.join(", ")+"]";
+  }
+  function dfShow() {
+    const word = dfPattern.value, m = +dfMod.value;
+    dfData = dfRun(word,m);
+    dfStep = 0;
+    const {rows,c,repeat} = dfData;
+    const box = el("dfResult"), title = document.createElement("strong"), body = document.createElement("p");
+    box.classList.toggle("dfRejected",!c);
+    el("dfPlayback").hidden = !c;
+    if (c) {
+      title.textContent = "Least polynomial degree "+(c.length-1)+" · Modulo "+m;
+      body.textContent = "Start with ["+c.join(", ")+"]. Add each entry to its right neighbor, using 0 beyond the end. Keep remainders modulo "+m+". The first entry controls the light.";
+      dfPaint();
+    } else {
+      title.textContent = "No integer-valued polynomial for this signal";
+      body.textContent = "Row "+repeat+" repeats without ever reaching zero. This rules out every finite polynomial degree. A general SK clock can still play this pattern.";
+    }
+    box.replaceChildren(title,body);
+    el("dfRows").replaceChildren(...rows.map((row,i)=>{
+      const line = document.createElement("div"), first = document.createElement("strong");
+      first.textContent = row[0];
+      line.append(String(i).padStart(2," ")+"  ·  ",first," "+row.slice(1).join(" "));
+      return line;
+    }));
+  }
+  function dfChoose() {
+    const word = dfPattern.value;
+    const mods = word==="01" ? [2,4,6] : word.length===9 ? [3,9] : [2,4];
+    const m = mods.includes(+dfMod.value) ? +dfMod.value : mods[0];
+    dfMod.replaceChildren(...mods.map(v=>new Option(String(v),v)));
+    dfMod.value = String(m);
+    dfShow();
+  }
+  el("dfNext").onclick = () => {
+    dfStep = (dfStep+1)%dfData.states.length;
+    dfPaint();
+  };
+  dfPattern.onchange = dfChoose;
+  dfMod.onchange = dfShow;
+  dfChoose();
+
   const wyRun = Symbolic.wythoffTools(SK_NUMBERS);
   const wyRow = el("wyRow"), wyTest = el("wyTest"), wyEdit = el("wyEdit");
   const wyList = a => "["+a.indices.join(", ")+"]";

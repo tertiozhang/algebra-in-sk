@@ -775,6 +775,37 @@ const Symbolic = (() => {
     return {pair,test};
   }
 
+  function differenceTools(data) {
+    const {numeral} = numbers(data), {values} = partitionTools(data);
+    const nil = parse(data.partitions.nil), cons = parse(data.partitions.cons);
+    const encode = row => row.reduceRight((tail,x)=>apply(cons,numeral(x),tail),nil);
+    const ops = Object.fromEntries(Object.entries(data.differenceClocks).map(([k,v])=>[k,parse(v)]));
+    return (word,m) => {
+      const mod = numeral(m), rows = [], outputs = [], c = [], states = [];
+      const nextRow = (op,row) => values(apply(op,mod,encode(row)));
+      let row = Array.from(word,Number);
+      while (row.some(Boolean)) {
+        const repeat = rows.findIndex(v=>String(v)===String(row));
+        if (repeat >= 0) return {rows:[...rows,row],repeat};
+        if (rows.length >= 48) throw Error("Unknown after 48 difference rows");
+        rows.push(row);
+        c.push(row[0]);
+        row = nextRow(ops.diff,row);
+      }
+      rows.push(row);
+      row = c;
+      for (let i=0;i<word.length;i++) {
+        states.push(row);
+        outputs.push(row[0]);
+        row = nextRow(ops.clock,row);
+      }
+      if (outputs.join("")!==word || String(row)!==String(c)) throw Error("Clock replay failed");
+      if (c.length<=5 && String(values(apply(ops.take,mod,numeral(c.length),encode(rows[0]))))!==String(c))
+        throw Error("Coefficient extraction failed");
+      return {rows,c,states,outputs};
+    };
+  }
+
   function clockTools(data) {
     const {B, numeral} = numbers(data), {observe, read} = partitionTools(data);
     const {clock, meet, read:reader} = Object.fromEntries(
@@ -1970,5 +2001,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();
