@@ -4840,4 +4840,96 @@ That proves minimality. Adding factors of 2 or 5 can introduce initial digits be
 
 [Switch constructions](https://tertiozhang.github.io/algebra-in-sk/#numbers/repetends) · [How to search for large periods](../../research/repetends.md) · [Replay the programs](../../research/repetends.py)
 
+## Can we find pair 1000 without listing the first 999?
+
+Take the smallest positive number, 1, and the number one step ahead, 2. The smallest unused number is now 3. Pair it with the number two steps ahead, 5. Next come 4 and 7. What will be left for row eight? Try writing down just the row number minus one.
+
+Use the [Fibonacci sums](#how-many-shortest-sums-are-there) again. Positions 0, 1, 2, 3, 4 and 5 stand for 1, 2, 3, 5, 8 and 13. Each new weight is the sum of the previous two. List the chosen positions in increasing order, with no repeats or neighbors. So `[1,3]` stands for `Cons 1 (Cons 3 Nil)` and means 2 + 5 = 7. The empty list `Nil` means zero.
+
+```text
+Raise := [it] Cons (N i) t
+Lower := [it] Cons (P i) t
+Up    := Fold Raise Nil
+Down  := Fold Lower Nil
+Left  := [l] Put 0 (Up l)
+Right := B Up Left
+```
+
+`N` raises a position by one and `P` lowers a positive position by one. `Fold` does the same job at every position. `Put 0` adds the weight at position 0 and tidies up the list. `B` lets us do `Left` and then `Up`. Feed in 7 for row eight.
+
+```text
+Left [1,3]
+↝ Put 0 (Up [1,3])
+↝ Put 0 [2,4]
+↝ [0,2,4]
+
+Right [1,3]
+↝ Up (Left [1,3])
+↝ Up [0,2,4]
+↝ [1,3,5]
+```
+
+On the left we read 1 + 3 + 8 = 12. On the right we read 2 + 5 + 13 = 20. The gap is eight. Try row five to see a carry, then jump to row 1000.
+
+```text
+Left [0,2] ↝ Put 0 [1,3] ↝ [4]
+Left [0,2,4,14] ↝ [6,15]
+Right [0,2,4,14] ↝ [7,16]
+```
+
+Row five starts from 4. The new 1 joins 2 to make 3, then 3 joins 5 to make 8. Only position 4 remains. Row 1000 starts from 999 and gives 21 + 1597 = 1618 on the left and 34 + 2584 = 2618 on the right.
+
+**Why does each positive number appear once?** Raising all positions by one gives exactly the lists that skip position 0. All remaining lists start with 0 and their other positions are at least 2. Add one to both piles and they cover the positive numbers exactly once. The first pile now gives the left column. The second gives the right column. The extra 1 on the left becomes a 2 when shifted, since each carry that combines neighboring weights still works one position higher. Both columns increase and the right entry is larger, so the left entry is always the smallest number left.
+
+**How can we find a number’s partner?** A list starting with position 0 must be on the left. Every shift switches columns. Indeed, the right column consists of exactly the shifts of the left column, so whenever we can lower a list, it is on the right precisely when the lowered list is on the left.
+
+```text
+Flip := [bxy] b y x
+Even := [it] i Flip K
+Side := [l] l Even 0
+Mate := [l] Side l Up Down l
+
+Mate [0,2,4] ↝ [1,3,5]
+Mate [1,3,5] ↝ [0,2,4]
+```
+
+`K` picks the first choice and `0` picks the second. `Even` starts with `K` and swaps the choices as many times as the smallest position says. An even count picks the upward shift and an odd count picks the downward one. This takes 12 to 20 and 20 back to 12.
+
+### Can two shifts tell us what one shift does?
+
+Write `U` for the effect of `Up` on values. A weight two places higher is the sum of the original weight and the next one. So `U(U(x)) = x + U(x)`. Could we replace `Up` by any strictly increasing operator that satisfies this equation?
+
+Here are two SK candidates. `Test` turns a label into an input to check. `Edit h` lowers the shifted value by one when `h` accepts that label. `Single` compares lists one position at a time, using `Eq` to compare positions. `Alt` accepts just label 1 and `Bad` accepts every positive label.
+
+```text
+Test    := [l] Cons 0 (Up (Up l))
+Check   := [htju] h (Down (Down t)) 0 1
+Head    := [hit] Cons (i (K (N i)) (t (Check h t) 1)) (Up t)
+Edit    := [hl] l (Head h) Nil
+All     := K K
+Bad     := Edit All
+Empty   := [l] l (K (K 0)) K
+Compare := [igjt] Eq i j (g t) 0
+More    := [igl] l (Compare i g) 0
+Single  := Fold More Empty
+Alt     := Edit (Single (Cons 0 Nil))
+```
+
+Look inside `Head`. A test input starts at position 0 and has a nonempty tail. Lower that tail twice to recover the label. To take one away, replace the first weight of the shifted output, 2, by 1. Shift the tail as usual.
+
+```text
+Test [0] ↝ [0,2]
+Up   [0,2] ↝ [1,3]
+Alt  [0,2] ↝ [0,3]
+Alt  [0,3] ↝ [1,4]
+Bad  [0,2] ↝ [0,3]
+Bad  [0,3] ↝ [0,4]
+```
+
+Label 1 names input 4. The usual shift gives 7 and `Alt` gives 6. Applying `Alt` again gives 10, exactly 4 + 6. All other inputs keep their values and the usual shift never lands on 4 because 4 uses position 0. So this change preserves the equation everywhere. `Bad` also lowers the output at 6. Its second answer is 9, so we reject it.
+
+Suppose the candidate is already known to increase strictly and satisfy the equation on all natural numbers. To check the shift from 0 through 34 we need exactly **4, 6, 9, 12, 14, 17, 19, 22, 25, 27, 30 and 33**. Each one can change on its own just as 4 did, so we cannot skip any of them. The [proof](../../research/wythoff.md) shows how to infer the rest.
+
+[Change one output](https://tertiozhang.github.io/algebra-in-sk/#numbers/wythoff) · [Replay the calculations](../../research/wythoff.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

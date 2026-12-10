@@ -77,6 +77,7 @@ from franklin import build as franklin_terms
 from path_parity import build as path_parity_terms
 from kummer_blocks import build as kummer_terms
 from repetends import build as repetend_terms
+from wythoff import build as wythoff_terms
 from clock_meet import build as clock_meet_terms
 from rational_paths import build as rational_terms
 from root_two import build as root_two_terms
@@ -330,6 +331,7 @@ if __name__ == "__main__":
     numbers["pathParity"] = path_parity_terms()
     numbers["kummer"] = kummer_terms()
     numbers["repetends"] = repetend_terms()
+    numbers["wythoff"] = wythoff_terms()
     numbers["clockMeet"] = clock_meet_terms()
     numbers["rationals"] = rational_terms()
     numbers["rootTwo"] = root_two_terms()

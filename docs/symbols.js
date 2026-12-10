@@ -739,6 +739,42 @@ const Symbolic = (() => {
     return {measure,rejected};
   }
 
+  function wythoffTools(data) {
+    const {numeral} = numbers(data), {values} = partitionTools(data);
+    const nil = parse(data.partitions.nil), cons = parse(data.partitions.cons);
+    const ops = Object.fromEntries(Object.entries(data.wythoff.terms).map(([k,t])=>[k,parse(t)]));
+    const weights = [1,2];
+    function encode(n) {
+      while (weights.at(-1)<=n) weights.push(weights.at(-1)+weights.at(-2));
+      let t = nil;
+      for (let j=weights.length-1;j>=0;j--) if (weights[j]<=n) {
+        t = apply(cons,numeral(j),t);
+        n -= weights[j];
+      }
+      return t;
+    }
+    function read(t) {
+      const indices = values(t);
+      while (weights.length<=indices.at(-1)) weights.push(weights.at(-1)+weights.at(-2));
+      return {indices,value:indices.reduce((s,i)=>s+weights[i],0)};
+    }
+    function pair(n) {
+      const input = encode(n-1), a = [ops.left,input], b = [ops.right,input];
+      const left = read(a), right = read(b);
+      if (right.value-left.value!==n || read([ops.mate,a]).value!==right.value ||
+          read([ops.mate,b]).value!==left.value) throw Error("Wythoff pairing failed");
+      return {input:read(input),left,right};
+    }
+    function test(z,policy) {
+      const tag = encode(z), point = [ops.test,tag], t = read(point).value;
+      const pred = policy==="single" ? [ops.single,tag] : ops[policy];
+      const f = [ops.edit,pred], y = read([f,point]).value;
+      const twice = read([f,[f,point]]).value, original = read([ops.up,point]).value;
+      return {t,y,twice,original,holds:twice===t+y};
+    }
+    return {pair,test};
+  }
+
   function clockTools(data) {
     const {B, numeral} = numbers(data), {observe, read} = partitionTools(data);
     const {clock, meet, read:reader} = Object.fromEntries(
@@ -1934,5 +1970,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

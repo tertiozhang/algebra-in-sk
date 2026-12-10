@@ -308,6 +308,16 @@
 .rdRepeat{text-decoration:overline;text-decoration-thickness:2px;color:#4937b4}
 #rdAnswer{padding:16px 14px;background:#eff0fe;border-radius:10px;color:#392d86;margin:10px 0 14px}
 #rdAnswer p{margin:6px 0 0}
+#wyPair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+#wyPair>div{display:grid;align-content:start;gap:7px;text-align:center;border-radius:10px;padding:12px 5px}
+#wyPair strong{font-size:1.35rem}
+#wyPair code{font-size:.92rem;overflow-wrap:anywhere}
+.wyInput{background:#f3f4f8;color:#4e5870}
+.wyFirst{background:#efedff;color:#4735b0}
+.wySecond{background:#e2f5ed;color:#165c4a}
+#wyResult{padding:14px;background:#eff0fe;border-radius:10px;color:#392d86;margin:10px 0}
+#wyResult.wyRejected{background:#fff1e6;color:#8b3b10}
+#wyResult p{margin:5px 0 0}
 @media(max-width:480px){#frPair strong,#frPair span{font-size:.79rem}.frBoard{gap:1px}}
 @media(max-width:460px){#hkPair strong,#hkPair span{font-size:.8rem}.hkBoard{gap:1px}}
 @media(max-width:730px){#zrStrip{grid-template-columns:repeat(2,minmax(0,1fr))}}

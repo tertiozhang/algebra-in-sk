@@ -1550,6 +1550,54 @@
     rdObserver.observe(el("repetends"));
   } else rdShow();
 
+  const wyRun = Symbolic.wythoffTools(SK_NUMBERS);
+  const wyRow = el("wyRow"), wyTest = el("wyTest"), wyEdit = el("wyEdit");
+  const wyList = a => "["+a.indices.join(", ")+"]";
+  for (const n of [...Array.from({length:20},(_,i)=>i+1),100,1000,12346])
+    wyRow.add(new Option(String(n),n));
+  wyRow.value = "8";
+  el("wyCode").textContent = Object.entries(SK_NUMBERS.wythoff.terms).map(([k,s]) =>
+    k[0].toUpperCase()+k.slice(1)+" = "+s).join("\n\n");
+  function wyShow() {
+    const n = +wyRow.value, {input,left,right} = wyRun.pair(n);
+    const card = (name,a,style) => {
+      const box = document.createElement("div"), label = document.createElement("span");
+      const num = document.createElement("strong"), indices = document.createElement("code");
+      label.textContent = name;
+      num.textContent = a.value;
+      indices.textContent = wyList(a);
+      box.className = style;
+      box.append(label,num,indices);
+      return box;
+    };
+    el("wyPair").replaceChildren(card("Row − 1",input,"wyInput"),
+      card("First",left,"wyFirst"),card("Second",right,"wySecond"));
+    el("wyWhy").textContent = "Positions 0, 1, 2, 3, … stand for 1, 2, 3, 5, and so on. Shift the starting positions up once and add 1 to get "+left.value+
+      ". Shift its positions up once more to get "+right.value+". The gap is "+n+".";
+  }
+  function wyCheck() {
+    const z = +wyTest.value, policy = wyEdit.value;
+    const {t,original,y,twice,holds} = wyRun.test(z,policy);
+    const box = el("wyResult"), title = document.createElement("strong"), body = document.createElement("p");
+    box.classList.toggle("wyRejected",!holds);
+    title.textContent = "U("+t+") = "+original+" · F("+t+") = "+y;
+    body.textContent = (holds ? "Compatible alternative. " : "Rejected candidate. ")+
+      "F(F("+t+")) = "+twice+(holds ? " = " : " ≠ ")+t+" + "+y+
+      (holds ? "." : " = "+(t+y)+".")+(original===y ? " This label is outside the first column." : "");
+    box.replaceChildren(title,body);
+  }
+  wyRow.onchange = wyShow;
+  wyShow();
+  wyTest.onchange = wyEdit.onchange = wyCheck;
+  wyTest.closest("details").addEventListener("toggle",()=>{
+    if (wyTest.options.length) return;
+    for (let z=1;z<=12;z++) {
+      const {t} = wyRun.test(z,"single");
+      wyTest.add(new Option(t+" · label "+z,z));
+    }
+    wyCheck();
+  });
+
   const readClock = Symbolic.clockTools(SK_NUMBERS);
   const clockCase = el("clockCase"), clockA = el("clockA"), clockB = el("clockB");
   for (const [picker, period, start] of [[clockA, 4, 1], [clockB, 6, 3]]) {

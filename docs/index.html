@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=repetend1">
-  <script defer src="actions.js?v=repetend1"></script>
-  <script defer src="symbols.js?v=repetend1"></script>
-  <script defer src="numbers.js?v=repetend1"></script>
-  <script defer src="atlas.js?v=repetend1"></script>
+  <link rel="stylesheet" href="lesson.css?v=wythoff1">
+  <script defer src="actions.js?v=wythoff1"></script>
+  <script defer src="symbols.js?v=wythoff1"></script>
+  <script defer src="numbers.js?v=wythoff1"></script>
+  <script defer src="atlas.js?v=wythoff1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -988,6 +988,31 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <p>The search checks which factors a candidate can supply without making the period too long. SK long division produces each component’s digits. The page counts them and uses an SK least common multiple to combine their periods. Ordinary long division independently displays the final fraction.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/repetends.md">Proof of minimality and search bounds ↗</a>
             <details><summary>Expanded SK terms</summary><div class="skline" id="rdCode"></div></details>
+          </details>
+        </section>
+        <section class="logicLab" id="wythoff" aria-label="Wythoff pairs and Fibonacci shifts">
+          <h2>Can we skip straight to a pair?</h2>
+          <p class="guide">Take the smallest unused positive number. Pair it with the number one step ahead in row 1, two steps ahead in row 2, and so on. The SK terms find a row directly from the Fibonacci positions of its row number minus one.</p>
+          <div class="logicInputs">
+            <label>Row <select id="wyRow"></select></label>
+          </div>
+          <div id="wyPair" aria-live="polite"></div>
+          <p id="wyWhy"></p>
+          <details>
+            <summary>Which inputs must we test to recognize the shift?</summary>
+            <p>Moving every position up one gives a function U. It is strictly increasing and U(U(x)) = U(x) + x. These two conditions still allow a change at a single input. Through 34, exactly 12 inputs must be tested to identify U among functions satisfying both conditions.</p>
+            <div class="logicInputs">
+              <label>Test input <select id="wyTest"></select></label>
+              <label>Lower the output by one <select id="wyEdit">
+                <option value="single">Only here</option>
+                <option value="side">At labels in the first column</option>
+                <option value="all">At every test input</option>
+              </select></label>
+            </div>
+            <div id="wyResult" aria-live="polite"></div>
+            <p>Each label z names input U(U(z)) + 1. The change is compatible with the equation exactly when no two selected labels are z and U(z). The two valid policies give alternative functions. Neither is the original shift.</p>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/wythoff.md">Proof of the pairing and minimal tests ↗</a>
+            <details><summary>Expanded SK terms</summary><div class="skline" id="wyCode"></div></details>
           </details>
         </section>
         <section class="logicLab" id="clocks" aria-label="Intersecting clocks">

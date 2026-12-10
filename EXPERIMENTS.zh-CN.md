@@ -144,6 +144,8 @@
 
 [给定循环节长度求最小分母](research/repetends.py) 两个 SK 规约器重放 11 个循环节和 9 组周期计算。用分母 2 到 2000 的直接长除法审计搜索，再核对周期 19 和 360360 的不同证明。[中文证明](研究日志.md#L7794) · [英文证明](research/repetends.md) · [交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers/repetends)
 
+[直接求 Wythoff 配对和识别移位的最少检查点](research/wythoff.py) 对照前 50000 对，重放 289 次 SK 观察。按未来的强制取值搜索合法前缀，另查 4096 种改动组合。[中文证明](研究日志.md#L7882) · [英文证明](research/wythoff.md) · [交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers/wythoff)
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。

@@ -734,6 +734,37 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
   assert.equal(cases,11);
   console.log(cases,"decimal periods with SK cycles, least denominators and two larger witnesses");
 }
+{
+  const run = Symbolic.wythoffTools(SK_NUMBERS);
+  const used = new Set(), first = new Set();
+  let a = 1;
+  for (let n=1;n<=100;n++) {
+    while (used.has(a)) a++;
+    const {left,right} = run.pair(n);
+    assert.equal(left.value,a);
+    assert.equal(right.value,a+n);
+    first.add(a);
+    used.add(a);
+    used.add(a+n);
+  }
+  for (const n of [1000,12346]) {
+    const {left,right} = run.pair(n);
+    assert.equal(left.value,Math.floor(n*(1+Math.sqrt(5))/2));
+    assert.equal(right.value,left.value+n);
+  }
+  const u = x => Math.floor((x+1)*(1+Math.sqrt(5))/2)-1;
+  for (let z=1;z<=12;z++) {
+    for (const policy of ["single","side","all"]) {
+      const {t,original,y,twice,holds} = run.test(z,policy);
+      assert.equal(t,u(u(z))+1);
+      assert.equal(original,u(t));
+      assert.equal(holds,policy!=="all");
+      assert.equal(t+y-twice,policy==="all" ? 1 : 0);
+      assert.equal(y,original-Number(policy!=="side" || first.has(z)));
+    }
+  }
+  console.log("102 Wythoff rows, both mate directions and 36 shift tests");
+}
 const meetClocks = Symbolic.clockTools(SK_NUMBERS);
 const smallClocks = [null];
 for (let m = 1; m <= 4; m++) for (let a = 0; a < m; a++) smallClocks.push([a, m]);
