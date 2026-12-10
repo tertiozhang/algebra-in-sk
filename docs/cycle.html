@@ -6,9 +6,9 @@
   <title>One mark on a cycle · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=cycle1">
-  <link rel="stylesheet" href="cycle.css?v=counts1">
-  <script defer src="actions.js?v=counts1"></script>
-  <script defer src="cycle.js?v=counts1"></script>
+  <link rel="stylesheet" href="cycle.css?v=parallel1">
+  <script defer src="actions.js?v=parallel1"></script>
+  <script defer src="cycle.js?v=parallel1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -111,6 +111,24 @@
       <details><summary id="moveTitle">Show the move</summary>
         <p>State i picks input i from a list numbered from 0. The move gives it the list of states rotated one place to the left. The last state therefore selects state 0.</p>
         <pre id="moveTerm"></pre>
+      </details>
+      <h2 id="parallel">Can one extra position buy one more reading?</h2>
+      <p>Advance three counters together. Read all three positions as a single result. Loops of length 3, 4 and 5 use 12 positions in total and visit 60 different triples. Now give the first counter a starting position it will never visit again.</p>
+      <section class="lab" aria-label="Three counters moving together">
+        <label id="tickLabel">Moves <input id="ticks" type="range" min="0" max="61" value="60"><output for="ticks" id="tickCount"></output></label>
+        <div id="tickPresets" class="groupcontrols" role="group" aria-label="Jump to a move">
+          <button>0</button><button>1</button><button>59</button><button>60</button><button>61</button>
+        </div>
+        <div id="clocks" role="status"></div>
+      </section>
+      <p>Compare moves 0 and 60, then 1 and 61. The extra position makes the starting triple unique. Once both machines are cycling, each takes 60 moves to repeat. Each counter follows its own fixed rule and cannot read the other two.</p>
+      <details><summary>Why can’t three loops do better with 13 positions?</summary>
+        <p>The cycle length of a tuple is the least common multiple of the individual lengths. Even allowing any number of loops, the largest such value with a total length at most 13 is 60. This maximum is <a class="paper" href="https://www.numdam.org/item/10.5802/jtnb.644.pdf#page=3">Landau’s function</a>. An irreversible first move raises the number of distinct readings to 61.</p>
+      </details>
+      <details><summary>Check both SK programs</summary>
+        <p>Write a triple as T(u,v,w) q →* q u v w. One move sends T(u,v,w) to T(A u, B v, C w), where A, B and C advance the individual counters. Both programs use the same numeral for 60. We expand it first, then finish each move before the next.</p>
+        <div id="clockTerms"></div>
+        <a class="paper" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/parallel_counts.py">Inspect the search and reduction checks</a>
       </details>
     </section>
     <footer><a href="groups.html#uniform">Recovery across encodings</a><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/marked_cycle.py">Experiment source</a></footer>

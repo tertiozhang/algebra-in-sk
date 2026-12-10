@@ -42,5 +42,19 @@
 #landings div{flex:1;max-width:170px;border:1px solid #58617d;border-radius:10px;padding:10px 1px}
 #landings b{display:block;color:#99f4d6;font-size:1.1em;margin:5px 0}
 #landings small{color:#d3dbf5}
+#parallel{scroll-margin-top:20px}
+#tickLabel{display:flex;align-items:center;gap:12px;padding:14px 20px 0}
+#ticks{min-width:0;flex:1;accent-color:var(--accent)}
+#tickCount{font-weight:700;color:var(--accent);width:2ch}
+#tickPresets button{min-width:40px}
+#clocks{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:#374060;text-align:center}
+#clocks>div{padding:18px 4px;background:#161c32;color:#eef2ff}
+#clocks strong{display:block;color:#99f4d6;margin-bottom:12px}
+.track{display:flex;justify-content:center;gap:7px;margin:7px 0}
+.track span{border:1px solid #8290bb;border-radius:50%;width:30px;line-height:28px;font-family:var(--mono)}
+.track .once{border-radius:6px;border-style:dashed;margin-right:8px}
+.track [aria-current]{background:#99f4d6;color:#142444;font-weight:700}
+#clocks small{display:block;margin-top:12px}
+@media(max-width:620px){#clocks{grid-template-columns:1fr}#clocks>div{padding:12px 4px}}
 @media(max-width:450px){#countSets{display:grid;grid-template-columns:1fr 1fr}}
 @media(max-width:590px){#status{align-items:center}.stage{gap:10px}th,#costs th{font-size:.8rem;overflow-wrap:anywhere}}

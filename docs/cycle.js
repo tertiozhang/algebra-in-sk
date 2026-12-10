@@ -156,3 +156,50 @@ choices("countSets", SK_DATA.right.cycle.separation,
     $("moveTitle").textContent = "Show the move · " + c.leaves + " SK leaves";
     $("moveTerm").textContent = c.term.toUpperCase();
   });
+
+const clocks = SK_DATA.right.cycle.parallel;
+function drawClocks() {
+  const t = Number($("ticks").value);
+  $("tickCount").textContent = t;
+  for (const button of $("tickPresets").children) {
+    button.setAttribute("aria-pressed", Number(button.textContent) === t);
+  }
+  $("clocks").replaceChildren();
+  for (const row of clocks) {
+    const card = document.createElement("div");
+    const title = document.createElement("strong");
+    title.textContent = (12 + row.tail) + " positions · " + row.size + " readings";
+    const index = t < row.size ? t : row.tail + (t - row.size) % (row.size - row.tail);
+    card.append(title);
+    row.states[index].forEach((state, i) => {
+      const track = document.createElement("div");
+      track.className = "track";
+      for (let j = 0; j < 3 + i + (i === 0 ? row.tail : 0); j++) {
+        const cell = document.createElement("span");
+        cell.textContent = j;
+        if (state === j) cell.setAttribute("aria-current", "true");
+        if (i === 0 && j === 0 && row.tail) cell.className = "once";
+        track.append(cell);
+      }
+      card.append(track);
+    });
+    const caption = document.createElement("small");
+    caption.textContent = "(" + row.states[index].join(", ") + ") · " +
+      (index === t ? "First visit" : "Same as move " + index);
+    card.append(caption);
+    $("clocks").append(card);
+  }
+}
+$("ticks").oninput = drawClocks;
+for (const button of $("tickPresets").children) {
+  button.onclick = () => { $("ticks").value = button.textContent; drawClocks(); };
+}
+for (const row of clocks) {
+  const label = document.createElement("b");
+  const code = document.createElement("pre");
+  label.textContent = row.size + " readings · " + row.leaves + " SK leaves · " +
+    format(row.total) + " reductions for 60 moves";
+  code.textContent = row.term;
+  $("clockTerms").append(label, code);
+}
+drawClocks();
