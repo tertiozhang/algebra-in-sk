@@ -104,6 +104,7 @@ function select() {
     if (view === "rationals") $("rationals").scrollIntoView({block:"start"});
     if (view === "root-two") $("root-two").scrollIntoView({block:"start"});
     if (view === "quadratic-actions") $("quadratic-actions").scrollIntoView({block:"start"});
+    if (view === "quadratic-primes") $("quadratic-primes").scrollIntoView({block:"start"});
     if (view === "nested") {
       $("nestedTask").selectedIndex = 3;
       $("nestedTask").dispatchEvent(new Event("change"));

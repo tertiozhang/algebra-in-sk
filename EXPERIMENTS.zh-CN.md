@@ -84,6 +84,8 @@
 
 [从区间迭代反推精确乘法](research/quadratic_actions.py)独立核对 625 个矩阵、16 个 SK 动作、81 个输入对、27 个复合三元组及 b ≤ 100,000 的佩尔方程解。[中文推导](研究日志.md#L4860) · [英文证明](research/quadratic_actions.md) · [交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers/quadratic-actions)。
 
+[非负系数下的素元](research/quadratic_primes.py)核对 25 个 SK 分类、9 次反例搜索、430 个素数的整数对照与 4,096 个混合数的平方反例。[中文推导](研究日志.md#L4962) · [英文证明](research/quadratic_primes.md) · [交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers/quadratic-primes)。
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。
@@ -370,6 +372,7 @@ python3 -B research/clock_meet.py
 python3 -B research/rational_paths.py
 python3 -B research/root_two.py
 python3 -B research/quadratic_actions.py
+python3 -B research/quadratic_primes.py
 python3 -B research/atlas.py
 python3 -B research/semigroups.py
 python3 -B research/check_synthesis.py

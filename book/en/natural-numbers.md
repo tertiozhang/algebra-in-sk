@@ -2095,4 +2095,85 @@ In every row the square of the first entry exceeds twice the square of the secon
 
 [Try both readings](https://tertiozhang.github.io/algebra-in-sk/#numbers/quadratic-actions) · [How Jump determines D](../../research/quadratic_actions.md) · [Reproduction](../../research/quadratic_actions.py)
 
+## Is seven still prime?
+
+Allow numbers a + b√2 where a and b are natural numbers, including zero. As before, `Pair a b` records the two counts and `Act` multiplies. A positive integer p divides a pair exactly when it divides both entries, because multiplying by p multiplies both entries by p.
+
+```text
+Hit := [pzyn] z ([ab] Test a p (Test b p y n) n)
+X   := Pair 3 1
+Y   := Pair 1 2
+```
+
+`Test a p y n` chooses y when p divides a and n otherwise. `Hit` asks twice. One indivisible entry is enough to choose n. Now multiply two numbers.
+
+```text
+Act X Y             ⇒ Pair (3 × 1 + 2 × 1 × 2) (3 × 2 + 1 × 1)
+                    ⇒ Pair 7 7
+Hit 7 X yes no         →* no
+Hit 7 Y yes no         →* no
+Hit 7 (Act X Y) yes no →* yes
+
+(3 + √2)(1 + 2√2) = 7 + 7√2 = 7(1 + √2)
+```
+
+Seven divides the product, yet it divides neither factor on the left. Each factor has a 1 in one position.
+
+### Two questions come apart
+
+**Can 7 itself be split?** If two numbers multiply to 7, the √2 part must vanish. If both numbers consist entirely of copies of √2, their product is even. If either number has both parts positive, multiplying it by any nonzero number leaves a positive √2 part. Only two natural numbers can work, and one must be 1. This makes 7 **irreducible**.
+
+**Whenever 7 divides a product, must it divide at least one factor?** The example above says no. A number greater than 1 that passes this test for every product is called a **prime element**. For natural numbers greater than 1, the two tests always agree. Here 7 is irreducible but no longer prime.
+
+All four factors in the two factorizations above are irreducible. Reordering the factors cannot turn one factorization into the other.
+
+### How can we tell in advance?
+
+Start with p known to be a natural prime. Let it move p steps around eight positions, starting at position 0 and wrapping around at the end. `Head` selects the first entry and `Turn` sends that entry to the back. Put y in positions 3 and 5.
+
+```text
+Head  := [abcdefgh] a
+Turn  := [tabcdefgh] t b c d e f g h a
+Stays := [pyn] p Turn Head n n n y n y n n
+
+Stays 2 yes no  →* no
+Stays 3 yes no  →* yes
+Stays 7 yes no  →* no
+Stays 11 yes no →* yes
+```
+
+Read the remainder when p is divided by 8. Remainders 3 and 5 preserve primality. With remainder 1 or 7 the number stays irreducible but fails the product test. The remaining case is 2, which splits into two copies of √2. This eight-position program assumes that its input is already a natural prime. It cannot test arbitrary natural numbers for primality.
+
+### Let the program find the factors
+
+For an odd prime with remainder 1 or 7, finding two factors reduces to finding one number u. Start at 1 and ask whether p divides `2 × u² − 1`. B multiplies, P subtracts one and N adds one. `DivMod p 2 K` gives the whole-number quotient of p by 2, the maximum number of tries. `Try` returns u on success and continues otherwise. `Seek` returns 0 if it runs out of tries. Only pass a positive result to `Factors`.
+
+```text
+Try     := [pgu] Test (P (B 2 (B u u))) p u (g (N u))
+Seek    := [p] (DivMod p 2 K) (Try p) (K 0) 1
+Factors := [puh] h (Pair ((B 2 u) P p) 1) (Pair 1 u)
+```
+
+Try 7. Once we know u, counting back twice u steps from 7 gives the 3 in the other factor.
+
+```text
+2 × 1² − 1 = 1
+2 × 2² − 1 = 7
+
+Seek 7                   ⇒ 2
+Factors 7 2 h            ⇒ h (Pair 3 1) (Pair 1 2)
+Factors 7 (Seek 7) Act   ⇒ Pair 7 7
+```
+
+### Why exclude negative coefficients?
+
+```text
+(2 + 3√2)² = 22 + 12√2 = (1 + √2)(2 + 10√2)
+(1 + √2)(4 − √2) = 2 + 3√2
+```
+
+The first line shows that 1 + √2 divides the square. To divide the original number, the second line needs a coefficient of −1, which is unavailable here. If we allow negative coefficients, that line works. In fact, multiplying 1 + √2 by √2 − 1 then gives 1.
+
+[Try another prime](https://tertiozhang.github.io/algebra-in-sk/#numbers/quadratic-primes) · [Proof of the complete classification](../../research/quadratic_primes.md) · [Reproduction](../../research/quadratic_primes.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

@@ -72,6 +72,7 @@ from clock_meet import build as clock_meet_terms
 from rational_paths import build as rational_terms
 from root_two import build as root_two_terms
 from quadratic_actions import build as quadratic_terms
+from quadratic_primes import build as quadratic_prime_terms
 from first_mark import build as first_mark
 from stream_equality import build as streams
 from stream_integers import build as integers
@@ -295,6 +296,7 @@ if __name__ == "__main__":
     numbers["rationals"] = rational_terms()
     numbers["rootTwo"] = root_two_terms()
     numbers["quadratic"] = quadratic_terms()
+    numbers["quadraticPrimes"] = quadratic_prime_terms()
     js += "const SK_NUMBERS = " + json.dumps(numbers, indent=2) + ";\n"
     if args.write:
         OUT.write_text(js, encoding="utf-8")

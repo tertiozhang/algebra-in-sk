@@ -53,6 +53,12 @@
 #quadRoute div:last-child{color:#07634d;background:#e2f7f0}
 #quadRoute strong{font:600 .9rem/1.6 system-ui}
 #quadAnswer{white-space:pre-wrap}
+#qpStrip{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:16px 2px}
+#qpStrip span{background:#f1f3f8;border-radius:7px;text-align:center;font:1.06rem/2.2 var(--mono);color:var(--sub)}
+#qpStrip .survives{background:#d6f7eb;color:#065743;font-weight:650}
+#qpStrip [aria-current]{outline:2px solid #5246d8;outline-offset:1px}
+#qpIdentity{white-space:pre-wrap;margin-top:10px}
+#qpIdentity[hidden]{display:none}
 @media(max-width:720px){#quadRoute div{grid-template-columns:1fr;white-space:normal}}
 #rootBounds{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;text-align:center}
 #rootBounds div{border-radius:10px;padding:13px 3px;background:#f1efff;color:#43349b;font-size:.88rem}

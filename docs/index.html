@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=quad1">
-  <script defer src="actions.js?v=quad1"></script>
-  <script defer src="symbols.js?v=quad1"></script>
-  <script defer src="numbers.js?v=quad1"></script>
-  <script defer src="atlas.js?v=quad1"></script>
+  <link rel="stylesheet" href="lesson.css?v=qprime1">
+  <script defer src="actions.js?v=qprime1"></script>
+  <script defer src="symbols.js?v=qprime1"></script>
+  <script defer src="numbers.js?v=qprime1"></script>
+  <script defer src="atlas.js?v=qprime1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -915,6 +915,37 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <strong>Act</strong><div id="quadActSK" class="skline"></div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/quadratic_actions.md">Why the value at 1 determines the whole action ↗</a>
+        </section>
+        <section class="logicLab" id="quadratic-primes" aria-label="Primes after adjoining the square root of two">
+          <h2>Does a prime stay prime?</h2>
+          <p>Allow numbers a + b√2 with both counts nonnegative integers. A number greater than 1 is irreducible if every factorization into two numbers includes 1. A prime must also divide at least one factor of every product it divides.</p>
+          <div class="logicInputs">
+            <label>Natural prime p <select id="qpSelect">
+              <option>2</option><option>3</option><option>5</option><option selected>7</option>
+              <option>11</option><option>13</option><option>17</option><option>19</option><option>23</option>
+            </select></label>
+          </div>
+          <div aria-live="polite">
+            <div id="qpStrip" aria-label="Remainders modulo 8"></div>
+            <p id="qpRule"></p>
+            <strong id="qpTitle"></strong>
+            <div id="qpIdentity" class="skline"></div>
+            <p id="qpExplain"></p>
+          </div>
+          <details>
+            <summary>How the SK test and search work</summary>
+            <p>Stays uses an eight-place cycle for inputs already known to be natural primes. For odd primes that lose primality, Seek finds s with p dividing 2s² − 1. Factors uses s to construct two factors. Hit checks divisibility of both coefficients.</p>
+            <p>The page reads the SK results, supplies the quotient coefficients to a second SK multiplication and checks that both products agree. For 2 it uses the direct factorization √2 × √2.</p>
+            <strong>Stays</strong><div id="qpStays" class="skline"></div>
+            <strong>Seek</strong><div id="qpSeek" class="skline"></div>
+          </details>
+          <details>
+            <summary>Are there primes with two positive coefficients?</summary>
+            <p>No. Here is one example. The program checks both products below. Dividing 2 + 3√2 by 1 + √2 would give 4 − √2, which has a negative coefficient. Yet 1 + √2 divides the square.</p>
+            <div id="qpSquare" class="skline"></div>
+            <p>The proof gives such a square for every pair of positive coefficients. The full list of primes consists of √2 and the natural primes with remainder 3 or 5 modulo 8.</p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/quadratic_primes.md">How to classify all primes in this number system ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>

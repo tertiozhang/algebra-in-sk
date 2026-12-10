@@ -549,6 +549,29 @@ console.log("145 pairs of schedules and 6 triples in both forms");
   console.log("7 double applications, 49 sums and 49 products by both SK routes");
 }
 
+{
+  const {classify, combine} = Symbolic.quadraticTools(SK_NUMBERS);
+  assert.deepEqual(Array.from(combine([2,3],[2,3]).product), [22,12]);
+  assert.deepEqual(Array.from(combine([1,1],[2,10]).product), [22,12]);
+  for (const p of [2,3,5,7,11,13,17,19,23]) {
+    const result = classify(p);
+    const roots = Array.from({length:p}, (_, i) => i).filter(i => (i*i-2)%p === 0);
+    assert.equal(result.prime, roots.length === 0);
+    if (result.prime) continue;
+    assert.deepEqual(Array.from(result.hits), [false,false,true]);
+    const [a,b] = result.x, [c,d] = result.y;
+    assert.deepEqual(Array.from(result.xy), [a*c+2*b*d,a*d+b*c]);
+    if (p === 2) assert.deepEqual(Array.from(result.xy), [2,0]);
+    else {
+      assert.equal(a, roots.find(r => r%2 === 1));
+      assert.equal(a+2*d, p);
+      assert.equal(b, 1);
+      assert.equal(c, 1);
+    }
+  }
+  console.log("9 prime classifications and 4 SK divisibility witnesses");
+}
+
 const pt = Symbolic.partitionTools(SK_NUMBERS);
 let partitionsChecked = 0;
 function doublePartitions(m) {

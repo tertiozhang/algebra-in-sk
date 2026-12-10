@@ -513,7 +513,7 @@ const Symbolic = (() => {
   }
 
   function quadraticTools(data) {
-    const {B, numeral} = numbers(data), {observe, read} = partitionTools(data);
+    const {B, numeral} = numbers(data), {observe, read, value} = partitionTools(data);
     const pair = parse(data.rationals.pair);
     const reader = apply(parse(data.clockMeet.read), "pair", "f", "x");
     const {turn, add, act} = Object.fromEntries(
@@ -536,7 +536,32 @@ const Symbolic = (() => {
       if (String(product) !== String(direct)) throw Error("Composition disagrees with application");
       return {sum:result(apply(add, x, y)), product};
     }
-    return {twice, combine};
+    const {stays, seek, factors, hit} = Object.fromEntries(
+      Object.entries(data.quadraticPrimes).map(([k, s]) => [k, parse(s)]));
+    function yes(t) {
+      const answer = observe(apply(t, "yes", "no"));
+      if (answer !== "yes" && answer !== "no") throw Error("Expected a choice");
+      return answer === "yes";
+    }
+    // The picker supplies primes only. Stays is not a general primality test.
+    function classify(p) {
+      const n = numeral(p);
+      if (yes([stays,n])) return {prime:true};
+      const s = p === 2 ? 0 : value([seek,n]);
+      if (p !== 2 && !s) throw Error("Missing factor witness");
+      const give = apply(factors,n,numeral(s));
+      const x = p === 2 ? [0,1] : result([give,"K"]);
+      const y = p === 2 ? [0,1] : result([give,numeral(0)]);
+      const xy = result(apply(act,encode(x),encode(y)));
+      const hits = [x,y,xy].map(z => yes(apply(hit,n,encode(z))));
+      if (hits[0] || hits[1] || !hits[2]) throw Error("Invalid divisibility witness");
+      const other = xy.map(k => k/p);
+      if (!other.every(Number.isInteger) ||
+          String(result(apply(act,encode([p,0]),encode(other)))) !== String(xy))
+        throw Error("Factorizations disagree");
+      return {prime:false, x, y, xy, other, hits};
+    }
+    return {twice, combine, classify};
   }
 
   function forward(data, weights, n) {

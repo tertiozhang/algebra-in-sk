@@ -16,6 +16,7 @@ EXPERIMENTS = (
     "square_windows", "square_grids", "square_covers", "square_brackets", "square_ties",
     "prime_readings", "euclid", "forward_steps", "partitions", "permutation_sign", "necklaces", "pascal",
     "clock_meet", "rational_paths", "root_two", "quadratic_actions",
+    "quadratic_primes",
     "count_separation", "parallel_counts", "carry_groups",
     "first_last", "square", "program_group", "cube_certificate", "partial_extensions",
     "observable_states", "row_factor", "hidden_groups", "color_capacity",

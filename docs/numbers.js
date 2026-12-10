@@ -1253,6 +1253,48 @@
   showTurn();
   showProduct();
 
+  const qpSelect = el("qpSelect");
+  el("qpStays").textContent = SK_NUMBERS.quadraticPrimes.stays;
+  el("qpSeek").textContent = SK_NUMBERS.quadraticPrimes.seek;
+  function showPrimeChange() {
+    const p = +qpSelect.value, result = quad.classify(p);
+    const strip = el("qpStrip");
+    strip.replaceChildren();
+    for (let i = 0; i < 8; i++) {
+      const cell = document.createElement("span");
+      cell.textContent = i;
+      if (i === 3 || i === 5) cell.className = "survives";
+      if (i === p%8) cell.setAttribute("aria-current", "true");
+      strip.append(cell);
+    }
+    el("qpRule").textContent = p + " leaves remainder " + (p%8) +
+      " on division by 8. Only remainders 3 and 5 preserve primality.";
+    el("qpTitle").textContent = result.prime ? p + " remains prime" :
+      p === 2 ? "2 splits into two equal factors" : p + " is irreducible but no longer prime";
+    el("qpIdentity").hidden = result.prime;
+    if (result.prime) {
+      el("qpExplain").textContent = "No square leaves remainder 2 on division by " + p +
+        ". If a product has both coefficients divisible by " + p +
+        ", at least one factor must have both coefficients divisible by " + p + ".";
+      return;
+    }
+    const {x, y, xy, other} = result;
+    el("qpIdentity").textContent = p === 2 ? "√2 × √2 = 2" :
+      "(" + quadName(x) + ") × (" + quadName(y) + ")\n= " + quadName(xy) +
+      "\n= " + p + " × (" + quadName(other) + ")";
+    el("qpExplain").textContent = p === 2 ?
+      "2 divides the product but neither copy of √2. The new factor √2 is itself prime." :
+      "Both coefficients of the product are divisible by " + p +
+      ". Each factor on the first line has a coefficient of 1, so neither is divisible by " +
+      p + ". All four factors are irreducible.";
+  }
+  const qpSquare = quad.combine([2,3], [2,3]).product;
+  const qpMultiple = quad.combine([1,1], [2,10]).product;
+  if (String(qpSquare) !== String(qpMultiple)) throw Error("Square witness failed");
+  el("qpSquare").textContent = "(2 + 3√2)² = " + quadName(qpSquare) + " = (1 + √2) × (2 + 10√2)";
+  qpSelect.onchange = showPrimeChange;
+  showPrimeChange();
+
   const partTools = Symbolic.partitionTools(SK_NUMBERS);
   const partTotal = el("partTotal"), partStart = el("partStart");
   const partText = p => p.length ? p.join(" + ") : "∅";
