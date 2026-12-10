@@ -55,6 +55,21 @@ for (let m = 0; m <= limit; m++) {
 }
 console.log(choices, "three-way comparisons and choices");
 
+let flips = 0;
+for (const mode of ["odd", "even"]) {
+  let expected = +(mode === "even");
+  for (let n = 0; n <= SK_NUMBERS.parity.limit; n++) {
+    const short = Symbolic.parity(SK_NUMBERS, "V6", mode, n);
+    const fast = Symbolic.parity(SK_NUMBERS, "V7", mode, n);
+    assert.equal(short.answer, expected);
+    assert.equal(short.path.at(-1), fast.path.at(-1));
+    assert.equal(short.rules.length - fast.rules.length, 3 * n);
+    expected = 1 - expected;
+    flips += 2;
+  }
+}
+console.log(flips, "parity calculations");
+
 let decisions = 0;
 assert.equal(Object.keys(SK_NUMBERS.tests).length, 16);
 for (const bits of Object.keys(SK_NUMBERS.tests)) {

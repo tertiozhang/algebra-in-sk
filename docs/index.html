@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=choose1">
-  <script defer src="actions.js?v=choose1"></script>
-  <script defer src="symbols.js?v=choose1"></script>
-  <script defer src="numbers.js?v=choose1"></script>
-  <script defer src="atlas.js?v=choose1"></script>
+  <link rel="stylesheet" href="lesson.css?v=parity1">
+  <script defer src="actions.js?v=parity1"></script>
+  <script defer src="symbols.js?v=parity1"></script>
+  <script defer src="numbers.js?v=parity1"></script>
+  <script defer src="atlas.js?v=parity1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -109,7 +109,7 @@
           </div>
           <div id="choiceResult" aria-live="polite"></div>
           <p id="choiceMeaning"></p>
-          <div id="choiceProbes" role="group" aria-label="Endpoint test">
+          <div id="choiceProbes" class="probePair" role="group" aria-label="Endpoint test">
             <button data-probe="V6">V₆ · 6 symbols <span></span></button>
             <button data-probe="V7">V₇ · 7 symbols <span></span></button>
           </div>
@@ -125,6 +125,29 @@
           </details>
           <details id="choiceSteps" class="steps"></details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/number_choice.py">Search and verification ↗</a>
+        </section>
+        <section id="parity" class="logicLab" aria-label="Parity">
+          <h2>Odd or even?</h2>
+          <p class="guide">The zero test V turns 0 into 1 and 1 into 0. A number n repeats that flip n times. Start at 0 to ask “odd?” or at 1 to ask “even?”. A final 1 means yes.</p>
+          <div class="skline">Odd n := n V 0<br>Even n := n V 1</div>
+          <div class="logicInputs">
+            <label>Number <select id="parityN"></select></label>
+            <label>Test <select id="parityMode"><option value="odd">Odd?</option><option value="even">Even?</option></select></label>
+          </div>
+          <div id="parityTrack" aria-label="Successive readings"></div>
+          <div id="parityResult" aria-live="polite"></div>
+          <p id="parityFormula"></p>
+          <div id="parityProbes" class="probePair" role="group" aria-label="Zero test">
+            <button data-probe="V6">V₆ · 6 symbols <span></span></button>
+            <button data-probe="V7">V₇ · 7 symbols <span></span></button>
+          </div>
+          <p id="parityCost"></p>
+          <details><summary>Why three steps per flip?</summary>
+            <div class="skline">I := S K K<br>R := S K<br>V₆ := S (S S) (K R)<br>V₇ := S I (K R)</div>
+            <p>With inputs r and u, both tests reach r (K R r) u. V₆ takes six steps and V₇ takes three. Each flip in this calculation reaches that point once. The strip above shows number readings. Open the replay for the individual S and K steps.</p>
+          </details>
+          <details id="paritySteps" class="steps"></details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/number_observation.py">Check the calculations ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>

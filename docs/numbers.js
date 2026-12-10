@@ -140,6 +140,34 @@
   }
   choose();
 
+  const parityN = el("parityN"), parityMode = el("parityMode");
+  const tests = el("parityProbes").querySelectorAll("button");
+  let parityProbe = "V6";
+  for (let i = 0; i <= SK_NUMBERS.parity.limit; i++) parityN.add(new Option(i, i));
+  parityN.value = 5;
+  parityN.onchange = parityMode.onchange = parity;
+  for (const button of tests) {
+    button.onclick = () => { parityProbe = button.dataset.probe; parity(); };
+  }
+  function parity() {
+    const mode = parityMode.value, n = +parityN.value, seed = +(mode === "even");
+    const run = Symbolic.parity(SK_NUMBERS, parityProbe, mode, n);
+    const readings = Array.from({length:n + 1}, (_, i) => (seed + i) % 2);
+    el("parityTrack").textContent = readings.join(" → ");
+    el("parityResult").textContent = "Is " + n + " " + mode + "? " + (run.answer ? "Yes" : "No");
+    el("parityFormula").textContent = n + (parityProbe === "V6" ? " V₆ " : " V₇ ") +
+      seed + " f x →* " + run.path.at(-1) + "   ·   reads as " + run.answer;
+    const steps = SK_NUMBERS.parity[mode][n];
+    for (const b of tests) {
+      b.setAttribute("aria-pressed", b.dataset.probe === parityProbe);
+      b.querySelector("span").textContent = steps[b.dataset.probe] + " steps";
+    }
+    el("parityCost").textContent = n === 0 ? "No flips. The starting number is the answer." :
+      "V₇ saves 3 × " + n + " = " + (steps.V6 - steps.V7) + " SK steps.";
+    Symbolic.showSteps(el("paritySteps"), run);
+  }
+  parity();
+
   const labels = {
     "1110":"NAND", "0001":"AND", "0111":"OR", "0110":"Exclusive OR",
     "1001":"Equivalence", "1000":"NOR", "1101":"m implies n", "1011":"n implies m",

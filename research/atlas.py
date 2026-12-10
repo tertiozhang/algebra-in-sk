@@ -38,6 +38,7 @@ from natural_numbers import build as natural_numbers
 from number_steps import extend as add_number_tests
 from number_order import extend as add_order
 from number_choice import build as number_choice
+from number_observation import build as number_parity
 from first_mark import build as first_mark
 from stream_equality import build as streams
 from stream_integers import build as integers
@@ -226,6 +227,7 @@ if __name__ == "__main__":
     js += json.dumps(data, indent=2) + ";\n"
     numbers = add_order(add_number_tests(natural_numbers()))
     numbers["choice"] = number_choice()
+    numbers["parity"] = number_parity()
     js += "const SK_NUMBERS = " + json.dumps(numbers, indent=2) + ";\n"
     if args.write:
         OUT.write_text(js, encoding="utf-8")

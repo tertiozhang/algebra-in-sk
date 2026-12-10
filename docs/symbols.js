@@ -122,6 +122,15 @@ const Symbolic = (() => {
     return {answer, ...trace([[term, "f"], "x"], goal, steps)};
   }
 
+  function parity(data, probe, mode, n) {
+    const {numeral} = numbers(data);
+    const seed = +(mode === "even");
+    const answer = (n + seed) % 2;
+    const term = [[numeral(n), parse(data.choice[probe].term)], numeral(seed)];
+    return {answer, ...trace([[term, "f"], "x"], answer ? ["f", "x"] : "x",
+      data.parity[mode][n][probe])};
+  }
+
   function logic(data, bits, m, n) {
     const {numeral} = numbers(data);
     const row = data.tests[bits];
@@ -154,5 +163,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, logic, calculate, write, showSteps};
 })();

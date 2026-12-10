@@ -10,6 +10,8 @@
 
 [三向比较与选择](research/number_choice.py)固定配对方式，按两条开放等式搜索至多七叶的判别式。另以三个必要输入和通式证明判零所需的最少叶子数。网页算法检查另外 360 个算例，包括选择任意项、相等、大小、最小值和最大值。见[交互页](https://tertiozhang.github.io/algebra-in-sk/#numbers/choose)和[证明](研究日志.md#L2249)。
 
+[判奇、判偶与替换](research/number_observation.py)把两个判零项放进同一棵带标记的树，预测两边的正规形和成本。双规约器核对 957 棵至多四叶的带标记树及两组特别的上下文，另测一次标记被用到十六次的情况。[网页演示](https://tertiozhang.github.io/algebra-in-sk/#numbers/parity)逐步核对 0 到 12 的 52 次计算。任意上下文的单向替换证明和逆向反例见[研究日志](研究日志.md#L2320)。
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。
@@ -259,6 +261,7 @@ python3 -B research/natural_numbers.py
 python3 -B research/number_steps.py
 python3 -B research/number_order.py
 python3 -B research/number_choice.py
+python3 -B research/number_observation.py
 python3 -B research/atlas.py
 python3 -B research/semigroups.py
 python3 -B research/check_synthesis.py

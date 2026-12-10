@@ -233,4 +233,33 @@ The smaller number is the **minimum** and the larger is the **maximum**. On a ti
 
 [Try the three choices](https://tertiozhang.github.io/algebra-in-sk/#numbers/choose). Select “One of three terms” and make the numbers equal, then change one. Switch between the six-symbol and seven-symbol versions. Which one takes fewer reduction steps?
 
+## Can you put five beans into pairs?
+
+Take two beans at a time from a pile of five. After two pairs, one bean remains. A number that leaves one over is **odd**. A number that pairs up exactly is **even**. Zero leaves nothing over, so zero is even.
+
+Each new bean flips the answer. Our zero test `V` does exactly that. Give it zero and you read one. Give it one and you read zero. Either version below works as `V`. The subscript counts the S and K symbols after expanding all names.
+
+```text
+R := S K
+V₆ := S (S S) (K R)
+V₇ := S I (K R)
+
+V 0 f x →* 0 R f x →* f x
+V 1 f x →* 1 R f x →* R f x →* x
+
+Odd  n := n V 0
+Even n := n V 1
+```
+
+`Odd` asks “Is it odd?” and `Even` asks “Is it even?” One means yes and zero means no. Read `5 V 0` as “start at zero and apply `V` five times.” The successive **readings** are **0 → 1 → 0 → 1 → 0 → 1**. Expand the definitions and use `f x` to read the answers.
+
+```text
+Odd  5 f x := 5 V 0 f x →* f x
+Even 5 f x := 5 V 1 f x →* x
+```
+
+Two flips always bring you back to the same reading. That is why removing pairs leaves the answer unchanged, however large the pile. It also explains why starting at one answers the opposite question.
+
+[Try zero, five and twelve](https://tertiozhang.github.io/algebra-in-sk/#numbers/parity). Computing `Odd 5 f x` takes 61 steps with `V₆` and 46 with `V₇`. At each flip the two versions take six and three steps to reach the same expression. Five flips save fifteen steps. Open “Expand into S and K” to see which rule each step uses.
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.
