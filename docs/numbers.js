@@ -2238,6 +2238,60 @@
     key + " = " + SK_NUMBERS.sigma.terms[key]).join("\n\n");
   sgSet([1,1,1,1,1]);
 
+  const prTools = Symbolic.practicalTools(SK_NUMBERS);
+  const prN = el("prN"), prCopies = el("prCopies"), prTarget = el("prTarget");
+  for (const n of Object.keys(SK_NUMBERS.practical.examples)) prN.add(new Option(n,n));
+  let prPlan;
+  function prDraw() {
+    const x = +prTarget.value, n = +prN.value, r = +prCopies.value;
+    const {u,total,scales} = prPlan, result = prPlan.solve(x);
+    const taken = result ? result.items.slice() : [];
+    el("prCoins").replaceChildren();
+    for (let d=1; d<=n; d++) if (n%d === 0) for (let i=0; i<r; i++) {
+      const chip = document.createElement("span"), j = taken.indexOf(d);
+      chip.textContent = d;
+      if (j >= 0) { chip.className = "prTaken"; taken.splice(j,1); }
+      el("prCoins").append(chip);
+    }
+    el("prReach").textContent = "Total " + total + "   ·   All sums from 0 through " + u
+      + (u === total ? " are possible. No gaps." : " are possible. First gap at " + (u+1) + ".");
+    for (const button of el("prStrip").children) button.setAttribute("aria-pressed",String(+button.textContent === x));
+    el("prAnswer").textContent = !result ? x + " cannot be made."
+      : !x ? "0 · Take no divisors." : x + " = " + result.items.join(" + ");
+    let why;
+    if (x <= u) why = "The SK program constructs this sum inside the continuous range.";
+    else if (x === u+1) why = "The smaller divisors add up to " + u + ". The next one is " + scales.at(-2) + ".";
+    else if (!result) why = "No combination of the scaled groups reaches this target.";
+    else why = "Beyond the first gap, combine groups as " + result.parts.map(([d,c]) => d + " × " + c).join(" + ")
+      + ". Each unscaled sum lies between 0 and " + u + ".";
+    el("prWhy").textContent = why;
+  }
+  function prChange() {
+    const previous = prTarget.value || "4";
+    prPlan = prTools.prepare(+prN.value,+prCopies.value);
+    prTarget.options.length = 0;
+    el("prStrip").replaceChildren();
+    for (let i=0; i<=prPlan.total; i++) {
+      prTarget.add(new Option(i,i));
+      if (i>20) continue;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = i;
+      if (!prPlan.can(i)) button.className = "prGap";
+      button.setAttribute("aria-label","Target " + i + (prPlan.can(i) ? ", possible" : ", gap"));
+      button.onclick = () => { prTarget.value = i; prDraw(); };
+      el("prStrip").append(button);
+    }
+    prTarget.value = Math.min(+previous,prPlan.total);
+    el("prTerms").textContent = "Record = " + SK_NUMBERS.practical.examples[prN.value].card
+      + "\n\nLimit = " + SK_NUMBERS.practical.terms.limit + "\n\nPick = " + SK_NUMBERS.practical.terms.pick;
+    prDraw();
+  }
+  prN.onchange = prCopies.onchange = prChange;
+  prTarget.onchange = prDraw;
+  prN.value = "70";
+  prChange();
+
   const partTools = Symbolic.partitionTools(SK_NUMBERS);
   const partTotal = el("partTotal"), partStart = el("partStart");
   const partText = p => p.length ? p.join(" + ") : "∅";

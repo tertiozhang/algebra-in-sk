@@ -1056,6 +1056,40 @@ console.log("145 pairs of schedules and 6 triples in both forms");
   console.log("13 divisor sums and 729 multiplicity vectors");
 }
 
+{
+  const practical = Symbolic.practicalTools(SK_NUMBERS);
+  let checked = 0;
+  for (const n of Object.keys(SK_NUMBERS.practical.examples).map(Number)) {
+    for (const r of [1,2]) {
+      const test = practical.prepare(n,r);
+      const sums = new Set([0]);
+      for (let d=1; d<=n; d++) if (n%d === 0) {
+        for (let i=0; i<r; i++) for (const x of [...sums]) sums.add(x+d);
+      }
+      let gap = 1;
+      while (sums.has(gap)) gap++;
+      assert.equal(test.u,gap-1);
+      assert.equal(test.total,Math.max(...sums));
+      assert.equal(test.prefix(gap),null);
+      for (let x=0; x<=test.total+1; x++) {
+        const result = test.solve(x);
+        assert.equal(result !== null,sums.has(x));
+        assert.equal(test.can(x),sums.has(x));
+        if (result) {
+          const {items} = result;
+          assert.equal(items.reduce((a,b) => a+b,0),x);
+          assert.ok(items.every(d => d>0 && n%d === 0 && items.filter(t => t === d).length<=r));
+        }
+        checked++;
+      }
+    }
+  }
+  const seventy = practical.prepare(70,1);
+  assert.equal(seventy.prefix(5),null);
+  assert.deepEqual(Array.from(seventy.solve(18).items).sort((a,b) => a-b),[1,7,10]);
+  console.log(checked,"divisor targets including gaps and later solutions");
+}
+
 const pt = Symbolic.partitionTools(SK_NUMBERS);
 let partitionsChecked = 0;
 function doublePartitions(m) {

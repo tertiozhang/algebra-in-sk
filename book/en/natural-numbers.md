@@ -3966,4 +3966,86 @@ The two questions differ by a single rule. We can construct a regular 17-gon, ye
 
 [Try a missing or repeated prime](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-sums) · [Why only six sums work](../../research/inverse_sigma.md) · [Search and SK calculations](../../research/inverse_sigma.py)
 
+## Can the same total hide a gap?
+
+Write each positive divisor of a number on a separate card. Pick any cards you like, using each at most once. Taking no cards gives zero. Starting at zero, how far can you go without missing a sum?
+
+Use the prime record from the previous section. This `Card` describes 70, or 2 × 5 × 7. `Limit` tells us where the unbroken run ends. `Pick` tries to hand us a stack of cards. We will open `Run` and `Take` below.
+
+```text
+I     := S K K
+B     := S (K S) K
+N     := S B
+Block := [pe] e ([t] N (B p t)) I
+Card  := [h] B (h 2 1) (B (h 5 1) (h 7 1))
+Limit := [cr] Run c r I K
+Pick  := [crx] Run c r Take ([uwab] C x u I I (K b) (a (w (K Nil) (x Tick Nil))))
+```
+
+Lay out two decks. The number on the far right is the total for that deck.
+
+```text
+66     1  2  3  6  11  22  33  66     144
+70     1  2  5  7  10  14  35  70     144
+```
+
+Try making 4. The first deck has 3 and 1. In the second deck, taking both 1 and 2 gives just 3, and the next card is already 5. **Four falls in the gap.**
+
+```text
+Limit Card 1 f x    →* f (f (f x))
+Pick Card 1 3 a b   ↝  a [2, 1]
+Pick Card 1 4 a b   →* b
+Pick Card 1 5 a b   →* b
+```
+
+The 1 after `Card` means one copy of each card. The letter `a` receives the chosen cards, and `↝` shows the list after we read it out. The answer `b` means the request lies outside the guaranteed range. Both 4 and 5 give `b`, yet 5 is right there on the table! Of those two requests we have ruled out only 4.
+
+### Skip the list of all possible choices
+
+Start with the single card 1. Suppose a deck can make every sum from 0 to `u`. Make a second deck by multiplying each card by `p`. The new deck can give us 0, `p`, `2p` and so on. At each of these starting points the old deck lets us move up to `u` more places. Neighboring stretches meet or touch exactly when `p ≤ u + 1`.
+
+For 66 we first get 1 and 2, which take us through 3. Add 3 and 6. That gives three more stretches starting at 3, 6 and 9. Together they reach 12, so 11 can join in too. In the last row below we give each card of 70 a second copy.
+
+```text
+66    1 → 3 → 12 → 144
+70    1 → 3    (5 > 3 + 1)
+70    2 → 6 → 36 → 288
+```
+
+The first row goes well beyond 66. We call a number **practical** if we can make every integer from 1 through the number itself using each positive divisor at most once. In the last row we can fill the old gap with 2 + 2.
+
+### Open the names
+
+Use the earlier comparison `C`. Its three branches mean less, equal and greater, in that order. Bracket abstraction `[ ]` removes variables. `Cons` puts a number at the front of a list and `Nil` is the empty list.
+
+```text
+Nil   := [ch] h
+Cons  := [xtch] c x t
+Tick  := [tab] a t
+Take  := [dft] d ([gl] l g (f t)) ([l] Cons d (f l)) t
+Layer := [peg] e ([av] B (a (B p v)) (g v)) g
+Done  := [ugz] z u (g I)
+Pass  := [pefug] C p (N u) I I (K (Done u g)) (f (B u (Block p e)) (Layer p e g))
+Run   := [crh] c Pass Done r ([d] r (h d))
+```
+
+`Run` hands the primes to `Pass` in order. A prime occurring `e` times gives layers scaled by the powers from 1 through `pᵉ`. `Block` adds the scales. `Layer` uses the same layers to organize the cards. When a prime is too large, `Pass` chooses `Done`. It never needs to read the rest of the record.
+
+`Take` counts what we still need with a stack of paper slips. For a card worth `d`, try removing `d` slips. If that works, keep the card. Otherwise pass on the original stack. To make 3, remove two slips and then one, leaving none. [Why does this always work in the guaranteed range?](../../research/practical_numbers.md)
+
+### What about sums after a gap?
+
+Try to make 18 from the divisors of 70. Taking the largest card that fits, 14, leaves the impossible 4. Instead, arrange the cards in pairs. Each pair is a scaled copy of 1 and 2. We need only choose 0, 1, 2 or 3 before scaling each pair.
+
+```text
+1 × {1, 2}      5 × {1, 2}      7 × {1, 2}      35 × {1, 2}
+18 = 7 × 1 + 5 × 2 + 1 × 1 = 7 + 10 + 1
+```
+
+An outer search chooses the four contributions. The same SK term `Pick` supplies the cards within each group. Try making 19 yourself, then check the demo. A target can have more than one solution.
+
+Here is a shortcut. Leave 7, 10 and 1 on the table and take the other five cards. They give 144 − 18 = 126. This works in reverse too. If we could make 140, the cards left behind would give 4. So 140 is missing as well. In fact, 4 and 140 are the only gaps from 0 through 144.
+
+[Change the deck](https://tertiozhang.github.io/algebra-in-sk/#numbers/practical) · [Full argument](../../research/practical_numbers.md) · [Calculations and search](../../research/practical_numbers.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

@@ -92,6 +92,7 @@ from addition_chains import build as chain_terms
 from unit_fractions import build as fraction_terms
 from pythagorean import build as triangle_terms
 from inverse_sigma import build as sigma_terms
+from practical_numbers import build as practical_terms
 from first_mark import build as first_mark
 from stream_equality import build as streams
 from stream_integers import build as integers
@@ -335,6 +336,7 @@ if __name__ == "__main__":
     numbers["unitFractions"] = fraction_terms()
     numbers["pythagorean"] = triangle_terms()
     numbers["sigma"] = sigma_terms()
+    numbers["practical"] = practical_terms()
     js += "const SK_NUMBERS = " + json.dumps(numbers, indent=2) + ";\n"
     if args.write:
         OUT.write_text(js, encoding="utf-8")

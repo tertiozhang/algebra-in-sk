@@ -651,6 +651,65 @@ const Symbolic = (() => {
     };
   }
 
+  function practicalTools(data) {
+    const {numeral} = numbers(data), {observe,read,value} = partitionTools(data);
+    const {terms,examples} = data.practical;
+    const limit = parse(terms.limit), pick = parse(terms.pick);
+    const reader = apply(parse(data.partitions.fold),
+      apply(parse(data.partitions.read),"pair","f","x"),"end");
+    function prepare(n,r) {
+      const record = parse(examples[n].card), copies = numeral(r);
+      const u = value(apply(limit,record,copies)), cache = new Map();
+      function prefix(x) {
+        if (cache.has(x)) return cache.get(x);
+        let t = observe(apply(pick,record,copies,numeral(x),reader,"outside"));
+        if (t === "outside") return null;
+        const items = [];
+        while (t !== "end") {
+          const [[tag,d],rest] = t;
+          if (tag !== "pair") throw Error("Invalid divisor list");
+          items.push(read(d));
+          t = rest;
+        }
+        cache.set(x,items);
+        return items;
+      }
+      let scales = [1];
+      for (const [p,e] of examples[n].factors) {
+        if (p > u+1) scales = scales.flatMap(d => Array.from({length:e+1},(_,j) => d*p**j));
+      }
+      scales.sort((a,b) => b-a);
+      const room = [0];
+      for (const d of [...scales].reverse()) room.push(room.at(-1)+u*d);
+      const memo = new Map();
+      function search(i,x) {
+        if (x === 0) return [];
+        if (x > room[scales.length-i]) return null;
+        if (x <= u) return [[1,x]];
+        const key = i + "," + x;
+        if (memo.has(key)) return memo.get(key);
+        const d = scales[i], lo = Math.max(0,Math.ceil((x-room[scales.length-i-1])/d));
+        for (let c=Math.min(u,Math.floor(x/d)); c>=lo; c--) {
+          const rest = search(i+1,x-c*d);
+          if (rest !== null) {
+            const result = c ? [[d,c],...rest] : rest;
+            memo.set(key,result);
+            return result;
+          }
+        }
+        memo.set(key,null);
+        return null;
+      }
+      function solve(x) {
+        const parts = search(0,x);
+        if (!parts) return null;
+        return {parts,items:parts.flatMap(([d,c]) => prefix(c).map(y => y*d))};
+      }
+      return {u,scales,total:room.at(-1),prefix,solve,can:x => search(0,x) !== null};
+    }
+    return {prepare};
+  }
+
   function sigmaTools(data) {
     const {numeral} = numbers(data), {observe,read,value} = partitionTools(data);
     const {block,value:power,inverse,reader} = Object.fromEntries(
@@ -1573,5 +1632,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

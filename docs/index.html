@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=sigma1">
-  <script defer src="actions.js?v=sigma1"></script>
-  <script defer src="symbols.js?v=sigma1"></script>
-  <script defer src="numbers.js?v=sigma1"></script>
-  <script defer src="atlas.js?v=sigma1"></script>
+  <link rel="stylesheet" href="lesson.css?v=pract1">
+  <script defer src="actions.js?v=pract1"></script>
+  <script defer src="symbols.js?v=pract1"></script>
+  <script defer src="numbers.js?v=pract1"></script>
+  <script defer src="atlas.js?v=pract1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1533,6 +1533,30 @@ Fix j t c = c (Cut j) t</p>
             <p>For the first exercise, Python finds all factorizations and the browser reads each SK record as a number and as a divisor sum. In the second exercise SK returns an exponent or rejects the input. The browser formats the corresponding power of two.</p>
             <p><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/inverse_sigma.md">Proof, search rules and exact domain</a></p>
             <details><summary>Expanded SK terms</summary><p class="mdFormula" id="sgTerms"></p></details>
+          </details>
+        </section>
+        <section class="logicLab" id="practical" aria-label="Divisor sums without reuse">
+          <h2>Same total, different gaps</h2>
+          <p class="guide">Both 66 and 70 have eight divisors adding up to 144. Start with at most one copy of each divisor. Can you make 4? Try 18 next, then allow a second copy.</p>
+          <div class="logicInputs">
+            <label>Number <select id="prN"></select></label>
+            <label>Copies per divisor <select id="prCopies"><option>1</option><option>2</option></select></label>
+            <label>Target <select id="prTarget"></select></label>
+          </div>
+          <div id="prCoins" aria-label="Available divisors"></div>
+          <p id="prReach"></p>
+          <div id="prStrip" role="group" aria-label="Try a small target"></div>
+          <p class="guide">Choose a small target above. Green numbers are possible. A crossed-out number is a gap.</p>
+          <div aria-live="polite" id="prResult">
+            <strong id="prAnswer"></strong>
+            <p id="prWhy"></p>
+          </div>
+          <details>
+            <summary>How do we find a sum after a gap?</summary>
+            <p>For 70 with one copy each, the divisors 1 and 2 cover 0 through 3. The next prime is 5, so 4 is missing. All eight divisors fall into four groups. Each group is a copy of (1, 2) scaled by 1, 5, 7 or 35.</p>
+            <p>To make 18, the largest-first rule would take 14 and get stuck at 4. Instead use 7 × 1 + 5 × 2 + 1 × 1. The browser searches for group totals and pure SK constructs the smaller sums inside each group.</p>
+            <p><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/practical_numbers.md">Proof of the first gap, multiple copies and search after the gap</a></p>
+            <details><summary>Expanded SK terms</summary><p class="mdFormula" id="prTerms"></p></details>
           </details>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">

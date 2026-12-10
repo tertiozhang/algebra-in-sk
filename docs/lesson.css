@@ -118,6 +118,17 @@
 #sgActions button{padding:7px 10px;font-size:.9rem}
 #sgResult p{margin:6px 0 0}
 #sgTerms{overflow-wrap:anywhere;max-height:16rem;overflow:auto}
+#prCoins{display:flex;gap:6px;flex-wrap:wrap}
+#prStrip{display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:5px}
+@media(max-width:1120px){#prStrip{grid-template-columns:repeat(7,minmax(0,1fr))}}
+#prCoins span,#prStrip button{padding:7px 8px;text-align:center;min-width:34px;font:500 .93rem var(--mono);border-radius:7px;background:#eef0f5;color:#485673}
+#prCoins .prTaken{background:#5145cd;color:white}
+#prStrip button{min-width:0;padding:7px 1px;background:#ddf5ea;color:#115744;cursor:pointer;border:1px solid transparent}
+#prStrip button.prGap{background:#fff1e5;color:#8f4216;text-decoration:line-through}
+#prStrip button[aria-pressed=true]{outline:2px solid #5145cd;outline-offset:1px}
+#prResult{margin-top:12px;padding:14px;border-radius:10px;background:#f3f2ff;color:#4334b0}
+#prResult p{margin:6px 0 0}
+#prTerms{overflow-wrap:anywhere;max-height:15rem;overflow:auto}
 @media(max-width:520px){#cfResults{grid-template-columns:1fr}#cfTable{font-size:.8rem}#cfTable th{overflow-wrap:anywhere}}
 #csControls #csNext{color:white;background:#5145cd;border-color:#5145cd}
 #csControls #csNext:disabled{background:#eff0f5;border-color:#eff0f5;color:#666d84;cursor:default}
