@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=coin1">
-  <script defer src="actions.js?v=coin1"></script>
-  <script defer src="symbols.js?v=coin1"></script>
-  <script defer src="numbers.js?v=coin1"></script>
-  <script defer src="atlas.js?v=coin1"></script>
+  <link rel="stylesheet" href="lesson.css?v=fib1">
+  <script defer src="actions.js?v=fib1"></script>
+  <script defer src="symbols.js?v=fib1"></script>
+  <script defer src="numbers.js?v=fib1"></script>
+  <script defer src="atlas.js?v=fib1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1386,6 +1386,33 @@ Fix j t c = c (Cut j) t</p>
             <p>The page builds a finite table. A single SK term reads it in both directions using K or K I. The table below the results shows only the relevant remainder.</p>
             <p><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/coin_frontier.md">Proof, sharp bound and table verification</a></p>
             <details><summary>Expanded SK term for the minimum</summary><p id="cfTerm" class="mdFormula"></p></details>
+          </details>
+        </section>
+        <section class="logicLab" id="fibonacci" aria-label="Fibonacci representations">
+          <h2>How many shortest sums can one number have?</h2>
+          <p class="guide">Start with 1 and 2. Add the last two numbers to get the next one. A standard sum uses each number at most once and skips at least one place between choices. A shortest sum may repeat a number.</p>
+          <div class="logicInputs" id="zfControls">
+            <label>First number <select id="zfX"></select></label>
+            <label>Second number <select id="zfY"></select></label>
+            <button type="button" id="zfNext">Next example</button>
+          </div>
+          <div aria-live="polite">
+            <p id="zfInput"></p>
+            <p id="zfOutput"></p>
+            <p id="zfPositions"></p>
+            <strong id="zfAnswer"></strong>
+            <ol id="zfList"></ol>
+            <p id="zfReason"></p>
+          </div>
+          <details>
+            <summary>How do two counters find every tie?</summary>
+            <p>Number the places 0, 1, 2, 3, … for 1, 2, 3, 5, … . Two places three apart can meet at two copies of the place just below the higher one. For example, 1 + 5 becomes 3 + 3. The bottom pair 1 + 3 also becomes 2 + 2.</p>
+            <p>Move from left to right. Start at (1, 0). The first count records paths that skipped the previous pair. The second counts paths that changed it, moving the current place down by one.</p>
+            <p>Skipping takes both counts. Changing takes the first count for a gap of three or the bottom pair, the second for any other gap of two, and zero otherwise. Add the final counts. Try 6 + 13 to see a change create a new choice.</p>
+            <p>The browser encodes the inputs and lists the alternatives. SK adds the two lists of positions and counts the shortest sums independently.</p>
+            <p><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/zeckendorf.md">Proof and the sharp Fibonacci bound</a></p>
+            <details><summary>Expanded SK addition</summary><p id="zfAdd" class="mdFormula"></p></details>
+            <details><summary>Expanded SK count</summary><p id="zfCount" class="mdFormula"></p></details>
           </details>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">

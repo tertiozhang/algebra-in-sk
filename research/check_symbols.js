@@ -932,6 +932,31 @@ console.log("145 pairs of schedules and 6 triples in both forms");
   console.log(count,"coin queries,",isolated,"separately possible but incompatible");
 }
 
+{
+  const run = Symbolic.fibonacciTools(SK_NUMBERS);
+  const inputs = [...Array(28).keys(),89,116,377];
+  const best = Array.from({length:755},() => [Infinity,0]);
+  best[0] = [0,1];
+  for (let u=1,v=2; u<best.length; [u,v]=[v,u+v]) {
+    for (let n=u; n<best.length; n++) {
+      const [k,m] = best[n-u], [l,c] = best[n];
+      if (k+1 <= l) best[n] = [k+1,m + (k+1 === l ? c : 0)];
+    }
+  }
+  for (const x of inputs) for (const y of inputs) {
+    const {weights,z,ways,rows} = run(x,y);
+    assert.deepEqual([z.length,ways],best[x+y]);
+    assert.ok(z.every((u,i) => !i || u-z[i-1] >= 2));
+    assert.equal(new Set(rows.map(r => r.join(","))).size,ways);
+    for (const r of rows) {
+      assert.equal(r.length,z.length);
+      assert.ok(r.every((u,i) => !i || u>=r[i-1]));
+      assert.equal(r.reduce((n,i) => n+weights[i],0),x+y);
+    }
+  }
+  console.log(inputs.length**2,"Fibonacci sums, minimum lengths and all ties");
+}
+
 const pt = Symbolic.partitionTools(SK_NUMBERS);
 let partitionsChecked = 0;
 function doublePartitions(m) {

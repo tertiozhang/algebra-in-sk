@@ -3460,4 +3460,138 @@ There is also a difference between `None` and `Some 0`. For a target of 0, use n
 
 [Swap used and unused space](https://tertiozhang.github.io/algebra-in-sk/#numbers/coin-frontier) · [Why the table is finite](../../research/coin_frontier.md) · [Replay](../../research/coin_frontier.py)
 
+## How many shortest sums are there?
+
+Write down 1 and 2. Add the last two numbers to get the next one. This gives 3, 5, 8, 13, … . This is the **Fibonacci sequence**. Here we start with just one copy of 1.
+
+### A number as a list of places
+
+Number the places starting at zero. The first row gives the place and the second gives its value. `Nil` is an empty list. `Cons` puts a place at the front. We write `[0,3]` for `Cons 0 (Cons 3 Nil)`.
+
+```text
+i       0   1   2   3   4   5   6   7   8   9
+w       1   2   3   5   8  13  21  34  55  89
+
+Nil   := [ch] h
+Cons  := [xtch] c x t
+Six   := Cons 0 (Cons 3 Nil)
+Eight := Cons 4 Nil
+
+[0,3]    1 + 5 = 6
+[4]      8
+[0,3,4]  1 + 5 + 8 = 14
+```
+
+In a standard sum, list the places in increasing order. Use each at most once and never choose two consecutive places. In `[0,3,4]` the places 3 and 4 are neighbors. Their values 5 and 8 add up to 13, the very next value. So 14 becomes `[0,5]`.
+
+### Add before finding the total
+
+`Put` inserts a place into a standard list. `AddFib` takes places from the right end of the first list and puts them into the second. Each `↝` shows a result read from an SK calculation. The definitions appear at the end of this section.
+
+```text
+AddFib Six Eight
+  ↝ Put 0 (Put 3 [4])
+  ↝ Put 0 [5]
+  ↝ [0,5]                  1 + 13 = 14
+
+AddFib [1] [1]     ↝ [0,2]       2 + 2 = 1 + 3
+AddFib [0] [0]     ↝ [1]         1 + 1 = 2
+AddFib [2] [2]     ↝ [0,3]       3 + 3 = 1 + 5
+```
+
+What if a place appears twice? Move one copy one step to the right. How much is missing now? In 3 + 3, moving one 3 to 5 leaves 1 to make up. That 1 sits two places to the left of the original 3. This works from place 2 onward. Places 1 and 0 have no such place on the left. The examples 2 + 2 and 1 + 1 cover these two cases.
+
+Now add 12 to itself. The list `[0,2,4]` stands for 1 + 3 + 8. One insertion can start a whole chain of changes.
+
+```text
+AddFib [0,2,4] [0,2,4]
+  ↝ Put 0 (Put 2 (Put 4 [0,2,4]))
+  ↝ Put 0 (Put 2 [1,3,5])
+  ↝ Put 0 [1,6]
+  ↝ [2,6]                       3 + 21 = 24
+```
+
+Why must this stop? Multiply each summand by itself and add the results. Changing 3 + 3 to 1 + 5 raises this score from 18 to 26. Merging two terms or spreading two equal terms apart always increases the score. It cannot exceed the total multiplied by itself.
+
+Why is there just one standard answer? Try 1, 2, 3, 5. Without 5 the allowed choices make 0 through 4 exactly once each. With 5 we must skip 3. We can choose 1, 2 or neither, making 5 through 7. The intervals meet without overlap. Each new place gives another split of this kind.
+
+### Is the standard sum the only shortest one?
+
+No change ever adds terms. Every sum ends in the same standard form, so that form is shortest. Allowing repeats can give several equally short answers.
+
+```text
+19 = 1 + 5 + 13     [0,3,5]
+   = 3 + 3 + 13     [2,2,5]
+   = 3 + 8 + 8      [2,4,4]
+```
+
+Read down the three lines. Places 0 and 3 are three steps apart. Replace them by two copies of place 2. Now the second 2 and the 5 are three steps apart, opening another choice. Counting only the opportunities visible in the first line would miss the last sum.
+
+To find every tie, imagine taking any shortest sum back to the standard one. No step can reduce the length. Run these steps backward. The only choices are to replace two places three apart by two equal places or to change the bottom pair 0 and 2 into two copies of 1. Without either opportunity, the shortest sum is unique.
+
+### Two counters remember every choice
+
+Read neighboring entries of the original list from left to right. Keep two counts `(a,b)`. The first counts ways that skipped the previous pair. The second counts ways that changed it. Start at `(1,0)` because there is one way to do nothing.
+
+- Skip this pair. Every path can continue, so the new a is the old a + b.
+- To change a pair three places apart or the bottom pair 0 and 2, the previous pair must have been skipped. The new b is the old a.
+- For any other gap of two, the previous change is needed to move the left endpoint down one place and open a gap of three. The new b is the old b.
+- A gap of four or more leaves no choice to change. The new b is zero.
+
+Compute both new counts from the old ones. Add the final counts.
+
+```text
+CountFib [0,3,5]   ↝ 3
+(1,0)  →  (1,1)  →  (2,1)      2 + 1 = 3
+
+CountFib [0,3,6,9] ↝ 5
+(1,0)  →  (1,1)  →  (2,1)  →  (3,2)      3 + 2 = 5
+```
+
+In the second example all four places are spaced three apart. Try to find all five shortest sums.
+
+```text
+116 = 1 +  5 + 21 + 89
+    = 1 +  5 + 55 + 55
+    = 1 + 13 + 13 + 89
+    = 3 +  3 + 21 + 89
+    = 3 +  3 + 55 + 55
+```
+
+The second count never exceeds the first. Each step can reach at most `(a+b,a)`. Gaps of three attain that bound at every step. For shortest lengths 1, 2, 3, 4, 5, … the maximum counts are **1, 2, 3, 5, 8, …** . The sequence we used for the summands has turned up again in the number of ways to choose them.
+
+### Expand both operators
+
+Recall the successor `N`, the predecessor `P` that stops at zero, addition `Plus`, three-way comparison `C` and the right-to-left list reader `Fold`. Brackets around letters such as `[gijt]` remove variables by bracket abstraction. Brackets around numbers such as `[0,3]` denote a list of places.
+
+```text
+Front  := [ijt] Cons i (Cons j t)
+Before := [gijt] C (N i) j (Front i j t) (g g (N j) t) (Front i j t)
+Twin   := [git] i (K (Cons (P (P i)) (g g (N i) t))) (g g (N i) t)
+Place  := [gijt] C i j (Before g i j t) (Twin g i t) (g g j (g g i t))
+Loop   := [gil] l (Place g i) (Cons i Nil)
+Put    := Loop Loop
+AddFib := [ab] Fold Put b a
+```
+
+`Place` compares the incoming i with the first entry j. When i is smaller, `Before` tests for neighbors. When they agree, `Twin` handles the repeated place. When i is larger, insert it into the tail and then reinsert j because the tail may have changed. Applying `g g` continues the same operation.
+
+```text
+Hit      := [ijab] C (N (N (N i))) j 0 a (i (K b) a)
+Step     := [giabjt] g g j t (Plus a b) (Hit i j a b)
+Walk     := [gitab] t (Step g i a b) (Plus a b)
+Begin    := [it] Walk Walk i t 1 0
+CountFib := [l] l Begin 1
+
+CountFib (AddFib Six Eight)   ↝ 1
+CountFib (AddFib [1] [1])     ↝ 2
+CountFib (AddFib [0,3] [5])   ↝ 3
+CountFib (AddFib [0,3,6] [9]) ↝ 5
+CountFib Nil                  ↝ 1
+```
+
+`Hit` compares i + 3 with j to select the new b. `Step` passes both new counts on. The empty list `Nil` represents zero, which has one shortest sum, the empty sum.
+
+[Try a pair of numbers](https://tertiozhang.github.io/algebra-in-sk/#numbers/fibonacci) · [Why a left-to-right pass counts each sum once](../../research/zeckendorf.md) · [Replay](../../research/zeckendorf.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

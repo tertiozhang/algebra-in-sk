@@ -651,6 +651,41 @@ const Symbolic = (() => {
     };
   }
 
+  function fibonacciTools(data) {
+    const {numeral} = numbers(data), {values,value} = partitionTools(data);
+    const add = parse(data.zeckendorf.add), count = parse(data.zeckendorf.count);
+    const nil = parse(data.partitions.nil), cons = parse(data.partitions.cons);
+    const encode = z => z.reduceRight((t,i) => apply(cons,numeral(i),t),nil);
+    function all(z) {
+      if (z.length < 2) return [z];
+      const [i,j,...t] = z;
+      const rows = all([j,...t]).map(r => [i,...r]);
+      if (j-i === 3 || (i === 0 && j === 2)) {
+        for (const r of all([j-1,...t])) rows.push([j-1,...r]);
+      }
+      return rows;
+    }
+    return (x,y) => {
+      const weights = [1,2];
+      while (weights.at(-1) <= x+y) weights.push(weights.at(-1)+weights.at(-2));
+      function indices(n) {
+        const z = [];
+        for (let i=weights.length-1; i>=0; i--) {
+          if (weights[i] <= n) {
+            z.unshift(i);
+            n -= weights[i];
+          }
+        }
+        return z;
+      }
+      const a = indices(x), b = indices(y);
+      const sum = apply(add,encode(a),encode(b));
+      const z = values(sum), ways = value([count,sum]), rows = all(z);
+      if (ways !== rows.length) throw Error("Shortest sum count disagrees with enumeration");
+      return {weights,a,b,z,ways,rows};
+    };
+  }
+
   function coinTools(data) {
     const {I,numeral} = numbers(data), {observe,value} = partitionTools(data);
     const pair = parse(data.coinFrontier.pair), ask = parse(data.coinFrontier.ask);
@@ -1455,5 +1490,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

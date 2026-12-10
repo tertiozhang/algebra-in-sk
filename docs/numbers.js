@@ -2012,6 +2012,45 @@
   el("cfTerm").textContent = SK_NUMBERS.coinFrontier.ask;
   changePieces();
 
+  const zfRun = Symbolic.fibonacciTools(SK_NUMBERS);
+  const zfX = el("zfX"), zfY = el("zfY");
+  for (const n of [...Array(28).keys(),89,116,377]) {
+    zfX.add(new Option(n,n));
+    zfY.add(new Option(n,n));
+  }
+  function showFibonacci() {
+    const x = +zfX.value, y = +zfY.value;
+    const {a,b,weights,z,ways,rows} = zfRun(x,y);
+    const sum = t => t.length ? t.map(i => weights[i]).join(" + ") : "0";
+    el("zfInput").textContent = "Add (" + sum(a) + ") + (" + sum(b) + ")";
+    el("zfOutput").textContent = (x+y) + " = " + sum(z);
+    el("zfPositions").textContent = "SK positions   [" + a + "] + [" + b + "] → [" + z + "]";
+    el("zfAnswer").textContent = ways + (ways === 1 ? " shortest sum" : " shortest sums")
+      + " · " + z.length + (z.length === 1 ? " term" : " terms");
+    el("zfList").replaceChildren(...rows.map((r,i) => {
+      const li = document.createElement("li");
+      li.textContent = (r.length ? sum(r) : "Empty sum") + (i ? "" : "  ·  standard");
+      return li;
+    }));
+    const j = z.findIndex((v,i) => i && (v-z[i-1] === 3 || (z[i-1] === 0 && v === 2)));
+    el("zfReason").textContent = j < 0
+      ? "No pair in the standard sum can change into two equal terms. The shortest sum is unique."
+      : "One possible change is " + sum(z.slice(j-1,j+1)) + " → " + sum([z[j]-1,z[j]-1])
+        + ". The total and the number of terms stay the same.";
+  }
+  const zfExamples = [[27,89],[6,13],[12,12],[2,2],[116,377]];
+  let zfIndex = 0;
+  function zfExample() {
+    [zfX.value,zfY.value] = zfExamples[zfIndex];
+    zfIndex = (zfIndex+1) % zfExamples.length;
+    showFibonacci();
+  }
+  el("zfNext").onclick = zfExample;
+  zfX.onchange = zfY.onchange = showFibonacci;
+  el("zfAdd").textContent = SK_NUMBERS.zeckendorf.add;
+  el("zfCount").textContent = SK_NUMBERS.zeckendorf.count;
+  zfExample();
+
   const partTools = Symbolic.partitionTools(SK_NUMBERS);
   const partTotal = el("partTotal"), partStart = el("partStart");
   const partText = p => p.length ? p.join(" + ") : "∅";
