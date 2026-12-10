@@ -36,6 +36,8 @@
 
 [如果只读到第五次呢？](book/zh/natural-numbers.md#如果只读到第五次呢) 同一道题，两边都用 96 步做完。[点选停止位置](https://tertiozhang.github.io/algebra-in-sk/#numbers/prefixes)，看看谁先露出第五个动作。
 
+[只差一步，加一以后会怎样？](book/zh/natural-numbers.md#只差一步加一以后会怎样) 同样在前面加一次后继，一对写法中途的最大差距翻倍，另一对从此可以安全替换。[怎样跳过中间的重复块](研究日志.md#L3144)。
+
 **[《从 S 和 K 开始的数学》第一册](book/zh/README.md)** · [English edition](book/en/README.md)
 
 从[第一课](book/zh/01-reading.md)开始，先读短式，再代入和展开，用两条基本规则核对它为什么成立。借此认识有序对、结合律、群和无限序列。到[第八课](book/zh/08-counting.md)，同一个复合算子还能做乘法。八课共 24 道练习，附解答。
@@ -185,7 +187,7 @@ python3 -B verify.py
 
 第一条命令会找到 K 和 S K，并打印规约过程。第二条同时寻找一种打包方式和两个解包算子。[求解器](research/synthesize.py)默认搜索至多三个叶子的函数体，每侧至多规约 64 步。找到公共规约结果可以作为证明，预算耗尽时结论仍然是未知。
 
-`verify.py` 依次运行 70 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 依次运行 71 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

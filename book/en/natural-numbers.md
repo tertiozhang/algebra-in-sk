@@ -754,4 +754,61 @@ The previous guarantee that P never takes longer depends on **reading the entire
 
 [Choose a stopping point and inspect the SK step](https://tertiozhang.github.io/algebra-in-sk/#numbers/prefixes) · [How to find the worst stopping point](../../research/number_prefixes.md)
 
+## What can one extra step change?
+
+```text
+I := S K K      B := S (K S) K      N := S B
+A := B S (B B)  2 := N I            3 := N 2
+
+J₃ := I (I I)    J₄ := I J₃    J₆ := I (I J₄)
+T  := A (B I J₃) (I (I (2 I)))
+X  := A (B I J₆) (A (3 I) (B I (B I I)))
+Y  := A (I (2 (I (2 I)))) T
+Z  := A (3 J₄) T
+```
+
+Start with the short names inside these expressions. The subscripts on `J₃`, `J₄` and `J₆` count copies of `I`. Returning an input unchanged several times has the same effect as doing it once. The same goes for `3 I`. Circle each part that represents one. You will find that T represents two, and X, Y and Z each add one and two.
+
+```text
+X f x →* f (f (f x))      31 + 31 + 14
+Y f x →* f (f (f x))      48 + 25 + 15
+Z f x →* f (f (f x))      49 + 25 + 15
+```
+
+Look closely at Y and Z. Only the first cost differs, by one step. Now try the same calculation twice. The second time, use `N` to add one to three before starting.
+
+```text
+X 2 2 f x       →* f²⁵⁶ x          2³ = 8       2⁸ = 256
+(N X) 2 2 f x   →* f⁶⁵⁵³⁶ x        2⁴ = 16      2¹⁶ = 65,536
+```
+
+Replacing X with Y or Z leaves the final action count unchanged. Here are the total steps up to two points in the first calculation.
+
+| Stop | X | Y | Z |
+|---|---:|---:|---:|
+| Action 241 | 4,392 | 4,389 | 4,390 |
+| All 256 actions | 4,556 | 4,556 | 4,557 |
+
+At action 241, X first falls three steps behind Y, its largest deficit. They finish tied.
+
+Arrange the 65,536 actions in the second calculation in 256 rows of 256. Find the 241st place in row 241. There are 240 complete rows before it, so its position is
+
+```text
+240 × 256 + 241 = 61,681
+```
+
+| Stop after adding one | N X | N Y | N Z |
+|---|---:|---:|---:|
+| Row 1, place 241 | 4,642 | 4,648 | 4,650 |
+| Row 241, place 241 | 1,102,716 | 1,102,710 | 1,102,952 |
+| All 65,536 actions | 1,171,414 | 1,171,414 | 1,171,671 |
+
+**Why did three steps become six?** For this calculation, the row and the place within it each contribute the original difference at that position. Each complete row before it also contributes the original finish difference. X and Y finished tied, so this last contribution is zero. Row 241 accounts for three steps and place 241 accounts for three more.
+
+With Z, the finish difference matters. Z took one extra step at the finish, so crossing 240 rows adds 240 steps. Saving two steps on the row and another two on the place still leaves Z 236 steps behind X. Check the difference in the table.
+
+Add one again. How far behind Y can X fall? The inner action count doubles again. Arrange the outer actions in a new square. The row and the place each contribute the previous deficit, and the finish difference stays at zero. This time the largest deficit is 6 + 6 = 12 steps. We can answer the question without even working out how large the next table would be.
+
+[Why the row calculation works and how to skip repeated blocks](../../research/number_prefix_blocks.md) · [Replay the three expressions](../../research/number_prefix_blocks.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.
