@@ -575,6 +575,36 @@
   target.onchange = goal.onchange = showDescent;
   showDescent();
 
+  const quarterTarget = el("quarterTarget");
+  for (const [k] of SK_NUMBERS.quarters.rows) quarterTarget.add(new Option(4**k, k));
+  quarterTarget.value = 3;
+  el("quarterTerms").textContent = "Quarter (Search d) n Read m\n\nQuarter := " + SK_NUMBERS.quarters.term;
+  function showQuarter() {
+    const k = +quarterTarget.value, n = 4**k, table = el("quarterRuns").tBodies[0];
+    const chain = Array.from({length:k+1}, (_, i) => 4**(k-i));
+    el("quarterPath").textContent = chain.join(" → ");
+    const runs = [0, 1].map(i => Symbolic.quarters(SK_NUMBERS, i, k));
+    const shared = 40*n + k*k + 141*k;
+    const predicted = [shared + 50 * 2**k + 554, shared + 146 * 2**k + 1404];
+    table.replaceChildren();
+    runs.forEach(({steps, pair}, i) => {
+      if (!pair || pair[0] !== 0 || pair[1] !== 2**k) throw Error("Unexpected quarter result");
+      const row = table.insertRow(), label = document.createElement("th");
+      label.scope = "row";
+      label.textContent = i ? "Closest pair" : "Smallest x";
+      row.append(label);
+      row.insertCell().textContent = predicted[i].toLocaleString("en-US");
+      row.insertCell().textContent = steps.toLocaleString("en-US");
+    });
+    el("quarterAnswer").textContent = "Start with (0, 1) at the right. Double both entries " +
+      (k === 1 ? "once" : k + " times") + " to get (" + runs[0].pair.join(", ") + ").";
+    el("quarterCompare").textContent = runs.every((r, i) => r.steps === predicted[i]) ?
+      "Both counts match. The solver receives only the target, with no depth setting." :
+      "The observed counts disagree with the prediction.";
+  }
+  quarterTarget.onchange = showQuarter;
+  showQuarter();
+
   const labels = {
     "1110":"NAND", "0001":"AND", "0111":"OR", "0110":"Exclusive OR",
     "1001":"Equivalence", "1000":"NOR", "1101":"m implies n", "1011":"n implies m",

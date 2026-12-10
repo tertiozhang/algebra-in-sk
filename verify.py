@@ -11,7 +11,7 @@ EXPERIMENTS = (
     "number_observation", "number_flip", "number_remainder", "number_division",
     "number_divisibility", "number_blocks", "number_profiles", "number_weights",
     "number_nested", "number_towers", "number_prefixes", "number_prefix_blocks",
-    "diophantine_squares", "square_descent",
+    "diophantine_squares", "square_descent", "square_quarter",
     "count_separation", "parallel_counts", "carry_groups",
     "first_last", "square", "program_group", "cube_certificate", "partial_extensions",
     "observable_states", "row_factor", "hidden_groups", "color_capacity",

@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=descent1">
-  <script defer src="actions.js?v=descent1"></script>
-  <script defer src="symbols.js?v=descent1"></script>
-  <script defer src="numbers.js?v=descent1"></script>
-  <script defer src="atlas.js?v=descent1"></script>
+  <link rel="stylesheet" href="lesson.css?v=quarter1">
+  <script defer src="actions.js?v=quarter1"></script>
+  <script defer src="symbols.js?v=quarter1"></script>
+  <script defer src="numbers.js?v=quarter1"></script>
+  <script defer src="atlas.js?v=quarter1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -396,6 +396,33 @@
             <div class="skline" id="descentTerms"></div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/square_descent.md">Derive the change of variables and check the costs ↗</a>
+        </section>
+        <section class="logicLab" id="quarters" aria-label="Automatic quartering">
+          <h2>Two halvings in one step</h2>
+          <p>When the target is divisible by four, both numbers must be even. Divide the target by four and keep the same goal. On the way back, double each number.</p>
+          <div class="logicInputs">
+            <label>Power of four <select id="quarterTarget"></select></label>
+          </div>
+          <div id="quarterPath" aria-live="polite"></div>
+          <p id="quarterAnswer"></p>
+          <table id="quarterRuns" aria-label="Predicted and observed SK steps">
+            <thead><tr><th scope="col">Goal</th><th scope="col">Predicted</th><th scope="col">Observed</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p id="quarterCompare"></p>
+          <details>
+            <summary>How can we predict each count?</summary>
+            <p>For n = 4ᵏ and k ≥ 1, the two formulas count every S or K reduction, including reading the answer. The browser runs both searches independently of the formulas.</p>
+            <div class="skline">Smallest x   40n + 50·2ᵏ + k² + 141k + 554
+Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
+            <p>Both start by counting groups of four. The original search tries successive squares and compares them with the target. Even the first half of those comparisons costs at least a constant times n√n. These bounds use the value of n and the same unary input in each program.</p>
+          </details>
+          <details>
+            <summary>Inspect the automatic SK program</summary>
+            <p>Quarter takes a solver and a number. It handles zero separately and calls the solver when one, two or three items remain after grouping. The solver receives the entire current target in that case.</p>
+            <div class="skline" id="quarterTerms"></div>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/square_quarter.md">Check the exact counts and the growth bound ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>

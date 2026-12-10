@@ -252,6 +252,16 @@ for (const n of SK_NUMBERS.descent.inputs) {
 }
 console.log(transports, "searches with the same first solution for each target and objective");
 
+for (const [k, control, direct, gap] of SK_NUMBERS.quarters.rows) {
+  assert.equal(control, 40 * 4**k + k*k + 107*k + 64);
+  for (const [i, expected] of [direct, gap].entries()) {
+    const {pair, steps} = Symbolic.quarters(SK_NUMBERS, i, k);
+    assert.equal(String(pair), "0," + 2**k);
+    assert.equal(steps, expected);
+  }
+}
+console.log("12 automatic quarter searches with exact costs");
+
 let decisions = 0;
 assert.equal(Object.keys(SK_NUMBERS.tests).length, 16);
 for (const bits of Object.keys(SK_NUMBERS.tests)) {

@@ -84,7 +84,12 @@ const Symbolic = (() => {
   function numbers(data) {
     const terms = Object.fromEntries(Object.entries(data.terms).map(([k, t]) => [k, parse(t)]));
     const {I, N} = terms;
-    const numeral = k => k === 0 ? ["K", I] : k === 1 ? I : [N, numeral(k - 1)];
+    function numeral(k) {
+      if (k === 0) return ["K", I];
+      let t = I;
+      for (let i = 1; i < k; i++) t = [N, t];
+      return t;
+    }
     return {...terms, numeral};
   }
 
@@ -336,6 +341,12 @@ const Symbolic = (() => {
       parse(decoders[index]), parse(decoders[1-index]), numeral(n), observer, "m"));
   }
 
+  function quarters(data, index, k) {
+    const {search, decoders, observer} = data.squares;
+    const solver = [parse(search), parse(decoders[index])];
+    return readSolution(apply(parse(data.quarters.term), solver, numbers(data).numeral(4**k), observer, "m"));
+  }
+
   function readSolution(t) {
     function read(value, f, end) {
       let k = 0;
@@ -381,5 +392,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, descent, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, descent, quarters, logic, calculate, write, showSteps};
 })();

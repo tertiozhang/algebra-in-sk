@@ -887,4 +887,52 @@ H takes a solver and returns another solver. The number at the front tells us ho
 
 [How to derive the transformation and prove coverage](../../research/square_descent.md) · [Check with two reducers](../../research/square_descent.py)
 
+## Two halvings in one step
+
+Compare these two routes. B multiplies, so `B 2 x` doubles x.
+
+```text
+Twice := [xy] Hit (B 2 x) (B 2 y)
+Lift 3 4 ⇓ (1, 7)
+Lift 1 7 ⇓ (6, 8)
+Twice 3 4 ⇓ (6, 8)
+```
+
+Take the difference and sum, then take the difference and sum again. Why do we always get twice the original numbers? Replace (3,4) by (x,y). The second difference is (y+x)−(y−x) = 2x and the second sum is (y−x)+(y+x) = 2y.
+
+Start with 100. Dividing by four gives 25. Doubling both entries of its solution (3,4) gives (6,8). Could we miss any other solutions by working this way?
+
+Cover a square grid with blocks two cells wide and two cells high. An even side length lets us cover the whole grid. An odd side length leaves a row and a column. Set aside their shared corner. The two remaining strips have the same even length, so together they contain a multiple of four cells. A square therefore leaves either zero or one on division by four. For two squares to add to a multiple of four, both remainders must be zero. **Both original numbers must be even, so every solution can make the return trip.**
+
+Let SK decide when to divide by four. Count beans in groups of four. The letters `a b c d` are instructions for zero, one, two or three beans left over. The number after the chosen letter counts complete groups.
+
+```text
+Start := [abcd] a 0
+Turn  := [tabcd] t b c d (B a N)
+4 Turn Start a b c d ⇓ a 1
+7 Turn Start a b c d ⇓ d 1
+8 Turn Start a b c d ⇓ a 2
+```
+
+With no leftovers, pass the group count to the next round and double the two entries of the returning answer. With leftovers, let the original solver take over. Watch out for zero. Dividing zero by four gives zero again, so we return (0,0) immediately. Again and Rest below are abbreviations inside Body. Substitute their definitions before eliminating the letters.
+
+```text
+Again := [q] r r j q Twice Miss
+Rest  := K (j n)
+Body  := [rjn] n (K (n Turn Start Again Rest Rest Rest)) (Hit 0 0)
+Quarter := Body Body
+
+Quarter (Search XY) 100 ⇓ (0, 10)
+Quarter (Search Gap) 100 ⇓ (6, 8)
+Quarter (Search XY)  64 ⇓ (0, 8)
+```
+
+[Try 64](https://tertiozhang.github.io/algebra-in-sk/#numbers/quarters). The program goes from 64 to 16, 4 and 1. On the way back it takes (0,1) to (0,2), (0,4) and (0,8). Nobody had to tell it how many times to divide.
+
+For targets like 4, 16, 64 and 256, formed by repeatedly multiplying by four, we can even predict exactly how many steps this program will take. Choose 4,096 and compare the predictions with the counts from the two SK rules.
+
+Going from 64 to 4,096, the difference between the two counts grows from 1,618 to 6,994 steps. Yet dividing the difference by the smaller count gives about 41% at first and only about 4% at the end. The number of extra steps and the fraction of extra work tell different stories.
+
+[How to predict the number of steps](../../research/square_quarter.md) · [Check each calculation](../../research/square_quarter.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.
