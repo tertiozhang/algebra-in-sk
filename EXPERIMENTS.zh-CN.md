@@ -26,6 +26,8 @@
 
 [从运算反推权重](research/number_weights.py)检验完整算术读数下的剪枝条件。对 1 至 266 的最短表示逐对核对，找到两项比较失效的首个数，并用[两个五](https://tertiozhang.github.io/algebra-in-sk/#numbers/fives)演示底数的作用。见[一般证明和有限边界](研究日志.md#L2831)。
 
+[嵌套乘方](research/number_nested.py)按长度和逐项成本合并等价候选，寻找[两种三](https://tertiozhang.github.io/algebra-in-sk/#numbers/nested)。比较全部正整数底数仍会误删在第二层胜出的写法。见[一般证明、32 叶的有限最小性及复现边界](研究日志.md#L2906)。
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。
@@ -283,6 +285,7 @@ python3 -B research/number_divisibility.py
 python3 -B research/number_blocks.py
 python3 -B research/number_profiles.py
 python3 -B research/number_weights.py
+python3 -B research/number_nested.py
 python3 -B research/atlas.py
 python3 -B research/semigroups.py
 python3 -B research/check_synthesis.py

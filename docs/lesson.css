@@ -78,10 +78,10 @@
 #sixTable td{background:#e1f6ef;color:#126449}
 #sixTable td.skipped{background:#f6f7fa;color:#70778a}
 #sixTable tr.selected th{background:var(--tint);color:#4030ad}
-#fiveTable th,#fiveTable td{padding:6px 0;font-variant-numeric:tabular-nums}
-#fiveTable th:first-child{width:4.4rem}
-#fiveTable .selected>*{background:var(--tint);color:#4030ad}
-#fiveTable tbody tr:last-child>*{background:#e1f6ef;color:#126449}
+.powerCosts th,.powerCosts td{padding:6px 0;font-variant-numeric:tabular-nums}
+.powerCosts th:first-child{width:4.4rem}
+.powerCosts .selected>*{background:var(--tint);color:#4030ad}
+.powerCosts tbody tr:last-child>*{background:#e1f6ef;color:#126449}
 @media(max-width:350px){#layerTable th,#layerTable td{padding-inline:0;min-width:1.4em}}
 #divModes{grid-template-columns:repeat(3,minmax(0,1fr))}
 #divModes button{font-size:clamp(.76rem,3.4vw,.91rem)}

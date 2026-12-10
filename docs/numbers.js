@@ -399,18 +399,7 @@
     const diff = costs[0]-costs[1], winner = diff > 0 ? "Q" : "P";
     el("fiveCost").textContent = "Both give " + run.answer + ". " + (!diff ? "The costs are equal." :
       winner + " saves " + Math.abs(diff) + (Math.abs(diff) === 1 ? " step." : " steps."));
-    const table = el("fiveTable").tBodies[0];
-    table.replaceChildren();
-    for (const [i, name] of ["P", "Q", "Copies"].entries()) {
-      const tr = table.insertRow(), th = document.createElement("th");
-      tr.classList.toggle("selected", fiveIndex === i);
-      th.scope = "row";
-      th.textContent = name;
-      tr.append(th);
-      const values = i === 2 ? weights : data[i].gaps;
-      for (const value of values) tr.insertCell().textContent = value;
-    }
-    const spent = data[fiveIndex].gaps.reduce((s, c, i) => s + c*weights[i], 0);
+    const spent = powerTable("fiveTable", ["P", "Q"], data, weights, fiveIndex);
     const name = fiveIndex ? "Q" : "P";
     el("fiveReason").textContent = task ?
       "Each action repeats the remaining work " + (base === 2 ? "twice" : "three times") +
@@ -421,6 +410,49 @@
     Symbolic.showSteps(el("fiveSteps"), run);
   }
   showFive();
+
+  function powerTable(id, names, data, weights, index) {
+    const table = el(id).tBodies[0];
+    table.replaceChildren();
+    for (const [i, name] of [...names, "Copies"].entries()) {
+      const tr = table.insertRow(), th = document.createElement("th");
+      tr.classList.toggle("selected", index === i);
+      th.scope = "row";
+      th.textContent = name;
+      tr.append(th);
+      const values = i === 2 ? weights : data[i].gaps;
+      for (const value of values) tr.insertCell().textContent = value;
+    }
+    return data[index].gaps.reduce((s, c, i) => s + c*weights[i], 0);
+  }
+
+  const nestedTask = el("nestedTask"), nestedModes = el("nestedModes").querySelectorAll("button");
+  let nestedIndex = 0;
+  nestedTask.onchange = showNested;
+  nestedModes.forEach((b, i) => { b.onclick = () => { nestedIndex = i; showNested(); }; });
+  function showNested() {
+    const task = nestedTask.selectedIndex, data = SK_NUMBERS.nested;
+    const run = Symbolic.nested(SK_NUMBERS, nestedIndex, task);
+    const weights = [[1, 1, 1], [1, 2, 4], [1, 3, 9], [1, 17, 85]][task];
+    const costs = data.map(row => row.costs[task]);
+    nestedModes.forEach((button, i) => {
+      button.setAttribute("aria-pressed", i === nestedIndex);
+      button.querySelector("span").textContent = costs[i] + " steps";
+    });
+    const diff = costs[1]-costs[0], winner = diff > 0 ? "X" : "Y";
+    const name = nestedIndex ? "Y" : "X";
+    el("nestedCost").textContent = "Both give " + run.answer + ". " + winner + " saves " +
+      Math.abs(diff) + (Math.abs(diff) === 1 ? " step." : " steps.");
+    const spent = powerTable("nestedTable", ["X", "Y"], data, weights, nestedIndex);
+    el("nestedReason").textContent = task ?
+      "Multiply each cost in row " + name + " by its copy count and add to get " + spent +
+      " steps. The rest of the calculation adds " + (costs[nestedIndex]-spent) + " steps to either row." :
+      "Reading three pays each cost once. Now try a power, then a power of a power.";
+    el("nestedFormula").textContent = name + ["", " 2", " 3", " 2 2"][task] +
+      " f x →* f^" + run.answer + " x";
+    Symbolic.showSteps(el("nestedSteps"), run);
+  }
+  showNested();
 
   const labels = {
     "1110":"NAND", "0001":"AND", "0111":"OR", "0110":"Exclusive OR",

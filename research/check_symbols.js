@@ -190,6 +190,30 @@ for (const [index, row] of SK_NUMBERS.fives.entries()) {
 }
 console.log("6 traces for two representations of five");
 
+for (const [index, row] of SK_NUMBERS.nested.entries()) {
+  const {I, B, A, N, numeral} = Symbolic.numbers(SK_NUMBERS);
+  const one = [I, [I, [I, [I, I]]]];
+  const term = index ? [[A, I], [N, [numeral(2), I]]] : [N, [[B, I], [N, one]]];
+  const copies = [[1, 1, 1], [1, 2, 4], [1, 3, 9], [1, 17, 85]];
+  for (const [task, weights] of copies.entries()) {
+    const run = Symbolic.nested(SK_NUMBERS, index, task);
+    assert.equal(run.term, Symbolic.write(term));
+    assert.equal(run.answer, [3, 8, 27, 256][task]);
+    const spent = row.gaps.reduce((s, c, i) => s+c*weights[i], 0);
+    assert.equal(run.rules.length, spent + [0, 49, 156, 2808][task]);
+    assert.equal(visibleLayers(run.line(run.rules.length)), run.answer);
+    if (!task) {
+      let at = 0;
+      for (const [i, gap] of row.gaps.entries()) {
+        at += gap;
+        assert.equal(visibleLayers(run.line(at-1)), i);
+        assert.equal(visibleLayers(run.line(at)), i+1);
+      }
+    }
+  }
+}
+console.log("8 traces including both nested powers");
+
 let decisions = 0;
 assert.equal(Object.keys(SK_NUMBERS.tests).length, 16);
 for (const bits of Object.keys(SK_NUMBERS.tests)) {

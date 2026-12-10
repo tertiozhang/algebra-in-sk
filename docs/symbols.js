@@ -256,15 +256,24 @@ const Symbolic = (() => {
   }
 
   function five(data, index, task) {
-    const row = data.fives[index], term = parse(row.term);
-    const number = task ? [term, numbers(data).numeral(task+1)] : term;
+    return readPower(data, data.fives[index], task, task ? [task+1] : []);
+  }
+
+  function nested(data, index, task) {
+    return readPower(data, data.nested[index], task, [[], [2], [3], [2, 2]][task]);
+  }
+
+  function readPower(data, row, task, bases) {
+    const term = parse(row.term);
+    const number = apply(term, ...bases.map(numbers(data).numeral));
     const run = record(apply(number, "f", "x"), row.costs[task]);
     let tail = run.result, answer = 0;
     while (Array.isArray(tail) && tail[0] === "f") {
       answer++;
       tail = tail[1];
     }
-    if (tail !== "x" || answer !== (task ? (task+1)**5 : 5)) throw Error("Unexpected power");
+    const expected = bases.reduce((exponent, base) => base**exponent, row.gaps.length);
+    if (tail !== "x" || answer !== expected) throw Error("Unexpected power");
     return {...run, answer, term:write(term)};
   }
 
@@ -315,5 +324,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, logic, calculate, write, showSteps};
 })();

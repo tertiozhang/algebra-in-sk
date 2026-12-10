@@ -625,4 +625,44 @@ Now P saves 28 steps. Look at the fourth column. P needs two steps and Q needs f
 
 [Change the base and replay the steps](https://tertiozhang.github.io/algebra-in-sk/#numbers/fives) · [Which expressions can the search safely discard?](../../研究日志.md#L2831)
 
+## What if the exponent is another power?
+
+```text
+I := S K K      B := S (K S) K      N := S B
+A := B S (B B)  2 := N I            3 := N 2
+
+J := I (I (I (I I)))
+X := N (B I (N J))
+Y := A I (N (2 I))
+```
+
+`I` gives back its input. Peel off the four outer copies of `I` in `J` and one `I` remains. In `2 I`, giving something back unchanged twice has the same effect as doing it once. Both expressions represent one. X multiplies one by two and adds one. Y adds one and two. We keep the extra work to see whether it matters *where* we do it.
+
+```text
+X f x →* f (f (f x))       5 + 11 + 10 = 26
+Y f x →* f (f (f x))      15 +  5 + 11 = 31
+```
+
+Each number in a sum counts the steps until one more `f` appears. X wins by five steps. For two cubed, X takes 116 steps and Y takes 118. For three cubed, X still saves one step. In fact, **X wins for every positive integer base**. The three costs occur 1, b and b² times. Y takes `10 − 6b + b² = (b − 3)² + 1` extra steps. Squaring a number and adding one always gives a positive result.
+
+What if we write one more `2`? `X 2` gives eight, so `(X 2) 2` multiplies eight copies of two to get 256. Keep the eight we just made. Where do the original three costs appear among its eight actions?
+
+| Position in the eight | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| First cost | ✓ | | | | | | | |
+| Second cost | ✓ | | | | ✓ | | | |
+| Third cost | ✓ | | ✓ | | ✓ | | ✓ | |
+| Copies in the outer power | 1 | 2 | 4 | 8 | 16 | 32 | 64 | 128 |
+
+Each doubling makes two copies of the remaining work. We pay the first cost once, at the start. We pay the second at the start of each group of four, for 1 + 16 = 17 copies. We pay the third at the start of each pair, for 1 + 4 + 16 + 64 = 85 copies. The doublings themselves add the same 2,808 steps on both sides.
+
+```text
+X 2 2 f x →* f²⁵⁶ x     5 × 1 + 11 × 17 + 10 × 85 + 2,808 = 3,850
+Y 2 2 f x →* f²⁵⁶ x    15 × 1 +  5 × 17 + 11 × 85 + 2,808 = 3,843
+```
+
+**This time Y saves seven steps.** It saves six steps on the second action, seventeen times. That pays for ten extra steps on the first action and eighty-five extra steps on the third, with seven to spare. Knowing only that the inner calculation gave eight would hide this difference.
+
+[Try the four calculations](https://tertiozhang.github.io/algebra-in-sk/#numbers/nested) · [Why exactly two twos?](../../研究日志.md#L2906)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.
