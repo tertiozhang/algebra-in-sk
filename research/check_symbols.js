@@ -228,6 +228,16 @@ for (const [index, row] of SK_NUMBERS.prefixes.entries()) {
 }
 console.log("16 exact stopping points for two readings of eight");
 
+for (const n of SK_NUMBERS.squares.inputs) {
+  for (const [i, [pair, steps]] of SK_NUMBERS.squares.samples[n].entries()) {
+    const run = Symbolic.squares(SK_NUMBERS, i, n);
+    assert.equal(JSON.stringify(run.pair), JSON.stringify(pair));
+    assert.equal(run.steps, steps);
+    if (run.pair) assert.equal(run.pair[0]**2 + run.pair[1]**2, n);
+  }
+}
+console.log("24 SK searches for sums of two squares");
+
 let decisions = 0;
 assert.equal(Object.keys(SK_NUMBERS.tests).length, 16);
 for (const bits of Object.keys(SK_NUMBERS.tests)) {

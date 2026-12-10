@@ -811,4 +811,36 @@ Add one again. How far behind Y can X fall? The inner action count doubles again
 
 [Why the row calculation works and how to skip repeated blocks](../../research/number_prefix_blocks.md) · [Replay the three expressions](../../research/number_prefix_blocks.py)
 
+## Which solution comes first?
+
+Split 50 into two squares. Squaring a number means multiplying it by itself. Allow zero and count a pair only once if we swap its entries. Earlier we supplied the numbers and asked SK for a sum. Now we supply the sum and ask SK to find the numbers. A polynomial equation for which we seek integer solutions is called a **Diophantine equation**. A number and its negative have the same square, so we can start at zero.
+
+[Try 50, then 65](https://tertiozhang.github.io/algebra-in-sk/#numbers/squares). How can the same program find different answers first?
+
+```text
+F  := [xy]  A (B x x) (B y y)
+XY := [uvh] h u v
+Gap := [uvh] h v (A u v)
+```
+
+`[uvh]` takes three inputs in order, as in [Lesson 5](05-making.md). F adds the squares of two numbers. XY passes both numbers straight to h. Gap reads the first as the distance between the numbers and the second as the smaller number. Put F in the place of h and try the same inputs, 0 and 5. The sign `⇓` shows the result we read out.
+
+```text
+XY  0 5 F →* F 0 5         ⇓ 25
+Gap 0 5 F →* F 5 (A 0 5)   ⇓ 50
+
+Search XY  50 ⇓ (1, 7)     1 × 1 + 7 × 7 = 50
+Search Gap 50 ⇓ (5, 5)     5 × 5 + 5 × 5 = 50
+```
+
+The program first raises the second input from zero. In direct coordinates, seven squared gives 49 and eight squared gives 64. We passed 50. Go back to seven and raise the first input from zero to one. That supplies the missing one. In gap coordinates, a gap of zero means the two numbers are equal. We already have a solution when we reach five.
+
+Why can either reading reach every pair? Call the smaller number x and the larger y. We can hand over x and y directly. We can also hand over the gap y−x and the smaller number x. Adding them recovers y. Each search finds a solution with the smallest possible first input. **One finds the smallest x. The other finds the closest pair.**
+
+Compare Gap A and Gap B on the page. Only the SK expression that adds the gap changes. Both find (5,5), taking 5,477 and 6,670 steps including readout. The choice of coordinates can change which pair appears first. The choice of addition can change how much work it takes to see that pair.
+
+Try 7. The only squares small enough are 0, 1 and 4. No two of them add up to 7, even if we use one twice. This explains why the program reports no solution.
+
+[How a single comparison rules out a whole row or column](../../research/diophantine_squares.md) · [Run the experiment](../../research/diophantine_squares.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

@@ -324,6 +324,31 @@ const Symbolic = (() => {
     }
   }
 
+  function squares(data, index, n) {
+    const {search, decoders, observer} = data.squares;
+    let t = apply(parse(search), parse(decoders[index]), numbers(data).numeral(n), observer, "m");
+    function read(value, f, end) {
+      let k = 0;
+      while (Array.isArray(value) && value[0] === f) {
+        k++;
+        value = value[1];
+      }
+      if (value !== end) throw Error("Malformed numeral");
+      return k;
+    }
+    for (let steps = 0; steps <= 250000; steps++) {
+      const change = next(t);
+      if (change) {
+        t = change.term;
+        continue;
+      }
+      if (t === "m") return {pair:null, steps};
+      if (t[0][0] !== "p") throw Error("Malformed search result");
+      return {pair:[read(t[0][1], "f", "a"), read(t[1], "g", "b")], steps};
+    }
+    throw Error("Unknown: reduction budget exhausted");
+  }
+
   function showSteps(box, run, i = 0) {
     const {path, rules} = run;
     const line = run.line || (i => path[i]);
@@ -346,5 +371,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, logic, calculate, write, showSteps};
 })();

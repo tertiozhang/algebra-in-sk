@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=prefix1">
-  <script defer src="actions.js?v=prefix1"></script>
-  <script defer src="symbols.js?v=prefix1"></script>
-  <script defer src="numbers.js?v=prefix1"></script>
-  <script defer src="atlas.js?v=prefix1"></script>
+  <link rel="stylesheet" href="lesson.css?v=squares1">
+  <script defer src="actions.js?v=squares1"></script>
+  <script defer src="symbols.js?v=squares1"></script>
+  <script defer src="numbers.js?v=squares1"></script>
+  <script defer src="atlas.js?v=squares1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -346,6 +346,29 @@
           <div class="skline" id="prefixFormula"></div>
           <details id="prefixSteps" class="steps"></details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/number_prefixes.md">How to find the worst stopping point ↗</a>
+        </section>
+        <section class="logicLab" id="squares" aria-label="Diophantine search">
+          <h2>One equation, two ways to search</h2>
+          <p>Find whole numbers x and y whose squares add up to n. Zero is allowed. Try 50, then 65 and 7.</p>
+          <div class="logicInputs"><label>x² + y² = <select id="squareTarget" aria-label="Target sum"></select></label></div>
+          <div id="squareAnswers" aria-live="polite"></div>
+          <table id="squareRuns" aria-label="First solutions and SK reduction counts">
+            <thead><tr><th>Coordinates</th><th>First pair</th><th>SK steps</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p id="squareWhy"></p>
+          <details>
+            <summary>How does the search move?</summary>
+            <p>Start at (u, v) = (0, 0). Raise v until the sum reaches or passes the target. From there, increase u if the sum is too small and decrease v if it is too large. Each move rules out a whole row or column of remaining candidates.</p>
+            <div class="skline">Direct: (x, y) = (u, v)<br>Gap: (x, y) = (v, u + v)</div>
+            <p>Direct finds the smallest first number. Gap finds the smallest difference between the numbers. Gap B uses the same coordinates as Gap A with a different SK term for addition. The counts include reading the result.</p>
+          </details>
+          <details>
+            <summary>Inspect the SK programs</summary>
+            <p>The browser reduces the same search term with three different input terms. The search chooses its own candidates. The letters in the output reader only make the answer visible.</p>
+            <div class="skline" id="squareTerms"></div>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/diophantine_squares.md">Why this search can certify no solution ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>

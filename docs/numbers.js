@@ -495,6 +495,40 @@
   }
   showPrefix();
 
+  const squareTarget = el("squareTarget"), squares = SK_NUMBERS.squares;
+  const squareNames = ["Direct", "Gap A", "Gap B"];
+  for (const n of squares.inputs) squareTarget.add(new Option(n, n));
+  squareTarget.value = 50;
+  el("squareTerms").textContent = ["Search D n Read m",
+    ...squares.decoders.map((d, i) => "D (" + squareNames[i] + ") := " + d),
+    "Read := " + Symbolic.write(squares.observer), "Search := " + squares.search].join("\n\n");
+  function solveSquares() {
+    const n = +squareTarget.value, table = el("squareRuns").tBodies[0];
+    table.replaceChildren();
+    const results = squareNames.map((_, i) => Symbolic.squares(SK_NUMBERS, i, n));
+    const least = Math.min(...results.map(r => r.steps));
+    const equations = new Set();
+    results.forEach(({pair, steps}, i) => {
+      const tr = table.insertRow(), th = document.createElement("th");
+      th.scope = "row";
+      th.textContent = squareNames[i];
+      tr.append(th);
+      tr.insertCell().textContent = pair ? "(" + pair.join(", ") + ")" : "None";
+      if (pair) equations.add(pair[0] + "² + " + pair[1] + "² = " + n);
+      const cost = tr.insertCell();
+      cost.textContent = steps.toLocaleString("en-US");
+      cost.classList.toggle("fewest", steps === least);
+    });
+    el("squareAnswers").textContent = [...equations].join("\n") || "No integer solution";
+    el("squareWhy").textContent = (equations.size === 2 ?
+      "Direct minimizes x. Gap minimizes the distance between x and y. Here they find different pairs." :
+      (equations.size ? "Both coordinate systems find the same pair." :
+        "All three searches exhausted the possible pairs. Signs cannot change a square.")) +
+      " Gap A and Gap B differ only in how they add.";
+  }
+  squareTarget.onchange = solveSquares;
+  solveSquares();
+
   const labels = {
     "1110":"NAND", "0001":"AND", "0111":"OR", "0110":"Exclusive OR",
     "1001":"Equivalence", "1000":"NOR", "1101":"m implies n", "1011":"n implies m",
