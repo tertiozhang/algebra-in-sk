@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=half1">
-  <script defer src="actions.js?v=half1"></script>
-  <script defer src="symbols.js?v=half1"></script>
-  <script defer src="numbers.js?v=half1"></script>
-  <script defer src="atlas.js?v=half1"></script>
+  <link rel="stylesheet" href="lesson.css?v=decrement1">
+  <script defer src="actions.js?v=decrement1"></script>
+  <script defer src="symbols.js?v=decrement1"></script>
+  <script defer src="numbers.js?v=decrement1"></script>
+  <script defer src="atlas.js?v=decrement1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1077,6 +1077,41 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <strong>Half</strong><div id="hrHalf" class="skline"></div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/permutation_roots.md">Why the extra states are necessary ↗</a>
+        </section>
+        <section class="logicLab" id="subtract-steps" aria-label="Iterating truncated subtraction">
+          <h2>Can one extra input rule out every solution?</h2>
+          <p>Subtract d and stop at zero. Can one move R, repeated m times, do this for every input from 0 to N? Every intermediate value must stay in that range. Try changing N from 5 to 6.</p>
+          <div class="logicInputs">
+            <label>Subtract d <select id="drD"></select></label>
+            <label>Repeats m <select id="drM"></select></label>
+            <label>Last input N <select id="drN"></select></label>
+          </div>
+          <div aria-live="polite">
+            <p id="drStatus"></p>
+            <table id="drTable" aria-label="Every input, each intermediate result when a root exists, and the target"></table>
+            <p id="drLoss"></p>
+          </div>
+          <details>
+            <summary>Why can a second block lose no more than this?</summary>
+            <p>Start with all possible inputs. After each move, count how many possible outputs disappear. Each newly lost output must come from a different input that disappeared one step earlier. The losses can only decrease or stay level.</p>
+            <p>If two repeats lose three outputs in total, the second repeat can lose at most one. The next two repeats can then lose at most two together. Losing three again is impossible.</p>
+          </details>
+          <details>
+            <summary>How does SK find the move?</summary>
+            <p>Divide d by m to get quotient q and remainder r. Set a = m × q. Keep values up to a, collapse the next r values to a, and shift higher values down by r. Subtract q, stopping at zero. Finally shift values above a back up by r.</p>
+            <p>The browser reduces an SK decision for the whole range. When it succeeds, it reduces the same SK move on each input and composes the resulting table m times. The target uses the SK predecessor d times.</p>
+            <strong>Decision</strong><div id="drTest" class="skline"></div>
+            <strong>Move</strong><div id="drRoot" class="skline"></div>
+          </details>
+          <details>
+            <summary>What changes if the move may combine values?</summary>
+            <p>A different target takes (a, b, c, d) to (a, a, b, b). No fixed choice of four source positions can do this in two identical steps. Let each position hold a yes or no, written 1 or 0. Try changing c or d. The intermediate row changes, then the extra information cancels.</p>
+            <div class="logicInputs" id="mixFlags" role="group" aria-label="Four input values"></div>
+            <p id="mixTrace" aria-live="polite"></p>
+            <p>Each step copies a twice, then combines a, c, d and b, c, d respectively. Each triple gives 1 exactly when it contains an odd number of ones. Both rows are reduced in SK.</p>
+            <strong>Mixing move</strong><div id="mixTerm" class="skline"></div>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/subtraction_roots.md">The exact cutoff and a counterexample with four states ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>

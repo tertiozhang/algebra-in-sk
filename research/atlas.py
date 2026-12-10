@@ -77,6 +77,7 @@ from signed_quadratics import build as signed_terms
 from surjections import build as surjection_terms
 from period_inversion import build as period_terms
 from permutation_roots import build as permutation_root_terms
+from subtraction_roots import build as subtraction_root_terms
 from first_mark import build as first_mark
 from stream_equality import build as streams
 from stream_integers import build as integers
@@ -305,6 +306,7 @@ if __name__ == "__main__":
     numbers["surjections"] = surjection_terms()
     numbers["periods"] = period_terms()
     numbers["permutationRoots"] = permutation_root_terms()
+    numbers["subtractionRoots"] = subtraction_root_terms()
     js += "const SK_NUMBERS = " + json.dumps(numbers, indent=2) + ";\n"
     if args.write:
         OUT.write_text(js, encoding="utf-8")

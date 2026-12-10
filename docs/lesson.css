@@ -47,6 +47,17 @@
 #ratWalk span{background:#e7e3ff;color:#4430b0;border-radius:5px;padding:1px 6px;font-weight:600}
 #ratJoin{white-space:pre-wrap}
 #rootOrder{white-space:pre-wrap}
+#drTable{width:100%;table-layout:fixed;border-spacing:3px;text-align:center;font-variant-numeric:tabular-nums}
+#drTable th,#drTable td{padding:8px 0;background:#f2f4fa;border-radius:5px;border:0}
+#drTable th:first-child{width:5em;font-size:.9em}
+#drTable tr:nth-child(2) td{background:#efecff;color:#4431a6}
+#drTable tr:last-child td{background:#e0f6ed;color:#075640}
+#drStatus.noRoot{color:#963d0a}
+#drStatus.noRoot + #drTable tr:last-child td{background:#fff1e7;color:#963d0a}
+#mixTerm,#drRoot,#drTest{max-height:11rem;overflow:auto}
+#mixTrace{font:1.02rem/1.7 var(--mono);font-variant-numeric:tabular-nums}
+#mixFlags label{cursor:pointer}
+@media(max-width:540px){#drTable{font-size:.78rem;border-spacing:1px}}
 #hrTarget{max-width:100%}
 #hrRoutes{display:grid;gap:6px}
 #hrRoutes div{display:grid;grid-template-columns:135px 1fr;align-items:center;gap:6px;border-radius:8px;padding:9px 12px;background:#f2f4fa;font:1.1rem/1.45 var(--math)}

@@ -651,6 +651,62 @@ const Symbolic = (() => {
     };
   }
 
+  function mixingRoot(data) {
+    const {I,numeral} = numbers(data), {observe} = partitionTools(data);
+    const wire = parse(data.subtractionRoots.wire), flags = [["K",I],"K"];
+    return inputs => {
+      function run(op) {
+        let t = observe(apply(op,"h",...inputs.map(i => flags[i])));
+        const row = [];
+        for (let j = 0; j < 4; j++) {
+          const i = flags.findIndex(flag => write(flag) === write(t[1]));
+          if (i < 0) throw Error("Expected a Boolean value");
+          row.unshift(i);
+          t = t[0];
+        }
+        if (t !== "h") throw Error("Expected four outputs");
+        return row;
+      }
+      const first = run(wire), second = run([numeral(2),wire]);
+      if (second.some((bit,i) => bit !== inputs[Math.floor(i/2)]))
+        throw Error("The second step did not copy the first two values");
+      return [first,second];
+    };
+  }
+
+  function subtractionRootTools(data) {
+    const {numeral,P} = numbers(data);
+    const {observe,value} = partitionTools(data);
+    const test = parse(data.subtractionRoots.test), root = parse(data.subtractionRoots.root);
+    const steps = new Map();
+    return (d, m, n) => {
+      const dec = numeral(d), rounds = numeral(m);
+      const answer = observe(apply(test,dec,rounds,numeral(n),"yes","no"));
+      if (answer !== "yes" && answer !== "no") throw Error("Expected a selector");
+      const inputs = Array.from({length:n+1}, (_,i) => i);
+      const target = inputs.map(x => value(apply(dec,P,numeral(x))));
+      const key = d + "/" + m;
+      const path = [inputs];
+      if (answer === "yes") {
+        if (!steps.has(key)) steps.set(key,[]);
+        const outputs = steps.get(key);
+        for (let x = outputs.length; x <= n; x++)
+          outputs.push(value(apply(root,dec,rounds,numeral(x))));
+        for (let j = 0; j < m; j++) {
+          const row = path[j].map(x => outputs[x]);
+          if (row.some(x => !(x >= 0 && x <= n))) throw Error("Root left its domain");
+          path.push(row);
+        }
+        if (path[m].some((x,i) => x !== target[i])) throw Error("Incorrect iterate");
+      }
+      const lost = inputs.length - new Set(target).size;
+      const again = inputs.length - lost - new Set(target.map(x => target[x])).size;
+      const bound = m * Math.floor(lost/m);
+      if ((answer === "yes") !== (again <= bound)) throw Error("Loss test disagrees");
+      return {target,path,lost,again,bound};
+    };
+  }
+
   function permutationRootTools(data) {
     const {observe} = partitionTools(data), {I,B} = numbers(data);
     const {square,half,examples} = data.permutationRoots;
@@ -1064,5 +1120,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

@@ -2502,4 +2502,99 @@ For two swaps we originally needed no extra positions. Requiring the choice to r
 
 [Change the root or add positions](https://tertiozhang.github.io/algebra-in-sk/#numbers/half-steps) · [Why the number of extra positions is minimal](../../research/permutation_roots.md) · [Replay the calculations](../../research/permutation_roots.py)
 
+## When one more input rules out every move
+
+Recall the predecessor P. It takes one step back and leaves zero at zero. Give P to the numeral 3 to get our target move T. Here ≈ means that we read the same number.
+
+```text
+x ∸ y  := y P x
+T      := 3 P
+T 5    →* P (P (P 5)) ≈ 2
+T 2    →* P (P (P 2)) ≈ 0
+2 R x  →* R (R x)
+```
+
+We want a move R that follows the same rule each time and produces T after two steps. Start with 0 through 5. Intermediate results must stay in that range. The move gets no separate reminder of which step it is taking.
+
+### Temporarily give two positions the same number
+
+A is addition. Zero picks its first answer on zero and its second otherwise. Le picks its first answer when the left number is at most the right one. C labels both 2 and 3 as 2 and moves 4 and 5 down to 3 and 4. E shifts any label above 2 up one place.
+
+```text
+Zero := [x] x (K (K I)) K
+Le   := [xy] Zero (x ∸ y)
+C    := [x] Le x 2 x (A 2 (x ∸ 3))
+E    := [y] Le y 2 y (A y 1)
+R    := [x] E (P (C x))
+
+R 5  ≈ E (P 4) ≈ E 3 ≈ 4
+R 4  ≈ E (P 3) ≈ E 2 ≈ 2
+```
+
+Every step changes the label, steps back once, then shifts the higher labels back up. Use the same row twice. From 5, for instance, the first step reaches 4 and the second reaches 2.
+
+```text
+x       0  1  2  3  4  5
+R x     0  0  1  1  2  4
+2 R x   0  0  0  0  1  2
+T x     0  0  0  0  1  2
+```
+
+The last two rows agree in every column. How can two steps back cover three places? Two positions shared a label along the way. Feeding the output of E into C always gives back the number we gave to E. This middle pair of operations cancels when we repeat the move.
+
+### Add the number 6
+
+We can redesign R completely. First give T all the inputs, then give T all the values that can still appear.
+
+```text
+{0,1,2,3,4,5,6}  →  {0,1,2,3}  →  {0}
+       7         →      4       →   1
+```
+
+Three possibilities disappear each time. Here is the key observation. **When we repeat one deterministic move, the number of possibilities newly lost at each step can never increase.** If an output has just disappeared, at least one input that produced it must have disappeared one step earlier. Two different outputs need different inputs.
+
+Suppose two applications of R give T. The first two small steps lose three possibilities together. The second loses at most one, since losing two would mean the first also lost at least two. The next two small steps can then lose at most two together. But T requires another loss of three. Even redesigning the move on all six earlier inputs cannot help.
+
+### Let the numbers decide
+
+Let d be the amount to subtract and m the number of repeats, both positive. The largest allowed input is n. Div divides d by m and hands the quotient q and remainder r to the next operation. B multiplies. The words yes and no stand for any two answers we supply.
+
+```text
+Test := [dmn] Div d m ([qr] Zero r K (Le (n ∸ d) (B m q)))
+
+Test 3 2 5 yes no →* yes
+Test 3 2 6 yes no →* no
+Test 3 3 6 yes no →* yes
+```
+
+If the division is exact, subtract q each time. Otherwise the largest possible input is d plus m copies of q. For three back in two steps the quotient is 1, giving a limit of 3 + 2 = 5. For three back in three steps we can subtract 1 each time on every natural number. **On all natural numbers, asking whether m equal moves can take us back d places tests whether m divides d.**
+
+### What if we may combine values?
+
+Here is a different problem. Four slots contain a, b, c, d. We want a, a, b, b. If the move just chooses a fixed source for each slot, no move repeated twice can do this. [Here is a short proof](../../research/subtraction_roots.md#how-far-does-the-loss-test-go).
+
+Let each slot hold yes or no. Xor gives yes when two answers differ. M gives yes when an odd number of its three answers are yes. At the first step, both of the last two slots mix in the same c and d.
+
+```text
+False := K I
+True  := K
+Xor   := [xy] x (y False True) y
+M     := [xyz] Xor x (Xor y z)
+W     := [habcd] h a a (M a c d) (M b c d)
+
+W h False True True False   →* h False False True False
+2 W h False True True False →* h False False True True
+```
+
+Only in the slot diagrams below, 0 abbreviates False and 1 abbreviates True. Change the third input and see which step notices.
+
+```text
+(0 1 1 0) → (0 0 1 0) → (0 0 1 1)
+(0 1 0 0) → (0 0 0 1) → (0 0 1 1)
+```
+
+The middle rows differ. At the second step the contributions of c and d each occur twice and cancel out. The target stayed the same. The operations available to reach it changed.
+
+[Change the range or the four slots](https://tertiozhang.github.io/algebra-in-sk/#numbers/subtract-steps) · [General construction and proof](../../research/subtraction_roots.md) · [Replay](../../research/subtraction_roots.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

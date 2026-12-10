@@ -1488,6 +1488,64 @@
   hrTarget.onchange = choosePermutationTarget;
   choosePermutationTarget();
 
+  const runMix = Symbolic.mixingRoot(SK_NUMBERS);
+  const mixFlags = Array.from("abcd", (name,i) => {
+    const label = document.createElement("label"), box = document.createElement("input");
+    box.type = "checkbox";
+    box.checked = i === 1 || i === 2;
+    box.onchange = showMixingRoot;
+    label.append(box," " + name);
+    el("mixFlags").append(label);
+    return box;
+  });
+  function showMixingRoot() {
+    const input = mixFlags.map(box => Number(box.checked));
+    const rows = [input,...runMix(input)];
+    el("mixTrace").textContent = rows.map(row => "(" + row.join(" ") + ")").join(" → ");
+  }
+  el("mixTerm").textContent = SK_NUMBERS.subtractionRoots.wire;
+  showMixingRoot();
+
+  const drSolve = Symbolic.subtractionRootTools(SK_NUMBERS);
+  function showSubtractionRoot() {
+    const d = +el("drD").value, m = +el("drM").value, n = +el("drN").value;
+    const {path,target,lost,again,bound} = drSolve(d,m,n);
+    const cutoff = 2*d - d%m, works = path.length > 1;
+    el("drStatus").classList.toggle("noRoot",!works);
+    el("drStatus").textContent = (works ? "A move exists. " : "No such move exists. ") +
+      (d%m ? "The largest possible N is " + cutoff + "." :
+        "Subtracting " + d/m + " at each step works for every N.");
+    const table = el("drTable");
+    table.replaceChildren();
+    function row(label,values) {
+      const tr = table.insertRow(), th = document.createElement("th");
+      th.scope = "row";
+      th.textContent = label;
+      tr.append(th);
+      for (const x of values) {
+        const cell = document.createElement(label === "Input" ? "th" : "td");
+        if (label === "Input") cell.scope = "col";
+        cell.textContent = x;
+        tr.append(cell);
+      }
+    }
+    path.forEach((values,j) => row(j ? "Step " + j : "Input",values));
+    row("Target",target);
+    el("drLoss").textContent = "Possible outputs after applying the target twice in succession: " +
+      (n+1) + " → " + (n+1-lost) + " → " + (n+1-lost-again) + ". The first block of " +
+      m + " moves loses " + lost + ", so the next can lose at most " + bound +
+      ". The target requires " + again + (works ? "." : ", which exceeds that limit.");
+  }
+  for (const [id,min,max,start] of [["drD",1,5,3],["drM",2,4,2],["drN",0,10,5]]) {
+    const box = el(id);
+    for (let i = min; i <= max; i++) box.add(new Option(i,i));
+    box.value = String(start);
+    box.onchange = showSubtractionRoot;
+  }
+  el("drTest").textContent = SK_NUMBERS.subtractionRoots.test;
+  el("drRoot").textContent = SK_NUMBERS.subtractionRoots.root;
+  showSubtractionRoot();
+
   const partTools = Symbolic.partitionTools(SK_NUMBERS);
   const partTotal = el("partTotal"), partStart = el("partStart");
   const partText = p => p.length ? p.join(" + ") : "∅";

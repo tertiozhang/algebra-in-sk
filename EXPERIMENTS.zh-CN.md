@@ -94,6 +94,8 @@
 
 [置换平方根与换名](research/permutation_roots.py)核对 5,913 个置换、873 个 SK 平方根和 34,406 次相邻换名。[中文推导](研究日志.md#L5333) · [英文证明](research/permutation_roots.md) · [交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers/half-steps)
 
+[从截断减法的迭代根读出整除](research/subtraction_roots.py)核对 23,215 组链与次数、6,039 个区间和四格混合算子。[中文推导](研究日志.md#L5408) · [英文证明](research/subtraction_roots.md) · [交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers/subtract-steps)
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。
@@ -385,6 +387,7 @@ python3 -B research/signed_quadratics.py
 python3 -B research/surjections.py
 python3 -B research/period_inversion.py
 python3 -B research/permutation_roots.py
+python3 -B research/subtraction_roots.py
 python3 -B research/atlas.py
 python3 -B research/semigroups.py
 python3 -B research/check_synthesis.py

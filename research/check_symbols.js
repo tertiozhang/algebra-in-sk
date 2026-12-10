@@ -654,6 +654,34 @@ console.log("145 pairs of schedules and 6 triples in both forms");
   console.log("17 distinct permutation roots, 2 minimal extensions, 2 phase identities");
 }
 
+{
+  const mix = Symbolic.mixingRoot(SK_NUMBERS);
+  for (let i = 0; i < 16; i++) {
+    const input = [i>>3,(i>>2)&1,(i>>1)&1,i&1], [a,b,c,d] = input;
+    const [mid,out] = mix(input);
+    assert.deepEqual(Array.from(mid),[a,a,a^c^d,b^c^d]);
+    assert.deepEqual(Array.from(out),[a,a,b,b]);
+  }
+  console.log("16 inputs of the mixing move checked after one and two steps");
+  const solve = Symbolic.subtractionRootTools(SK_NUMBERS);
+  let seen = 0;
+  for (let d = 1; d <= 5; d++) for (let m = 2; m <= 4; m++) {
+    for (let n = 10; n >= 0; n--) {
+      const {target,path} = solve(d,m,n);
+      const yes = d%m === 0 || n <= 2*d - d%m;
+      assert.equal(path.length,yes ? m+1 : 1);
+      for (let x = 0; x <= n; x++) {
+        assert.equal(target[x],Math.max(0,x-d));
+        if (yes) assert.equal(path[m][x],target[x]);
+      }
+      seen++;
+    }
+  }
+  assert.deepEqual(Array.from(solve(3,2,5).path[1]),[0,0,1,1,2,4]);
+  assert.equal(solve(3,2,6).again,3);
+  console.log(seen,"SK decisions on roots of truncated subtraction and all accepted tables");
+}
+
 const pt = Symbolic.partitionTools(SK_NUMBERS);
 let partitionsChecked = 0;
 function doublePartitions(m) {
