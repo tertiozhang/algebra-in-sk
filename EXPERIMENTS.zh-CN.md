@@ -4,7 +4,9 @@
 
 [从自然数开始](book/zh/natural-numbers.md)给出符号定义与通式推导。[生成程序](research/natural_numbers.py)用两个规约器逐步核对后继、加法、乘法及 84 个具体读数，由 `research/atlas.py` 一同导出。另可运行 `node research/check_symbols.js`，用[网页规约器](docs/symbols.js)重放自然数例题和其他算子的全部输入与表示变体。
 
-[判零、前驱与逻辑](research/number_steps.py)把数按 0、1、至少 2 分类，在含 m、n、0 和应用的语法上求出全部 40 种分类结果。用最短表达式重放 16 张表各 36 组输入，另核对 0 至 16 的判零和前驱。上面的 Node 命令同时检查网页的 96 个自然数例题、576 次逻辑演算和其他算子的 163 次演算。详见[证明和边界](研究日志.md#L2126)。
+[判零、前驱与逻辑](research/number_steps.py)把数按 0、1、至少 2 分类，在含 m、n、0 和应用的语法上求出全部 40 种分类结果。用最短表达式重放 16 张表各 36 组输入，另核对 0 至 16 的判零和前驱。上面的 Node 命令同时检查网页的 204 个自然数例题、576 次逻辑演算和其他算子的 163 次演算。详见[证明和边界](研究日志.md#L2126)。
+
+[截断减法和比较](research/number_order.py)在至多七叶的原始 SK 表达式中按需展开空位，核对 13 份排除证明。另测 42 个带任意尾部的比较，按同一标准重放 36 个减法算例和 72 个比较算例。见[演示](https://tertiozhang.github.io/algebra-in-sk/#numbers/compare)和[证明](研究日志.md#L2179)。
 
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
@@ -253,6 +255,7 @@ python3 -B research/partial_reader.py
 python3 -B research/internal_observation.py
 python3 -B research/natural_numbers.py
 python3 -B research/number_steps.py
+python3 -B research/number_order.py
 python3 -B research/atlas.py
 python3 -B research/semigroups.py
 python3 -B research/check_synthesis.py

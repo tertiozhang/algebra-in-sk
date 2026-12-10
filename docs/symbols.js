@@ -79,12 +79,20 @@ const Symbolic = (() => {
   }
 
   function arithmetic(data, mode, m, n) {
-    const {B, N, A, Z, P, numeral} = numbers(data);
-    const binary = mode === "add" || mode === "multiply";
+    const {B, N, A, Z, P, T, D, numeral} = numbers(data);
+    const binary = ["add", "multiply", "subtract", "leq", "via"].includes(mode);
     const key = [mode, m, ...(binary ? [n] : [])].join("-");
     const [answer, steps] = data.cases[key];
-    const term = binary ? [[mode === "add" ? A : B, numeral(m)], numeral(n)] :
-      mode === "read" ? numeral(m) : [{next:N, zero:Z, pred:P}[mode], numeral(m)];
+    const a = numeral(m), b = binary && numeral(n);
+    let term;
+    switch (mode) {
+      case "read": term = a; break;
+      case "subtract": term = [[b, P], a]; break;
+      case "via": term = [Z, [[b, P], a]]; break;
+      case "leq": term = [[[a, T], numeral(0)], [[b, T], D]]; break;
+      case "add": case "multiply": term = [[mode === "add" ? A : B, a], b]; break;
+      default: term = [{next:N, zero:Z, pred:P}[mode], a];
+    }
     let goal = "x";
     for (let i = 0; i < answer; i++) goal = ["f", goal];
     return {answer, ...trace([[term, "f"], "x"], goal, steps)};

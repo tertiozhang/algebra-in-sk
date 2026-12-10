@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=steps1">
-  <script defer src="actions.js?v=steps1"></script>
-  <script defer src="symbols.js?v=steps1"></script>
-  <script defer src="numbers.js?v=steps1"></script>
-  <script defer src="atlas.js?v=numbers1"></script>
+  <link rel="stylesheet" href="lesson.css?v=order1">
+  <script defer src="actions.js?v=order1"></script>
+  <script defer src="symbols.js?v=order1"></script>
+  <script defer src="numbers.js?v=order1"></script>
+  <script defer src="atlas.js?v=order1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -49,6 +49,7 @@
             <button data-mode="read">Read</button><button data-mode="next">Successor</button>
             <button data-mode="add">Add</button><button data-mode="multiply">Multiply</button>
             <button data-mode="zero">Zero test</button><button data-mode="pred">Predecessor</button>
+            <button data-mode="subtract">Subtract</button><button data-mode="leq">Compare ≤</button>
           </div>
           <div class="stage">
             <div class="calculation">
@@ -60,6 +61,21 @@
             <div id="working" aria-live="polite"></div>
           </div>
           <p id="countMeaning"></p>
+          <div id="comparison" hidden>
+            <div id="pairsLeft"></div>
+            <div id="compareMethods" role="group" aria-label="Comparison method">
+              <button data-method="leq">Pair and cancel <span></span></button>
+              <button data-method="via">Subtract then test <span></span></button>
+            </div>
+            <p>Both methods count S and K reductions through the final reading. Try 5 ≤ 5, then 5 ≤ 0.</p>
+          </div>
+          <details id="orderDefs" hidden>
+            <summary>Why do both comparisons work?</summary>
+            <p>To subtract, take n steps back from m. Stop at zero. The result is zero exactly when m ≤ n. Z turns that zero into a yes.</p>
+            <div class="skline">m ∸ n := n P m<br>Z := S I (K 0)<br>m ≤ n  is read by  Z (n P m)</div>
+            <p>Or use T to swap turns. Each pair of turns removes a step from each side. When the left runs out first, including a tie, 0 returns 1. When the right runs out first, D returns 0.</p>
+            <div class="skline">T := S (K (S I)) K<br>D := K 0<br>T a (T b) →* a b<br>0 b →* 1<br>T a D →* 0</div>
+          </details>
           <div id="stateStrip" hidden></div>
           <details id="predDefs" hidden>
             <summary>How to skip the first step</summary>
@@ -91,7 +107,7 @@
             <p>At every pair of parentheses, knowing which inputs are zero tells us whether the result is zero. Changing 1 to 2 can never change that answer. But the predecessor of 1 is zero and the predecessor of 2 is one. The predecessor above uses extra states to tell the two cases apart.</p>
           </details>
         </section>
-        <footer><span>Algebra in SK</span><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/book/en/natural-numbers.md">English lesson</a><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/book/zh/natural-numbers.md" lang="zh">中文教材</a><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/number_steps.py">Verification</a></footer>
+        <footer><span>Algebra in SK</span><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/book/en/natural-numbers.md">English lesson</a><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/book/zh/natural-numbers.md" lang="zh">中文教材</a><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/number_order.py">Comparison checks</a></footer>
       </section>
       <div id="operatorPage" hidden>
       <section class="intro">

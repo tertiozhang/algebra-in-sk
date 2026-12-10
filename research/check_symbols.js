@@ -30,13 +30,14 @@ for (const [key, [value, length]] of Object.entries(cases)) {
   const [mode, m, n] = key.split("-");
   const run = Symbolic.arithmetic(SK_NUMBERS, mode, +m, +n);
   const expected = {read: +m, next: +m + 1, add: +m + +n, multiply: +m * +n,
-                    zero: +(+m === 0), pred: Math.max(+m - 1, 0)}[mode];
+                    zero: +(+m === 0), pred: Math.max(+m - 1, 0),
+                    subtract: Math.max(+m - +n, 0), via: +(+m <= +n), leq: +(+m <= +n)}[mode];
   assert.equal(value, expected, key);
   assert.equal(run.rules.length, length, key);
   assert.equal(run.path.at(-1).split("f").length - 1, expected, key);
   examples++;
 }
-assert.equal(examples, 2 * (limit + 1) * (limit + 3));
+assert.equal(examples, 4 * (limit + 1) + 5 * (limit + 1) ** 2);
 console.log(examples, "natural number examples");
 
 let decisions = 0;

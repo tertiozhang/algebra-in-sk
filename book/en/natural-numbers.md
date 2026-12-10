@@ -148,4 +148,43 @@ Read with I  0      0      1      2      3
 
 Choose “Predecessor” in the calculator and change 1 to 2. Then choose “Zero test” to see the same `Z` in its other role. The [research notebook](../../研究日志.md#L2126) gives the search bounds and the proof of minimality.
 
+## Comparing without finding the difference
+
+Can you give one cookie each to five children if you have three cookies? Pair each cookie with a child. Some children still have none when the cookies run out. **Whichever side runs out first has fewer items.**
+
+First try subtraction. `P` steps back once, so `n P m` starts at m and steps back n times. Stepping back from zero keeps us at zero. We call this truncated subtraction and write it `∸`. Read `m ≤ n` as “m is less than or equal to n.” Below, `≈` means that we read the same number on both sides.
+
+```text
+m ∸ n := n P m
+5 ∸ 3 = 3 P 5 →* P (P (P 5)) ≈ 2
+3 ∸ 5 = 5 P 3 ≈ 0
+Z (5 P 3) ≈ 1
+```
+
+The last line asks whether three cookies are at most five. `Z` tests whether the difference is zero, and 1 means yes. To ask if there are enough for five children, reverse the question to `5 ≤ 3`. The answer is 0.
+
+Now try pairing. We already have everything we need in `T`, `D` and the numeral `0`. Since `T a g →* g a`, two facing copies of T cancel each other.
+
+```text
+T a (T b) →* T b a →* a b
+0 b       →* 1
+T a D     →* D a →* 0
+```
+
+So `m T 0 (n T D)` answers `m ≤ n`. Wrap 0 in m copies of T on the left and D in n copies on the right. Try `2 ≤ 3`.
+
+```text
+2 T 0 (3 T D)
+→* T (T 0) (T (T (T D)))
+→* T 0 (T (T D))
+→* 0 (T D)
+→* 1
+```
+
+Each round removes a pair. If the left side runs out first, `0` gives one. If the right runs out first, `T a D` gives zero. In a tie we get `0 D`, which also gives one. That accounts for “or equal to.”
+
+After the two pairs cancel, `0` ignores what remains on the right. We never need to find out how long it is. Let `□` stand for an unfinished expression. We already know the answer to `2 ≤ N (N □)` is yes for every natural number we put in the blank.
+
+[Compare the two methods](https://tertiozhang.github.io/algebra-in-sk/#numbers/compare). Try `5 ≤ 5`, then change the right side to zero. Which method uses fewer S and K steps? The calculator counts individual reductions after expanding the names. On paper we can choose a different reduction order to see the pairs. The [research notebook](../../研究日志.md#L2179) gives the proof and four shortest terms for the pairing rules.
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

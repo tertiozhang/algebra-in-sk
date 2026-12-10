@@ -19,17 +19,41 @@
   for (const button of el("numberModes").querySelectorAll("button")) {
     button.onclick = () => { mode = button.dataset.mode; draw(); };
   }
+  for (const button of el("compareMethods").querySelectorAll("button")) {
+    button.onclick = () => { mode = button.dataset.method; draw(); };
+  }
+  el("comparison").addEventListener("openExample", () => {
+    left.value = right.value = 5;
+    mode = "leq";
+    draw();
+    el("numberModes").scrollIntoView({block:"start"});
+  });
 
   function draw() {
     const m = +left.value, n = +right.value;
     const run = Symbolic.arithmetic(SK_NUMBERS, mode, m, n);
-    const binary = mode === "add" || mode === "multiply";
+    const comparing = mode === "leq" || mode === "via";
+    const binary = comparing || ["add", "multiply", "subtract"].includes(mode);
     for (const b of el("numberModes").querySelectorAll("button"))
-      b.setAttribute("aria-pressed", b.dataset.mode === mode);
+      b.setAttribute("aria-pressed", b.dataset.mode === (comparing ? "leq" : mode));
     el("prefix").textContent = {next:"N", pred:"P", zero:"Z"}[mode] || "";
     right.hidden = el("numberSign").hidden = !binary;
-    el("numberSign").textContent = mode === "add" ? "+" : "×";
-    el("numericResult").textContent = mode === "read" ? "" : "= " + run.answer;
+    el("numberSign").textContent = comparing ? "≤" : {add:"+", multiply:"×", subtract:"∸"}[mode] || "";
+    el("numericResult").textContent = comparing ? (run.answer ? "Yes" : "No") :
+      mode === "read" ? "" : "= " + run.answer;
+    el("comparison").hidden = !comparing;
+    el("orderDefs").hidden = !comparing && mode !== "subtract";
+    if (comparing) {
+      const trail = mode === "leq" ?
+        Array.from({length:Math.min(m,n)+1}, (_,i) => (m-i) + " ≤ " + (n-i)) :
+        Array.from({length:n+1}, (_,i) => Math.max(m-i,0));
+      el("pairsLeft").textContent = trail.join("   →   ");
+      for (const b of el("compareMethods").querySelectorAll("button")) {
+        const key = [b.dataset.method, m, n].join("-");
+        b.setAttribute("aria-pressed", b.dataset.method === mode);
+        b.querySelector("span").textContent = SK_NUMBERS.cases[key][1] + " steps";
+      }
+    }
     const [rule, expression, meaning] = {
       read: ["0 := K I     1 := I     2 := N 1     3 := N 2     …", m + " f x",
         m === 0 ? "Zero leaves the starting point x alone." :
@@ -42,6 +66,14 @@
       pred: ["P n →* n H D I", "P " + m + " f x →* " + m + " H D I f x",
         m === 0 ? "We keep zero at zero. No steps are taken." :
           "The first step changes the state but leaves the count at zero. Each later step adds one."],
+      subtract: ["m ∸ n := n P m", n + " P " + m + " f x",
+        "Apply the predecessor P " + times(n) + " to " + m + ". Once the count reaches zero it stays there."],
+      leq: ["m T 0 (n T D)", m + " T 0 (" + n + " T D) f x",
+        "Remove one step from each side until a side runs out. " +
+        (m <= n ? "The left reaches zero, so we read 1 for yes." : "Only the right reaches zero, so we read 0 for no.")],
+      via: ["Z (n P m)", "Z (" + n + " P " + m + ") f x",
+        "Test the remaining count for zero. " + (m <= n ? "Nothing remains, so 1 means yes." :
+          "The remainder is " + (m-n) + ", so 0 means no.")],
       add: ["m + n := A m n", "A " + m + " " + n + " f x →* " + m + " f (" + n + " f x)",
         "Start at x. Apply f " + times(n) + ", then apply it " + times(m) + " more."],
       multiply: ["m × n := B m n", "B " + m + " " + n + " f x →* " + m + " (" + n + " f) x",
