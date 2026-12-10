@@ -1200,6 +1200,69 @@
   sdSeq.onchange = sdStride.onchange = sdPair.onchange = sdShow;
   sdShow();
 
+  const lcData = SK_NUMBERS.lucasTriangle, lcPrepare = Symbolic.lucasTriangleTools(SK_NUMBERS);
+  const lcSeq = el("lcSeq"), lcRow = el("lcRow"), lcCells = el("lcCells");
+  const lcLabels = ["Fibonacci","Shared factor","Powers of two","Shifted Fibonacci","Late fraction"];
+  lcLabels.forEach((label,i) => lcSeq.add(new Option(label,i)));
+  el("lcCode").textContent = "Test = " + lcData.terms.test + "\n\nCell = " + lcData.terms.cell;
+  let lcPlan;
+  function lcFormat(v) {
+    return v.value !== null ? String(v.value) : v.den === 1n ? String(v.num) : v.num + "/" + v.den;
+  }
+  function lcSelect(m) {
+    const s = +lcRow.value, n = s-m, v = lcPlan.entry(s,m);
+    for (const [j,btn] of [...lcCells.children].entries())
+      btn.setAttribute("aria-pressed",String(j===m));
+    const title = document.createElement("strong"), why = document.createElement("p");
+    title.textContent = "F(" + s + ") / (F(" + m + ") × F(" + n + ")) = " + lcFormat(v);
+    if (lcPlan.kind === "reject") {
+      why.textContent = v.den === 1n ? "This cell is integral, even though the whole triangle is not."
+        : "After cancellation the denominator is " + v.den + ". This cell rules out an all-integer triangle.";
+    } else if (lcPlan.kind === "power") {
+      why.textContent = "SK raises 2 to the power " + m + " × " + n + " = " + m*n + ".";
+    } else if (m===0 || n===0) {
+      why.textContent = "On the boundary the two products cancel. SK returns 1.";
+    } else {
+      const b = BigInt(lcData.examples[+lcSeq.value][0][1]);
+      const l = lcPlan.entry(s-1,m-1), r = lcPlan.entry(s-1,m);
+      why.textContent = "From the previous row, SK computes " + lcPlan.x[n+1] + " × " +
+        l.value + " + " + b*lcPlan.x[m-1] + " × " + r.value + " = " + v.value + ".";
+    }
+    el("lcExplain").replaceChildren(title,why);
+  }
+  function lcShow() {
+    const s = +lcRow.value;
+    lcCells.replaceChildren();
+    for (let j=0; j<=s; j++) {
+      const v = lcPlan.entry(s,j), button = document.createElement("button");
+      button.type = "button";
+      if (v.den !== 1n) button.className = "lcFraction";
+      const label = document.createElement("span");
+      label.textContent = "Col " + j;
+      button.append(label,lcFormat(v));
+      button.onclick = () => lcSelect(j);
+      lcCells.append(button);
+    }
+    lcSelect(Math.floor(s/2));
+  }
+  function lcChange() {
+    const example = lcData.examples[+lcSeq.value], [a,b] = example[0];
+    lcPlan = lcPrepare(example);
+    lcRow.options.length = 0;
+    for (let i=0; i<=lcPlan.limit; i++) lcRow.add(new Option(i,i));
+    lcRow.value = lcPlan.limit;
+    el("lcTerms").textContent = "Next = " + a + " × latest + " + b + " × previous   ·   " +
+      lcPlan.x.slice(1).join(", ") + ", …";
+    el("lcClass").classList.toggle("lcReject",lcPlan.kind === "reject");
+    el("lcClass").textContent = lcPlan.kind === "lucas" ? "Lucas rule · All rows are integral. Select a cell to see its two weights."
+      : lcPlan.kind === "power" ? "Geometric rule · Every cell is a power of two."
+      : "Counterexample · The all-integer rule fails. Compare row " + (lcPlan.limit-1) + " with row " + lcPlan.limit + ".";
+    lcShow();
+  }
+  lcSeq.onchange = lcChange;
+  lcRow.onchange = lcShow;
+  lcChange();
+
   const readClock = Symbolic.clockTools(SK_NUMBERS);
   const clockCase = el("clockCase"), clockA = el("clockA"), clockB = el("clockB");
   for (const [picker, period, start] of [[clockA, 4, 1], [clockB, 6, 3]]) {

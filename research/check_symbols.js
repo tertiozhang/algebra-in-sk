@@ -538,6 +538,32 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
   }
   console.log("30 recurrence windows, 20 SK values and 24 guarded queries");
 }
+{
+  const prepare = Symbolic.lucasTriangleTools(SK_NUMBERS);
+  let total = 0, certified = 0;
+  for (const [i,example] of SK_NUMBERS.lucasTriangle.examples.entries()) {
+    const {x,kind,limit,entry} = prepare(example);
+    assert.equal(kind,["lucas","lucas","power","reject","reject"][i]);
+    let first = null;
+    for (let s=0; s<=limit; s++) for (let m=0; m<=s; m++) {
+      const v = entry(s,m);
+      // Cancel the long factorial before computing a reference product.
+      let top = 1n, bottom = 1n;
+      for (let k=1; k<=m; k++) { top *= x[s-m+k]; bottom *= x[k]; }
+      assert.equal(top*v.den,bottom*v.num);
+      assert.equal(v.num,entry(s,s-m).num);
+      assert.equal(v.den,entry(s,s-m).den);
+      if (v.den !== 1n && !first) first = [s,m,v.den];
+      if (kind !== "reject") {
+        assert.equal(BigInt(v.value)*bottom,top);
+        certified++;
+      } else assert.equal(v.value,null);
+      total++;
+    }
+    assert.deepEqual(first,i===3 ? [4,2,2n] : i===4 ? [12,6,17n] : null);
+  }
+  console.log(total,"triangle cells,",certified,"SK values and two first fractions");
+}
 const meetClocks = Symbolic.clockTools(SK_NUMBERS);
 const smallClocks = [null];
 for (let m = 1; m <= 4; m++) for (let a = 0; a < m; a++) smallClocks.push([a, m]);

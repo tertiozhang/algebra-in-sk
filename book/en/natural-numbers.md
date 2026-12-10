@@ -4207,4 +4207,80 @@ The last input to `Guard` is a fallback `z`. When the rule fails the check, it g
 
 [Change the seeds and stride](https://tertiozhang.github.io/algebra-in-sk/#numbers/strong) · [Proof and counterexamples](../../research/strong_divisibility.md) · [Replay the SK calculations](../../research/strong_divisibility.py)
 
+## Will every entry be an integer?
+
+An ordinary factorial multiplies 1, 2, 3, … in order. What if we replace these numbers by Fibonacci numbers, then use the same division to calculate a binomial coefficient?
+
+Give the [previous recurrence](#can-four-terms-certify-a-whole-sequence) the starting pair 0, 1. We now count from index 0. Each new term of `U a b` is `a` times the latest term plus `b` times its predecessor.
+
+```text
+I     := S K K
+B     := S (K S) K
+A     := B S (B B)
+Step  := [abhxy] h y (A (B a y) (B b x))
+U     := [abn] n (Step a b) K 0 1
+Fib   := U 1 1
+```
+
+Let `F(i)` be the product of terms 1 through i. An empty product is 1. Locate a cell by two numbers `m,n`. Their sum is the row and `m` is the column. Here is column 2 in row 5.
+
+```text
+i           0    1    2    3    4    5
+Fib i       0    1    1    2    3    5
+F(i)        1    1    1    2    6   30
+
+T(2,3) = F(5) / (F(2) × F(3)) = 30 / (1 × 2) = 15
+```
+
+### Replace division by two contributions from the previous row
+
+Use `N` to add one, `P` to take one away, `A` to add and `B` to multiply. The expression `Loop Loop` lets the rule call itself again. Take the two neighboring entries in the previous row, multiply each by a weight and add. On an edge either `m` or `n` is zero and the answer is 1.
+
+```text
+Loop := [gabmn] m (K (n (K (A
+          (B (U a b (N n)) (g g a b (P m) n))
+          (B (B b (U a b (P m))) (g g a b m (P n))))) I)) I
+Grid := Loop Loop
+Tile := Grid 1 1
+```
+
+Cover the long expression for a moment and use the short names. The symbol `↝` shows the numbers after readout.
+
+```text
+Tile 2 3  ↝  (Fib 4) × (Tile 1 3) + (Fib 1) × (Tile 2 2)
+          ↝  3 × 3 + 1 × 6  = 15
+
+Tile 3 2  ↝  2 × 6 + 1 × 3  = 15
+```
+
+Why do both calculations work? Reflecting the cell swaps the two factors in the denominator. Yet the weights in the calculation can change. Both routes use only addition and multiplication of natural numbers. Each step goes back one row, so starting from ones on the edges guarantees integer entries everywhere.
+
+### Change the starting pair
+
+Now let `c,d` be positive terms 1 and 2 and keep the positive integer coefficients `a,b`. There are exactly two ways for all entries to be integers.
+
+- **First**, `d = a × c`. The sequence is `U a b` multiplied throughout by `c`. The numerator and denominator contain the same number of copies of `c`, so they cancel.
+- **Second**, every step multiplies by the same integer `r`. For instance, 1, 2, 4, 8, … also follows the rule “add the latest term to twice its predecessor.” Cell `m,n` then equals `r` raised to `m × n`.
+
+To recognize the second case, compare the square of term 2 with the product of terms 1 and 3. Equality means that the first two ratios agree. The recurrence keeps that ratio forever. `Eq` is the earlier equality test and `DivMod d c K` takes the [quotient](#how-many-full-bags).
+
+```text
+Test := [abcdlrz] Eq d (B a c) l (Eq (B d d) (B c (A (B a d) (B b c))) r z)
+Pow  := [rmn] B m n (B r) I
+Cell := [abcdmn] Test a b c d (Grid a b m n) (Pow (DivMod d c K) m n)
+```
+
+```text
+Cell 1 1 1 1 2 3 z    ↝ 15
+Cell 2 2 1 2 2 2 z    ↝ 48
+Cell 1 2 1 2 2 3 z    ↝ 64
+Cell 1 6 1 6 m n z    →* z
+```
+
+In the last line `z` says that some entry in the triangle is fractional. **It tells us nothing about the particular cell requested.** This sequence starts 1, 6, 12, 48, 120, 408. Every row through 11 consists entirely of integers.
+
+At the center of row 12 we need `F(12) / (F(6) × F(6))`. Among the first twelve terms only 408 is divisible by 17. Two copies of 408 occur below the fraction bar and only one above. A factor of 17 remains in the denominator.
+
+[Compare rows 11 and 12](https://tertiozhang.github.io/algebra-in-sk/#numbers/lucas-triangle) · [Why these two families and how a fraction can hide arbitrarily long](../../research/lucas_triangle.md) · [SK terms](../../research/lucas_triangle.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

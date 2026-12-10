@@ -136,6 +136,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [Can four terms certify a whole sequence?](book/en/natural-numbers.md#can-four-terms-certify-a-whole-sequence) For a second-order linear recurrence with positive integer seeds and coefficients, two equalities decide whether the GCD can move to the indices. [Change the seeds and stride](https://tertiozhang.github.io/algebra-in-sk/#numbers/strong) · [Proof and minimal tests](research/strong_divisibility.md)
 
+[Will every entry be an integer?](book/en/natural-numbers.md#will-every-entry-be-an-integer) Replace the factors in a factorial by terms of a recurrence. A first fraction can wait until any prescribed even row, yet two equalities on the four positive integer parameters decide integrality. [Compare five triangles](https://tertiozhang.github.io/algebra-in-sk/#numbers/lucas-triangle) · [Proposed classification](research/lucas_triangle.md)
+
 **[Mathematics from S and K · Book One](book/en/README.md)** · [中文版](book/zh/README.md)
 
 [Start with Lesson 1](book/en/01-reading.md). Read a short expression, substitute your own inputs and expand the names to check each step. Meet ordered pairs, associativity, groups and infinite sequences. In [Lesson 8](book/en/08-counting.md), the same operator that composes actions also multiplies numbers. Eight lessons include 24 exercises with worked answers.
@@ -281,7 +283,7 @@ python3 -B verify.py
 
 The first query returns `K` and `S K`. The second searches for a constructor and two projections together. A common reduct is evidence for an equation under arbitrary substitution. Exhausting the search budget leaves the question open. The [solver](research/synthesize.py) defaults to bodies with at most three leaves and 64 reduction steps per side.
 
-`verify.py` runs 119 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 120 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

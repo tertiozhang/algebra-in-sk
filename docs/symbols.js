@@ -502,6 +502,39 @@ const Symbolic = (() => {
     };
   }
 
+  function lucasTriangleTools(data) {
+    const {numeral} = numbers(data), {observe,read} = partitionTools(data);
+    const {test,cell} = Object.fromEntries(
+      Object.entries(data.lucasTriangle.terms).map(([name,s]) => [name,parse(s)]));
+    function gcd(a,b) {
+      while (b) [a,b] = [b,a%b];
+      return a;
+    }
+    return ([params,limit]) => {
+      const args = params.map(numeral), [a,b,c,d] = params.map(BigInt);
+      const kind = observe(apply(test,...args,"lucas","power","reject"));
+      if (!["lucas","power","reject"].includes(kind)) throw Error("Unknown triangle class");
+      const x = [0n,c,d], f = [1n];
+      for (let i=3; i<=limit; i++) x.push(a*x[i-1]+b*x[i-2]);
+      for (let i=1; i<=limit; i++) f.push(f.at(-1)*x[i]);
+      const cache = new Map();
+      function entry(s,m) {
+        const n = s-m, top = f[s], bottom = f[m]*f[n], h = gcd(top,bottom);
+        const key = s + "," + m;
+        if (!cache.has(key)) {
+          const t = observe(apply(cell,...args,numeral(m),numeral(n),"outside","f","x"));
+          const outside = Array.isArray(t) && t[0][0] === "outside";
+          if ((kind === "reject") !== outside) throw Error("Unexpected triangle branch");
+          const value = outside ? null : read(t);
+          if (!outside && BigInt(value)*bottom !== top) throw Error("Triangle mismatch");
+          cache.set(key,{top,bottom,num:top/h,den:bottom/h,value});
+        }
+        return cache.get(key);
+      }
+      return {x,kind,limit,entry};
+    };
+  }
+
   function clockTools(data) {
     const {B, numeral} = numbers(data), {observe, read} = partitionTools(data);
     const {clock, meet, read:reader} = Object.fromEntries(
@@ -1697,5 +1730,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=strong1">
-  <script defer src="actions.js?v=strong1"></script>
-  <script defer src="symbols.js?v=strong1"></script>
-  <script defer src="numbers.js?v=strong1"></script>
-  <script defer src="atlas.js?v=strong1"></script>
+  <link rel="stylesheet" href="lesson.css?v=lucas1">
+  <script defer src="actions.js?v=lucas1"></script>
+  <script defer src="symbols.js?v=lucas1"></script>
+  <script defer src="numbers.js?v=lucas1"></script>
+  <script defer src="atlas.js?v=lucas1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -859,6 +859,25 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <p>The four cards use exact integer arithmetic. The SK program checks that the second seed equals the first seed times a and that a and b are coprime. Only then does it move the GCD to the indices. The proof connects these two ways to decide.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/strong_divisibility.md">Why two checks are enough ↗</a>
             <details><summary>Expanded SK terms</summary><div class="skline" id="sdTerms"></div></details>
+          </details>
+        </section>
+        <section class="logicLab" id="lucas-triangle" aria-label="Generalized binomial triangle">
+          <h2>Will every entry be an integer?</h2>
+          <p class="guide">Replace 1, 2, 3, … in a factorial by the terms of a sequence. Call the product of the first n terms F(n), with F(0) = 1. In row s, column m, divide F(s) by F(m) × F(s − m).</p>
+          <div class="logicInputs">
+            <label>Sequence <select id="lcSeq"></select></label>
+            <label>Row <select id="lcRow"></select></label>
+          </div>
+          <div id="lcTerms"></div>
+          <p id="lcClass"></p>
+          <div id="lcCells" role="group" aria-label="Select a column"></div>
+          <div id="lcExplain" aria-live="polite"></div>
+          <details>
+            <summary>Can a fraction hide for eleven rows?</summary>
+            <p>Choose “Late fraction” and compare rows 11 and 12. The sixth term, 408, contains a factor 17. No other term through position 12 has that factor. At the center, the denominator uses 408 twice and the numerator only once.</p>
+            <p>SK checks the rule for the entire sequence and computes certified entries by addition and multiplication or by a power. In rejected examples, exact fractions are shown only to locate counterexamples.</p>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/lucas_triangle.md">Two families and arbitrarily late fractions ↗</a>
+            <details><summary>Expanded SK terms</summary><div class="skline" id="lcCode"></div></details>
           </details>
         </section>
         <section class="logicLab" id="clocks" aria-label="Intersecting clocks">
