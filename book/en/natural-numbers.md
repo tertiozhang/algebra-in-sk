@@ -2021,4 +2021,78 @@ Each row adds up to 3. In the second row, for instance, 99 + 111 = 210, exactly 
 
 [Change the round count](https://tertiozhang.github.io/algebra-in-sk/#numbers/root-two) · [Why RLLR works](../../research/root_two.md) · [Reproduction](../../research/root_two.py)
 
+## How the square root of two gives exactly two
+
+The last section trapped √2 between two fractions. However narrow the interval becomes, squaring those endpoints still gives one number below 2 and one above it. Let us use two natural numbers to count how many ones and how many copies of √2 we have.
+
+Read `Pair a b` as a + b√2. For example, `Pair 2 3` means two ones plus three copies of √2. O, E and U stand for zero, one and the square root of two. Define an action D as follows. Here B multiplies two natural numbers.
+
+```text
+Pair := [abh] h a b
+O    := Pair 0 0
+E    := Pair 1 0
+U    := Pair 0 1
+D    := [p] p ([ab] Pair (B 2 b) a)
+```
+
+Why does D mean multiplication by √2? Each 1 becomes one √2. Each √2 becomes two ones. So D doubles the second count and puts it first, then moves the old first count into second place.
+
+```text
+D (Pair a b) ⇒ Pair (2 × b) a
+D E          ⇒ Pair 0 1
+D (D E)      ⇒ Pair 2 0
+B D D E K f x →* f (f x)
+```
+
+In the last line B composes two actions, so D runs twice. Give the result K to select the first count. Supply f and x and we see f applied twice to x. The second count is zero, so the entire answer is the natural number 2. No decimal digits were needed.
+
+### How can the same calculation both preserve and double a number?
+
+```text
+Pair 2 3  →D  Pair 6 2  →D  Pair 4 6
+
+2/3       →    6/2       →    4/6
+2 + 3√2   →    6 + 2√2   →    4 + 6√2
+```
+
+In the fraction row, 4/6 and 2/3 describe the same amount. In the last row, each count has doubled. **The reductions are identical. What changes is our rule for deciding when two answers are equal.**
+
+### Every number can act as a multiplier
+
+First add pairs one coordinate at a time. Then let `Act p` mean “multiply by p”. A still adds natural numbers.
+
+```text
+Add := [pq] p ([ab] q ([cd] Pair (A a c) (A b d)))
+Act := [pz] z ([xy] x (Add p) (y (Add (D p)) O))
+```
+
+Suppose z contains x ones and y copies of √2. To multiply z by p, take x copies of p and y copies of `D p`. Start at O, add `D p` y times, then add p x times. The natural numbers themselves repeat the actions.
+
+```text
+P := Pair 1 1
+D P               ⇒ Pair 2 1
+Act P P           ⇒ Add P (Add (D P) O)
+                  ⇒ Pair 3 2
+B (Act P) (Act P) E ⇒ Pair 3 2
+
+(1 + √2) × (1 + √2) = 3 + 2√2
+```
+
+We can also use B to compose two copies of `Act P` and give them E. The first sends 1 to P. The next sends P to its square. Conversely, to find the number represented by a multiplication action, just see where it sends 1.
+
+### The four moves return
+
+In the last section `Jump` followed RLLR, sending (a, b) to (3a + 4b, 2a + 3b). With our new reading this is multiplication by 3 + 2√2. The second entry can now be zero because it counts copies.
+
+```text
+0 Jump E  ⇒  Pair 1 0        1² − 2 × 0² = 1
+1 Jump E  ⇒  Pair 3 2        3² − 2 × 2² = 1
+2 Jump E  ⇒  Pair 17 12     17² − 2 × 12² = 1
+3 Jump E  ⇒  Pair 99 70     99² − 2 × 70² = 1
+```
+
+In every row the square of the first entry exceeds twice the square of the second by exactly one. To find every natural number pair with this property, start at E and repeat `Jump`. Why does this miss none? The [backward argument](../../research/quadratic_actions.md) shows that every answer except the starting pair has a smaller answer just before it.
+
+[Try both readings](https://tertiozhang.github.io/algebra-in-sk/#numbers/quadratic-actions) · [How Jump determines D](../../research/quadratic_actions.md) · [Reproduction](../../research/quadratic_actions.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

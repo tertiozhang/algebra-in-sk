@@ -512,6 +512,33 @@ const Symbolic = (() => {
     };
   }
 
+  function quadraticTools(data) {
+    const {B, numeral} = numbers(data), {observe, read} = partitionTools(data);
+    const pair = parse(data.rationals.pair);
+    const reader = apply(parse(data.clockMeet.read), "pair", "f", "x");
+    const {turn, add, act} = Object.fromEntries(
+      Object.entries(data.quadratic).map(([k, s]) => [k, parse(s)]));
+    const encode = ([a,b]) => apply(pair, numeral(a), numeral(b));
+    const unit = encode([1,0]);
+    function result(t) {
+      const [[tag,a],b] = observe([t,reader]);
+      if (tag !== "pair") throw Error("Expected a coefficient pair");
+      return [read(a), read(b)];
+    }
+    function twice(p) {
+      const x = encode(p);
+      return [result([turn,x]), result(apply(B, turn, turn, x))];
+    }
+    function combine(p, q) {
+      const x = encode(p), y = encode(q);
+      const product = result(apply(B, [act,x], [act,y], unit));
+      const direct = result(apply(act, x, y));
+      if (String(product) !== String(direct)) throw Error("Composition disagrees with application");
+      return {sum:result(apply(add, x, y)), product};
+    }
+    return {twice, combine};
+  }
+
   function forward(data, weights, n) {
     const {numeral} = numbers(data);
     const {unit, allow, at} = data.forward;
@@ -876,5 +903,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

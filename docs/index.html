@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=root2a">
-  <script defer src="actions.js?v=root2a"></script>
-  <script defer src="symbols.js?v=root2a"></script>
-  <script defer src="numbers.js?v=root2a"></script>
-  <script defer src="atlas.js?v=root2a"></script>
+  <link rel="stylesheet" href="lesson.css?v=quad1">
+  <script defer src="actions.js?v=quad1"></script>
+  <script defer src="symbols.js?v=quad1"></script>
+  <script defer src="numbers.js?v=quad1"></script>
+  <script defer src="atlas.js?v=quad1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -889,6 +889,32 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <strong>Root</strong><div id="rootTermSK" class="skline"></div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/root_two.md">How to find the shortest path and prove the error bound ↗</a>
+        </section>
+        <section class="logicLab" id="quadratic-actions" aria-label="Exact arithmetic with the square root of two">
+          <h2>Can √2 times √2 give exactly 2?</h2>
+          <p>Let a pair (a, b) stand for a + b√2. The action D sends (a, b) to (2b, a). Try it twice on the very same pair and compare two ways of reading the result.</p>
+          <div class="logicInputs">
+            <label>Starting pair <select id="quadStart"></select></label>
+          </div>
+          <div aria-live="polite">
+            <div id="quadRoute"></div>
+            <p id="quadExplain"></p>
+          </div>
+          <h3>Multiply by composing actions</h3>
+          <p>Every number here is also an action. Start with E = (1, 0), the number 1. Apply the second factor Q as an action, then the first factor P. The two output coordinates give the exact product.</p>
+          <div class="logicInputs">
+            <label>First factor <select id="quadFirst"></select></label>
+            <label>Second factor <select id="quadSecond"></select></label>
+          </div>
+          <div id="quadAnswer" class="skline" aria-live="polite"></div>
+          <details>
+            <summary>How the earlier interval step determines D</summary>
+            <p>Jump takes (1, 0) to (3, 2). If an additive action F commutes with Jump and sends (1, 0) to (a, b), it must send (0, 1) to (2b, a). These two outputs determine F everywhere.</p>
+            <p>SK computes the pair sequence, sum and product. The page checks multiplication both by applying Act directly and by composing two actions with B.</p>
+            <strong>D</strong><div id="quadTurnSK" class="skline"></div>
+            <strong>Act</strong><div id="quadActSK" class="skline"></div>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/quadratic_actions.md">Why the value at 1 determines the whole action ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>

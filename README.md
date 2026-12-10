@@ -88,6 +88,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [Read the square root of two from a finite program](book/en/natural-numbers.md#read-the-square-root-of-two-from-a-finite-program) The action of 7/5 narrows two rational bounds. Moving the same two steps from the beginning to the end changes the limit to 3 − √2. [Choose a round](https://tertiozhang.github.io/algebra-in-sk/#numbers/root-two) · [Search and proof](research/root_two.md).
 
+[How the square root of two gives exactly two](book/en/natural-numbers.md#how-the-square-root-of-two-gives-exactly-two) Recover exact multiplication from the interval step. Repeating the same action from (1, 0) gives all natural solutions of a² − 2b² = 1. [Try both readings](https://tertiozhang.github.io/algebra-in-sk/#numbers/quadratic-actions) · [Proof and SK terms](research/quadratic_actions.md).
+
 **[Mathematics from S and K · Book One](book/en/README.md)** · [中文版](book/zh/README.md)
 
 [Start with Lesson 1](book/en/01-reading.md). Read a short expression, substitute your own inputs and expand the names to check each step. Meet ordered pairs, associativity, groups and infinite sequences. In [Lesson 8](book/en/08-counting.md), the same operator that composes actions also multiplies numbers. Eight lessons include 24 exercises with worked answers.
@@ -233,7 +235,7 @@ python3 -B verify.py
 
 The first query returns `K` and `S K`. The second searches for a constructor and two projections together. A common reduct is evidence for an equation under arbitrary substitution. Exhausting the search budget leaves the question open. The [solver](research/synthesize.py) defaults to bodies with at most three leaves and 64 reduction steps per side.
 
-`verify.py` runs 95 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 96 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

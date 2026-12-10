@@ -1209,6 +1209,50 @@
   rootRounds.onchange = showRoot;
   showRoot();
 
+  const quad = Symbolic.quadraticTools(SK_NUMBERS);
+  const quadStart = el("quadStart"), quadFirst = el("quadFirst"), quadSecond = el("quadSecond");
+  const quadPairs = [[0,0], [1,0], [0,1], [1,1], [2,1], [3,2], [2,3]];
+  function quadName([a,b]) {
+    if (!b) return String(a);
+    return (a ? a + " + " : "") + (b === 1 ? "" : b) + "√2";
+  }
+  const quadPair = p => "(" + p.join(", ") + ")";
+  quadPairs.forEach((p,i) => {
+    if (p[0] && p[1]) quadStart.add(new Option(quadPair(p), i));
+    for (const select of [quadFirst, quadSecond]) select.add(new Option(quadName(p), i));
+  });
+  quadStart.value = "6";
+  quadFirst.value = quadSecond.value = "2";
+  el("quadTurnSK").textContent = SK_NUMBERS.quadratic.turn;
+  el("quadActSK").textContent = SK_NUMBERS.quadratic.act;
+  function showTurn() {
+    const start = quadPairs[quadStart.value];
+    const path = [start, ...quad.twice(start)];
+    const route = el("quadRoute");
+    route.replaceChildren();
+    for (const [label, format] of [["Pair", quadPair], ["Fraction", p => p.join("/")], ["Number a + b√2", quadName]]) {
+      const row = document.createElement("div");
+      const title = document.createElement("strong");
+      title.textContent = label;
+      row.append(title, path.map(format).join("   →   "));
+      route.append(row);
+    }
+    el("quadExplain").textContent = "The fraction stays the same after two steps. Both coefficients double, so " +
+      quadName(path[2]) + " is twice (" + quadName(start) + ").";
+  }
+  function showProduct() {
+    const p = quadPairs[quadFirst.value], q = quadPairs[quadSecond.value];
+    const {sum, product} = quad.combine(p,q);
+    const wrap = z => z[0] && z[1] ? "(" + quadName(z) + ")" : quadName(z);
+    el("quadAnswer").textContent = wrap(p) + " × " + wrap(q) + " = " + quadName(product) +
+      "\nB (Act P) (Act Q) E   ⇒   " + quadPair(product) +
+      "\n" + wrap(p) + " + " + wrap(q) + " = " + quadName(sum);
+  }
+  quadStart.onchange = showTurn;
+  quadFirst.onchange = quadSecond.onchange = showProduct;
+  showTurn();
+  showProduct();
+
   const partTools = Symbolic.partitionTools(SK_NUMBERS);
   const partTotal = el("partTotal"), partStart = el("partStart");
   const partText = p => p.length ? p.join(" + ") : "∅";

@@ -531,6 +531,24 @@ console.log("145 pairs of schedules and 6 triples in both forms");
   console.log("4 SK intervals for sqrt(2), including the least interior denominators");
 }
 
+{
+  const {twice, combine} = Symbolic.quadraticTools(SK_NUMBERS);
+  const examples = [[0,0], [1,0], [0,1], [1,1], [2,1], [3,2], [2,3]];
+  for (const p of examples) {
+    const [a,b] = p;
+    const [once, again] = twice(p);
+    assert.deepEqual(Array.from(once), [2*b,a]);
+    assert.deepEqual(Array.from(again), [2*a,2*b]);
+    for (const q of examples) {
+      const [c,d] = q;
+      const {sum, product} = combine(p, q);
+      assert.deepEqual(Array.from(sum), [a+c,b+d]);
+      assert.deepEqual(Array.from(product), [a*c+2*b*d,a*d+b*c]);
+    }
+  }
+  console.log("7 double applications, 49 sums and 49 products by both SK routes");
+}
+
 const pt = Symbolic.partitionTools(SK_NUMBERS);
 let partitionsChecked = 0;
 function doublePartitions(m) {
