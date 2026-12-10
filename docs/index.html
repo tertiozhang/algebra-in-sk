@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=marks1">
-  <script defer src="actions.js?v=marks1"></script>
-  <script defer src="symbols.js?v=marks1"></script>
-  <script defer src="numbers.js?v=marks1"></script>
-  <script defer src="atlas.js?v=marks1"></script>
+  <link rel="stylesheet" href="lesson.css?v=sym1">
+  <script defer src="actions.js?v=sym1"></script>
+  <script defer src="symbols.js?v=sym1"></script>
+  <script defer src="numbers.js?v=sym1"></script>
+  <script defer src="atlas.js?v=sym1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1269,6 +1269,39 @@ Fix j t c = c (Cut j) t</p>
             <p>I = 5!, II = 7!, III = 9!. The hidden assignment is A = 5, B = 2, C = 7, D = 3. The SK terms receive the visible counts only. The letter order and the factorial indices carry no information for the calculation.</p>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/factorial_marks.md">Why any infinite selection of factorials fixes addition ↗</a>
+        </section>
+        <section class="logicLab" id="symmetric-card" aria-label="Power sums without subtraction">
+          <h2>Can you raise two hidden numbers to a power?</h2>
+          <p>You know their sum and product. Save one more number, the squared gap. From then on, addition and multiplication suffice to update all three fields. Choose 3 and 2 to compare the square with the fourth power.</p>
+          <div class="logicInputs">
+            <label>Sum and product <select id="scPair">
+              <option value="2,3,3" selected>5 and 6</option><option value="1,2,5">3 and 2</option>
+              <option value="2,2,4">4 and 4</option><option value="0,2,4">2 and 0</option>
+              <option value="0,0,4">0 and 0</option>
+            </select></label>
+            <label>Power n <select id="scN"></select></label>
+          </div>
+          <div aria-live="polite">
+            <p id="scPrep" class="mdFormula"></p>
+            <table id="scTable" aria-label="Before and after raising both numbers">
+              <thead><tr><th scope="col">Field</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <p id="scResult"></p>
+          </div>
+          <details>
+            <summary>Reveal the numbers and check the sum</summary>
+            <p id="scCheck"></p>
+            <p>Here the zeroth power is 1, even for 0. Two successive squarings give the fourth power.</p>
+          </details>
+          <details>
+            <summary>Which operations does SK use?</summary>
+            <p>For sum u and product p, first compute d = u² − 4p once. The power calculation starts at (2, 0, u, 1). Apply this update n times.</p>
+            <p class="mdFormula">(a, b, c, e) ↦ (c, e, p×a + d×e, c + p×b)</p>
+            <p>Read (a, pⁿ, d×b²). Even when the hidden numbers agree, no division is needed. The term receives only the triple and n.</p>
+            <p><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/symmetric_card.md">Why the fourth power singles out the squared gap</a></p>
+            <details><summary>Expanded SK term for raising a triple</summary><p id="scTerm" class="mdFormula"></p></details>
+          </details>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>

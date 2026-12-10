@@ -651,6 +651,19 @@ const Symbolic = (() => {
     };
   }
 
+  function symmetricTools(data) {
+    const {numeral} = numbers(data), {value} = partitionTools(data);
+    const t = Object.fromEntries(Object.entries(data.symmetricCard).map(([k,v]) => [k,parse(v)]));
+    return (sum,product,n) => {
+      const u = numeral(sum), p = numeral(product);
+      // Read the optional preprocessing result once. The power term takes a plain triple.
+      const d = value(apply(t.gap,u,p));
+      const saved = apply(t.card,u,p,numeral(d));
+      const raised = apply(t.raiseTo,numeral(n),saved);
+      return {d, next:[t.first,t.second,t.third].map(h => value([raised,h]))};
+    };
+  }
+
   function factorialTools(data) {
     const {numeral} = numbers(data), {observe,read} = partitionTools(data);
     const {locate,name,add,joint,value,read:reader} = Object.fromEntries(
@@ -1336,5 +1349,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

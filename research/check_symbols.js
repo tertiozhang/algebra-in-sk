@@ -821,6 +821,21 @@ console.log("145 pairs of schedules and 6 triples in both forms");
   console.log(cases,"pairs of anonymous primes,",rescued,"resolved together");
 }
 
+{
+  const run = Symbolic.symmetricTools(SK_NUMBERS);
+  let count = 0;
+  for (const [x,y,last] of [[0,0,4],[0,1,4],[0,2,4],[1,1,5],[1,2,5],[2,2,4],[1,3,3],[2,3,3]]) {
+    for (let n = 0; n <= last; n++) {
+      const {d,next} = run(x+y,x*y,n);
+      const a = x**n, b = y**n;
+      assert.equal(d,(x-y)**2);
+      assert.deepEqual([...next],[a+b,a*b,(a-b)**2]);
+      count++;
+    }
+  }
+  console.log(count,"symmetric cards raised with SK");
+}
+
 const pt = Symbolic.partitionTools(SK_NUMBERS);
 let partitionsChecked = 0;
 function doublePartitions(m) {

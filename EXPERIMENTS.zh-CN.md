@@ -106,6 +106,8 @@
 
 [阶乘标记与匿名素数求和](research/factorial_marks.py)比较先辨认两个素数再相加和直接求和，验证最后打平位置、有限标记下的对称性和 SK 读数。[中文推导](研究日志.md#L5813) · [英文证明](research/factorial_marks.md) · [交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers/factorial-marks)
 
+[只用加乘更新对称式](research/symmetric_card.py)从平方和、立方和与四次幂和的系数约束中筛选额外多项式，核对三元组递推、SK 读数与复合。[中文推导](研究日志.md#L5885) · [英文证明](research/symmetric_card.md) · [交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers/symmetric-card)
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。
@@ -403,6 +405,7 @@ python3 -B research/midpoints.py
 python3 -B research/divisor_levels.py
 python3 -B research/divisibility_product.py
 python3 -B research/factorial_marks.py
+python3 -B research/symmetric_card.py
 python3 -B research/atlas.py
 python3 -B research/semigroups.py
 python3 -B research/check_synthesis.py

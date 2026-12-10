@@ -1800,6 +1800,38 @@
   el("fmTerm").textContent = SK_NUMBERS.factorialMarks.terms.joint;
   showMarks();
 
+  const scRun = Symbolic.symmetricTools(SK_NUMBERS);
+  const scPair = el("scPair"), scN = el("scN");
+  function showSymmetric() {
+    const [x,y] = scPair.value.split(",").map(Number);
+    const u = x+y, p = x*y, n = +scN.value;
+    const {d,next} = scRun(u,p,n);
+    el("scPrep").textContent = "Squared gap = "+u+"² − 4 × "+p+" = "+d;
+    const body = el("scTable").tBodies[0];
+    body.replaceChildren();
+    ["Sum","Product","Squared gap"].forEach((field,i) => {
+      const tr = body.insertRow(), th = document.createElement("th");
+      th.scope = "row";
+      th.textContent = field;
+      tr.append(th);
+      tr.insertCell().textContent = [u,p,d][i];
+      tr.insertCell().textContent = next[i];
+    });
+    el("scResult").textContent = "After "+n+" updates the sum is "+next[0]+". The last column can be used as a new input.";
+    el("scCheck").textContent = x+"^"+n+" + "+y+"^"+n+" = "+x**n+" + "+y**n+" = "+next[0]+".";
+  }
+  function changeSymmetricPair() {
+    const last = +scPair.value.split(",")[2], n = scN.value || "2";
+    scN.replaceChildren();
+    for (let i = 0; i <= last; i++) scN.add(new Option(i,i));
+    scN.value = Math.min(+n,last);
+    showSymmetric();
+  }
+  scPair.onchange = changeSymmetricPair;
+  scN.onchange = showSymmetric;
+  el("scTerm").textContent = SK_NUMBERS.symmetricCard.raiseTo;
+  changeSymmetricPair();
+
   const partTools = Symbolic.partitionTools(SK_NUMBERS);
   const partTotal = el("partTotal"), partStart = el("partStart");
   const partText = p => p.length ? p.join(" + ") : "∅";

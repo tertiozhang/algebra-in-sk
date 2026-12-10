@@ -83,6 +83,7 @@ from midpoints import build as midpoint_terms
 from divisor_levels import build as level_terms
 from divisibility_product import build as divisibility_product_terms
 from factorial_marks import build as factorial_mark_terms
+from symmetric_card import build as symmetric_card_terms
 from first_mark import build as first_mark
 from stream_equality import build as streams
 from stream_integers import build as integers
@@ -317,6 +318,7 @@ if __name__ == "__main__":
     numbers["divisorLevels"] = level_terms()
     numbers["orderProduct"] = divisibility_product_terms()
     numbers["factorialMarks"] = factorial_mark_terms()
+    numbers["symmetricCard"] = symmetric_card_terms()
     js += "const SK_NUMBERS = " + json.dumps(numbers, indent=2) + ";\n"
     if args.write:
         OUT.write_text(js, encoding="utf-8")

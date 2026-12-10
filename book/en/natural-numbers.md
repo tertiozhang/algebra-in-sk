@@ -3083,4 +3083,91 @@ Why can we add the counts? A smaller prime never falls behind at any mark. A lea
 
 [Choose the visible marks](https://tertiozhang.github.io/algebra-in-sk/#numbers/factorial-marks) · [Why any infinite selection suffices](../../research/factorial_marks.md) · [Replay](../../research/factorial_marks.py)
 
+## What should we save besides the sum and product?
+
+Two slips of paper each hide a natural number. Their sum is 5 and their product is 6. Someone cubes each number and adds the cubes. Can you give the answer before opening the slips?
+
+### Give SK the information we have
+
+Recall the predecessor P from the start of this lesson. It takes one step back and stops at zero. The brackets from Lesson 5 let us eliminate each letter until only S, K and application remain. Read `B m n` as multiplication and `Plus m n` as addition.
+
+```text
+I := S K K       B := S (K S) K       N := S B
+0 := K I         1 := I               2 := N 1
+Plus := B S (B B)
+Card := [updh] h u p d
+Quad := [abceh] h a b c e
+Gap  := [up] (B 4 p) P (B u u)
+Save := [up] Card u p (Gap u p)
+```
+
+`Card` hands three numbers to a reader h. The first two are the sum u and the product p. The third, d, is the square of the difference. We can subtract four copies of the product from the square of the sum because (x+y)² − 4xy = (x−y)². Even equal numbers leave enough to subtract.
+
+```text
+Save 5 6
+  ↝ Card 5 6 (24 P 25)
+  ↝ Card 5 6 1
+
+Card 5 6 1 ([upd] u) ↝ 5
+```
+
+The reader on the last line asks for the first field alone. The arrow ↝ means we read the displayed numerical result by its action. To recognize 5, give it a step and a starting point and see the step applied five times.
+
+### Let the exponent run the calculation
+
+`Quad` delivers four numbers together. The first holds the current answer and the third already holds the next one. The other two help build the next row. `Step` reads a row, `Run` gives the step to n to repeat, and `Finish` packs the result into three fields again. Here `n p` means p raised to the power n.
+
+```text
+Start  := [u] Quad 2 0 u 1
+Step   := [pdt] t ([abce] Quad c e (Plus (B p a) (B d e))
+                                   (Plus c (B p b)))
+Run    := [nupd] n (Step p d) (Start u)
+Finish := [nabce] Card a (n p) (B d (B b b))
+Raise  := [nt] t ([upd] Run n u p d (Finish n))
+```
+
+Try u = 5, p = 6 and d = 1. We start at power zero. Each slip contributes 1, so the first field starts at 2. We count 0 to the power 0 as 1 too.
+
+```text
+n    a    b    c    e
+0    2    0    5    1
+1    5    1   13    5
+2   13    5   35   19
+3   35   19   97   65
+```
+
+The first step moves 5 and 1 to the left. The two new entries are 6×2 + 1×1 = 13 and 5 + 6×0 = 5. Two more steps give **35**. Now open the slips to check.
+
+```text
+Raise 3 (Card 5 6 1)
+  ↝ Finish 3 35 19 97 65
+  ↝ Card 35 216 361
+
+2³ + 3³ = 8 + 27 = 35
+8 × 27 = 216
+(8 − 27)² = 361
+```
+
+### What do the two helpers count?
+
+Call the hidden numbers x and y. In row 2 the first field is x²+y² and the fourth is x²+xy+y². In row 3 the fourth is x³+x²y+xy²+y³. Each term replaces one more x with y. The second field remembers the previous row’s fourth field.
+
+From row 1 on, the two ends of that sum give the first field. Row 0 has just one 1 in its fourth field. One row later, the new ends are already accounted for by the third field. Every middle term contains xy. Take that out and the second field remains. This explains `c + p×b`. For the other update, multiply x²+xy+y² by x−y. The middle terms cancel, leaving x³−y³. Multiply once more by x−y and add xy(x²+y²) to get x⁴+y⁴. The same cancellation works in every row.
+
+### Use the result again
+
+The three outputs are still a sum, a product and a squared gap. Start with 1 and 2 and square twice to get the fourth powers.
+
+```text
+Raise 2 (Card 3 2 1)  ↝ Card 5 4 9
+Raise 2 (Card 5 4 9)  ↝ Card 17 16 225
+Raise 4 (Card 3 2 1)  ↝ Card 17 16 225
+```
+
+Why save that third number? Compare the pairs (0,4) and (2,2). Both have sum 4. The product rises from 0 to 4 but the sum of squares falls from 16 to 8. An expression using only addition, multiplication and natural constants cannot decrease when no input decreases. `Save` performs one subtraction so all subsequent updates can use addition and multiplication alone.
+
+Suppose the one extra number must be a polynomial with integer coefficients, unchanged by swapping the inputs and nonnegative for every natural pair. **Only the squared gap works for all power sums.** Another choice still works for squares and cubes. The fourth power tells them apart. Allow arbitrary functions and the absolute gap works too. Multiply it by itself to recover the squared gap.
+
+[Change the exponent](https://tertiozhang.github.io/algebra-in-sk/#numbers/symmetric-card) · [Why degree four decides it](../../research/symmetric_card.md) · [Replay](../../research/symmetric_card.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.
