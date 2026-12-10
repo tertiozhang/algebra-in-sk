@@ -16,7 +16,7 @@ If f = n!, its height is
 hₚ(n) = ⌊n/p⌋ + ⌊n/p²⌋ + ⌊n/p³⌋ + …
 ```
 
-Indeed each multiple of p contributes once, each multiple of p² once more, and so on. This is [Legendre's formula, equation (1.1)](https://www.math.tulane.edu/`vhm/papers_html/padic-final.pdf#page=1). In particular p < q implies hₚ(n) ≥ h_q(n) separately at **every** mark. The following deductions are supplied with proofs, without a claim of priority.
+Indeed each multiple of p contributes once, each multiple of p² once more, and so on. This is [Legendre's formula, equation (1.1)](https://www.math.tulane.edu/~vhm/papers_html/padic-final.pdf#page=1). In particular p < q implies hₚ(n) ≥ h_q(n) separately at **every** mark. The following deductions are supplied with proofs, without a claim of priority.
 
 For any finite collection of observations put Tₚ = Σ hₚ(n) over those marks. Equal totals imply identical rows of heights because all differences have the same sign. A product of the marked numbers would have exactly these totals as exponents. There is no need to construct it. The total preserves the entire ambiguity about prime names, although it need not preserve the original observations.
 

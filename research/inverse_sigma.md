@@ -65,7 +65,7 @@ Read r first. Any positive r gives None. Otherwise read the five counts from rig
 
 ## A geometric consequence
 
-By the [Gauss–Wantzel criterion, Theorem 9.25](https://www.math.stonybrook.edu/`aknapp/books/basic-alg/b-alg-Ch9-sample.pdf#page=24), an odd m ≥ 3 is the side count of a regular polygon constructible with straightedge and compass exactly when m is a product of distinct Fermat primes. See also [Wantzel's 1837 paper](https://www.numdam.org/item/JMPA_1837_1_2__366_0.pdf). Thus the intersection with divisor sums is **3, 15, 255, 65535 and 4294967295**. Constructibility permits gaps. The divisor sum condition forbids them. A regular 17-gon is constructible, yet 17 is absent from the range of σ. The argument concerns odd side counts only.
+By the [Gauss–Wantzel criterion, Theorem 9.25](https://www.math.stonybrook.edu/~aknapp/books/basic-alg/b-alg-Ch9-sample.pdf#page=24), an odd m ≥ 3 is the side count of a regular polygon constructible with straightedge and compass exactly when m is a product of distinct Fermat primes. See also [Wantzel's 1837 paper](https://www.numdam.org/item/JMPA_1837_1_2__366_0.pdf). Thus the intersection with divisor sums is **3, 15, 255, 65535 and 4294967295**. Constructibility permits gaps. The divisor sum condition forbids them. A regular 17-gon is constructible, yet 17 is absent from the range of σ. The argument concerns odd side counts only.
 
 ## Verification and scope
 

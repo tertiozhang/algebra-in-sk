@@ -6,7 +6,7 @@ Represent a partition by a list of positive row lengths in nonincreasing order. 
 
 For each cell on the main diagonal, collect that cell, the cells to its right in its row and the cells below it in its column. These **diagonal hooks** partition the diagram. Write `h=(h₁,…,h_d)` for their sizes from outside in. We keep the order. For each fixed `h` we construct an invertible numbering of all diagrams of this type. Transposition sends number `n` to `W−1−n`, where `W` is the number of diagrams of that type.
 
-The product for `W` is [Alain Goupil, *A product of integer partitions*, Corollary 1](https://arxiv.org/pdf/0906.3004#page=2). The correspondence between self-conjugate partitions and distinct odd parts is classical. See [DeSalvo and Pak, *Limit shapes via bijections*, Theorem 2.5](https://www.math.ucla.edu/`pak/papers/GeometricLimitShapes.pdf#page=7). Our experiment makes the choices explicit as a mixed-radix number and implements the two directions in SK. We make no claim of priority.
+The product for `W` is [Alain Goupil, *A product of integer partitions*, Corollary 1](https://arxiv.org/pdf/0906.3004#page=2). The correspondence between self-conjugate partitions and distinct odd parts is classical. See [DeSalvo and Pak, *Limit shapes via bijections*, Theorem 2.5](https://www.math.ucla.edu/~pak/papers/GeometricLimitShapes.pdf#page=7). Our experiment makes the choices explicit as a mixed-radix number and implements the two directions in SK. We make no claim of priority.
 
 ## One layer gives one digit
 

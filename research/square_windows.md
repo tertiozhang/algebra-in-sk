@@ -51,7 +51,7 @@ The program groups signed pairs p₀ ≤ q₀ by squared length, joins them to a
 
 ## Count pairs of equal length
 
-Let E(R) count ordered pairs of signed integer vectors A,B of equal Euclidean length at most R. We use E(R) = Θ(R² log R) as R grows. This is the classical second moment of two-square representation counts, summed up to R². For background see [Sitaramaiah and Subbarao](https://www.math.ualberta.ca/`subbarao/documents/Subbarao3.pdf) and [the circle problem notes, Theorem 2](https://websites.umich.edu/lagarias/575chomework/circleprob.pdf). Here is a self-contained estimate.
+Let E(R) count ordered pairs of signed integer vectors A,B of equal Euclidean length at most R. We use E(R) = Θ(R² log R) as R grows. This is the classical second moment of two-square representation counts, summed up to R². For background see [Sitaramaiah and Subbarao](https://www.math.ualberta.ca/~subbarao/documents/Subbarao3.pdf) and [the circle problem notes, Theorem 2](https://websites.umich.edu/lagarias/575chomework/circleprob.pdf). Here is a self-contained estimate.
 
 **Upper bound.** The case A+B = 0 costs O(R²). Otherwise write A+B = t w with t positive and w primitive, meaning that its coordinates are coprime. The identity (A+B)·(A−B) = 0 forces A−B to be an integer multiple of the quarter-turn of w. If the largest absolute coordinate of w is r, there are at most 8r directions and O((R/r)²) choices of the two multiples for 1 ≤ r ≤ 2R, including zero for the second. Summing gives O(R² log R).
 
