@@ -4361,4 +4361,120 @@ Period m u z  3    6   15   30
 
 [切换看 0 和看 1](https://tertiozhang.github.io/algebra-in-sk/#numbers/zero-returns) · [一般证明和反例](../../研究日志.md#L7363) · [SK 演算](../../research/zero_returns.py)
 
+## 把一张图翻过来需要几步
+
+在方格纸上写出一个数的[分拆](#两条规则怎么会数出同一个答案)。从上到下每行放一项，左边对齐，长行在前。沿左上到右下的对角线翻转，行就变成了列。这个动作叫**转置**。
+
+我们要给一组图编上号，让转置可以只对编号做减法。先看这个动作的 SK 定义。`P` 把正整数减一，`B` 做乘法，`N` 加一。`w` 是组里图的总数，编号 `n` 从 0 到 `w−1`。`H` 记下这一组的两个数 7 和 3。
+
+```text
+I     := S K K
+N     := S B
+Flip  := [wn] n P (P w)
+H     := Cons 7 (Cons 3 Nil)
+
+Flip 9 2  ↝  P (P (P 9))  ↝  6
+Flip 9 6  ↝  2
+Flip 9 4  ↝  4
+```
+
+这组有 9 张图。先看其中三张。每个字母占一格，相同字母表示同一层。
+
+```text
+#2         #6         #4
+A A A A    A A A A    A A A A
+A B        A B B B    A B B
+A B        A          A B
+A B        A          A
+```
+
+第 2 张图的行长是 4、2、2、2。按列数则是 4、4、1、1，正是第 6 张图的行长。第 4 张按行和按列读都是 4、3、2、1，翻过来还是自己。
+
+### 为什么把这三张图放在一组
+
+把第一行和第一列一起取出来，左上角只算一次。这个拐角形叫一个**钩**。最外层 A 有 7 格。拿掉 A，剩下的 B 有 3 格。三张图的钩长都是 `[7,3]`。
+
+沿用 `Cons` 在表前放一个数、`Nil` 表示空表、`Fold` 从尾部开始处理的写法。方括号里的逗号隔开各项，`[]` 就是 `Nil`。`Len` 数行数，`Trim` 把各行减一，再略去已经空掉的行。第一行有 `x` 格，后面有 `Len t` 行，合在一起就是这一钩的格数。
+
+```text
+Inc   := [xt] N t
+Len   := Fold Inc 0
+Down  := [xt] P x (K (Cons (P x) t)) t
+Trim  := Fold Down Nil
+Shell := [gxt] Cons (A x (Len t)) (g g (Trim t))
+Peel  := [gl] l (Shell g) Nil
+Hooks := Peel Peel
+
+Hooks [4,2,2,2]  ↝  Cons 7 (Hooks [1,1,1])  ↝  [7,3]
+```
+
+### 9 从哪里来
+
+先画里面的 3 格。拐角占一格，剩下两格可以往右放 0、1 或 2 格，余下的向下放。有三种选择。
+
+再用 7 格包住它。外钩必须盖住内图的整个上边和左边，还要一个新拐角。内图的宽加高是 4，所以外钩至少用 5 格。多出来的两格又有三种分法。两次选择彼此独立，一共 3 × 3 种。
+
+一般地，外钩有 `x` 格，下一钩有 `y` 格，内图的宽加高就是 `y+1`。外钩多出 `x−y−2` 格，向右多放的格数可以从 0 数到 `x−y−2`，共有 `x−y−1` 种选择。最里一钩只有自己，`x` 格就有 `x` 种选择。
+
+```text
+Gap   := [xyt] N y P x
+Base  := [xt] t (Gap x) x
+Mul   := [gxt] B (Base x t) (g g t)
+Total := [gl] l (Mul g) 1
+Ways  := Total Total
+
+Ways [7,3]  ↝  (7 − 3 − 1) × 3  =  9
+Ways [8,3]  ↝  (8 − 3 − 1) × 3  = 12
+```
+
+### 从编号直接画图
+
+让外钩的选择变化得最快。用编号除以外钩的选择数，余数 `r` 表示向右多放几格，商 `q` 交给里面的图。比如编号 2 除以 3 得商 0 余 2，编号 6 除以 3 得商 2 余 0。**交换右边和下边，每一层的选择都从正着数变成倒着数。** 因此整组编号也正好倒过来。
+
+`Frame` 取内图的宽，加一个拐角和 `r` 格，得到新行宽 `w`。`Edge` 还要在它下面放 `x−w` 格。`Pad` 每次给内图的一行加一，行用完后就补一行 1。`Draw` 用[三路比较](#比较的结果还可以是一段计算)先检查编号，超出范围就交回备用项 `z`。
+
+```text
+Grow  := [gxt] Cons (N x) (g t)
+Pad   := [gl] l (Grow g) (Cons 1 (g Nil))
+Edge  := [xwl] Cons w (w P x Pad (K Nil) l)
+Frame := [xrl] Edge x (N (A r (l K 0))) l
+Put   := [gxtqr] Frame x r (g g t q)
+Cut   := [gnxt] DivMod n (Base x t) (Put g x t)
+Make  := [gln] l (Cut g n) Nil
+Build := Make Make
+Draw  := [hnz] C n (Ways h) (Build h n) z z
+
+Draw H 2 z  ↝  Frame 7 2 (Frame 3 0 [])  ↝  [4,2,2,2]
+Draw H 6 z  ↝  Frame 7 0 (Frame 3 2 [])  ↝  [4,4,1,1]
+Draw H 9 z  →* z
+```
+
+### 能从图中读回编号吗
+
+拿掉外钩后，量出最上面向右多出的 `r` 格，最左边向下多出的 `v` 格。这一层共有 `1+r+v` 种选择。把内图编号乘以这个数，再加 `r`，就拿回原编号。
+
+```text
+Offset  := [xt] t K 1 P x
+Height  := [tl] Len l P (Len t)
+Ranked  := [grvl] A r (B (N (A r v)) (g g l))
+Measure := [gxt] Ranked g (Offset x t) (Height t (Trim t)) (Trim t)
+Read    := [gl] l (Measure g) 0
+Index   := Read Read
+Half    := [hqr] r (K (Build h q))
+Middle  := [h] DivMod (Ways h) 2 (Half h)
+
+Index (Draw H 2 z)  ↝  2 + 3 × 0  = 2
+Index (Draw H 6 z)  ↝  0 + 3 × 2  = 6
+Middle H z          ↝  [4,3,2,1]
+Middle [8,3] z      →* z
+```
+
+总数为奇数时，`Middle` 只画正中间的一张。总数为偶数时，每张都有另一张搭档，备用项 `z` 表示没有对称图。
+
+回头看 `Ways` 的乘法。要让总数是奇数，每个因子都得是奇数。最里面的钩长必须是奇数，再往外，每一层也只能是奇数，而且至少长两格。因此，**把一个数拆成互不相同的奇数，从大到小写下，就能唯一确定一张对称图**。反方向只要用 `Hooks` 逐层读出来。比如 10 = 7 + 3 对应上面的第 4 张图。
+
+已经知道这一组的总数和编号时，用一次减法就能得到翻转后的编号。把图读成编号、把编号画成图，以及用 SK 执行减法，都有各自的计算成本。
+
+[自己翻一张图](https://tertiozhang.github.io/algebra-in-sk/#numbers/diagonal-hooks) · [一般证明和大例子](../../研究日志.md#L7443) · [SK 程序](../../research/diagonal_hooks.py)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。

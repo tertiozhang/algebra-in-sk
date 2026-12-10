@@ -575,6 +575,37 @@ const Symbolic = (() => {
     };
   }
 
+  function diagonalHookTools(data) {
+    const {numeral} = numbers(data), {value,values,observe} = partitionTools(data);
+    const nil = parse(data.partitions.nil), cons = parse(data.partitions.cons);
+    const encode = xs => xs.reduceRight((tail,x) => apply(cons,numeral(x),tail),nil);
+    const terms = Object.fromEntries(
+      Object.entries(data.diagonalHooks.terms).map(([key,t]) => [key,parse(t)]));
+    return h => {
+      const input = encode(h), w = value([terms.ways,input]), cache = new Map();
+      const mid = apply(terms.middle,input,"none");
+      const center = w%2 ? values(mid) : null;
+      if (!center && observe(mid) !== "none") throw Error("Unexpected fixed diagram");
+      function at(i) {
+        if (!Number.isInteger(i) || i<0 || i>=w) throw RangeError("No such diagram");
+        if (!cache.has(i)) {
+          const n = numeral(i), rows = values(apply(terms.draw,input,n,"outside"));
+          const p = encode(rows), index = value([terms.index,p]);
+          const back = values([terms.hooks,p]), j = value(apply(terms.flip,numeral(w),n));
+          if (index!==i || back.join()!==h.join() || j!==w-1-i)
+            throw Error("Hook index failed to round-trip");
+          if (i===j && rows.join()!==center?.join()) throw Error("Wrong center");
+          cache.set(i,{rows,index,j});
+        }
+        return cache.get(i);
+      }
+      function outside(i) {
+        return observe(apply(terms.draw,input,numeral(i),"outside")) === "outside";
+      }
+      return {w,center,at,outside};
+    };
+  }
+
   function clockTools(data) {
     const {B, numeral} = numbers(data), {observe, read} = partitionTools(data);
     const {clock, meet, read:reader} = Object.fromEntries(
@@ -1770,5 +1801,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

@@ -4361,4 +4361,120 @@ We used the fact that zeros occur exactly every three steps. A gap of four can b
 
 [Switch between 0 and 1](https://tertiozhang.github.io/algebra-in-sk/#numbers/zero-returns) · [Proof and counterexamples](../../research/zero_returns.md) · [SK calculations](../../research/zero_returns.py)
 
+## How many steps does it take to transpose a diagram?
+
+Draw a [partition](#how-can-two-rules-give-the-same-count) on squared paper. Give each part a row, longest first, lined up on the left. Reflecting across the diagonal from top left to bottom right turns rows into columns. We call this **transposition**.
+
+We want to number a family of diagrams so that a subtraction gives the number of the reflected diagram. Here is the SK definition. `P` takes one away from a positive number, `B` multiplies and `N` adds one. A family of size `w` has numbers `n` from 0 to `w−1`. The list `H` records the two numbers 7 and 3 for our first family.
+
+```text
+I     := S K K
+N     := S B
+Flip  := [wn] n P (P w)
+H     := Cons 7 (Cons 3 Nil)
+
+Flip 9 2  ↝  P (P (P 9))  ↝  6
+Flip 9 6  ↝  2
+Flip 9 4  ↝  4
+```
+
+There are nine diagrams in this family. Here are three. Each letter occupies a cell. Equal letters belong to the same layer.
+
+```text
+#2         #6         #4
+A A A A    A A A A    A A A A
+A B        A B B B    A B B
+A B        A          A B
+A B        A          A
+```
+
+Diagram 2 has row lengths 4, 2, 2, 2. Count down its columns and you get 4, 4, 1, 1, the rows of diagram 6. Diagram 4 reads 4, 3, 2, 1 both ways. It stays put.
+
+### Why group these diagrams together?
+
+Take the top row and the left column together, counting the corner only once. This bent strip is a **hook**. The outer hook A has 7 cells. Remove it and the remaining hook B has 3 cells. All three diagrams have the same hook lengths `[7,3]`.
+
+As before, `Cons` puts a number at the front of a list, `Nil` is the empty list and `Fold` works from the end. We separate list entries by commas, with `[]` for `Nil`. `Len` counts the rows. `Trim` takes one cell off each row and drops empty rows. A top row of length `x` and `Len t` rows below give the size of the hook.
+
+```text
+Inc   := [xt] N t
+Len   := Fold Inc 0
+Down  := [xt] P x (K (Cons (P x) t)) t
+Trim  := Fold Down Nil
+Shell := [gxt] Cons (A x (Len t)) (g g (Trim t))
+Peel  := [gl] l (Shell g) Nil
+Hooks := Peel Peel
+
+Hooks [4,2,2,2]  ↝  Cons 7 (Hooks [1,1,1])  ↝  [7,3]
+```
+
+### Where does nine come from?
+
+Draw the inner three cells first. One is the corner. Put 0, 1 or 2 more to the right and the rest below it. That gives three choices.
+
+Now wrap seven cells around this shape. Cover its full width and height and add a new corner. The inner width and height add up to 4, so we need at least 5 cells. There are three ways to distribute the two extra cells. The two choices are independent, giving 3 × 3 diagrams.
+
+In general let the outer hook have `x` cells and the next hook `y`. The width and height inside add up to `y+1`. That leaves `x−y−2` extra cells outside. The number sent to the right ranges from 0 through `x−y−2`, giving `x−y−1` choices. An innermost hook of size `x` has `x` choices on its own.
+
+```text
+Gap   := [xyt] N y P x
+Base  := [xt] t (Gap x) x
+Mul   := [gxt] B (Base x t) (g g t)
+Total := [gl] l (Mul g) 1
+Ways  := Total Total
+
+Ways [7,3]  ↝  (7 − 3 − 1) × 3  =  9
+Ways [8,3]  ↝  (8 − 3 − 1) × 3  = 12
+```
+
+### Draw a diagram directly from its number
+
+Let the outer choice change fastest. Divide the diagram number by the number of outer choices. The remainder `r` counts extra cells sent to the right. The quotient `q` selects the inner diagram. Dividing 2 by 3 gives quotient 0 and remainder 2. Dividing 6 by 3 gives quotient 2 and remainder 0. **Exchanging right and down reverses each layer's choices.** This reverses the whole numbered list.
+
+`Frame` takes the inner width, adds a corner and `r` more cells, and gets the new width `w`. `Edge` has `x−w` cells left to place below. Each step of `Pad` adds one to an existing row or supplies a row of length 1 if the rows have run out. `Draw` first uses a [three-way comparison](#a-comparison-can-choose-a-computation) to return the fallback `z` for an out-of-range number.
+
+```text
+Grow  := [gxt] Cons (N x) (g t)
+Pad   := [gl] l (Grow g) (Cons 1 (g Nil))
+Edge  := [xwl] Cons w (w P x Pad (K Nil) l)
+Frame := [xrl] Edge x (N (A r (l K 0))) l
+Put   := [gxtqr] Frame x r (g g t q)
+Cut   := [gnxt] DivMod n (Base x t) (Put g x t)
+Make  := [gln] l (Cut g n) Nil
+Build := Make Make
+Draw  := [hnz] C n (Ways h) (Build h n) z z
+
+Draw H 2 z  ↝  Frame 7 2 (Frame 3 0 [])  ↝  [4,2,2,2]
+Draw H 6 z  ↝  Frame 7 0 (Frame 3 2 [])  ↝  [4,4,1,1]
+Draw H 9 z  →* z
+```
+
+### Can we read the number back?
+
+Remove the outer hook. Measure the `r` extra cells to the right along the top and the `v` extra cells down the left. This layer had `1+r+v` choices. Multiply the inner number by that count and add `r` to get the original number.
+
+```text
+Offset  := [xt] t K 1 P x
+Height  := [tl] Len l P (Len t)
+Ranked  := [grvl] A r (B (N (A r v)) (g g l))
+Measure := [gxt] Ranked g (Offset x t) (Height t (Trim t)) (Trim t)
+Read    := [gl] l (Measure g) 0
+Index   := Read Read
+Half    := [hqr] r (K (Build h q))
+Middle  := [h] DivMod (Ways h) 2 (Half h)
+
+Index (Draw H 2 z)  ↝  2 + 3 × 0  = 2
+Index (Draw H 6 z)  ↝  0 + 3 × 2  = 6
+Middle H z          ↝  [4,3,2,1]
+Middle [8,3] z      →* z
+```
+
+For an odd total, `Middle` draws just the diagram in the middle. For an even total, every diagram has a different partner. The fallback `z` means there is no symmetric diagram.
+
+Look back at the product in `Ways`. An odd product needs every factor to be odd. The innermost hook must have odd length. Working outwards, each hook must also have odd length and be at least two cells longer. So **writing a number as a sum of distinct odd parts, largest first, specifies exactly one symmetric diagram**. In the opposite direction `Hooks` reads those parts back. For example, 10 = 7 + 3 gives diagram 4 above.
+
+Once we have the family size and diagram number, one subtraction gives the transposed number. Reading the diagram, drawing it again and executing subtraction in SK each have their own costs.
+
+[Transpose a diagram](https://tertiozhang.github.io/algebra-in-sk/#numbers/diagonal-hooks) · [Proof and a larger example](../../research/diagonal_hooks.md) · [SK programs](../../research/diagonal_hooks.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

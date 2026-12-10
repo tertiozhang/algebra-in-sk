@@ -1304,6 +1304,61 @@
   zrMark.onchange = zrShow;
   zrChange();
 
+  const hkData = SK_NUMBERS.diagonalHooks, hkRun = Symbolic.diagonalHookTools(SK_NUMBERS);
+  const hkList = el("hkList"), hkPick = el("hkPick"), hkPair = el("hkPair");
+  hkData.examples.forEach((h,i) => hkList.add(new Option(h.join(", "),i)));
+  el("hkCode").textContent = Object.entries(hkData.terms).map(([k,s]) =>
+    k[0].toUpperCase()+k.slice(1)+" = "+s).join("\n\n");
+  let hkPlan;
+  function hkDiagram(title,item,side) {
+    const card = document.createElement("div"), name = document.createElement("strong");
+    const board = document.createElement("div"), label = document.createElement("span");
+    name.textContent = title + " · #" + item.index;
+    board.className = "hkBoard";
+    board.style.setProperty("--side",side);
+    board.setAttribute("aria-hidden","true");
+    item.rows.forEach((width,r) => {
+      for (let c=0; c<width; c++) {
+        const cell = document.createElement("i");
+        cell.style.gridArea = (r+1)+" / "+(c+1);
+        cell.className = "hkBand" + Math.min(r,c);
+        if (r===c) cell.textContent = "•";
+        board.append(cell);
+      }
+    });
+    label.textContent = "Rows  " + item.rows.join(", ");
+    card.append(name,board,label);
+    return card;
+  }
+  function hkShow() {
+    const {at,w,center} = hkPlan, item = at(+hkPick.value), other = at(item.j);
+    const side = Math.max(item.rows.length,other.rows.length);
+    hkPair.replaceChildren(hkDiagram("Chosen",item,side),hkDiagram("Transpose",other,side));
+    const h = hkData.examples[+hkList.value];
+    const factors = h.map((x,i) => i===h.length-1 ? x : x-h[i+1]-1);
+    const rule = document.createElement("strong"), note = document.createElement("p");
+    rule.textContent = factors.join(" × ") + " = " + w + (w===1 ? " diagram" : " diagrams") +
+      "   ·   " + (w-1) + " − " + item.index + " = " + item.j;
+    note.textContent = item.index===item.j ? "The rows and columns match. This is the unique symmetric diagram."
+      : center ? "Only diagram #" + Math.floor(w/2) + " stays in place."
+      : "Every diagram has a different partner. There is no middle number.";
+    el("hkNote").replaceChildren(rule,note);
+    el("hkMid").disabled = !center || item.index===item.j;
+    el("hkSwap").disabled = item.index===item.j;
+  }
+  function hkChange() {
+    hkPlan = hkRun(hkData.examples[+hkList.value]);
+    hkPick.options.length = 0;
+    for (let i=0; i<hkPlan.w; i++) hkPick.add(new Option(i,i));
+    hkPick.value = hkPlan.w>5 ? 2 : 0;
+    hkShow();
+  }
+  hkList.onchange = hkChange;
+  hkPick.onchange = hkShow;
+  el("hkSwap").onclick = () => { hkPick.value = hkPlan.at(+hkPick.value).j; hkShow(); };
+  el("hkMid").onclick = () => { hkPick.value = Math.floor(hkPlan.w/2); hkShow(); };
+  hkChange();
+
   const readClock = Symbolic.clockTools(SK_NUMBERS);
   const clockCase = el("clockCase"), clockA = el("clockA"), clockB = el("clockB");
   for (const [picker, period, start] of [[clockA, 4, 1], [clockB, 6, 3]]) {

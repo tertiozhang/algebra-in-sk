@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=zero1">
-  <script defer src="actions.js?v=zero1"></script>
-  <script defer src="symbols.js?v=zero1"></script>
-  <script defer src="numbers.js?v=zero1"></script>
-  <script defer src="atlas.js?v=zero1"></script>
+  <link rel="stylesheet" href="lesson.css?v=hooks1">
+  <script defer src="actions.js?v=hooks1"></script>
+  <script defer src="symbols.js?v=hooks1"></script>
+  <script defer src="numbers.js?v=hooks1"></script>
+  <script defer src="atlas.js?v=hooks1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -896,6 +896,25 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <p>Here a = −u and b = −u² modulo m. Three steps multiply both coordinates by u³. When u has an inverse, SK finds the first positive power d of u giving 1, then takes the least common multiple of 3 and d. The displayed residues come from walking the recurrence directly. SK tests each light.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/zero_returns.md">Periods, prime gaps and a four-step counterexample ↗</a>
             <details><summary>Expanded SK terms</summary><div class="skline" id="zrCode"></div></details>
+          </details>
+        </section>
+        <section class="logicLab" id="diagonal-hooks" aria-label="Diagonal hooks and transposition">
+          <h2>Which diagram stays put in the mirror?</h2>
+          <p class="guide">Each color is one hook. Count the top row and the first column together, counting the corner once. Remove them and repeat inside. Keep these lengths fixed and change the diagram number.</p>
+          <div class="logicInputs">
+            <label>Hook lengths <select id="hkList"></select></label>
+            <label>Diagram number <select id="hkPick"></select></label>
+            <button type="button" id="hkSwap">Transpose</button>
+            <button type="button" id="hkMid">Find the middle</button>
+          </div>
+          <div id="hkPair"></div>
+          <div id="hkNote" aria-live="polite"></div>
+          <details>
+            <summary>Why does the numbering run backwards?</summary>
+            <p>Each hook has a fixed number of extra cells to distribute between its right and lower ends. Count the ones on the right. This is one digit, with the outermost hook changing fastest. Transposing exchanges the ends and replaces every digit by its maximum minus its value. This reverses the entire list.</p>
+            <p>SK computes the count, draws both diagrams from their numbers and reads each number and hook list back from the rows. Out-of-range numbers are rejected. The middle exists exactly when all the hook lengths are odd.</p>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/diagonal_hooks.md">Counting, decoding and the proof ↗</a>
+            <details><summary>Expanded SK terms</summary><div class="skline" id="hkCode"></div></details>
           </details>
         </section>
         <section class="logicLab" id="clocks" aria-label="Intersecting clocks">

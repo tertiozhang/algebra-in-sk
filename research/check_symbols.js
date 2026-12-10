@@ -586,6 +586,31 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
   }
   console.log("Seven three-step zero patterns with two SK markers each");
 }
+{
+  const run = Symbolic.diagonalHookTools(SK_NUMBERS);
+  let count = 0;
+  for (const h of SK_NUMBERS.diagonalHooks.examples) {
+    const {w,center,at,outside} = run(h);
+    const expected = h.reduce((p,x,i) => p*(i===h.length-1 ? x : x-h[i+1]-1),1);
+    assert.equal(w,expected);
+    assert.ok(outside(w) && outside(w+1));
+    const seen = new Set();
+    for (let i=0; i<w; i++) {
+      const {rows,j} = at(i);
+      const cols = Array.from({length:rows[0]},(_,k) => rows.filter(x => x>k).length);
+      assert.deepEqual([...at(j).rows],cols);
+      assert.equal(at(j).j,i);
+      assert.equal(rows.reduce((x,y)=>x+y,0),h.reduce((x,y)=>x+y,0));
+      assert.deepEqual(h.map((_,k)=>rows[k]+cols[k]-2*k-1).join(),h.join());
+      assert.equal(rows.join()===cols.join(),center!==null && i===Math.floor(w/2));
+      seen.add(rows.join());
+      count++;
+    }
+    assert.equal(seen.size,w);
+  }
+  assert.equal(count,38);
+  console.log(count,"SK diagrams with inverse indices, transposes and fixed points");
+}
 const meetClocks = Symbolic.clockTools(SK_NUMBERS);
 const smallClocks = [null];
 for (let m = 1; m <= 4; m++) for (let a = 0; a < m; a++) smallClocks.push([a, m]);
