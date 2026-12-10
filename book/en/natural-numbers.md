@@ -351,4 +351,87 @@ Rem 8 1 f x →* x
 
 [Change the group size](https://tertiozhang.github.io/algebra-in-sk/#numbers/remainder). With groups of one, each bean fills a bag, so the remainder is always zero.
 
+## How many full bags?
+
+Pack seven beans into bags of three. You fill two bags and have one bean left. The number of full bags is the **quotient**. Put the beans back together to check the answer. **7 = 2 × 3 + 1**.
+
+Our cycle tracks how many beans are in the current bag. But after the first, fourth and seventh beans, it lands in exactly the same position. The position alone cannot tell us how many bags we have filled.
+
+Replace the `I` at the center with `Send q`, where q counts the full bags. Recall that `N q` is one more than q.
+
+```text
+Send q := S I (K q)           Send q a →* a q
+Start m q := m K (Send q) K
+Carry m q →* Start m (N q)
+```
+
+Start at `Start 3 0`. For each bean, give `Carry 3` to the current expression. If an outer `K` remains, it discards that action. When only `Send q` remains, the next bean fills a bag. Then `Send q (Carry 3)` gives the count to `Carry 3`, which adds one and starts a new lap.
+
+```text
+0   K (K (Send 0))
+1   K (Send 0)
+2   Send 0
+3   K (K (Send (N 0)))
+4   K (Send (N 0))
+5   Send (N 0)
+6   K (K (Send (N (N 0))))
+7   K (Send (N (N 0)))
+```
+
+The left column counts the beans. After beans one, four and seven, one outer `K` remains each time. The counts inside are zero, one and two.
+
+### Getting both numbers in one pass
+
+Let the position choose an answer as before. Each option `Slot i` now accepts the bag count q and returns it together with the remainder i. Use `Pair` to hold two numbers. The letter `h` stands for an action that receives them.
+
+```text
+Pair q i := S (Send q) (K i)       Pair q i h →* h q i
+Slot i q →* i K (Pair q i)
+```
+
+Write the three options by hand using the familiar `2`, `1` and `0`. Let q stand for the bag count after the seventh bean.
+
+```text
+K (Send q) (Slot 2) (Slot 1) (Slot 0)
+→ Send q (Slot 1) (Slot 0)
+→* Slot 1 q (Slot 0)
+→* K (Pair q 1) (Slot 0)
+→ Pair q 1
+```
+
+The outer `K` skips `Slot 2`. The selected `Slot 1` discards the last option, `Slot 0`. The count passes from the center to the selected option. Now we have both the quotient and the remainder.
+
+In the previous section `Fill` supplied numbers. Here `Load` supplies options that accept the bag count. Let `n` be the number of beans and `m` the capacity of each bag, at least one.
+
+```text
+Load g i →* g (N i) (Slot i)
+t := n (Send (Carry m)) (Start m 0)
+DivMod n m := m Load (K t) 0
+
+DivMod 7 3 h     →* h (N (N 0)) (N 0)
+DivMod 7 3 K     →* N (N 0)
+DivMod 7 3 (S K) →* N 0
+```
+
+The first result keeps both numbers. Replace `h` with `K` to take just the quotient or with `S K` to take just the remainder. We build each number up from zero, so `N 0` and the earlier `I` are two ways to write one.
+
+[Try the three buttons](https://tertiozhang.github.io/algebra-in-sk/#numbers/division). For seven beans in groups of three, two separate runs take 404 steps. A single run that returns both numbers takes 205. See the [full SK definitions and proof in Chinese](../../研究日志.md#L2541) for the exact difference.
+
+<details>
+<summary>Expand the definitions of Carry, Slot and Load</summary>
+
+```text
+I := S K K       B := S (K S) K       N := S B
+T := S (K (S I)) K
+Carry m := S (S (K (m K)) (S (K T) N)) (K K)
+X := S (K S) (S (K K) (Send K))
+Y := S (K (S (S (K S) T))) (S (K K) K)
+Slot := S X Y
+Load := S (S (K S) (S B (K N))) (K Slot)
+```
+
+Replace each name by its definition until only S, K, the inputs and parentheses remain. Try `Carry 3 0` first. Can you get `K (K (Send (N 0)))`?
+
+</details>
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

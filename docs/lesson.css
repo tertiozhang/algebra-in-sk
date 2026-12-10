@@ -66,6 +66,15 @@
 #flipResult{margin:12px 0;font:1.2rem/1.5 var(--math);color:#4030ad}
 #flipOrders small{display:block;margin-top:3px}
 #remResult{font:1.4rem/1.5 var(--math);color:#4030ad}
+#divModes{grid-template-columns:repeat(3,minmax(0,1fr))}
+#divModes button{font-size:clamp(.76rem,3.4vw,.91rem)}
+#divModes span{font-size:.94rem}
+#divBeans{display:flex;gap:7px;flex-wrap:wrap}
+#divBeans span{display:flex;gap:5px;border:1px solid #72b5a0;background:#edfaf5;border-radius:20px;padding:7px}
+#divBeans i{width:11px;height:11px;border-radius:50%;background:#20856a}
+#divBeans .partial{border-style:dashed;border-color:#968de5;background:var(--tint)}
+#divBeans .partial i{background:#6757cf}
+#divResult{font:1.35rem/1.5 var(--math);color:#4030ad;margin:12px 0}
 #remCycle{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px}
 #remCycle div{font:1rem/1.5 var(--math);text-align:center;background:#f5f6fb;color:#4a5677;border-radius:10px;padding:8px 4px}
 #remCycle b{display:block;font-size:1.3rem}

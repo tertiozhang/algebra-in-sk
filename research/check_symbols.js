@@ -101,6 +101,24 @@ for (let m = 1; m <= SK_NUMBERS.remainder.divisors; m++) {
 }
 console.log(divisions, "remainders and state cycles");
 
+let pairs = 0;
+for (let m = 1; m <= SK_NUMBERS.remainder.divisors; m++) {
+  for (let n = 0; n <= SK_NUMBERS.remainder.limit; n++) {
+    const q = Math.floor(n / m), r = n % m;
+    const head = 20*m + 14*n + 8*q + 2*r + (n ? 20 : 26);
+    const expected = [[q, r], [q], [r]];
+    for (let mode = 0; mode < 3; mode++) {
+      const run = Symbolic.division(SK_NUMBERS, n, m, mode);
+      assert.deepEqual(Array.from(run.values), expected[mode]);
+      assert.equal(run.closed.match(/[SK]/g).length, 144);
+      assert.equal(run.rules.length, head + [q+r+6, q+3, r+6][mode]);
+      assert.equal(run.line(run.rules.length).startsWith("h "), mode === 0);
+      pairs++;
+    }
+  }
+}
+console.log(pairs, "joint and individual division results");
+
 let decisions = 0;
 assert.equal(Object.keys(SK_NUMBERS.tests).length, 16);
 for (const bits of Object.keys(SK_NUMBERS.tests)) {

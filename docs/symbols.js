@@ -191,6 +191,43 @@ const Symbolic = (() => {
       ...trace(apply(t, "f", "x"), goal, row.rows[m-1][n])};
   }
 
+  function division(data, n, m, mode) {
+    const {I, T, N, numeral} = numbers(data), row = data.division;
+    const apply = (t, ...args) => args.reduce((f, a) => [f, a], t);
+    const send = a => apply("S", I, ["K", a]);
+    function expand(a, b) {
+      const start = apply(b, "K", send(numeral(0)), "K");
+      const carry = apply("S", apply("S", ["K", [b, "K"]], apply("S", ["K", T], N)), ["K", "K"]);
+      const state = apply(a, send(carry), start);
+      return apply(b, parse(row.load), ["K", state], numeral(0));
+    }
+    const closed = parse(row.term);
+    trace(apply(closed, "n", "m"), expand("n", "m"), 54);
+    const reader = ["h", "K", ["S", "K"]][mode];
+    let t = [expand(numeral(n), numeral(m)), reader];
+    // Retain immutable terms. Only format the two lines the reader is viewing.
+    const history = [t], rules = [];
+    for (let i = 0; i < row.rows[m-1][n][mode]; i++) {
+      const change = next(t);
+      if (!change) throw Error("Division ended early");
+      t = change.term;
+      history.push(t);
+      rules.push(change.rule);
+    }
+    if (next(t) || (!mode && t[0][0] !== "h")) throw Error("Unexpected division result");
+    function read(a) {
+      let i = 0;
+      while (Array.isArray(a) && write(a[0]) === write(N)) {
+        i++;
+        a = a[1];
+      }
+      if (write(a) !== write(numeral(0))) throw Error("Expected successors of zero");
+      return i;
+    }
+    const values = mode ? [read(t)] : [read(t[0][1]), read(t[1])];
+    return {values, rules, line:i => write(history[i]), closed:write(closed)};
+  }
+
   function logic(data, bits, m, n) {
     const {numeral} = numbers(data);
     const row = data.tests[bits];
@@ -203,6 +240,7 @@ const Symbolic = (() => {
 
   function showSteps(box, run) {
     const {path, rules} = run;
+    const line = run.line || (i => path[i]);
     box.innerHTML = '<summary>Expand into S and K · ' + rules.length +
       (rules.length === 1 ? ' step' : ' steps') + '</summary>' +
       '<div class="stepping"><button>Previous</button><output></output><button>Next</button></div>' +
@@ -214,14 +252,14 @@ const Symbolic = (() => {
       back.disabled = i === 0;
       forward.disabled = i === rules.length - 1;
       box.querySelector("output").textContent = "Step " + (i + 1) + " of " + rules.length;
-      from.textContent = path[i];
+      from.textContent = line(i);
       box.querySelector(".rule").textContent = rules[i] === "S" ?
         "↓   S a b c → a c (b c)" : "↓   K a b → a";
-      to.textContent = path[i + 1];
+      to.textContent = line(i + 1);
     }
     back.onclick = () => { i--; draw(); };
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, logic, calculate, write, showSteps};
 })();

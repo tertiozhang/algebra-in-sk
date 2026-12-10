@@ -232,6 +232,44 @@
   }
   remainder();
 
+  const divN = el("divN"), divM = el("divM");
+  const readers = el("divModes").querySelectorAll("button");
+  for (let i = 0; i <= SK_NUMBERS.remainder.limit; i++) divN.add(new Option(i, i));
+  for (let i = 1; i <= SK_NUMBERS.remainder.divisors; i++) divM.add(new Option(i, i));
+  divN.value = 7;
+  divM.value = 3;
+  let reader = 0;
+  divN.onchange = divM.onchange = divide;
+  readers.forEach((b, i) => { b.onclick = () => { reader = i; divide(); }; });
+  function divide() {
+    const n = +divN.value, m = +divM.value;
+    const run = Symbolic.division(SK_NUMBERS, n, m, reader);
+    const costs = SK_NUMBERS.division.rows[m-1][n], [a, b] = run.values;
+    el("divBeans").replaceChildren();
+    for (let i = 0; i < n; i += m) {
+      const group = document.createElement("span");
+      if (i + m > n) group.className = "partial";
+      for (let j = i; j < i + m && j < n; j++) group.append(document.createElement("i"));
+      el("divBeans").append(group);
+    }
+    el("divResult").textContent = reader === 0 ? n + " = " + a + " × " + m + " + " + b :
+      (reader === 1 ? "Quotient = " : "Remainder = ") + a;
+    readers.forEach((button, i) => {
+      button.setAttribute("aria-pressed", reader === i);
+      button.querySelector("span").textContent = costs[i] + " steps";
+    });
+    el("divCost").textContent = reader === 0 ?
+      "One run gives both answers. Two separate runs take " + costs[1] + " + " + costs[2] +
+      " = " + (costs[1]+costs[2]) + " steps." :
+      "The reader discards the " + (reader === 1 ? "remainder" : "quotient") + " before fully reducing it.";
+    const count = i => "(N ".repeat(i) + "0" + ")".repeat(i);
+    el("divFormula").textContent = "DivMod " + n + " " + m + " " + ["h", "K", "(S K)"][reader] +
+      " →* " + (reader ? count(a) : "h " + count(a) + " " + count(b));
+    el("divTerm").textContent = run.closed;
+    Symbolic.showSteps(el("divSteps"), run);
+  }
+  divide();
+
   const labels = {
     "1110":"NAND", "0001":"AND", "0111":"OR", "0110":"Exclusive OR",
     "1001":"Equivalence", "1000":"NOR", "1101":"m implies n", "1011":"n implies m",

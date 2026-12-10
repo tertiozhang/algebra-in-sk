@@ -351,4 +351,87 @@ Rem 8 1 f x →* x
 
 [试着换掉组大小](https://tertiozhang.github.io/algebra-in-sk/#numbers/remainder)。每组一颗时，每放一颗都正好装满一袋，所以余数永远是零。
 
+## 装满了几袋？
+
+七颗豆子，每袋装三颗，装满两袋，余下一颗。装满的袋数叫**商**。把装好的豆子和剩下的放回一起，就能检查答案。**7 = 2 × 3 + 1**。
+
+上节的圈能记住当前这一袋里有几颗。可是放了第一颗、第四颗和第七颗时，指针都停在同一处。只看这个位置，分不清已经装满了几袋。
+
+把圈中心的 `I` 换成 `Send q`，让 q 记住已经装满的袋数。还记得 `N` 吗？`N q` 比 q 多一。
+
+```text
+Send q := S I (K q)           Send q a →* a q
+Start m q := m K (Send q) K
+Carry m q →* Start m (N q)
+```
+
+从 `Start 3 0` 开始。每放一颗豆子，就把 `Carry 3` 交给当前的式子。外面还有 `K` 时，它会丢掉这次交来的动作。等到只剩下 `Send q` 时，下一颗豆子正好装满一袋。`Send q (Carry 3)` 把袋数交给 `Carry 3`，袋数加一，再从圈的起点出发。
+
+```text
+0   K (K (Send 0))
+1   K (Send 0)
+2   Send 0
+3   K (K (Send (N 0)))
+4   K (Send (N 0))
+5   Send (N 0)
+6   K (K (Send (N (N 0))))
+7   K (Send (N (N 0)))
+```
+
+左列记录放了多少颗。放入第一、第四、第七颗豆子后，式子外面都只剩一层 `K`，里面记住的袋数依次是零、一、二。
+
+### 一次拿到两个数
+
+还是让位置挑选答案。现在，每个选项 `Slot i` 会接收袋数 q，把它和余数 i 一起交出去。用 `Pair` 把两个数装在一起，`h` 表示接收它们的动作。
+
+```text
+Pair q i := S (Send q) (K i)       Pair q i h →* h q i
+Slot i q →* i K (Pair q i)
+```
+
+下面先用熟悉的 `2`、`1`、`0` 手写三个选项。把第七颗放下后的袋数简写成 q。
+
+```text
+K (Send q) (Slot 2) (Slot 1) (Slot 0)
+→ Send q (Slot 1) (Slot 0)
+→* Slot 1 q (Slot 0)
+→* K (Pair q 1) (Slot 0)
+→ Pair q 1
+```
+
+式子最外面的 `K` 跳过了 `Slot 2`。选中的 `Slot 1` 又丢掉最后的 `Slot 0`。袋数从里面传给了选项。这样就得到了商和余数。
+
+上节的 `Fill` 负责依次放入数字。这里换成 `Load`，依次放入能接收袋数的选项。`n` 是豆子数，`m` 是每袋的容量，至少为一。
+
+```text
+Load g i →* g (N i) (Slot i)
+t := n (Send (Carry m)) (Start m 0)
+DivMod n m := m Load (K t) 0
+
+DivMod 7 3 h     →* h (N (N 0)) (N 0)
+DivMod 7 3 K     →* N (N 0)
+DivMod 7 3 (S K) →* N 0
+```
+
+第一行结果保留两个数。把 `h` 换成 `K` 就只取商，换成 `S K` 就只取余数。这里从零逐次加一，`N 0` 和前面的 `I` 都读作一，写法不同。
+
+[试着切换三个按钮](https://tertiozhang.github.io/algebra-in-sk/#numbers/division)。七颗分成每袋三颗，商和余数分开算要走两遍，一共 404 步。一次取出两个数只要 205 步。[完整的 SK 定义与证明](../../研究日志.md#L2541)给出了这两种算法的步数差。
+
+<details>
+<summary>展开 Carry、Slot 和 Load 的定义</summary>
+
+```text
+I := S K K       B := S (K S) K       N := S B
+T := S (K (S I)) K
+Carry m := S (S (K (m K)) (S (K T) N)) (K K)
+X := S (K S) (S (K K) (Send K))
+Y := S (K (S (S (K S) T))) (S (K K) K)
+Slot := S X Y
+Load := S (S (K S) (S B (K N))) (K Slot)
+```
+
+把这些名字逐层换回右边的式子就能只留下 S、K、输入和括号。可以先试 `Carry 3 0`，检查结果是不是 `K (K (Send (N 0)))`。
+
+</details>
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。

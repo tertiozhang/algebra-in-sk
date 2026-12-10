@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=rem1">
-  <script defer src="actions.js?v=rem1"></script>
-  <script defer src="symbols.js?v=rem1"></script>
-  <script defer src="numbers.js?v=rem1"></script>
-  <script defer src="atlas.js?v=rem1"></script>
+  <link rel="stylesheet" href="lesson.css?v=div1">
+  <script defer src="actions.js?v=div1"></script>
+  <script defer src="symbols.js?v=div1"></script>
+  <script defer src="numbers.js?v=div1"></script>
+  <script defer src="atlas.js?v=div1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -196,6 +196,34 @@
           <p>The replay starts at the expanded definition of Rem with both numbers in place. It includes the final reading with f and x.</p>
           <details id="remSteps" class="steps"></details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/number_remainder.py">Check the remainder calculations ↗</a>
+        </section>
+        <section id="division" class="logicLab" aria-label="Division with remainder">
+          <h2>How many full groups?</h2>
+          <p class="guide">Each time the cycle starts over, add one to the number of full groups. This count is the quotient. The position in the current group gives the remainder.</p>
+          <div class="logicInputs">
+            <label>Objects <select id="divN"></select></label>
+            <label>Group size <select id="divM"></select></label>
+          </div>
+          <div id="divBeans" aria-hidden="true"></div>
+          <div id="divResult" aria-live="polite"></div>
+          <div id="divModes" class="probePair" role="group" aria-label="Which result to read">
+            <button>Both<span></span></button>
+            <button>Quotient<span></span></button>
+            <button>Remainder<span></span></button>
+          </div>
+          <p id="divCost"></p>
+          <div id="divFormula" class="skline"></div>
+          <details><summary>Where does the count live?</summary>
+            <p>Inside the K wrappers, Send q holds the number q of completed groups. When the last wrapper is gone, the next move gives q to Carry. Carry adds one and starts a fresh group.</p>
+            <div class="skline">Send q a →* a q<br>Carry m q →* m K (Send (N q)) K<br>Slot i q →* i K (Pair q i)<br>Pair q i h →* h q i</div>
+            <p>At the end, the remaining wrappers select a slot. It receives q and returns the pair. The letter h keeps both results visible. K takes the first and S K takes the second.</p>
+          </details>
+          <details><summary>One 144-symbol division term</summary>
+            <div id="divTerm" class="skline"></div>
+            <p>The replay starts with the expanded definition and a reader. N adds one. Each number in the result starts at zero and uses N once per count.</p>
+          </details>
+          <details id="divSteps" class="steps"></details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/number_division.py">Check the division calculations ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>
