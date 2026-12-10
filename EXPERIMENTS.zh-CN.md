@@ -46,6 +46,8 @@
 
 [换序与余数对](research/square_orders.py)用整数算术找出 126 条独立约束，检查 18 个余数类。两套 SK 规约器读取全部 252 个端点，另对五个小输入各自完整运行两种搜索。见[中文推导](研究日志.md#L3571)和[英文证明](research/square_orders.md)。
 
+[任意模数与 Pell 递推](research/square_moduli.py)独立核对模数 1 至 16 的高斯整数乘积、1 至 64 的方程证书与 10 次 SK 读数。见[中文推导](研究日志.md#L3630)和[英文证明](research/square_moduli.md)。
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。
@@ -313,6 +315,7 @@ python3 -B research/square_quarter.py
 python3 -B research/square_guard.py
 python3 -B research/square_questions.py
 python3 -B research/square_orders.py
+python3 -B research/square_moduli.py
 python3 -B research/atlas.py
 python3 -B research/semigroups.py
 python3 -B research/check_synthesis.py

@@ -753,6 +753,46 @@
   };
   chooseOrderCell(9*12 + 2);
 
+  const pellData = SK_NUMBERS.pell, pellMod = el("pellMod"), pellSeed = el("pellSeed");
+  pellData.cutoffs.forEach((_, i) => pellMod.add(new Option(i+1, i+1)));
+  pellData.seeds.forEach(([x,y,p,q], i) =>
+    pellSeed.add(new Option("(" + x + ", " + y + ") and (" + p + ", " + q + ")", i)));
+  pellMod.value = 4;
+  pellSeed.value = 2;
+  const pellRuns = pellData.rows.map(([i,k]) => ({i, k, ...Symbolic.pellStep(SK_NUMBERS, pellData.seeds[i], k)}));
+  el("pellTerms").textContent = ["s = p + q", "w = s + 2y", "(x, y, p, q) → (x, 3y + 2s, p + w, q + w)",
+    "Four = " + pellData.four, "Lift = " + pellData.lift].join("\n");
+  function showPell() {
+    const m = +pellMod.value, groups = m % 2 ? m : 3*m/2, i = +pellSeed.value;
+    const fmt = n => n.toLocaleString("en-US");
+    el("pellStats").textContent = m === 1 ? "1 cell − 1 group = 0 comparisons" :
+      fmt(m*m) + " cells − " + groups + " groups = " +
+      fmt(m*m-groups) + (m*m-groups === 1 ? " comparison" : " comparisons");
+    el("pellLimit").textContent = m === 1 ? "The only cell forms its own group." :
+      "The latest possible first disagreement is at n = " + fmt(pellData.cutoffs[m-1]) +
+      ". This target comes from the integer search.";
+    const body = el("pellRows").tBodies[0], seed = pellData.seeds[i];
+    body.replaceChildren();
+    let story = "";
+    for (const {k, values, steps} of pellRuns.filter(r => r.i === i)) {
+      const [x, y, p, q] = values, row = body.insertRow(), head = document.createElement("th");
+      head.scope = "row";
+      head.textContent = k;
+      row.append(head);
+      const same = values.every((v, j) => (v - seed[j]) % m === 0);
+      if (same && k) row.className = "returned";
+      row.insertCell().textContent = "(" + x + ", " + y + ")";
+      row.insertCell().textContent = "(" + p + ", " + q + ")";
+      row.insertCell().textContent = fmt(steps);
+      story = "At step " + k + ", both sums equal " + fmt(x*x + y*y) + ". The cells modulo " + m +
+        " are (" + x%m + ", " + y%m + ") and (" + p%m + ", " + q%m + "). " +
+        (same ? "Both starting cells have returned." : "This row differs from the starting cells.");
+    }
+    el("pellStory").textContent = story + " Green rows mark a simultaneous return.";
+  }
+  pellMod.onchange = pellSeed.onchange = showPell;
+  showPell();
+
   const labels = {
     "1110":"NAND", "0001":"AND", "0111":"OR", "0110":"Exclusive OR",
     "1001":"Equivalence", "1000":"NOR", "1101":"m implies n", "1011":"n implies m",

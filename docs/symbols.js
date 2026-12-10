@@ -413,6 +413,32 @@ const Symbolic = (() => {
     return {first:edge ? n : null, n, results};
   }
 
+  function pellStep(data, seed, k) {
+    const {four, lift, read} = data.pell, {numeral} = numbers(data);
+    let t = apply(numeral(k), parse(lift), apply(parse(four), ...seed.map(numeral)), read);
+    for (let steps = 0; steps <= 250000; steps++) {
+      const change = next(t);
+      if (change) {
+        t = change.term;
+        continue;
+      }
+      const values = [];
+      for (let i = 0; i < 4; i++) {
+        let chain = t[1], count = 0;
+        t = t[0];
+        while (Array.isArray(chain) && chain[0] === "f") {
+          count++;
+          chain = chain[1];
+        }
+        if (chain !== "a") throw Error("Malformed Pell coordinate");
+        values.unshift(count);
+      }
+      if (t !== "mark") throw Error("Malformed quadruple");
+      return {values, steps};
+    }
+    throw Error("Unknown: Pell reduction budget exhausted");
+  }
+
   function readSolution(t) {
     function read(value, f, end) {
       let k = 0;
@@ -459,5 +485,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, descent, quarters, factored, questionKind, question, compareOrders, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, descent, quarters, factored, questionKind, question, compareOrders, pellStep, logic, calculate, write, showSteps};
 })();

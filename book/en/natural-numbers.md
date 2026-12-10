@@ -1058,4 +1058,44 @@ Both pairs solve the same equation. The sums 18² + 47² and 33² + 38² both eq
 
 The 144 cells form 18 groups. Color whole groups and even the other solutions that neither search returns will give the same answer. [Why 126 comparisons suffice](../../research/square_orders.md) · [Check every link](../../research/square_orders.py)
 
+## Can the same remainders come back?
+
+Put two solutions into one expression and change all four numbers in a single step. Here `Twice` doubles **one number**. Substitute the definitions of `s` and `w` into `Advance` before expanding the brackets.
+
+```text
+Add   := B S (B B)
+Twice := B 2
+Four  := [xypqh] h x y p q
+
+s := Add p q
+w := Add s (Twice y)
+Advance := [xypq] Four x (Add y (Twice (Add s y))) (Add p w) (Add q w)
+Lift := [t] t Advance
+```
+
+`Four` hands four numbers to the next action. Deliberately put the two solutions for 25 in reverse order. The first pair misses the smallest x and the second misses the smallest gap.
+
+```text
+t := Four 3 4 0 5
+Lift t   →* Advance 3 4 0 5
+         ⇓ (3, 22, 13, 18)
+2 Lift t ⇓ (3, 128, 88, 93)
+```
+
+Work through the first step. We have `s` = 0 + 5 = 5 and `w` = 5 + 8 = 13. Keep 3 and replace 4 with 4 + 2 × (5 + 4) = 22. Add 13 to both remaining numbers to get 13 and 18. Check that 3² + 22² and 13² + 18² both equal 493.
+
+| Step | First pair | Second pair | Remainders on division by four |
+|---:|---:|---:|---|
+| 0 | (3,4) | (0,5) | 3, 0, 0, 1 |
+| 1 | (3,22) | (13,18) | 3, 2, 1, 2 |
+| 2 | (3,128) | (88,93) | 3, 0, 0, 1 |
+
+At the second step all four remainders return. Now the first pair really has the smallest x and the second pair really has the smallest gap.
+
+Look at the first pair. We have 3² + 128² = 16,393. Reducing 3 would mean increasing 128 to at least 129, but 129² already exceeds 16,393.
+
+For the second pair, the sum is 181 and the gap is 5. Squaring the sum and the gap and adding gives twice the original sum of squares. A smaller gap would require a sum of at least 182, but 182² already exceeds 2 × 16,393.
+
+[Try another starting point](https://tertiozhang.github.io/algebra-in-sk/#numbers/pell). The step preserves the first x and the second gap. As the other numbers grow, these fixed quantities eventually win. [Why the remainders return for every positive divisor](../../research/square_moduli.md) · [Replay the reductions](../../research/square_moduli.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

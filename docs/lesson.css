@@ -131,6 +131,11 @@
 #ordDetail div{margin:8px 0;background:#f5f6fb;padding:10px 14px;border-radius:10px}
 #ordDetail b{color:var(--ink);display:block}
 #ordPrompt{font-size:.91rem}
+#pellStats{color:#4030ad;background:var(--tint);padding:12px 15px;border-radius:10px;font-weight:650;font-variant-numeric:tabular-nums}
+#pell h3{font-size:1rem;margin:20px 0 8px}
+#pellRows td,#pellRows th{font-variant-numeric:tabular-nums;padding:8px 2px;font-size:clamp(.78rem,3vw,.94rem)}
+#pellRows tr.returned>*{background:#d5f4ea;color:#126449;font-weight:650}
+#pellTerms{max-height:16rem;overflow:auto}
 @media(max-width:700px){.orderLayout{grid-template-columns:minmax(0,1fr);gap:6px}#ordGrid{gap:2px}#ordGrid span{font-size:.73rem}}
 @media(min-width:620px){#qBits{grid-template-columns:repeat(12,minmax(0,1fr))}}
 @media(max-width:350px){#layerTable th,#layerTable td{padding-inline:0;min-width:1.4em}}

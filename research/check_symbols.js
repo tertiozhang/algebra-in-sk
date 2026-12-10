@@ -333,6 +333,23 @@ for (const label of new Set(cert.classes)) {
 }
 console.log("144 singleton questions, 18 whole classes, 324 SK pair observations");
 
+const liftData = SK_NUMBERS.pell;
+assert.equal(liftData.rows.length, 10);
+for (const [i, k, expected, cost] of liftData.rows) {
+  const {values, steps} = Symbolic.pellStep(SK_NUMBERS, liftData.seeds[i], k);
+  assert.deepEqual(Array.from(values), Array.from(expected));
+  assert.equal(steps, cost);
+  const [x, y, p, q] = values;
+  assert.equal(x*x + y*y, p*p + q*q);
+  assert.equal(x, liftData.seeds[i][0]);
+  assert.equal(q-p, liftData.seeds[i][3] - liftData.seeds[i][2]);
+}
+assert.equal(liftData.cutoffs.length, 64);
+assert.equal(liftData.cutoffs[11], 2533);
+assert.equal(liftData.cutoffs[24], 17141);
+assert.equal(liftData.cutoffs[63], 134317);
+console.log("10 Pell lifts and 64 modulus cutoffs");
+
 let decisions = 0;
 assert.equal(Object.keys(SK_NUMBERS.tests).length, 16);
 for (const bits of Object.keys(SK_NUMBERS.tests)) {

@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=orders1">
-  <script defer src="actions.js?v=orders1"></script>
-  <script defer src="symbols.js?v=orders1"></script>
-  <script defer src="numbers.js?v=orders1"></script>
-  <script defer src="atlas.js?v=orders1"></script>
+  <link rel="stylesheet" href="lesson.css?v=pell1">
+  <script defer src="actions.js?v=pell1"></script>
+  <script defer src="symbols.js?v=pell1"></script>
+  <script defer src="numbers.js?v=pell1"></script>
+  <script defer src="atlas.js?v=pell1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -505,6 +505,28 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <p>The page checks an arithmetic certificate in increasing order. SK reduction reads your selection on the two displayed pairs. Its counts exclude finding those pairs and building the table.</p>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/square_orders.md">See the exact cutoff and the 18 groups ↗</a>
+        </section>
+        <section class="logicLab" id="pell" aria-label="Changing the modulus">
+          <h2>How many comparisons are enough?</h2>
+          <p>Change the modulus m of the remainder grid. The two search orders divide its cells into m groups for odd m and 3m/2 groups for even m. Any question that accepts whole groups gives the same answer in both orders.</p>
+          <div class="logicInputs"><label>Modulus m <select id="pellMod"></select></label></div>
+          <div id="pellStats" aria-live="polite"></div>
+          <p id="pellLimit"></p>
+          <h3>Make two solutions grow together</h3>
+          <p>Start with two pairs with the same sum of squares. Each step keeps x fixed in the first pair and keeps the gap q − p fixed in the second. Watch the remainders return even as the solutions grow.</p>
+          <div class="logicInputs"><label>Starting pairs <select id="pellSeed"></select></label></div>
+          <table id="pellRows" aria-label="Pure SK lift and readout">
+            <thead><tr><th scope="col">Step</th><th scope="col">x, y</th><th scope="col">p, q</th><th scope="col">SK steps</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p id="pellStory" aria-live="polite"></p>
+          <details>
+            <summary>Why the two pairs become the first solutions</summary>
+            <p>The first x stays small. Once x² is smaller than the jump from y² to (y + 1)², a smaller x would require an impossibly large y. The same argument for the fixed gap uses 2n = (p + q)² + (q − p)².</p>
+            <p>The step is invertible on remainders, so the starting cells eventually return. The table shows only a few steps. The comparison counts follow from a proof for all positive moduli. The last necessary targets were found separately by integer arithmetic for m through 64.</p>
+            <div class="skline" id="pellTerms"></div>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/square_moduli.md">Derive the formula for every modulus ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>
