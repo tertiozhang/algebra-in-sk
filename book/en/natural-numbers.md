@@ -4760,4 +4760,84 @@ The width and two readings give us a program that can take over the original job
 
 [Attach higher columns](https://tertiozhang.github.io/algebra-in-sk/#numbers/kummer) · [Why two readings suffice and one cannot](../../research/kummer_blocks.md) · [Replay the programs](../../research/kummer_blocks.py)
 
+## How do we make a decimal repeat every twelve places?
+
+Cut a pie into seven equal pieces. One piece is `1/7`, or `0.142857142857…`. The digits start over every six places. They also repeat every twelve places, but we want a decimal where **the first return takes twelve places**. The shortest repeating group of digits is the repetend. Its length is the period.
+
+### When do we stop writing digits?
+
+Recall that `DivMod` hands both quotient and remainder to the next action. `B 10 r` multiplies the remainder by ten. `Eq` selects its first alternative on equality. `Cons` puts a number at the front of a list and `Nil` is the empty list. Both exits of `Euclid` give the greatest common divisor first.
+
+```text
+First  := [duv] d
+Gcd    := [mn] Euclid m n First First
+Emit   := [gmqr] Cons q (Eq r 1 Nil (g g m r))
+Walk   := [gmr] DivMod (B 10 r) m (Emit g m)
+Cycle  := [m] Walk Walk m 1
+Safe   := [mz] Eq m 1 z (Eq (Gcd m 10) 1 (Cycle m) z)
+```
+
+Start with remainder 1. `Walk` performs one division and `Emit` receives a quotient `q` and a new remainder `r`. The quotient is the next digit. If the remainder is back at 1, put the empty list after this digit. Otherwise give the new remainder to the same action. Expand the first two steps.
+
+```text
+Cycle 7
+  ↝ DivMod 10 7 (Emit Walk 7)
+  ↝ Emit Walk 7 1 3
+  ↝ Cons 1 (Walk Walk 7 3)
+  ↝ Cons 1 (DivMod 30 7 (Emit Walk 7))
+  ↝ Cons 1 (Cons 4 (Walk Walk 7 2))
+```
+
+Here is each division in full. Read the first number after each equals sign to get the digits. The last number tells you how to begin the next step.
+
+```text
+ 10 = 1 × 7 + 3
+ 30 = 4 × 7 + 2
+ 20 = 2 × 7 + 6
+ 60 = 8 × 7 + 4
+ 40 = 5 × 7 + 5
+ 50 = 7 × 7 + 1
+```
+
+Only step six returns to 1. From then on we get the same remainders and the same digits. Conversely, a remainder `r` stands for the fraction `r/7` still to be expanded. Different remainders give different fractions, so the entire decimal cannot start over before the remainder returns.
+
+We are looking at unit fractions that repeat from the first decimal place. `Safe` requires a denominator greater than 1 with no common factor above 1 with ten. Otherwise it gives back the fallback `z`. For example, in `1/6 = 0.1666…` we must skip an initial digit. Keep the leading zeros in each list.
+
+```text
+Safe 7   z  ↝ [1,4,2,8,5,7]
+Safe 27  z  ↝ [0,3,7]
+Safe 101 z  ↝ [0,0,9,9]
+Safe 6   z  ↝ z
+```
+
+### Make two remainders return together
+
+Take two denominators sharing no factor above 1. With their product as denominator, the remainder returns to 1 exactly when it does so for both original denominators. After `t` steps the remainder is what is left on dividing 10 to the power `t` by the denominator. For this remainder to be 1, the denominator must divide `10ᵗ−1`. If two coprime numbers divide it, so does their product.
+
+The first shared return time is the **least common multiple** of the two lengths. Multiply them and divide by their greatest common divisor. Here `K` takes the quotient from the two outputs.
+
+```text
+Join := [ab] DivMod (B a b) (Gcd a b) K
+
+Join 3 4  ↝ 12
+Join 6 4  ↝ 12
+```
+
+Try periods 3 and 4 first. The denominators are 27 and 101, giving 2727. But we only need the two returns to **coincide** for the first time at step twelve. Try periods 6 and 4. Only one returns at step six. The other returns at steps four and eight. Their first meeting is still at twelve. The longer period 6 needs only the denominator 7, so the product drops to 707.
+
+```text
+1/2727 = 0.000366703337 000366703337 …
+1/707  = 0.001414427157 001414427157 …
+```
+
+### Why is 707 the smallest?
+
+Every denominator that repeats from the start after twelve places must divide the number formed by twelve nines. It factors as `3³ × 7 × 11 × 13 × 37 × 101 × 9901`. All the bases here are prime.
+
+A denominator below 707 cannot use 9901. The periods of `3, 9, 27, 7, 11, 13, 37` are `1, 1, 3, 6, 2, 6, 3`. Every one divides 6, so without 101 the remainders all return by step six. With 101 the remaining factor must be below 7. Only 1 and 3 are available, and neither can turn period 4 into period 12.
+
+That proves minimality. Adding factors of 2 or 5 can introduce initial digits before the cycle, but it can only increase the denominator.
+
+[Switch constructions](https://tertiozhang.github.io/algebra-in-sk/#numbers/repetends) · [How to search for large periods](../../research/repetends.md) · [Replay the programs](../../research/repetends.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

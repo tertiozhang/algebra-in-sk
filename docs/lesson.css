@@ -302,6 +302,12 @@
 #kmWalk .kmExtra{border-style:dashed;border-width:2px}
 #kmResult{padding:14px;background:#eff0fe;border-radius:10px;color:#392d86;margin:10px 0 14px}
 #kmResult p{margin:5px 0 0}
+#rdCards{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 10px}
+#rdCards>div{display:grid;gap:8px;flex:1 1 210px;padding:16px 10px;text-align:center;border-radius:10px;background:#f4f5fa;color:#47536b}
+#rdCards strong,#rdAnswer strong{font-family:ui-monospace,monospace;font-size:1.04rem;overflow-wrap:anywhere}
+.rdRepeat{text-decoration:overline;text-decoration-thickness:2px;color:#4937b4}
+#rdAnswer{padding:16px 14px;background:#eff0fe;border-radius:10px;color:#392d86;margin:10px 0 14px}
+#rdAnswer p{margin:6px 0 0}
 @media(max-width:480px){#frPair strong,#frPair span{font-size:.79rem}.frBoard{gap:1px}}
 @media(max-width:460px){#hkPair strong,#hkPair span{font-size:.8rem}.hkBoard{gap:1px}}
 @media(max-width:730px){#zrStrip{grid-template-columns:repeat(2,minmax(0,1fr))}}

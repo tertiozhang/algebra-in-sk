@@ -24,6 +24,7 @@ EXPERIMENTS = (
     "strong_divisibility", "lucas_triangle", "zero_returns", "diagonal_hooks", "franklin",
     "path_parity",
     "kummer_blocks",
+    "repetends",
     "count_separation", "parallel_counts", "carry_groups",
     "first_last", "square", "program_group", "cube_certificate", "partial_extensions",
     "observable_states", "row_factor", "hidden_groups", "color_capacity",

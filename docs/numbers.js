@@ -1504,6 +1504,52 @@
   kmCase.onchange = kmIn.onchange = kmHigh.onchange = kmShow;
   kmShow();
 
+  const rdData = SK_NUMBERS.repetends, rdRun = Symbolic.repetendTools(SK_NUMBERS);
+  const rdTarget = el("rdTarget"), rdMode = el("rdMode");
+  rdData.examples.forEach(({n})=>rdTarget.add(new Option(String(n),n)));
+  el("rdCode").textContent = Object.entries(rdData.terms).map(([k,s]) =>
+    k[0].toUpperCase()+k.slice(1)+" = "+s).join("\n\n");
+  function rdFraction(m,digits) {
+    const line = document.createElement("strong"), bar = document.createElement("span");
+    line.textContent = "1/"+m+" = 0.";
+    bar.className = "rdRepeat";
+    bar.textContent = digits;
+    line.append(bar);
+    return line;
+  }
+  function rdShow() {
+    const n = +rdTarget.value;
+    rdMode.disabled = n!==12 && n!==24;
+    if (rdMode.disabled) rdMode.value = "min";
+    const {pieces,m,digits,period,minimum} = rdRun.measure(n,rdMode.value==="split");
+    const cards = el("rdCards");
+    cards.replaceChildren();
+    for (const part of pieces) {
+      const card = document.createElement("div"), count = document.createElement("span");
+      count.textContent = "SK long division · Period "+part.period;
+      card.append(rdFraction(part.m,part.digits),count);
+      cards.append(card);
+    }
+    const rule = document.createElement("p"), note = document.createElement("p");
+    rule.textContent = pieces.length===1 ? "The remainder first returns to 1 after "+period+
+      (period===1 ? " step." : " steps.") : "First common return of "+
+      pieces.map(p=>p.period).join(" and ")+" at step "+period+". Denominator "+
+      pieces.map(p=>p.m).join(" × ")+" = "+m+".";
+    note.textContent = m===minimum ? "This is the smallest denominator with period "+n+"." :
+      "This also gives period "+n+". Allowing overlapping periods reduces the denominator to "+minimum+".";
+    el("rdAnswer").replaceChildren(rdFraction(m,digits),rule,note);
+  }
+  rdTarget.onchange = rdMode.onchange = rdShow;
+  if ("IntersectionObserver" in window) {
+    const rdObserver = new IntersectionObserver(entries=>{
+      if (entries.some(entry=>entry.isIntersecting)) {
+        rdObserver.disconnect();
+        rdShow();
+      }
+    });
+    rdObserver.observe(el("repetends"));
+  } else rdShow();
+
   const readClock = Symbolic.clockTools(SK_NUMBERS);
   const clockCase = el("clockCase"), clockA = el("clockA"), clockB = el("clockB");
   for (const [picker, period, start] of [[clockA, 4, 1], [clockB, 6, 3]]) {

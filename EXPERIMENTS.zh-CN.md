@@ -142,6 +142,8 @@
 
 [组合数与进位算子](research/kummer_blocks.py) 用整数核对 121806 个组合数与素数的搭配。检查十列内所有动作串、四十列内的代表与两次测量的下界。两个 SK 规约器重放 85 个加法片段。[中文证明](研究日志.md#L7699) · [英文证明](research/kummer_blocks.md) · [交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers/kummer)
 
+[给定循环节长度求最小分母](research/repetends.py) 两个 SK 规约器重放 11 个循环节和 9 组周期计算。用分母 2 到 2000 的直接长除法审计搜索，再核对周期 19 和 360360 的不同证明。[中文证明](研究日志.md#L7794) · [英文证明](research/repetends.md) · [交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers/repetends)
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。

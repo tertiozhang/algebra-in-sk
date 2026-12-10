@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=kummer1">
-  <script defer src="actions.js?v=kummer1"></script>
-  <script defer src="symbols.js?v=kummer1"></script>
-  <script defer src="numbers.js?v=kummer1"></script>
-  <script defer src="atlas.js?v=kummer1"></script>
+  <link rel="stylesheet" href="lesson.css?v=repetend1">
+  <script defer src="actions.js?v=repetend1"></script>
+  <script defer src="symbols.js?v=repetend1"></script>
+  <script defer src="numbers.js?v=repetend1"></script>
+  <script defer src="atlas.js?v=repetend1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -971,6 +971,23 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <p>Try the first two additions with two extra columns. The blocks each have one carry on their own. Only the second sends it into the extra columns.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/kummer_blocks.md">Proof and the sharp bound for two measurements ↗</a>
             <details><summary>Expanded SK terms</summary><div class="skline" id="kmCode"></div></details>
+          </details>
+        </section>
+        <section class="logicLab" id="repetends" aria-label="Repeating decimals">
+          <h2>Which denominator gives this period?</h2>
+          <p class="guide">A period is the shortest group of digits that keeps repeating. A bar marks one full group. Choose a length and see how long division returns to its starting remainder.</p>
+          <div class="logicInputs">
+            <label>Period length <select id="rdTarget"></select></label>
+            <label>Construction <select id="rdMode"><option value="min">Smallest denominator</option><option value="split">Separate coprime periods</option></select></label>
+          </div>
+          <div id="rdCards"></div>
+          <div id="rdAnswer" aria-live="polite"></div>
+          <details>
+            <summary>Why can a longer cycle use a smaller denominator?</summary>
+            <p>To get period 12, we need a factor of 4 and a factor of 3 in the combined period. Periods 4 and 3 work, giving 101 × 27 = 2727. Period 6 supplies the same factor of 3 for just 7. The common return time of 4 and 6 is still 12, and the denominator drops to 707.</p>
+            <p>The search checks which factors a candidate can supply without making the period too long. SK long division produces each component’s digits. The page counts them and uses an SK least common multiple to combine their periods. Ordinary long division independently displays the final fraction.</p>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/repetends.md">Proof of minimality and search bounds ↗</a>
+            <details><summary>Expanded SK terms</summary><div class="skline" id="rdCode"></div></details>
           </details>
         </section>
         <section class="logicLab" id="clocks" aria-label="Intersecting clocks">

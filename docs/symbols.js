@@ -705,6 +705,40 @@ const Symbolic = (() => {
     };
   }
 
+  function repetendTools(data) {
+    const {numeral} = numbers(data), {value,values,observe} = partitionTools(data);
+    const {safe,join} = Object.fromEntries(
+      Object.entries(data.repetends.terms).map(([k,t]) => [k,parse(t)]));
+    const cache = new Map(), table = new Map(data.repetends.examples.map(row=>[row.n,row]));
+    function component(m) {
+      if (!cache.has(m)) {
+        const digits = values(apply(safe,numeral(m),"outside"));
+        cache.set(m,{m,digits:digits.join(""),period:digits.length});
+      }
+      return cache.get(m);
+    }
+    function measure(n,separate=false) {
+      const row = table.get(n);
+      const parts = separate && (n===12 || n===24)
+        ? [table.get(3).m,row.parts.find(m=>m!==7)] : row.parts;
+      const pieces = parts.map(component), m = parts.reduce((a,b)=>a*b,1);
+      const period = pieces.map(p=>p.period).reduce((a,b)=>value(apply(join,numeral(a),numeral(b))));
+      let digits = "", r = 1;
+      for (let i=0; i<n; i++) {
+        digits += Math.floor(10*r/m);
+        r = 10*r%m;
+        if (r===1) break;
+      }
+      if (r!==1 || digits.length!==n || period!==n || (!separate && m!==row.m))
+        throw Error("Decimal period or denominator failed verification");
+      return {pieces,m,period,digits,minimum:row.m};
+    }
+    function rejected(m) {
+      return observe(apply(safe,numeral(m),"outside")) === "outside";
+    }
+    return {measure,rejected};
+  }
+
   function clockTools(data) {
     const {B, numeral} = numbers(data), {observe, read} = partitionTools(data);
     const {clock, meet, read:reader} = Object.fromEntries(
@@ -1900,5 +1934,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

@@ -703,6 +703,37 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
   assert.equal(checks,56);
   console.log(checks,"Kummer scores from SK operators, reconstructed actions and binomial valuations");
 }
+{
+  const run = Symbolic.repetendTools(SK_NUMBERS);
+  let cases = 0;
+  for (const {n} of SK_NUMBERS.repetends.examples) {
+    const repunit = 10n**BigInt(n)-1n;
+    for (const split of (n===12 || n===24 ? [false,true] : [false])) {
+      const {m,digits,period,pieces,minimum} = run.measure(n,split);
+      assert.equal(period,n);
+      assert.equal(BigInt(m)*BigInt(digits),repunit);
+      assert.equal(digits.length,n);
+      assert.equal(split,m>minimum);
+      for (const p of pieces) {
+        assert.equal(BigInt(p.m)*BigInt(p.digits),10n**BigInt(p.period)-1n);
+        for (let k=1;k<p.period;k++) assert.notEqual((10n**BigInt(k)-1n)%BigInt(p.m),0n);
+      }
+      cases++;
+    }
+    const least = run.measure(n).minimum;
+    for (let k=2;k<least;k++) {
+      if (repunit%BigInt(k)!==0n) {
+        continue;
+      }
+      let smaller = false;
+      for (let t=1;t<n;t++) if ((10n**BigInt(t)-1n)%BigInt(k)===0n) smaller = true;
+      assert.ok(smaller);
+    }
+  }
+  for (const m of [0,1,2,5,6,10,12,25]) assert.ok(run.rejected(m));
+  assert.equal(cases,11);
+  console.log(cases,"decimal periods with SK cycles, least denominators and two larger witnesses");
+}
 const meetClocks = Symbolic.clockTools(SK_NUMBERS);
 const smallClocks = [null];
 for (let m = 1; m <= 4; m++) for (let a = 0; a < m; a++) smallClocks.push([a, m]);
