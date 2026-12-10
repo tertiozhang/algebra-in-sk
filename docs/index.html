@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=stars1">
-  <script defer src="actions.js?v=stars1"></script>
-  <script defer src="symbols.js?v=stars1"></script>
-  <script defer src="numbers.js?v=stars1"></script>
-  <script defer src="atlas.js?v=stars1"></script>
+  <link rel="stylesheet" href="lesson.css?v=rewind1">
+  <script defer src="actions.js?v=rewind1"></script>
+  <script defer src="symbols.js?v=rewind1"></script>
+  <script defer src="numbers.js?v=rewind1"></script>
+  <script defer src="atlas.js?v=rewind1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -542,6 +542,24 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <p>Each record stores four starting numbers and a number of steps. The browser expands these records with exact integer arithmetic. The mod 4 example also replays the same steps in pure SK. A constructed target can be much larger than the first target that works.</p>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/square_stars.md">Prove the direct test and construct the equations ↗</a>
+        </section>
+        <section class="logicLab" id="rewind" aria-label="Planning backward">
+          <h2>Can the same step run backward?</h2>
+          <p>Choose the final cells for the smallest first number and the smallest gap. Reverse the sign of the second coordinate modulo <i>m</i>, run the usual Lift, then reverse its sign again. This undoes the step on remainders.</p>
+          <div class="logicInputs"><label>Final cells <select id="rewindCase"></select></label></div>
+          <div aria-live="polite">
+            <p id="rewindBack"></p>
+            <p id="rewindForward"></p>
+            <div id="rewindEquation"></div>
+            <p id="rewindCost"></p>
+            <p id="rewindOld"></p>
+          </div>
+          <details>
+            <summary>Read the SK definition</summary>
+            <p>Use d = m − 1. Mirror keeps x and returns the remainders of d × y, p and q. Rewind d j t = Mirror d (j Lift (Mirror d t)). Here the starting remainders themselves give valid integer pairs. In general, an integer construction supplies the starting pairs and chooses the step count.</p>
+            <pre class="skline" id="rewindTerm"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/square_rewind.md">Why a polynomial bound suffices ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>

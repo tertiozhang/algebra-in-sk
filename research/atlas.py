@@ -56,6 +56,7 @@ from square_questions import build as questions
 from square_orders import build as square_orders
 from square_moduli import build as square_moduli
 from square_stars import build as square_stars
+from square_rewind import build as square_rewind
 from first_mark import build as first_mark
 from stream_equality import build as streams
 from stream_integers import build as integers
@@ -263,6 +264,7 @@ if __name__ == "__main__":
     numbers["orders"] = square_orders()
     numbers["pell"] = square_moduli()
     numbers["stars"] = square_stars()
+    numbers["rewind"] = square_rewind()
     js += "const SK_NUMBERS = " + json.dumps(numbers, indent=2) + ";\n"
     if args.write:
         OUT.write_text(js, encoding="utf-8")

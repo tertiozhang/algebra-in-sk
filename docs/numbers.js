@@ -829,6 +829,28 @@
     el("starNote").textContent = note;
   }
   starCase.onchange = showStar;
+  const rewindCase = el("rewindCase");
+  SK_NUMBERS.rewind.rows.forEach(({m, goal}, i) => rewindCase.add(new Option(
+    "Mod " + m + " · " + starCell(goal.slice(0,2)) + " and " + starCell(goal.slice(2)), i)));
+  function showRewind() {
+    const r = Symbolic.rewindExample(SK_NUMBERS, +rewindCase.value);
+    const fmt = n => n.toLocaleString("en-US");
+    const count = r.k + (r.k === 1 ? " step" : " steps");
+    const [x,y,p,q] = r.forward.values;
+    el("rewindBack").textContent = "Back " + count + " from " + starCell(r.goal) +
+      " to " + starCell(r.back.values) + " modulo " + r.m + ".";
+    el("rewindForward").textContent = "Lift " + starCell(r.start) + " forward by " + count +
+      " to get " + starCell(r.forward.values) + ".";
+    el("rewindEquation").textContent = x + "² + " + y + "² = " + p + "² + " + q + "² = " + fmt(r.n);
+    el("rewindCost").textContent = "SK reductions with readout · Backward " + fmt(r.back.steps) +
+      " · Forward " + fmt(r.forward.steps);
+    el("rewindOld").textContent = "The original construction gives n = " + fmt(r.previous) +
+      ". Planning backward gives n = " + fmt(r.n) + ". " +
+      (r.k ? "A smaller target need not take fewer SK steps." : "The starting pairs already win both searches.");
+  }
+  rewindCase.onchange = showRewind;
+  showRewind();
+  el("rewindTerm").textContent = "Rewind = " + SK_NUMBERS.rewind.term;
   showStar();
 
   const labels = {

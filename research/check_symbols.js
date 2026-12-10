@@ -362,6 +362,13 @@ const starReplay = Symbolic.pellStep(SK_NUMBERS, sampleEdge.seed, sampleEdge.k);
 assert.equal(starReplay.steps, 26607);
 assert.equal(String(starReplay.values), String(sampleEdge.values));
 console.log("4 direct tests, exact integer witnesses, 26,607 SK steps");
+const rewinds = SK_NUMBERS.rewind.rows.map((_, i) => Symbolic.rewindExample(SK_NUMBERS, i));
+assert.deepEqual(Array.from(rewinds, r => r.n), [25, 225, 841, 10]);
+assert.deepEqual(Array.from(rewinds, r => r.back.steps), [9204, 9590, 131881, 2537]);
+assert.deepEqual(Array.from(rewinds, r => r.forward.steps), [643, 787, 2907, 185]);
+assert.equal(rewinds[0].previous, 116847025n);
+assert(rewinds.every(r => r.previous >= BigInt(r.n)));
+console.log("4 pure SK rewinds and forward replays");
 
 let decisions = 0;
 assert.equal(Object.keys(SK_NUMBERS.tests).length, 16);

@@ -1125,4 +1125,34 @@ Yet each can meet **(1,7)**. Write Yes or No in every cell. Suppose the two sear
 
 [Expand both equations](https://tertiozhang.github.io/algebra-in-sk/#numbers/stars) · [General test and proof](../../research/square_stars.md) · [Replay](../../research/square_stars.py)
 
+## Can the same step run backward?
+
+Suppose we want the two searches to land in (0,1) and (3,0) with divisor 4. What step could have brought us here?
+
+Change how we read just the second number. Count around the circle 0, 1, 2, 3 in reverse. Zero stays zero, 1 becomes 3, 2 stays 2 and 3 becomes 1. Multiplying by 3 and taking the remainder does exactly that. In general, for divisor `N d` (one more than d), multiplying by d and taking the remainder counts backward. Here `B d y` multiplies d by y.
+
+```text
+Row    := [dxypq] Four x (Rem (B d y) (N d)) (Rem p (N d)) (Rem q (N d))
+Mirror := [dt] t (Row d)
+Rewind := [djt] Mirror d (j Lift (Mirror d t))
+```
+
+`Mirror` keeps the first remainder x, reads y in reverse and takes the remainders of the last two numbers. Write the desired cells in `goal`. Put the same `Lift` between two applications of `Mirror` to run backward.
+
+```text
+goal := Four 0 1 3 0
+Mirror 3 goal                 ⇓ (0, 3, 3, 0)
+Lift (Mirror 3 goal)          ⇓ (0, 15, 12, 9)
+Rewind 3 1 goal               ⇓ (0, 1, 0, 1)
+
+Lift (Four 0 1 0 1)          ⇓ (0, 5, 3, 4)
+0² + 5² = 3² + 4² = 25
+```
+
+Both earlier pairs happen to be (0,1). Their sums of squares agree, so we can start right there. Go forward once. The first pair starts with 0, as small as possible. The second pair has gap 1. A closer pair would require equal numbers, and two equal squares always add to an even number. Divide 0, 5, 3 and 4 by 4. The remainders are exactly the requested 0, 1, 3 and 0.
+
+**We recover the remainders.** They cannot tell us all the original integers. In general a separate program chooses a step count and finds two pairs with equal sums of squares in the earlier cells. In this example the pure SK backward calculation took 9,204 steps and the forward one took 643, both including readout.
+
+[Try other cells](https://tertiozhang.github.io/algebra-in-sk/#numbers/rewind) · [Why compatible cells always work](../../research/square_rewind.md) · [Replay](../../research/square_rewind.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

@@ -50,6 +50,8 @@
 
 [两格同题判据](research/square_stars.py)用最大公约数判断两格能否同题，构造题数最少的比较集。核对模数 1 至 16 的所有有序格对、1 至 64 的 86,832 道构造题及一次纯 SK 递推读数。见[中文推导](研究日志.md#L3704)和[英文证明](research/square_stars.md)。
 
+[反向选择起点](research/square_rewind.py)检验余数倒推、步数剪枝与 86,832 道题前后的目标数，双规约器重放四次 SK 倒推与正算。见[中文推导](研究日志.md#L3762)和[英文证明及计数脚本](research/square_rewind.md)。
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。
@@ -319,6 +321,7 @@ python3 -B research/square_questions.py
 python3 -B research/square_orders.py
 python3 -B research/square_moduli.py
 python3 -B research/square_stars.py
+python3 -B research/square_rewind.py
 python3 -B research/atlas.py
 python3 -B research/semigroups.py
 python3 -B research/check_synthesis.py

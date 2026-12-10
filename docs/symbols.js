@@ -415,7 +415,26 @@ const Symbolic = (() => {
 
   function pellStep(data, seed, k) {
     const {four, lift, read} = data.pell, {numeral} = numbers(data);
-    let t = apply(numeral(k), parse(lift), apply(parse(four), ...seed.map(numeral)), read);
+    return readFour(apply(numeral(k), parse(lift), apply(parse(four), ...seed.map(numeral)), read));
+  }
+
+  function rewindExample(data, index) {
+    const {term, rows} = data.rewind, {numeral} = numbers(data);
+    const {m, goal, start, k, old} = rows[index];
+    const target = apply(parse(data.pell.four), ...goal.map(numeral));
+    const back = readFour(apply(parse(term), numeral(m-1), numeral(k), target, data.pell.read));
+    const forward = pellStep(data, start, k);
+    const match = (values, residues) => values.every((v, i) => v % m === residues[i]);
+    if (!match(start, back.values) || !match(forward.values, goal))
+      throw Error("Inconsistent rewind cells");
+    const [x,y,p,q] = forward.values, n = x*x+y*y;
+    if (n !== p*p+q*q || x > y || p > q || x*x >= 2*y+1 || (q-p)**2 >= 2*(p+q)+1)
+      throw Error("Rewind example failed the extremum test");
+    const prior = starExample({stars:[{m, a:goal.slice(0,2), b:goal.slice(2), path:[old]}]}, 0);
+    return {m, goal, start, k, n, back, forward, previous:prior.edges[0].n};
+  }
+
+  function readFour(t) {
     for (let steps = 0; steps <= 250000; steps++) {
       const change = next(t);
       if (change) {
@@ -511,5 +530,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();
