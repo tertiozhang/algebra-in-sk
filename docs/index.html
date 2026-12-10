@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=ties1">
-  <script defer src="actions.js?v=euclid1"></script>
-  <script defer src="symbols.js?v=euclid1"></script>
-  <script defer src="numbers.js?v=euclid1"></script>
-  <script defer src="atlas.js?v=euclid1"></script>
+  <link rel="stylesheet" href="lesson.css?v=forward1">
+  <script defer src="actions.js?v=forward1"></script>
+  <script defer src="symbols.js?v=forward1"></script>
+  <script defer src="numbers.js?v=forward1"></script>
+  <script defer src="atlas.js?v=forward1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -703,6 +703,29 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <strong>Solve</strong><div id="solveTerm" class="skline"></div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/euclid.md">Why the certificate proves the answer ↗</a>
+        </section>
+        <section class="logicLab" id="forward" aria-label="Counting forward steps">
+          <h2>What if we can only move forwards?</h2>
+          <p>With steps of 5 and 8, we can reach 13 but not 14. They add to 27, the last unreachable position. Pick another position to see what happens to its partner.</p>
+          <div class="logicInputs">
+            <label>Steps and endpoint <select id="forwardPick">
+              <option>5, 8 · Last gap at 27</option>
+              <option>5, 8 · Last single solution at 67</option>
+              <option>3, 4 · Last gap at 5</option>
+              <option>3, 4, 5 · Last gap at 2</option>
+            </select></label>
+          </div>
+          <p>Each tile shows a position and its number of solutions. Count how many times each step is used, ignoring the order of the moves.</p>
+          <div id="forwardGrid" role="group" aria-label="Choose a position"></div>
+          <div id="forwardPair" class="skline" aria-live="polite"></div>
+          <p id="forwardWhy"></p>
+          <details>
+            <summary>How can a finite term store infinitely many answers?</summary>
+            <p>Start with one way to make zero and none to make any positive total. Allow d adds a step of size d. Its output is the old stream plus its own output shifted d places. Every request for an earlier entry gets closer to zero.</p>
+            <p>The tiles enumerate step counts independently. The two selected values are reduced from scratch in SK and checked against the tiles.</p>
+            <strong>Allow</strong><div id="forwardTerm" class="skline"></div>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/forward_steps.md">Why the counts on opposite sides add up ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>

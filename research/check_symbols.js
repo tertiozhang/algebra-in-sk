@@ -411,6 +411,17 @@ for (const {n, runs} of SK_NUMBERS.brackets.examples) {
   });
 }
 console.log("12 grouped SK searches and 12 open last searches");
+let forwardRuns = 0;
+for (const [weights, last] of [[[5, 8], 67], [[3, 4], 5], [[3, 4, 5], 14], [[4, 6], 14]]) {
+  const ways = Array(last+1).fill(0);
+  ways[0] = 1;
+  for (const d of weights) for (let j = d; j <= last; j++) ways[j] += ways[j-d];
+  for (let j = 0; j <= last; j++) {
+    assert.equal(Symbolic.forward(SK_NUMBERS, weights, j), ways[j]);
+    forwardRuns++;
+  }
+}
+console.log(forwardRuns, "SK counts of nonnegative representations");
 let euclidRuns = 0;
 for (let a = 0; a <= SK_NUMBERS.euclid.limit; a++) {
   for (let b = 0; b <= SK_NUMBERS.euclid.limit; b++) {

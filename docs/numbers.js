@@ -931,6 +931,56 @@
   }
   bracketN.onchange = bracketLast.onchange = showBrackets;
   showBrackets();
+  const forwardPick = el("forwardPick"), forwardGrid = el("forwardGrid");
+  const forwardCases = [[[5, 8], 27, 13], [[5, 8], 67, 27], [[3, 4], 5, 1], [[3, 4, 5], 2, 1]];
+  el("forwardTerm").textContent = SK_NUMBERS.forward.allow;
+  function showForward() {
+    const [weights, last, initial] = forwardCases[forwardPick.selectedIndex];
+    const rows = Array.from({length:last+1}, () => []);
+    function collect(i, total, moves) {
+      if (i === weights.length) {
+        rows[total].push("(" + moves.join(", ") + ")");
+        return;
+      }
+      for (let c = 0; total+c*weights[i] <= last; c++)
+        collect(i+1, total+c*weights[i], [...moves, c]);
+    }
+    collect(0, 0, []);
+    function pick(n) {
+      const m = last-n;
+      const read = i => {
+        const value = Symbolic.forward(SK_NUMBERS, weights, i);
+        if (value !== rows[i].length) throw Error("Coefficient and enumeration disagree");
+        return value;
+      };
+      const x = read(n), y = read(m);
+      Array.from(forwardGrid.children).forEach((button, i) => {
+        button.setAttribute("aria-pressed", i === n);
+        button.toggleAttribute("data-pair", i === m);
+      });
+      const line = (i, v) => "R(" + i + ") = " + v + "   " + (v ? rows[i].join(" or ") : "unreachable");
+      el("forwardPair").textContent = line(n, x) + "\n" + line(m, y) +
+        "\n" + n + " + " + m + " = " + last + "     " + x + " + " + y + " = " + (x+y);
+      el("forwardWhy").textContent = weights.length === 3 ?
+        "The rule breaks here. At 1 the partner is also 1, and both counts are zero. At 0 and 2 the counts add to one." :
+        (last === 67 ? "The counts always add to two. A gap faces a double solution. A single solution faces another single solution." :
+        "The counts always add to one. Exactly one position in each pair is reachable.");
+    }
+    forwardGrid.replaceChildren();
+    rows.forEach((row, n) => {
+      const button = document.createElement("button"), count = document.createElement("b");
+      button.setAttribute("aria-label", "Position " + n + ", solutions " + row.length);
+      button.toggleAttribute("data-gap", !row.length);
+      count.textContent = row.length;
+      button.append(String(n), count);
+      button.onclick = () => pick(n);
+      forwardGrid.append(button);
+    });
+    pick(initial);
+  }
+  forwardPick.onchange = showForward;
+  showForward();
+
   const ea = el("euclidA"), eb = el("euclidB"), ec = el("euclidC"), shift = el("euclidShift");
   for (const select of [ea, eb, ec, shift]) {
     const lo = select === shift ? -12 : 0;

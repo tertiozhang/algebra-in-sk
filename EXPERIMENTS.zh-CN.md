@@ -66,6 +66,8 @@
 
 [辗转相除与裴蜀等式](research/euclid.py)从自然数输入计算公因数和带正负的系数。两套规约器核对 256 份等式和 907 道整数方程。[中文推导](研究日志.md#L4279) · [英文证明](research/euclid.md) · [试走几步](https://tertiozhang.github.io/algebra-in-sk/#numbers/euclid)。
 
+[只许前进的计数流](research/forward_steps.py)用两个规约器检查 157 个系数，另核对 156 对互素步长和 374,630 个反射位置。[中文推导](研究日志.md#L4332) · [英文证明](research/forward_steps.md) · [交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers/forward)。
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。
@@ -343,6 +345,7 @@ python3 -B research/square_brackets.py
 python3 -B research/square_ties.py
 python3 -B research/prime_readings.py
 python3 -B research/euclid.py
+python3 -B research/forward_steps.py
 python3 -B research/atlas.py
 python3 -B research/semigroups.py
 python3 -B research/check_synthesis.py

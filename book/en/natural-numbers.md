@@ -1461,4 +1461,59 @@ Two zero steps can only reach 0. There is no greatest positive common divisor in
 
 [Try the steps](https://tertiozhang.github.io/algebra-in-sk/#numbers/euclid) · [The solver and all integer solutions](../../research/euclid.md) · [Replay](../../research/euclid.py)
 
+## What if we can only move forwards?
+
+We reached 1 using `2 × 8 − 3 × 5`. Now take only forward steps of 5 or 8. Which positions can we still reach? One 5 and one 8 count as a single solution in either order. Write down one number for each position, the number of solutions.
+
+Call the whole sequence `Ways`. Every symbol below expands into S, K and application. Read the last line from the inside out, starting with `Unit`.
+
+```text
+Right  := S K
+Tail   := [t] t Right
+Pad    := [th] h 0 t
+Zeros  := [gh] h 0 (g g)
+Unit   := [h] h 1 (Zeros Zeros)
+Zip    := [gabh] h (A (a K) (b K)) (g g (a Right) (b Right))
+Extend := [gdt] Zip Zip t (d Pad (g g d t))
+Allow  := Extend Extend
+At     := [nt] n Tail t K
+Ways   := Allow 8 (Allow 5 Unit)
+```
+
+`Unit` is `1, 0, 0, …`. Before we allow any steps, staying put counts once and nothing else is reachable. `Allow 5` introduces steps of 5. `Allow 8` adds steps of 8. Starting at position 0, `At` skips the specified number of entries and reads the next one.
+
+```text
+At 13 Ways f x →* f x
+At 14 Ways f x →* x
+At 40 Ways f x →* f (f x)
+```
+
+The answers are 1, 0 and 2. There is only `5 + 8` for 13, nothing for 14, and either eight 5s or five 8s for 40.
+
+### How can we write down a list that never ends?
+
+A stream gives its first entry and the rest to h. `K` takes the first entry and `Right` takes the rest. `Zeros Zeros` gives a zero and itself. `Pad` puts a zero in front of a stream. `Zip Zip` adds corresponding entries.
+
+When we introduce steps of 8, the solutions for 40 fall into two groups. For those using no 8, read position 40 of the old stream. For those using at least one 8, remove one 8 and read position 32 of the new stream. Removing and restoring that step undo each other. The groups are disjoint and cover every solution.
+
+`Extend` says that **the new stream is the old stream plus the new stream shifted eight places to the right**, with eight leading zeros. Each time the new stream refers back to itself, the requested position is smaller. A finite term defines infinitely many entries, and we can read any specified entry in finitely many reductions.
+
+### Why is 27 the last gap?
+
+Start a row for each number of 8s. Add 5 at each move to the right.
+
+```text
+ 0    5   10   15   20   25   30   …
+ 8   13   18   23   28   33   38   …
+16   21   26   31   36   41   46   …
+24   29   34   39   44   49   54   …
+32   37   42   47   52   57   62   …
+```
+
+Five 8s can be exchanged for eight 5s, so these five rows decide reachability. Their starting positions leave remainders 0, 3, 1, 4 and 2 on division by 5, one for each possibility. Each row covers every later position with its remainder. The last row starts at 32, so the last gap is `32 − 5 = 27`.
+
+Pair the ends of the interval from 0 to 27 and work inwards. **Exactly one position in each pair is reachable.** Try 13 and 14. Change the endpoint to 67 and the counts in each pair add to two. For 27 and 40, one count is zero and the other is two.
+
+[Pick a position and see its partner](https://tertiozhang.github.io/algebra-in-sk/#numbers/forward) · [Why the sum stays constant](../../research/forward_steps.md) · [Replay](../../research/forward_steps.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

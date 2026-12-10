@@ -334,6 +334,29 @@ const Symbolic = (() => {
     return readSolution(apply(parse(search), parse(decoders[index]), numbers(data).numeral(n), observer, "m"));
   }
 
+  function forward(data, weights, n) {
+    const {numeral} = numbers(data);
+    const {unit, allow, at} = data.forward;
+    const addStep = parse(allow);
+    const series = weights.reduce((s, d) => apply(addStep, numeral(d), s), parse(unit));
+    let t = apply(parse(at), numeral(n), series, "f", "x");
+    for (let steps = 0; steps <= 500000; steps++) {
+      const change = next(t);
+      if (change) {
+        t = change.term;
+        continue;
+      }
+      let value = 0;
+      while (Array.isArray(t) && t[0] === "f") {
+        value++;
+        t = t[1];
+      }
+      if (t !== "x") throw Error("Malformed coefficient");
+      return value;
+    }
+    throw Error("Unknown: coefficient budget exhausted");
+  }
+
   function euclid(data, a, b, c) {
     const {numeral} = numbers(data), terms = data.euclid;
     const reader = parse(terms.reader);
@@ -675,5 +698,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();
