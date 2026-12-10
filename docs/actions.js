@@ -648,6 +648,81 @@ const SK_DATA = {
             737
           ]
         }
+      ],
+      "separation": [
+        {
+          "size": 6,
+          "term": "((s ((s ((s ((s ((s ((s ((s k) k)) (k (k ((s (k k)) ((s (k k)) ((s (k k)) ((s (k k)) ((s k) k))))))))) (k (k (k ((s (k k)) ((s (k k)) ((s (k k)) ((s k) k))))))))) (k (k (k (k ((s (k k)) ((s (k k)) ((s k) k))))))))) (k (k (k (k (k ((s (k k)) ((s k) k))))))))) (k (k (k (k (k (k ((s k) k))))))))) (k ((s (k k)) ((s (k k)) ((s (k k)) ((s (k k)) ((s (k k)) ((s k) k))))))))",
+          "leaves": 93,
+          "readings": [
+            {
+              "count": 2,
+              "state": 2,
+              "steps": 71
+            },
+            {
+              "count": 7,
+              "state": 1,
+              "steps": 218
+            },
+            {
+              "count": 11,
+              "state": 5,
+              "steps": 338
+            }
+          ]
+        },
+        {
+          "size": 2,
+          "term": "((s ((s ((s k) k)) (k (k ((s k) k))))) (k ((s (k k)) ((s k) k))))",
+          "leaves": 17,
+          "readings": [
+            {
+              "count": 2,
+              "state": 0,
+              "steps": 39
+            },
+            {
+              "count": 7,
+              "state": 1,
+              "steps": 130
+            }
+          ]
+        },
+        {
+          "size": 2,
+          "term": "((s ((s ((s k) k)) (k (k ((s k) k))))) (k ((s (k k)) ((s k) k))))",
+          "leaves": 17,
+          "readings": [
+            {
+              "count": 2,
+              "state": 0,
+              "steps": 39
+            },
+            {
+              "count": 11,
+              "state": 1,
+              "steps": 202
+            }
+          ]
+        },
+        {
+          "size": 3,
+          "term": "((s ((s ((s ((s k) k)) (k (k ((s (k k)) ((s k) k)))))) (k (k (k ((s k) k)))))) (k ((s (k k)) ((s (k k)) ((s k) k)))))",
+          "leaves": 30,
+          "readings": [
+            {
+              "count": 7,
+              "state": 1,
+              "steps": 152
+            },
+            {
+              "count": 11,
+              "state": 2,
+              "steps": 236
+            }
+          ]
+        }
       ]
     }
   },

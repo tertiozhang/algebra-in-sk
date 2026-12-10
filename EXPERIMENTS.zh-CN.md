@@ -56,6 +56,8 @@
 
 [教材演算核对](research/book_replay.py)读取中英文各八课的首组算式，按书中约定的简称展开，用两个规约器逐步核对 32 个箭头。每段限 3,000 步。另以至多五个状态的全部自映射和起点核对 136 对次数的最小区分状态数。见[第八课](book/zh/08-counting.md)和[证明](研究日志.md#L1887)。
 
+[同时区分重复次数](research/count_separation.py)按每个圈长的首个余数冲突求最短前段。用实际走出的轨道复查 0 到 11 的全部 4,095 个非空子集，并对两两预算从 2 到 8 的 26 组参数构造达到最坏界的例子。四组选定的循环程序用两个 SK 规约器逐步核对，每次上限 3,000 步。[英文演示](https://tertiozhang.github.io/algebra-in-sk/cycle.html#counts)可在三对次数和整组三个次数之间切换。见[一般证明和第二种最优实现](研究日志.md#L1911)。
+
 单独的[五条规律兼容性实验](research/law_bundles.py)临时组合五种性质，独立于正方形对称群的复现。它直接计算任意非空有限矩形上 32 组要求各自的解数。实验在六个小网格上用全部映射独立对照，再用三个闭合 SK 程序覆盖四点正方形上的全部可行目标。[交互核对](https://tertiozhang.github.io/algebra-in-sk/compatibility.html)中可以逐条勾选要求。程序以 1、2、4、8、16 分别代表幂等、对合、可逆、同态、反同态，输出中 19 表示 1 + 2 + 16。空集也计为一组要求。
 
 [允许不可逆变换](research/folds.py) 后，四点上的合法变换扩展为 28 个。旋转、反射和一个擦除操作能生成全部变换。研究日志给出任意矩形网格上的分类证明。
@@ -220,6 +222,7 @@ python3 -B research/four_copies.py
 python3 -B research/infinite_grid.py
 python3 -B research/word_polynomials.py
 python3 -B research/book_replay.py
+python3 -B research/count_separation.py
 python3 -B research/law_bundles.py
 python3 -B research/folds.py
 python3 -B research/merge_cost.py

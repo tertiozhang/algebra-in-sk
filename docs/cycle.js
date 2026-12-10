@@ -138,3 +138,21 @@ choices("answers", scan.pair.outputs, (_, i) => "f(0) = f(1) = " + i, ([a, b]) =
   $("conflict").innerHTML = "Input B must return <strong>" + nameOf(a) +
     "</strong> in the first encoding and <strong>" + nameOf(b) + "</strong> in the second.";
 });
+
+choices("countSets", SK_DATA.right.cycle.separation,
+  c => c.readings.map(r => r.count).join(", "), c => {
+    $("countMinimum").textContent = "Minimum · " + c.size + " states";
+    $("countPath").textContent = Array.from({length: c.size + 1}, (_, i) => i % c.size).join(" → ");
+    $("landings").replaceChildren();
+    for (const r of c.readings) {
+      const box = document.createElement("div");
+      const state = document.createElement("b");
+      state.textContent = "State " + r.state;
+      const cost = document.createElement("small");
+      cost.textContent = r.steps + " SK steps";
+      box.append(r.count + " moves", state, cost);
+      $("landings").append(box);
+    }
+    $("moveTitle").textContent = "Show the move · " + c.leaves + " SK leaves";
+    $("moveTerm").textContent = c.term.toUpperCase();
+  });

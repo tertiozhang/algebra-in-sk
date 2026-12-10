@@ -6,9 +6,9 @@
   <title>One mark on a cycle · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=cycle1">
-  <link rel="stylesheet" href="cycle.css?v=scan1">
-  <script defer src="actions.js?v=scan1"></script>
-  <script defer src="cycle.js?v=scan1"></script>
+  <link rel="stylesheet" href="cycle.css?v=counts1">
+  <script defer src="actions.js?v=counts1"></script>
+  <script defer src="cycle.js?v=counts1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -93,6 +93,25 @@
       </section>
       <p>Each choice demands two different outputs on the identical input. A single SK program cannot satisfy both. On any finite transition graph, a solution that works across all valid encodings exists exactly when every cycle of length greater than one contains a mark. An unmarked self-loop can use its own state as the answer, even though the search above keeps going.</p>
       <a class="paper" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/first_mark.py">Check the SK constructions and finite tests</a>
+      <h2 id="counts">How many states can tell 2, 7 and 11 moves apart?</h2>
+      <p>Now we can see the final position itself. Choose a set of counts. Start at 0 each time and use the same move for every count in your set. Every selected count must land at a different position.</p>
+      <section class="lab" aria-label="Compare iteration counts">
+        <div id="countSets" class="groupcontrols" role="group" aria-label="Counts to distinguish"></div>
+        <div id="countResult" role="status">
+          <strong id="countMinimum"></strong>
+          <div id="countPath"></div>
+          <div id="landings"></div>
+        </div>
+      </section>
+      <p>Each pair needs at most three states. For all three counts together, six are necessary even if the path can start outside the loop. The numbers above each final position count moves. The SK steps below it include the work of evaluating the numeral.</p>
+      <details><summary>Why can’t five states work?</summary>
+        <p>Every finite path eventually loops. A loop of length 1, 2 or 4 puts moves 7 and 11 in the same state. With a loop of length 3, at most two states precede the loop, so moves 2 and 11 coincide. A loop of length 5 uses all five states and makes moves 2 and 7 coincide.</p>
+        <p>On a loop of length 6, the remainders are 2, 1 and 5. All three are different. <a class="paper" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/count_separation.py">Check the minimum and the SK reductions</a>.</p>
+      </details>
+      <details><summary id="moveTitle">Show the move</summary>
+        <p>State i picks input i from a list numbered from 0. The move gives it the list of states rotated one place to the left. The last state therefore selects state 0.</p>
+        <pre id="moveTerm"></pre>
+      </details>
     </section>
     <footer><a href="groups.html#uniform">Recovery across encodings</a><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/marked_cycle.py">Experiment source</a></footer>
   </main>

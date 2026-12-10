@@ -34,4 +34,13 @@
 #work{font-size:.92rem;margin-top:8px;color:#d3dbf5}
 #scan,#equation{scroll-margin-top:20px}
 #patterns button{font-family:var(--mono)}
+#counts{scroll-margin-top:20px}
+#countResult{text-align:center;padding:18px 10px;background:#161c32;color:#eef2ff}
+#countMinimum{color:#99f4d6;font-size:1.2rem}
+#countPath{font:600 clamp(.82rem,3.8vw,1.1rem)/2 var(--mono);margin:6px 0 12px}
+#landings{display:flex;gap:6px;justify-content:center;font-size:clamp(.8rem,3vw,.95rem)}
+#landings div{flex:1;max-width:170px;border:1px solid #58617d;border-radius:10px;padding:10px 1px}
+#landings b{display:block;color:#99f4d6;font-size:1.1em;margin:5px 0}
+#landings small{color:#d3dbf5}
+@media(max-width:450px){#countSets{display:grid;grid-template-columns:1fr 1fr}}
 @media(max-width:590px){#status{align-items:center}.stage{gap:10px}th,#costs th{font-size:.8rem;overflow-wrap:anywhere}}

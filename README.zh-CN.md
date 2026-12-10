@@ -122,6 +122,7 @@ S f g x  → f x (g x)
 | [在环上标记一个位置能实现多少种运算？](https://tertiozhang.github.io/algebra-in-sk/cycle.html) | n 个位置上的标记最小周期为 d，恰好有 nᵈ 种跨编码的一元映射。八个位置中标记一个，就从 8 种增至 16,777,216 种。 | [marked_cycle.py](research/marked_cycle.py) |
 | [哪一步应该先算？](https://tertiozhang.github.io/algebra-in-sk/cycle.html#order) | 倒过来读三个位置，归零程序从 551 叶缩至 491 叶，每个输入的规约步数都不变。240 种布局共 14,991,360 棵决策树，可合并成 19,216 个子问题。 | [cycle_order.py](research/cycle_order.py) |
 | [递归方程有解，程序就一定能统一选出一个吗？](https://tertiozhang.github.io/algebra-in-sk/cycle.html#equation) | 68 叶的程序无需知道环长就能找到首个标记。在有限状态图上，停走方程有跨编码统一解，当且仅当每个长度大于 1 的环都有标记。 | [first_mark.py](research/first_mark.py) |
+| [同一个动作能分清三个次数吗？](https://tertiozhang.github.io/algebra-in-sk/cycle.html#counts) | 做 2、7、11 次，任意一对最多用三个状态就能分清。同时区分却至少要六个。可逆和不可逆的动作都能达到最小值。 | [count_separation.py](research/count_separation.py) |
 | [两条无限流何时相等？](https://tertiozhang.github.io/algebra-in-sk/streams.html) | 固定有序对构造后，k 步得到的正规形至多依赖前 ⌈k/2⌉ 项。若只要求取头和取尾的读数相同，单个 S 就能区分两条逐项相等的流。 | [stream_equality.py](research/stream_equality.py) |
 | [从无限流上的两个运算得到整数环](https://tertiozhang.github.io/algebra-in-sk/integers.html) | 保留原有作用相等，要求拼接和换向尊重相等，最小的等价关系恰好按净位移分类。代入给出乘法，K 本身表示 +1。 | [stream_integers.py](research/stream_integers.py) |
 | [同一个 SK 乘法程序，四个不同的环](https://tertiozhang.github.io/algebra-in-sk/quadratic.html) | 要求这套代入规则尊重相等，迫使 AB = BA。只改变代表 t² 的操作串，就能在同一加法群上得到不同的二次环。 | [quadratic_words.py](research/quadratic_words.py) |
@@ -154,7 +155,7 @@ python3 -B verify.py
 
 第一条命令会找到 K 和 S K，并打印规约过程。第二条同时寻找一种打包方式和两个解包算子。[求解器](research/synthesize.py)默认搜索至多三个叶子的函数体，每侧至多规约 64 步。找到公共规约结果可以作为证明，预算耗尽时结论仍然是未知。
 
-`verify.py` 依次运行 53 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 依次运行 54 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

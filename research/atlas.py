@@ -30,6 +30,7 @@ from recover_builder import build as recover_builder
 from uniform_recovery import build as uniform_recovery
 from marked_cycle import build as cycle_profiles, reset_cost
 from cycle_order import orders
+from count_separation import examples as count_examples
 from first_mark import build as first_mark
 from stream_equality import build as streams
 from stream_integers import build as integers
@@ -132,6 +133,7 @@ def build():
     data["splice"]["uniform"] = uniform_recovery()
     data["right"]["cycle"] = dict(profiles=cycle_profiles(), orders=orders(), scan=first_mark(), costs=[
         reset_cost(word) for word in ("10000000", "00010111")])
+    data["right"]["cycle"]["separation"] = count_examples()
     for name in ("swap", "rotate"):
         action = tuple(data[name]["action"])
         if action not in allowed:
