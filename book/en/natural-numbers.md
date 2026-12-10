@@ -1660,4 +1660,67 @@ We now have two routes to multiplication. `B 2 3` repeats an action of three ste
 
 [Swap two blocks](https://tertiozhang.github.io/algebra-in-sk/#numbers/permutations) · [What an abelian group can remember](../../research/permutation_sign.md) · [Replay](../../research/permutation_sign.py)
 
+## How many necklaces can four beads make?
+
+Use [Slide](#how-many-pairs-change-order) on an entire row. Since `P n` is one less than n, `Slide (P n)` moves the first entry to the end. The number j repeats this action j times. We need at least one bead.
+
+```text
+Turn := [nj] j (Slide (P n))
+
+Turn 4 1 h a b c d →* h b c d a
+Turn 4 2 h a b c d →* h c d a b
+Turn 4 2 h a b a b →* h a b a b
+```
+
+The last row looks unchanged after a shift of two. Let A and B stand for two colors and join the four beads in a ring. **Rows that match after a rotation give the same necklace.** You can change the starting point. Always read in the same direction.
+
+Two choices at each of four positions give 16 rows. Dividing by four would give four necklaces. Here is one row for each necklace, with the number of different rows it can produce underneath.
+
+```text
+AAAA    AAAB    AABB    ABAB    ABBB    BBBB
+  1       4       4       2       4       1
+```
+
+There are **six necklaces**. Read `AAAA` from anywhere and you get the same row. The alternating ring gives only `ABAB` and `BABA`. The ring `AAAB` gives four rows. Dividing by four undercounts the rings with fewer readings.
+
+### Change the question
+
+How many rows stay exactly the same when we shift by 0, 1, 2 or 3 places?
+
+| Shift | Rows left unchanged | Count |
+| --- | --- | ---: |
+| 0 | All rows | 16 |
+| 1 | AAAA, BBBB | 2 |
+| 2 | AAAA, ABAB, BABA, BBBB | 4 |
+| 3 | AAAA, BBBB | 2 |
+
+The average is `(16 + 2 + 4 + 2) ÷ 4 = 6`. Why can we divide by four now? `AAAA` has one row counted four times. `ABAB` has two rows counted twice each. `AAAB` has four rows counted once each. **Every necklace contributes exactly four to the sum.**
+
+Let SK compute the table for q colors and n beads. `First` keeps only the greatest common divisor from [Euclid](#which-totals-can-we-reach). `Fix` counts the rows unchanged by shift j. `Sum` adds those counts from 0 through n−1. `Neck` uses [division with remainder](#how-many-full-bags).
+
+```text
+First := [duv] d
+Fix   := [qnj] Euclid n j First First q
+AddAt := [fgj] A (f j) (g (N j))
+Sum   := [nf] n (AddAt f) (K 0) 0
+Neck  := [qn] DivMod (Sum n (Fix q n)) n
+```
+
+For a shift of two, positions 1 and 3 must match, as must positions 2 and 4. Each group gets its own choice of color. The number of groups is the greatest common divisor of 4 and 2, namely 2. Recall that applying one numeral to another as `d q` raises q to the power d. The symbol ⇒ shows a reading. The last two lines select the quotient and the remainder.
+
+```text
+Fix 2 4 2     ⇒ 2 2 ⇒ 4
+Sum 4 (Fix 2 4) ⇒ 16 + 2 + 4 + 2 ⇒ 24
+Neck 2 4 K     ⇒ 6
+Neck 2 4 (S K) ⇒ 0
+```
+
+### With five beads, why set aside only two rows?
+
+Five is prime. Repeat any one shift of 1, 2, 3 or 4 places and you visit every position. Only a single color all the way around can stay unchanged. Set aside those two rows. The remaining 30 of the 32 rows fall into groups of five, giving six necklaces. Add back the two solid colors to get eight.
+
+For any prime p and any positive number q of colors, the same argument gives **p divides qᵖ − q**. This is Fermat’s little theorem. We reached a fact about divisibility by counting rings.
+
+[Turn the rings](https://tertiozhang.github.io/algebra-in-sk/#numbers/necklaces) · [General proof](../../research/necklaces.md) · [Reproduction](../../research/necklaces.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

@@ -981,6 +981,68 @@
   });
   showRoute();
 
+  const countRings = Symbolic.necklaceTools(SK_NUMBERS);
+  const beadCount = el("beadCount"), beadShift = el("beadShift");
+  for (const key of ["turn", "fix", "neck"]) el(key+"SK").textContent = SK_NUMBERS.necklaces[key];
+  for (let i = 2; i <= 6; i++) beadCount.add(new Option(i, i));
+  beadCount.value = 4;
+  function showRings() {
+    const n = +beadCount.value, gallery = el("beadGallery");
+    const {positions, counts, total} = countRings(2, n);
+    beadShift.replaceChildren();
+    positions.forEach((_, j) => beadShift.add(new Option(j, j)));
+    beadShift.value = Math.floor(n/2);
+    gallery.replaceChildren();
+    // Enumerate small drawings independently of the SK count.
+    const cards = new Map();
+    for (let i = 0; i < 2**n; i++) {
+      const word = i.toString(2).padStart(n, "0").replaceAll("0", "A").replaceAll("1", "B");
+      const rows = positions.map(p => p.map(k => word[k-1]).join(""));
+      if (rows.some(v => v < word)) continue;
+      const card = document.createElement("div"), size = new Set(rows).size;
+      const ring = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      ring.setAttribute("viewBox", "0 0 100 100");
+      ring.setAttribute("aria-hidden", "true");
+      function circle(x, y, r, fill, stroke) {
+        const c = document.createElementNS(ring.namespaceURI, "circle");
+        for (const [k, v] of Object.entries({cx:x, cy:y, r, fill, stroke, "stroke-width":2}))
+          c.setAttribute(k, v);
+        ring.append(c);
+      }
+      circle(50, 50, 34, "none", "#b1b9ce");
+      Array.from(word).forEach((letter, k) => {
+        const angle = 2*Math.PI*k/n;
+        circle(50+34*Math.sin(angle), 50-34*Math.cos(angle), 13,
+               letter === "A" ? "#5146cf" : "#eea42d", "white");
+      });
+      const label = document.createElement("b"), status = document.createElement("span");
+      label.textContent = word;
+      card.append(ring, label, status);
+      gallery.append(card);
+      cards.set(word, {card, status, size, rows});
+    }
+    if (cards.size !== total) throw Error("Gallery disagrees with the SK count");
+    el("beadMath").textContent = "(" + counts.join(" + ") + ") ÷ " + n + " = " + total +
+      " necklaces\nNeck 2 " + n + "  ⇒  quotient " + total + ", remainder 0";
+    function highlight() {
+      const j = +beadShift.value;
+      let fixed = 0;
+      for (const [word, {card, status, size, rows}] of cards) {
+        const same = rows[j] === word;
+        if (same) fixed += size;
+        card.classList.toggle("fixedRing", same);
+        status.textContent = size + (size === 1 ? " row" : " rows") + (same ? " · fixed" : "");
+      }
+      if (fixed !== counts[j]) throw Error("Fixed rows disagree with Fix");
+      el("beadCaption").textContent = "Shift " + j + " leaves " + fixed + " of " + counts[0] +
+        " rows unchanged. Add the row counts on the highlighted cards.";
+    }
+    beadShift.onchange = highlight;
+    highlight();
+  }
+  beadCount.onchange = showRings;
+  showRings();
+
   const partTools = Symbolic.partitionTools(SK_NUMBERS);
   const partTotal = el("partTotal"), partStart = el("partStart");
   const partText = p => p.length ? p.join(" + ") : "∅";

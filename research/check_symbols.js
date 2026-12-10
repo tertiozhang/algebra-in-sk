@@ -434,6 +434,24 @@ function checkSwaps(steps, order) {
 }
 checkSwaps([], [1,2,3,4]);
 console.log("25 block swaps and", testedRoutes, "adjacent swap sequences");
+const necklaces = Symbolic.necklaceTools(SK_NUMBERS);
+for (let n = 1; n <= 6; n++) {
+  const {positions, counts, total} = necklaces(2, n);
+  const words = Array.from({length:2**n}, (_, i) => i.toString(2).padStart(n, "0"));
+  const reps = new Set(), fixed = Array(n).fill(0);
+  for (const word of words) {
+    const rotations = positions.map((p, j) => {
+      const v = p.map(i => word[i-1]).join("");
+      assert.equal(v, word.slice(j)+word.slice(0, j));
+      fixed[j] += +(v === word);
+      return v;
+    });
+    reps.add(rotations.sort()[0]);
+  }
+  assert.deepEqual(Array.from(counts), fixed);
+  assert.equal(total, reps.size);
+}
+console.log("Binary necklaces of lengths 1 through 6, all 126 rows");
 const pt = Symbolic.partitionTools(SK_NUMBERS);
 let partitionsChecked = 0;
 function doublePartitions(m) {

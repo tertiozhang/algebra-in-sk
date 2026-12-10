@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=routes1">
-  <script defer src="actions.js?v=routes1"></script>
-  <script defer src="symbols.js?v=routes1"></script>
-  <script defer src="numbers.js?v=routes1"></script>
-  <script defer src="atlas.js?v=routes1"></script>
+  <link rel="stylesheet" href="lesson.css?v=rings1">
+  <script defer src="actions.js?v=rings1"></script>
+  <script defer src="symbols.js?v=rings1"></script>
+  <script defer src="numbers.js?v=rings1"></script>
+  <script defer src="atlas.js?v=rings1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -774,6 +774,26 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <strong>Parity</strong><div id="paritySK" class="skline"></div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/permutation_sign.md">Why parity survives and what happens with repeated labels ↗</a>
+        </section>
+        <section class="logicLab" id="necklaces" aria-label="Counting necklaces">
+          <h2>How many necklaces can you make?</h2>
+          <p>Use two colors, A and B. Turning the ring gives the same necklace. Flipping it over can give a different one. Each card shows one necklace and the number of different rows you get by choosing where to start.</p>
+          <div class="logicInputs">
+            <label>Beads <select id="beadCount"></select></label>
+            <label>Rotate by <select id="beadShift"></select></label>
+          </div>
+          <p id="beadCaption" aria-live="polite"></p>
+          <div id="beadGallery"></div>
+          <div id="beadMath" class="skline" aria-live="polite"></div>
+          <p>Count the rows left unchanged by each rotation, including zero. Average these counts. Each necklace contributes exactly once to the average, even when its pattern repeats.</p>
+          <details>
+            <summary>Inspect the SK terms and the display method</summary>
+            <p>Turn supplies position maps. The gallery groups rows using those maps. Fix counts unchanged rows using the greatest common divisor. Neck computes the quotient and remainder directly from the color count and length.</p>
+            <strong>Turn</strong><div id="turnSK" class="skline"></div>
+            <strong>Fix</strong><div id="fixSK" class="skline"></div>
+            <strong>Neck</strong><div id="neckSK" class="skline"></div>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/necklaces.md">From rotations to Fermat’s little theorem ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>

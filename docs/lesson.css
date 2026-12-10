@@ -42,6 +42,11 @@
 .logicInputs label{font-weight:520;color:var(--sub)}
 .logicInputs select{font:inherit;color:var(--ink);padding:6px 9px;background:white;border:1px solid #c9cede;border-radius:8px}
 #logicMeaning{margin:4px 0 12px;font-size:.89rem}
+#beadGallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin:12px 0 16px}
+#beadGallery div{display:grid;justify-items:center;gap:3px;background:#f6f7fa;border:1px solid transparent;border-radius:12px;padding:8px 2px;color:var(--sub);font-size:.82rem}
+#beadGallery .fixedRing{border-color:#129374;background:#e9faf4;color:#05654d}
+#beadGallery svg{width:82px;display:block}
+#beadGallery b{font:600 .9rem var(--mono);color:var(--ink)}
 #routeDiagram{display:block;width:100%;max-width:600px;margin:8px auto 18px}
 #routeDiagram text{font:600 18px var(--mono);fill:white;text-anchor:middle}
 #routeButtons{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 13px}

@@ -400,6 +400,24 @@ const Symbolic = (() => {
     return {block, swaps};
   }
 
+  function necklaceTools(data) {
+    const {numeral} = numbers(data);
+    const {value, values} = partitionTools(data);
+    const row = parse(data.permutations.row);
+    const {turn, fix, neck} = Object.fromEntries(Object.entries(data.necklaces).map(([k, s]) => [k, parse(s)]));
+    return (q, n) => {
+      const a = numeral(q), b = numeral(n);
+      const shifts = Array.from({length:n}, (_, j) => numeral(j));
+      const positions = shifts.map(j => values(apply(row, b, apply(turn, b, j))));
+      const counts = shifts.map(j => value(apply(fix, a, b, j)));
+      const answer = apply(neck, a, b);
+      const total = value([answer, "K"]), remainder = value([answer, ["S", "K"]]);
+      if (remainder || total*n !== counts.reduce((x, y) => x+y, 0))
+        throw Error("Fixed counts disagree with the quotient or remainder");
+      return {positions, counts, total};
+    };
+  }
+
   function forward(data, weights, n) {
     const {numeral} = numbers(data);
     const {unit, allow, at} = data.forward;
@@ -764,5 +782,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();
