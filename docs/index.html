@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=tri1">
-  <script defer src="actions.js?v=tri1"></script>
-  <script defer src="symbols.js?v=tri1"></script>
-  <script defer src="numbers.js?v=tri1"></script>
-  <script defer src="atlas.js?v=tri1"></script>
+  <link rel="stylesheet" href="lesson.css?v=sigma1">
+  <script defer src="actions.js?v=sigma1"></script>
+  <script defer src="symbols.js?v=sigma1"></script>
+  <script defer src="numbers.js?v=sigma1"></script>
+  <script defer src="atlas.js?v=sigma1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1502,6 +1502,37 @@ Fix j t c = c (Cut j) t</p>
             <p>Supply the successor for all three moves and zero as the starting point. The same route now returns its length. Python supplies the routes. The SK evaluator runs them and computes the sides. A move can take many reductions.</p>
             <p><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/pythagorean.md">How four required outputs force three trees</a></p>
             <details><summary>Expanded SK terms for this prefix</summary><p class="mdFormula" id="pyTerms"></p></details>
+          </details>
+        </section>
+        <section class="logicLab" id="divisor-sums" aria-label="Inverse divisor sums">
+          <h2>Can a sum of divisors tell you the original number?</h2>
+          <p class="guide">Add all positive divisors, including 1 and the number itself. Choose a sum to find every possible original. Try 31, then 21.</p>
+          <div class="logicInputs">
+            <label>Divisor sum <select id="sgTarget"></select></label>
+          </div>
+          <div id="sgRows" aria-live="polite"></div>
+          <p id="sgNote"></p>
+          <h3>Build an odd sum from five primes</h3>
+          <p>Choose the number of copies of each prime. The SK term below reads these counts directly. See what happens when you skip a prime or use it twice.</p>
+          <div id="sgInputs" class="logicInputs"></div>
+          <div id="sgActions" class="logicInputs">
+            <button type="button" id="sgAll">Use each once</button>
+            <button type="button" id="sgGap">Skip 17</button>
+            <button type="button" id="sgRepeat">Repeat 3</button>
+            <button type="button" id="sgClear">Use none</button>
+          </div>
+          <div id="sgResult" aria-live="polite">
+            <strong id="sgSum"></strong>
+            <p id="sgAnswer"></p>
+            <p id="sgPolygon"></p>
+          </div>
+          <details>
+            <summary>Why are there only six possible sums here?</summary>
+            <p>The valid choices start at 3, take consecutive primes in the displayed list exactly once and then stop. Taking none gives 1. Even if more Fermat primes exist, none can occur in an odd divisor sum made only of Fermat primes. The next Fermat number has a factor of 641, which breaks the pattern.</p>
+            <p>For an odd side count of at least 3, the <a href="https://www.math.stonybrook.edu/`aknapp/books/basic-alg/b-alg-Ch9-sample.pdf#page=24">Gauss–Wantzel criterion</a> allows any product of distinct Fermat primes. A gap is fine for a polygon. A divisor sum also needs every earlier prime.</p>
+            <p>For the first exercise, Python finds all factorizations and the browser reads each SK record as a number and as a divisor sum. In the second exercise SK returns an exponent or rejects the input. The browser formats the corresponding power of two.</p>
+            <p><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/inverse_sigma.md">Proof, search rules and exact domain</a></p>
+            <details><summary>Expanded SK terms</summary><p class="mdFormula" id="sgTerms"></p></details>
           </details>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">

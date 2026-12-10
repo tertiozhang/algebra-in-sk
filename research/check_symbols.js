@@ -1030,6 +1030,32 @@ console.log("145 pairs of schedules and 6 triples in both forms");
   console.log(3*examples.length,"triangle routes, lengths and all prefixes");
 }
 
+{
+  const sigma = Symbolic.sigmaTools(SK_NUMBERS);
+  for (const [sum,rows] of Object.entries(SK_NUMBERS.sigma.examples)) {
+    const expected = [];
+    for (let n=1; n<=+sum; n++) {
+      let total = 0;
+      for (let i=1; i<=n; i++) if (n%i === 0) total += i;
+      if (total === +sum) expected.push(n);
+    }
+    assert.deepEqual(Array.from(rows,row => {
+      const result = sigma.inspect(row);
+      assert.equal(result.sum,+sum);
+      assert.equal(result.n,row.n);
+      return result.n;
+    }),expected);
+  }
+  for (let i=0; i<729; i++) {
+    const counts = Array.from({length:6},(_,j) => Math.floor(i/3**j)%3);
+    const k = counts.indexOf(0);
+    const ok = k >= 0 && counts.every((v,j) => v === (j < k ? 1 : 0));
+    assert.equal(sigma.exponent(counts),ok ? 2**k-1 : null);
+  }
+  assert.equal(sigma.exponent([1,1,11,0,0,0]),null);
+  console.log("13 divisor sums and 729 multiplicity vectors");
+}
+
 const pt = Symbolic.partitionTools(SK_NUMBERS);
 let partitionsChecked = 0;
 function doublePartitions(m) {

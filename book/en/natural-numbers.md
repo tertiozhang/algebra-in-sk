@@ -3866,4 +3866,104 @@ The distinction matters. Reading all three sides of (17,144,145) with this evalu
 
 [Switch trees](https://tertiozhang.github.io/algebra-in-sk/#numbers/pythagorean) · [How four targets force three trees](../../research/pythagorean.md) · [Search and replay](../../research/pythagorean.py)
 
+## Can a divisor sum recover the number?
+
+A positive integer that divides 12 exactly is a divisor of 12. Add those divisors once each, including 1 and 12 itself. We write the result as σ(12), using the Greek letter sigma. If we keep only that sum, can we recover 12?
+
+### Two ways to read one record
+
+Factor 12 as 2² × 3¹. Card stores the two primes with their exponents and waits for a reader h. Use Lesson 5 to eliminate the letters in brackets. Here I represents 1, B multiplies two numbers and N adds one.
+
+```text
+I     := S K K
+B     := S (K S) K
+N     := S B
+Value := [pe] e p
+Block := [pe] e ([t] N (B p t)) I
+Card  := [h] B (h 2 2) (h 3 1)
+```
+
+With Value, `e p` gives p to the power e. With Block, start at 1 and repeat “multiply by p and add one” exactly e times. The notation `f¹²(x)` means doing f twelve times starting at x.
+
+```text
+Card Value f x  →*  f¹²(x)
+Card Block f x  →*  f²⁸(x)
+
+Block 2 2       1 → 3 → 7
+Block 3 1       1 → 4
+σ(12) = 7 × 4 = 28 = 1 + 2 + 3 + 4 + 6 + 12
+```
+
+Why multiply 7 by 4? Each divisor of 12 comes from choosing one number from 1, 2, 4 and one from 1, 3 and multiplying them. Each occurs exactly once. Expand (1+2+4)(1+3) to see all six.
+
+### A sum can have two originals or none
+
+```text
+σ(16) = 1 + 2 + 4 + 8 + 16 = 31
+σ(25) = 1 + 5 + 25          = 31
+
+σ(2) × σ(4) = 3 × 7 = 21
+σ(2 × 4) = σ(8) = 1 + 2 + 4 + 8 = 15
+```
+
+Both 16 and 25 work for 31. For 21 it is tempting to multiply 2 by 4. Both use the prime 2, so the expansion counts 2 twice. Check the divisors 3, 7 and 21 of the target. The only prime powers giving any of these sums are 2 and 4. They cannot be combined, so 21 has no solution.
+
+This suggests how to run the problem backwards. For each divisor d greater than 1 of the target, find the prime powers with divisor sum d. Choose at most one power of each prime and require the chosen sums to multiply to the target. For our opening puzzle the only available sums dividing 28 are 4, 7 and 14, from 3, 4 and 13. No prime power gives 2, so 14 has no partner. Only 4 × 7 works, giving back the number 3 × 4 = 12.
+
+### When can you tell at a glance?
+
+Now restrict the target to **odd numbers** such that subtracting 1 from each prime factor gives a power of two. Such odd primes are called Fermat primes. The first five are 3, 5, 17, 257 and 65537. Let a, b, c, d and e count their occurrences. Let r count all occurrences of any other Fermat primes combined. We need no assumption that another one exists.
+
+In this domain a solution exists exactly when we start at the beginning of the list, take consecutive entries once each and stop. Taking none is allowed. The proof below explains why skipping an entry cannot work. Here is the test as an SK term.
+
+```text
+First := [abc] a
+Shift := [gabc] g b c c
+Case  := [e] e Shift First
+None  := [ab] b
+Some  := [uab] a u
+Empty := Some 0
+
+Step := [et] t ([u] Case e (u (K None) Empty) (Some (N (B 2 u))) None) None
+Back := [abcder] Step a (Step b (Step c (Step d (Step e (r (K None) Empty)))))
+```
+
+`Case e` picks the first alternative at zero, the second at one and the third at two or more. `Some u` stands for the solution 2ᵘ and `None` means no solution. `Empty` starts with the empty product 1. First reject a nonzero r, then read the five counts from right to left.
+
+- A zero keeps the empty product if we have picked nothing to its right. Otherwise it leaves a gap.
+- A one changes the exponent u to 2u+1.
+- Two or more copies mean a repeat. Both a gap and a repeat give None, which persists through the remaining steps.
+
+The equal signs below compare the results we read out.
+
+```text
+Back 1 1 1 0 0 0
+   = Step 1 (Step 1 (Step 1 Empty))
+   = Step 1 (Step 1 (Some 1))
+   = Step 1 (Some 3)
+   = Some 7
+
+3 × 5 × 17 = 255
+2⁷ = 128          σ(128) = 1 + 2 + 4 + ⋯ + 128 = 255
+```
+
+Each new entry takes the exponent one step along 0, 1, 3, 7, 15, 31. After k entries it is 2ᵏ−1.
+
+```text
+Back 0 0 0 0 0 0  = Some 0       n = 2⁰ = 1
+Back 1 0 1 0 0 0  = None
+Back 2 0 0 0 0 0  = None
+Back 1 1 1 1 1 0  = Some 31      n = 2³¹ = 2147483648
+```
+
+In the last example, reading just the exponent 31 lets us write down a number above two billion. The counts matter. The targets 3 and 9 have the same prime factor, but only 3 has a solution.
+
+### A link to drawing polygons
+
+A regular polygon has equal sides and equal angles. Which odd side counts can we draw using only an unmarked straightedge and a compass? By the [Gauss–Wantzel theorem](https://www.math.stonybrook.edu/`aknapp/books/basic-alg/b-alg-Ch9-sample.pdf#page=24), an odd number of at least 3 works exactly when it is a product of distinct Fermat primes. Gaps are allowed.
+
+The two questions differ by a single rule. We can construct a regular 17-gon, yet no divisor sum is 17. Supply the missing factors 3 and 5 to get 255. Now we can construct the polygon and 128 has that divisor sum. Exactly five odd numbers pass both tests, namely 3, 15, 255, 65535 and 4294967295. One side cannot enclose a polygon.
+
+[Try a missing or repeated prime](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-sums) · [Why only six sums work](../../research/inverse_sigma.md) · [Search and SK calculations](../../research/inverse_sigma.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

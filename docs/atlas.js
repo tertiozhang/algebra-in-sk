@@ -123,6 +123,7 @@ function select() {
     if (view === "addition-chains") $("addition-chains").scrollIntoView({block:"start"});
     if (view === "unit-fractions") $("unit-fractions").scrollIntoView({block:"start"});
     if (view === "pythagorean") $("pythagorean").scrollIntoView({block:"start"});
+    if (view === "divisor-sums") $("divisor-sums").scrollIntoView({block:"start"});
     if (view === "nested") {
       $("nestedTask").selectedIndex = 3;
       $("nestedTask").dispatchEvent(new Event("change"));

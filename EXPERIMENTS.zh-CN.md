@@ -122,6 +122,8 @@
 
 [本原勾股树](research/pythagorean.py)从四个必达数对和五个探针筛出三套线性规则。枚举直角边核对斜边不超过 1000 的全部 158 组，另用两套 SK 规约器重放 69 条路径。[中文推导](研究日志.md#L6560) · [英文证明](research/pythagorean.md) · [逐步演算](https://tertiozhang.github.io/algebra-in-sk/#numbers/pythagorean)
 
+[逆向因数和](research/inverse_sigma.py)用素数幂记录反推全部原数，前 5000 个目标逐项对照独立筛法。在只含费马素因数的奇数上用 SK 直接判定，核对 729 个次数向量与 3 个额外样例。[中文推导](研究日志.md#L6697) · [英文证明](research/inverse_sigma.md) · [互动算例](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-sums)
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。
@@ -427,6 +429,7 @@ python3 -B research/zeckendorf.py
 python3 -B research/addition_chains.py
 python3 -B research/unit_fractions.py
 python3 -B research/pythagorean.py
+python3 -B research/inverse_sigma.py
 python3 -B research/atlas.py
 python3 -B research/semigroups.py
 python3 -B research/check_synthesis.py

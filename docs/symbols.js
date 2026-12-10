@@ -651,6 +651,23 @@ const Symbolic = (() => {
     };
   }
 
+  function sigmaTools(data) {
+    const {numeral} = numbers(data), {observe,read,value} = partitionTools(data);
+    const {block,value:power,inverse,reader} = Object.fromEntries(
+      Object.entries(data.sigma.terms).map(([name,t]) => [name,parse(t)]));
+    function inspect(row) {
+      const record = parse(row.term);
+      return {n:value([record,power]),sum:value([record,block])};
+    }
+    function exponent(counts) {
+      const output = observe(apply(inverse,...counts.map(numeral),apply(reader,"yes","f","x"),"no"));
+      if (output === "no") return null;
+      if (output[0] !== "yes") throw Error("Invalid divisor sum result");
+      return read(output[1]);
+    }
+    return {inspect,exponent};
+  }
+
   function triangleTools(data) {
     const {I,N,numeral} = numbers(data), {observe,read,value} = partitionTools(data);
     const {shape,reader,ops,routes} = data.pythagorean;
@@ -1556,5 +1573,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

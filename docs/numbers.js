@@ -2181,6 +2181,63 @@
   pyStep = pyWord().length;
   pyDraw();
 
+  const sg = Symbolic.sigmaTools(SK_NUMBERS), sgTarget = el("sgTarget");
+  for (const key of Object.keys(SK_NUMBERS.sigma.examples)) sgTarget.add(new Option(key,key));
+  function sgDraw() {
+    const rows = SK_NUMBERS.sigma.examples[sgTarget.value];
+    el("sgRows").replaceChildren();
+    for (const row of rows) {
+      const {n,sum} = sg.inspect(row);
+      const powers = Array.from(row.factors,([p,e]) => e === 1 ? String(p) : p + "^" + e).join(" × ");
+      const line = document.createElement("div");
+      line.textContent = "n = " + n + (powers && powers !== String(n) ? " = " + powers : "")
+        + "     ·     σ(" + n + ") = " + sum;
+      el("sgRows").append(line);
+    }
+    const notes = {
+      5:"No solution. For n from 1 to 5 the sums are 1, 3, 4, 7 and 6. A larger n already exceeds 5.",
+      21:"No solution. Multiplying σ(2) by σ(4) gives 21, but both powers use the same prime. In fact σ(8) = 15.",
+      31:"1 + 2 + 4 + 8 + 16 and 1 + 5 + 25 both give 31."
+    };
+    el("sgNote").textContent = notes[sgTarget.value] || "Each row reads the same SK record two ways, once for n and once for its divisor sum σ(n).";
+  }
+  sgTarget.value = "31";
+  sgTarget.onchange = sgDraw;
+  sgDraw();
+  const sgPrimes = [3,5,17,257,65537];
+  const sgCounts = sgPrimes.map(p => {
+    const label = document.createElement("label"), select = document.createElement("select");
+    label.textContent = p;
+    for (const i of [0,1,2]) select.add(new Option(i,i));
+    select.onchange = sgCheck;
+    label.append(select);
+    el("sgInputs").append(label);
+    return select;
+  });
+  function sgCheck() {
+    const counts = sgCounts.map(box => +box.value);
+    const sum = sgPrimes.reduce((m,p,i) => m*BigInt(p)**BigInt(counts[i]),1n);
+    const e = sg.exponent([...counts,0]);
+    el("sgSum").textContent = "Target sum = " + sum.toLocaleString("en-US");
+    el("sgPolygon").textContent = sum === 1n ? "One side cannot form a polygon."
+      : counts.includes(2) ? "A repeated prime also rules out straightedge and compass construction."
+      : "A regular polygon with this many sides can be constructed with straightedge and compass.";
+    el("sgAnswer").textContent = e === null
+      ? "No solution. " + (counts.includes(2) ? "A prime occurs twice." : "A prime is missing before a later one.")
+      : "Unique solution   ·   n = 2^" + e + " = " + (2**e).toLocaleString("en-US") + ".";
+  }
+  function sgSet(counts) {
+    sgCounts.forEach((box,i) => { box.value = counts[i]; });
+    sgCheck();
+  }
+  el("sgAll").onclick = () => sgSet([1,1,1,1,1]);
+  el("sgGap").onclick = () => sgSet([1,1,0,1,1]);
+  el("sgRepeat").onclick = () => sgSet([2,1,1,1,1]);
+  el("sgClear").onclick = () => sgSet([0,0,0,0,0]);
+  el("sgTerms").textContent = ["value","block","inverse"].map(key =>
+    key + " = " + SK_NUMBERS.sigma.terms[key]).join("\n\n");
+  sgSet([1,1,1,1,1]);
+
   const partTools = Symbolic.partitionTools(SK_NUMBERS);
   const partTotal = el("partTotal"), partStart = el("partStart");
   const partText = p => p.length ? p.join(" + ") : "∅";
