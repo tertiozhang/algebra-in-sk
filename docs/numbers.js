@@ -1187,6 +1187,28 @@
   }
   showFractions();
 
+  const readRoot = Symbolic.rootTools(SK_NUMBERS);
+  const rootRounds = el("rootRounds");
+  el("rootJumpSK").textContent = SK_NUMBERS.rootTwo.jump;
+  el("rootTermSK").textContent = SK_NUMBERS.rootTwo.root;
+  function showRoot() {
+    const {a, b, c, d, e} = readRoot(+rootRounds.value);
+    el("rootLo").textContent = a + "/" + b;
+    el("rootHi").textContent = c + "/" + d;
+    el("rootMinus").textContent = a + "² − 2 × " + b + "² = −1";
+    el("rootPlus").textContent = c + "² − 2 × " + d + "² = +1";
+    el("rootWidth").textContent = "The gap is exactly 1/" + (b*d) +
+      ". Either endpoint is closer than that to √2.";
+    el("rootOrder").textContent = "LR first    " + c + "/" + d + "   →   √2\n" +
+      "LR last     " + e + "/" + d + "   →   3 − √2\n" +
+      c + "/" + d + " + " + e + "/" + d + " = 3";
+    el("rootInside").textContent = "No denominator below " + (b+d) +
+      " works. Add the top numbers and the bottom numbers separately to get " +
+      (a+c) + "/" + (b+d) + ". Its denominator is the smallest possible, " + b + " + " + d + ".";
+  }
+  rootRounds.onchange = showRoot;
+  showRoot();
+
   const partTools = Symbolic.partitionTools(SK_NUMBERS);
   const partTotal = el("partTotal"), partStart = el("partStart");
   const partText = p => p.length ? p.join(" + ") : "∅";

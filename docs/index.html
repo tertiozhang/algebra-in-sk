@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=rationals1">
-  <script defer src="actions.js?v=rationals1"></script>
-  <script defer src="symbols.js?v=rationals1"></script>
-  <script defer src="numbers.js?v=rationals1"></script>
-  <script defer src="atlas.js?v=rationals1"></script>
+  <link rel="stylesheet" href="lesson.css?v=root2a">
+  <script defer src="actions.js?v=root2a"></script>
+  <script defer src="symbols.js?v=root2a"></script>
+  <script defer src="numbers.js?v=root2a"></script>
+  <script defer src="atlas.js?v=root2a"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -859,6 +859,36 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <strong>Join</strong><div id="ratJoinSK" class="skline"></div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/rational_paths.md">Why every positive fraction has exactly one path ↗</a>
+        </section>
+        <section class="logicLab" id="root-two" aria-label="Rational bounds for the square root of two">
+          <h2>How can a finite program describe √2?</h2>
+          <p>The path for 7/5 is RLLR. Run those four moves on both 1/1 and 3/2. Each round brings the two fractions closer to √2 from opposite sides.</p>
+          <div class="logicInputs">
+            <label>Rounds of RLLR <select id="rootRounds">
+              <option>0</option><option>1</option><option selected>2</option><option>3</option>
+            </select></label>
+          </div>
+          <div aria-live="polite">
+            <div id="rootBounds">
+              <div>Lower bound<b id="rootLo"></b><span id="rootMinus"></span></div>
+              <strong>&lt; √2 &lt;</strong>
+              <div>Upper bound<b id="rootHi"></b><span id="rootPlus"></span></div>
+            </div>
+            <p id="rootWidth"></p>
+            <strong>Which fraction fits strictly inside?</strong>
+            <p id="rootInside"></p>
+            <strong>What if the same moves change order?</strong>
+            <p>From 1/1, run LR before or after all rounds of RLLR. The arrows show the limits as the round count increases. At every round the two results add up to 3.</p>
+            <div id="rootOrder" class="skline"></div>
+          </div>
+          <details>
+            <summary>Why RLLR works and how to read the SK terms</summary>
+            <p>One round sends a/b to (3a + 4b)/(2a + 3b). It preserves a² − 2b². A difference of −1 keeps the lower fraction below √2, while +1 keeps the upper one above it.</p>
+            <p>Root takes a round count and gives two fractions to a reader. SK computes both endpoints and the reordered path. The page checks their squares and uses integer arithmetic for the gap and the first possible denominator.</p>
+            <strong>Jump</strong><div id="rootJumpSK" class="skline"></div>
+            <strong>Root</strong><div id="rootTermSK" class="skline"></div>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/root_two.md">How to find the shortest path and prove the error bound ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>

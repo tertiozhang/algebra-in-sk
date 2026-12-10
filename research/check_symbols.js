@@ -513,6 +513,24 @@ console.log("145 pairs of schedules and 6 triples in both forms");
   console.log("36 rational paths, all 64 ordered pairs in the picker and 32 embedded sums");
 }
 
+{
+  const readRoot = Symbolic.rootTools(SK_NUMBERS);
+  const expected = [[1,1,3,2], [7,5,17,12], [41,29,99,70], [239,169,577,408]];
+  expected.forEach((ends, n) => {
+    const {a,b,c,d,e} = readRoot(n);
+    assert.deepEqual([a,b,c,d], ends);
+    assert.equal(e, 2*a+b);
+    assert.equal(d, a+b);
+    assert.equal(c+e, 3*d);
+    for (let q = 1; q <= b+d; q++) {
+      const p = Math.floor(a*q/b) + 1;
+      assert.equal(p*d < c*q, q === b+d);
+      if (q === b+d) assert.equal(p, a+c);
+    }
+  });
+  console.log("4 SK intervals for sqrt(2), including the least interior denominators");
+}
+
 const pt = Symbolic.partitionTools(SK_NUMBERS);
 let partitionsChecked = 0;
 function doublePartitions(m) {

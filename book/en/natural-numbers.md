@@ -1939,4 +1939,86 @@ The same `Join` implements natural number addition in two different representati
 
 [Join two paths](https://tertiozhang.github.io/algebra-in-sk/#numbers/rationals) · [General proof](../../research/rational_paths.md) · [Reproduction](../../research/rational_paths.py)
 
+## Read the square root of two from a finite program
+
+Write √2 for the positive number that gives 2 when multiplied by itself. Start with 1 and 3/2. The square of 1 is too small. The square of 3/2 is 9/4, too large. So √2 lies between them.
+
+In the last section 7/5 had the path `RLLR`. Now use that path as an action on both endpoints. Keep addition A and composition `B g h z →* g (h z)`. The expression `n Jump` repeats the same action n times.
+
+```text
+Pair := [abh] h a b
+One  := Pair 1 1
+L    := [x] x ([ab] Pair a (A a b))
+R    := [x] x ([ab] Pair (A a b) b)
+
+Jump := B R (B L (B L R))
+High := R (L One)
+Root := [n] Pair (n Jump One) (n Jump High)
+```
+
+Start at the innermost R on the right. Each move only adds the top and bottom numbers. Supply a reader h to see both results. The arrow ⇒ shows the fractions we read.
+
+```text
+a/b  →R  (a+b)/b  →L  (a+b)/(a+2b)
+     →L  (a+b)/(2a+3b)  →R  (3a+4b)/(2a+3b)
+
+Root 1 h  →* h (Jump One) (Jump High)
+          ⇒  h (7/5) (17/12)
+```
+
+Give the same `Root` different round counts. Each time it supplies two fractions.
+
+```text
+Root 0  ⇒  (1/1,     3/2)
+Root 1  ⇒  (7/5,    17/12)
+Root 2  ⇒  (41/29,  99/70)
+Root 3  ⇒  (239/169, 577/408)
+```
+
+### Check the answer without knowing any decimal digits
+
+Take round two. To decide whether the square of 41/29 exceeds 2, compare the square of 41 with twice the square of 29. Do the same on the right.
+
+```text
+41 × 41 = 1681       2 × 29 × 29 = 1682
+99 × 99 = 9801       2 × 70 × 70 = 9800
+
+41/29 < √2 < 99/70
+99/70 − 41/29 = (99 × 29 − 41 × 70)/(70 × 29) = 1/2030
+```
+
+Both comparisons miss by just one, on opposite sides. The endpoints are 1/2030 apart, so either one is within 1/2030 of √2. After one more round the error is less than 1/68952.
+
+### Which fractions fit inside?
+
+Add the top numbers together and the bottom numbers together.
+
+```text
+(41 + 99)/(29 + 70) = 140/99
+41/29 < 140/99 < 99/70
+```
+
+Could a smaller denominator work? Suppose p/q lies strictly inside. Cross multiplication makes both `29p − 41q` and `99q − 70p` positive integers, each at least one. Multiply the first by 70 and the second by 29. Add the results. The terms in p cancel, leaving just q. So q is at least 70 + 29, which is 99.
+
+Why can't we give a single fraction for √2? Suppose a/b in lowest terms has square 2. Then a² = 2b². An odd number has an odd square, so a must be even. Write a = 2k to get b² = 2k². Then b is even too. Both numbers can be halved, contradicting our choice of lowest terms. A real number with no such fraction is called **irrational**.
+
+The finite SK term `Root` represents √2 by giving two guaranteed bounds for any round count you supply. The proof shows that the gap can be made as small as you wish. Each individual reading takes finitely many steps.
+
+### Move the same two steps to the end
+
+Start from 1/1 and put `LR` before all the rounds of `RLLR` to get the upper bound. What happens if we put `LR` last?
+
+```text
+First := [n] n Jump High
+Last  := [n] R (L (n Jump One))
+
+First 1 ⇒ 17/12      Last 1 ⇒ 19/12
+First 2 ⇒ 99/70      Last 2 ⇒ 111/70
+First 3 ⇒ 577/408    Last 3 ⇒ 647/408
+```
+
+Each row adds up to 3. In the second row, for instance, 99 + 111 = 210, exactly three times 70. The [proof](../../research/root_two.md) works for every row. As the left side approaches √2, the right side approaches 3 − √2. Both use the same actions equally often. The order determines which number they approach.
+
+[Change the round count](https://tertiozhang.github.io/algebra-in-sk/#numbers/root-two) · [Why RLLR works](../../research/root_two.md) · [Reproduction](../../research/root_two.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

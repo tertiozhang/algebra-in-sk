@@ -102,6 +102,7 @@ function select() {
     if (view === "pascal") $("pascal").scrollIntoView({block:"start"});
     if (view === "clocks") $("clocks").scrollIntoView({block:"start"});
     if (view === "rationals") $("rationals").scrollIntoView({block:"start"});
+    if (view === "root-two") $("root-two").scrollIntoView({block:"start"});
     if (view === "nested") {
       $("nestedTask").selectedIndex = 3;
       $("nestedTask").dispatchEvent(new Event("change"));

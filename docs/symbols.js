@@ -488,6 +488,30 @@ const Symbolic = (() => {
     return {inspect, combine:(x, y) => fraction(apply(join, encode(x), encode(y)))};
   }
 
+  function rootTools(data) {
+    const {numeral} = numbers(data), {observe, read} = partitionTools(data);
+    const root = parse(data.rootTwo.root);
+    const left = parse(data.rationals.left), right = parse(data.rationals.right);
+    const reader = apply(parse(data.clockMeet.read), "pair", "f", "x");
+    const handler = apply(parse(data.rootTwo.both), "bounds", "pair", "f", "x");
+    function unpack([[tag, a], b]) {
+      if (tag !== "pair") throw Error("Expected a fraction");
+      return [read(a), read(b)];
+    }
+    return n => {
+      const [[tag, lo], hi] = observe(apply(root, numeral(n), handler));
+      if (tag !== "bounds") throw Error("Expected two endpoints");
+      const [a, b] = unpack(lo), [c, d] = unpack(hi);
+      if (a*a - 2*b*b !== -1 || c*c - 2*d*d !== 1 || b*c - a*d !== 1)
+        throw Error("Invalid square root bounds");
+      // K extracts the lower endpoint. Move LR to the end of its path.
+      const last = [right, [left, apply(root, numeral(n), "K")]];
+      const [e, f] = unpack(observe([last, reader]));
+      if (d !== f || c+e !== 3*d) throw Error("Reordered paths failed the sum check");
+      return {a, b, c, d, e};
+    };
+  }
+
   function forward(data, weights, n) {
     const {numeral} = numbers(data);
     const {unit, allow, at} = data.forward;
@@ -852,5 +876,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();
