@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=rewind1">
-  <script defer src="actions.js?v=rewind1"></script>
-  <script defer src="symbols.js?v=rewind1"></script>
-  <script defer src="numbers.js?v=rewind1"></script>
-  <script defer src="atlas.js?v=rewind1"></script>
+  <link rel="stylesheet" href="lesson.css?v=window1">
+  <script defer src="actions.js?v=window1"></script>
+  <script defer src="symbols.js?v=window1"></script>
+  <script defer src="numbers.js?v=window1"></script>
+  <script defer src="atlas.js?v=window1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -560,6 +560,25 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <pre class="skline" id="rewindTerm"></pre>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/square_rewind.md">Why a polynomial bound suffices ↗</a>
+        </section>
+        <section class="logicLab" id="windows" aria-label="Short proofs and complete searches">
+          <h2>What can one square prove?</h2>
+          <p>Look down from the largest square that fits. For the smallest x, subtract squares from n. For the smallest gap, subtract them from 2n because (p + q)² + (q − p)² = 2n.</p>
+          <div class="logicInputs">
+            <label>Target n <select id="winTarget"></select></label>
+            <label>Squares to try per side <select id="winWidth"><option>1</option><option>2</option><option>3</option></select></label>
+          </div>
+          <div class="squareWindows">
+            <div>Smallest x<pre id="winTrials0"></pre><strong id="winProof0"></strong><small id="winSK0"></small></div>
+            <div>Smallest gap<pre id="winTrials1"></pre><strong id="winProof1"></strong><small id="winSK1"></small></div>
+          </div>
+          <p id="winNote" aria-live="polite"></p>
+          <details>
+            <summary>Why try the next square?</summary>
+            <p>For 169 the first gap check leaves 338 − 18² = 14. Trying 17 gives 338 − 17² = 49. The sum is 17 and the gap is 7, so the numbers are (17 − 7)/2 = 5 and (17 + 7)/2 = 12.</p>
+            <p>The browser computes the short checks with integers. Both complete searches run in pure SK, including reading the answers. A short check can leave a question open even when a solution exists.</p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/square_windows.md">How often does one square suffice? ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>

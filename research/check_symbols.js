@@ -369,6 +369,22 @@ assert.deepEqual(Array.from(rewinds, r => r.forward.steps), [643, 787, 2907, 185
 assert.equal(rewinds[0].previous, 116847025n);
 assert(rewinds.every(r => r.previous >= BigInt(r.n)));
 console.log("4 pure SK rewinds and forward replays");
+for (const {n, xy, gap, depth} of SK_NUMBERS.windows) {
+  for (const [i, [pair, steps]] of [xy, gap].entries()) {
+    const run = Symbolic.squares(SK_NUMBERS, i, n);
+    assert.equal(String(run.pair), String(pair));
+    assert.equal(run.steps, steps);
+  }
+  for (const width of [1, 2, 3]) {
+    const rows = Symbolic.squareWindow(n, width);
+    assert.equal(rows.every(r => r.pair), width >= depth);
+    rows.forEach(({pair, trials}, i) => {
+      assert(trials.length <= width);
+      if (pair) assert.equal(String(pair), String([xy, gap][i][0]));
+    });
+  }
+}
+console.log("10 SK solutions and 15 square windows");
 
 let decisions = 0;
 assert.equal(Object.keys(SK_NUMBERS.tests).length, 16);

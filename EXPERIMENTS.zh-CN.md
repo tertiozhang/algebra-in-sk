@@ -52,6 +52,8 @@
 
 [反向选择起点](research/square_rewind.py)检验余数倒推、步数剪枝与 86,832 道题前后的目标数，双规约器重放四次 SK 倒推与正算。见[中文推导](研究日志.md#L3762)和[英文证明及计数脚本](research/square_rewind.md)。
 
+[短证明的覆盖率](research/square_windows.py)用同一个逆变换枚举十亿以内能通过两侧单层检查的目标，与百万以内独立整点扫描对照。对 5 道题重放两种完整的 SK 搜索。见[中文推导](研究日志.md#L3836)和[英文证明](research/square_windows.md)。
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。
@@ -322,6 +324,7 @@ python3 -B research/square_orders.py
 python3 -B research/square_moduli.py
 python3 -B research/square_stars.py
 python3 -B research/square_rewind.py
+python3 -B research/square_windows.py
 python3 -B research/atlas.py
 python3 -B research/semigroups.py
 python3 -B research/check_synthesis.py

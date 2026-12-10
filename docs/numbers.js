@@ -851,6 +851,28 @@
   rewindCase.onchange = showRewind;
   showRewind();
   el("rewindTerm").textContent = "Rewind = " + SK_NUMBERS.rewind.term;
+
+  const winTarget = el("winTarget"), winWidth = el("winWidth"), winCache = new Map();
+  SK_NUMBERS.windows.forEach(({n}) => winTarget.add(new Option(n, n)));
+  function showWindow() {
+    const n = +winTarget.value, width = +winWidth.value;
+    if (!winCache.has(n))
+      winCache.set(n, [0, 1].map(i => Symbolic.squares(SK_NUMBERS, i, n)));
+    const runs = winCache.get(n), tests = Symbolic.squareWindow(n, width);
+    tests.forEach(({trials, pair}, i) => {
+      if (pair && String(pair) !== String(runs[i].pair)) throw Error("Square check disagrees");
+      el("winTrials" + i).textContent = trials.map(({t, y, rest, x, exact}) =>
+        t + " − " + y + "² = " + rest + (exact ? " = " + x + "²" : " · no match")).join("\n");
+      el("winProof" + i).textContent = pair ? "Certified " + starCell(pair) : "Still open";
+      el("winSK" + i).textContent = "SK found " + starCell(runs[i].pair) + " in " +
+        runs[i].steps.toLocaleString("en-US") + " steps.";
+    });
+    el("winNote").textContent = tests.every(t => t.pair) ?
+      "Both short checks now agree with the complete searches. The first match wins because each scan starts at the largest possible square." :
+      "A short check ran out of room. The SK answers are still valid. Increase the number of squares to see the missing proof.";
+  }
+  winTarget.onchange = winWidth.onchange = showWindow;
+  showWindow();
   showStar();
 
   const labels = {

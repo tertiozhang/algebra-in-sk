@@ -140,6 +140,11 @@
 #starPath,#rewindEquation{font:1.35rem/1.5 var(--math);text-align:center;color:#373078;background:var(--tint);padding:12px 8px;border-radius:10px}
 #starCase{max-width:100%;font-size:.93rem}
 #starExpanded .skline{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8}
+.squareWindows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:12px}
+.squareWindows>div{padding:14px 16px;border-radius:12px;background:var(--tint)}
+.squareWindows pre{font:.9rem/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.squareWindows strong{display:block;color:#373078}
+.squareWindows small{color:var(--sub)}
 @media(max-width:700px){.orderLayout{grid-template-columns:minmax(0,1fr);gap:6px}#ordGrid{gap:2px}#ordGrid span{font-size:.73rem}}
 @media(min-width:620px){#qBits{grid-template-columns:repeat(12,minmax(0,1fr))}}
 @media(max-width:350px){#layerTable th,#layerTable td{padding-inline:0;min-width:1.4em}}

@@ -1155,4 +1155,37 @@ Both earlier pairs happen to be (0,1). Their sums of squares agree, so we can st
 
 [Try other cells](https://tertiozhang.github.io/algebra-in-sk/#numbers/rewind) · [Why compatible cells always work](../../research/square_rewind.md) · [Replay](../../research/square_rewind.py)
 
+## What if the first check tells us too little?
+
+Use the earlier `Search` with two ways of reading a pair. Here `A` adds and `F` squares both numbers and adds the results.
+
+```text
+A   := B S (B B)
+F   := [xy] A (B x x) (B y y)
+XY  := [uvh] h u v
+Gap := [uvh] h v (A u v)
+
+Search XY  169 ⇓ (0, 13)
+Search Gap 169 ⇓ (5, 12)
+```
+
+The first pair starts with 0, as small as possible. The second has a gap of 7. Could another pair be closer?
+
+Call the numbers p and q, their sum s and their gap d. We saw that the square of the sum plus the square of the gap is twice the original sum of squares. To make the gap as small as possible, make the sum as large as possible.
+
+```text
+F 0 13 ⇓ 169
+F 5 12 ⇓ 169
+F 17 7 ⇓ 338
+
+338 − 18² = 14
+338 − 17² = 49 = 7²
+```
+
+Since 19² exceeds 338, the largest candidate is 18. Taking 18 leaves 14, between 3² and 4². That rules out **only a sum of 18**. Try the next square. A sum of 17 works. Set aside the gap of 7 and split the remaining 10 evenly. Each share is 5. Put the 7 back on one side to get 5 and 12. This also proves that no smaller gap is possible.
+
+The first square alone left the question open. The two pure SK searches found the correct pairs in 27,917 and 224,951 steps, including readout. You can check the short proof separately by hand.
+
+[Change one try to two](https://tertiozhang.github.io/algebra-in-sk/#numbers/windows) · [How often does the first square suffice?](../../research/square_windows.md) · [Replay](../../research/square_windows.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

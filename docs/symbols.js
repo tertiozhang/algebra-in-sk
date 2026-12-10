@@ -334,6 +334,19 @@ const Symbolic = (() => {
     return readSolution(apply(parse(search), parse(decoders[index]), numbers(data).numeral(n), observer, "m"));
   }
 
+  function squareWindow(n, width) {
+    return [n, 2*n].map((t, i) => {
+      const trials = [];
+      for (let y = Math.floor(Math.sqrt(t)); y >= 0 && trials.length < width; y--) {
+        const rest = t-y*y, x = Math.floor(Math.sqrt(rest));
+        const exact = x*x === rest && x <= y;
+        trials.push({t, y, rest, x, exact});
+        if (exact) return {trials, pair:i ? [(y-x)/2, (y+x)/2] : [x, y]};
+      }
+      return {trials, pair:null};
+    });
+  }
+
   function descent(data, index, n, depth, split = false) {
     const {decoders, observer} = data.squares;
     const terms = data.descent, {numeral} = numbers(data);
@@ -530,5 +543,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();
