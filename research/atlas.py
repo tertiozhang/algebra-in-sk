@@ -49,6 +49,7 @@ from number_weights import build as number_weights
 from number_nested import build as number_nested
 from number_prefixes import build as number_prefixes
 from diophantine_squares import build as squares
+from square_descent import build as descent
 from first_mark import build as first_mark
 from stream_equality import build as streams
 from stream_integers import build as integers
@@ -249,6 +250,7 @@ if __name__ == "__main__":
     numbers["nested"] = number_nested()
     numbers["prefixes"] = number_prefixes()
     numbers["squares"] = squares()
+    numbers["descent"] = descent()
     js += "const SK_NUMBERS = " + json.dumps(numbers, indent=2) + ";\n"
     if args.write:
         OUT.write_text(js, encoding="utf-8")

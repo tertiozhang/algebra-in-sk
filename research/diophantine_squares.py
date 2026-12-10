@@ -66,9 +66,12 @@ def count(t, mark, end):
 
 
 def solve(n, decoder, limit=250000):
+    return observe(app(SEARCH, decoder, numeral(n), READ, "m"), limit)
+
+
+def observe(t, limit=250000):
     # Only spectator tokens p, f, g, a, b, m are free in this observation.
     # Neither reducer receives a list of candidates or a proposed answer.
-    t = app(SEARCH, decoder, numeral(n), READ, "m")
     other = upper(t)
     for steps in range(limit+1):
         u = next(next_sk(t), None)

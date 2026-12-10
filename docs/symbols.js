@@ -326,7 +326,17 @@ const Symbolic = (() => {
 
   function squares(data, index, n) {
     const {search, decoders, observer} = data.squares;
-    let t = apply(parse(search), parse(decoders[index]), numbers(data).numeral(n), observer, "m");
+    return readSolution(apply(parse(search), parse(decoders[index]), numbers(data).numeral(n), observer, "m"));
+  }
+
+  function descent(data, index, n, depth, split = false) {
+    const {decoders, observer} = data.squares;
+    const terms = data.descent, {numeral} = numbers(data);
+    return readSolution(apply(numeral(depth), parse(split ? terms.split : terms.fused), parse(terms.base),
+      parse(decoders[index]), parse(decoders[1-index]), numeral(n), observer, "m"));
+  }
+
+  function readSolution(t) {
     function read(value, f, end) {
       let k = 0;
       while (Array.isArray(value) && value[0] === f) {
@@ -371,5 +381,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, descent, logic, calculate, write, showSteps};
 })();

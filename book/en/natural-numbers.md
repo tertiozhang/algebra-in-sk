@@ -843,4 +843,48 @@ Try 7. The only squares small enough are 0, 1 and 4. No two of them add up to 7,
 
 [How a single comparison rules out a whole row or column](../../research/diophantine_squares.md) · [Run the experiment](../../research/diophantine_squares.py)
 
+## Can a smaller equation take more work?
+
+We want two squares adding to 50, with the first number as small as possible. Can we use the answers for 25?
+
+Recall that P takes one step back and A adds. The expression `x P y` takes x steps back from y. Here x never exceeds y, so the result is their difference. Hit packages two numbers and Miss signals that there is no solution.
+
+```text
+Lift := [xy] Hit (x P y) (A x y)
+Lift 3 4 ⇓ (1, 7)
+Lift 0 5 ⇓ (5, 5)
+```
+
+Why take the difference and the sum? Expand (4−3)² and (4+3)². The first contains two copies of −4×3 and the second two copies of +4×3. They cancel, leaving two copies each of 4² and 3². This doubles the sum of squares for any pair.
+
+There is a catch. Among the answers for 25, (0,5) has the smallest first entry and (3,4) has the smallest gap. On the way back to 50, **the old gap becomes the new first entry**. To get the smallest first entry at 50, ask for the closest pair at 25.
+
+How can SK halve 50? Imagine grouping 50 beans into pairs. Use e when no bean is left over and o when one is left over. The number that follows counts completed pairs.
+
+```text
+Seed := [eo] e 0
+Step := [teo] t o (B e N)
+0 Step Seed e o ⇓ e 0
+1 Step Seed e o ⇓ o 0
+2 Step Seed e o ⇓ e 1
+3 Step Seed e o ⇓ o 1
+4 Step Seed e o ⇓ e 2
+```
+
+Let e and o themselves be instructions for what to do next. With no leftover bean, e passes the count to the next search, swaps the goals and uses Lift to restore the answer. With one left over, o ignores the count and passes on the original problem. Below, j is the program that takes the problem and a and b are the two ways to read the coordinates.
+
+```text
+Base := ([jab] j a) Search
+H    := [jabn] n Step Seed ([q] j b a q Lift Miss) (K (j a b n))
+
+1 H Base XY Gap 50 ⇓ (1, 7)
+1 H Base Gap XY 50 ⇓ (5, 5)
+```
+
+H takes a solver and returns another solver. The number at the front tells us how often to apply H. **Here a number counts transformations of a program.**
+
+[Try 50, then 64 with Closest pair](https://tertiozhang.github.io/algebra-in-sk/#numbers/descent). Finding (1,7) for 50 originally takes 14,706 steps. Checking parity and counting again to get half takes 15,559. Passing on the count already in hand takes only 8,947. For 64, compare three layers with six. Which finishes first?
+
+[How to derive the transformation and prove coverage](../../research/square_descent.md) · [Check with two reducers](../../research/square_descent.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

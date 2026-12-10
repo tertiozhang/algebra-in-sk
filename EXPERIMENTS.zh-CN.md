@@ -36,6 +36,8 @@
 
 [两个平方的和](research/diophantine_squares.py)固定一个纯 SK 搜索项，换入三种坐标解码项。对 0 至 65 的 198 次搜索核对首解、无解和规约步数。候选由 SK 自己选择，Python 穷举仅供核对。见[中文推导](研究日志.md#L3235)、[英文证明](research/diophantine_squares.md)和[交互演示](https://tertiozhang.github.io/algebra-in-sk/#numbers/squares)。
 
+[减半并交换搜索目标](research/square_descent.py)从整数线性变换的约束推导还原方法，核对 1,025 组完整解表的逆序关系，再用两个规约器比较 432 次纯 SK 搜索。见[中文推导](研究日志.md#L3289)、[英文证明](research/square_descent.md)和[交互演示](https://tertiozhang.github.io/algebra-in-sk/#numbers/descent)。
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。
@@ -298,6 +300,7 @@ python3 -B research/number_towers.py
 python3 -B research/number_prefixes.py
 python3 -B research/number_prefix_blocks.py
 python3 -B research/diophantine_squares.py
+python3 -B research/square_descent.py
 python3 -B research/atlas.py
 python3 -B research/semigroups.py
 python3 -B research/check_synthesis.py

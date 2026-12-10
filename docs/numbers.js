@@ -529,6 +529,52 @@
   squareTarget.onchange = solveSquares;
   solveSquares();
 
+  const descent = SK_NUMBERS.descent, target = el("descentTarget"), goal = el("descentGoal");
+  for (const n of descent.inputs) target.add(new Option(n, n));
+  target.value = 50;
+  el("descentTerms").textContent = ["k Fused Base a b n Read m", "a, b = Direct and Gap A in the chosen order",
+    "Lift := " + descent.lift, "Fused := " + descent.fused, "Split := " + descent.split, "Base := " + descent.base].join("\n\n");
+  function showDescent() {
+    const n = +target.value, i = goal.selectedIndex;
+    const original = Symbolic.squares(SK_NUMBERS, i, n);
+    const runs = [original, Symbolic.descent(SK_NUMBERS, i, n, 1, true),
+      ...descent.depths.map(k => Symbolic.descent(SK_NUMBERS, i, n, k))];
+    const names = ["Original", "Split × 1", ...descent.depths.map(k => "Fused × " + k)];
+    const best = Math.min(...runs.map(r => r.steps)), worst = Math.max(...runs.map(r => r.steps));
+    const table = el("descentRuns").tBodies[0];
+    table.replaceChildren();
+    runs.forEach(({pair, steps}, j) => {
+      if (String(pair) !== String(original.pair)) throw Error("Unexpected first pair");
+      const row = table.insertRow(), th = document.createElement("th");
+      th.scope = "row";
+      th.textContent = names[j];
+      row.append(th);
+      const cell = row.insertCell();
+      cell.style.setProperty("--length", (100 * steps / worst) + "%");
+      cell.textContent = steps.toLocaleString("en-US");
+      cell.classList.toggle("fewest", steps === best);
+    });
+    const pair = original.pair, show = pair => pair ? "(" + pair.join(", ") + ")" : "no solution";
+    if (n % 2) {
+      el("descentPath").textContent = n + " → " + show(pair);
+      el("descentWhy").textContent = "The target is odd. Each extra layer repeats the parity check and passes the same problem on.";
+    } else {
+      const small = Symbolic.squares(SK_NUMBERS, 1-i, n/2).pair;
+      el("descentPath").textContent = n + " → " + n/2 + " → " + show(small) + " → " + show(pair);
+      el("descentWhy").textContent = small ?
+        "For " + n/2 + ", find the " + (i ? "smallest x" : "closest pair") +
+        ". Restore the answer with " + small[1] + " − " + small[0] + " = " + pair[0] +
+        " and " + small[1] + " + " + small[0] + " = " + pair[1] + "." :
+        "A solution of the original equation would give one for the smaller target.";
+    }
+    const winner = names[runs.findIndex(r => r.steps === best)];
+    el("descentBest").textContent = winner + " uses the fewest steps here. " +
+      (best === original.steps ? "Extra layers add work." :
+      "It saves " + (original.steps-best).toLocaleString("en-US") + " steps over the original search.");
+  }
+  target.onchange = goal.onchange = showDescent;
+  showDescent();
+
   const labels = {
     "1110":"NAND", "0001":"AND", "0111":"OR", "0110":"Exclusive OR",
     "1001":"Equivalence", "1000":"NOR", "1101":"m implies n", "1011":"n implies m",

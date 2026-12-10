@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=squares1">
-  <script defer src="actions.js?v=squares1"></script>
-  <script defer src="symbols.js?v=squares1"></script>
-  <script defer src="numbers.js?v=squares1"></script>
-  <script defer src="atlas.js?v=squares1"></script>
+  <link rel="stylesheet" href="lesson.css?v=descent1">
+  <script defer src="actions.js?v=descent1"></script>
+  <script defer src="symbols.js?v=descent1"></script>
+  <script defer src="numbers.js?v=descent1"></script>
+  <script defer src="atlas.js?v=descent1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -369,6 +369,33 @@
             <div class="skline" id="squareTerms"></div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/diophantine_squares.md">Why this search can certify no solution ↗</a>
+        </section>
+        <section class="logicLab" id="descent" aria-label="Halving the target">
+          <h2>Can a smaller equation take more work?</h2>
+          <p>Keep the same first answer. For an even target, halve it and swap the goal. Try 50, then try 64 with the closest pair.</p>
+          <div class="logicInputs">
+            <label>x² + y² = <select id="descentTarget"></select></label>
+            <label>Find <select id="descentGoal"><option>Smallest x</option><option>Closest pair</option></select></label>
+          </div>
+          <div id="descentPath" aria-live="polite"></div>
+          <p id="descentWhy"></p>
+          <table id="descentRuns" aria-label="Reduction costs for the same answer">
+            <thead><tr><th scope="col">Search</th><th scope="col">SK steps</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p id="descentBest"></p>
+          <details>
+            <summary>Why swap the goal?</summary>
+            <p>If x² + y² is even, x and y have the same parity. The two numbers (y − x)/2 and (y + x)/2 solve the smaller equation. To go back, take their difference and sum.</p>
+            <p>At a fixed sum of squares, increasing the smaller number decreases the gap. Restoring the original target turns that gap into the new first number. So the two ends of the list trade places.</p>
+          </details>
+          <details>
+            <summary>What do the SK programs do?</summary>
+            <p>Split checks parity and computes the half again when needed. Fused passes the count of completed pairs straight to the next search. Each layer wraps the entire solver. On an odd target that layer passes the original problem through.</p>
+            <p>All rows run in your browser and include reading the answer. The example above the table illustrates one layer. The terms below use the two decoders from the previous example.</p>
+            <div class="skline" id="descentTerms"></div>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/square_descent.md">Derive the change of variables and check the costs ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>

@@ -238,6 +238,20 @@ for (const n of SK_NUMBERS.squares.inputs) {
 }
 console.log("24 SK searches for sums of two squares");
 
+let transports = 0;
+for (const n of SK_NUMBERS.descent.inputs) {
+  for (const [i, row] of SK_NUMBERS.descent.samples[n].entries()) {
+    const runs = [Symbolic.squares(SK_NUMBERS, i, n), Symbolic.descent(SK_NUMBERS, i, n, 1, true),
+      ...SK_NUMBERS.descent.depths.map(k => Symbolic.descent(SK_NUMBERS, i, n, k))];
+    runs.forEach(({pair, steps}, j) => {
+      assert.equal(JSON.stringify(pair), JSON.stringify(row.pair));
+      assert.equal(steps, row.steps[j]);
+      transports++;
+    });
+  }
+}
+console.log(transports, "searches with the same first solution for each target and objective");
+
 let decisions = 0;
 assert.equal(Object.keys(SK_NUMBERS.tests).length, 16);
 for (const bits of Object.keys(SK_NUMBERS.tests)) {
