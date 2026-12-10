@@ -29,11 +29,25 @@ const {limit, cases} = SK_NUMBERS;
 for (const [key, [value, length]] of Object.entries(cases)) {
   const [mode, m, n] = key.split("-");
   const run = Symbolic.arithmetic(SK_NUMBERS, mode, +m, +n);
-  const expected = {read: +m, next: +m + 1, add: +m + +n, multiply: +m * +n}[mode];
+  const expected = {read: +m, next: +m + 1, add: +m + +n, multiply: +m * +n,
+                    zero: +(+m === 0), pred: Math.max(+m - 1, 0)}[mode];
   assert.equal(value, expected, key);
   assert.equal(run.rules.length, length, key);
   assert.equal(run.path.at(-1).split("f").length - 1, expected, key);
   examples++;
 }
-assert.equal(examples, 2 * (limit + 1) * (limit + 2));
+assert.equal(examples, 2 * (limit + 1) * (limit + 3));
 console.log(examples, "natural number examples");
+
+let decisions = 0;
+assert.equal(Object.keys(SK_NUMBERS.tests).length, 16);
+for (const bits of Object.keys(SK_NUMBERS.tests)) {
+  for (let m = 0; m <= limit; m++) {
+    for (let n = 0; n <= limit; n++) {
+      const run = Symbolic.logic(SK_NUMBERS, bits, m, n);
+      assert.equal(run.answer, +bits[(m ? 2 : 0) + (n ? 1 : 0)]);
+      decisions++;
+    }
+  }
+}
+console.log(decisions, "two-input tests");

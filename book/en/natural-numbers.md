@@ -86,4 +86,66 @@ The derivation leaves `m` and `n` unspecified. Zero gives no applications of `f`
 
 [Try setting the second number to zero](https://tertiozhang.github.io/algebra-in-sk/#numbers). How many applications of `f` survive addition? What about multiplication? The calculator offers inputs from 0 to 5 to keep the examples small. Open “Expand into S and K” to check each step.
 
+## What happens when you give zero to a number?
+
+Let a number act on another number. Give `0` to `n`, then read the result with `f` and `x` as usual.
+
+```text
+Z := S I (K 0)
+Z n →* n 0
+
+Z 0 f x →* 0 0 f x →* f x
+Z 1 f x →* 1 0 f x →* x
+Z 2 f x →* 2 0 f x →* 0 (0 f) x →* x
+```
+
+Zero repetitions leave `f` alone. The first repetition turns `0 f` into `I`, and every later `0 I` still gives `I`. So **`n 0` reads as 1 exactly when n is zero, and as 0 otherwise**. This is a zero test.
+
+Put another number `m` in front to make `m (n 0)`. When will the result be zero?
+
+| | n is zero | n is positive |
+| --- | --- | --- |
+| m is zero | 1 | 1 |
+| m is positive | 1 | 0 |
+
+Only two positive inputs give zero. Read positive as true and zero as false. This operation is called **NAND**. Try other rules under “What can numbers alone decide?” in the [calculator](https://tertiozhang.github.io/algebra-in-sk/#numbers). Each of the four cells can contain 0 or 1, so there are 16 tables. The search found an expression for each using just `m`, `n`, `0` and parentheses.
+
+## Why remember anything to step back?
+
+When we give a number `v` to a number `u`, the expression `u v` uses `v` to transform the action `f` repeatedly. Each transformation multiplies the count by v. Start at one and multiply by v a total of u times. This is written `v^u`. Zero transformations leave one action, so `0 0` also reads as one.
+
+Thus `u v` is zero exactly when u is positive and v is zero. We can work from the inside out and decide whether the whole expression is zero just by knowing which inputs are zero. Changing 1 to 2 never changes this answer. Yet stepping back takes 1 to 0 and 2 to 1. **Applying numbers to numbers alone cannot do that.** Adding sums and products preserves the same restriction.
+
+Build two states in SK. Imagine a free ticket for your first ride. The first ride uses up the ticket. Each later ride adds one to the fare. We agree that stepping back from zero leaves zero.
+
+```text
+T := S (K (S I)) K
+D := K 0
+H := S (K T) (T N)
+P := S (S (S I (K H)) (K D)) (K I)
+
+D g   →* 0
+T a g →* g a
+T 0   →* Z
+H p g →* g (p N)
+P n   →* n H D I
+```
+
+Ask the same two states two questions. The entries are the numbers we read.
+
+| State | Give it I to read the count | Give it N to try adding one |
+| --- | --- | --- |
+| D, ticket available | 0 | 0 |
+| Z, ticket used | 0 | 1 |
+
+Apply `H` to a state `p` and the next reader receives `p N`. On the first ride, `D` ignores `N` and we reach a state that behaves like `T 0`. That term reduces to our zero test `Z`. Each later ride takes `T a` to a state behaving like `T (N a)`. Repeat n times, then read with `I` to obtain the **predecessor**. Here we use short names for states that act alike.
+
+```text
+Uses of H    0      1      2      3      4
+State        D      Z      T 1    T 2    T 3
+Read with I  0      0      1      2      3
+```
+
+Choose “Predecessor” in the calculator and change 1 to 2. Then choose “Zero test” to see the same `Z` in its other role. The [research notebook](../../研究日志.md#L2126) gives the search bounds and the proof of minimality.
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

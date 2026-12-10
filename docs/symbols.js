@@ -72,21 +72,32 @@ const Symbolic = (() => {
   }
 
   function numbers(data) {
-    const {I, B, N, A} = Object.fromEntries(Object.entries(data.terms).map(([k, t]) => [k, parse(t)]));
+    const terms = Object.fromEntries(Object.entries(data.terms).map(([k, t]) => [k, parse(t)]));
+    const {I, N} = terms;
     const numeral = k => k === 0 ? ["K", I] : k === 1 ? I : [N, numeral(k - 1)];
-    return {I, B, N, A, numeral};
+    return {...terms, numeral};
   }
 
   function arithmetic(data, mode, m, n) {
-    const {B, N, A, numeral} = numbers(data);
+    const {B, N, A, Z, P, numeral} = numbers(data);
     const binary = mode === "add" || mode === "multiply";
     const key = [mode, m, ...(binary ? [n] : [])].join("-");
     const [answer, steps] = data.cases[key];
     const term = binary ? [[mode === "add" ? A : B, numeral(m)], numeral(n)] :
-      mode === "read" ? numeral(m) : [N, numeral(m)];
+      mode === "read" ? numeral(m) : [{next:N, zero:Z, pred:P}[mode], numeral(m)];
     let goal = "x";
     for (let i = 0; i < answer; i++) goal = ["f", goal];
     return {answer, ...trace([[term, "f"], "x"], goal, steps)};
+  }
+
+  function logic(data, bits, m, n) {
+    const {numeral} = numbers(data);
+    const row = data.tests[bits];
+    const values = {m:numeral(m), n:numeral(n), 0:numeral(0)};
+    const fill = t => Array.isArray(t) ? t.map(fill) : values[t];
+    const answer = +bits[2 * (m > 0) + (n > 0)];
+    const steps = row.steps[m * (data.limit + 1) + n];
+    return {answer, ...trace([[fill(row.tree), "f"], "x"], answer ? ["f", "x"] : "x", steps)};
   }
 
   function showSteps(box, run) {
@@ -111,5 +122,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, calculate, write, showSteps};
+  return {numbers, arithmetic, logic, calculate, write, showSteps};
 })();

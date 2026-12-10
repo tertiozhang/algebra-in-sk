@@ -8,7 +8,7 @@
 
 ## 从零开始读
 
-**[从自然数开始](book/zh/natural-numbers.md)** · [打开交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers)　从 `0`、`1`、`2` 的 SK 定义出发，试算后继、加法和乘法，逐步展开每一次规约。
+**[从自然数开始](book/zh/natural-numbers.md)** · [打开交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers)　从 `0`、`1`、`2` 的 SK 定义出发，试算后继、加法和乘法，逐步展开每一次规约。再看[判零和前驱](book/zh/natural-numbers.md#把零交给一个数会得到什么)，怎样只用数写出全部 16 种二元真假运算，为什么从 1 退回 0 却要多记一件事。
 
 **[《从 S 和 K 开始的数学》第一册](book/zh/README.md)** · [English edition](book/en/README.md)
 
@@ -159,7 +159,7 @@ python3 -B verify.py
 
 第一条命令会找到 K 和 S K，并打印规约过程。第二条同时寻找一种打包方式和两个解包算子。[求解器](research/synthesize.py)默认搜索至多三个叶子的函数体，每侧至多规约 64 步。找到公共规约结果可以作为证明，预算耗尽时结论仍然是未知。
 
-`verify.py` 依次运行 56 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 依次运行 57 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

@@ -7,10 +7,10 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=numbers1">
-  <script defer src="actions.js?v=numbers1"></script>
-  <script defer src="symbols.js?v=numbers1"></script>
-  <script defer src="numbers.js?v=numbers1"></script>
+  <link rel="stylesheet" href="lesson.css?v=steps1">
+  <script defer src="actions.js?v=steps1"></script>
+  <script defer src="symbols.js?v=steps1"></script>
+  <script defer src="numbers.js?v=steps1"></script>
   <script defer src="atlas.js?v=numbers1"></script>
 </head>
 <body>
@@ -48,6 +48,7 @@
           <div id="numberModes" role="group" aria-label="Operation">
             <button data-mode="read">Read</button><button data-mode="next">Successor</button>
             <button data-mode="add">Add</button><button data-mode="multiply">Multiply</button>
+            <button data-mode="zero">Zero test</button><button data-mode="pred">Predecessor</button>
           </div>
           <div class="stage">
             <div class="calculation">
@@ -59,13 +60,38 @@
             <div id="working" aria-live="polite"></div>
           </div>
           <p id="countMeaning"></p>
+          <div id="stateStrip" hidden></div>
+          <details id="predDefs" hidden>
+            <summary>How to skip the first step</summary>
+            <div class="skline">T := S (K (S I)) K<br>D := K 0<br>H := S (K T) (T N)<br>P := S (S (S I (K H)) (K D)) (K I)</div>
+            <p>D ignores its input and returns zero. T a gives a to its input. At each step H asks the current state to use N, then wraps the answer with T.</p>
+            <div class="skline">D g →* 0<br>T a g →* g a<br>H p g →* g (p N)</div>
+            <p>T 0 reduces to Z, the zero test. D and Z both give zero to the reader I. Give them N instead. D ignores it, while Z returns N 0, which reads as one. This difference lets us skip exactly one step.</p>
+          </details>
           <details id="numberSteps" class="steps"></details>
         </section>
         <details class="sameNumber"><summary>Why do I and N 0 both represent 1?</summary>
           <div class="skline">I f x →* f x<br>N 0 f x →* f (0 f x) →* f x</div>
           <p>Keep <i>f</i> and <i>x</i> as distinct placeholders. We read two expressions as the same number when both reduce to the same number of applications of <i>f</i> around <i>x</i>. The expressions themselves can look different.</p>
         </details>
-        <footer><span>Algebra in SK</span><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/book/en/natural-numbers.md">English lesson</a><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/book/zh/natural-numbers.md" lang="zh">中文教材</a><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/natural_numbers.py">Verification</a></footer>
+        <section class="logicLab" aria-label="Logic with numbers">
+          <h2>What can numbers alone decide?</h2>
+          <p class="guide">Read zero as false and any positive number as true. With just <i>m</i>, <i>n</i>, zero and parentheses, all 16 two-input tests can return exactly 0 or 1.</p>
+          <div class="logicInputs">
+            <label>Test <select id="logicTest"></select></label>
+            <label>m <select id="logicM"></select></label>
+            <label>n <select id="logicN"></select></label>
+          </div>
+          <div id="logicFormula" aria-live="polite"></div>
+          <p id="logicMeaning"></p>
+          <div id="truthGrid"></div>
+          <details id="logicSteps" class="steps"></details>
+          <details><summary>Why can’t these expressions take one step back?</summary>
+            <p>Giving a number u the number v produces v raised to the power u. The result is zero exactly when v is zero and u is positive. This also gives 1 for zero applied to zero.</p>
+            <p>At every pair of parentheses, knowing which inputs are zero tells us whether the result is zero. Changing 1 to 2 can never change that answer. But the predecessor of 1 is zero and the predecessor of 2 is one. The predecessor above uses extra states to tell the two cases apart.</p>
+          </details>
+        </section>
+        <footer><span>Algebra in SK</span><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/book/en/natural-numbers.md">English lesson</a><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/book/zh/natural-numbers.md" lang="zh">中文教材</a><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/number_steps.py">Verification</a></footer>
       </section>
       <div id="operatorPage" hidden>
       <section class="intro">
