@@ -665,4 +665,49 @@ Y 2 2 f x →* f²⁵⁶ x    15 × 1 +  5 × 17 + 11 × 85 + 2,808 = 3,843
 
 [Try the four calculations](https://tertiozhang.github.io/algebra-in-sk/#numbers/nested) · [Why exactly two twos?](../../研究日志.md#L2906)
 
+## How many checks are enough?
+
+```text
+I := S K K      B := S (K S) K      N := S B
+A := B S (B B)  2 := N I            3 := N 2
+
+P := N (A (I I) I)
+Q := B I (B 3 I)
+```
+
+Here is a fresh pair. `I I` reduces to `I`, so P adds one and one and then adds one more. Q multiplies one by three and then by one. Each expression expands to 27 copies of S and K in total.
+
+```text
+P f x →* f (f (f x))       5 + 17 + 2 = 24
+Q f x →* f (f (f x))      17 +  7 + 4 = 28
+```
+
+P saves 12 steps on the first action, spends 10 extra on the second and saves 2 on the third. Could P lose if we repeated the second cost often enough?
+
+Try cubing two. The three costs occur 1, 2 and 4 times. The doublings themselves cost the same 49 steps either way.
+
+```text
+P 2 f x →* f⁸ x       5 × 1 + 17 × 2 + 2 × 4 + 49 = 96
+Q 2 f x →* f⁸ x      17 × 1 +  7 × 2 + 4 × 4 + 49 = 96
+```
+
+Try two more bases. The last column subtracts the cost of P from the cost of Q.
+
+| Calculation | P | Q | Steps saved by P |
+|---|---:|---:|---:|
+| Read three | 24 | 28 | 4 |
+| Cube two | 96 | 96 | 0 |
+| Cube three | 230 | 230 | 0 |
+| Cube four | 462 | 466 | 4 |
+
+**For P and Q these four checks suffice.** Look at the last two costs. Each time we pay the second, P spends 10 extra steps. If we pay the third at least five times as often, P saves at least 2 × 5 = 10 steps in return. We still have the 12 steps saved on the first action.
+
+For a base of five or more, the third cost occurs at least five times as often as the second. What about two layers of powers? Try two twos. [The table above](#what-if-the-exponent-is-another-power) gives 1, 17 and 85 copies. Exactly five times as many! P saves `12 − 10 × 17 + 2 × 85 = 12` steps. The full calculations take 3,272 and 3,284 steps.
+
+This works for larger bases and taller stacks of powers too. With two or more layers, each with base at least two, the last cost occurs at least five times as often as the second. A base of one reduces the comparison to a shorter stack. Even if we mix in successors, sums and products, we can split the copy counts into rows for powers and add those rows column by column. P never loses on any row, so it cannot lose on the total.
+
+**The two rows of costs tell us which questions to ask.** Another pair may need different checks. This conclusion covers the positive arithmetic operations used here when we read the entire answer. If we stop at the first action, we need a separate comparison.
+
+[Read the proof and meet a pair that needs more tests](../../research/number_towers.md) · [Check the calculations](../../research/number_towers.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.
