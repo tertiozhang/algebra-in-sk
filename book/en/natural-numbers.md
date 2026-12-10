@@ -1516,4 +1516,76 @@ Pair the ends of the interval from 0 to 27 and work inwards. **Exactly one posit
 
 [Pick a position and see its partner](https://tertiozhang.github.io/algebra-in-sk/#numbers/forward) · [Why the sum stays constant](../../research/forward_steps.md) · [Replay](../../research/forward_steps.py)
 
+## How can two rules give the same count?
+
+Write 4 as a sum of positive integers. A single number is allowed, and changing the order gives the same answer. Each such sum is an **integer partition**.
+
+```text
+4      3 + 1      2 + 2      2 + 1 + 1      1 + 1 + 1 + 1
+```
+
+There are five. We now allow every positive step size from the previous section. When making 4, we will never need a step of 5 or more. Let the target n itself decide how many step sizes to add, then use it again to read entry n.
+
+```text
+More := [gd] Allow d (g (N d))
+Part := [n] At n (n More (K Unit) 1)
+
+Part 4 f x →* f (f (f (f (f x))))
+```
+
+`N` adds one. Each `More` introduces the current size d and passes the next size to g. When no sizes remain, `K Unit` supplies the starting stream. `Part 0` reads as 1 because there is one way to make zero, using no parts.
+
+### Look at the five sums again
+
+Requiring odd parts leaves `3 + 1` and `1 + 1 + 1 + 1`. Requiring distinct parts leaves `3 + 1` and `4`. Each rule leaves two answers. What about 9?
+
+**Pack** merges two equal parts until nothing repeats. **OddParts** splits an even part into equal halves until every part is odd. `Nil` is the empty list and `Cons x t` puts x in front of list t. The symbol ⇒ shows the SK result read out in decreasing order.
+
+```text
+P := Cons 3 (Cons 3 (Cons 2 (Cons 1 Nil)))
+
+Pack P             ⇒ 6 + 2 + 1
+OddParts P         ⇒ 3 + 3 + 1 + 1 + 1
+Pack (OddParts P)  ⇒ 6 + 2 + 1
+OddParts (Pack P)  ⇒ 3 + 3 + 1 + 1 + 1
+```
+
+The first line merges two 3s. The second splits the 2. In the last two lines, doing the other operation first makes no difference to the final partition.
+
+### Why does each partner fit?
+
+Take `3 + 3 + 1 + 1 + 1`. The two 3s combine to make 6. Three 1s give a 2 with a 1 left over. Its partner is `6 + 2 + 1`.
+
+Group 1, 2, 4, 8, … together because splitting them fully gives only 1s. Group 3, 6, 12, … together because they split into 3s. Every positive integer belongs to exactly one such group. Merging equal parts stays inside that group.
+
+Suppose the first group gives an odd number of 1s after splitting. A sum with distinct parts must retain one 1. For an even number, it cannot retain a 1. Divide the remaining parts by two and ask the same, smaller question. Each decision is forced. The same argument works starting from 3 or any other odd number.
+
+Put partitions in the same family if fully splitting them gives the same odd parts with the same multiplicities. Each family therefore has a unique all-odd sum and a unique sum with no repeats. Applying the other operation finds its partner and switching back recovers the original partition. This is called a **bijection**. The 30 partitions of 9 form eight families. We get eight odd partitions and eight distinct partitions.
+
+### Expand the operations
+
+Reuse [the three-way choice C](#a-comparison-can-choose-a-computation) and [division with remainder](#how-many-full-bags). `Fold` works from the end of a list. It starts with l for the empty list, then hands each x and the result so far to f.
+
+```text
+Nil    := [ch] h
+Cons   := [xtch] c x t
+Act    := [gflxt] f x (g g f l t)
+Each   := [gflt] t (Act g f l) l
+Fold   := Each Each
+
+Place  := [gxyu] C x y (Cons x (Cons y u))
+                       (g g (A x x) u)
+                       (Cons y (g g x u))
+Insert := [gxt] t (Place g x) (Cons x Nil)
+Pack   := Fold (Insert Insert) Nil
+
+Halve    := [gxqr] r (K (Cons x)) (B (g g q) (g g q))
+Split    := [gx] DivMod x 2 (Halve g x)
+OddParts := Fold (Split Split) Nil
+```
+
+`Place` compares the incoming x with the current y. On a match it inserts `A x x` into the rest. `Halve` receives the quotient q and remainder r on division by 2. If r is 1, prepend x. For r equal to 0, `B` composes the action of splitting and prepending q with itself. **The result of splitting a single number is an action we can use again.**
+
+[Find partners for the partitions of 9](https://tertiozhang.github.io/algebra-in-sk/#numbers/partitions) · [Why the families have different sizes](../../research/partitions.md) · [Replay](../../research/partitions.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

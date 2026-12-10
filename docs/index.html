@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=forward1">
-  <script defer src="actions.js?v=forward1"></script>
-  <script defer src="symbols.js?v=forward1"></script>
-  <script defer src="numbers.js?v=forward1"></script>
-  <script defer src="atlas.js?v=forward1"></script>
+  <link rel="stylesheet" href="lesson.css?v=partitions1">
+  <script defer src="actions.js?v=partitions1"></script>
+  <script defer src="symbols.js?v=partitions1"></script>
+  <script defer src="numbers.js?v=partitions1"></script>
+  <script defer src="atlas.js?v=partitions1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -726,6 +726,30 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <strong>Allow</strong><div id="forwardTerm" class="skline"></div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/forward_steps.md">Why the counts on opposite sides add up ↗</a>
+        </section>
+        <section class="logicLab" id="partitions" aria-label="Integer partitions">
+          <h2>Can every odd partition find a partner?</h2>
+          <p>A partition adds positive integers to make a total. Order does not matter. Merge equal parts until all are different, or split even parts in half until all are odd.</p>
+          <div class="logicInputs">
+            <label>Total <select id="partTotal"></select></label>
+            <label>Starting partition <select id="partStart"></select></label>
+          </div>
+          <div id="partResult" class="skline" aria-live="polite"></div>
+          <p id="partSummary"></p>
+          <table id="partTable" aria-label="One odd and one distinct partition per family">
+            <thead><tr><th>Odd parts</th><th>Distinct parts</th><th>Family size</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p>Each row groups all starting partitions that split into the same odd parts. The last column counts them. Try a different starting partition in the same row.</p>
+          <details>
+            <summary>Why does the final action decide?</summary>
+            <p>Two equal parts and their sum split into exactly the same odd pieces. Within each family there is only one way to merge all repeats. So splitting first cannot change the result of packing, and packing first cannot change the result of splitting.</p>
+            <p>Part reads the count from a stream built in SK. The menu lists the partitions independently. The browser runs Pack and OddParts on each list, groups their outputs and checks both compositions on the selected input. It sorts only for display and comparison.</p>
+            <strong>Part</strong><div id="partTerm" class="skline"></div>
+            <strong>Pack</strong><div id="packTerm" class="skline"></div>
+            <strong>OddParts</strong><div id="oddTerm" class="skline"></div>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/partitions.md">The bijection and the number of partitions in each family ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>

@@ -334,6 +334,44 @@ const Symbolic = (() => {
     return readSolution(apply(parse(search), parse(decoders[index]), numbers(data).numeral(n), observer, "m"));
   }
 
+  function partitionTools(data) {
+    const {numeral} = numbers(data);
+    const terms = Object.fromEntries(Object.entries(data.partitions).map(([k, s]) => [k, parse(s)]));
+    function observe(t) {
+      for (let i = 0; i <= 500000; i++) {
+        const change = next(t);
+        if (!change) return t;
+        t = change.term;
+      }
+      throw Error("Unknown: partition budget exhausted");
+    }
+    function read(t) {
+      let n = 0;
+      while (Array.isArray(t) && t[0] === "f") {
+        n++;
+        t = t[1];
+      }
+      if (t !== "x") throw Error("Malformed partition numeral");
+      return n;
+    }
+    function total(n) {
+      return read(observe(apply(terms.part, numeral(n), "f", "x")));
+    }
+    function transform(parts, ...actions) {
+      let t = parts.reduceRight((rest, p) => apply(terms.cons, numeral(p), rest), terms.nil);
+      for (const action of actions) t = [terms[action], t];
+      t = observe(apply(terms.fold, apply(terms.read, "pair", "f", "x"), "end", t));
+      const result = [];
+      while (t !== "end") {
+        if (t[0][0] !== "pair") throw Error("Malformed partition");
+        result.push(read(t[0][1]));
+        t = t[1];
+      }
+      return result.sort((a, b) => b-a);
+    }
+    return {total, transform};
+  }
+
   function forward(data, weights, n) {
     const {numeral} = numbers(data);
     const {unit, allow, at} = data.forward;
@@ -698,5 +736,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

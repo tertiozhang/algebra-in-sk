@@ -931,6 +931,55 @@
   }
   bracketN.onchange = bracketLast.onchange = showBrackets;
   showBrackets();
+  const partTools = Symbolic.partitionTools(SK_NUMBERS);
+  const partTotal = el("partTotal"), partStart = el("partStart");
+  const partText = p => p.length ? p.join(" + ") : "∅";
+  for (const key of ["part", "pack", "odd"]) el(key+"Term").textContent = SK_NUMBERS.partitions[key];
+  for (let n = 0; n <= 10; n++) partTotal.add(new Option(n, n));
+  partTotal.value = 9;
+  function showPartitions() {
+    const n = +partTotal.value, total = partTools.total(n);
+    const rows = new Map(), inputs = [], body = el("partTable").tBodies[0];
+    partStart.replaceChildren();
+    body.replaceChildren();
+    function visit(left, bound, parts) {
+      if (!left) {
+        const odd = partText(partTools.transform(parts, "odd"));
+        const packed = partText(partTools.transform(parts, "pack"));
+        if (!rows.has(odd)) rows.set(odd, {odd, packed, count:0});
+        const row = rows.get(odd);
+        if (row.packed !== packed) throw Error("Inconsistent partition family");
+        row.count++;
+        partStart.add(new Option(partText(parts), inputs.length));
+        inputs.push({parts, row});
+      }
+      for (let i = Math.min(left, bound); i > 0; i--) visit(left-i, i, [...parts, i]);
+    }
+    visit(n, n, []);
+    if (inputs.length !== total) throw Error("Wrong partition count");
+    for (const row of rows.values()) {
+      row.tr = body.insertRow();
+      for (const value of [row.odd, row.packed, row.count]) row.tr.insertCell().textContent = value;
+    }
+    function selectPartition() {
+      const {parts, row} = inputs[partStart.selectedIndex];
+      const packed = partText(partTools.transform(parts, "odd", "pack"));
+      const odd = partText(partTools.transform(parts, "pack", "odd"));
+      if (packed !== row.packed || odd !== row.odd) throw Error("Composition failed");
+      for (const r of rows.values()) r.tr.setAttribute("aria-current", r === row);
+      el("partResult").textContent = "Pack(P) = Pack(OddParts(P)) = " + packed +
+        "\nOddParts(P) = OddParts(Pack(P)) = " + odd;
+    }
+    el("partSummary").textContent = n ? "Part(" + n + ") = " + total +
+      ". Odd and distinct partitions pair up in the " + rows.size + (rows.size === 1 ? " row below." : " rows below.") :
+      "Zero has one partition, the empty list ∅. It satisfies both conditions.";
+    if (n === 9) partStart.selectedIndex = inputs.findIndex(r => String(r.parts) === "3,3,2,1");
+    partStart.onchange = selectPartition;
+    selectPartition();
+  }
+  partTotal.onchange = showPartitions;
+  showPartitions();
+
   const forwardPick = el("forwardPick"), forwardGrid = el("forwardGrid");
   const forwardCases = [[[5, 8], 27, 13], [[5, 8], 67, 27], [[3, 4], 5, 1], [[3, 4, 5], 2, 1]];
   el("forwardTerm").textContent = SK_NUMBERS.forward.allow;

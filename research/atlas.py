@@ -64,6 +64,7 @@ from square_ties import build as square_ties
 from prime_readings import build as prime_readings
 from euclid import build as euclid
 from forward_steps import build as forward_steps
+from partitions import build as partition_terms
 from first_mark import build as first_mark
 from stream_equality import build as streams
 from stream_integers import build as integers
@@ -279,6 +280,7 @@ if __name__ == "__main__":
     numbers["primes"] = prime_readings()
     numbers["euclid"] = euclid()
     numbers["forward"] = forward_steps()
+    numbers["partitions"] = partition_terms()
     js += "const SK_NUMBERS = " + json.dumps(numbers, indent=2) + ";\n"
     if args.write:
         OUT.write_text(js, encoding="utf-8")

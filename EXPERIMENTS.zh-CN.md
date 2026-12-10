@@ -68,6 +68,8 @@
 
 [只许前进的计数流](research/forward_steps.py)用两个规约器检查 157 个系数，另核对 156 对互素步长和 374,630 个反射位置。[中文推导](研究日志.md#L4332) · [英文证明](research/forward_steps.md) · [交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers/forward)。
 
+[整数分拆](research/partitions.py)在 SK 中算分拆总数、合并和拆分。核对 0 至 10 的 139 份分拆及 556 次复合。[中文推导](研究日志.md#L4398) · [英文证明](research/partitions.md) · [切换分拆](https://tertiozhang.github.io/algebra-in-sk/#numbers/partitions)。
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。
@@ -346,6 +348,7 @@ python3 -B research/square_ties.py
 python3 -B research/prime_readings.py
 python3 -B research/euclid.py
 python3 -B research/forward_steps.py
+python3 -B research/partitions.py
 python3 -B research/atlas.py
 python3 -B research/semigroups.py
 python3 -B research/check_synthesis.py

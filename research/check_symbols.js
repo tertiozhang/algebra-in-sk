@@ -411,6 +411,43 @@ for (const {n, runs} of SK_NUMBERS.brackets.examples) {
   });
 }
 console.log("12 grouped SK searches and 12 open last searches");
+const pt = Symbolic.partitionTools(SK_NUMBERS);
+let partitionsChecked = 0;
+function doublePartitions(m) {
+  if (!m) return 1;
+  return doublePartitions(m-1) + (m % 2 ? 0 : doublePartitions(m/2));
+}
+for (let n = 0; n <= 10; n++) {
+  const all = [];
+  function enumerate(remaining, max, parts) {
+    if (!remaining) all.push(parts);
+    for (let d = Math.min(remaining, max); d; d--)
+      enumerate(remaining-d, d, [...parts, d]);
+  }
+  enumerate(n, n, []);
+  assert.equal(pt.total(n), all.length);
+  const familySizes = new Map();
+  for (const p of all) {
+    const odd = pt.transform(p, "odd"), packed = pt.transform(p, "pack");
+    assert.ok(odd.every(d => d % 2 === 1));
+    familySizes.set(String(odd), (familySizes.get(String(odd)) || 0) + 1);
+    assert.equal(new Set(packed).size, packed.length);
+    for (const q of [odd, packed]) assert.equal(q.reduce((x, y) => x+y, 0), n);
+    if (p.every(d => d % 2)) assert.equal(String(odd), String(p));
+    if (new Set(p).size === p.length) assert.equal(String(packed), String(p));
+    assert.equal(String(pt.transform(p, "odd", "pack")), String(packed));
+    assert.equal(String(pt.transform(p, "pack", "odd")), String(odd));
+    partitionsChecked++;
+  }
+  for (const [key, count] of familySizes) {
+    const parts = key ? key.split(",") : [];
+    let predicted = 1;
+    for (const d of new Set(parts)) predicted *= doublePartitions(parts.filter(x => x === d).length);
+    assert.equal(count, predicted);
+  }
+  if (n === 9) assert.equal([...familySizes.values()].sort((a, b) => a-b).join(","), "1,1,2,2,4,4,6,10");
+}
+console.log(partitionsChecked, "integer partitions with both compositions");
 let forwardRuns = 0;
 for (const [weights, last] of [[[5, 8], 67], [[3, 4], 5], [[3, 4, 5], 14], [[4, 6], 14]]) {
   const ways = Array(last+1).fill(0);

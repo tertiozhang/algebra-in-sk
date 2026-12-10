@@ -42,6 +42,11 @@
 .logicInputs label{font-weight:520;color:var(--sub)}
 .logicInputs select{font:inherit;color:var(--ink);padding:6px 9px;background:white;border:1px solid #c9cede;border-radius:8px}
 #logicMeaning{margin:4px 0 12px;font-size:.89rem}
+#partTable td{padding:8px 4px;font:1rem/1.45 var(--math);overflow-wrap:anywhere}
+#partTable th:last-child{width:21%}
+#partTable tr[aria-current=true]{background:var(--tint);color:#4030ad}
+#partTable tr[aria-current=true] td{font-weight:650}
+#partStart{max-width:100%}
 #forwardGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(46px,1fr));gap:5px;margin-bottom:16px}
 #forwardGrid button{display:grid;gap:3px;border-radius:8px;padding:7px 2px;background:#f3f5fa;color:var(--sub);font:500 .83rem var(--mono)}
 #forwardGrid b{font:600 1.08rem var(--mono);color:#222e48}
