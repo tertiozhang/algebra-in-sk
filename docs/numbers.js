@@ -793,6 +793,44 @@
   pellMod.onchange = pellSeed.onchange = showPell;
   showPell();
 
+  const starCase = el("starCase"), starCell = a => "(" + a.join(", ") + ")";
+  SK_NUMBERS.stars.forEach(({a, b, m}, i) =>
+    starCase.add(new Option("Mod " + m + " · " + starCell(a) + " and " + starCell(b), i)));
+  function showStar() {
+    const {a, b, m, divisor, delta, edges} = Symbolic.starExample(SK_NUMBERS, +starCase.value);
+    const direct = edges.length === 1;
+    el("starTitle").textContent = ["Different groups", "One equation is enough", "Two equations are necessary"][edges.length];
+    el("starReason").textContent = "The sums of squares differ by " + delta +
+      ". The direct test uses " + m + " × gcd(" + [m, ...a.map(x => 2*x), ...b.map(x => 2*x)].join(", ") +
+      ") = " + divisor + ". " + delta + (direct ? " is" : " is not") + " divisible by " + divisor + ".";
+    el("starPath").textContent = edges.length === 2 ?
+      starCell(a) + " → " + starCell(edges[0].to) + " ← " + starCell(b) :
+      starCell(a) + (direct ? " → " : " ≠ ") + starCell(b);
+    const box = el("starExpanded");
+    box.replaceChildren();
+    for (const {seed, k, n, values, from, to} of edges) {
+      const item = document.createElement("div");
+      item.className = "skline";
+      const [x, y, p, q] = values;
+      item.textContent = starCell(from) + " → " + starCell(to) + "\n" +
+        "Start " + starCell(seed) + " · " + k + " lifts\n" + x + "² + " + y + "²\n= " +
+        p + "² + " + q + "²\n= " + n;
+      box.append(item);
+    }
+    if (!edges.length) box.textContent = "The two norms differ even modulo " + m + ", so no chain can exist.";
+    let note = ["Even a chain is impossible. Each link preserves the sum of squares modulo " + m + ".",
+      "The displayed construction gives n = " + (edges[0]?.n ?? 0n).toLocaleString("en-US") + ".",
+      "Each cell can meet the middle cell directly. Any question that treats both links consistently must give all three cells the same answer."][edges.length];
+    if (m === 4) {
+      const e = edges[0], sk = Symbolic.pellStep(SK_NUMBERS, e.seed, e.k);
+      if (String(sk.values) !== String(e.values)) throw Error("Lift mismatch");
+      note += " Reading all four numbers takes " + sk.steps.toLocaleString("en-US") + " SK steps.";
+    }
+    el("starNote").textContent = note;
+  }
+  starCase.onchange = showStar;
+  showStar();
+
   const labels = {
     "1110":"NAND", "0001":"AND", "0111":"OR", "0110":"Exclusive OR",
     "1001":"Equivalence", "1000":"NOR", "1101":"m implies n", "1011":"n implies m",

@@ -1098,4 +1098,31 @@ For the second pair, the sum is 181 and the gap is 5. Squaring the sum and the g
 
 [Try another starting point](https://tertiozhang.github.io/algebra-in-sk/#numbers/pell). The step preserves the first x and the second gap. As the other numbers grow, these fixed quantities eventually win. [Why the remainders return for every positive divisor](../../research/square_moduli.md) · [Replay the reductions](../../research/square_moduli.py)
 
+## Can two cells meet in one equation?
+
+Choose the remainders first. Then build the equation. Use `Four` and `Lift` from the last section. Read the four numbers in pairs, taking the remainder of each number on division by 4.
+
+```text
+seed := Four 11 49 29 41
+Lift seed   →* Advance 11 49 29 41
+            ⇓ (11, 287, 197, 209)
+2 Lift seed ⇓ (11, 1673, 1177, 1189)
+```
+
+On the first step, 29 + 41 gives 70. Add two copies of 49 to get 168. Add 168 to each of the last two numbers. The second number gains two copies of (70 + 49). Try the next step yourself.
+
+```text
+11² + 1673² = 1177² + 1189² = 2,799,050
+(11, 1673)   → (3, 1)   mod 4
+(1177, 1189) → (1, 1)   mod 4
+```
+
+Now we have our equation. Choosing the smallest first number lands in cell (3,1). Choosing the closest pair lands in (1,1). Check both claims as in the last section. We have 11² below 2 × 1673 + 1, and the squared gap 12² below 2 × (1177 + 1189) + 1. The program chose the starting numbers and step count by integer arithmetic. Evaluating `2 Lift seed` in SK and reading all four numbers took 26,607 steps.
+
+**Can we choose any two cells?** Try (0,0) and (5,0) with divisor 25. In the first cell both numbers are multiples of 25, so the sum of squares is divisible by 625. In the second cell the numbers are 5 + 25a and 25b. Their sum of squares always leaves 25 on division by 125. The two cells can never occur in a single equation.
+
+Yet each can meet **(1,7)**. Write Yes or No in every cell. Suppose the two searches must read the same word on every equation. These two equations alone force the same word in all three cells. For any divisor, whenever a chain of equations can connect two cells, at most two equations suffice.
+
+[Expand both equations](https://tertiozhang.github.io/algebra-in-sk/#numbers/stars) · [General test and proof](../../research/square_stars.md) · [Replay](../../research/square_stars.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

@@ -439,6 +439,32 @@ const Symbolic = (() => {
     throw Error("Unknown: Pell reduction budget exhausted");
   }
 
+  function starExample(data, index) {
+    const {a, b, m, path} = data.stars[index];
+    const gcd = (x, y) => y ? gcd(y, x % y) : x;
+    const norm = ([x, y]) => x*x + y*y;
+    const divisor = m * [...a, ...b].reduce((g, v) => gcd(g, 2*v), m);
+    const delta = Math.abs(norm(a) - norm(b));
+    if ((delta % divisor === 0) !== (path.length === 1)) throw Error("Direct test failed");
+    const edges = path.map(([seed, k]) => {
+      let [x, y, p, q] = seed.map(BigInt);
+      for (let i = 0; i < k; i++) {
+        const w = p + q + 2n*y;
+        [y, p, q] = [y + 2n*(p+q+y), p+w, q+w];
+      }
+      const n = x*x+y*y;
+      if (n !== p*p+q*q || x > y || p > q || x*x >= 2n*y+1n || (q-p)**2n >= 2n*(p+q)+1n)
+        throw Error("Invalid extremal pair");
+      const cell = (u, v) => [u, v].map(z => Number(z % BigInt(m)));
+      return {seed, k, n, values:[x, y, p, q], from:cell(x, y), to:cell(p, q)};
+    });
+    if (edges.length && (String(edges[0].from) !== String(a) ||
+        (edges.length === 1 ? String(edges[0].to) !== String(b) :
+          String(edges[1].from) !== String(b) || String(edges[0].to) !== String(edges[1].to))))
+      throw Error("Incorrect certificate endpoints");
+    return {a, b, m, divisor, delta, edges};
+  }
+
   function readSolution(t) {
     function read(value, f, end) {
       let k = 0;
@@ -485,5 +511,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, descent, quarters, factored, questionKind, question, compareOrders, pellStep, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, logic, calculate, write, showSteps};
 })();

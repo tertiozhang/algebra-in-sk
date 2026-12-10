@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=pell1">
-  <script defer src="actions.js?v=pell1"></script>
-  <script defer src="symbols.js?v=pell1"></script>
-  <script defer src="numbers.js?v=pell1"></script>
-  <script defer src="atlas.js?v=pell1"></script>
+  <link rel="stylesheet" href="lesson.css?v=stars1">
+  <script defer src="actions.js?v=stars1"></script>
+  <script defer src="symbols.js?v=stars1"></script>
+  <script defer src="numbers.js?v=stars1"></script>
+  <script defer src="atlas.js?v=stars1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -527,6 +527,21 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <div class="skline" id="pellTerms"></div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/square_moduli.md">Derive the formula for every modulus ↗</a>
+        </section>
+        <section class="logicLab" id="stars" aria-label="Direct comparisons">
+          <h2>Can one equation connect these cells?</h2>
+          <p>Choose two remainder pairs. Can one target give the first cell to the smallest-x search and the second to the closest-pair search? If both cells belong to one group, at most two equations suffice to connect them.</p>
+          <div class="logicInputs"><label>Cells <select id="starCase"></select></label></div>
+          <div id="starTitle" aria-live="polite"></div>
+          <p id="starReason"></p>
+          <div id="starPath"></div>
+          <p id="starNote"></p>
+          <details>
+            <summary>Check the exact equations</summary>
+            <div id="starExpanded"></div>
+            <p>Each record stores four starting numbers and a number of steps. The browser expands these records with exact integer arithmetic. The mod 4 example also replays the same steps in pure SK. A constructed target can be much larger than the first target that works.</p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/square_stars.md">Prove the direct test and construct the equations ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>

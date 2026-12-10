@@ -350,6 +350,19 @@ assert.equal(liftData.cutoffs[24], 17141);
 assert.equal(liftData.cutoffs[63], 134317);
 console.log("10 Pell lifts and 64 modulus cutoffs");
 
+const starCases = SK_NUMBERS.stars.map((_, i) => Symbolic.starExample(SK_NUMBERS, i));
+assert.deepEqual(Array.from(starCases, r => r.edges.length), [2, 1, 1, 0]);
+assert.equal(starCases[0].divisor, 125);
+assert.equal(starCases[0].delta, 25);
+assert.equal(String(starCases[0].edges[0].to), "1,7");
+assert.equal(String(starCases[0].edges[0].n).length, 56);
+const sampleEdge = starCases[1].edges[0];
+assert.equal(sampleEdge.n, 2799050n);
+const starReplay = Symbolic.pellStep(SK_NUMBERS, sampleEdge.seed, sampleEdge.k);
+assert.equal(starReplay.steps, 26607);
+assert.equal(String(starReplay.values), String(sampleEdge.values));
+console.log("4 direct tests, exact integer witnesses, 26,607 SK steps");
+
 let decisions = 0;
 assert.equal(Object.keys(SK_NUMBERS.tests).length, 16);
 for (const bits of Object.keys(SK_NUMBERS.tests)) {
