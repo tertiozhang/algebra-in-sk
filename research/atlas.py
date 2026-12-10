@@ -32,6 +32,7 @@ from marked_cycle import build as cycle_profiles, reset_cost
 from cycle_order import orders
 from count_separation import examples as count_examples
 from parallel_counts import examples as parallel_examples
+from carry_groups import build as carry_groups
 from first_mark import build as first_mark
 from stream_equality import build as streams
 from stream_integers import build as integers
@@ -136,6 +137,7 @@ def build():
         reset_cost(word) for word in ("10000000", "00010111")])
     data["right"]["cycle"]["separation"] = count_examples()
     data["right"]["cycle"]["parallel"] = parallel_examples()
+    data["right"]["cycle"]["carry"] = carry_groups()
     for name in ("swap", "rotate"):
         action = tuple(data[name]["action"])
         if action not in allowed:

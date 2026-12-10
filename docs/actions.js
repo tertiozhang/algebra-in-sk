@@ -1485,7 +1485,755 @@ const SK_DATA = {
           "expansion": 712,
           "total": 7258
         }
-      ]
+      ],
+      "carry": {
+        "make": "((S (K (S (K (S ((S ((S ((S ((S ((S K) K)) (K (S K)))) (K ((S K) K)))) (K ((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S ((S K) K)) (K K)))))) ((S (K K)) ((S (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))) ((S ((S K) K)) (K (S K))))))))) (K ((((S (K S)) K) ((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S ((S K) K)) (K K)))))) ((S (K K)) ((S (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))) ((S ((S K) K)) (K (S K))))))) ((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S ((S K) K)) (K K)))))) ((S (K K)) ((S (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))) ((S ((S K) K)) (K (S K)))))))))))))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) ((S (K (S ((S ((S ((S K) K)) (K K))) (K ((S K) K)))))) ((S (K K)) ((S K) K))))) ((S (K K)) ((S ((S (K ((S (K S)) K))) ((S K) K))) ((S K) K)))))) (K (K ((S ((S ((S K) K)) (K ((S (K K)) ((S (K K)) ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))))))) (K (K (S K)))))) (K (K ((S K) K)))))) (K (K ((((S (K S)) K) ((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S ((S K) K)) (K K)))))) ((S (K K)) ((S (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))) ((S ((S K) K)) (K (S K))))))) ((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S ((S K) K)) (K K)))))) ((S (K K)) ((S (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))) ((S ((S K) K)) (K (S K)))))))))))) (K (K ((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S ((S K) K)) (K K)))))) ((S (K K)) ((S (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))) ((S ((S K) K)) (K (S K))))))))))))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S ((S (K S)) ((S (K (S ((S ((S ((S K) K)) (K K))) (K ((S K) K)))))) ((S (K K)) ((S K) K))))) ((S (K K)) ((S ((S (K ((S (K S)) K))) ((S K) K))) ((S K) K)))))))) (K ((S (K K)) ((S K) K))))))",
+        "triple": "((S ((S (K S)) ((S ((S (K S)) ((S (K K)) ((S K) K)))) (K ((S K) K))))) ((S ((S (K S)) ((S ((S (K S)) ((S (K K)) ((S K) K)))) (K ((S K) K))))) (K ((S K) K))))",
+        "argument": "((S ((S ((S K) K)) (K ((S (K (S (K K)))) ((S ((S (K S)) ((S (K (S (K S)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S ((S K) K)) (K (S K)))))) ((S ((S (K S)) ((S (K K)) ((S K) K)))) (K ((S K) K)))))))) (K ((S ((S (K S)) ((S (K K)) ((S K) K)))) (K ((S K) K)))))))) ((S (K K)) ((S ((S (K S)) ((S (K K)) ((S K) K)))) (K ((S K) K))))))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))",
+        "extend": "((S ((S (K S)) ((S ((S (K S)) ((S (K K)) ((S K) K)))) (K ((S K) K))))) (K (K ((S ((S ((S K) K)) (K ((S (K (S (K K)))) ((S ((S (K S)) ((S (K (S (K S)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S ((S K) K)) (K (S K)))))) ((S ((S (K S)) ((S (K K)) ((S K) K)))) (K ((S K) K)))))))) (K ((S ((S (K S)) ((S (K K)) ((S K) K)))) (K ((S K) K)))))))) ((S (K K)) ((S ((S (K S)) ((S (K K)) ((S K) K)))) (K ((S K) K))))))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))))",
+        "shifts": [
+          {
+            "signal": "000",
+            "key": 0,
+            "orbit": [
+              0,
+              3,
+              6
+            ],
+            "term": "((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))) ((S ((S K) K)) (K K))))))) ((S (K K)) ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) (K ((S K) K)))) (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))))) (K ((((S (K S)) K) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))))) ((S ((S K) K)) (K (S K))))))",
+            "setup": 83,
+            "leaves": 1687,
+            "probe": [
+              0,
+              4,
+              2,
+              3,
+              7,
+              5,
+              6,
+              1,
+              8
+            ]
+          },
+          {
+            "signal": "001",
+            "key": 1,
+            "orbit": [
+              0,
+              3,
+              6,
+              1,
+              4,
+              7,
+              2,
+              5,
+              8
+            ],
+            "term": "((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))) ((S ((S K) K)) (K K))))))) ((S (K K)) ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) (K (K ((S (K K)) ((S K) K)))))) (K ((S K) K)))) (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))))) (K ((((S (K S)) K) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))))) ((S ((S K) K)) (K (S K))))))",
+            "setup": 83,
+            "leaves": 1675,
+            "probe": [
+              0,
+              4,
+              2,
+              3,
+              7,
+              5,
+              6,
+              2,
+              8
+            ]
+          },
+          {
+            "signal": "002",
+            "key": 2,
+            "orbit": [
+              0,
+              3,
+              6,
+              2,
+              5,
+              8,
+              1,
+              4,
+              7
+            ],
+            "term": "((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))) ((S ((S K) K)) (K K))))))) ((S (K K)) ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S K) K)))) (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))))) (K ((((S (K S)) K) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))))) ((S ((S K) K)) (K (S K))))))",
+            "setup": 83,
+            "leaves": 1663,
+            "probe": [
+              0,
+              4,
+              2,
+              3,
+              7,
+              5,
+              6,
+              0,
+              8
+            ]
+          },
+          {
+            "signal": "010",
+            "key": 3,
+            "orbit": [
+              0,
+              3,
+              7,
+              1,
+              4,
+              8,
+              2,
+              5,
+              6
+            ],
+            "term": "((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))) ((S ((S K) K)) (K K))))))) ((S (K K)) ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) (K (K ((S (K K)) ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) (K ((S K) K)))) (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))))) (K ((((S (K S)) K) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))))) ((S ((S K) K)) (K (S K))))))",
+            "setup": 83,
+            "leaves": 1675,
+            "probe": [
+              0,
+              4,
+              2,
+              3,
+              8,
+              5,
+              6,
+              1,
+              8
+            ]
+          },
+          {
+            "signal": "011",
+            "key": 4,
+            "orbit": [
+              0,
+              3,
+              7,
+              2,
+              5,
+              6,
+              1,
+              4,
+              8
+            ],
+            "term": "((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))) ((S ((S K) K)) (K K))))))) ((S (K K)) ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) (K (K ((S (K K)) ((S K) K)))))) (K (K ((S (K K)) ((S K) K)))))) (K ((S K) K)))) (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))))) (K ((((S (K S)) K) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))))) ((S ((S K) K)) (K (S K))))))",
+            "setup": 83,
+            "leaves": 1663,
+            "probe": [
+              0,
+              4,
+              2,
+              3,
+              8,
+              5,
+              6,
+              2,
+              8
+            ]
+          },
+          {
+            "signal": "012",
+            "key": 5,
+            "orbit": [
+              0,
+              3,
+              7
+            ],
+            "term": "((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))) ((S ((S K) K)) (K K))))))) ((S (K K)) ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S K) K)))) (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))))) (K ((((S (K S)) K) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))))) ((S ((S K) K)) (K (S K))))))",
+            "setup": 83,
+            "leaves": 1651,
+            "probe": [
+              0,
+              4,
+              2,
+              3,
+              8,
+              5,
+              6,
+              0,
+              8
+            ]
+          },
+          {
+            "signal": "020",
+            "key": 6,
+            "orbit": [
+              0,
+              3,
+              8,
+              2,
+              5,
+              7,
+              1,
+              4,
+              6
+            ],
+            "term": "((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))) ((S ((S K) K)) (K K))))))) ((S (K K)) ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) (K ((S K) K)))) (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))))) (K ((((S (K S)) K) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))))) ((S ((S K) K)) (K (S K))))))",
+            "setup": 83,
+            "leaves": 1663,
+            "probe": [
+              0,
+              4,
+              2,
+              3,
+              6,
+              5,
+              6,
+              1,
+              8
+            ]
+          },
+          {
+            "signal": "021",
+            "key": 7,
+            "orbit": [
+              0,
+              3,
+              8
+            ],
+            "term": "((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))) ((S ((S K) K)) (K K))))))) ((S (K K)) ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K (K ((S (K K)) ((S K) K)))))) (K ((S K) K)))) (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))))) (K ((((S (K S)) K) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))))) ((S ((S K) K)) (K (S K))))))",
+            "setup": 83,
+            "leaves": 1651,
+            "probe": [
+              0,
+              4,
+              2,
+              3,
+              6,
+              5,
+              6,
+              2,
+              8
+            ]
+          },
+          {
+            "signal": "022",
+            "key": 8,
+            "orbit": [
+              0,
+              3,
+              8,
+              1,
+              4,
+              6,
+              2,
+              5,
+              7
+            ],
+            "term": "((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))) ((S ((S K) K)) (K K))))))) ((S (K K)) ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S K) K)))) (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))))) (K ((((S (K S)) K) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))))) ((S ((S K) K)) (K (S K))))))",
+            "setup": 83,
+            "leaves": 1639,
+            "probe": [
+              0,
+              4,
+              2,
+              3,
+              6,
+              5,
+              6,
+              0,
+              8
+            ]
+          },
+          {
+            "signal": "100",
+            "key": 8,
+            "orbit": [
+              0,
+              4,
+              7,
+              1,
+              5,
+              8,
+              2,
+              3,
+              6
+            ],
+            "term": "((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))) ((S ((S K) K)) (K K))))))) ((S (K K)) ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K (K ((S (K K)) ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) (K ((S K) K)))) (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))))) (K ((((S (K S)) K) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))))) ((S ((S K) K)) (K (S K))))))",
+            "setup": 83,
+            "leaves": 1675,
+            "probe": [
+              0,
+              5,
+              2,
+              3,
+              7,
+              5,
+              6,
+              1,
+              8
+            ]
+          },
+          {
+            "signal": "101",
+            "key": 6,
+            "orbit": [
+              0,
+              4,
+              7,
+              2,
+              3,
+              6,
+              1,
+              5,
+              8
+            ],
+            "term": "((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))) ((S ((S K) K)) (K K))))))) ((S (K K)) ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K (K ((S (K K)) ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) (K (K ((S (K K)) ((S K) K)))))) (K ((S K) K)))) (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))))) (K ((((S (K S)) K) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))))) ((S ((S K) K)) (K (S K))))))",
+            "setup": 83,
+            "leaves": 1663,
+            "probe": [
+              0,
+              5,
+              2,
+              3,
+              7,
+              5,
+              6,
+              2,
+              8
+            ]
+          },
+          {
+            "signal": "102",
+            "key": 7,
+            "orbit": [
+              0,
+              4,
+              7
+            ],
+            "term": "((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))) ((S ((S K) K)) (K K))))))) ((S (K K)) ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K (K ((S (K K)) ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S K) K)))) (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))))) (K ((((S (K S)) K) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))))) ((S ((S K) K)) (K (S K))))))",
+            "setup": 83,
+            "leaves": 1651,
+            "probe": [
+              0,
+              5,
+              2,
+              3,
+              7,
+              5,
+              6,
+              0,
+              8
+            ]
+          },
+          {
+            "signal": "110",
+            "key": 2,
+            "orbit": [
+              0,
+              4,
+              8,
+              2,
+              3,
+              7,
+              1,
+              5,
+              6
+            ],
+            "term": "((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))) ((S ((S K) K)) (K K))))))) ((S (K K)) ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K (K ((S (K K)) ((S K) K)))))) (K (K ((S (K K)) ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) (K ((S K) K)))) (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))))) (K ((((S (K S)) K) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))))) ((S ((S K) K)) (K (S K))))))",
+            "setup": 83,
+            "leaves": 1663,
+            "probe": [
+              0,
+              5,
+              2,
+              3,
+              8,
+              5,
+              6,
+              1,
+              8
+            ]
+          },
+          {
+            "signal": "111",
+            "key": 0,
+            "orbit": [
+              0,
+              4,
+              8
+            ],
+            "term": "((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))) ((S ((S K) K)) (K K))))))) ((S (K K)) ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K (K ((S (K K)) ((S K) K)))))) (K (K ((S (K K)) ((S K) K)))))) (K (K ((S (K K)) ((S K) K)))))) (K ((S K) K)))) (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))))) (K ((((S (K S)) K) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))))) ((S ((S K) K)) (K (S K))))))",
+            "setup": 83,
+            "leaves": 1651,
+            "probe": [
+              0,
+              5,
+              2,
+              3,
+              8,
+              5,
+              6,
+              2,
+              8
+            ]
+          },
+          {
+            "signal": "112",
+            "key": 1,
+            "orbit": [
+              0,
+              4,
+              8,
+              1,
+              5,
+              6,
+              2,
+              3,
+              7
+            ],
+            "term": "((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))) ((S ((S K) K)) (K K))))))) ((S (K K)) ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K (K ((S (K K)) ((S K) K)))))) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S K) K)))) (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))))) (K ((((S (K S)) K) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))))) ((S ((S K) K)) (K (S K))))))",
+            "setup": 83,
+            "leaves": 1639,
+            "probe": [
+              0,
+              5,
+              2,
+              3,
+              8,
+              5,
+              6,
+              0,
+              8
+            ]
+          },
+          {
+            "signal": "120",
+            "key": 5,
+            "orbit": [
+              0,
+              4,
+              6
+            ],
+            "term": "((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))) ((S ((S K) K)) (K K))))))) ((S (K K)) ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) (K ((S K) K)))) (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))))) (K ((((S (K S)) K) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))))) ((S ((S K) K)) (K (S K))))))",
+            "setup": 83,
+            "leaves": 1651,
+            "probe": [
+              0,
+              5,
+              2,
+              3,
+              6,
+              5,
+              6,
+              1,
+              8
+            ]
+          },
+          {
+            "signal": "121",
+            "key": 3,
+            "orbit": [
+              0,
+              4,
+              6,
+              1,
+              5,
+              7,
+              2,
+              3,
+              8
+            ],
+            "term": "((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))) ((S ((S K) K)) (K K))))))) ((S (K K)) ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K (K ((S (K K)) ((S K) K)))))) (K ((S K) K)))) (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))))) (K ((((S (K S)) K) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))))) ((S ((S K) K)) (K (S K))))))",
+            "setup": 83,
+            "leaves": 1639,
+            "probe": [
+              0,
+              5,
+              2,
+              3,
+              6,
+              5,
+              6,
+              2,
+              8
+            ]
+          },
+          {
+            "signal": "122",
+            "key": 4,
+            "orbit": [
+              0,
+              4,
+              6,
+              2,
+              3,
+              8,
+              1,
+              5,
+              7
+            ],
+            "term": "((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))) ((S ((S K) K)) (K K))))))) ((S (K K)) ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S K) K)))) (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))))) (K ((((S (K S)) K) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))))) ((S ((S K) K)) (K (S K))))))",
+            "setup": 83,
+            "leaves": 1627,
+            "probe": [
+              0,
+              5,
+              2,
+              3,
+              6,
+              5,
+              6,
+              0,
+              8
+            ]
+          },
+          {
+            "signal": "200",
+            "key": 4,
+            "orbit": [
+              0,
+              5,
+              8,
+              2,
+              4,
+              7,
+              1,
+              3,
+              6
+            ],
+            "term": "((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))) ((S ((S K) K)) (K K))))))) ((S (K K)) ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) (K ((S K) K)))) (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))))) (K ((((S (K S)) K) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))))) ((S ((S K) K)) (K (S K))))))",
+            "setup": 83,
+            "leaves": 1663,
+            "probe": [
+              0,
+              3,
+              2,
+              3,
+              7,
+              5,
+              6,
+              1,
+              8
+            ]
+          },
+          {
+            "signal": "201",
+            "key": 5,
+            "orbit": [
+              0,
+              5,
+              8
+            ],
+            "term": "((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))) ((S ((S K) K)) (K K))))))) ((S (K K)) ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) (K (K ((S (K K)) ((S K) K)))))) (K ((S K) K)))) (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))))) (K ((((S (K S)) K) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))))) ((S ((S K) K)) (K (S K))))))",
+            "setup": 83,
+            "leaves": 1651,
+            "probe": [
+              0,
+              3,
+              2,
+              3,
+              7,
+              5,
+              6,
+              2,
+              8
+            ]
+          },
+          {
+            "signal": "202",
+            "key": 3,
+            "orbit": [
+              0,
+              5,
+              8,
+              1,
+              3,
+              6,
+              2,
+              4,
+              7
+            ],
+            "term": "((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))) ((S ((S K) K)) (K K))))))) ((S (K K)) ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S K) K)))) (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))))) (K ((((S (K S)) K) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))))) ((S ((S K) K)) (K (S K))))))",
+            "setup": 83,
+            "leaves": 1639,
+            "probe": [
+              0,
+              3,
+              2,
+              3,
+              7,
+              5,
+              6,
+              0,
+              8
+            ]
+          },
+          {
+            "signal": "210",
+            "key": 7,
+            "orbit": [
+              0,
+              5,
+              6
+            ],
+            "term": "((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))) ((S ((S K) K)) (K K))))))) ((S (K K)) ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K (K (K ((S K) K)))))) (K (K ((S (K K)) ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) (K ((S K) K)))) (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))))) (K ((((S (K S)) K) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))))) ((S ((S K) K)) (K (S K))))))",
+            "setup": 83,
+            "leaves": 1651,
+            "probe": [
+              0,
+              3,
+              2,
+              3,
+              8,
+              5,
+              6,
+              1,
+              8
+            ]
+          },
+          {
+            "signal": "211",
+            "key": 8,
+            "orbit": [
+              0,
+              5,
+              6,
+              1,
+              3,
+              7,
+              2,
+              4,
+              8
+            ],
+            "term": "((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))) ((S ((S K) K)) (K K))))))) ((S (K K)) ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K (K (K ((S K) K)))))) (K (K ((S (K K)) ((S K) K)))))) (K (K ((S (K K)) ((S K) K)))))) (K ((S K) K)))) (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))))) (K ((((S (K S)) K) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))))) ((S ((S K) K)) (K (S K))))))",
+            "setup": 83,
+            "leaves": 1639,
+            "probe": [
+              0,
+              3,
+              2,
+              3,
+              8,
+              5,
+              6,
+              2,
+              8
+            ]
+          },
+          {
+            "signal": "212",
+            "key": 6,
+            "orbit": [
+              0,
+              5,
+              6,
+              2,
+              4,
+              8,
+              1,
+              3,
+              7
+            ],
+            "term": "((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))) ((S ((S K) K)) (K K))))))) ((S (K K)) ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K (K (K ((S K) K)))))) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S K) K)))) (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))))) (K ((((S (K S)) K) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))))) ((S ((S K) K)) (K (S K))))))",
+            "setup": 83,
+            "leaves": 1627,
+            "probe": [
+              0,
+              3,
+              2,
+              3,
+              8,
+              5,
+              6,
+              0,
+              8
+            ]
+          },
+          {
+            "signal": "220",
+            "key": 1,
+            "orbit": [
+              0,
+              5,
+              7,
+              1,
+              3,
+              8,
+              2,
+              4,
+              6
+            ],
+            "term": "((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))) ((S ((S K) K)) (K K))))))) ((S (K K)) ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K (K (K ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) (K ((S K) K)))) (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))))) (K ((((S (K S)) K) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))))) ((S ((S K) K)) (K (S K))))))",
+            "setup": 83,
+            "leaves": 1639,
+            "probe": [
+              0,
+              3,
+              2,
+              3,
+              6,
+              5,
+              6,
+              1,
+              8
+            ]
+          },
+          {
+            "signal": "221",
+            "key": 2,
+            "orbit": [
+              0,
+              5,
+              7,
+              2,
+              4,
+              6,
+              1,
+              3,
+              8
+            ],
+            "term": "((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))) ((S ((S K) K)) (K K))))))) ((S (K K)) ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K (K (K ((S K) K)))))) (K (K (K ((S K) K)))))) (K (K ((S (K K)) ((S K) K)))))) (K ((S K) K)))) (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))))) (K ((((S (K S)) K) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))))) ((S ((S K) K)) (K (S K))))))",
+            "setup": 83,
+            "leaves": 1627,
+            "probe": [
+              0,
+              3,
+              2,
+              3,
+              6,
+              5,
+              6,
+              2,
+              8
+            ]
+          },
+          {
+            "signal": "222",
+            "key": 0,
+            "orbit": [
+              0,
+              5,
+              7
+            ],
+            "term": "((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))) ((S ((S K) K)) (K K))))))) ((S (K K)) ((S ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K (K (K ((S K) K)))))) (K (K (K ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S K) K)))) (K ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))))) (K ((((S (K S)) K) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K)))))) ((S ((S ((S ((S K) K)) (K (K ((S (K K)) ((S K) K)))))) (K (K (K ((S K) K)))))) (K ((S (K K)) ((S (K K)) ((S K) K))))))))) ((S ((S K) K)) (K (S K))))))",
+            "setup": 83,
+            "leaves": 1615,
+            "probe": [
+              0,
+              3,
+              2,
+              3,
+              6,
+              5,
+              6,
+              0,
+              8
+            ]
+          }
+        ],
+        "tables": [
+          "012345678120453786201534867345678012453786120534867201678012345786120453867201534",
+          "012345678120453786201534867345678120453786201534867012678120453786201534867012345",
+          "012345678120453786201534867345678201453786012534867120678201534786012345867120453",
+          "012345678120453786201534867345786012453867120534678201678012534786120345867201453",
+          "012345678120453786201534867345786120453867201534678012678120345786201453867012534",
+          "012345678120453786201534867345786201453867012534678120678201453786012534867120345",
+          "012345678120453786201534867345867012453678120534786201678012453786120534867201345",
+          "012345678120453786201534867345867120453678201534786012678120534786201345867012453",
+          "012345678120453786201534867345867201453678012534786120678201345786012453867120534"
+        ]
+      }
     }
   },
   "splice": {

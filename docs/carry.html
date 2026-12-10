@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From a move to addition · Algebra in SK</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="atlas.css?v=cycle1">
+  <link rel="stylesheet" href="carry.css?v=2">
+  <script defer src="actions.js?v=carry2"></script>
+  <script defer src="carry.js?v=2"></script>
+</head>
+<body>
+  <header><div class="bar">
+    <a class="brand" href="./#right"><img src="mark.svg" alt="" width="34" height="34">Algebra in SK</a>
+    <span class="brandnote">Group extensions</span>
+  </div></header>
+  <main class="experiment">
+    <a href="cycle.html#parallel">← Independent counters</a>
+    <h1>From a move to addition</h1>
+    <p>Two counters each have three positions. The first always advances one place. Choose how far the second moves when the first leaves 0, 1 or 2. Both wrap from 2 to 0. We write 12 for the pair (1, 2).</p>
+    <section class="lab" aria-label="Choose a move">
+      <div class="groupcontrols" id="presets">
+        <button data-rule="000">No carry</button>
+        <button data-rule="001">Carry on wrap</button>
+        <button data-rule="012">Shifts cancel</button>
+        <button id="offset">Add 1 to all shifts</button>
+      </div>
+      <div id="shifts"></div>
+      <div id="result" role="status">
+        <div id="route"></div>
+        <div id="structure"></div>
+        <div id="test"></div>
+      </div>
+    </section>
+    <p id="comparison" aria-live="polite"></p>
+    <h2 id="outside">What did the table forget?</h2>
+    <p>Choose “No carry”, then “Add 1 to all shifts”. The two programs agree on every sum. Give each program the same extra input Q, outside the nine pairs. The resulting map D still sends every pair to a pair.</p>
+    <section class="lab" aria-label="Extend the current addition">
+      <div id="probe" role="status">
+        <div id="probeMoves"></div>
+        <strong id="probeKind"></strong>
+        <div id="probeCount"></div>
+      </div>
+    </section>
+    <p>Only the three pairs ending in 1 move. Their destinations recover all three original shifts. Even allowing a different naming of the nine points, the two group types split into 27 distinct structures when we keep both addition and D.</p>
+    <details><summary>What is the extra input?</summary>
+      <p>A usual first coordinate chooses one action from “stay”, “take U” and “take U twice”. Q replaces that coordinate with a rule. Take U if the second position of the point being moved is 1. Otherwise stay. The second coordinate of Q is 0.</p>
+      <pre>J a b d p →* (p R) (a p) (b p) (a p)
+Q := (J, 0)
+D F p →* F p Q</pre>
+      <p>R reads the second position. At zero the rule stays put, so the correction in the addition program vanishes. The same closed Q is used throughout. The original group axioms say nothing about inputs outside the nine points.</p>
+      <b>Q · fixed input</b><pre id="argument"></pre>
+      <b>D · adds Q to a point using F</b><pre id="extension"></pre>
+    </details>
+    <h2>One move determines an entire table</h2>
+    <p>We fix 00 as zero and require two moves to act as addition by fixed elements. U is your move. V advances the second counter alone. The same SK program takes U as input and produces the addition below.</p>
+    <div id="sum" role="status"></div>
+    <table id="addition" aria-label="Addition of pairs">
+      <thead id="labels"></thead><tbody id="entries"></tbody>
+    </table>
+    <p>Pick a cell to read a sum. Then add 1 to all three shifts. The path changes, but every sum stays the same. The new move just adds one extra V at every step. The program corrects for that extra motion.</p>
+    <h2>Why 27 moves give 9 tables and 2 groups</h2>
+    <p>Three choices at each of three positions give 27 moves. Shifting all three values together leaves the table unchanged. Conversely, adding 10 reveals each shift relative to the first, so there are exactly nine tables.</p>
+    <p>After three steps the first counter returns. The second has moved by the sum of all three shifts. If that sum is a multiple of three, tripling every pair gives 00. Otherwise the move visits all nine pairs in one loop. These are the groups C₃ × C₃ and C₉.</p>
+    <details><summary>How to add a pair without looking up a sum</summary>
+      <p>To add (j, v) to p, first take j steps from 00. Call the second reading h. Now take j steps from p, then advance the second counter by v − h modulo three.</p>
+      <pre>G U →* F
+F p (j, v) →* V^(v − h) (U^j p)
+T F p →* F p (F p p)</pre>
+      <p>The route from 00 to (j, v) must add that pair from every start. This forces each sum. The two moves commute and reach every pair, so the construction gives a group. T takes the resulting operation as input and triples a point.</p>
+    </details>
+    <details><summary>See the SK terms and verification</summary>
+      <p>Every one of the 81 cells is obtained by SK reduction and checked independently by following the two moves from zero. The tests include all 729 associativity cases for each move.</p>
+      <b>U · selected move</b><pre id="move"></pre>
+      <b>G · makes an addition operator</b><pre id="maker"></pre>
+      <b>T · triples a point</b><pre id="tripler"></pre>
+      <p id="sizes"></p>
+    </details>
+    <footer><a href="cycle.html#parallel">Independent counters</a><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/carry_groups.py">Experiment source</a></footer>
+  </main>
+</body>
+</html>

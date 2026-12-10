@@ -60,6 +60,8 @@
 
 [独立计数器](research/parallel_counts.py)把同时区分多个次数化为选择素数幂的问题，按尚未区分的差值复用搜索。用总格数至多 13 的 5,946 种组件组合核对容量，用 0 至 9 的 1,023 个非空子集核对最小代价。两个闭合 SK 动作逐步核对了 60 和 61 个可达三元组的全部后继。每段规约限 3,000 步。[英文演示](https://tertiozhang.github.io/algebra-in-sk/cycle.html#parallel)可对照第 0、60、61 步。见[证明和压缩代价](研究日志.md#L1982)。
 
+[从转动恢复加法](research/carry_groups.py)从交换条件把 19,683 种第二坐标规则缩成 27 种。固定闭合 SK 项接收一个动作，输出加法程序。核对 2,187 个乘积、19,683 个结合律实例和 243 个扩展读数。固定同一个载体外的输入，按两个生成元的可能像穷尽同构。[英文演示](https://tertiozhang.github.io/algebra-in-sk/carry.html)可对照表内行为相同、扩展后不同的程序。见[构造与证明](研究日志.md#L2046)。
+
 单独的[五条规律兼容性实验](research/law_bundles.py)临时组合五种性质，独立于正方形对称群的复现。它直接计算任意非空有限矩形上 32 组要求各自的解数。实验在六个小网格上用全部映射独立对照，再用三个闭合 SK 程序覆盖四点正方形上的全部可行目标。[交互核对](https://tertiozhang.github.io/algebra-in-sk/compatibility.html)中可以逐条勾选要求。程序以 1、2、4、8、16 分别代表幂等、对合、可逆、同态、反同态，输出中 19 表示 1 + 2 + 16。空集也计为一组要求。
 
 [允许不可逆变换](research/folds.py) 后，四点上的合法变换扩展为 28 个。旋转、反射和一个擦除操作能生成全部变换。研究日志给出任意矩形网格上的分类证明。
@@ -226,6 +228,7 @@ python3 -B research/word_polynomials.py
 python3 -B research/book_replay.py
 python3 -B research/count_separation.py
 python3 -B research/parallel_counts.py
+python3 -B research/carry_groups.py
 python3 -B research/law_bundles.py
 python3 -B research/folds.py
 python3 -B research/merge_cost.py
