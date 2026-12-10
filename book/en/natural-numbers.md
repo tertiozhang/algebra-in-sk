@@ -1723,4 +1723,74 @@ For any prime p and any positive number q of colors, the same argument gives **p
 
 [Turn the rings](https://tertiozhang.github.io/algebra-in-sk/#numbers/necklaces) · [General proof](../../research/necklaces.md) · [Reproduction](../../research/necklaces.py)
 
+## Which two factors are hidden in Pascal’s triangle?
+
+In the previous section we counted all necklaces with two colors. Now require exactly j purple beads. First lay out the beads in a row and number the positions. How many ways can we choose j out of n positions to color purple?
+
+Reuse the [streams for counting walks](#what-if-we-can-only-move-forwards). `Unit` starts with 1 followed by zeros. `Pad` puts a zero at the front. `Zip Zip` adds two streams entry by entry, and `At` reads one entry. Number both rows and columns from zero.
+
+```text
+NextRow := S (Zip Zip) Pad
+Pascal  := [n] n NextRow Unit
+Choose  := [nj] At j (Pascal n)
+```
+
+When a new position appears, there are two possibilities. **Leave it out** and keep every old choice of j positions. **Include it** and add it to each old choice of j−1 positions. That is why we add the old row to a copy shifted one place to the right. Here we go from two positions to three.
+
+```text
+NextRow t → Zip Zip t (Pad t)
+
+     1  2  1  0  0  …
+  +  0  1  2  1  0  …
+  -------------------
+     1  3  3  1  0  …
+
+Choose 3 2 f x →* f (f (f x))
+```
+
+We can choose positions 1 and 2, 1 and 3, or 2 and 3. The SK reading is also 3. We call `Choose n j` a **binomial coefficient**, written $\binom{n}{j}$. Put these rows one below another, leaving off the trailing zeros, to get **Pascal’s triangle**.
+
+### The first nonzero remainder
+
+Divide each entry of row 6 by 6 and write the remainder below it.
+
+```text
+j            0   1   2   3   4   5   6
+Choose 6 j   1   6  15  20  15   6   1
+mod 6        1   0   3   2   3   0   1
+```
+
+Skip column 0 and start at column 1. Six divides six evenly. The next entry, 15, leaves a remainder of 3. The column number 2 and the remainder 3 multiply to give 6.
+
+Where does the 3 come from? Join the six positions in a ring and mark two purple. If they are opposite each other, there are exactly three readings. A filled circle marks a chosen position.
+
+```text
+● ○ ○ ● ○ ○
+○ ● ○ ○ ● ○
+○ ○ ● ○ ○ ●
+```
+
+One more turn takes us back to the first row. The other patterns each have six readings. There is one group for neighbors and one for pairs with one bead between them. Thus `15 = 6 + 6 + 3`. The remainder counts the readings of the evenly spaced pattern.
+
+### Let the row give us both factors
+
+```text
+Pick   := [hjur] r (K (h j r)) u
+Try    := [nhgjt] Pick h j (g (N j) (Tail t)) (Rem (t K) n)
+Factor := [nh] n (Try n h) 0 1 (Tail (Pascal n))
+
+Factor 6 K     ⇒ 2
+Factor 6 (S K) ⇒ 3
+Factor 7 K     ⇒ 7
+Factor 7 (S K) ⇒ 1
+```
+
+`Tail` skips the first entry. `Try` reads the current [remainder](#eight-beans-in-groups-of-three). When it is zero, `Pick` continues to the next column. A positive r sends the column j and remainder r to h. Use K to read the column and S K to read the remainder. For n ≥ 2 the final 1 guarantees that the scan stops by the right edge.
+
+For every n ≥ 2, **starting at column 1, the first nonzero remainder occurs at the least prime factor of n. The remainder is the other factor.** If we get all the way to the right edge before this happens, n is prime. Row 7 is an example.
+
+The word “first” matters. Column 4 of row 6 also leaves 3, but `4 × 3` does not give 6.
+
+[Try another row](https://tertiozhang.github.io/algebra-in-sk/#numbers/pascal) · [Why equal spacing gives the other factor](../../research/pascal.md) · [Reproduction](../../research/pascal.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

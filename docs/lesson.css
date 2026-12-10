@@ -42,6 +42,15 @@
 .logicInputs label{font-weight:520;color:var(--sub)}
 .logicInputs select{font:inherit;color:var(--ink);padding:6px 9px;background:white;border:1px solid #c9cede;border-radius:8px}
 #logicMeaning{margin:4px 0 12px;font-size:.89rem}
+#pascalStrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:6px;margin:14px 0}
+#pascalStrip div{display:grid;justify-items:center;gap:5px;background:#f4f5fa;border-radius:10px;padding:9px 1px;color:var(--sub);font-size:.8rem}
+#pascalStrip div:first-child{background:white;border:1px dashed var(--line)}
+#pascalStrip b{color:var(--ink);font:600 1.1rem var(--mono)}
+#pascalStrip .firstResidue{background:#dff6ee;color:#075a48;box-shadow:inset 0 0 0 1px #14876c}
+#pascalOrbit{display:grid;gap:5px;justify-content:center;margin:16px 0}
+#pascalOrbit div{display:flex;gap:7px}
+#pascalOrbit span{width:17px;height:17px;border-radius:50%;background:#e1e5ef}
+#pascalOrbit .marked{background:#5146cf}
 #beadGallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin:12px 0 16px}
 #beadGallery div{display:grid;justify-items:center;gap:3px;background:#f6f7fa;border:1px solid transparent;border-radius:12px;padding:8px 2px;color:var(--sub);font-size:.82rem}
 #beadGallery .fixedRing{border-color:#129374;background:#e9faf4;color:#05654d}

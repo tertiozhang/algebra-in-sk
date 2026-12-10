@@ -452,6 +452,19 @@ for (let n = 1; n <= 6; n++) {
   assert.equal(total, reps.size);
 }
 console.log("Binary necklaces of lengths 1 through 6, all 126 rows");
+const pascal = Symbolic.pascalTools(SK_NUMBERS);
+for (let n = 2; n <= 9; n++) {
+  const {entries, p, r} = pascal(n);
+  let c = 1;
+  for (let j = 0; j <= n; j++) {
+    assert.equal(entries[j].coefficient, c);
+    assert.equal(entries[j].residue, c % n);
+    c = c * (n-j) / (j+1);
+  }
+  const d = Array.from({length:n-1}, (_, i) => i+2).find(i => n % i === 0);
+  assert.deepEqual([p, r], [d, n/d]);
+}
+console.log("52 binomial coefficients, their residues and 8 factor pairs");
 const pt = Symbolic.partitionTools(SK_NUMBERS);
 let partitionsChecked = 0;
 function doublePartitions(m) {

@@ -1043,6 +1043,53 @@
   beadCount.onchange = showRings;
   showRings();
 
+  const readPascal = Symbolic.pascalTools(SK_NUMBERS);
+  const pascalN = el("pascalN");
+  for (let i = 2; i <= 9; i++) pascalN.add(new Option(i, i));
+  pascalN.value = 6;
+  el("pascalSK").textContent = SK_NUMBERS.pascal.pascal;
+  el("factorPairSK").textContent = SK_NUMBERS.pascal.split;
+  function showPascal() {
+    const n = +pascalN.value, {entries, p, r} = readPascal(n);
+    const strip = el("pascalStrip"), orbit = el("pascalOrbit");
+    strip.replaceChildren();
+    entries.forEach(({coefficient, residue}, j) => {
+      const col = document.createElement("div");
+      col.setAttribute("role", "listitem");
+      const label = document.createElement("span"), count = document.createElement("b");
+      const rem = document.createElement("span");
+      label.textContent = "Col " + j;
+      count.textContent = coefficient;
+      rem.textContent = j === 0 ? "Skip" : "Rem " + residue;
+      if (j === p) col.className = "firstResidue";
+      col.append(label, count, rem);
+      strip.append(col);
+    });
+    el("pascalAnswer").textContent = "Column " + p + " × remainder " + r + " = " + n +
+      "\nFactor " + n + "  ⇒  (" + p + ", " + r + ")";
+    el("pascalWhy").textContent = (p === n
+      ? "Only the right edge breaks divisibility. " + n + " is prime."
+      : "The first break is inside the row. The least prime factor of " + n + " is " + p + ".") +
+      " Choose " + p + " positions out of " + n + ". The purple dots show the chosen positions.";
+    orbit.replaceChildren();
+    for (let i = 0; i < r; i++) {
+      const line = document.createElement("div"), marked = [];
+      for (let j = 0; j < n; j++) {
+        const dot = document.createElement("span");
+        if (j % r === i) {
+          dot.className = "marked";
+          marked.push(j+1);
+        }
+        line.append(dot);
+      }
+      line.setAttribute("role", "img");
+      line.setAttribute("aria-label", "Chosen positions " + marked.join(", "));
+      orbit.append(line);
+    }
+  }
+  pascalN.onchange = showPascal;
+  showPascal();
+
   const partTools = Symbolic.partitionTools(SK_NUMBERS);
   const partTotal = el("partTotal"), partStart = el("partStart");
   const partText = p => p.length ? p.join(" + ") : "∅";

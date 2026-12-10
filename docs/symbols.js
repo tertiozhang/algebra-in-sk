@@ -418,6 +418,25 @@ const Symbolic = (() => {
     };
   }
 
+  function pascalTools(data) {
+    const {numeral} = numbers(data);
+    const {value} = partitionTools(data);
+    const at = parse(data.forward.at), rem = parse(data.remainder.term);
+    const row = parse(data.pascal.pascal), split = parse(data.pascal.split);
+    return n => {
+      const b = numeral(n), stream = [row, b], pair = [split, b];
+      const entries = Array.from({length:n+1}, (_, j) => {
+        const t = apply(at, numeral(j), stream);
+        return {coefficient:value(t), residue:value(apply(rem, t, b))};
+      });
+      const p = value([pair, "K"]), r = value([pair, ["S", "K"]]);
+      const first = entries.findIndex((entry, j) => j > 0 && entry.residue !== 0);
+      if (first !== p || entries[p].residue !== r || p*r !== n)
+        throw Error("Pascal row and factor pair disagree");
+      return {entries, p, r};
+    };
+  }
+
   function forward(data, weights, n) {
     const {numeral} = numbers(data);
     const {unit, allow, at} = data.forward;
@@ -782,5 +801,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

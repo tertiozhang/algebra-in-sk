@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=rings1">
-  <script defer src="actions.js?v=rings1"></script>
-  <script defer src="symbols.js?v=rings1"></script>
-  <script defer src="numbers.js?v=rings1"></script>
-  <script defer src="atlas.js?v=rings1"></script>
+  <link rel="stylesheet" href="lesson.css?v=pascal1">
+  <script defer src="actions.js?v=pascal1"></script>
+  <script defer src="symbols.js?v=pascal1"></script>
+  <script defer src="numbers.js?v=pascal1"></script>
+  <script defer src="atlas.js?v=pascal1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -794,6 +794,23 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <strong>Neck</strong><div id="neckSK" class="skline"></div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/necklaces.md">From rotations to Fermat’s little theorem ↗</a>
+        </section>
+        <section class="logicLab" id="pascal" aria-label="Pascal’s triangle">
+          <h2>Can a row of Pascal’s triangle split its own number?</h2>
+          <p>Each column counts the ways to choose that many positions. Divide each count by the row number. Start at column 1 and find the first nonzero remainder. Include the right edge.</p>
+          <div class="logicInputs"><label>Row n <select id="pascalN"></select></label></div>
+          <div id="pascalStrip" role="list" aria-label="Column, count and remainder"></div>
+          <div id="pascalAnswer" class="skline" aria-live="polite"></div>
+          <p id="pascalWhy"></p>
+          <div id="pascalOrbit" aria-label="Rows of the equally spaced pattern"></div>
+          <p>These are the rotations of the one evenly spaced pattern in the highlighted column. All other patterns there have n different readings. Only the short group contributes to the remainder.</p>
+          <details>
+            <summary>Inspect the SK terms</summary>
+            <p>Pascal adds a stream to a copy shifted one place. Factor scans the stream in SK. The diagram draws the exceptional rows from the two numbers Factor returns.</p>
+            <strong>Pascal</strong><div id="pascalSK" class="skline"></div>
+            <strong>Factor</strong><div id="factorPairSK" class="skline"></div>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/pascal.md">Why the first remainder gives the other factor ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>

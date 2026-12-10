@@ -74,6 +74,8 @@
 
 [项链的旋转](research/necklaces.py)用 252 行颜色序列核对 52 个固定行数和 16 组商余，另查重复颜色与整圈旋转。[中文推导](研究日志.md#L4500) · [英文证明](research/necklaces.md) · [交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers/necklaces)。
 
+[杨辉三角和最小素因子](research/pascal.py)核对 65 项及 8 对 SK 读数，独立检查短周期子集至第 16 行、组合数同余至第 500 行。[中文推导](研究日志.md#L4563) · [英文证明](research/pascal.md) · [交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers/pascal)。
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。
@@ -355,6 +357,7 @@ python3 -B research/forward_steps.py
 python3 -B research/partitions.py
 python3 -B research/permutation_sign.py
 python3 -B research/necklaces.py
+python3 -B research/pascal.py
 python3 -B research/atlas.py
 python3 -B research/semigroups.py
 python3 -B research/check_synthesis.py
