@@ -71,6 +71,7 @@ from pascal import build as pascal_terms
 from pascal_gcd import build as pascal_gcd_terms
 from strong_divisibility import build as strong_terms
 from lucas_triangle import build as lucas_triangle_terms
+from zero_returns import build as zero_return_terms
 from clock_meet import build as clock_meet_terms
 from rational_paths import build as rational_terms
 from root_two import build as root_two_terms
@@ -318,6 +319,7 @@ if __name__ == "__main__":
     numbers["pascalGcd"] = pascal_gcd_terms()
     numbers["strong"] = strong_terms()
     numbers["lucasTriangle"] = lucas_triangle_terms()
+    numbers["zeroReturns"] = zero_return_terms()
     numbers["clockMeet"] = clock_meet_terms()
     numbers["rationals"] = rational_terms()
     numbers["rootTwo"] = root_two_terms()

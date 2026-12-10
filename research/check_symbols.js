@@ -564,6 +564,28 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
   }
   console.log(total,"triangle cells,",certified,"SK values and two first fractions");
 }
+{
+  const run = Symbolic.zeroReturnTools(SK_NUMBERS);
+  const periods = [30,15,6,3,3,6,null];
+  assert.equal(SK_NUMBERS.zeroReturns.examples.length,periods.length);
+  for (const [i,example] of SK_NUMBERS.zeroReturns.examples.entries()) {
+    const {m,u,period,start,size,at,watch} = run(example);
+    assert.equal(period,periods[i]);
+    assert.equal(start,i===6 ? 2 : 0);
+    const zero = watch(0), one = watch(1);
+    assert.equal(zero.span,3);
+    assert.equal(one.span,period);
+    let power = 1;
+    for (let j=0; j<2*size+start; j++) {
+      const ref = [0,power,(m-u*power%m)%m][j%3];
+      assert.equal(at(j),ref);
+      assert.equal(zero.lit(j),ref===0);
+      assert.equal(one.lit(j),ref===1);
+      if (j%3===2) power = power*u**3%m;
+    }
+  }
+  console.log("Seven three-step zero patterns with two SK markers each");
+}
 const meetClocks = Symbolic.clockTools(SK_NUMBERS);
 const smallClocks = [null];
 for (let m = 1; m <= 4; m++) for (let a = 0; a < m; a++) smallClocks.push([a, m]);

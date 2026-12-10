@@ -535,6 +535,46 @@ const Symbolic = (() => {
     };
   }
 
+  function zeroReturnTools(data) {
+    const {numeral} = numbers(data), {observe,value,read} = partitionTools(data);
+    const terms = Object.fromEntries(
+      Object.entries(data.zeroReturns.terms).map(([name,s]) => [name,parse(s)]));
+    return ([m,u]) => {
+      const args = [numeral(m),numeral(u)], a = (m-u)%m, b = (m-u*u%m)%m;
+      const result = observe(apply(terms.period,...args,"skip","f","x"));
+      const missing = Array.isArray(result) && result[0][0] === "skip";
+      const d = missing ? null : value(apply(terms.order,...args));
+      const period = missing ? null : value([terms.join,numeral(d)]);
+      // Compare the shortcut to a direct walk, including a possible transient.
+      const seen = new Map(), xs = [];
+      let x = 0, y = 1;
+      while (!seen.has(m*x+y)) {
+        seen.set(m*x+y,xs.length);
+        xs.push(x);
+        [x,y] = [y,(a*y+b*x)%m];
+      }
+      const start = seen.get(m*x+y), size = xs.length-start;
+      if (period !== (start ? null : size) ||
+          (!missing && read(result) !== period))
+        throw Error("Pair walk and SK period differ");
+      function at(i) {
+        return i<start ? xs[i] : xs[start+(i-start)%size];
+      }
+      function watch(c) {
+        const bits = xs.map(v => observe(apply(terms.mark,numeral(c),numeral(v),"yes","no")));
+        if (bits.some((v,i) => v !== (xs[i]===c ? "yes" : "no"))) throw Error("Wrong marker");
+        const lit = i => bits[i<start ? i : start+(i-start)%size] === "yes";
+        // A shift agrees forever if it agrees on the prefix and one cycle.
+        let span = null;
+        for (let k=1; k<=size; k++) {
+          if (bits.every((_,i) => lit(i) === lit(i+k))) { span = k; break; }
+        }
+        return {lit,span};
+      }
+      return {m,u,a,b,d,period,start,size,at,watch};
+    };
+  }
+
   function clockTools(data) {
     const {B, numeral} = numbers(data), {observe, read} = partitionTools(data);
     const {clock, meet, read:reader} = Object.fromEntries(
@@ -1730,5 +1770,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

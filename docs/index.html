@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=lucas1">
-  <script defer src="actions.js?v=lucas1"></script>
-  <script defer src="symbols.js?v=lucas1"></script>
-  <script defer src="numbers.js?v=lucas1"></script>
-  <script defer src="atlas.js?v=lucas1"></script>
+  <link rel="stylesheet" href="lesson.css?v=zero1">
+  <script defer src="actions.js?v=zero1"></script>
+  <script defer src="symbols.js?v=zero1"></script>
+  <script defer src="numbers.js?v=zero1"></script>
+  <script defer src="atlas.js?v=zero1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -878,6 +878,24 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <p>SK checks the rule for the entire sequence and computes certified entries by addition and multiplication or by a power. In rejected examples, exact fractions are shown only to locate counterexamples.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/lucas_triangle.md">Two families and arbitrarily late fractions ↗</a>
             <details><summary>Expanded SK terms</summary><div class="skline" id="lcCode"></div></details>
+          </details>
+        </section>
+        <section class="logicLab" id="zero-returns" aria-label="Zero positions and full periods">
+          <h2>Can a single light reveal the full period?</h2>
+          <p class="guide">Start with 0, 1. Each step keeps only the remainder. Every example lights up at exactly the same positions when you watch for 0. Try watching for 1 instead.</p>
+          <div class="logicInputs">
+            <label>Rule <select id="zrRule"></select></label>
+            <label>Light up on <select id="zrMark"><option value="0">0</option><option value="1">1</option></select></label>
+          </div>
+          <p id="zrRuleText"></p>
+          <div id="zrStrip" role="group" aria-label="Remainders in groups of three"></div>
+          <div id="zrResult" aria-live="polite"></div>
+          <details>
+            <summary>Why does changing the light work?</summary>
+            <p>The first zero after the start is at step 3. If the light for 1 repeated after a shift not divisible by 3, repeated shifts would put a 1 on a zero. So its period must be a multiple of 3. One step before the repeated 1 we then see 0. The pair (0, 1) has returned.</p>
+            <p>Here a = −u and b = −u² modulo m. Three steps multiply both coordinates by u³. When u has an inverse, SK finds the first positive power d of u giving 1, then takes the least common multiple of 3 and d. The displayed residues come from walking the recurrence directly. SK tests each light.</p>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/zero_returns.md">Periods, prime gaps and a four-step counterexample ↗</a>
+            <details><summary>Expanded SK terms</summary><div class="skline" id="zrCode"></div></details>
           </details>
         </section>
         <section class="logicLab" id="clocks" aria-label="Intersecting clocks">

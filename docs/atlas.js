@@ -103,6 +103,7 @@ function select() {
     if (view === "pascal-gcd") $("pascal-gcd").scrollIntoView({block:"start"});
     if (view === "strong") $("strong").scrollIntoView({block:"start"});
     if (view === "lucas-triangle") $("lucas-triangle").scrollIntoView({block:"start"});
+    if (view === "zero-returns") $("zero-returns").scrollIntoView({block:"start"});
     if (view === "clocks") $("clocks").scrollIntoView({block:"start"});
     if (view === "rationals") $("rationals").scrollIntoView({block:"start"});
     if (view === "root-two") $("root-two").scrollIntoView({block:"start"});

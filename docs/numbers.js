@@ -1263,6 +1263,47 @@
   lcRow.onchange = lcShow;
   lcChange();
 
+  const zrData = SK_NUMBERS.zeroReturns, zrRun = Symbolic.zeroReturnTools(SK_NUMBERS);
+  const zrRule = el("zrRule"), zrMark = el("zrMark"), zrStrip = el("zrStrip");
+  zrData.examples.forEach(([m,u],i) => zrRule.add(new Option("mod " + m + " · u = " + u,i)));
+  el("zrCode").textContent = Object.entries(zrData.terms).map(([k,s]) =>
+    k[0].toUpperCase()+k.slice(1)+" = "+s).join("\n\n");
+  let zrPlan;
+  function zrShow() {
+    const {period,d,at,start,size} = zrPlan, c = +zrMark.value, {span,lit} = zrPlan.watch(c);
+    zrStrip.replaceChildren();
+    for (let i=0; i<30; i+=3) {
+      const group = document.createElement("div"), label = document.createElement("small");
+      label.textContent = "Steps " + i + "–" + (i+2);
+      group.append(label);
+      for (let j=i; j<i+3; j++) {
+        const lamp = document.createElement("span");
+        lamp.textContent = at(j);
+        if (lit(j)) lamp.className = "zrOn";
+        lamp.setAttribute("aria-label","Step "+j+", remainder "+at(j)+(lit(j)?", lit":", off"));
+        group.append(lamp);
+      }
+      zrStrip.append(group);
+    }
+    const summary = document.createElement("strong"), why = document.createElement("p");
+    summary.textContent = "Light period: " + (span || "none from the start") +
+      "   ·   Pair period: " + (period || "none from the start");
+    why.textContent = period ? "The first power of u giving remainder 1 has exponent " + d +
+      ". SK returns lcm(3, " + d + ") = " + period + ". " +
+      (span===period ? "The light reveals the whole cycle." : "The light repeats before the pair returns.")
+      : "SK rejects this rule because u and the modulus share a factor. The pair never returns to (0, 1). A cycle of length " + size + " starts at step " + start + ".";
+    el("zrResult").replaceChildren(summary,why);
+  }
+  function zrChange() {
+    zrPlan = zrRun(zrData.examples[+zrRule.value]);
+    const {a,b,m} = zrPlan;
+    el("zrRuleText").textContent = "Next = ("+a+" × latest + "+b+" × previous) mod "+m;
+    zrShow();
+  }
+  zrRule.onchange = zrChange;
+  zrMark.onchange = zrShow;
+  zrChange();
+
   const readClock = Symbolic.clockTools(SK_NUMBERS);
   const clockCase = el("clockCase"), clockA = el("clockA"), clockB = el("clockB");
   for (const [picker, period, start] of [[clockA, 4, 1], [clockB, 6, 3]]) {

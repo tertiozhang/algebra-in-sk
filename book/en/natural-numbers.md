@@ -4283,4 +4283,82 @@ At the center of row 12 we need `F(12) / (F(6) × F(6))`. Among the first twelve
 
 [Compare rows 11 and 12](https://tertiozhang.github.io/algebra-in-sk/#numbers/lucas-triangle) · [Why these two families and how a fraction can hide arbitrarily long](../../research/lucas_triangle.md) · [SK terms](../../research/lucas_triangle.py)
 
+## Can one light reveal a whole cycle?
+
+Imagine a light that turns on whenever the number you read equals a chosen number. Write ● for on and · for off. Fixing one input of our equality test `Eq` makes just such a light.
+
+```text
+I     := S K K
+B     := S (K S) K
+N     := S B
+Mark  := [cx] Eq c x
+
+Mark 0 9 yes no   →* no
+Mark 1 1 yes no   →* yes
+```
+
+Start with 0, 1. Multiply the latest number by 3, add the previous number, divide by 5 and keep only the remainder. The third number is 3. Then 3 × 3 + 1 gives 10, leaving 0 again. We number the positions from 0.
+
+```text
+i          0  1  2   3  4  5   6  7  8   9 10 11  12 13
+X          0  1  3   0  3  4   0  4  2   0  2  1   0  1
+Mark 0     ●  ·  ·   ●  ·  ·   ●  ·  ·   ●  ·  ·   ●  ·
+Mark 1     ·  ●  ·   ·  ·  ·   ·  ·  ·   ·  ·  ●   ·  ●
+```
+
+**Does a zero mean we have started over?** At position 3 the zero is followed by 3. Only at position 12 do we see the starting pair 0, 1 again. Each new number depends only on the last two, so everything repeats from there. The shortest length of a repeating block is its **period**.
+
+Watch for 0 and the light repeats every three steps. Watch for 1 and it lights up at positions 1 and 11. The gaps between flashes alternate between 10 steps and 2 steps. The whole pattern takes 12 steps to repeat.
+
+Why does watching for 1 work? Starting at position 1, the light must flash again after each whole period of the light. If that period leaves remainder 2 on division by 3, the first jump lands on a zero. If it leaves remainder 1, the second jump lands on a zero. So the period must be a multiple of 3. One period after position 1 we have a 1 with a 0 right before it. The starting pair has returned.
+
+### Predict the period
+
+Choose a divisor `m ≥ 2` and a positive number `u` below `m` with no common factor greater than 1. Use the remainders of `−u` and `−u²` as the weights of the latest and previous numbers. For a negative number, keep adding `m` until you reach the range from 0 to `m−1`. Above, `m=5` and `u=2` give weights 3 and 1.
+
+After 0, 1 the next three entries are the remainders of −u, 0 and u³. **Every three steps multiply the whole pair by u³ and take remainders.** To get back to the start, we need a whole number of three-step blocks. We also need the same number of individual multiplications by `u` to take 1 back to 1.
+
+First find how many multiplications it takes to return to 1. [DivMod](#how-many-full-bags) passes a quotient `q` and remainder `r` to `Again`. Only the remainder matters. If it equals 1, count this last step. Otherwise add one to the remaining distance.
+
+```text
+Again  := [gmuqr] Eq r 1 1 (N (g g m u r))
+Walk   := [gmux] DivMod (B x u) m (Again g m u)
+Order  := [mu] Walk Walk m u 1
+
+Order 5 2  ↝  4
+1 → 2 → 4 → 3 → 1
+```
+
+Now find the smallest positive number divisible by both 3 and that distance. This is their **least common multiple**. If 3 divides `d`, use `d`. Otherwise use `3d`. The [greatest common divisor](#can-four-terms-certify-a-whole-sequence) `G` lets `Period` check the inputs before starting the walk.
+
+```text
+Pick   := [dqr] r (K (B 3 d)) d
+Join   := [d] DivMod d 3 (Pick d)
+Period := [mu] Eq (G m u) 1 (Join (Order m u))
+```
+
+```text
+Period 5 2 z    ↝  Join 4   ↝ 12
+Period 7 2 z    ↝  Join 3   ↝  3
+Period 11 2 z   ↝  Join 10  ↝ 30
+Period 6 2 z    →* z
+```
+
+The last line returns the fallback `z`. Multiplying by 2 modulo 6 takes us from 1 to 2, 4, 2, 4, … and never back to 1. There is a later cycle, but the initial pair never returns.
+
+### How many periods can the same zeros hide?
+
+Keep the divisor 11 and try four multipliers. Watch for 0 and all four lights agree forever. Watch for 1 and each shows its own period.
+
+```text
+m = 11
+u             1   10    3    2
+Order m u     1    2    5   10
+Period m u z  3    6   15   30
+```
+
+We used the fact that zeros occur exactly every three steps. A gap of four can behave differently. Repeat 0, 1, 2, 1. The numbers have period 4 but the light for 1 repeats every two steps.
+
+[Switch between 0 and 1](https://tertiozhang.github.io/algebra-in-sk/#numbers/zero-returns) · [Proof and counterexamples](../../research/zero_returns.md) · [SK calculations](../../research/zero_returns.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.
