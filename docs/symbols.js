@@ -372,7 +372,7 @@ const Symbolic = (() => {
       }
       return result;
     }
-    return {total, transform, values, value:t => read(observe(apply(t, "f", "x")))};
+    return {total, transform, values, observe, read, value:t => read(observe(apply(t, "f", "x")))};
   }
 
   function permutationTools(data) {
@@ -434,6 +434,27 @@ const Symbolic = (() => {
       if (first !== p || entries[p].residue !== r || p*r !== n)
         throw Error("Pascal row and factor pair disagree");
       return {entries, p, r};
+    };
+  }
+
+  function clockTools(data) {
+    const {B, numeral} = numbers(data), {observe, read} = partitionTools(data);
+    const {clock, meet, read:reader} = Object.fromEntries(
+      Object.entries(data.clockMeet).map(([k, s]) => [k, parse(s)]));
+    function result(t) {
+      const out = observe(apply(t, apply(reader, "pair", "f", "x"), "never"));
+      if (out === "never") return null;
+      if (out[0][0] !== "pair") throw Error("Malformed schedule");
+      return [read(out[0][1]), read(out[1])];
+    }
+    return inputs => {
+      const [x, y, z] = inputs.map(c => c === null ? numeral(0) : apply(clock, ...c.map(numeral)));
+      const both = apply(meet, x, y);
+      if (z === undefined) return result(both);
+      const left = result(apply(meet, both, z));
+      const right = result(apply(B, [meet, x], [meet, y], z));
+      if (String(left) !== String(right)) throw Error("Clock composition failed");
+      return left;
     };
   }
 
@@ -801,5 +822,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

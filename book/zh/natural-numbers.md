@@ -1793,4 +1793,79 @@ Factor 7 (S K) ⇒ 1
 
 [换一行试试](https://tertiozhang.github.io/algebra-in-sk/#numbers/pascal) · [为什么等距图案给出另一个因子](../../研究日志.md#L4563) · [复核程序](../../research/pascal.py)
 
+## 两只钟什么时候一起响
+
+时间从 0 开始，一格一格往前走。`Clock a m` 表示第 a 格第一次响，以后每 m 格响一次。规定 m 至少是 1，a 从 0 到 m−1。先给它写一个能展开成 S、K 的定义。
+
+```text
+Clock := [amhz] h a m
+Never := 0
+All   := Clock 0 1
+
+Clock 1 4 h z →* h 1 4
+Never h z     →* z
+All h z       →* h 0 1
+```
+
+给一只钟两个东西。它有响铃时间，就把首次时间和周期交给 h。它永远不响，就交回 z。`Never` 恰好可以用学过的数字 0 来写。注意，**永远不响**和**第 0 格就响**是两回事。`All` 每一格都响。
+
+`Clock 1 4` 在 1、5、9、13、17、21、… 响。`Clock 3 6` 在 3、9、15、21、… 响。它们第一次一起响是在 9，下一次在 21，中间隔了 12 格。我们要把答案也写成一只钟，这样就能继续拿它做运算。
+
+### 怎样把两只钟合成一只
+
+`Meet` 只保留双方都响的时刻。下面的短名字沿用前面的[辗转相除](#哪些位置能走到)、[带余除法](#装满了几袋)和[余数](#八颗豆子每三颗一组)。P 取前一个数，A 做加法，B 在两个数之间做乘法。先看最后一行。`Meet` 打开第一只钟，`Open` 打开第二只钟，只要有一只永远不响，就交回 z。
+
+```text
+Delta  := [nab] A (B (P n) a) b
+Finish := [hzamluqr] r (K z) (h (A a (B m (Rem (B u q) l))) (B m l))
+Use    := [hzamncduv] DivMod c d (Finish h z a m (DivMod n d K) u)
+Align  := [hzambn] Euclid m n (Use h z a m n (Delta n a b))
+                              (Use h z a m n (Delta n b a))
+Open   := [yhzam] y (Align h z a m) z
+Meet   := [xyhz] x (Open y h z) z
+```
+
+先读结果。⇒ 表示按响铃时间读出的答案。
+
+```text
+Meet (Clock 1 4) (Clock 3 6) ⇒ Clock 9 12
+Meet (Clock 1 4) (Clock 2 6) ⇒ Never
+Meet (Clock 0 2) (Clock 0 3) ⇒ Clock 0 6
+```
+
+为什么第二行没有共同时间？从 1 开始每次加 4，始终是奇数。从 2 开始每次加 6，始终是偶数。等多久也碰不到。
+
+再看第一行，怎样直接算出 9？从第一只钟的 1 出发，每走一步就前进 4 格。在第二只钟上每 6 格绕回原处，所以前进 4 格等于后退 2 格。要从 1 走到 3，可以后退 4 格，也可以后退 16 格。两者相差两圈。
+
+```text
+Euclid 4 6 j l      ⇒ l 2 1 1
+Delta 6 3 1         ⇒ 16
+DivMod 16 2         ⇒ (8, 0)
+DivMod 6 2 K        ⇒ 3
+Rem (B 1 8) 3       ⇒ 2
+A 1 (B 4 2)         ⇒ 9
+B 4 3               ⇒ 12
+```
+
+`Euclid` 告诉我们 `6 − 4 = 2`。`Delta 6 3 1` 给出 `5 × 3 + 1 = 16`，它和 `1 − 3` 相差整整三圈。这样只要自然数就能记录后退的距离。16 除以 2 得 8 步。每走 3 步就回到第二只钟的同一格，8 步和 2 步效果一样。去掉整圈，第一次相遇在 `1 + 4 × 2 = 9`，以后每 `4 × 3 = 12` 格再遇一次。
+
+### 一只钟怎样变成一个运算
+
+把 `Meet` 的第一个位置填上 X，留下第二个位置。`Meet X` 就成了一个动作，它接收一只钟，只留下 X 也响的时刻。下面把 B 用在两个动作上，B 就负责把它们接起来。
+
+```text
+X := Clock 1 2
+Y := Clock 2 3
+Z := Clock 1 4
+
+Meet X Y              ⇒ Clock 5 6
+Meet (Meet X Y) Z     ⇒ Clock 5 12
+B (Meet X) (Meet Y) Z ⇒ Clock 5 12
+Meet X All            ⇒ X
+```
+
+一条路先把 X、Y 合成一只钟，再跟 Z 合并。另一条路先让 Y 筛选 Z，再由 X 筛选。两条路都留下三只钟同时响的时刻。**从动作里还能找回原来的钟。** 只要给 `Meet X` 一只每时每刻都响的钟 `All`，剩下的恰好就是 X 的全部响铃时间。
+
+[选择两只钟的起点](https://tertiozhang.github.io/algebra-in-sk/#numbers/clocks) · [一般证明](../../研究日志.md#L4615) · [复核程序](../../research/clock_meet.py)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。

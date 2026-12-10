@@ -42,6 +42,15 @@
 .logicInputs label{font-weight:520;color:var(--sub)}
 .logicInputs select{font:inherit;color:var(--ink);padding:6px 9px;background:white;border:1px solid #c9cede;border-radius:8px}
 #logicMeaning{margin:4px 0 12px;font-size:.89rem}
+#clockInputs[hidden]{display:none}
+#clockCase{max-width:100%}
+#clockTicks{display:grid;gap:14px;margin:16px 0}
+#clockTicks table{width:100%;table-layout:fixed;border-spacing:2px;font:.84rem var(--mono)}
+#clockTicks th,#clockTicks td{padding:4px 0;text-align:center;border:0;border-radius:4px;color:var(--sub);background:#f4f6fb}
+#clockTicks th:first-child{width:92px;text-align:left;background:transparent;color:var(--ink)}
+#clockTicks .ringing{background:#eeebff;color:#4b38bd}
+#clockTicks .together{background:#d9f6ec;color:#07634d;font-weight:600}
+@media(max-width:540px){#clockTicks table{font-size:.68rem;border-spacing:1px}#clockTicks th:first-child{width:66px}}
 #pascalStrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:6px;margin:14px 0}
 #pascalStrip div{display:grid;justify-items:center;gap:5px;background:#f4f5fa;border-radius:10px;padding:9px 1px;color:var(--sub);font-size:.8rem}
 #pascalStrip div:first-child{background:white;border:1px dashed var(--line)}

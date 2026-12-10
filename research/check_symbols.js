@@ -465,6 +465,23 @@ for (let n = 2; n <= 9; n++) {
   assert.deepEqual([p, r], [d, n/d]);
 }
 console.log("52 binomial coefficients, their residues and 8 factor pairs");
+const meetClocks = Symbolic.clockTools(SK_NUMBERS);
+const smallClocks = [null];
+for (let m = 1; m <= 4; m++) for (let a = 0; a < m; a++) smallClocks.push([a, m]);
+function checkClock(inputs) {
+  const output = meetClocks(inputs);
+  const bound = inputs.reduce((p, c) => p * (c ? c[1] : 1), 1);
+  const ticks = Array.from({length:2*bound}, (_, t) => t);
+  const hits = ticks.filter(t => inputs.every(c => c && t % c[1] === c[0]));
+  if (!hits.length) assert.equal(output, null);
+  else assert.deepEqual(Array.from(output), [hits[0], hits[1]-hits[0]]);
+}
+for (const x of smallClocks) for (const y of smallClocks) checkClock([x, y]);
+for (let a = 0; a < 4; a++) for (let b = 0; b < 6; b++) checkClock([[a, 4], [b, 6]]);
+for (const triple of [[[1, 2], [2, 3], [1, 4]], [[1, 2], [0, 2], [1, 3]],
+                      [[0, 3], [2, 3], [0, 1]], [[0, 2], [0, 3], [0, 1]],
+                      [[0, 1], null, [0, 3]], [[1, 2], [1, 2], [0, 1]]]) checkClock(triple);
+console.log("145 pairs of schedules and 6 triples in both forms");
 const pt = Symbolic.partitionTools(SK_NUMBERS);
 let partitionsChecked = 0;
 function doublePartitions(m) {

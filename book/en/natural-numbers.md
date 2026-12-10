@@ -1793,4 +1793,79 @@ The word “first” matters. Column 4 of row 6 also leaves 3, but `4 × 3` does
 
 [Try another row](https://tertiozhang.github.io/algebra-in-sk/#numbers/pascal) · [Why equal spacing gives the other factor](../../research/pascal.md) · [Reproduction](../../research/pascal.py)
 
+## When do two clocks ring together?
+
+Time starts at 0 and advances one tick at a time. `Clock a m` first rings at tick a, then every m ticks. We require m ≥ 1 and 0 ≤ a < m. Here is a definition that expands into S and K.
+
+```text
+Clock := [amhz] h a m
+Never := 0
+All   := Clock 0 1
+
+Clock 1 4 h z →* h 1 4
+Never h z     →* z
+All h z       →* h 0 1
+```
+
+Give a clock two things. If it ever rings, it passes its first tick and period to h. If it never rings, it returns z. The numeral 0 already does the job of `Never`. **Never ringing** is different from **ringing at tick zero**. `All` rings on every tick.
+
+`Clock 1 4` rings at 1, 5, 9, 13, 17, 21, … and `Clock 3 6` rings at 3, 9, 15, 21, …. They first ring together at 9, then at 21, a gap of 12 ticks. We want the answer to be a clock too, so we can use it in another calculation.
+
+### Combine two clocks
+
+`Meet` keeps only the ticks shared by both clocks. Reuse [Euclid](#which-totals-can-we-reach), [division with remainder](#how-many-full-bags) and the [remainder](#eight-beans-in-groups-of-three). P takes the predecessor, A adds and B multiplies two numbers. Start with the last line. `Meet` opens the first clock, `Open` opens the second, and either can return z if it never rings.
+
+```text
+Delta  := [nab] A (B (P n) a) b
+Finish := [hzamluqr] r (K z) (h (A a (B m (Rem (B u q) l))) (B m l))
+Use    := [hzamncduv] DivMod c d (Finish h z a m (DivMod n d K) u)
+Align  := [hzambn] Euclid m n (Use h z a m n (Delta n a b))
+                              (Use h z a m n (Delta n b a))
+Open   := [yhzam] y (Align h z a m) z
+Meet   := [xyhz] x (Open y h z) z
+```
+
+Read the results first. The arrow ⇒ records the schedule we observe.
+
+```text
+Meet (Clock 1 4) (Clock 3 6) ⇒ Clock 9 12
+Meet (Clock 1 4) (Clock 2 6) ⇒ Never
+Meet (Clock 0 2) (Clock 0 3) ⇒ Clock 0 6
+```
+
+Why is there no shared tick on the second line? Starting at 1 and adding 4 always gives an odd number. Starting at 2 and adding 6 always gives an even number. No amount of waiting can bring them together.
+
+How can we calculate 9 on the first line? Start at 1 and move in steps of 4. On the second clock a full turn takes 6 ticks, so moving forward 4 is the same as moving back 2. To get from 1 to 3 we could move back 4 ticks or 16 ticks. The difference is two full turns.
+
+```text
+Euclid 4 6 j l      ⇒ l 2 1 1
+Delta 6 3 1         ⇒ 16
+DivMod 16 2         ⇒ (8, 0)
+DivMod 6 2 K        ⇒ 3
+Rem (B 1 8) 3       ⇒ 2
+A 1 (B 4 2)         ⇒ 9
+B 4 3               ⇒ 12
+```
+
+`Euclid` tells us `6 − 4 = 2`. The expression `Delta 6 3 1` gives `5 × 3 + 1 = 16`, which differs from `1 − 3` by three full turns. This lets us describe a backward move with natural numbers. Divide 16 by 2 to get 8 steps. Every 3 steps bring us back to the same reading on the second clock, so 8 steps have the same effect as 2. Removing full turns gives the first meeting at `1 + 4 × 2 = 9` and another meeting every `4 × 3 = 12` ticks.
+
+### Turn a clock into an operation
+
+Fill the first position of `Meet` with X and leave the second open. Now `Meet X` takes a clock and keeps only the ticks when X also rings. Apply B to two such actions and it composes them.
+
+```text
+X := Clock 1 2
+Y := Clock 2 3
+Z := Clock 1 4
+
+Meet X Y              ⇒ Clock 5 6
+Meet (Meet X Y) Z     ⇒ Clock 5 12
+B (Meet X) (Meet Y) Z ⇒ Clock 5 12
+Meet X All            ⇒ X
+```
+
+One route combines X and Y into a clock, then combines it with Z. The other filters Z through Y and then through X. Both keep exactly the ticks shared by all three. **We can recover the original clock from its action.** Give `Meet X` the clock `All` that rings at every tick. What remains is precisely the schedule of X.
+
+[Choose two starting ticks](https://tertiozhang.github.io/algebra-in-sk/#numbers/clocks) · [General proof](../../research/clock_meet.md) · [Reproduction](../../research/clock_meet.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

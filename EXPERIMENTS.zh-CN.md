@@ -76,6 +76,8 @@
 
 [杨辉三角和最小素因子](research/pascal.py)核对 65 项及 8 对 SK 读数，独立检查短周期子集至第 16 行、组合数同余至第 500 行。[中文推导](研究日志.md#L4563) · [英文证明](research/pascal.md) · [交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers/pascal)。
 
+[时钟交集](research/clock_meet.py)核对 127 个时钟对和 6 组三只钟的两种合并方式，覆盖空集和周期不互素的情形。[中文推导](研究日志.md#L4615) · [英文证明](research/clock_meet.md) · [交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers/clocks)。
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。
@@ -358,6 +360,7 @@ python3 -B research/partitions.py
 python3 -B research/permutation_sign.py
 python3 -B research/necklaces.py
 python3 -B research/pascal.py
+python3 -B research/clock_meet.py
 python3 -B research/atlas.py
 python3 -B research/semigroups.py
 python3 -B research/check_synthesis.py

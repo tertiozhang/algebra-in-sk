@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=pascal1">
-  <script defer src="actions.js?v=pascal1"></script>
-  <script defer src="symbols.js?v=pascal1"></script>
-  <script defer src="numbers.js?v=pascal1"></script>
-  <script defer src="atlas.js?v=pascal1"></script>
+  <link rel="stylesheet" href="lesson.css?v=clocks1">
+  <script defer src="actions.js?v=clocks1"></script>
+  <script defer src="symbols.js?v=clocks1"></script>
+  <script defer src="numbers.js?v=clocks1"></script>
+  <script defer src="atlas.js?v=clocks1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -811,6 +811,31 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <strong>Factor</strong><div id="factorPairSK" class="skline"></div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/pascal.md">Why the first remainder gives the other factor ↗</a>
+        </section>
+        <section class="logicLab" id="clocks" aria-label="Intersecting clocks">
+          <h2>When do the clocks ring together?</h2>
+          <p>Clock 1 4 rings at 1, 5, 9 and every four ticks after that. Every green column is a time when all the clocks ring.</p>
+          <div class="logicInputs">
+            <label>Example <select id="clockCase">
+              <option value="pair">Two clocks · choose the starts</option>
+              <option value="three">Three clocks · a shared tick</option>
+              <option value="conflict">Three clocks · a conflict</option>
+            </select></label>
+          </div>
+          <div class="logicInputs" id="clockInputs">
+            <label>Every 4 ticks, start at <select id="clockA"></select></label>
+            <label>Every 6 ticks, start at <select id="clockB"></select></label>
+          </div>
+          <div id="clockTicks"></div>
+          <div id="clockAnswer" class="skline" aria-live="polite"></div>
+          <p id="clockWhy"></p>
+          <details>
+            <summary>Inspect the SK clock and the intersection operator</summary>
+            <p>Meet returns a schedule that can go straight into another Meet. The three-clock examples also compose two filters with B and check that both readings agree. SK computes the result before the page draws the first 24 ticks.</p>
+            <strong>Clock</strong><div id="clockSK" class="skline"></div>
+            <strong>Meet</strong><div id="meetSK" class="skline"></div>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/clock_meet.md">Why the result repeats and when it is empty ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>

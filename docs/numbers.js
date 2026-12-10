@@ -1090,6 +1090,61 @@
   pascalN.onchange = showPascal;
   showPascal();
 
+  const readClock = Symbolic.clockTools(SK_NUMBERS);
+  const clockCase = el("clockCase"), clockA = el("clockA"), clockB = el("clockB");
+  for (const [picker, period, start] of [[clockA, 4, 1], [clockB, 6, 3]]) {
+    for (let i = 0; i < period; i++) picker.add(new Option(i, i));
+    picker.value = start;
+    picker.onchange = showClocks;
+  }
+  el("clockSK").textContent = SK_NUMBERS.clockMeet.clock;
+  el("meetSK").textContent = SK_NUMBERS.clockMeet.meet;
+  function showClocks() {
+    const pair = clockCase.value === "pair";
+    el("clockInputs").hidden = !pair;
+    const inputs = pair ? [[+clockA.value, 4], [+clockB.value, 6]] :
+      clockCase.value === "three" ? [[1, 2], [2, 3], [1, 4]] : [[1, 2], [0, 2], [1, 3]];
+    const answer = readClock(inputs);
+    const name = c => c ? "Clock " + c.join(" ") : "Never";
+    const ticks = el("clockTicks");
+    ticks.replaceChildren();
+    for (const offset of [0, 12]) {
+      const table = document.createElement("table");
+      table.setAttribute("aria-label", "Ticks " + offset + " through " + (offset+11));
+      for (const c of [null, ...inputs]) {
+        const tr = table.insertRow();
+        const label = document.createElement("th");
+        label.scope = "row";
+        label.textContent = c ? name(c) : "Time";
+        tr.append(label);
+        for (let t = offset; t < offset+12; t++) {
+          const cell = document.createElement(c ? "td" : "th");
+          if (!c) cell.scope = "col";
+          const hit = c && t % c[1] === c[0];
+          const together = answer && t % answer[1] === answer[0];
+          cell.textContent = c ? (hit ? "●" : "·") : t;
+          if (c) cell.setAttribute("aria-label", hit ? "Rings" : "Silent");
+          if (together) cell.className = "together";
+          else if (hit) cell.className = "ringing";
+          tr.append(cell);
+        }
+      }
+      ticks.append(table);
+    }
+    const definitions = inputs.map((c, i) => "XYZ"[i] + " = " + name(c)).join("   ");
+    const forms = pair ? ["Meet X Y"] : ["Meet (Meet X Y) Z", "B (Meet X) (Meet Y) Z"];
+    el("clockAnswer").textContent = definitions + "\n" +
+      forms.map(f => f + "  ⇒  " + name(answer)).join("\n") +
+      (answer ? "\nFirst " + answer[0] + " · period " + answer[1] : "");
+    el("clockWhy").textContent = pair
+      ? (answer ? "The two starts have the same parity. The joint schedule repeats every 12 ticks."
+                : "One clock rings only on even ticks and the other only on odd ticks. They can never coincide.")
+      : (answer ? "Combining the first two clocks gives Clock 5 6. Combining that result with Clock 1 4 gives Clock 5 12."
+                : "The first two clocks require opposite parities. Adding a third condition cannot restore a missing tick.");
+  }
+  clockCase.onchange = showClocks;
+  showClocks();
+
   const partTools = Symbolic.partitionTools(SK_NUMBERS);
   const partTotal = el("partTotal"), partStart = el("partStart");
   const partText = p => p.length ? p.join(" + ") : "∅";
