@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=pract1">
-  <script defer src="actions.js?v=pract1"></script>
-  <script defer src="symbols.js?v=pract1"></script>
-  <script defer src="numbers.js?v=pract1"></script>
-  <script defer src="atlas.js?v=pract1"></script>
+  <link rel="stylesheet" href="lesson.css?v=pgcd1">
+  <script defer src="actions.js?v=pgcd1"></script>
+  <script defer src="symbols.js?v=pgcd1"></script>
+  <script defer src="numbers.js?v=pgcd1"></script>
+  <script defer src="atlas.js?v=pgcd1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -811,6 +811,34 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <strong>Factor</strong><div id="factorPairSK" class="skline"></div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/pascal.md">Why the first remainder gives the other factor ↗</a>
+        </section>
+        <section class="logicLab" id="pascal-gcd" aria-label="Pascal column challenge">
+          <h2>Which columns can you skip?</h2>
+          <p class="guide">Find the greatest common divisor (GCD) of all the entries between the two outer ones. Keep column 1. Can you reach the same GCD with fewer columns?</p>
+          <div class="logicInputs">
+            <label>Row <select id="pgRow"></select></label>
+            <div id="pgTarget"></div>
+          </div>
+          <div id="pgTrack" aria-label="Changes in the running GCD"></div>
+          <p class="guide">The steps above show every drop as you read from left to right. Now pick your own columns. The right half mirrors the left.</p>
+          <div id="pgGrid" role="group" aria-label="Choose column numbers"></div>
+          <div id="pgPresets">
+            <button type="button" id="pgPowers">Prime powers</button>
+            <button type="button" id="pgFew">Fewest with column 1</button>
+            <button type="button" id="pgClear">Keep only 1</button>
+          </div>
+          <div id="pgAnswer" aria-live="polite">
+            <strong id="pgChain"></strong>
+            <div id="pgDetail"></div>
+          </div>
+          <details>
+            <summary>Why try column 30 in row 60?</summary>
+            <p>The running GCD already reaches 1 at column 5. Column 30 changes nothing in that scan. But if we take just columns 1 and 4, their GCD is 15. Column 30 removes both factors 3 and 5 at once. No single prime power index can remove both.</p>
+            <p>Try swapping 4 for 8, 12, 16, 20, 24 or 28. These are all seven shortest selections on the left. Counting mirror positions and allowing any three interior columns gives 28 solutions. The only column they all share is 30.</p>
+            <p>The program reads the row’s prime factorization in pure SK to compute each running GCD and the final answer. The browser uses exact integers for your selection. A separate search found the shortest selections with column 1 fixed.</p>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/pascal_gcd.md">Why every prime power is needed across rows ↗</a>
+            <details><summary>Expanded SK terms</summary><div class="skline" id="pgTerms"></div></details>
+          </details>
         </section>
         <section class="logicLab" id="clocks" aria-label="Intersecting clocks">
           <h2>When do the clocks ring together?</h2>

@@ -68,6 +68,7 @@ from partitions import build as partition_terms
 from permutation_sign import build as permutation_terms
 from necklaces import build as necklace_terms
 from pascal import build as pascal_terms
+from pascal_gcd import build as pascal_gcd_terms
 from clock_meet import build as clock_meet_terms
 from rational_paths import build as rational_terms
 from root_two import build as root_two_terms
@@ -312,6 +313,7 @@ if __name__ == "__main__":
     numbers["permutations"] = permutation_terms()
     numbers["necklaces"] = necklace_terms()
     numbers["pascal"] = pascal_terms()
+    numbers["pascalGcd"] = pascal_gcd_terms()
     numbers["clockMeet"] = clock_meet_terms()
     numbers["rationals"] = rational_terms()
     numbers["rootTwo"] = root_two_terms()

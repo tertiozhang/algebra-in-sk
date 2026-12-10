@@ -1090,6 +1090,63 @@
   pascalN.onchange = showPascal;
   showPascal();
 
+  const pgPrepare = Symbolic.pascalGcdTools(SK_NUMBERS), pgData = SK_NUMBERS.pascalGcd;
+  const pgRow = el("pgRow"), pgGrid = el("pgGrid"), pgTrack = el("pgTrack");
+  for (const item of pgData.examples) pgRow.add(new Option(item.n,item.n));
+  let pgPlan, pgSet;
+  function pgDraw(cols) {
+    pgSet = new Set(cols);
+    const trace = pgPlan.trace(pgSet), done = trace.at(-1) === pgPlan.end;
+    for (const btn of pgGrid.children)
+      btn.setAttribute("aria-pressed",String(pgSet.has(+btn.textContent)));
+    const count = pgSet.size, best = pgPlan.shortest.length;
+    el("pgChain").textContent = "GCD   " + trace.join(" → ") + "   ·   " + count +
+      (count === 1 ? " column" : " columns") +
+      (done ? (count === best ? " · Shortest possible" : " · Target reached") : " · Keep going");
+    el("pgAnswer").classList.toggle("complete",done);
+    const picks = pgPlan.columns.filter(c => pgSet.has(c.j));
+    el("pgDetail").textContent = "Selected entries   " +
+      picks.map(c => "C(" + pgRow.value + ", " + c.j + ") = " + c.entry).join("   ·   ");
+  }
+  function pgChange() {
+    const row = pgData.examples.find(r => r.n === +pgRow.value);
+    pgPlan = pgPrepare(row);
+    el("pgTarget").textContent = "Whole row GCD   " + pgPlan.end;
+    pgGrid.replaceChildren();
+    pgTrack.replaceChildren();
+    for (const {j,before,g,entry} of pgPlan.columns) {
+      if (j === 1 || g !== before) {
+        if (j > 1) pgTrack.append("→");
+        const tile = document.createElement("div"), label = document.createElement("span");
+        const result = document.createElement("b");
+        label.textContent = "Column " + j;
+        result.textContent = g;
+        tile.append(label,result);
+        pgTrack.append(tile);
+      }
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = j;
+      btn.disabled = j === 1;
+      btn.setAttribute("aria-label","Column " + j + ", entry " + entry);
+      btn.onclick = () => {
+        if (pgSet.has(j)) pgSet.delete(j);
+        else pgSet.add(j);
+        pgDraw(pgSet);
+      };
+      pgGrid.append(btn);
+    }
+    el("pgTerms").textContent = "Record = " + row.card + "\n\nPrefix = " + pgData.prefix
+      + "\n\nWhole = " + pgData.whole;
+    pgDraw(pgPlan.powers);
+  }
+  pgRow.onchange = pgChange;
+  el("pgPowers").onclick = () => pgDraw(pgPlan.powers);
+  el("pgFew").onclick = () => pgDraw(pgPlan.shortest);
+  el("pgClear").onclick = () => pgDraw([1]);
+  pgRow.value = "60";
+  pgChange();
+
   const readClock = Symbolic.clockTools(SK_NUMBERS);
   const clockCase = el("clockCase"), clockA = el("clockA"), clockB = el("clockB");
   for (const [picker, period, start] of [[clockA, 4, 1], [clockB, 6, 3]]) {

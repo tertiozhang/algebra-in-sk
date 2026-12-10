@@ -4048,4 +4048,75 @@ Here is a shortcut. Leave 7, 10 and 1 on the table and take the other five cards
 
 [Change the deck](https://tertiozhang.github.io/algebra-in-sk/#numbers/practical) · [Full argument](../../research/practical_numbers.md) · [Calculations and search](../../research/practical_numbers.py)
 
+## Which columns can we leave out?
+
+Return to [Pascal’s triangle](#which-two-factors-are-hidden-in-pascals-triangle). Cover the two outer ones. **What is the largest positive integer that divides every entry left in the row?** We call it their greatest common divisor, or GCD. Let us try reading it from the prime record of the row number.
+
+```text
+I      := S K K
+B      := S (K S) K
+Eight  := [h] h 2 3
+Twelve := [h] B (h 2 2) (h 3 1)
+Mark   := [pea] a (K I) p
+Whole  := [c] c Mark 0
+```
+
+`Eight` records 8 = 2³. `Twelve` records 12 = 2² × 3. Each different prime gets one block. `Mark` takes a prime `p`, an exponent `e` and the answer `a` so far. If `a` is zero, doing something zero times leaves `p` untouched. If `a` is positive, `K I` runs at least once and leaves `I`, our name for 1.
+
+```text
+Whole Eight   →* Mark 2 3 0              →* 2
+Whole Twelve  →* Mark 2 2 (Mark 3 1 0)
+              →* Mark 2 2 3              →* I
+```
+
+Notice that `Mark` never uses `e`. If the row number is a positive power of 2, the answer is 2. If it contains both 2 and 3 as prime factors, the answer is 1. Neither calculation needs the exponents.
+
+### Open a row and check
+
+Read the column numbers, then row 8 of Pascal’s triangle. The last line gives the GCD from column 1 up to the current column.
+
+```text
+    0    1    2    3    4    5    6    7    8
+    1    8   28   56   70   56   28    8    1
+         8    4    4    2    2    2    2
+```
+
+Both 8 and 28 are divisible by 4. So is the next number, 56. At 70 we lose 4, but 2 still works. The answer never falls again. We get 2, just as `Whole Eight` predicted.
+
+### When does the answer drop?
+
+Break 12 into three cards marked 2, 2 and 3. Remove the first 2 at column 2. The second 2 waits until column 4 because its turn comes at 2 × 2. Remove the 3 at column 3. **Multiply the cards still on the table** to get the GCD so far. When none remain, the product is 1.
+
+Use the earlier comparison `C`. In `C t j I I p`, compare the card’s turn `t` with the column `j` we have reached. Keep `p` if its turn is still ahead. Otherwise use 1. The expression `B p t` gives the next turn for that prime.
+
+```text
+Part   := [jpe] e ([ft] B (C t j I I p) (f (B p t))) (K I) p
+Prefix := [cj] c (Part j)
+```
+
+```text
+                    1    2    3    4    5
+Choose 12 j        12   66  220  495  792
+Prefix Twelve j    12    6    2    1    1
+
+Prefix Twelve 3 f x  →* f (f x)
+```
+
+At column 3 only the second 2 is left, waiting for column 4. That is why the last calculation applies `f` twice. [The proof](../../research/pascal_gcd.md) explains why only columns numbered by prime powers can remove a card during this scan.
+
+### Can we read even fewer columns for the final answer?
+
+In row 60 the GCD reaches 1 at column 5. Start over and pick a few columns, keeping column 1. Try these two selections. The right side shows the GCD after each pick.
+
+```text
+ 1, 3, 4, 5       60 → 20 → 5 → 1
+ 1, 4, 30         60 → 15 → 1
+```
+
+Column 30 changed nothing in the original scan. But if we have picked just columns 1 and 4, we still have 15. The entry in column 30 is divisible by neither 3 nor 5. One pick removes both factors.
+
+Counting mirror positions separately and allowing any three columns, there are 28 ways to get 1. Every one of them uses column 30. Can you find another?
+
+[Pick your columns](https://tertiozhang.github.io/algebra-in-sk/#numbers/pascal-gcd) · [Why three is the minimum](../../research/pascal_gcd.md) · [SK terms and search](../../research/pascal_gcd.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

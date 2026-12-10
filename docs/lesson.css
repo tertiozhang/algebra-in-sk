@@ -221,6 +221,21 @@
 #pascalOrbit div{display:flex;gap:7px}
 #pascalOrbit span{width:17px;height:17px;border-radius:50%;background:#e1e5ef}
 #pascalOrbit .marked{background:#5146cf}
+#pgTarget{font-weight:600;color:#383462}
+#pgTrack,#pgPresets{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#pgTrack div{display:grid;justify-items:center;gap:4px;padding:8px 14px;border-radius:9px;background:#efefff;color:#403aa6}
+#pgTrack span{font-size:.79rem}
+#pgTrack b{font:600 1.18rem var(--mono)}
+#pgGrid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:12px 0}
+#pgGrid button,#pgPresets button{font:inherit;border:1px solid #d4d7e3;color:#424c69;background:white;cursor:pointer;padding:8px 10px;border-radius:8px}
+#pgGrid button{font:500 .94rem var(--mono);padding:8px 0}
+#pgGrid button[aria-pressed=true]{color:white;background:#5145cd;border-color:#5145cd}
+#pgGrid button:disabled{cursor:default;background:#37336b}
+#pgPresets button{font-size:.9rem}
+#pgAnswer{margin:14px 0;padding:13px 15px;background:#f4f5fa;border-radius:10px;color:#374464;overflow-wrap:anywhere}
+#pgAnswer.complete{background:#e4f7ed;color:#155b45}
+#pgDetail{font-size:.92rem;margin-top:5px}
+@media(max-width:620px){#pgGrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 #beadGallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin:12px 0 16px}
 #beadGallery div{display:grid;justify-items:center;gap:3px;background:#f6f7fa;border:1px solid transparent;border-radius:12px;padding:8px 2px;color:var(--sub);font-size:.82rem}
 #beadGallery .fixedRing{border-color:#129374;background:#e9faf4;color:#05654d}

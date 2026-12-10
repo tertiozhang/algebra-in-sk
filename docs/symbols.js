@@ -437,6 +437,38 @@ const Symbolic = (() => {
     };
   }
 
+  function pascalGcdTools(data) {
+    const {numeral} = numbers(data), {value} = partitionTools(data);
+    const src = data.pascalGcd, prefix = parse(src.prefix), whole = parse(src.whole);
+    function gcd(a,b) {
+      while (b) [a,b] = [b,a%b];
+      return a;
+    }
+    return example => {
+      const {n,card,blocks,shortest} = example, record = parse(card);
+      const end = value([whole,record]), columns = [];
+      let entry = 1n, g = n;
+      for (let j=1; j<=Math.floor(n/2); j++) {
+        entry = entry*BigInt(n-j+1)/BigInt(j);
+        const before = g, residue = Number(entry%BigInt(n));
+        g = value(apply(prefix,record,numeral(j)));
+        if (g !== gcd(before,residue)) throw Error("Prefix differs from the row");
+        columns.push({j,entry,residue,before,g});
+      }
+      if (g !== end) throw Error("Endpoint differs from the final prefix");
+      const powers = [1,...blocks.filter(([p]) => p<n).map(([p,e]) =>
+        p**e === n ? p**(e-1) : p**e)].sort((a,b) => a-b);
+      function trace(chosen) {
+        let d = n;
+        return columns.filter(c => chosen.has(c.j)).map(c => {
+          d = gcd(d,c.residue);
+          return d;
+        });
+      }
+      return {columns,end,powers,shortest,trace};
+    };
+  }
+
   function clockTools(data) {
     const {B, numeral} = numbers(data), {observe, read} = partitionTools(data);
     const {clock, meet, read:reader} = Object.fromEntries(
@@ -1632,5 +1664,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

@@ -465,6 +465,54 @@ for (let n = 2; n <= 9; n++) {
   assert.deepEqual([p, r], [d, n/d]);
 }
 console.log("52 binomial coefficients, their residues and 8 factor pairs");
+{
+  const prepare = Symbolic.pascalGcdTools(SK_NUMBERS);
+  let tested = 0;
+  for (const row of SK_NUMBERS.pascalGcd.examples) {
+    const {columns,end,powers,shortest,trace} = prepare(row);
+    // Add adjacent entries independently, including the reflected half of the row.
+    let line = [1n];
+    for (let i=0; i<row.n; i++)
+      line = [1n,...line.slice(1).map((x,j) => x+line[j]),1n];
+    let g = BigInt(row.n);
+    for (let j=1; j<row.n; j++) {
+      let a = line[j];
+      while (a) [g,a] = [a,g%a];
+      if (j <= columns.length) {
+        assert.equal(columns[j-1].entry,line[j]);
+        assert.equal(columns[j-1].g,Number(g));
+        tested++;
+      }
+    }
+    assert.equal(end,Number(g));
+    for (const cols of [powers,shortest]) assert.equal(trace(new Set(cols)).at(-1),end);
+    assert.equal(trace(new Set([1]))[0],row.n);
+    if (row.n === 60) {
+      assert.deepEqual(Array.from(powers),[1,3,4,5]);
+      assert.deepEqual(Array.from(shortest),[1,4,30]);
+      assert.deepEqual(Array.from(trace(new Set(shortest))),[60,15,1]);
+      assert.equal(columns[29].before,columns[29].g);
+      // Check all absolute triples, including pairs of mirrored positions.
+      let triples = 0;
+      const common = new Set(Array.from({length:59},(_,i) => i+1));
+      function gcd(a,b) {
+        while (b) [a,b] = [b,a%b];
+        return a;
+      }
+      for (let i=1; i<58; i++) for (let j=i+1; j<59; j++) {
+        const g = gcd(line[i],line[j]);
+        assert.ok(g > 1n);
+        for (let k=j+1; k<60; k++) if (gcd(g,line[k]) === 1n) {
+          triples++;
+          for (const col of common) if (col!==i && col!==j && col!==k) common.delete(col);
+        }
+      }
+      assert.equal(triples,28);
+      assert.deepEqual([...common],[30]);
+    }
+  }
+  console.log(tested,"SK prefix gcds checked against independently added rows");
+}
 const meetClocks = Symbolic.clockTools(SK_NUMBERS);
 const smallClocks = [null];
 for (let m = 1; m <= 4; m++) for (let a = 0; a < m; a++) smallClocks.push([a, m]);
