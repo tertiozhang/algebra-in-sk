@@ -93,6 +93,7 @@ function select() {
     if (view === "grids") $("grids").scrollIntoView({block:"start"});
     if (view === "brackets") $("brackets").scrollIntoView({block:"start"});
     if (view === "ties") $("ties").scrollIntoView({block:"start"});
+    if (view === "primes") $("primes").scrollIntoView({block:"start"});
     if (view === "nested") {
       $("nestedTask").selectedIndex = 3;
       $("nestedTask").dispatchEvent(new Event("change"));

@@ -8,10 +8,10 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
   <link rel="stylesheet" href="lesson.css?v=ties1">
-  <script defer src="actions.js?v=ties1"></script>
-  <script defer src="symbols.js?v=ties1"></script>
-  <script defer src="numbers.js?v=ties1"></script>
-  <script defer src="atlas.js?v=ties1"></script>
+  <script defer src="actions.js?v=primes1"></script>
+  <script defer src="symbols.js?v=primes1"></script>
+  <script defer src="numbers.js?v=primes1"></script>
+  <script defer src="atlas.js?v=primes1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -662,6 +662,21 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
           </table>
           <p>The first test repeats a call that ignores its argument. The second makes one call and uses its argument repeatedly. Each extra use changes the difference by 65 steps.</p>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/square_ties.md">Why the cost difference can grow without bound ↗</a>
+        </section>
+        <section class="logicLab" id="primes" aria-label="Two readings of prime factors">
+          <h2>What is the smallest multiplier?</h2>
+          <p>15 is not a sum of two squares. Multiply it by 3 and you get 45 = 3² + 6². How could we find that 3 without trying pairs?</p>
+          <div class="logicInputs">
+            <label>Prime factors <select id="primePick"></select></label>
+            <label>Read as <select id="primeMode"><option>Number</option><option selected>Least multiplier</option></select></label>
+          </div>
+          <div id="primeLine" class="skline" aria-live="polite"></div>
+          <p id="primeReason"></p>
+          <p id="primeExample"></p>
+          <details id="primeSteps" class="steps"></details>
+          <p>Use one block per prime. Keep one copy of each prime that leaves 3 on division by 4 and occurs an odd number of times. Multiply the copies, starting at 1. A result of 1 means the number already works.</p>
+          <p>The browser reduces the selected reading in SK. The factorization and the example pair are supplied separately.</p>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_readings.md">Why this multiplier is the smallest ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>

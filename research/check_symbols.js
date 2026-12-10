@@ -411,6 +411,20 @@ for (const {n, runs} of SK_NUMBERS.brackets.examples) {
   });
 }
 console.log("12 grouped SK searches and 12 open last searches");
+for (const [i, row] of SK_NUMBERS.primes.examples.entries()) {
+  const n = row.blocks.reduce((a, [p, e]) => a * p ** e, 1);
+  const isSum = k => {
+    for (let x = 0; x*x <= k; x++) if (Number.isInteger(Math.sqrt(k-x*x))) return true;
+    return false;
+  };
+  let m = 1;
+  while (m <= n && !isSum(n*m)) m++;
+  const [x, y] = row.pair;
+  assert.equal(x*x + y*y, n*m);
+  assert.equal(Symbolic.primeReading(SK_NUMBERS, i, 0).answer, n);
+  assert.equal(Symbolic.primeReading(SK_NUMBERS, i, 1).answer, m);
+}
+console.log("Two SK readings of", SK_NUMBERS.primes.examples.length, "prime factorizations");
 const ties = SK_NUMBERS.ties.scores.map((expected, i) => {
   const scores = Symbolic.tiedOne(SK_NUMBERS, i);
   assert.equal(String(scores), String(expected));

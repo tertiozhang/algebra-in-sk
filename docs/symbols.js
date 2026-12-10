@@ -334,6 +334,15 @@ const Symbolic = (() => {
     return readSolution(apply(parse(search), parse(decoders[index]), numbers(data).numeral(n), observer, "m"));
   }
 
+  function primeReading(data, index, mode) {
+    const row = data.primes.examples[index];
+    const answer = mode ? row.need : row.value;
+    const input = apply(parse(row.term), parse(data.primes.readers[mode]), "f", "x");
+    let goal = "x";
+    for (let i = 0; i < answer; i++) goal = ["f", goal];
+    return {answer, ...trace(input, goal, row.steps[mode])};
+  }
+
   function reuseOne(data, index, k) {
     const one = parse(data.ties.terms[index]), {I} = numbers(data);
     const discard = ["K", I];
@@ -628,5 +637,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

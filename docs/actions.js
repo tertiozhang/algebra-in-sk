@@ -19054,5 +19054,176 @@ const SK_NUMBERS = {
         15
       ]
     ]
+  },
+  "primes": {
+    "readers": [
+      "((S (K (S ((S K) K)))) K)",
+      "((S ((S (K S)) ((S ((S (K S)) ((S (K K)) ((S ((S ((S ((S ((S ((S K) K)) (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S (K S)))) (S (K (S (K S))))))))) (K ((S (K K)) ((S (K K)) K))))))) (K ((S (K K)) ((S (K K)) K))))) (K (K ((S K) K))))) (K (K ((S K) K))))) (K (K ((S K) K))))))) (K ((S ((S ((S K) K)) (K ((S ((S K) K)) (K (K ((S K) K))))))) (K (K ((S K) K)))))))) K)"
+    ],
+    "examples": [
+      {
+        "blocks": [
+          [
+            3,
+            1
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "term": "((S ((S (K ((S (K S)) K))) ((S ((S ((S K) K)) (K ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K)))))) (K ((S K) K))))) ((S ((S ((S K) K)) (K ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K)))))))) (K ((S K) K))))",
+        "value": 15,
+        "need": 3,
+        "pair": [
+          3,
+          6
+        ],
+        "steps": [
+          141,
+          653
+        ]
+      },
+      {
+        "blocks": [
+          [
+            3,
+            1
+          ],
+          [
+            7,
+            1
+          ]
+        ],
+        "term": "((S ((S (K ((S (K S)) K))) ((S ((S ((S K) K)) (K ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K)))))) (K ((S K) K))))) ((S ((S ((S K) K)) (K ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K)))))))))) (K ((S K) K))))",
+        "value": 21,
+        "need": 21,
+        "pair": [
+          0,
+          21
+        ],
+        "steps": [
+          171,
+          947
+        ]
+      },
+      {
+        "blocks": [
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "term": "((S ((S (K ((S (K S)) K))) ((S ((S ((S K) K)) (K ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K)))))) (K ((S ((S (K S)) K)) ((S K) K)))))) ((S ((S ((S K) K)) (K ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K)))))))) (K ((S K) K))))",
+        "value": 45,
+        "need": 1,
+        "pair": [
+          3,
+          6
+        ],
+        "steps": [
+          408,
+          312
+        ]
+      },
+      {
+        "blocks": [
+          [
+            3,
+            2
+          ],
+          [
+            7,
+            1
+          ]
+        ],
+        "term": "((S ((S (K ((S (K S)) K))) ((S ((S ((S K) K)) (K ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K)))))) (K ((S ((S (K S)) K)) ((S K) K)))))) ((S ((S ((S K) K)) (K ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K)))))))))) (K ((S K) K))))",
+        "value": 63,
+        "need": 7,
+        "pair": [
+          0,
+          21
+        ],
+        "steps": [
+          498,
+          410
+        ]
+      },
+      {
+        "blocks": [
+          [
+            7,
+            1
+          ]
+        ],
+        "term": "((S ((S ((S K) K)) (K ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K)))))))))) (K ((S K) K)))",
+        "value": 7,
+        "need": 7,
+        "pair": [
+          0,
+          7
+        ],
+        "steps": [
+          46,
+          268
+        ]
+      },
+      {
+        "blocks": [
+          [
+            3,
+            2
+          ]
+        ],
+        "term": "((S ((S ((S K) K)) (K ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K)))))) (K ((S ((S (K S)) K)) ((S K) K))))",
+        "value": 9,
+        "need": 1,
+        "pair": [
+          0,
+          3
+        ],
+        "steps": [
+          77,
+          135
+        ]
+      },
+      {
+        "blocks": [
+          [
+            5,
+            2
+          ]
+        ],
+        "term": "((S ((S ((S K) K)) (K ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K)))))))) (K ((S ((S (K S)) K)) ((S K) K))))",
+        "value": 25,
+        "need": 1,
+        "pair": [
+          0,
+          5
+        ],
+        "steps": [
+          169,
+          170
+        ]
+      },
+      {
+        "blocks": [],
+        "term": "(K ((S K) K))",
+        "value": 1,
+        "need": 1,
+        "pair": [
+          0,
+          1
+        ],
+        "steps": [
+          3,
+          3
+        ]
+      }
+    ]
   }
 };

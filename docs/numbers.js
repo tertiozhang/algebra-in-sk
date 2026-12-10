@@ -931,6 +931,30 @@
   }
   bracketN.onchange = bracketLast.onchange = showBrackets;
   showBrackets();
+  const primePick = el("primePick"), primeMode = el("primeMode");
+  for (const {blocks, value} of SK_NUMBERS.primes.examples) {
+    const label = blocks.map(([p, e]) => p + (e === 2 ? "²" : "")).join(" × ");
+    primePick.add(new Option(label && (blocks.length > 1 || blocks[0][1] > 1) ? label + " = " + value : label || "1 (empty product)", value));
+  }
+  function showPrimeReading() {
+    const i = primePick.selectedIndex, mode = primeMode.selectedIndex;
+    const {blocks, value, need, pair: [x, y]} = SK_NUMBERS.primes.examples[i];
+    const run = Symbolic.primeReading(SK_NUMBERS, i, mode);
+    const args = blocks.map(([p, e]) => "(h " + p + " " + e + ")");
+    const body = args.reduceRight((r, a) => r ? "(B " + a + " " + r + ")" : a, "");
+    el("primeLine").textContent = "F := [h] " + (body || "1") + "\nF " +
+      (mode ? "Need" : "Value") + "  reads as  " + run.answer + "  (using f and x)";
+    const kept = blocks.filter(([p, e]) => p % 4 === 3 && e % 2).map(([p]) => p);
+    el("primeReason").textContent = !mode ? "Raise each prime to its exponent and multiply." :
+      kept.length ? "Keep " + kept.join(" and ") + ". The least positive multiplier is " + need + "." :
+      "No prime needs another copy. The least positive multiplier is 1.";
+    el("primeExample").textContent = "Check: " + value + " × " + need + " = " +
+      (value * need) + " = " + x + "² + " + y + "².";
+    Symbolic.showSteps(el("primeSteps"), run);
+  }
+  primePick.onchange = primeMode.onchange = showPrimeReading;
+  showPrimeReading();
+
   const tiesPick = el("tiesPick");
   function showTies() {
     const i = tiesPick.selectedIndex;

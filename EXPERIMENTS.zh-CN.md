@@ -62,6 +62,8 @@
 
 [相同下界与读数成本](research/square_ties.py)核对 32,489 个括号与下界组合，用受限文法搜索两个长度和读数成本相同的 1，并用两套规约器从头解 325。[中文推导](研究日志.md#L4146) · [英文证明和无界差距](research/square_ties.md) · [切换表示](https://tertiozhang.github.io/algebra-in-sk/#numbers/ties)。
 
+[分解的两种读法](research/prime_readings.py)用同一份素数分组读出原数和最小正乘数。两套规约器核对 1 至 64，另按坐标独立检查 10 万以内的可表示性。[中文推导](研究日志.md#L4231) · [英文证明](research/prime_readings.md) · [切换读法](https://tertiozhang.github.io/algebra-in-sk/#numbers/primes)。
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。
@@ -337,6 +339,7 @@ python3 -B research/square_grids.py
 python3 -B research/square_covers.py
 python3 -B research/square_brackets.py
 python3 -B research/square_ties.py
+python3 -B research/prime_readings.py
 python3 -B research/atlas.py
 python3 -B research/semigroups.py
 python3 -B research/check_synthesis.py

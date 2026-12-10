@@ -1369,4 +1369,40 @@ The first test repeats a whole call that ignores its argument. The second makes 
 
 [Switch terms for 1](https://tertiozhang.github.io/algebra-in-sk/#numbers/ties) · [Search for the pairs from scratch](../../research/square_ties.md) · [Replay](../../research/square_ties.py)
 
+## What must we multiply by?
+
+Neither 15 nor twice 15 is a sum of two squares. Three times 15 works because `45 = 3² + 6²`. Can we read that 3 directly from 15?
+
+Write `15 = 3 × 5`. Each factor is greater than one and divisible only by one and itself. We call such numbers **primes**. Group equal primes together. In `45 = 3² × 5`, the small 2 is the **exponent**. It counts how often 3 occurs. Give each prime and its count to an action h.
+
+```text
+F₁₅ := [h] B (h 3 1) (h 5 1)
+F₄₅ := [h] B (h 3 2) (h 5 1)
+Value := [pe] e p
+```
+
+`[h]` leaves a place for h. Here `B` multiplies, and `e p` reads as p raised to e. Giving `Value` to the first record reads out `3¹ × 5¹ = 15`. Now change just the action.
+
+```text
+First := [abcd] a
+Turn  := [habcd] h b c d a
+Need  := [pe] (p Turn First 0 0 0 (e Z 0)) p
+```
+
+`First` picks the first of four places. Each `Turn` moves one place forward, wrapping around after the fourth. Only primes leaving remainder 3 on division by 4 reach the fourth place. There `e Z 0` starts at zero and applies the zero test `Z` e times. An odd number of flips gives 1 and an even number gives 0. Apply the selected numeral to p. We read `1 p` as p and `0 p` as 1.
+
+| Block | Place | Selected numeral | Contribution |
+|---|---|---:|---:|
+| 3¹ | fourth | 1 | 3 |
+| 5¹ | second | 0 | 1 |
+| 3² | fourth | 0 | 1 |
+
+So `F₁₅ Need` reads as `3 × 1 = 3`. For `F₄₅ Need` we get 1, so 45 already works. We allow a zero square and require a positive multiplier. We supply the grouped primes in advance.
+
+**Why must copies of 3 come in pairs?** A square leaves either 0 or 1 on division by 3. If two squares add to a multiple of 3, both remainders must be 0. Both original numbers are then divisible by 3. Divide them by 3 and their sum of squares loses a factor of `3 × 3`. Ask the same question again. In 15 a single 3 needs a partner.
+
+Every prime leaving remainder 3 on division by 4 needs its own partner. The 3 and 7 in 21 cannot pair with each other, so the least multiplier is 21. **Changing the action lets the same SK record answer two questions. What is its value? What factor is missing?**
+
+[Switch readings](https://tertiozhang.github.io/algebra-in-sk/#numbers/primes) · [Why the rule suffices](../../research/prime_readings.md) · [Replay](../../research/prime_readings.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.
