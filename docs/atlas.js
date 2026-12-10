@@ -116,6 +116,7 @@ function select() {
     if (view === "order-product") $("order-product").scrollIntoView({block:"start"});
     if (view === "factorial-marks") $("factorial-marks").scrollIntoView({block:"start"});
     if (view === "symmetric-card") $("symmetric-card").scrollIntoView({block:"start"});
+    if (view === "residue-pairs") $("residue-pairs").scrollIntoView({block:"start"});
     if (view === "nested") {
       $("nestedTask").selectedIndex = 3;
       $("nestedTask").dispatchEvent(new Event("change"));

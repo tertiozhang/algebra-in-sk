@@ -1832,6 +1832,59 @@
   el("scTerm").textContent = SK_NUMBERS.symmetricCard.raiseTo;
   changeSymmetricPair();
 
+  const rp = Symbolic.residuePairTools(SK_NUMBERS);
+  const rpMod = el("rpMod"), rpKey = el("rpKey");
+  let rpGroups;
+  function showResiduePairs() {
+    const m = +rpMod.value, [key,pairs] = rpGroups[+rpKey.value];
+    const table = el("rpTable"), parts = rp.components(m);
+    table.replaceChildren();
+    const head = table.insertRow();
+    for (const label of ["Pair",...parts.map(c => "Pick mod "+c.q),"Minimum"]) {
+      const th = document.createElement("th");
+      th.scope = "col";
+      th.textContent = label;
+      head.append(th);
+    }
+    const classes = new Map();
+    for (const [x,y] of pairs) {
+      const {sum,product,picks,minimum} = rp.observe(m,x,y);
+      if ([sum,product].join(",") !== key) throw Error("Unexpected SK residue");
+      const tr = table.insertRow(), th = document.createElement("th");
+      th.scope = "row";
+      th.textContent = "("+x+", "+y+")";
+      tr.append(th);
+      for (const v of [...picks,minimum]) tr.insertCell().textContent = v;
+      const id = picks.join(",");
+      if (!classes.has(id)) classes.set(id,[]);
+      classes.get(id).push(th.textContent);
+    }
+    const [s,p] = key.split(",");
+    el("rpInfo").textContent = "Sum ≡ "+s+" and product ≡ "+p+" modulo "+m+".";
+    const ties = [...classes.values()].filter(rows => rows.length > 1);
+    el("rpWhy").textContent = pairs.length === 1
+      ? "The sum and product already determine this pair."
+      : ties.length
+        ? "Still tied after all local choices: "+ties.map(rows => rows.join(" and ")).join(" / ")+". The minimum separates every row."
+        : "The local choices separate every row, even though no symmetric polynomial can.";
+  }
+  function changeResidueModulus() {
+    const m = +rpMod.value;
+    rpGroups = rp.groups(m);
+    rpKey.replaceChildren();
+    rpGroups.forEach(([key,pairs],i) => {
+      const label = key.replace(",",", ")+" · "+pairs.length+(pairs.length === 1 ? " pair" : " pairs");
+      rpKey.add(new Option(label,i));
+    });
+    const example = {5:"0,4",6:"5,0",8:"6,0",12:"7,0",18:"3,0"}[m];
+    rpKey.value = rpGroups.findIndex(([key]) => key === example);
+    showResiduePairs();
+  }
+  rpMod.onchange = changeResidueModulus;
+  rpKey.onchange = showResiduePairs;
+  el("rpTerm").textContent = SK_NUMBERS.residuePairs.pick;
+  changeResidueModulus();
+
   const partTools = Symbolic.partitionTools(SK_NUMBERS);
   const partTotal = el("partTotal"), partStart = el("partStart");
   const partText = p => p.length ? p.join(" + ") : "∅";

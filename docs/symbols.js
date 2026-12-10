@@ -651,6 +651,37 @@ const Symbolic = (() => {
     };
   }
 
+  function residuePairTools(data) {
+    const {numeral} = numbers(data), {value} = partitionTools(data);
+    const t = Object.fromEntries(Object.entries(data.residuePairs).map(([k,v]) => [k,parse(v)]));
+    const read = (term,...args) => value(apply(term,...args.map(numeral)));
+    // Factorization and grouping index the choices. SK recomputes each displayed result.
+    function components(m) {
+      const out = [];
+      for (let p = 2; p <= m; p++) {
+        let e = 0;
+        while (m%p === 0) { m /= p; e++; }
+        if (e) out.push({p,e,q:p**e});
+      }
+      return out;
+    }
+    function groups(m) {
+      const index = new Map();
+      for (let x = 0; x < m; x++) for (let y = x; y < m; y++) {
+        const key = [(x+y)%m,(x*y)%m].join(",");
+        if (!index.has(key)) index.set(key,[]);
+        index.get(key).push([x,y]);
+      }
+      return [...index].sort((a,b) => b[1].length-a[1].length);
+    }
+    function observe(m,x,y) {
+      const picks = components(m).map(({p,e,q}) => read(t.pick,p,e,x%q,y%q));
+      return {sum:read(t.add,m,x,y), product:read(t.mul,m,x,y),
+              picks, minimum:read(t.pick,m,1,x,y)};
+    }
+    return {components,groups,observe};
+  }
+
   function symmetricTools(data) {
     const {numeral} = numbers(data), {value} = partitionTools(data);
     const t = Object.fromEntries(Object.entries(data.symmetricCard).map(([k,v]) => [k,parse(v)]));
@@ -1349,5 +1380,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

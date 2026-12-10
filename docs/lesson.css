@@ -70,10 +70,12 @@
 #fmResults div{background:#f4f5f9;padding:12px;border-radius:10px}
 #fmResults div+div{background:#ddf5ea;color:#115744}
 #fmResults span{display:block;font:1rem/1.6 var(--mono);margin-top:6px}
-#fmTerm,#scTerm{overflow-wrap:anywhere;max-height:14rem;overflow:auto;font-size:.86rem}
-#scTable{width:100%;border-spacing:3px;table-layout:fixed;text-align:center;font-variant-numeric:tabular-nums}
-#scTable td,#scTable th{border:0;background:#f2f4fa;padding:8px 3px;border-radius:6px}
-#scTable tr>:last-child{color:#115744;background:#ddf5ea;font-weight:600}
+#fmTerm,#scTerm,#rpTerm{overflow-wrap:anywhere;max-height:14rem;overflow:auto;font-size:.86rem}
+#scTable,#rpTable{width:100%;border-spacing:3px;table-layout:fixed;text-align:center;font-variant-numeric:tabular-nums}
+#scTable td,#scTable th,#rpTable td,#rpTable th{border:0;background:#f2f4fa;padding:8px 3px;border-radius:6px}
+#scTable tr>:last-child,#rpTable tr>:last-child{color:#115744;background:#ddf5ea;font-weight:600}
+#rpTable th{overflow-wrap:anywhere}
+@media(max-width:520px){#rpTable{font-size:.8rem}#rpTable th,#rpTable td{padding:7px 1px}}
 #symmetric-card .mdFormula{overflow-wrap:anywhere}
 @media(max-width:520px){#fmTable{font-size:.8rem;border-spacing:2px}#fmResults{grid-template-columns:1fr}}
 @media(max-width:580px){#opCompare{grid-template-columns:1fr}}

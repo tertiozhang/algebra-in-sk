@@ -836,6 +836,37 @@ console.log("145 pairs of schedules and 6 triples in both forms");
   console.log(count,"symmetric cards raised with SK");
 }
 
+{
+  const rp = Symbolic.residuePairTools(SK_NUMBERS);
+  let count = 0;
+  for (const [m,coarse,local] of [[5,15,15],[6,18,18],[8,28,36],[12,48,60],[18,108,135]]) {
+    const groups = rp.groups(m), classes = new Set(), all = new Set();
+    assert.equal(groups.length,coarse);
+    for (const [key,pairs] of groups) for (const [x,y] of pairs) {
+      const {sum,product,picks,minimum} = rp.observe(m,x,y);
+      assert.equal([sum,product].join(","),key);
+      assert.equal(sum,(x+y)%m);
+      assert.equal(product,(x*y)%m);
+      assert.equal(minimum,x);
+      const parts = rp.components(m);
+      for (const [i,{p,e,q}] of parts.entries()) {
+        const rank = z => {
+          let r = 0;
+          for (let j = 0; j < e; j++) { r = r*p + z%p; z = Math.floor(z/p); }
+          return r;
+        };
+        assert.equal(picks[i],rank(x) <= rank(y) ? x%q : y%q);
+      }
+      classes.add([sum,...picks].join(","));
+      all.add([sum,minimum].join(","));
+      count++;
+    }
+    assert.equal(classes.size,local);
+    assert.equal(all.size,m*(m+1)/2);
+  }
+  console.log(count,"residue pairs observed by SK");
+}
+
 const pt = Symbolic.partitionTools(SK_NUMBERS);
 let partitionsChecked = 0;
 function doublePartitions(m) {

@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=sym1">
-  <script defer src="actions.js?v=sym1"></script>
-  <script defer src="symbols.js?v=sym1"></script>
-  <script defer src="numbers.js?v=sym1"></script>
-  <script defer src="atlas.js?v=sym1"></script>
+  <link rel="stylesheet" href="lesson.css?v=respair1">
+  <script defer src="actions.js?v=respair1"></script>
+  <script defer src="symbols.js?v=respair1"></script>
+  <script defer src="numbers.js?v=respair1"></script>
+  <script defer src="atlas.js?v=respair1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1301,6 +1301,30 @@ Fix j t c = c (Cut j) t</p>
             <p>Read (a, pⁿ, d×b²). Even when the hidden numbers agree, no division is needed. The term receives only the triple and n.</p>
             <p><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/symmetric_card.md">Why the fourth power singles out the squared gap</a></p>
             <details><summary>Expanded SK term for raising a triple</summary><p id="scTerm" class="mdFormula"></p></details>
+          </details>
+        </section>
+        <section class="logicLab" id="residue-pairs" aria-label="Unordered residue pairs">
+          <h2>Which pairs can we tell apart?</h2>
+          <p>Keep only remainders after division by the modulus. Every pair in the table gives the same sum and product. Even checking every symmetric polynomial gives no further distinction.</p>
+          <div class="logicInputs">
+            <label>Modulus <select id="rpMod">
+              <option>5</option><option>6</option><option>8</option><option>12</option><option selected>18</option>
+            </select></label>
+            <label>Sum, product <select id="rpKey"></select></label>
+          </div>
+          <div aria-live="polite">
+            <p id="rpInfo"></p>
+            <table id="rpTable" aria-label="Local choices and ordinary minimum"></table>
+            <p id="rpWhy"></p>
+          </div>
+          <details>
+            <summary>Why compare small remainders first?</summary>
+            <p>For a column marked mod 9, first compare the remainders mod 3. If they tie, compare mod 9. Return the winning remainder mod 9. For mod 8 use 2, 4, then 8. Each local choice respects every smaller divisor of its prime power.</p>
+            <p>With the sum fixed, one local choice tells you both remainders in that column. Two rows agreeing in every local column cannot be separated by any symmetric rule that respects all divisor congruences. The ordinary minimum can break those ties by using the order of the full representatives.</p>
+            <p>The same SK term makes both choices. Try modulus 8 and look at (2, 4). Comparing mod 2, then 4, then 8 picks 4. Comparing mod 8 in one step picks 2.</p>
+            <p>The page groups the inputs and reduces them to each prime power. SK checks the sum and product and computes the local choices and minimum.</p>
+            <p><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/residue_pairs.md">Where the information goes</a></p>
+            <details><summary>Expanded SK term for the local choice</summary><p class="mdFormula" id="rpTerm"></p></details>
           </details>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">

@@ -3170,4 +3170,88 @@ Suppose the one extra number must be a polynomial with integer coefficients, unc
 
 [Change the exponent](https://tertiozhang.github.io/algebra-in-sk/#numbers/symmetric-card) · [Why degree four decides it](../../research/symmetric_card.md) · [Replay](../../research/symmetric_card.py)
 
+## How many pairs can hide behind one sum and product?
+
+Put 21 beans into bags of 18. Three beans remain. Start with only three beans and you also have three left. When we keep just the remainder, we forget how many bags were filled. This is what “modulo 18” means here. Each of two slips holds a number from 0 through 17. Repeats are allowed and swapping the slips gives the same pair.
+
+Recall the SK definitions in this lesson. `Rem` returns a remainder, `Plus` adds and `B` multiplies two numerals. Combine them to make two readings.
+
+```text
+Sum m x y := Rem (Plus x y) m
+Mul m x y := Rem (B x y) m
+
+Sum 18 6 15 ↝ Rem 21 18 ↝ 3
+Mul 18 6 15 ↝ Rem 90 18 ↝ 0
+```
+
+Suppose the readings are 3 and 0. What could the slips say? All three rows work.
+
+```text
+(x,y)       x+y      x×y      Sum 18 x y      Mul 18 x y
+(0,3)         3        0           3               0
+(6,15)       21       90           3               0
+(9,12)       21      108           3               0
+```
+
+Would adding the two squares help? From the previous section the sum of squares is the square of the sum minus two copies of the product. Every row gives 9. Even trying every expression made from integer constants, addition, subtraction and multiplication whose reading stays the same when the slips are exchanged leaves all three rows tied. The [full proof](../../research/residue_pairs.md) shows why.
+
+### Let one comparison choose the next comparison
+
+We still have the slips, so we can try another reading. `DivMod a p` passes the quotient and remainder to the next action. `C` compares two numbers and chooses one of three answers for less, equal or greater. `Left` takes the first argument and `Right` takes the second. Eliminating the bracketed variables leaves only S, K and application.
+
+```text
+Left  := K
+Right := K I
+Tie   := [ab] Left
+Look  := [pgab] DivMod a p ([qr] DivMod b p ([tv]
+                 C r v Left (g q t) Right))
+Pick  := [pexy] e (Look p) Tie x y x y
+```
+
+`Look` first compares the remainders r and v. If they tie, it gives the quotients q and t to the next comparison g. In `Pick`, e sets the number of rounds available. We supply x and y twice. One copy goes through division while the other waits intact to be chosen. `Tie` takes the left if every round ties. The inputs here are below p to the power e, so a final tie means they are equal.
+
+Try 2 and 4. Dividing by 2 gives remainder 0 on both sides. Now compare the quotients 1 and 2. Their remainders are 1 and 0, so the right side wins. Divide by 8 instead and the left side wins in one round.
+
+```text
+Pick 2 3 2 4
+  ↝ Look 2 (Look 2 (Look 2 Tie)) 2 4 2 4
+  ↝ Look 2 (Look 2 Tie) 1 2 2 4
+  ↝ Right 2 4 ↝ 4
+
+Pick 8 1 2 4
+  ↝ Look 8 Tie 2 4 2 4
+  ↝ Left 2 4 ↝ 2
+```
+
+Both rules take the first number in an order. The first order keeps the four even numbers 0, 2, 4 and 6 together. The second interleaves even and odd numbers. Why does that matter? Suppose you know only that one slip is even and the other odd. The first rule always picks the even number. The second picks 0 from 0 and 1, but picks 1 from 2 and 1. Knowing just the parity no longer suffices.
+
+### Back to the three pairs
+
+We can split 18 into 2 and 9, which have no common factor greater than 1. Take remainders separately, then apply `Pick` to each resulting pair. For the column modulo 9 compare remainders modulo 3 first, going further only on a tie. The last column uses the original slips.
+
+```text
+(x,y)     mod 2   mod 9   Pick 2 1   Pick 3 2   Pick 18 1
+(0,3)     (0,1)   (0,3)       0          0           0
+(6,15)    (0,1)   (6,6)       0          6           6
+(9,12)    (1,0)   (0,3)       0          0           9
+```
+
+```text
+Pick 3 2 0 3 ↝ 0
+Pick 3 2 6 6 ↝ 6
+Pick 3 2 0 3 ↝ 0
+
+Pick 18 1 0 3  ↝ 0
+Pick 18 1 6 15 ↝ 6
+Pick 18 1 9 12 ↝ 9
+```
+
+The column modulo 9 identifies the middle row. The first and last rows agree modulo 9. Modulo 2 the entries merely exchange places. Suppose the input remainders modulo 2 must determine the output remainder modulo 2, and we require this for every divisor of 18. Then any rule unchanged by swapping the slips must leave those rows tied. Its two outputs differ by a multiple of both 2 and 9, hence by a multiple of 18.
+
+The last column uses the very same SK term with parameters 18 and 1. It gives the ordinary minimum. Together with the sum this recovers the other number. In the last row, 3 is too small to subtract 9, so put back a bag first. We get 18 + 3 − 9 = 12.
+
+If we had discarded the slips and kept only the two original readings, no program could recover which row we had. Each new reading needs the original pair.
+
+[Try another modulus](https://tertiozhang.github.io/algebra-in-sk/#numbers/residue-pairs) · [Which orders preserve remainders?](../../research/residue_pairs.md) · [Replay](../../research/residue_pairs.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.
