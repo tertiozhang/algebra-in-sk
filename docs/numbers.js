@@ -931,6 +931,56 @@
   }
   bracketN.onchange = bracketLast.onchange = showBrackets;
   showBrackets();
+  const permTools = Symbolic.permutationTools(SK_NUMBERS);
+  const leftSize = el("routeLeft"), rightSize = el("routeRight"), diagram = el("routeDiagram");
+  for (const picker of [leftSize, rightSize]) for (let n = 1; n <= 4; n++) picker.add(new Option(n, n));
+  leftSize.value = 2;
+  rightSize.value = 3;
+  for (const name of ["block", "parity"]) el(name+"SK").textContent = SK_NUMBERS.permutations[name];
+  const parityName = odd => odd ? "odd" : "even";
+  function showBlocks() {
+    const m = +leftSize.value, n = +rightSize.value;
+    const {row, inv, odd, product} = permTools.block(m, n);
+    diagram.replaceChildren();
+    const width = Math.max(row.length, 5)*64;
+    const x = i => width/2 + (i-(row.length-1)/2)*64;
+    diagram.setAttribute("viewBox", "0 0 " + width + " 188");
+    diagram.setAttribute("aria-label", "Labels in increasing order become " + row.join(", ") + ", " + inv + " crossings");
+    function draw(name, attrs, text) {
+      const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+      if (text !== undefined) node.textContent = text;
+      diagram.append(node);
+    }
+    const color = label => label <= m ? "#5146cf" : "#087663";
+    row.forEach((label, i) => {
+      draw("line", {x1:x(label-1), y1:25, x2:x(i), y2:163, stroke:color(label), "stroke-width":3, opacity:.78});
+    });
+    row.forEach((label, i) => {
+      for (const [cx, cy] of [[x(label-1), 25], [x(i), 163]]) {
+        draw("circle", {cx, cy, r:19, fill:color(label)});
+        draw("text", {x:cx, y:cy+6}, label);
+      }
+    });
+    el("routeMath").textContent = "Inv(" + row.join(" ") + ") = " + inv + "   ·   " + parityName(odd) +
+      "\nB " + m + " " + n + " reads as " + product + " = " + m + " × " + n;
+  }
+  leftSize.onchange = rightSize.onchange = showBlocks;
+  showBlocks();
+  const routeSteps = [], routeButtons = el("routeButtons").querySelectorAll("button");
+  function showRoute() {
+    const {row, inv, odd} = permTools.swaps(4, routeSteps);
+    el("routeHistory").textContent = "Final row   " + row.join("  ") + "\nSwaps       " +
+      routeSteps.length + "\nInversions  " + inv + "   ·   " + parityName(odd);
+    routeButtons.forEach((button, i) => button.disabled = i < 3 && routeSteps.length >= 12);
+  }
+  routeButtons.forEach((button, i) => button.onclick = () => {
+    if (i === 3) routeSteps.length = 0;
+    else routeSteps.push(i);
+    showRoute();
+  });
+  showRoute();
+
   const partTools = Symbolic.partitionTools(SK_NUMBERS);
   const partTotal = el("partTotal"), partStart = el("partStart");
   const partText = p => p.length ? p.join(" + ") : "∅";

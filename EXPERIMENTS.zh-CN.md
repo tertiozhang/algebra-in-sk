@@ -70,6 +70,8 @@
 
 [整数分拆](research/partitions.py)在 SK 中算分拆总数、合并和拆分。核对 0 至 10 的 139 份分拆及 556 次复合。[中文推导](研究日志.md#L4398) · [英文证明](research/partitions.md) · [切换分拆](https://tertiozhang.github.io/algebra-in-sk/#numbers/partitions)。
 
+[排列与奇偶性](research/permutation_sign.py)核对四个位置的 24 种排列、576 对复合和 25 种块交换，另查重复标签反例。[中文推导](研究日志.md#L4449) · [英文证明](research/permutation_sign.md) · [交叉图](https://tertiozhang.github.io/algebra-in-sk/#numbers/permutations)。
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。
@@ -349,6 +351,7 @@ python3 -B research/prime_readings.py
 python3 -B research/euclid.py
 python3 -B research/forward_steps.py
 python3 -B research/partitions.py
+python3 -B research/permutation_sign.py
 python3 -B research/atlas.py
 python3 -B research/semigroups.py
 python3 -B research/check_synthesis.py

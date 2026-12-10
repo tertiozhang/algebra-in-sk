@@ -343,7 +343,7 @@ const Symbolic = (() => {
         if (!change) return t;
         t = change.term;
       }
-      throw Error("Unknown: partition budget exhausted");
+      throw Error("Unknown: list observation budget exhausted");
     }
     function read(t) {
       let n = 0;
@@ -351,7 +351,7 @@ const Symbolic = (() => {
         n++;
         t = t[1];
       }
-      if (t !== "x") throw Error("Malformed partition numeral");
+      if (t !== "x") throw Error("Malformed numeral");
       return n;
     }
     function total(n) {
@@ -360,16 +360,44 @@ const Symbolic = (() => {
     function transform(parts, ...actions) {
       let t = parts.reduceRight((rest, p) => apply(terms.cons, numeral(p), rest), terms.nil);
       for (const action of actions) t = [terms[action], t];
+      return values(t).sort((a, b) => b-a);
+    }
+    function values(t) {
       t = observe(apply(terms.fold, apply(terms.read, "pair", "f", "x"), "end", t));
       const result = [];
       while (t !== "end") {
-        if (t[0][0] !== "pair") throw Error("Malformed partition");
+        if (t[0][0] !== "pair") throw Error("Malformed list");
         result.push(read(t[0][1]));
         t = t[1];
       }
-      return result.sort((a, b) => b-a);
+      return result;
     }
-    return {total, transform};
+    return {total, transform, values, value:t => read(observe(apply(t, "f", "x")))};
+  }
+
+  function permutationTools(data) {
+    const {B, I, numeral} = numbers(data);
+    const {value, values} = partitionTools(data);
+    const ops = Object.fromEntries(Object.entries(data.permutations).map(([k, s]) => [k, parse(s)]));
+    function inspect(n, p) {
+      const len = numeral(n);
+      return {row:values(apply(ops.row, len, p)), inv:value(apply(ops.inv, len, p)),
+              odd:value(apply(ops.parity, len, p))};
+    }
+    function block(m, n) {
+      const a = numeral(m), b = numeral(n);
+      const result = inspect(m+n, apply(ops.block, a, b));
+      const product = value(apply(B, a, b));
+      if (result.inv !== product || result.odd !== product % 2)
+        throw Error("Block crossings and multiplication disagree");
+      return {...result, product};
+    }
+    function swaps(n, indices) {
+      let p = I;
+      for (const i of indices) p = apply(B, p, apply(numeral(i), B, ops.swap));
+      return inspect(n, p);
+    }
+    return {block, swaps};
   }
 
   function forward(data, weights, n) {
@@ -736,5 +764,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

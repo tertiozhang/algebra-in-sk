@@ -42,6 +42,12 @@
 .logicInputs label{font-weight:520;color:var(--sub)}
 .logicInputs select{font:inherit;color:var(--ink);padding:6px 9px;background:white;border:1px solid #c9cede;border-radius:8px}
 #logicMeaning{margin:4px 0 12px;font-size:.89rem}
+#routeDiagram{display:block;width:100%;max-width:600px;margin:8px auto 18px}
+#routeDiagram text{font:600 18px var(--mono);fill:white;text-anchor:middle}
+#routeButtons{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 13px}
+#routeButtons button{color:#4130a0;background:var(--tint);border-radius:8px;padding:8px 12px;font-size:.92rem}
+#routeButtons button:last-child{background:#eff1f6;color:var(--sub)}
+#routeButtons button:disabled{opacity:.55;cursor:default}
 #partTable td{padding:8px 4px;font:1rem/1.45 var(--math);overflow-wrap:anywhere}
 #partTable th:last-child{width:21%}
 #partTable tr[aria-current=true]{background:var(--tint);color:#4030ad}

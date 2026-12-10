@@ -1588,4 +1588,76 @@ OddParts := Fold (Split Split) Nil
 
 [Find partners for the partitions of 9](https://tertiozhang.github.io/algebra-in-sk/#numbers/partitions) · [Why the families have different sizes](../../research/partitions.md) · [Replay](../../research/partitions.py)
 
+## How many pairs change order?
+
+For partitions, `3 + 1` and `1 + 3` count as the same answer. Now give each position a different label and watch the order. Rearranging the labels, using each exactly once, gives a **permutation**.
+
+Let h receive the arguments in their new order. `Swap` exchanges the first two. Remember `B` from multiplication? Put it in front of `Swap` and see which pair moves.
+
+```text
+B    := S (K S) K
+Swap := [hxy] h y x
+
+Swap h a b c     →* h b a c
+B Swap h a b c   →* Swap (h a) b c →* h a c b
+B (B Swap) h a b c d →* h a b d c
+```
+
+In `B p h x →* p (h x)`, h has already received x. The action p can rearrange only the remaining arguments. Each B moves the action one place to the right. Thus `i B Swap` skips i positions and exchanges the next two.
+
+### Multiply by rearranging
+
+```text
+Push   := [p] B Swap (B p)
+Slide  := [n] n Push I
+Across := [np] B (B p) (Slide n)
+Block  := [mn] m (Across n) I
+
+Block 2 3 h a b c d e →* h c d e a b
+```
+
+`Slide n` moves the first item past n others. To pass one more, swap the first two and shift the previous action one place to the right. `Block m n` moves the first m items past the next n items, preserving the order within each block.
+
+Give a, b, c, d and e the labels 1, 2, 3, 4 and 5. The new row is `3 4 5 1 2`. A pair with its larger label first is an **inversion**. Each of 3, 4 and 5 now comes before both 1 and 2. That gives six inversions. In general every item in the first block passes every item in the second, giving `m × n` inversions.
+
+### Can we recover the number of swaps?
+
+Each arrow below exchanges two positions. The first route swaps the ends directly. The second swaps only neighbours.
+
+```text
+1 2 3  →  3 2 1
+1 2 3  →  2 1 3  →  2 3 1  →  3 2 1
+```
+
+The same result takes either one swap or three. We can always add two more by swapping a pair and swapping it back. So the result cannot determine the exact number of swaps. Could we use two or four instead?
+
+Swapping neighbours changes the relative order of just that pair. The inversion count increases or decreases by one, switching between even and odd. A swap at distance d moves one item d places, then moves the other back d−1 places. That takes `2d−1` adjacent swaps, always an odd number.
+
+**Starting in increasing order, the swap count and the final inversion count have the same parity.** Both are even or both are odd. So an even number of swaps cannot produce the reversal above. With two identical labels a swap might be invisible. Giving the positions distinct labels prevents that ambiguity.
+
+### Have SK do the counting
+
+Use [the previous list operations](#expand-the-operations), now keeping the order. `Row` gives the permutation p the labels 1 through n and collects the resulting list. `Tick` adds one for each smaller label to the right. `Head` counts the pairs starting at the current item. `Scan` continues through the rest. Each application of `Z` toggles between zero and one. Here ⇒ means the value after readout.
+
+```text
+End    := [h] h Nil
+Take   := [ghx] g (B h (Cons x))
+Feed   := [ghx] g (h x) (N x)
+Row    := [np] n Feed K (p (n Take End I)) 1
+Tick   := [xyu] C x y u u (N u)
+Head   := [gxt] A (Fold (Tick x) 0 t) (g g t)
+Scan   := [gt] t (Head g) 0
+Inv    := [np] Scan Scan (Row n p)
+Parity := [np] Inv n p Z 0
+
+Row 5 (Block 2 3)      ⇒ [3, 4, 5, 1, 2]
+Inv 5 (Block 2 3)      ⇒ 6
+Parity 5 (Block 2 3)   ⇒ 0
+B 2 3                  ⇒ 6
+```
+
+We now have two routes to multiplication. `B 2 3` repeats an action of three steps twice. `Inv 5 (Block 2 3)` first rearranges the labels and then counts inversions, without receiving six as input.
+
+[Swap two blocks](https://tertiozhang.github.io/algebra-in-sk/#numbers/permutations) · [What an abelian group can remember](../../research/permutation_sign.md) · [Replay](../../research/permutation_sign.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

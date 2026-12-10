@@ -411,6 +411,29 @@ for (const {n, runs} of SK_NUMBERS.brackets.examples) {
   });
 }
 console.log("12 grouped SK searches and 12 open last searches");
+const routes = Symbolic.permutationTools(SK_NUMBERS);
+for (let m = 0; m <= 4; m++) for (let n = 0; n <= 4; n++) {
+  const {row, inv, odd} = routes.block(m, n);
+  const labels = Array.from({length:m+n}, (_, i) => i+1);
+  assert.deepEqual(Array.from(row), [...labels.slice(m), ...labels.slice(0, m)]);
+  assert.equal(inv, m*n);
+  assert.equal(odd, (m*n) % 2);
+}
+let testedRoutes = 0;
+function checkSwaps(steps, order) {
+  const {row, inv, odd} = routes.swaps(4, steps);
+  assert.deepEqual(Array.from(row), order);
+  assert.equal(inv, order.reduce((s, x, i) => s + order.slice(i+1).filter(y => y < x).length, 0));
+  assert.equal(odd, steps.length % 2);
+  testedRoutes++;
+  if (steps.length < 4) for (let i = 0; i < 3; i++) {
+    const next = order.slice();
+    [next[i], next[i+1]] = [next[i+1], next[i]];
+    checkSwaps([...steps, i], next);
+  }
+}
+checkSwaps([], [1,2,3,4]);
+console.log("25 block swaps and", testedRoutes, "adjacent swap sequences");
 const pt = Symbolic.partitionTools(SK_NUMBERS);
 let partitionsChecked = 0;
 function doublePartitions(m) {

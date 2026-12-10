@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=partitions1">
-  <script defer src="actions.js?v=partitions1"></script>
-  <script defer src="symbols.js?v=partitions1"></script>
-  <script defer src="numbers.js?v=partitions1"></script>
-  <script defer src="atlas.js?v=partitions1"></script>
+  <link rel="stylesheet" href="lesson.css?v=routes1">
+  <script defer src="actions.js?v=routes1"></script>
+  <script defer src="symbols.js?v=routes1"></script>
+  <script defer src="numbers.js?v=routes1"></script>
+  <script defer src="atlas.js?v=routes1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -750,6 +750,30 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <strong>OddParts</strong><div id="oddTerm" class="skline"></div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/partitions.md">The bijection and the number of partitions in each family ↗</a>
+        </section>
+        <section class="logicLab" id="permutations" aria-label="Permutation parity">
+          <h2>How many pairs change order?</h2>
+          <p>Move the entire first block past the second, keeping each block in order. Every label in the first block passes every label in the second. Each crossing is one inversion.</p>
+          <div class="logicInputs">
+            <label>First block m <select id="routeLeft"></select></label>
+            <label>Second block n <select id="routeRight"></select></label>
+          </div>
+          <svg id="routeDiagram" role="img" aria-label="Block interchange"></svg>
+          <div id="routeMath" class="skline" aria-live="polite"></div>
+          <p>The SK term B has two jobs here. Applied to a rearrangement, it leaves one more argument in front. Applied to two Church numerals, it multiplies them.</p>
+          <h3>Can different routes have different parity?</h3>
+          <p>Swap adjacent positions in a row of four. Try swapping the same pair twice. The history grows but the final row returns to its earlier order.</p>
+          <div id="routeButtons">
+            <button>Swap 1 and 2</button><button>Swap 2 and 3</button><button>Swap 3 and 4</button><button>Reset</button>
+          </div>
+          <div id="routeHistory" class="skline" aria-live="polite"></div>
+          <p>The reader receives the composed SK operator and four fresh labels. It counts inversions in the final row. The swap count can differ from the inversion count, but both are always even or both odd. This display allows up to 12 swaps before a reset.</p>
+          <details>
+            <summary>Inspect the closed SK terms</summary>
+            <strong>Block</strong><div id="blockSK" class="skline"></div>
+            <strong>Parity</strong><div id="paritySK" class="skline"></div>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/permutation_sign.md">Why parity survives and what happens with repeated labels ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>

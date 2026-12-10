@@ -97,6 +97,7 @@ function select() {
     if (view === "euclid") $("euclid").scrollIntoView({block:"start"});
     if (view === "forward") $("forward").scrollIntoView({block:"start"});
     if (view === "partitions") $("partitions").scrollIntoView({block:"start"});
+    if (view === "permutations") $("permutations").scrollIntoView({block:"start"});
     if (view === "nested") {
       $("nestedTask").selectedIndex = 3;
       $("nestedTask").dispatchEvent(new Event("change"));
