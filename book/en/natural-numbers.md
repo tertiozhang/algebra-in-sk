@@ -4663,4 +4663,101 @@ Originally `Match L` stayed put. Now `Nest L` changes the area from 0 to 3, then
 
 [Switch the rules](https://tertiozhang.github.io/algebra-in-sk/#numbers/path-parity) · [Which rules always work?](../../research/path_parity.md) · [Replay the programs](../../research/path_parity.py)
 
+## How can two counts remember a block of addition?
+
+There are nine ways to choose one object from nine. We can divide 9 by 3 twice. Can we see that “twice” in a single addition?
+
+### Give each column a job
+
+In base three, each group of three sends one unit to the left. The places from right to left are worth 1, 3, 9, 27 and so on. In base `p`, each group of `p` sends one unit. First add the two digits `x` and `y` in a column, leaving aside the carry from the right.
+
+Use addition `A`, successor `N`, predecessor `P` and the three-way comparison `C`. It picks one of three actions according as its first number is less than, equal to or greater than its second. The incoming carry `c` is 0 or 1. The program `g` for the higher columns takes a carry and tells us how many more carries will occur.
+
+```text
+Clear := [gc] g 0
+Pass  := [gc] A c (g c)
+Make  := [gc] N (g 1)
+Digit := [pxy] C (A x y) (P p) Clear Pass Make
+Stop  := K 0
+```
+
+| Sum of the digits | Job of this column | Carry to the left |
+|---|---|---|
+| Below `p−1` | `Clear` cannot reach the base even with a 1 | 0 |
+| Exactly `p−1` | `Pass` relays the incoming carry | `c` |
+| Above `p−1` | `Make` reaches the base on its own | 1 |
+
+Each outgoing 1 scores a point. For example, `Make` sends 1 to `g` and uses `N` to add its own point. `Stop` means there are no more columns. Join two actions by composition `B`. The expression `B lower higher g` gives `lower (higher g)`.
+
+### How do carries count prime factors?
+
+Try 8 + 1. In base three, 8 is 022 because it is two threes and two ones. Write 1 as 001. In the units place 2 + 1 sends a carry. In the next place 2 + 0 receives that 1 and sends another carry. The top column receives 1 and stops. Write the program from low places to high.
+
+```text
+F := B (Digit 3 2 1) (B (Digit 3 2 0) (Digit 3 0 0))
+
+F Stop 0  ↝ Make (Pass (Clear Stop)) 0
+          ↝ N (Pass (Clear Stop) 1)
+          ↝ N (A 1 (Clear Stop 1))
+          ↝ N (A 1 (Stop 0))
+          ↝ 2
+```
+
+Read `C(9,1)` as “nine choose one”. Parentheses distinguish this binomial coefficient from the comparison above. We have 9 = 3 × 3, exactly two factors of 3. In general, **when p is prime, the number of carries in x + y in base p counts the factors of p in C(x+y,y).** This is Kummer’s theorem.
+
+Pack three objects in a box and three boxes in a larger box. If two batches were packed separately, every new box completed by merging them is a carry at its level. The binomial coefficient divides the product from 1 through `x+y` by the two separate products. Each third number supplies a factor of 3, every ninth one supplies another, and so on. Division cancels the boxes already packed. Only the new boxes remain. Primality matters. In base four, 2 + 2 has one carry, yet four choose two is 6, which is not divisible by 4.
+
+### Can equal counts be used interchangeably?
+
+Write 2 + 1 and 18 + 9 in three places each. They become 002 + 001 and 200 + 100. The first has a carry at the units place and the second at the top. Give both two more `Pass` columns on the left. They score twice if they receive 1 and zero times if they receive 0. Multiplication by two, `B 2`, does exactly that.
+
+```text
+X := B Make (B Clear Clear)
+Y := B Clear (B Clear Make)
+
+X Stop 0   ↝ 1         Y Stop 0   ↝ 1
+X (B 2) 0  ↝ 1         Y (B 2) 0  ↝ 3
+```
+
+A single total has lost information that can matter later. Keep just two numbers instead. For a known width `r`, start with 0 and attach `r−1` extra `Pass` columns above the block. Then start with 1 and attach nothing. The incoming 1 itself earns no point.
+
+```text
+Left  := [rf] f (B (P r)) 0
+Right := [f] f Stop 1
+
+Left 3 X  ↝ 1          Right X  ↝ 1
+Left 3 Y  ↝ 3          Right Y  ↝ 1
+```
+
+Why does this work? Look at the first reading `u`. If the original block sends no carry out, its last column scores zero, so the total is at most `r−1`. If it sends a carry, the extra columns bring the total to at least `r`.
+
+- If `u` reaches `r`, the original count was `u−(r−1)`. Starting with 1 must also send a carry out.
+- If `u` is below `r`, the original count was `u`. Now starting with 1 can change the outgoing carry only if every column is a `Pass`. This happens exactly when the second reading `v` reaches `r`.
+
+### Turn the readings back into an operation
+
+`Pack x y a b` stores the two counts `x, y` and the two outgoing carries `a, b`. The selector `c (K y) x` returns `x` for 0 and `y` for 1. The expression `(P r) P u` takes one away from `u` exactly `r−1` times.
+
+```text
+Pack    := [xyabgc] A (c (K y) x) (g (c (K b) a))
+Low     := [ruv] Pack u v 0 (C v r 0 1 1)
+High    := [ruv] Pack ((P r) P u) v 1 1
+Restore := [ruv] C u r (Low r u v) (High r u v) (High r u v)
+Clone   := [rf] Restore r (Left r f) (Right f)
+```
+
+Try a continuation that neither measurement used. Give the block three passing columns above it.
+
+```text
+Clone 3 Y (B 3) 0
+  ↝ Restore 3 3 1 (B 3) 0
+  ↝ Pack 1 1 1 1 (B 3) 0
+  ↝ A 1 (B 3 1)
+  ↝ 4
+```
+
+The width and two readings give us a program that can take over the original job of counting carries in any larger addition. Many different digit strings can do the same job.
+
+[Attach higher columns](https://tertiozhang.github.io/algebra-in-sk/#numbers/kummer) · [Why two readings suffice and one cannot](../../research/kummer_blocks.md) · [Replay the programs](../../research/kummer_blocks.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=path1">
-  <script defer src="actions.js?v=path1"></script>
-  <script defer src="symbols.js?v=path1"></script>
-  <script defer src="numbers.js?v=path1"></script>
-  <script defer src="atlas.js?v=path1"></script>
+  <link rel="stylesheet" href="lesson.css?v=kummer1">
+  <script defer src="actions.js?v=kummer1"></script>
+  <script defer src="symbols.js?v=kummer1"></script>
+  <script defer src="numbers.js?v=kummer1"></script>
+  <script defer src="atlas.js?v=kummer1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -951,6 +951,26 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <p>On four steps, try EENN with each rule. Swapping positions 2 and 4 before and after the same SK operation changes which paths stay fixed.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/path_parity.md">Proof and classification of the rules ↗</a>
             <details><summary>Expanded SK terms</summary><div class="skline" id="gpCode"></div></details>
+          </details>
+        </section>
+        <section class="logicLab" id="kummer" aria-label="Kummer’s carry theorem">
+          <h2>What can two carry counts tell us?</h2>
+          <p class="guide">Pick an addition. Read its columns from the units upward. Each carry contributes one factor of the prime base to the binomial coefficient when the addition starts with zero incoming carry.</p>
+          <div class="logicInputs">
+            <label>Addition <select id="kmCase"></select></label>
+            <label>Incoming carry <select id="kmIn"><option>0</option><option>1</option></select></label>
+            <label>Extra passing columns <select id="kmHigh"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+          </div>
+          <div id="kmWalk"></div>
+          <div id="kmResult" aria-live="polite"></div>
+          <details>
+            <summary>How can two numbers replace the whole block?</summary>
+            <p>Let r be the number of columns. A passing column has digits adding to one less than the base. It passes on any incoming carry and creates none by itself.</p>
+            <p>First start with 0 and append r − 1 passing columns above the block. Record the total u. Then start with 1 and use no extra columns. Record the total v. Only carries sent out by columns count.</p>
+            <p>If u reaches r, the original block sends a carry out for either input. Subtract r − 1 from u for the original count. Otherwise keep u as it stands. In that case only an incoming 1 can leave as a carry, and it does so exactly when v equals r.</p>
+            <p>Try the first two additions with two extra columns. The blocks each have one carry on their own. Only the second sends it into the extra columns.</p>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/kummer_blocks.md">Proof and the sharp bound for two measurements ↗</a>
+            <details><summary>Expanded SK terms</summary><div class="skline" id="kmCode"></div></details>
           </details>
         </section>
         <section class="logicLab" id="clocks" aria-label="Intersecting clocks">

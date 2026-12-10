@@ -107,6 +107,7 @@ function select() {
     if (view === "diagonal-hooks") $("diagonal-hooks").scrollIntoView({block:"start"});
     if (view === "franklin") $("franklin").scrollIntoView({block:"start"});
     if (view === "path-parity") $("path-parity").scrollIntoView({block:"start"});
+    if (view === "kummer") $("kummer").scrollIntoView({block:"start"});
     if (view === "clocks") $("clocks").scrollIntoView({block:"start"});
     if (view === "rationals") $("rationals").scrollIntoView({block:"start"});
     if (view === "root-two") $("root-two").scrollIntoView({block:"start"});

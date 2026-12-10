@@ -140,6 +140,8 @@
 
 [矩形路径的奇偶配对](research/path_parity.py) 两个 SK 规约器重放 129 条路径，检查面积、配对、压缩和还原。另用全部短路径审计 42112 份固定比较表，逐份核对判据和反例。[中文证明](研究日志.md#L7637) · [英文证明](research/path_parity.md) · [切换规则](https://tertiozhang.github.io/algebra-in-sk/#numbers/path-parity)
 
+[组合数与进位算子](research/kummer_blocks.py) 用整数核对 121806 个组合数与素数的搭配。检查十列内所有动作串、四十列内的代表与两次测量的下界。两个 SK 规约器重放 85 个加法片段。[中文证明](研究日志.md#L7699) · [英文证明](research/kummer_blocks.md) · [交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers/kummer)
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。

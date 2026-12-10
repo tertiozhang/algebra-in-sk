@@ -665,6 +665,46 @@ const Symbolic = (() => {
     };
   }
 
+  function kummerTools(data) {
+    const {B,I,numeral} = numbers(data), {value} = partitionTools(data);
+    const {digit,stop,left,right,restore} = Object.fromEntries(
+      Object.entries(data.kummer.terms).map(([key,t]) => [key,parse(t)]));
+    const cache = new Map();
+    return ([p,r,x,y]) => {
+      const key = [p,r,x,y].join();
+      if (!cache.has(key)) {
+        const cols = Array.from({length:r},(_,i) => {
+          const a = Math.floor(x/p**i)%p, b = Math.floor(y/p**i)%p;
+          return {a,b,term:apply(digit,numeral(p),numeral(a),numeral(b))};
+        });
+        const f = cols.map(d=>d.term).reduceRight((hi,lo)=>apply(B,lo,hi));
+        const u = value(apply(left,numeral(r),f)), v = value([right,f]);
+        const copy = apply(restore,numeral(r),numeral(u),numeral(v));
+        const rows = [0,1].map(start=>{
+          let carry = start;
+          const steps = cols.map(({a,b,term})=>{
+            const incoming = carry;
+            carry = value(apply(term,stop,numeral(incoming)));
+            return {a,b,incoming,carry};
+          });
+          const total = value(apply(f,stop,numeral(start)));
+          const out = value(apply(f,I,numeral(start)))-total;
+          const measure = (op,d) => value(apply(op,[B,numeral(d)],numeral(start)));
+          const scores = [0,1,2,3].map(d=>{
+            const actual = measure(f,d), rebuilt = measure(copy,d);
+            if (actual!==rebuilt || actual!==total+d*out) throw Error("Carry reconstruction failed");
+            return actual;
+          });
+          if (carry!==out || steps.reduce((s,t)=>s+t.carry,0)!==total)
+            throw Error("Column and block carries disagree");
+          return {steps,total,out,scores};
+        });
+        cache.set(key,{u,v,rows});
+      }
+      return cache.get(key);
+    };
+  }
+
   function clockTools(data) {
     const {B, numeral} = numbers(data), {observe, read} = partitionTools(data);
     const {clock, meet, read:reader} = Object.fromEntries(
@@ -1860,5 +1900,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

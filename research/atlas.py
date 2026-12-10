@@ -75,6 +75,7 @@ from zero_returns import build as zero_return_terms
 from diagonal_hooks import build as diagonal_hook_terms
 from franklin import build as franklin_terms
 from path_parity import build as path_parity_terms
+from kummer_blocks import build as kummer_terms
 from clock_meet import build as clock_meet_terms
 from rational_paths import build as rational_terms
 from root_two import build as root_two_terms
@@ -326,6 +327,7 @@ if __name__ == "__main__":
     numbers["diagonalHooks"] = diagonal_hook_terms()
     numbers["franklin"] = franklin_terms()
     numbers["pathParity"] = path_parity_terms()
+    numbers["kummer"] = kummer_terms()
     numbers["clockMeet"] = clock_meet_terms()
     numbers["rationals"] = rational_terms()
     numbers["rootTwo"] = root_two_terms()

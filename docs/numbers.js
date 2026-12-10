@@ -1466,6 +1466,44 @@
   gpMove.onclick = () => gpShow(gpCurrent.partner);
   gpWord.onchange();
 
+  const kmData = SK_NUMBERS.kummer, kmRun = Symbolic.kummerTools(SK_NUMBERS);
+  const kmCase = el("kmCase"), kmIn = el("kmIn"), kmHigh = el("kmHigh");
+  kmData.examples.forEach(([p,r,x,y],i) =>
+    kmCase.add(new Option(x+" + "+y+" · base "+p+" · "+r+(r===1?" digit":" digits"),i)));
+  el("kmCode").textContent = Object.entries(kmData.terms).map(([k,s]) =>
+    k[0].toUpperCase()+k.slice(1)+" = "+s).join("\n\n");
+  function kmShow() {
+    const args = kmData.examples[+kmCase.value], [p,r,x,y] = args;
+    const {u,v,rows} = kmRun(args), d = +kmHigh.value;
+    const {steps,total,out,scores} = rows[+kmIn.value];
+    const walk = el("kmWalk");
+    walk.replaceChildren();
+    function column(title,a,b,incoming,carry,extra) {
+      const card = document.createElement("div"), head = document.createElement("span");
+      const sum = document.createElement("strong"), result = document.createElement("span");
+      head.textContent = title;
+      sum.textContent = a+" + "+b+" + "+incoming;
+      result.textContent = "Carry out "+carry;
+      if (carry) card.classList.add("kmSent");
+      if (extra) card.classList.add("kmExtra");
+      card.append(head,sum,result);
+      walk.append(card);
+    }
+    steps.forEach(({a,b,incoming,carry},i)=>column("Place "+p**i,a,b,incoming,carry,false));
+    for (let i=0;i<d;i++) column("Extra "+(i+1),p-1,0,out,out,true);
+    const title = document.createElement("strong"), explain = document.createElement("p");
+    const check = document.createElement("p");
+    title.textContent = "Original block "+total+" · Extra "+(d*out)+" · Total "+scores[d];
+    const e = rows[0].total;
+    explain.textContent = "With no incoming carry or extra columns, C("+(x+y)+", "+y+
+      ") contains "+e+(e===1?" factor":" factors")+" of "+p+".";
+    check.textContent = "Two readings (u, v) = ("+u+", "+v+"). The rebuilt SK operation gives "+
+      scores[d]+" for the selected settings, matching the original.";
+    el("kmResult").replaceChildren(title,explain,check);
+  }
+  kmCase.onchange = kmIn.onchange = kmHigh.onchange = kmShow;
+  kmShow();
+
   const readClock = Symbolic.clockTools(SK_NUMBERS);
   const clockCase = el("clockCase"), clockA = el("clockA"), clockB = el("clockB");
   for (const [picker, period, start] of [[clockA, 4, 1], [clockB, 6, 3]]) {

@@ -670,6 +670,39 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
   assert.throws(()=>run([1,2],true),/four steps/);
   console.log(count,"SK path examples with areas, swaps, compression and reconstruction");
 }
+{
+  const run = Symbolic.kummerTools(SK_NUMBERS);
+  function valuation(x,y,p) {
+    let bin = 1n, e = 0;
+    for (let i=1;i<=y;i++) bin=bin*BigInt(x+i)/BigInt(i);
+    while (bin%BigInt(p)===0n) {
+      bin/=BigInt(p);
+      e++;
+    }
+    return e;
+  }
+  let checks = 0;
+  for (const args of SK_NUMBERS.kummer.examples) {
+    const [p,r,x,y] = args, {u,v,rows} = run(args);
+    assert.equal(u,valuation(x+(p**(r-1)-1)*p**r,y,p));
+    assert.equal(v,valuation(p*x+p-1,p*y+1,p)-1);
+    for (const [c,row] of rows.entries()) {
+      let carry = c;
+      for (const step of row.steps) {
+        assert.equal(step.incoming,carry);
+        carry = Math.floor((step.a+step.b+carry)/p);
+        assert.equal(step.carry,carry);
+      }
+      for (const [d,score] of row.scores.entries()) {
+        const high = x+(p**d-1)*p**r;
+        assert.equal(score,c ? valuation(p*high+p-1,p*y+1,p)-1 : valuation(high,y,p));
+        checks++;
+      }
+    }
+  }
+  assert.equal(checks,56);
+  console.log(checks,"Kummer scores from SK operators, reconstructed actions and binomial valuations");
+}
 const meetClocks = Symbolic.clockTools(SK_NUMBERS);
 const smallClocks = [null];
 for (let m = 1; m <= 4; m++) for (let a = 0; a < m; a++) smallClocks.push([a, m]);
