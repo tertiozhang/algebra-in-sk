@@ -957,6 +957,31 @@ console.log("145 pairs of schedules and 6 triples in both forms");
   console.log(inputs.length**2,"Fibonacci sums, minimum lengths and all ties");
 }
 
+{
+  const run = Symbolic.chainTools(SK_NUMBERS);
+  const counts = {4:[3,2,2],6:[5,3,3],8:[4,3,3],15:[6,5,5],31:[7,7,7],
+                  89:[9,9,9],128:[10,7,7],255:[12,10,10],395:[13,12,11]};
+  assert.deepEqual(Object.keys(SK_NUMBERS.chains.examples),Object.keys(counts));
+  for (const [n,lengths] of Object.entries(counts)) {
+    for (const mode of [0,1,2]) {
+      const {rows,result,width} = run(+n,mode);
+      assert.equal(result,+n);
+      assert.equal(width,mode === 2 ? 3 : 2);
+      assert.equal(rows.length-1,lengths[mode]);
+      for (const [t,row] of rows.entries()) {
+        if (t && !mode) assert.notEqual(row.i,row.j);
+        if (t) assert.equal(row.state[row.d],rows[t-1].state[row.i]+rows[t-1].state[row.j]);
+        assert.equal(row.state.length,width);
+      }
+      if (+n === 395 && mode === 2) {
+        assert.deepEqual(Array.from(rows[4].state),[8,16,1]);
+        assert.ok(rows[4].live.every(Boolean));
+      }
+    }
+  }
+  console.log(27,"addition programs in two or three slots");
+}
+
 const pt = Symbolic.partitionTools(SK_NUMBERS);
 let partitionsChecked = 0;
 function doublePartitions(m) {

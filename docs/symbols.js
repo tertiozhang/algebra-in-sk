@@ -651,6 +651,38 @@ const Symbolic = (() => {
     };
   }
 
+  function chainTools(data) {
+    const {observe,read} = partitionTools(data);
+    const {terms,examples} = data.chains;
+    const operators = Object.fromEntries(Object.entries(terms).map(([k,v]) => [k,parse(v)]));
+    const index = c => "ABC".indexOf(c);
+    return (n,mode) => {
+      const codes = examples[n][mode], last = codes.at(-1), width = +last[0];
+      const ops = codes.slice(0,-1);
+      const start = Array(width).fill(1), state = [...start];
+      const rows = [{state:start}];
+      for (const code of ops) {
+        const [,dest,x,y] = code, i = index(x), j = index(y), d = index(dest);
+        const a = state[i], b = state[j];
+        state[d] = a+b;
+        rows.push({state:[...state],dest,x,y,d,i,j,a,b});
+      }
+      const needed = new Set([index(last[1])]);
+      for (let t=rows.length-1; t>=0; t--) {
+        const row = rows[t];
+        row.live = row.state.map((_,i) => needed.has(i));
+        if (t && needed.delete(row.d)) {
+          needed.add(row.i);
+          needed.add(row.j);
+        }
+      }
+      const program = ops.reduceRight((g,op) => [operators[op],g],operators[last]);
+      const result = read(observe(apply(program,...Array(width).fill("f"),"x")));
+      if (result !== n || state[index(last[1])] !== result) throw Error("Addition program failed");
+      return {rows,result,program:write(program),width};
+    };
+  }
+
   function fibonacciTools(data) {
     const {numeral} = numbers(data), {values,value} = partitionTools(data);
     const add = parse(data.zeckendorf.add), count = parse(data.zeckendorf.count);
@@ -1490,5 +1522,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

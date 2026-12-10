@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=fib1">
-  <script defer src="actions.js?v=fib1"></script>
-  <script defer src="symbols.js?v=fib1"></script>
-  <script defer src="numbers.js?v=fib1"></script>
-  <script defer src="atlas.js?v=fib1"></script>
+  <link rel="stylesheet" href="lesson.css?v=chain1">
+  <script defer src="actions.js?v=chain1"></script>
+  <script defer src="symbols.js?v=chain1"></script>
+  <script defer src="numbers.js?v=chain1"></script>
+  <script defer src="atlas.js?v=chain1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1413,6 +1413,38 @@ Fix j t c = c (Cut j) t</p>
             <p><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/zeckendorf.md">Proof and the sharp Fibonacci bound</a></p>
             <details><summary>Expanded SK addition</summary><p id="zfAdd" class="mdFormula"></p></details>
             <details><summary>Expanded SK count</summary><p id="zfCount" class="mdFormula"></p></details>
+          </details>
+        </section>
+        <section class="logicLab" id="addition-chains" aria-label="Addition chains">
+          <h2>When does a third slot save an addition?</h2>
+          <p class="guide">Start with 1 in each slot. Add two entries and replace one entry with the result. A lost 1 cannot be reloaded. Try 4, then 395.</p>
+          <div class="logicInputs" id="acControls">
+            <label>Target <select id="acTarget"></select></label>
+            <label>Rules <select id="acMode">
+              <option>Two slots · use both</option>
+              <option>Two slots · may double</option>
+              <option selected>Three slots · may double</option>
+            </select></label>
+          </div>
+          <p id="acCompare"></p>
+          <div class="logicInputs" id="acMoves">
+            <button type="button" id="acPrev">Previous</button>
+            <button type="button" id="acNext">Next addition</button>
+            <button type="button" id="acEnd">Finish</button>
+          </div>
+          <div aria-live="polite">
+            <p id="acAction"></p>
+            <div id="acSlots"></div>
+            <p id="acExplain"></p>
+          </div>
+          <p id="acRead"></p>
+          <details>
+            <summary>Why does the fourth step matter?</summary>
+            <p>For 395 there are 20 shortest increasing chains of 11 additions. Every legal order has three distinct values still needed after four additions. The displayed chain keeps 1 to make 129, 8 for the final sum, and 16 to start the next doubling.</p>
+            <p>Allowing either slot to be read twice first helps at 4. Once doubling is allowed, extra storage first helps at 395. A permanent free copy of 1 would change that result.</p>
+            <p>Each slot stores an action. Composing two actions with B = S (K S) K adds their repetition counts. The host finds the schedule. The SK term runs it on a fresh action f and a seed x. The cost here counts additions, not SK reductions or memory used by the evaluator.</p>
+            <p><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/addition_chains.md">Proof, search bounds and live values</a></p>
+            <details><summary>Expanded SK program for this schedule</summary><p class="mdFormula" id="acTerm"></p></details>
           </details>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">

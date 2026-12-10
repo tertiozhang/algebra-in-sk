@@ -3594,4 +3594,107 @@ CountFib Nil                  ↝ 1
 
 [Try a pair of numbers](https://tertiozhang.github.io/algebra-in-sk/#numbers/fibonacci) · [Why a left-to-right pass counts each sum once](../../research/zeckendorf.md) · [Replay](../../research/zeckendorf.py)
 
+## When does a third slot save an addition?
+
+Draw two boxes and put 1 in each. At each step read two numbers, add them, and replace one entry with the result. May we read the same box twice? May we keep every old number on the page? Changing these rules one at a time gives two very different answers.
+
+### Add by composing actions
+
+Let each box hold an action. A 1 means doing f once. A 3 means doing it three times. Do b and then a to add their repetition counts. Remember `B`?
+
+```text
+B := S (K S) K
+B a b x →* a (b x)
+
+Mix   := [gab] g (B a b) b
+Twice := [gab] g (B a a) b
+End   := [ab] a
+```
+
+`[gab]` removes the three variables by bracket abstraction. Here a and b are the actions in the boxes and g is the rest of the program. `Mix` combines the two entries into the first slot. `Twice` uses the first entry twice. `End` reads the first slot. Combine and then double. The arrows follow the substitutions in the definitions. Other reduction orders can skip some displayed terms.
+
+```text
+Mix (Twice End) f f x
+  →* Twice End (B f f) f x
+  →* End (B (B f f) (B f f)) f x
+  →* B (B f f) (B f f) x
+  →* f (f (f (f x)))
+```
+
+If both slots must be read, the first step leaves 2 and 1. The next sum can only be 3. Reaching 4 takes an extra step.
+
+```text
+Mix (Mix (Mix End)) f f x  →*  f (f (f (f x)))
+
+(1,1) → (2,1) → (3,1) → (4,1)
+(1,1) → (2,1) → (4,1)
+```
+
+Both programs use two slots. Permission to double saved the addition. Now keep doubling available and change only how many values can be kept. Even a lost 1 cannot be written back for free.
+
+### What must we keep after four steps to reach 395?
+
+Starting at 1, record each new sum in order. The first line below is an **addition chain** with 12 entries. The initial 1 is free, so the chain costs 11 additions. The three-slot trace below it starts just after step four.
+
+```text
+1, 2, 4, 8, 16, 32, 64, 128, 129, 258, 387, 395
+
+(8,16,1)  →  (8,32,1)  →  (8,64,1)  →  (8,128,1)
+           →  (8,129,1) →  (8,129,258)
+           →  (8,387,258) → (395,387,258)
+```
+
+Each of the three entries still has a job.
+
+| Keep | Next use | Purpose |
+|---|---|---|
+| 16 | Step 5 | Double it to get 32 |
+| 1 | Step 8 | Add one to 128 to make 129 |
+| 8 | Step 11 | Add eight to 387 to reach 395 |
+
+Could another route free up a slot? The program found all 20 shortest chains for 395, checked the possible operands of every sum and considered all allowed orders up to the fourth step. **Every schedule needs three distinct values after four additions.** Two slots require at least 12 additions, and 12 suffice. For every target from 1 to 394, two slots match the best length with all old values available. These are finite results obtained by ruling out shorter programs under the rules above.
+
+Suppose a permanent 1 is printed in the margin. Make 2 and 3, keep the 3, and put 6, 12, 24 and 48 successively in the other slot. Use the printed 1 to make 49, double three times to reach 392, then add back the 3. This gives 395 in 11 additions. The extra copy of 1 mattered.
+
+### The complete three-slot program
+
+Call the slots A, B and C. In each three-letter name the first letter is the destination and the other two are the sources. For example `BAA` doubles the first slot into the second. The letter `B` on its own still denotes composition. Name the final four steps `Last`.
+
+```text
+AAA := [gabc] g (B a a) b c
+BAA := [gabc] g a (B a a) c
+BBB := [gabc] g a (B b b) c
+BCB := [gabc] g a (B c b) c
+CBB := [gabc] g a b (B b b)
+BBC := [gabc] g a (B b c) c
+AAB := [gabc] g (B a b) b c
+Out := [abc] a
+
+Last  := BCB (CBB (BBC (AAB Out)))
+Build := AAA (AAA (AAA (BAA (BBB (BBB (BBB Last))))))
+Build f f f x →* f³⁹⁵ x
+```
+
+`f³⁹⁵ x` means doing f to x a total of 395 times. The 11 counts additions. Once the short names are expanded, S and K perform small individual rewrites. Their step count is a different measurement.
+
+### Two slots in the previous counting problem
+
+Call the previous section's two counts a and b. A gap of three changes them to (a+b,a). An ordinary gap of two gives (a+b,b). Both use the two slots and keep one of the old entries. The special pair 0 and 2 follows the rule for a gap of three.
+
+Suppose we want a positive number with exactly six shortest sums. If all gaps are two or three, the two counts starting at (1,1) must end at 5 and 1 in some order. Their greatest common divisor stays one, ruling out 4 and 2 or 3 and 3. With the final addition this takes five additions and requires six terms. The first two terms get us from (1,0) to (1,1).
+
+A gap of at least four lets the two blocks make their choices independently. Two choices in one block and three in the other give six choices using just five terms.
+
+```text
+CountFib [0,3]         ↝ 2
+CountFib [7,10,13]     ↝ 3
+CountFib [0,3,7,10,13] ↝ 6
+
+794 = 1 + 5 + 34 + 144 + 610
+```
+
+Four terms give at most five shortest sums. So five terms really are necessary here.
+
+[Step through the live slots](https://tertiozhang.github.io/algebra-in-sk/#numbers/addition-chains) · [Proof and block formula](../../research/addition_chains.md) · [Search and replay](../../research/addition_chains.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

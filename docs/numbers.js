@@ -2051,6 +2051,51 @@
   el("zfCount").textContent = SK_NUMBERS.zeckendorf.count;
   zfExample();
 
+  const acRun = Symbolic.chainTools(SK_NUMBERS);
+  const acTarget = el("acTarget"), acMode = el("acMode");
+  for (const n of Object.keys(SK_NUMBERS.chains.examples)) acTarget.add(new Option(n,n));
+  acTarget.value = "395";
+  let acStep = 4, acPlan;
+  function acDisplay() {
+    const {rows} = acPlan, row = rows[acStep], end = rows.length-1;
+    el("acPrev").disabled = acStep === 0;
+    el("acNext").disabled = el("acEnd").disabled = acStep === end;
+    el("acAction").textContent = acStep
+      ? "Step " + acStep + " of " + end + "   ·   " + row.dest + " ← " + row.x + " + " + row.y
+        + "   ·   " + row.a + " + " + row.b + " = " + row.state[row.d]
+      : "Start   ·   Each slot contains one copy of f.";
+    el("acSlots").replaceChildren(...row.state.map((v,i) => {
+      const cell = document.createElement("div");
+      const label = document.createElement("strong"), value = document.createElement("span");
+      label.textContent = "ABC"[i];
+      value.textContent = v;
+      cell.classList.toggle("acLive",row.live[i]);
+      cell.append(label,value,document.createTextNode(row.live[i]
+        ? (acStep === end ? "Result" : "Needed later") : "Can discard"));
+      return cell;
+    }));
+    el("acExplain").textContent = acStep === 4 && acTarget.value === "395" && acMode.selectedIndex === 2
+      ? "All three matter. Step 5 needs 16, step 8 needs 1, and step 11 needs 8."
+      : acStep === end ? "The final addition reaches the target."
+      : "Green slots will be read before they are overwritten in this schedule.";
+  }
+  function acChange() {
+    const n = +acTarget.value, m = acMode.selectedIndex;
+    const sizes = SK_NUMBERS.chains.examples[n].map(w => w.length-1);
+    el("acCompare").textContent = "Fewest additions   ·   Use both " + sizes[0]
+      + "   ·   Allow doubling " + sizes[1] + "   ·   Add a third slot " + sizes[2];
+    acPlan = acRun(n,m);
+    acStep = Math.min(4,acPlan.rows.length-1);
+    el("acRead").textContent = "Full SK replay   ·   The result applies f to x " + acPlan.result + " times.";
+    el("acTerm").textContent = acPlan.program;
+    acDisplay();
+  }
+  acTarget.onchange = acMode.onchange = acChange;
+  el("acNext").onclick = () => { acStep++; acDisplay(); };
+  el("acPrev").onclick = () => { acStep--; acDisplay(); };
+  el("acEnd").onclick = () => { acStep = acPlan.rows.length-1; acDisplay(); };
+  acChange();
+
   const partTools = Symbolic.partitionTools(SK_NUMBERS);
   const partTotal = el("partTotal"), partStart = el("partStart");
   const partText = p => p.length ? p.join(" + ") : "∅";
