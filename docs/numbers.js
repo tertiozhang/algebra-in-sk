@@ -95,6 +95,51 @@
   function times(k) { return k === 1 ? "once" : k + " times"; }
   draw();
 
+  const choiceMode = el("choiceMode"), choiceM = el("choiceM"), choiceN = el("choiceN");
+  const probes = el("choiceProbes").querySelectorAll("button");
+  let probe = "V6";
+  for (const select of [choiceM, choiceN]) {
+    for (const i of range) select.add(new Option(i, i));
+    select.onchange = choose;
+  }
+  choiceM.value = 2;
+  choiceN.value = 3;
+  choiceMode.onchange = choose;
+  for (const button of probes) {
+    button.onclick = () => { probe = button.dataset.probe; choose(); };
+  }
+  function choose() {
+    const mode = choiceMode.value, m = +choiceM.value, n = +choiceN.value;
+    const run = Symbolic.choose(SK_NUMBERS, probe, mode, m, n);
+    const place = m < n ? 0 : m === n ? 1 : 2;
+    const [slots, expression, note] = {
+      order: [[2, 1, 0], "Q " + m + " " + n + " 2", "The code is 2 for less, 1 for equal and 0 for greater."],
+      equal: [[0, 1, 0], "Q " + m + " " + n + " 0", "Only a tie gives 1. Both other outcomes give 0."],
+      pick: [["a", "b", "c"], "C " + m + " " + n + " a b c", "The letters a, b and c stand for any three terms. Only the chosen one survives."],
+      min: [["m", "m", "n"], "C " + m + " " + n + " " + m + " " + m + " " + n, "Choose the left number unless the right one is smaller."],
+      max: [["n", "n", "m"], "C " + m + " " + n + " " + n + " " + n + " " + m, "Choose the right number unless the left one is larger."]
+    }[mode];
+    el("choiceGrid").querySelectorAll("div").forEach((cell, i) => {
+      cell.setAttribute("aria-current", i === place);
+      cell.querySelector("b").textContent = slots[i];
+    });
+    const result = expression + (mode === "pick" ? "" : " f x") + " →* " + run.path.at(-1);
+    el("choiceResult").textContent = m + [" < ", " = ", " > "][place] + n + "    ·    " + result +
+      (mode === "pick" ? "" : "    ·    reads as " + run.answer);
+    el("choiceMeaning").textContent = note;
+    for (const b of probes) {
+      const name = b.dataset.probe;
+      b.setAttribute("aria-pressed", name === probe);
+      b.querySelector("span").textContent =
+        SK_NUMBERS.choice[name].cases[m * range.length + n][mode] + " steps";
+    }
+    el("choiceCost").textContent = m > n ?
+      "The right side runs out first. The left endpoint is discarded, so both counts match." :
+      "The left endpoint is used. Here the longer test V₇ saves three reductions.";
+    Symbolic.showSteps(el("choiceSteps"), run);
+  }
+  choose();
+
   const labels = {
     "1110":"NAND", "0001":"AND", "0111":"OR", "0110":"Exclusive OR",
     "1001":"Equivalence", "1000":"NOR", "1101":"m implies n", "1011":"n implies m",

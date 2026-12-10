@@ -54,6 +54,19 @@
 #compareMethods button{border-radius:10px;padding:10px 5px;background:#f5f6fb;color:var(--sub);font-size:.9rem}
 #compareMethods span{display:block;font-weight:650;font-size:1.02rem}
 #compareMethods button[aria-pressed=true]{color:#4030ad;background:var(--tint);box-shadow:inset 0 0 0 2px #796ced}
+#threeWay{scroll-margin-top:18px;border-bottom:1px solid var(--line);padding-bottom:16px}
+#choiceGrid,#choiceProbes{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#choiceGrid div,#choiceProbes button{padding:10px 3px;border-radius:11px;background:#f5f6fb;text-align:center;color:#4a5677}
+#choiceGrid div{font:1.12rem/1.45 var(--math)}
+#choiceGrid b{display:block;font-size:1.35rem}
+#choiceGrid [aria-current=true]{background:#e1f6ef;color:#126449;box-shadow:inset 0 0 0 2px #58ac91}
+#choiceResult{margin-top:15px;font:1.25rem/1.65 var(--math);color:#4030ad;overflow-wrap:anywhere;white-space:pre-wrap}
+#choiceProbes{grid-template-columns:1fr 1fr}
+#choiceProbes button{font-size:.91rem}
+#choiceProbes span{display:block;font-size:1.05rem;font-weight:650}
+#choiceProbes button[aria-pressed=true]{background:var(--tint);color:#4030ad;box-shadow:inset 0 0 0 2px #796ced}
+#choiceMeaning,#choiceCost{margin:7px 0 13px}
+.choiceProof{display:inline-block;color:var(--accent);font-size:.88rem;margin-top:12px}
 @media(max-width:500px){#numberModes{grid-template-columns:repeat(2,minmax(0,1fr))}#comparison{margin:0 12px 12px}}
 @media(max-width:520px){#truthGrid{grid-template-columns:1fr 1fr}.logicInputs label:first-child{flex-basis:100%}}
 @media(max-width:670px){

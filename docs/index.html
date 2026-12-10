@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=order1">
-  <script defer src="actions.js?v=order1"></script>
-  <script defer src="symbols.js?v=order1"></script>
-  <script defer src="numbers.js?v=order1"></script>
-  <script defer src="atlas.js?v=order1"></script>
+  <link rel="stylesheet" href="lesson.css?v=choose1">
+  <script defer src="actions.js?v=choose1"></script>
+  <script defer src="symbols.js?v=choose1"></script>
+  <script defer src="numbers.js?v=choose1"></script>
+  <script defer src="atlas.js?v=choose1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -90,6 +90,42 @@
           <div class="skline">I f x →* f x<br>N 0 f x →* f (0 f x) →* f x</div>
           <p>Keep <i>f</i> and <i>x</i> as distinct placeholders. We read two expressions as the same number when both reduce to the same number of applications of <i>f</i> around <i>x</i>. The expressions themselves can look different.</p>
         </details>
+        <section id="threeWay" class="logicLab" aria-label="Three-way comparison">
+          <h2>One comparison, three choices</h2>
+          <p class="guide">Pair off one step from each number. Which side runs out first? The two sides can also finish together. Choose what each outcome returns.</p>
+          <div class="logicInputs">
+            <label>Return <select id="choiceMode">
+              <option value="order">Order code</option>
+              <option value="equal">Equality test</option>
+              <option value="pick">One of three terms</option>
+              <option value="min">Minimum</option>
+              <option value="max">Maximum</option>
+            </select></label>
+            <label>m <select id="choiceM" aria-label="Left count"></select></label>
+            <label>n <select id="choiceN" aria-label="Right count"></select></label>
+          </div>
+          <div id="choiceGrid">
+            <div>m &lt; n<b></b></div><div>m = n<b></b></div><div>m &gt; n<b></b></div>
+          </div>
+          <div id="choiceResult" aria-live="polite"></div>
+          <p id="choiceMeaning"></p>
+          <div id="choiceProbes" role="group" aria-label="Endpoint test">
+            <button data-probe="V6">V₆ · 6 symbols <span></span></button>
+            <button data-probe="V7">V₇ · 7 symbols <span></span></button>
+          </div>
+          <p id="choiceCost"></p>
+          <details><summary>How the three results arise</summary>
+            <div class="skline">W u := S V (K u)<br>Q m n u := m T (W u) (n T D)<br>C m n a b c := Q m n (K (K a)) (K b) c</div>
+            <p>T cancels matching steps. The left endpoint W u checks the right side. If a step remains, it gives u. If both sides finish together, it gives 1. If only the right finishes, D gives 0.</p>
+            <div class="skline">T a (T b) →* a b<br>W u (T b) →* u<br>W u D →* 1<br>T a D →* 0</div>
+            <p>C puts K (K a) in the first slot and passes K b and c to the result. The three possible terms then return a, b and c respectively.</p>
+            <div class="skline">V₆ := S (S S) (K (S K))<br>V₇ := S I (K (S K))<br>T := S (K (S I)) K<br>D := K 0</div>
+            <p>V₆ is the unique shortest term satisfying both V D u →* 1 and V (T b) u →* u for arbitrary b and u. We count S and K symbols after expanding names.</p>
+            <p>V₆ is also the unique shortest zero test for these numerals. Both versions give V n f x →* n (S K) f x. Zero leaves f alone. After one or more repetitions, S K returns the last input x.</p>
+          </details>
+          <details id="choiceSteps" class="steps"></details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/number_choice.py">Search and verification ↗</a>
+        </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>
           <p class="guide">Read zero as false and any positive number as true. With just <i>m</i>, <i>n</i>, zero and parentheses, all 16 two-input tests can return exactly 0 or 1.</p>

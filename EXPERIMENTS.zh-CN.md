@@ -8,6 +8,8 @@
 
 [截断减法和比较](research/number_order.py)在至多七叶的原始 SK 表达式中按需展开空位，核对 13 份排除证明。另测 42 个带任意尾部的比较，按同一标准重放 36 个减法算例和 72 个比较算例。见[演示](https://tertiozhang.github.io/algebra-in-sk/#numbers/compare)和[证明](研究日志.md#L2179)。
 
+[三向比较与选择](research/number_choice.py)固定配对方式，按两条开放等式搜索至多七叶的判别式。另以三个必要输入和通式证明判零所需的最少叶子数。网页算法检查另外 360 个算例，包括选择任意项、相等、大小、最小值和最大值。见[交互页](https://tertiozhang.github.io/algebra-in-sk/#numbers/choose)和[证明](研究日志.md#L2249)。
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。
@@ -256,6 +258,7 @@ python3 -B research/internal_observation.py
 python3 -B research/natural_numbers.py
 python3 -B research/number_steps.py
 python3 -B research/number_order.py
+python3 -B research/number_choice.py
 python3 -B research/atlas.py
 python3 -B research/semigroups.py
 python3 -B research/check_synthesis.py

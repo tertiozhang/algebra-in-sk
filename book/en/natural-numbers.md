@@ -187,4 +187,50 @@ After the two pairs cancel, `0` ignores what remains on the right. We never need
 
 [Compare the two methods](https://tertiozhang.github.io/algebra-in-sk/#numbers/compare). Try `5 ≤ 5`, then change the right side to zero. Which method uses fewer S and K steps? The calculator counts individual reductions after expanding the names. On paper we can choose a different reduction order to see the pairs. The [research notebook](../../研究日志.md#L2179) gives the proof and four shortest terms for the pairing rules.
 
+## Less than, equal to or greater than?
+
+Imagine handing out cookies again. When no cookies remain, was there exactly one per child? Look to see whether anyone is still waiting. That last observation separates “too few” from “just enough.”
+
+Keep `T` for pairing and `D` on the right. The old `0` on the left ignored what remained. Replace it with `W u`, where `u` is the answer we want when the left side runs out first.
+
+```text
+R := S K                   R a b →* b
+V := S (S S) (K R)        V r u →* r R u
+W u := S V (K u)          W u r →* V r u
+Q m n u := m T (W u) (n T D)
+```
+
+Each pair still cancels two copies of `T`. Inspect what remains. The letters `a` and `b` stand for parts we have yet to open.
+
+| Which side runs out first? | Last calculation | Result |
+| --- | --- | --- |
+| Left, `m < n` | `W u (T b) →* T b R u →* R b u` | `u` |
+| Together, `m = n` | `W u D →* D R u →* 0 u` | `1` |
+| Right, `m > n` | `T a D →* D a` | `0` |
+
+Set `u` to `2` and the possible results are two, one and zero. Set it to `0` and only a tie gives one. This is an **equality test**. The same `V` can test for zero directly. We have `V n f x →* n R f x`, where `R` and the earlier `0` both return their second input.
+
+## A comparison can choose a computation
+
+We want to select `a`, `b` or `c` in the less, equal or greater case. Each slot can hold any expression. Wrap the first answer in `K` twice and the second once.
+
+```text
+C m n a b c := Q m n (K (K a)) (K b) c
+
+C 2 3 a b c →* K (K a) (K b) c →* a
+C 3 3 a b c →* 1 (K b) c       →* b
+C 4 3 a b c →* 0 (K b) c       →* c
+```
+
+Now put the numbers themselves in those three slots.
+
+```text
+min(m,n) := C m n m m n
+max(m,n) := C m n n n m
+```
+
+The smaller number is the **minimum** and the larger is the **maximum**. On a tie either input will do. We can also supply three actions. For example, `C 2 3 N I P` selects `N`. Give that action four and we get five.
+
+[Try the three choices](https://tertiozhang.github.io/algebra-in-sk/#numbers/choose). Select “One of three terms” and make the numbers equal, then change one. Switch between the six-symbol and seven-symbol versions. Which one takes fewer reduction steps?
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

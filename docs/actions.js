@@ -13148,5 +13148,521 @@ const SK_NUMBERS = {
         3
       ]
     }
+  },
+  "choice": {
+    "V6": {
+      "term": "((S (S S)) (K (S K)))",
+      "cases": [
+        {
+          "order": 17,
+          "equal": 17,
+          "pick": 18,
+          "min": 21,
+          "max": 21
+        },
+        {
+          "order": 28,
+          "equal": 24,
+          "pick": 23,
+          "min": 26,
+          "max": 25
+        },
+        {
+          "order": 31,
+          "equal": 27,
+          "pick": 26,
+          "min": 29,
+          "max": 33
+        },
+        {
+          "order": 31,
+          "equal": 27,
+          "pick": 26,
+          "min": 29,
+          "max": 38
+        },
+        {
+          "order": 31,
+          "equal": 27,
+          "pick": 26,
+          "min": 29,
+          "max": 43
+        },
+        {
+          "order": 31,
+          "equal": 27,
+          "pick": 26,
+          "min": 29,
+          "max": 48
+        },
+        {
+          "order": 14,
+          "equal": 14,
+          "pick": 14,
+          "min": 17,
+          "max": 16
+        },
+        {
+          "order": 27,
+          "equal": 27,
+          "pick": 28,
+          "min": 30,
+          "max": 30
+        },
+        {
+          "order": 44,
+          "equal": 40,
+          "pick": 39,
+          "min": 41,
+          "max": 46
+        },
+        {
+          "order": 47,
+          "equal": 43,
+          "pick": 42,
+          "min": 44,
+          "max": 54
+        },
+        {
+          "order": 47,
+          "equal": 43,
+          "pick": 42,
+          "min": 44,
+          "max": 59
+        },
+        {
+          "order": 47,
+          "equal": 43,
+          "pick": 42,
+          "min": 44,
+          "max": 64
+        },
+        {
+          "order": 17,
+          "equal": 17,
+          "pick": 17,
+          "min": 20,
+          "max": 24
+        },
+        {
+          "order": 30,
+          "equal": 30,
+          "pick": 30,
+          "min": 32,
+          "max": 37
+        },
+        {
+          "order": 49,
+          "equal": 49,
+          "pick": 50,
+          "min": 57,
+          "max": 57
+        },
+        {
+          "order": 66,
+          "equal": 62,
+          "pick": 61,
+          "min": 68,
+          "max": 73
+        },
+        {
+          "order": 69,
+          "equal": 65,
+          "pick": 64,
+          "min": 71,
+          "max": 81
+        },
+        {
+          "order": 69,
+          "equal": 65,
+          "pick": 64,
+          "min": 71,
+          "max": 86
+        },
+        {
+          "order": 17,
+          "equal": 17,
+          "pick": 17,
+          "min": 20,
+          "max": 29
+        },
+        {
+          "order": 33,
+          "equal": 33,
+          "pick": 33,
+          "min": 35,
+          "max": 45
+        },
+        {
+          "order": 52,
+          "equal": 52,
+          "pick": 52,
+          "min": 59,
+          "max": 64
+        },
+        {
+          "order": 71,
+          "equal": 71,
+          "pick": 72,
+          "min": 84,
+          "max": 84
+        },
+        {
+          "order": 88,
+          "equal": 84,
+          "pick": 83,
+          "min": 95,
+          "max": 100
+        },
+        {
+          "order": 91,
+          "equal": 87,
+          "pick": 86,
+          "min": 98,
+          "max": 108
+        },
+        {
+          "order": 17,
+          "equal": 17,
+          "pick": 17,
+          "min": 20,
+          "max": 34
+        },
+        {
+          "order": 33,
+          "equal": 33,
+          "pick": 33,
+          "min": 35,
+          "max": 50
+        },
+        {
+          "order": 55,
+          "equal": 55,
+          "pick": 55,
+          "min": 62,
+          "max": 72
+        },
+        {
+          "order": 74,
+          "equal": 74,
+          "pick": 74,
+          "min": 86,
+          "max": 91
+        },
+        {
+          "order": 93,
+          "equal": 93,
+          "pick": 94,
+          "min": 111,
+          "max": 111
+        },
+        {
+          "order": 110,
+          "equal": 106,
+          "pick": 105,
+          "min": 122,
+          "max": 127
+        },
+        {
+          "order": 17,
+          "equal": 17,
+          "pick": 17,
+          "min": 20,
+          "max": 39
+        },
+        {
+          "order": 33,
+          "equal": 33,
+          "pick": 33,
+          "min": 35,
+          "max": 55
+        },
+        {
+          "order": 55,
+          "equal": 55,
+          "pick": 55,
+          "min": 62,
+          "max": 77
+        },
+        {
+          "order": 77,
+          "equal": 77,
+          "pick": 77,
+          "min": 89,
+          "max": 99
+        },
+        {
+          "order": 96,
+          "equal": 96,
+          "pick": 96,
+          "min": 113,
+          "max": 118
+        },
+        {
+          "order": 115,
+          "equal": 115,
+          "pick": 116,
+          "min": 138,
+          "max": 138
+        }
+      ]
+    },
+    "V7": {
+      "term": "((S ((S K) K)) (K (S K)))",
+      "cases": [
+        {
+          "order": 14,
+          "equal": 14,
+          "pick": 15,
+          "min": 18,
+          "max": 18
+        },
+        {
+          "order": 25,
+          "equal": 21,
+          "pick": 20,
+          "min": 23,
+          "max": 22
+        },
+        {
+          "order": 28,
+          "equal": 24,
+          "pick": 23,
+          "min": 26,
+          "max": 30
+        },
+        {
+          "order": 28,
+          "equal": 24,
+          "pick": 23,
+          "min": 26,
+          "max": 35
+        },
+        {
+          "order": 28,
+          "equal": 24,
+          "pick": 23,
+          "min": 26,
+          "max": 40
+        },
+        {
+          "order": 28,
+          "equal": 24,
+          "pick": 23,
+          "min": 26,
+          "max": 45
+        },
+        {
+          "order": 14,
+          "equal": 14,
+          "pick": 14,
+          "min": 17,
+          "max": 16
+        },
+        {
+          "order": 24,
+          "equal": 24,
+          "pick": 25,
+          "min": 27,
+          "max": 27
+        },
+        {
+          "order": 41,
+          "equal": 37,
+          "pick": 36,
+          "min": 38,
+          "max": 43
+        },
+        {
+          "order": 44,
+          "equal": 40,
+          "pick": 39,
+          "min": 41,
+          "max": 51
+        },
+        {
+          "order": 44,
+          "equal": 40,
+          "pick": 39,
+          "min": 41,
+          "max": 56
+        },
+        {
+          "order": 44,
+          "equal": 40,
+          "pick": 39,
+          "min": 41,
+          "max": 61
+        },
+        {
+          "order": 17,
+          "equal": 17,
+          "pick": 17,
+          "min": 20,
+          "max": 24
+        },
+        {
+          "order": 30,
+          "equal": 30,
+          "pick": 30,
+          "min": 32,
+          "max": 37
+        },
+        {
+          "order": 46,
+          "equal": 46,
+          "pick": 47,
+          "min": 54,
+          "max": 54
+        },
+        {
+          "order": 63,
+          "equal": 59,
+          "pick": 58,
+          "min": 65,
+          "max": 70
+        },
+        {
+          "order": 66,
+          "equal": 62,
+          "pick": 61,
+          "min": 68,
+          "max": 78
+        },
+        {
+          "order": 66,
+          "equal": 62,
+          "pick": 61,
+          "min": 68,
+          "max": 83
+        },
+        {
+          "order": 17,
+          "equal": 17,
+          "pick": 17,
+          "min": 20,
+          "max": 29
+        },
+        {
+          "order": 33,
+          "equal": 33,
+          "pick": 33,
+          "min": 35,
+          "max": 45
+        },
+        {
+          "order": 52,
+          "equal": 52,
+          "pick": 52,
+          "min": 59,
+          "max": 64
+        },
+        {
+          "order": 68,
+          "equal": 68,
+          "pick": 69,
+          "min": 81,
+          "max": 81
+        },
+        {
+          "order": 85,
+          "equal": 81,
+          "pick": 80,
+          "min": 92,
+          "max": 97
+        },
+        {
+          "order": 88,
+          "equal": 84,
+          "pick": 83,
+          "min": 95,
+          "max": 105
+        },
+        {
+          "order": 17,
+          "equal": 17,
+          "pick": 17,
+          "min": 20,
+          "max": 34
+        },
+        {
+          "order": 33,
+          "equal": 33,
+          "pick": 33,
+          "min": 35,
+          "max": 50
+        },
+        {
+          "order": 55,
+          "equal": 55,
+          "pick": 55,
+          "min": 62,
+          "max": 72
+        },
+        {
+          "order": 74,
+          "equal": 74,
+          "pick": 74,
+          "min": 86,
+          "max": 91
+        },
+        {
+          "order": 90,
+          "equal": 90,
+          "pick": 91,
+          "min": 108,
+          "max": 108
+        },
+        {
+          "order": 107,
+          "equal": 103,
+          "pick": 102,
+          "min": 119,
+          "max": 124
+        },
+        {
+          "order": 17,
+          "equal": 17,
+          "pick": 17,
+          "min": 20,
+          "max": 39
+        },
+        {
+          "order": 33,
+          "equal": 33,
+          "pick": 33,
+          "min": 35,
+          "max": 55
+        },
+        {
+          "order": 55,
+          "equal": 55,
+          "pick": 55,
+          "min": 62,
+          "max": 77
+        },
+        {
+          "order": 77,
+          "equal": 77,
+          "pick": 77,
+          "min": 89,
+          "max": 99
+        },
+        {
+          "order": 96,
+          "equal": 96,
+          "pick": 96,
+          "min": 113,
+          "max": 118
+        },
+        {
+          "order": 112,
+          "equal": 112,
+          "pick": 113,
+          "min": 135,
+          "max": 135
+        }
+      ]
+    }
   }
 };

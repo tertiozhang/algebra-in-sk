@@ -7,7 +7,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 EXPERIMENTS = (
-    "book_replay", "number_steps", "number_order", "count_separation", "parallel_counts", "carry_groups",
+    "book_replay", "number_steps", "number_order", "number_choice",
+    "count_separation", "parallel_counts", "carry_groups",
     "first_last", "square", "program_group", "cube_certificate", "partial_extensions",
     "observable_states", "row_factor", "hidden_groups", "color_capacity",
     "recover_builder", "uniform_recovery", "marked_cycle", "cycle_order", "first_mark",

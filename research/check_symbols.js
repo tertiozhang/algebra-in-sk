@@ -40,6 +40,21 @@ for (const [key, [value, length]] of Object.entries(cases)) {
 assert.equal(examples, 4 * (limit + 1) + 5 * (limit + 1) ** 2);
 console.log(examples, "natural number examples");
 
+let choices = 0;
+for (let m = 0; m <= limit; m++) {
+  for (let n = 0; n <= limit; n++) {
+    for (const mode of ["order", "equal", "pick", "min", "max"]) {
+      const short = Symbolic.choose(SK_NUMBERS, "V6", mode, m, n);
+      const fast = Symbolic.choose(SK_NUMBERS, "V7", mode, m, n);
+      assert.equal(short.answer, fast.answer);
+      assert.equal(short.rules.length - fast.rules.length, m <= n ? 3 : 0);
+      assert.equal(short.path.at(-1), fast.path.at(-1));
+      choices += 2;
+    }
+  }
+}
+console.log(choices, "three-way comparisons and choices");
+
 let decisions = 0;
 assert.equal(Object.keys(SK_NUMBERS.tests).length, 16);
 for (const bits of Object.keys(SK_NUMBERS.tests)) {

@@ -98,6 +98,30 @@ const Symbolic = (() => {
     return {answer, ...trace([[term, "f"], "x"], goal, steps)};
   }
 
+  function choose(data, probe, mode, m, n) {
+    const {numeral, T, D} = numbers(data);
+    const row = data.choice[probe];
+    const v = parse(row.term);
+    const steps = row.cases[m * (data.limit + 1) + n][mode];
+    const a = numeral(m), b = numeral(n);
+    const constant = x => ["K", x];
+    const compare = u => [[[a, T], [["S", v], constant(u)]], [[b, T], D]];
+    const branch = (p, q, r) => [[compare(constant(constant(p))), constant(q)], r];
+    if (mode === "pick") {
+      const goal = m < n ? "a" : m === n ? "b" : "c";
+      return {answer:goal, ...trace(branch("a", "b", "c"), goal, steps)};
+    }
+    const [term, answer] = {
+      order: [compare(numeral(2)), m < n ? 2 : m === n ? 1 : 0],
+      equal: [compare(numeral(0)), +(m === n)],
+      min: [branch(a, a, b), Math.min(m, n)],
+      max: [branch(b, b, a), Math.max(m, n)]
+    }[mode];
+    let goal = "x";
+    for (let i = 0; i < answer; i++) goal = ["f", goal];
+    return {answer, ...trace([[term, "f"], "x"], goal, steps)};
+  }
+
   function logic(data, bits, m, n) {
     const {numeral} = numbers(data);
     const row = data.tests[bits];
@@ -130,5 +154,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, logic, calculate, write, showSteps};
 })();
