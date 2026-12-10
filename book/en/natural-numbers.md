@@ -710,4 +710,48 @@ This works for larger bases and taller stacks of powers too. With two or more la
 
 [Read the proof and meet a pair that needs more tests](../../research/number_towers.md) · [Check the calculations](../../research/number_towers.py)
 
+## What if we stop after five actions?
+
+```text
+I := S K K      B := S (K S) K      N := S B
+A := B S (B B)  2 := N I            3 := N 2
+P := N (A (I I) I)                  Q := B I (B 3 I)
+```
+
+Keep P and Q from the previous example. Imagine eight lamps in a row. Each time another `f` appears, turn on one more lamp. Which expression lights the first five sooner? The dots stand for unfinished work. The two tails can be different.
+
+```text
+P 2 f x →* f (f (f (f (f …))))      83
+Q 2 f x →* f (f (f (f (f …))))      81
+
+P 2 f x →* f⁸ x                      96
+Q 2 f x →* f⁸ x                      96
+```
+
+Write down the **total steps so far** as each lamp lights up. Cover the columns after the fifth and compare the two rows.
+
+| Lamps lit | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| P | 39 | 41 | 50 | 52 | **83** | 85 | 94 | 96 |
+| Q | 43 | 45 | 56 | 58 | **81** | 83 | 94 | 96 |
+
+After four lamps, P leads by six steps. The fifth costs P another 31 steps and Q only 23. That eight-step difference puts Q ahead by two. By the seventh lamp they are tied again.
+
+Why the fifth lamp? Split the eight lamps into two groups of four. Lamp five starts the second group. Mark the places where we pay each of the three original costs.
+
+- We pay the first cost only at lamp 1.
+- We pay the second at lamps 1 and 5.
+- We pay the third at lamps 1, 3, 5 and 7. Stop at lamp five and the last payment is still ahead.
+
+So far we have paid the three costs 1, 2 and 3 times. The doublings themselves have cost 38 steps on either side.
+
+```text
+P    5 × 1 + 17 × 2 + 2 × 3 + 38 = 83
+Q   17 × 1 +  7 × 2 + 4 × 3 + 38 = 81
+```
+
+The previous guarantee that P never takes longer depends on **reading the entire answer**. If we only want to know whether there is a fifth lamp, we can stop here.
+
+[Choose a stopping point and inspect the SK step](https://tertiozhang.github.io/algebra-in-sk/#numbers/prefixes) · [How to find the worst stopping point](../../research/number_prefixes.md)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

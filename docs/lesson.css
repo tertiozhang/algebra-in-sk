@@ -82,6 +82,13 @@
 .powerCosts th:first-child{width:4.4rem}
 .powerCosts .selected>*{background:var(--tint);color:#4030ad}
 .powerCosts tbody tr:last-child>*{background:#e1f6ef;color:#126449}
+#prefixTable th,#prefixTable td{padding:7px 0;font-size:clamp(.79rem,3vw,.94rem);font-variant-numeric:tabular-nums}
+#prefixTable th:first-child{width:3rem}
+#prefixTable th:has(button){padding:0}
+#prefixTable button{width:100%;height:42px;color:var(--accent);font-weight:650}
+#prefixTable button[aria-pressed=true]{background:#5042c8;color:white}
+#prefixTable .picked{background:var(--tint);color:#4030ad;font-weight:700}
+#prefixTable .first{background:#d5f4ea;color:#126449}
 @media(max-width:350px){#layerTable th,#layerTable td{padding-inline:0;min-width:1.4em}}
 #divModes{grid-template-columns:repeat(3,minmax(0,1fr))}
 #divModes button{font-size:clamp(.76rem,3.4vw,.91rem)}

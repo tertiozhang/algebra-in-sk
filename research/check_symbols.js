@@ -214,6 +214,20 @@ for (const [index, row] of SK_NUMBERS.nested.entries()) {
 }
 console.log("8 traces including both nested powers");
 
+for (const [index, row] of SK_NUMBERS.prefixes.entries()) {
+  const {I, B, A, N, numeral} = Symbolic.numbers(SK_NUMBERS);
+  const t = index ? [[B, I], [[B, numeral(3)], I]] : [N, [[A, [I, I]], I]];
+  assert.equal(row.costs.length, 8);
+  for (let stop = 1; stop <= 8; stop++) {
+    const run = Symbolic.prefix(SK_NUMBERS, index, stop);
+    assert.equal(run.term, Symbolic.write(t));
+    assert.equal(run.rules.length, row.costs[stop-1]);
+    assert.equal(visibleLayers(run.path.at(-2)), stop-1);
+    assert.equal(visibleLayers(run.path.at(-1)), stop);
+  }
+}
+console.log("16 exact stopping points for two readings of eight");
+
 let decisions = 0;
 assert.equal(Object.keys(SK_NUMBERS.tests).length, 16);
 for (const bits of Object.keys(SK_NUMBERS.tests)) {

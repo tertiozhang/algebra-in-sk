@@ -454,6 +454,47 @@
   }
   showNested();
 
+  const prefixTable = el("prefixTable"), prefixRows = SK_NUMBERS.prefixes;
+  const prefixModes = el("prefixModes").querySelectorAll("button");
+  let stopAt = 5, prefixIndex = 0;
+  const stops = prefixRows[0].costs.map((_, j) => {
+    const th = document.createElement("th"), button = document.createElement("button");
+    th.scope = "col";
+    button.textContent = j+1;
+    button.setAttribute("aria-label", "Stop at action " + (j+1));
+    button.onclick = () => { stopAt = j+1; showPrefix(); };
+    th.append(button);
+    prefixTable.tHead.rows[0].append(th);
+    prefixRows.forEach((row, i) => {
+      prefixTable.tBodies[0].rows[i].insertCell().textContent = row.costs[j];
+    });
+    return button;
+  });
+  prefixModes.forEach((b, i) => { b.onclick = () => { prefixIndex = i; showPrefix(); }; });
+  function showPrefix() {
+    const costs = prefixRows.map(row => row.costs[stopAt-1]);
+    const gaps = prefixRows.map((row, i) => costs[i] - (row.costs[stopAt-2] || 0));
+    stops.forEach((b, j) => b.setAttribute("aria-pressed", stopAt === j+1));
+    prefixModes.forEach((button, i) => {
+      button.setAttribute("aria-pressed", i === prefixIndex);
+      button.querySelector("span").textContent = costs[i] + " steps";
+      const cells = prefixTable.tBodies[0].rows[i].cells;
+      for (let j = 1; j < cells.length; j++) {
+        cells[j].classList.toggle("picked", j === stopAt);
+        cells[j].classList.toggle("first", j === stopAt && costs[i] < costs[1-i]);
+      }
+    });
+    const diff = costs[1]-costs[0];
+    el("prefixLead").textContent = "Action " + stopAt + " adds " + gaps[0] +
+      " steps for P and " + gaps[1] + " for Q. " + (diff === 0 ? "They are tied." :
+      (diff > 0 ? "P" : "Q") + " leads by " + Math.abs(diff) + " steps.");
+    el("prefixFormula").textContent = (prefixIndex ? "Q" : "P") +
+      " 2 f x →* f^" + stopAt + (stopAt === 8 ? " x" : " (…)");
+    const run = Symbolic.prefix(SK_NUMBERS, prefixIndex, stopAt);
+    Symbolic.showSteps(el("prefixSteps"), run, run.rules.length-1);
+  }
+  showPrefix();
+
   const labels = {
     "1110":"NAND", "0001":"AND", "0111":"OR", "0110":"Exclusive OR",
     "1001":"Equivalence", "1000":"NOR", "1101":"m implies n", "1011":"n implies m",

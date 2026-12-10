@@ -30,6 +30,8 @@
 
 [怎样判断替换是否安全](research/number_towers.py)把任意正整数算式的完整步数比较归结为有限个乘方算式。测试清单随候选变化。逐对核对 54,336 组成本向量，并重放到 6,561 个动作。见[中文证明与资源边界](研究日志.md#L2970)和[英文证明](research/number_towers.md)。
 
+[允许提前停止](research/number_prefixes.py)时，直接计算最不利的停止位置。用 1,174,923 个逐项读数核对 1,878 次求最小值的结果。见[交互演示](https://tertiozhang.github.io/algebra-in-sk/#numbers/prefixes)、[中文证明与边界](研究日志.md#L3056)和[英文证明](research/number_prefixes.md)。
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。
@@ -289,6 +291,7 @@ python3 -B research/number_profiles.py
 python3 -B research/number_weights.py
 python3 -B research/number_nested.py
 python3 -B research/number_towers.py
+python3 -B research/number_prefixes.py
 python3 -B research/atlas.py
 python3 -B research/semigroups.py
 python3 -B research/check_synthesis.py

@@ -301,7 +301,30 @@ const Symbolic = (() => {
     return {answer, ...trace([[fill(row.tree), "f"], "x"], answer ? ["f", "x"] : "x", steps)};
   }
 
-  function showSteps(box, run) {
+  function prefix(data, index, stop) {
+    const row = data.prefixes[index], term = parse(row.term);
+    let t = apply(term, numbers(data).numeral(2), "f", "x");
+    const path = [write(t)], rules = [];
+    for (;;) {
+      let count = 0, tail = t;
+      while (Array.isArray(tail) && tail[0] === "f") {
+        count++;
+        tail = tail[1];
+      }
+      if (count === stop) {
+        if (rules.length !== row.costs[stop-1] || (stop === 8 && tail !== "x"))
+          throw Error("Unexpected prefix cost or result");
+        return {path, rules, term:write(term)};
+      }
+      const change = next(t);
+      if (!change || rules.length >= row.costs[stop-1]) throw Error("Missing action");
+      t = change.term;
+      rules.push(change.rule);
+      path.push(write(t));
+    }
+  }
+
+  function showSteps(box, run, i = 0) {
     const {path, rules} = run;
     const line = run.line || (i => path[i]);
     box.innerHTML = '<summary>Expand into S and K · ' + rules.length +
@@ -310,7 +333,6 @@ const Symbolic = (() => {
       '<div class="skline"></div><div class="rule"></div><div class="skline"></div>';
     const [back, forward] = box.querySelectorAll("button");
     const [from, to] = box.querySelectorAll(".skline");
-    let i = 0;
     function draw() {
       back.disabled = i === 0;
       forward.disabled = i === rules.length - 1;
@@ -324,5 +346,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, logic, calculate, write, showSteps};
 })();

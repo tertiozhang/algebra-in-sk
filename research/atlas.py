@@ -47,6 +47,7 @@ from number_blocks import build as number_blocks
 from number_profiles import build as number_profiles
 from number_weights import build as number_weights
 from number_nested import build as number_nested
+from number_prefixes import build as number_prefixes
 from first_mark import build as first_mark
 from stream_equality import build as streams
 from stream_integers import build as integers
@@ -245,6 +246,7 @@ if __name__ == "__main__":
     numbers["sixes"] = number_profiles()
     numbers["fives"] = number_weights()
     numbers["nested"] = number_nested()
+    numbers["prefixes"] = number_prefixes()
     js += "const SK_NUMBERS = " + json.dumps(numbers, indent=2) + ";\n"
     if args.write:
         OUT.write_text(js, encoding="utf-8")

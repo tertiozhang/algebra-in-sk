@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=nested1">
-  <script defer src="actions.js?v=nested1"></script>
-  <script defer src="symbols.js?v=nested1"></script>
-  <script defer src="numbers.js?v=nested1"></script>
-  <script defer src="atlas.js?v=nested1"></script>
+  <link rel="stylesheet" href="lesson.css?v=prefix1">
+  <script defer src="actions.js?v=prefix1"></script>
+  <script defer src="symbols.js?v=prefix1"></script>
+  <script defer src="numbers.js?v=prefix1"></script>
+  <script defer src="atlas.js?v=prefix1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -327,6 +327,25 @@
           </details>
           <details id="nestedSteps" class="steps"></details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/number_nested.py">Reproduce the search for two threes ↗</a>
+        </section>
+        <section class="logicLab" id="prefixes" aria-label="Stopping early">
+          <h2>Who reaches the fifth action first?</h2>
+          <p>Here are two more ways to write three. Both give eight actions in 2³, and both finish in 96 steps. What if we stop earlier?</p>
+          <div class="skline">P := N (A (I I) I)<br>Q := B I (B 3 I)</div>
+          <p>Choose where to stop. Each row counts all steps up to that action.</p>
+          <table id="prefixTable" aria-label="Steps to reach each action">
+            <thead><tr><th scope="col">Stop</th></tr></thead>
+            <tbody><tr><th scope="row">P</th></tr><tr><th scope="row">Q</th></tr></tbody>
+          </table>
+          <p id="prefixLead" aria-live="polite"></p>
+          <div id="prefixModes" class="probePair" role="group" aria-label="Replay a representation">
+            <button>Replay P<span></span></button>
+            <button>Replay Q<span></span></button>
+          </div>
+          <p class="guide">The replay opens at the step that reveals the selected action. The dots stand for the work left to do.</p>
+          <div class="skline" id="prefixFormula"></div>
+          <details id="prefixSteps" class="steps"></details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/number_prefixes.md">How to find the worst stopping point ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>
