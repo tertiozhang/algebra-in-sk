@@ -981,4 +981,51 @@ N u f z → B f (u f) z
 
 [哪些问题必须读到最后，哪些可以提前停](../../研究日志.md#L3442) · [检查实际规约](../../research/square_guard.py)
 
+## 关掉余数八会怎样？
+
+先做一串可以随时停下来的问答。用前面学过的两个选择器表示“是”和“否”。下面每个名字都能换回 S 和 K。
+
+```text
+Yes := K                 No := K I
+Send t := S I (K t)      Node := [anh] h a n
+Cell a b := Node a (Send b)
+Seed := [b] b K          Move := [gb] b ([an] n g)
+```
+
+一个 `Node` 装着当前答案 a 和接下来怎么做的指令 n。`Seed` 读当前答案。`Move` 往后走一格，把剩下的工作交给 g。`Cell` 是会继续往下走的格子。如果下一条指令写成 `K b`，它就直接返回 b，剩下的工作连看都不用看。
+
+```text
+Seed (Node a n)       →* a
+Move g (Cell a b)     →* g b
+Move g (Node a (K b)) →* K b g → b
+```
+
+回到平方和。50 的解中，选第一个数最小的那对，得到 (1,7)。把 50 乘四，两个数都翻倍。再乘四，再翻倍。只看较大的数，除以 12 后记下余数。
+
+| 乘四的次数 k | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---:|---:|---:|---:|---:|---:|
+| 较大的数 | 7 | 14 | 28 | 56 | 112 | 224 |
+| 余数 | 7 | 2 | 4 | 8 | 4 | 8 |
+| 接受 0、4、8 | 否 | 否 | 是 | 是 | 是 | 是 |
+| 只接受 0、4 | 否 | 否 | 是 | 否 | 是 | 否 |
+
+只在这一小节里，用 A 和 B′ 指代最后两行。`L L` 展开一次，给出一个“是”、一个“否”，后面又是 `L L`。
+
+```text
+A := Cell No (Node No (K Yes))
+L := [t] Cell Yes (Cell No (t t))
+B′ := Cell No (Cell No (L L))
+
+2 Move Seed A  →* Move (Move Seed) A
+               →* Move Seed (Node No (K Yes)) →* Yes
+5 Move Seed A  →* Yes
+5 Move Seed B′ →* No
+```
+
+A 走了两步后就能扔掉剩下的次数。B′ 要知道最后停在“是”还是“否”。只改了对余数 8 的回答，原来可以省掉的计算就变成了必需的计算。
+
+[自己关掉 8](https://tertiozhang.github.io/algebra-in-sk/#numbers/questions)，再把底数 50 换成 9。这次较大的数从 3 开始，余数走过 3、6、0，以后永远是 0。改动 8 还有影响吗？
+
+[为什么能一次分完 4,096 个问题](../../研究日志.md#L3503) · [检查演算](../../research/square_questions.py)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。

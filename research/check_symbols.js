@@ -279,6 +279,28 @@ for (const [c, index, rows] of SK_NUMBERS.guard.rows) {
 assert.equal(factoredRuns, 42);
 console.log(factoredRuns, "factored decisions and full answers");
 
+const groups = [0, 0, 0, 0];
+for (let mask = 0; mask < 4096; mask++) {
+  const bits = Array.from({length:12}, (_, r) => Boolean(mask & (1 << r)));
+  groups[Symbolic.questionKind(bits)]++;
+}
+assert.deepEqual(groups, [4, 252, 1792, 2048]);
+const sampleSteps = [14830, 14877, 14921, 15049];
+let questions = 0;
+for (const [i, residues] of SK_NUMBERS.questions.presets.entries()) {
+  const bits = Array.from({length:12}, (_, r) => residues.includes(r));
+  assert.equal(Symbolic.questionKind(bits), i);
+  for (const [c, y] of [[3, null], [9, 3], [50, 7]]) {
+    for (const k of [0, 1, 2, 3, 4, 6, 24]) {
+      const run = Symbolic.question(SK_NUMBERS, bits, c, k);
+      assert.equal(run.verdict, y !== null && bits[y * 2**k % 12]);
+      if (c === 50 && k === 4) assert.equal(run.steps, sampleSteps[i]);
+      questions++;
+    }
+  }
+}
+console.log(groups, "question classes and", questions, "SK observations");
+
 let decisions = 0;
 assert.equal(Object.keys(SK_NUMBERS.tests).length, 16);
 for (const bits of Object.keys(SK_NUMBERS.tests)) {

@@ -632,6 +632,64 @@
   fc.onchange = fk.onchange = fm.onchange = showFactors;
   showFactors();
 
+  const qPreset = el("qPreset"), qBase = el("qBase"), qPower = el("qPower");
+  const questions = SK_NUMBERS.questions;
+  const qButtons = Array.from({length:12}, (_, r) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = r;
+    b.setAttribute("aria-label", "Remainder " + r);
+    b.onclick = () => {
+      b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
+      qPreset.selectedIndex = 4;
+      showQuestion();
+    };
+    el("qBits").append(b);
+    return b;
+  });
+  function showQuestion() {
+    const bits = qButtons.map(b => b.getAttribute("aria-pressed") === "true");
+    const kind = Symbolic.questionKind(bits), [u, v, w] = questions.counts;
+    const count = [u, v-u, w-v, 4096-w][kind];
+    el("qClass").textContent = ["Every base can skip k.", "For every base the answer settles by k = 1. Some need that first step.",
+      "For every base the answer settles by k = 2. Some need both steps.",
+      "Some bases require the whole exponent. Remainders 4 and 8 disagree."][kind] +
+      " " + count.toLocaleString("en-US") + " of 4,096 questions share this behavior.";
+    const c = +qBase.value, k = +qPower.value;
+    const {verdict, steps} = Symbolic.question(SK_NUMBERS, bits, c, k);
+    const seq = el("qSequence"), base = Symbolic.squares(SK_NUMBERS, 0, c).pair;
+    seq.replaceChildren();
+    if (base) {
+      for (let i = 0; i < 6; i++) {
+        const r = base[1] * 2**i % 12;
+        const tile = document.createElement("div");
+        const digit = document.createElement("b");
+        digit.textContent = r;
+        tile.append("k = " + i, digit, bits[r] ? "Yes" : "No");
+        if (bits[r]) tile.className = "accepted";
+        if (k === i) tile.setAttribute("aria-current", "true");
+        seq.append(tile);
+      }
+    }
+    el("qResult").textContent = (verdict ? "Yes" : "No") + " at k = " + k +
+      " · " + steps.toLocaleString("en-US") + " SK steps";
+    el("qWhy").textContent = base ? "At k = 0 the pair is (" + base.join(", ") +
+      "). Each tile shows the next value of y modulo 12." +
+      (kind === 3 && c === 9 ? " Here y reaches remainder 0, so the answer settles even though it can alternate for other bases." : "") :
+      "The base has no solution. The program skips both the remainder table and the exponent.";
+  }
+  function setQuestion() {
+    const preset = questions.presets[qPreset.selectedIndex];
+    qButtons.forEach((b, r) => b.setAttribute("aria-pressed", String(preset.includes(r))));
+    showQuestion();
+  }
+  for (const k of [0, 1, 2, 3, 4, 5, 6, 12, 24]) qPower.add(new Option(k, k));
+  qPower.value = 4;
+  qPreset.selectedIndex = 2;
+  qPreset.onchange = setQuestion;
+  qBase.onchange = qPower.onchange = showQuestion;
+  setQuestion();
+
   const labels = {
     "1110":"NAND", "0001":"AND", "0111":"OR", "0110":"Exclusive OR",
     "1001":"Equivalence", "1000":"NOR", "1101":"m implies n", "1011":"n implies m",

@@ -42,6 +42,8 @@
 
 [输入与输出的下界](research/square_guard.py)核对 34 次开放尾部测试、18 次数值解码、78 次存在性判定和 78 次完整求解。比较逐层后继与保留乘四次数的输入，区分取得答案标记和完整读出数对。见[中文推导](研究日志.md#L3442)、[英文证明](research/square_guard.md)和[交互演示](https://tertiozhang.github.io/algebra-in-sk/#numbers/factors)。
 
+[哪些问题能跳过指数](research/square_questions.py)用等式合并约束，对模数 1 到 12 的全部余数子集独立核对分类，并将模 12 的问题编译为 SK 观察程序。见[中文推导](研究日志.md#L3503)和[英文证明](research/square_questions.md)。
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。
@@ -307,6 +309,7 @@ python3 -B research/diophantine_squares.py
 python3 -B research/square_descent.py
 python3 -B research/square_quarter.py
 python3 -B research/square_guard.py
+python3 -B research/square_questions.py
 python3 -B research/atlas.py
 python3 -B research/semigroups.py
 python3 -B research/check_synthesis.py

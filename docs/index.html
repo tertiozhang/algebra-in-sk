@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=factor1">
-  <script defer src="actions.js?v=factor1"></script>
-  <script defer src="symbols.js?v=factor1"></script>
-  <script defer src="numbers.js?v=factor1"></script>
-  <script defer src="atlas.js?v=factor1"></script>
+  <link rel="stylesheet" href="lesson.css?v=question1">
+  <script defer src="actions.js?v=question1"></script>
+  <script defer src="symbols.js?v=question1"></script>
+  <script defer src="numbers.js?v=question1"></script>
+  <script defer src="atlas.js?v=question1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -453,6 +453,32 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <div class="skline" id="factorTerms"></div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/square_guard.md">Prove the input and output bounds ↗</a>
+        </section>
+        <section class="logicLab" id="questions" aria-label="Remainder questions">
+          <h2>Which questions can ignore the exponent?</h2>
+          <p>Take the solution of x² + y² = c × 4ᵏ with the smallest x, where 0 ≤ x ≤ y. Does y leave one of the highlighted remainders when divided by 12? If there is no solution, the answer is No.</p>
+          <div class="logicInputs">
+            <label>Question <select id="qPreset">
+              <option>Divisible by 3</option><option>Even</option><option>Divisible by 4</option>
+              <option>Remainder 1 modulo 3</option><option disabled>Custom selection</option>
+            </select></label>
+          </div>
+          <div id="qBits" role="group" aria-label="Accepted remainders modulo 12"></div>
+          <p class="guide small">Toggle any remainder. Try switching 8 while keeping 4 selected.</p>
+          <div id="qClass" aria-live="polite"></div>
+          <div class="logicInputs">
+            <label>Base c <select id="qBase"><option>50</option><option>9</option><option>3</option></select></label>
+            <label>Exponent k <select id="qPower"></select></label>
+          </div>
+          <div id="qSequence" aria-label="Remainders for the first six exponents"></div>
+          <div id="qResult" aria-live="polite"></div>
+          <p id="qWhy"></p>
+          <details>
+            <summary>Why 4 and 8 decide the split</summary>
+            <p>Each step doubles y. After two steps the only possible remainders are 0, 4 and 8. Zero stays put. Four and eight trade places. Exactly 2,048 of the 4,096 selections give 4 and 8 different answers. For each of these, some base forces a full reading of k.</p>
+            <p>The browser assembles a table of SK programs from the highlighted remainders before it supplies c and k. SK reduction then searches for the base solution and selects a program. The six tiles explain the result separately. The step count excludes table construction.</p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/square_questions.md">See the compiler and the counting proof ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>

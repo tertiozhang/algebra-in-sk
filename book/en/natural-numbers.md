@@ -981,4 +981,51 @@ Each layer takes these five steps before the hidden u can affect the answer. Wri
 
 [Which questions require reaching the end?](../../research/square_guard.md) · [Check the reductions](../../research/square_guard.py)
 
+## What changes if we switch off eight?
+
+Let us build a sequence of answers that can stop early. Use the two selectors we already know for Yes and No. Every name below expands into S and K.
+
+```text
+Yes := K                 No := K I
+Send t := S I (K t)      Node := [anh] h a n
+Cell a b := Node a (Send b)
+Seed := [b] b K          Move := [gb] b ([an] n g)
+```
+
+A `Node` holds an answer a and an instruction n for what comes next. `Seed` reads the answer. `Move` takes one step and leaves the remaining work to g. A `Cell` continues with another cell. If the next instruction is `K b`, it returns b and drops the remaining work.
+
+```text
+Seed (Node a n)       →* a
+Move g (Cell a b)     →* g b
+Move g (Node a (K b)) →* K b g → b
+```
+
+Return to sums of squares. Among the solutions for 50, choose the pair with the smallest first entry, (1,7). Multiply 50 by four and both entries double. Do that again. Each time, divide the larger entry by 12 and record the remainder.
+
+| Multiplications by four, k | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---:|---:|---:|---:|---:|---:|
+| Larger entry | 7 | 14 | 28 | 56 | 112 | 224 |
+| Remainder | 7 | 2 | 4 | 8 | 4 | 8 |
+| Accept 0, 4, 8 | No | No | Yes | Yes | Yes | Yes |
+| Accept only 0, 4 | No | No | Yes | No | Yes | No |
+
+In this example, let A and B′ stand for the last two rows. Unfolding `L L` once gives a Yes, a No, and then `L L` again.
+
+```text
+A := Cell No (Node No (K Yes))
+L := [t] Cell Yes (Cell No (t t))
+B′ := Cell No (Cell No (L L))
+
+2 Move Seed A  →* Move (Move Seed) A
+               →* Move Seed (Node No (K Yes)) →* Yes
+5 Move Seed A  →* Yes
+5 Move Seed B′ →* No
+```
+
+After two moves A can discard the remaining count. B′ needs to know whether the last move lands on Yes or No. Changing the answer for just one remainder, 8, makes those remaining moves matter.
+
+[Switch off 8](https://tertiozhang.github.io/algebra-in-sk/#numbers/questions), then change the base from 50 to 9. The larger entry starts at 3. Its remainders go through 3, 6, 0 and stay at 0. Does switching off 8 still make a difference?
+
+[How to classify all 4,096 questions](../../research/square_questions.md) · [Check the reductions](../../research/square_questions.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

@@ -358,6 +358,34 @@ const Symbolic = (() => {
     return {decision, answer};
   }
 
+  function questionKind(bits) {
+    // Compare each answer with the next on successively smaller images of doubling.
+    for (let depth = 0; depth <= 2; depth++) {
+      let stable = true;
+      for (let r = 0; r < 12; r += 2**depth) {
+        if (bits[r] !== bits[2*r % 12]) stable = false;
+      }
+      if (stable) return depth;
+    }
+    return 3;
+  }
+
+  function question(data, bits, c, k) {
+    const {I, numeral} = numbers(data), {ask, readers} = data.questions;
+    // Compile the question before supplying either input. Only SK selects the row.
+    let table = I;
+    for (let r = 11; r >= 0; r--) {
+      let word = 0;
+      for (let i = 0; i < 4; i++) word = 2*word + Number(bits[(r << i) % 12]);
+      let option = parse(readers[word]);
+      for (let i = 0; i < r; i++) option = ["K", option];
+      table = [["S", table], ["K", option]];
+    }
+    const j = apply(parse(data.squares.search), parse(data.squares.decoders[0]));
+    const p = apply(parse(data.guard.pair), numeral(c), numeral(k));
+    return readSolution(apply(parse(ask), table, j, p, "yes", "no"));
+  }
+
   function readSolution(t) {
     function read(value, f, end) {
       let k = 0;
@@ -404,5 +432,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, descent, quarters, factored, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, descent, quarters, factored, questionKind, question, logic, calculate, write, showSteps};
 })();
