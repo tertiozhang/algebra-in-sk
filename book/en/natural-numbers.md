@@ -2880,4 +2880,94 @@ Both rows start with 1, 2, 3. Level 3 separates them. The first row is missing o
 
 [Reveal the levels](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-levels) · [What if the counts are shuffled?](../../research/divisor_levels.md) · [Replay](../../research/divisor_levels.py)
 
+## Can we multiply without the numbers?
+
+Give each positive integer a card. First write the SK abbreviations for making and reading one. `Yes` selects the first answer and `No` selects the second. As before, `I` stands for `S K K`.
+
+```text
+Yes  := K
+No   := K I
+Card := [abch] h a b c
+U    := [abc] a
+V    := [abc] b
+W    := [abc] c
+Read := [xu] x u Yes No
+```
+
+Each card answers three questions in order. Does 2 divide the number? Does 4? Does 3? Give a card `U`, `V` or `W` to read the first, second or third answer.
+
+```text
+C₂  := Card Yes No  No
+C₆  := Card Yes No  Yes
+C₁₂ := Card Yes Yes Yes
+
+C₆ V →* V Yes No Yes →* No
+C₆ W →* W Yes No Yes →* Yes
+```
+
+Both 2 and 3 divide 6, but 4 does not. We put 4 next to 2 because those two questions count copies of the same prime.
+
+### Multiplying two cards
+
+```text
+By2 := [xy] (x U) Yes (Read y U)
+By3 := [xy] (x W) Yes (Read y W)
+By4 := [xy] (x U) ((x V) Yes (Read y U)) (Read y V)
+Mul := [xyh] h (By2 x y) (By4 x y) (By3 x y)
+```
+
+For the product to contain a factor of 2, either card can supply it. The same works for 3. For 4 we need two copies of 2.
+
+- If the first card has no 2, ask whether the second has a 4.
+- If the first already has a 4, answer yes.
+- If the first has exactly one 2, ask the second for another.
+
+Try 6 times 2. The first card tells `By4` which slot of the second card to read.
+
+```text
+By4 C₆ C₂
+→* Yes (No Yes (Read C₂ U)) (Read C₂ V)
+→* No Yes (Read C₂ U)
+→* Read C₂ U
+→* Yes
+
+Mul C₆ C₂ h →* h Yes Yes Yes
+Mul C₆ C₆ h →* h Yes Yes Yes
+```
+
+Both cards agree with `C₁₂`. Indeed 12 and 36 give the same three answers. **The card remembers the greatest common divisor of the number and 12.** Give it back to `Mul` and the next product card is still correct. To separate 12 from 36, add a question, for instance whether 9 divides the number.
+
+### Why we can recover multiplication
+
+Now take all positive integers. Keep every divisibility relation and erase the names. Only 1 divides everything. The points one step above it are primes. Pick a prime. The numbers with just that prime factor form a chain. For example, along 2, 4, 8, 16 each step adds one copy of 2.
+
+To multiply, count how many points of each chain divide the number behind the first card. Repeat for the second card. Add the counts on each chain. These new counts determine the product. Renaming the chains changes nothing about this rule. Our three-slot cards see two chains, one up to its second position and the other up to its first. Counts can stop there.
+
+### What about addition?
+
+Exchange the prime factors 2 and 3 everywhere. Then 4 and 9 trade places and 6 stays put. Every divisibility relation survives. Try renaming an addition fact.
+
+```text
+1 + 1 = 2
+1 + 1 = 3   ?
+```
+
+The second line is false. The diagram alone cannot tell us which prime should be called one plus one. Adding multiplication to the diagram still cannot tell us. The Church numerals in the opening lessons support addition because they also tell an action how many times to repeat.
+
+### How much can one question tell us?
+
+Suppose we only want to know whether 144 divides a product. Write `d | x` when d divides x. Set both cards to 12 and let the program ask just one divisibility question about one card at a time. Here is its five-question path.
+
+```text
+6 | x     Yes
+8 | x     No
+4 | x     Yes
+9 | x     No
+12 | y    Yes
+```
+
+The first question gives us at least one 2 and one 3 in x. The next two tell us there are exactly two copies of 2. The fourth says there is just one 3. To reach the four copies of 2 and two copies of 3 needed for 144, y must supply two copies of 2 and one of 3. One last question about 12 checks both requirements at once.
+
+[Try two other cards](https://tertiozhang.github.io/algebra-in-sk/#numbers/order-product) · [Why five questions are optimal](../../research/divisibility_product.md) · [Replay](../../research/divisibility_product.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

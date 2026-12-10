@@ -651,6 +651,54 @@ const Symbolic = (() => {
     };
   }
 
+  function orderProductTools(data) {
+    const {observe} = partitionTools(data), cache = new Map();
+    function bit(t) {
+      const r = observe(apply(t,"yes","no"));
+      if (r !== "yes" && r !== "no") throw Error("Expected an SK selector");
+      return r === "yes";
+    }
+    function compile(row) {
+      function plan(mode) {
+        const {trees,slots,cards,test} = row[mode];
+        const decide = parse(test);
+        const inputs = Object.fromEntries(Object.entries(cards).map(([i,c]) => [i,parse(c)]));
+        return {inputs, run(x,y) {
+          const answer = bit(apply(decide,inputs[x],inputs[y]));
+          const path = [];
+          let ok = true;
+          for (let t of trees) {
+            while (typeof t !== "boolean") {
+              const [side,i,yes,no] = t, q = slots[i];
+              const hit = (side === "x" ? x : y) % q === 0;
+              path.push({side,q,hit});
+              t = hit ? yes : no;
+            }
+            if (!t) {ok = false; break;}
+          }
+          if (answer !== ok) throw Error("SK and the displayed decision path disagree");
+          return {answer,path};
+        }};
+      }
+      const a = plan("axis"), b = plan("mixed");
+      const mul = parse(row.mul), picks = row.picks.map(parse);
+      return (x,y) => {
+        const axis = a.run(x,y), mixed = b.run(x,y);
+        const value = apply(mul,a.inputs[x],a.inputs[y]);
+        const flags = picks.map(p => bit([value,p]));
+        const matches = Object.keys(a.inputs).map(Number).filter(d =>
+          row.axis.slots.every((q,i) => (d%q === 0) === flags[i]));
+        if (matches.length !== 1 || axis.answer !== mixed.answer || axis.answer !== flags.every(Boolean))
+          throw Error("Product card and decisions disagree");
+        return {axis,mixed,flags,result:matches[0]};
+      };
+    }
+    return (n,x,y) => {
+      if (!cache.has(n)) cache.set(n,compile(data.orderProduct[n]));
+      return cache.get(n)(x,y);
+    };
+  }
+
   function divisorLevelTools(data) {
     const {numeral} = numbers(data), {values,value} = partitionTools(data);
     const {fore,gap,fix,recover,power,push} = Object.fromEntries(
@@ -1253,5 +1301,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

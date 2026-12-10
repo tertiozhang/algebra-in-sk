@@ -1710,6 +1710,47 @@
   el("dlTerm").textContent = SK_NUMBERS.divisorLevels.terms.recover;
   changeLevels();
 
+  const opRun = Symbolic.orderProductTools(SK_NUMBERS);
+  const opGoal = el("opGoal"), opX = el("opX"), opY = el("opY");
+  function showOrderProduct() {
+    const m = +opGoal.value, x = +opX.value, y = +opY.value;
+    const row = SK_NUMBERS.orderProduct[m];
+    const {axis,mixed,flags,result} = opRun(m,x,y);
+    el("opDecision").textContent = m + " divides " + x + " × " + y + "?   " + (axis.answer ? "Yes" : "No");
+    for (const [id,run,bound] of [["opAxis",axis,row.separate],["opJoint",mixed,row.joint]]) {
+      el(id+"Cost").textContent = run.path.length + " here   ·   " + bound + " worst case";
+      el(id).replaceChildren();
+      for (const {side,q,hit} of run.path) {
+        const li = document.createElement("li");
+        li.textContent = q + " divides " + side + "?  " + (hit ? "Yes" : "No");
+        el(id).append(li);
+      }
+    }
+    const total = Object.keys(row.axis.cards).length;
+    el("opReason").textContent = m === 900 ?
+      "The 27 boundary pairs give a lower bound of 6. Searching all possible next questions rules out 6. Seven suffice." :
+      "There are " + total + " pairs with product exactly " + m + ". Each must be distinguished before the last question. This forces at least " +
+      row.lower + " questions in the worst case. The second plan reaches that bound.";
+    el("opCard").textContent = row.axis.slots.map((q,i) => q + " divides xy?  " +
+      (flags[i] ? "Yes" : "No")).join("\n") + "\nCard of " + result;
+    el("opTerm").textContent = row.mul;
+  }
+  function changeOrderGoal() {
+    const row = SK_NUMBERS.orderProduct[opGoal.value];
+    for (const box of [opX,opY]) {
+      box.replaceChildren();
+      for (const d of Object.keys(row.axis.cards)) box.add(new Option(d,d));
+    }
+    opX.value = "1";
+    opY.value = opGoal.value;
+    showOrderProduct();
+  }
+  for (const m of Object.keys(SK_NUMBERS.orderProduct)) opGoal.add(new Option(m,m));
+  opGoal.value = "30";
+  opGoal.onchange = changeOrderGoal;
+  opX.onchange = opY.onchange = showOrderProduct;
+  changeOrderGoal();
+
   const partTools = Symbolic.partitionTools(SK_NUMBERS);
   const partTotal = el("partTotal"), partStart = el("partStart");
   const partText = p => p.length ? p.join(" + ") : "∅";

@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=levels1">
-  <script defer src="actions.js?v=levels1"></script>
-  <script defer src="symbols.js?v=levels1"></script>
-  <script defer src="numbers.js?v=levels1"></script>
-  <script defer src="atlas.js?v=levels1"></script>
+  <link rel="stylesheet" href="lesson.css?v=order1">
+  <script defer src="actions.js?v=order1"></script>
+  <script defer src="symbols.js?v=order1"></script>
+  <script defer src="numbers.js?v=order1"></script>
+  <script defer src="atlas.js?v=order1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1213,6 +1213,30 @@ Fix j t c = c (Cut j) t</p>
             <details><summary>Expanded SK term for Recover</summary><p class="mdFormula" id="dlTerm"></p></details>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/divisor_levels.md">Why half the levels suffice and when to stop earlier ↗</a>
+        </section>
+        <section class="logicLab" id="order-product" aria-label="Multiplication from divisibility">
+          <h2>Can we multiply without the numbers?</h2>
+          <p>Each input is a card of yes or no answers. You can ask whether a divisor of m divides x or y. Can you decide whether m divides their product? The labels below let you check the result.</p>
+          <div class="logicInputs">
+            <label>Target m <select id="opGoal"></select></label>
+            <label>Input x <select id="opX"></select></label>
+            <label>Input y <select id="opY"></select></label>
+          </div>
+          <div aria-live="polite">
+            <p class="mdFormula" id="opDecision"></p>
+            <div id="opCompare">
+              <div><strong>Prime powers only</strong><p id="opAxisCost"></p><ol id="opAxis"></ol></div>
+              <div><strong>Any divisor of m</strong><p id="opJointCost"></p><ol id="opJoint"></ol></div>
+            </div>
+            <p id="opReason"></p>
+          </div>
+          <details>
+            <summary>Read the product as another card</summary>
+            <p id="opCard" class="mdFormula"></p>
+            <p>The card records gcd(m, xy). Larger products can give the same card. This is a separate calculation from the two decision paths. Count one question per test on one input, regardless of how many SK steps it takes.</p>
+            <details><summary>Expanded SK term for card multiplication</summary><p id="opTerm" class="mdFormula"></p></details>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/divisibility_product.md">Why multiplication survives renaming, why addition does not, and how few questions suffice ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>

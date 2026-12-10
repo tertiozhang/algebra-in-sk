@@ -766,6 +766,30 @@ console.log("145 pairs of schedules and 6 triples in both forms");
   console.log(tested,"divisor prefixes with SK recovery and square counts");
 }
 
+{
+  const run = Symbolic.orderProductTools(SK_NUMBERS);
+  let pairs = 0;
+  for (const [key,row] of Object.entries(SK_NUMBERS.orderProduct)) {
+    const n = Number(key), xs = Object.keys(row.axis.cards).map(Number);
+    let a = 0, b = 0;
+    for (const x of xs) for (const y of xs) {
+      const {axis,mixed,result} = run(n,x,y);
+      assert.equal(axis.answer,x*y%n === 0);
+      assert.equal(mixed.answer,axis.answer);
+      assert.equal(result,Math.max(...xs.filter(d => x*y%d === 0)));
+      a = Math.max(a,axis.path.length);
+      b = Math.max(b,mixed.path.length);
+      pairs++;
+    }
+    assert.equal(a,row.separate);
+    assert.equal(b,row.joint);
+    assert.equal(row.lower,1+Math.ceil(Math.log2(xs.length)));
+    assert.equal(b,row.lower + Number(n === 900));
+  }
+  assert.equal(pairs,1265);
+  console.log(pairs,"divisibility products and both decision trees");
+}
+
 const pt = Symbolic.partitionTools(SK_NUMBERS);
 let partitionsChecked = 0;
 function doublePartitions(m) {

@@ -18,6 +18,7 @@ EXPERIMENTS = (
     "clock_meet", "rational_paths", "root_two", "quadratic_actions",
     "quadratic_primes", "signed_quadratics", "surjections", "period_inversion",
     "permutation_roots", "subtraction_roots", "one_law", "midpoints", "divisor_levels",
+    "divisibility_product",
     "count_separation", "parallel_counts", "carry_groups",
     "first_last", "square", "program_group", "cube_certificate", "partial_extensions",
     "observable_states", "row_factor", "hidden_groups", "color_capacity",

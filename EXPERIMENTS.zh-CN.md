@@ -102,6 +102,8 @@
 
 [从因数层宽恢复重数](research/divisor_levels.py)核对 1,000 张整除图、2,714 个拆分和 39,179 类前缀。把反演所得的列表直接交给幂的因数计数算子。[中文推导](研究日志.md#L5671) · [英文证明](research/divisor_levels.md) · [交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-levels)
 
+[从整除关系恢复乘法](research/divisibility_product.py)编译可相乘的卡片，按两种可用问题搜索和核对判定树。含 900 的六问不可能证据。[中文推导](研究日志.md#L5740) · [英文证明](research/divisibility_product.md) · [交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers/order-product)
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。
@@ -397,6 +399,7 @@ python3 -B research/subtraction_roots.py
 python3 -B research/one_law.py
 python3 -B research/midpoints.py
 python3 -B research/divisor_levels.py
+python3 -B research/divisibility_product.py
 python3 -B research/atlas.py
 python3 -B research/semigroups.py
 python3 -B research/check_synthesis.py
