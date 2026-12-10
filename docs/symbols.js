@@ -386,6 +386,33 @@ const Symbolic = (() => {
     return readSolution(apply(parse(ask), table, j, p, "yes", "no"));
   }
 
+  const pairIndex = ([x, y]) => 12 * (x % 12) + (y % 12);
+
+  function compareOrders(data, bits) {
+    const {edges, probe} = data.orders, {I, numeral} = numbers(data);
+    // Keep the first differing certificate. All omitted earlier edges are redundant.
+    const edge = edges.find(([, a, b]) => bits[pairIndex(a)] !== bits[pairIndex(b)]);
+    const [n, a, b] = edge || edges[edges.length-1];
+    function pack(options) {
+      let t = I;
+      for (let r = 11; r >= 0; r--) {
+        let value = options[r];
+        for (let j = 0; j < r; j++) value = ["K", value];
+        t = [["S", t], ["K", value]];
+      }
+      return t;
+    }
+    const rows = Array.from({length:12}, (_, i) =>
+      pack(bits.slice(12*i, 12*i+12).map(bit => bit ? "K" : ["K", I])));
+    const read = apply(parse(probe), pack(rows));
+    const results = [a, b].map(pair => {
+      const run = readSolution(apply(read, numeral(pair[0]), numeral(pair[1]), "yes", "no"));
+      if (run.verdict !== bits[pairIndex(pair)]) throw Error("Pair observation disagrees");
+      return {pair, ...run};
+    });
+    return {first:edge ? n : null, n, results};
+  }
+
   function readSolution(t) {
     function read(value, f, end) {
       let k = 0;
@@ -432,5 +459,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, descent, quarters, factored, questionKind, question, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, descent, quarters, factored, questionKind, question, compareOrders, logic, calculate, write, showSteps};
 })();

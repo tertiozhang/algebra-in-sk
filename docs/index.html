@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=question1">
-  <script defer src="actions.js?v=question1"></script>
-  <script defer src="symbols.js?v=question1"></script>
-  <script defer src="numbers.js?v=question1"></script>
-  <script defer src="atlas.js?v=question1"></script>
+  <link rel="stylesheet" href="lesson.css?v=orders1">
+  <script defer src="actions.js?v=orders1"></script>
+  <script defer src="symbols.js?v=orders1"></script>
+  <script defer src="numbers.js?v=orders1"></script>
+  <script defer src="atlas.js?v=orders1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -479,6 +479,32 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <p>The browser assembles a table of SK programs from the highlighted remainders before it supplies c and k. SK reduction then searches for the base solution and selects a program. The six tiles explain the result separately. The step count excludes table construction.</p>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/square_questions.md">See the compiler and the counting proof ↗</a>
+        </section>
+        <section class="logicLab" id="orders" aria-label="Compare solution orders">
+          <h2>Can two search orders ever disagree?</h2>
+          <p>For x² + y² = n with 0 ≤ x ≤ y, ask whether the pair of remainders (x mod 12, y mod 12) lands on a purple square. Each search answers No if there is no solution.</p>
+          <div class="orderTools">
+            <button id="ordLate">Only (9, 2)</button><button id="ordEarly">Only (3, 4)</button>
+            <button id="ordFill">Complete groups</button><button id="ordClear">Clear</button>
+          </div>
+          <div class="orderLayout">
+            <div>
+              <div id="ordGrid" role="group" aria-label="Accepted remainder pairs"></div>
+              <p class="guide small">Rows show x, columns show y. Outlines mark the two results below.</p>
+            </div>
+            <div>
+              <div id="ordAnswer" aria-live="polite"></div>
+              <div id="ordDetail"></div>
+              <p id="ordPrompt"></p>
+            </div>
+          </div>
+          <details>
+            <summary>How can 126 comparisons settle every n?</summary>
+            <p>For each n, join the two cells chosen by the searches. Skip a link if earlier ones already connect its ends. At n = 2,533 the 144 cells form 18 groups. Square remainders prove that no later solution can link different groups.</p>
+            <p>Complete groups adds every cell connected to a selected cell. This is the smallest enlargement that makes both searches agree forever. Other changes, such as removing cells, can also restore agreement.</p>
+            <p>The page checks an arithmetic certificate in increasing order. SK reduction reads your selection on the two displayed pairs. Its counts exclude finding those pairs and building the table.</p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/square_orders.md">See the exact cutoff and the 18 groups ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>

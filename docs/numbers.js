@@ -690,6 +690,69 @@
   qBase.onchange = qPower.onchange = showQuestion;
   setQuestion();
 
+  const ordGrid = el("ordGrid"), ordBits = Array(144).fill(false), ordCells = [];
+  const ordLabels = SK_NUMBERS.orders.classes;
+  for (let x = -1; x < 12; x++) {
+    for (let y = -1; y < 12; y++) {
+      if (x < 0 || y < 0) {
+        const label = document.createElement("span");
+        label.textContent = x === y ? "x/y" : Math.max(x, y);
+        ordGrid.append(label);
+        continue;
+      }
+      const i = 12*x+y, button = document.createElement("button");
+      button.type = "button";
+      button.title = "(" + x + ", " + y + ")";
+      button.setAttribute("aria-label", "Pair " + x + ", " + y);
+      button.onclick = () => { ordBits[i] = !ordBits[i]; showOrders(); };
+      ordGrid.append(button);
+      ordCells.push(button);
+    }
+  }
+  function showOrders() {
+    const {n, first, results} = Symbolic.compareOrders(SK_NUMBERS, ordBits);
+    const selected = new Set(ordLabels.filter((_, i) => ordBits[i]));
+    const missing = ordLabels.filter((v, i) => selected.has(v) && !ordBits[i]).length;
+    const count = ordBits.filter(Boolean).length;
+    ordCells.forEach((b, i) => {
+      b.setAttribute("aria-pressed", String(ordBits[i]));
+      b.classList.remove("observed");
+    });
+    const stable = first === null;
+    el("ordAnswer").textContent = stable ? "Both orders agree for every n" :
+      "First disagreement at n = " + n.toLocaleString("en-US");
+    const detail = el("ordDetail");
+    detail.replaceChildren();
+    if (stable) detail.append("Example at n = " + n.toLocaleString("en-US"));
+    results.forEach(({pair, verdict, steps}, i) => {
+      const row = document.createElement("div"), title = document.createElement("b");
+      const residues = pair.map(v => v % 12);
+      ordCells[12*residues[0] + residues[1]].classList.add("observed");
+      title.textContent = (i ? "Closest pair" : "Smallest x") + (verdict ? " · Yes" : " · No");
+      row.append(title, "(" + pair.join(", ") + ") → (" + residues.join(", ") + ")",
+        document.createElement("br"), steps.toLocaleString("en-US") + " SK steps to read");
+      detail.append(row);
+    });
+    el("ordFill").disabled = !missing;
+    el("ordPrompt").textContent = count + " of 144 selected. " + (missing ?
+      "Complete groups adds " + missing + " more to guarantee agreement." :
+      "Only whole groups are selected. Try toggling one square.");
+  }
+  function chooseOrderCell(i) {
+    ordBits.fill(false);
+    if (i >= 0) ordBits[i] = true;
+    showOrders();
+  }
+  el("ordClear").onclick = () => chooseOrderCell(-1);
+  el("ordEarly").onclick = () => chooseOrderCell(3*12 + 4);
+  el("ordLate").onclick = () => chooseOrderCell(9*12 + 2);
+  el("ordFill").onclick = () => {
+    const active = new Set(ordLabels.filter((_, i) => ordBits[i]));
+    ordLabels.forEach((v, i) => { ordBits[i] = active.has(v); });
+    showOrders();
+  };
+  chooseOrderCell(9*12 + 2);
+
   const labels = {
     "1110":"NAND", "0001":"AND", "0111":"OR", "0110":"Exclusive OR",
     "1001":"Equivalence", "1000":"NOR", "1101":"m implies n", "1011":"n implies m",

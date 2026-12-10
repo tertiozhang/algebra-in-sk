@@ -1028,4 +1028,34 @@ After two moves A can discard the remaining count. B′ needs to know whether th
 
 [How to classify all 4,096 questions](../../research/square_questions.md) · [Check the reductions](../../research/square_questions.py)
 
+## When do both searches give the same answer?
+
+Draw a grid with rows and columns numbered 0 through 11. Use the remainder of x to pick a row and the remainder of y to pick a column. Color the cells you accept purple. These expressions read the grid.
+
+```text
+W₀(t) := t                   Wᵣ₊₁(t) := K (Wᵣ(t))
+Send t := S I (K t)          slot := W₁₁(I)
+Index := [z] z (Send slot) slot
+List(t₀,…,t₁₁) := [h] h W₁₁(t₁₁) … W₀(t₀)
+Probe := [txy] t (Index x) (Index y)
+```
+
+The subscript on `W` counts layers of K. `Index` follows the remainder cycle. `List` puts twelve choices in reverse order. For example, 18 leaves remainder 6 when divided by 12. `W₅(I)` skips five options and reaches `W₆(t₆)`. That option discards the last six, leaving `t₆`.
+
+Use `List` to hold the twelve answers in each row, with `Yes = K` for purple and `No = K I` elsewhere. Use one more `List` to hold the twelve rows. Color only row 9, column 2 and call this table T.
+
+```text
+Index 18 →* W₅(I)      Index 47 →* I
+Index 33 →* W₂(I)      Index 38 →* W₉(I)
+
+Probe T 18 47 →* T (Index 18) (Index 47) →* No
+Probe T 33 38 →* T (Index 33) (Index 38) →* Yes
+```
+
+Both pairs solve the same equation. The sums 18² + 47² and 33² + 38² both equal 2,533. The search for the smallest x lands on (6,11) and answers No. The closest pair lands on (9,2) and answers Yes. This table gives matching answers on every earlier target. Here the answers differ for the first time.
+
+[Try Complete groups](https://tertiozhang.github.io/algebra-in-sk/#numbers/orders). It colors 15 more cells. Why would adding just (6,11) fall short? Look at (6,23) and (9,22), the two solutions for 565. Now (6,11) and (9,10) need the same color too. For the two searches to agree forever, every cell reachable along those links must have the same color.
+
+The 144 cells form 18 groups. Color whole groups and even the other solutions that neither search returns will give the same answer. [Why 126 comparisons suffice](../../research/square_orders.md) · [Check every link](../../research/square_orders.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

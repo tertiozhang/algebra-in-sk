@@ -301,6 +301,38 @@ for (const [i, residues] of SK_NUMBERS.questions.presets.entries()) {
 }
 console.log(groups, "question classes and", questions, "SK observations");
 
+const cert = SK_NUMBERS.orders, paired = bits => Symbolic.compareOrders(SK_NUMBERS, bits);
+assert.equal(cert.edges.length, 126);
+assert.equal(new Set(cert.classes).size, 18);
+const point = ([x,y]) => 12*(x%12) + y%12;
+const earliest = new Map();
+for (let n = 0; n <= 2533; n++) {
+  const solutions = [];
+  for (let x = 0; 2*x*x <= n; x++) {
+    const y = Math.sqrt(n-x*x);
+    if (Number.isInteger(y)) solutions.push([x,y]);
+  }
+  if (!solutions.length) continue;
+  const lo = solutions[0], hi = solutions.at(-1);
+  if (point(lo) !== point(hi)) {
+    for (const p of [point(lo), point(hi)]) if (!earliest.has(p)) earliest.set(p, n);
+  }
+  for (const p of solutions) assert.equal(cert.classes[point(p)], cert.classes[point(lo)]);
+}
+for (let i = 0; i < 144; i++) {
+  const run = paired(Array.from({length:144}, (_, j) => j === i));
+  assert.equal(run.first, earliest.get(i) ?? null);
+  if (i === 9*12+2) {
+    assert.equal(run.first, 2533);
+    assert.equal(run.results[0].steps, 743);
+    assert.equal(run.results[1].steps, 803);
+  }
+}
+for (const label of new Set(cert.classes)) {
+  assert.equal(paired(cert.classes.map(v => v === label)).first, null);
+}
+console.log("144 singleton questions, 18 whole classes, 324 SK pair observations");
+
 let decisions = 0;
 assert.equal(Object.keys(SK_NUMBERS.tests).length, 16);
 for (const bits of Object.keys(SK_NUMBERS.tests)) {
