@@ -1947,6 +1947,71 @@
   el("csTerm").textContent = SK_NUMBERS.consecutiveRuns.solve;
   startRun();
 
+  const cfCreate = Symbolic.coinTools(SK_NUMBERS);
+  const cfSet = el("cfSet"), cfSlots = el("cfSlots"), cfTarget = el("cfTarget");
+  let cfModel, cfCoins, cfFlip = false;
+  function showCoinQuery() {
+    const n = +cfTarget.value, h = +cfSlots.value, b = cfModel.b;
+    const {d,cost,other,relevant,fit} = cfModel.query(n,h,cfFlip);
+    const left = cfFlip ? cfModel.dual : cfCoins, right = cfFlip ? cfCoins : cfModel.dual;
+    const status = v => v === null ? "Unreachable" : "Minimum: "+v+(v === 1 ? " piece" : " pieces");
+    el("cfCapacity").textContent = h+" × "+b+" = "+n+" used + "+d+" unused";
+    el("cfLeft").textContent = "Make "+n+" with "+left.join(", ");
+    el("cfRight").textContent = "Make "+d+" with "+right.join(", ");
+    el("cfCost").textContent = status(cost);
+    el("cfOther").textContent = status(other);
+    el("cfVerdict").textContent = fit
+      ? "Fits. One arrangement realizes both amounts."
+      : cost === null || other === null
+        ? "No fit. At least one amount is impossible even with unlimited pieces."
+        : "No fit. Both amounts are possible separately, but no single arrangement fits this many slots.";
+    el("cfRow").textContent = "Remainder "+n%b+" modulo "+b+" · "+relevant.length+" of "+cfModel.size+
+      " retained pairs. Both entries must fit their corresponding amounts.";
+    const table = el("cfTable");
+    table.replaceChildren();
+    const head = table.insertRow();
+    for (const name of ["Used ≤ "+n,"Unused ≤ "+d,"Fits both"]) {
+      const th = document.createElement("th");
+      th.scope = "col";
+      th.textContent = name;
+      head.append(th);
+    }
+    for (const [x,y] of relevant) {
+      const tr = table.insertRow(), ok = x <= n && y <= d;
+      if (ok) tr.className = "cfHit";
+      for (const v of [x,y,ok ? "Yes" : "No"]) tr.insertCell().textContent = v;
+    }
+    if (!relevant.length) {
+      const cell = table.insertRow().insertCell();
+      cell.colSpan = 3;
+      cell.textContent = "No sum reaches this remainder.";
+    }
+  }
+  function changeSlots() {
+    const last = +cfSlots.value*cfModel.b;
+    const desired = cfTarget.value === "" ? 12 : +cfTarget.value;
+    cfTarget.replaceChildren();
+    for (let i=0; i<=last; i++) cfTarget.add(new Option(i,i));
+    cfTarget.value = Math.min(desired,last);
+    showCoinQuery();
+  }
+  function changePieces() {
+    cfCoins = cfSet.value.split(",").map(Number);
+    cfModel = cfCreate(cfCoins);
+    cfFlip = false;
+    changeSlots();
+  }
+  el("cfSwap").onclick = () => {
+    cfFlip = !cfFlip;
+    cfTarget.value = +cfSlots.value*cfModel.b - +cfTarget.value;
+    showCoinQuery();
+  };
+  cfSet.onchange = changePieces;
+  cfSlots.onchange = changeSlots;
+  cfTarget.onchange = showCoinQuery;
+  el("cfTerm").textContent = SK_NUMBERS.coinFrontier.ask;
+  changePieces();
+
   const partTools = Symbolic.partitionTools(SK_NUMBERS);
   const partTotal = el("partTotal"), partStart = el("partStart");
   const partText = p => p.length ? p.join(" + ") : "∅";

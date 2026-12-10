@@ -3366,4 +3366,98 @@ Solve  := [xy] Decode x Exact ([w] x ([mu] Triple Triple m m y) Unknown) Unknown
 
 [Guess the hidden number](https://tertiozhang.github.io/algebra-in-sk/#numbers/consecutive-runs) · [Why we can stop and why there is no fixed budget](../../research/consecutive_runs.md) · [Replay](../../research/consecutive_runs.py)
 
+## How can one table solve two addition puzzles?
+
+You have plenty of blocks of sizes 3, 8 and 10. Each slot holds one block or stays empty. Can you make 12 with at most two slots?
+
+### Record two numbers for each slot
+
+Each slot has room for 10. Give `Pair` both the amount used and the space left over. `Left` takes the first number and `Right` the second. `Some` carries an answer and `None` means the total cannot be made. The bracketed variables can be eliminated as in Lesson 5.
+
+```text
+Left  := K
+Right := K I
+Pair  := [xyh] h x y
+None  := K I
+Some  := [uyz] y u
+
+Pair 3 7 Left  ↝ 3
+Pair 3 7 Right ↝ 7
+```
+
+A block of size 3 leaves 7, a block of size 8 leaves 2, and a block of size 10 leaves 0. An empty slot leaves 10. Looking from the other side gives sizes 2, 7 and 10 with the option of an empty slot again. The first line below lists the four possible pairs. Each following line uses four slots.
+
+```text
+0    10        3     7        8     2       10     0
+3 + 3 + 3 + 3 = 12          7 + 7 + 7 + 7 = 28
+3 + 3 + 8 + 8 = 22          7 + 7 + 2 + 2 = 18
+8 + 8 + 8 + 8 = 32          2 + 2 + 2 + 2 =  8
+```
+
+Back to the two slots. Their capacity is 20, so using 12 must leave 8. Four threes give 12 and four twos give 8. Both of those arrangements would take four slots.
+
+### Keep only the records we need
+
+Starting with (12,28), a full block gives (22,28) and an empty slot gives (12,38). Either can be reconstructed whenever needed. By contrast (22,18) uses more but leaves less. We cannot obtain it from (12,28) by adding whole slots.
+
+Divide the used amount by 10 and take just the row with remainder 2. It needs the following three pairs. Brackets with commas denote a list made with `Cons` and `Nil`. The inputs to `Ask` are the direction, slot capacity, target and table. The demo passes the whole table. Here we keep just the row needed for the examples. When we swap directions this row serves remainder 8.
+
+```text
+Row := [Pair 12 28, Pair 22 18, Pair 32 8]
+
+Ask Left  10 12 Row ↝ Some 4
+Ask Right 10  8 Row ↝ Some 4
+Ask Left  10  2 Row ↝ None
+```
+
+Why can’t we simply put 12 and 8 together? They came from different records. To fit two slots we need **one record** whose left entry is at most 12 and whose right entry is at most 8. None qualifies. With four slots the unused space becomes 28 and the first record works.
+
+### Find the fewest slots
+
+Try making 22. We can add a full block to the first record, leaving 28 unused. The amount used plus the space left over gives the total capacity, so that takes five slots. The second record takes just four. The third already uses too much.
+
+```text
+(12,28)     (22 + 28) ÷ 10 = 5
+(22,18)     (22 + 18) ÷ 10 = 4
+(32, 8)      32 > 22
+
+Ask Left  10 22 Row ↝ Some 4
+Ask Right 10 18 Row ↝ Some 4
+```
+
+Saving only the first reachable amount, 12, would make us think 22 needs five slots. Even keeping both ends of the row would miss the shorter solution in the middle.
+
+### Expand Ask
+
+Recall the three-way choice `C`, addition `Plus`, quotient and remainder `DivMod` and the list reader `Fold`. The term `Best` keeps the smaller answer. `Use` skips records that already use too much. `Test` adds the target to the unused amount. If the sum is not divisible by the capacity, it keeps the previous answer t. In `Step` a single selector h chooses the direction.
+
+```text
+Best  := [ut] t ([v] Some (C u v u u v)) (Some u)
+Test  := [bnyt] DivMod (Plus n y) b ([qr] r (K t) (Best q t))
+Use   := [bnxyt] C x n (Test b n y t) (Test b n y t) t
+Step  := [hbnpt] p ([xy] h (Use b n x y t) (Use b n y x t))
+Ask   := [hbnt] Fold (Step h b n) None t
+```
+
+These are the main results read as numbers and lists. `Fold` combines entries starting from the right end.
+
+```text
+Ask Left 10 22 Row
+  ↝ Use 10 22 12 28 (Use 10 22 22 18 (Use 10 22 32 8 None))
+  ↝ Best 5 (Best 4 None)
+  ↝ Some 4
+```
+
+Once we reach the final starting point 32 in this row, adding 10 costs exactly one more slot. No new record with less unused space can appear.
+
+```text
+Ask Left 10 32 Row ↝ Some 4
+Ask Left 10 42 Row ↝ Some 5
+Ask Left 10 52 Row ↝ Some 6
+```
+
+There is also a difference between `None` and `Some 0`. For a target of 0, use no pieces. For a target of 2, no number of slots will help.
+
+[Swap used and unused space](https://tertiozhang.github.io/algebra-in-sk/#numbers/coin-frontier) · [Why the table is finite](../../research/coin_frontier.md) · [Replay](../../research/coin_frontier.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

@@ -70,11 +70,17 @@
 #fmResults div{background:#f4f5f9;padding:12px;border-radius:10px}
 #fmResults div+div{background:#ddf5ea;color:#115744}
 #fmResults span{display:block;font:1rem/1.6 var(--mono);margin-top:6px}
-#fmTerm,#scTerm,#rpTerm,#csTerm{overflow-wrap:anywhere;max-height:14rem;overflow:auto;font-size:.86rem}
-#scTable,#rpTable,#csTable{width:100%;border-spacing:3px;table-layout:fixed;text-align:center;font-variant-numeric:tabular-nums}
-#scTable td,#scTable th,#rpTable td,#rpTable th,#csTable td,#csTable th{border:0;background:#f2f4fa;padding:8px 3px;border-radius:6px}
+#fmTerm,#scTerm,#rpTerm,#csTerm,#cfTerm{overflow-wrap:anywhere;max-height:14rem;overflow:auto;font-size:.86rem}
+#scTable,#rpTable,#csTable,#cfTable{width:100%;border-spacing:3px;table-layout:fixed;text-align:center;font-variant-numeric:tabular-nums}
+#scTable td,#scTable th,#rpTable td,#rpTable th,#csTable td,#csTable th,#cfTable td,#cfTable th{border:0;background:#f2f4fa;padding:8px 3px;border-radius:6px}
 #scTable tr>:last-child,#rpTable tr>:last-child,#csTable tr>:last-child{color:#115744;background:#ddf5ea;font-weight:600}
-#csControls button{border:1px solid #c9cede;border-radius:8px;padding:8px 12px;font:inherit;color:var(--ink);background:white;cursor:pointer}
+#csControls button,#cfControls button{border:1px solid #c9cede;border-radius:8px;padding:8px 12px;font:inherit;color:var(--ink);background:white;cursor:pointer}
+#cfResults{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#cfResults div{background:#f2f4fa;padding:12px;border-radius:10px}
+#cfResults span{display:block;font:1rem/1.6 var(--mono);margin-top:4px;color:#4334b0}
+#cfTable .cfHit td{color:#115744;background:#ddf5ea;font-weight:600}
+#cfCapacity{font:1rem/1.6 var(--mono);color:#4334b0}
+@media(max-width:520px){#cfResults{grid-template-columns:1fr}#cfTable{font-size:.8rem}#cfTable th{overflow-wrap:anywhere}}
 #csControls #csNext{color:white;background:#5145cd;border-color:#5145cd}
 #csControls #csNext:disabled{background:#eff0f5;border-color:#eff0f5;color:#666d84;cursor:default}
 #csAnswer{font-size:1.2rem;font-weight:650;color:#115744}

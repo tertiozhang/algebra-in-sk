@@ -118,6 +118,7 @@ function select() {
     if (view === "symmetric-card") $("symmetric-card").scrollIntoView({block:"start"});
     if (view === "residue-pairs") $("residue-pairs").scrollIntoView({block:"start"});
     if (view === "consecutive-runs") $("consecutive-runs").scrollIntoView({block:"start"});
+    if (view === "coin-frontier") $("coin-frontier").scrollIntoView({block:"start"});
     if (view === "nested") {
       $("nestedTask").selectedIndex = 3;
       $("nestedTask").dispatchEvent(new Event("change"));

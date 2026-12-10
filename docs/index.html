@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=runs1">
-  <script defer src="actions.js?v=runs1"></script>
-  <script defer src="symbols.js?v=runs1"></script>
-  <script defer src="numbers.js?v=runs1"></script>
-  <script defer src="atlas.js?v=runs1"></script>
+  <link rel="stylesheet" href="lesson.css?v=coin1">
+  <script defer src="actions.js?v=coin1"></script>
+  <script defer src="symbols.js?v=coin1"></script>
+  <script defer src="numbers.js?v=coin1"></script>
+  <script defer src="atlas.js?v=coin1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1351,6 +1351,41 @@ Fix j t c = c (Cut j) t</p>
             <p>The page measures each length by testing possible run lengths. The SK decoder gets only the two lists of readings. Try A, C and D to see why doubling alone cannot always work.</p>
             <p><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/consecutive_runs.md">Proof and stopping rule</a></p>
             <details><summary>Expanded SK term for the decoder</summary><p class="mdFormula" id="csTerm"></p></details>
+          </details>
+        </section>
+        <section class="logicLab" id="coin-frontier" aria-label="Minimum number of pieces">
+          <h2>Can both totals fit in the same slots?</h2>
+          <p>Each slot holds one allowed piece or stays empty. A slot has room for the largest piece. Read each slot in two ways, by the amount used and by the space left over.</p>
+          <div class="logicInputs" id="cfControls">
+            <label>Piece sizes <select id="cfSet">
+              <option>3, 8, 10</option><option>4, 7</option><option>1, 4, 5</option>
+              <option>4, 7, 9</option><option>4, 6</option>
+            </select></label>
+            <label>Slots <select id="cfSlots">
+              <option>1</option><option selected>2</option><option>3</option>
+              <option>4</option><option>5</option><option>6</option>
+            </select></label>
+            <label>Target <select id="cfTarget"></select></label>
+            <button type="button" id="cfSwap">Swap used and unused</button>
+          </div>
+          <div aria-live="polite">
+            <p id="cfCapacity"></p>
+            <div id="cfResults">
+              <div><strong id="cfLeft"></strong><span id="cfCost"></span></div>
+              <div><strong id="cfRight"></strong><span id="cfOther"></span></div>
+            </div>
+            <p id="cfVerdict"></p>
+            <p id="cfRow"></p>
+            <table id="cfTable" aria-label="Retained pairs for the target remainder"></table>
+          </div>
+          <details>
+            <summary>Why does one table answer both questions?</summary>
+            <p>For sizes 3, 8 and 10, the unused amounts are 7, 2 and 0. An empty slot leaves 10. Swap the columns and you have a table for 2, 7 and 10.</p>
+            <p>In each remainder class, discard a pair when another needs no more of either amount. Adding a full or empty slot fills a difference of one whole slot. The surviving pairs work for all targets and all slot counts.</p>
+            <p>Try target 12 with two slots, then four. With four slots, switch to 22 and 32. Each target needs four pieces, but a different pair makes it possible.</p>
+            <p>The page builds a finite table. A single SK term reads it in both directions using K or K I. The table below the results shows only the relevant remainder.</p>
+            <p><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/coin_frontier.md">Proof, sharp bound and table verification</a></p>
+            <details><summary>Expanded SK term for the minimum</summary><p id="cfTerm" class="mdFormula"></p></details>
           </details>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">

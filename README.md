@@ -118,6 +118,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [Can the longest sum reveal a hidden number?](book/en/natural-numbers.md#can-the-longest-sum-reveal-a-hidden-number) One odd divisor gives one run. Even the longest length alone, measured at suitable multiples, can reveal the original number. [Play the puzzle](https://tertiozhang.github.io/algebra-in-sk/#numbers/consecutive-runs) · [Proof and stopping rule](research/consecutive_runs.md).
 
+[How can one table solve two addition puzzles?](book/en/natural-numbers.md#how-can-one-table-solve-two-addition-puzzles) A finite table records both the amount used and the space left. Swap the columns to solve a second minimum-length problem. [Try it](https://tertiozhang.github.io/algebra-in-sk/#numbers/coin-frontier) · [Proof and sharp bound](research/coin_frontier.md).
+
 **[Mathematics from S and K · Book One](book/en/README.md)** · [中文版](book/zh/README.md)
 
 [Start with Lesson 1](book/en/01-reading.md). Read a short expression, substitute your own inputs and expand the names to check each step. Meet ordered pairs, associativity, groups and infinite sequences. In [Lesson 8](book/en/08-counting.md), the same operator that composes actions also multiplies numbers. Eight lessons include 24 exercises with worked answers.
@@ -263,7 +265,7 @@ python3 -B verify.py
 
 The first query returns `K` and `S K`. The second searches for a constructor and two projections together. A common reduct is evidence for an equation under arbitrary substitution. Exhausting the search budget leaves the question open. The [solver](research/synthesize.py) defaults to bodies with at most three leaves and 64 reduction steps per side.
 
-`verify.py` runs 110 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 111 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

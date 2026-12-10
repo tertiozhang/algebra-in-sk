@@ -651,6 +651,44 @@ const Symbolic = (() => {
     };
   }
 
+  function coinTools(data) {
+    const {I,numeral} = numbers(data), {observe,value} = partitionTools(data);
+    const pair = parse(data.coinFrontier.pair), ask = parse(data.coinFrontier.ask);
+    const nil = parse(data.partitions.nil), cons = parse(data.partitions.cons);
+    return coins => {
+      const b = Math.max(...coins), rows = Array.from({length:b},() => []);
+      const queue = [[0,0]];
+      for (let i=0; i<queue.length; i++) {
+        const [x,y] = queue[i], row = rows[x%b];
+        if (row.some(([u,v]) => u <= x && v <= y)) continue;
+        row.push([x,y]);
+        for (const a of coins) if (a < b) queue.push([x+a,y+b-a]);
+      }
+      const pairs = rows.flat();
+      const table = pairs.reduceRight((rest,[x,y]) =>
+        apply(cons,apply(pair,numeral(x),numeral(y)),rest),nil);
+      const cache = new Map();
+      function minimum(n,flip) {
+        const key = n+":"+flip;
+        if (!cache.has(key)) {
+          const result = apply(ask,flip ? ["K",I] : "K",numeral(b),numeral(n),table);
+          const tag = observe(apply(result,["K","hit"],"miss"));
+          if (tag !== "hit" && tag !== "miss") throw Error("Invalid coin reading");
+          cache.set(key,tag === "miss" ? null : value(apply(result,I,"miss")));
+        }
+        return cache.get(key);
+      }
+      function query(n,h,flip=false) {
+        const d = h*b-n, cost = minimum(n,flip), other = minimum(d,!flip);
+        const relevant = pairs.map(([x,y]) => flip ? [y,x] : [x,y])
+          .filter(([x]) => x%b === n%b).sort((a,b) => a[0]-b[0]);
+        return {d,cost,other,relevant,fit:cost !== null && cost <= h};
+      }
+      const dual = coins.map(a => a === b ? b : b-a).sort((x,y) => x-y);
+      return {b,dual,query,size:pairs.length};
+    };
+  }
+
   function consecutiveTools(data) {
     const {I,numeral} = numbers(data), {observe,value} = partitionTools(data);
     const t = Object.fromEntries(Object.entries(data.consecutiveRuns).map(([k,v]) => [k,parse(v)]));
@@ -1417,5 +1455,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

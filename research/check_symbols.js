@@ -901,6 +901,37 @@ console.log("145 pairs of schedules and 6 triples in both forms");
   console.log(count,"consecutive sum puzzles,",restarts,"tripling restarts");
 }
 
+{
+  const create = Symbolic.coinTools(SK_NUMBERS);
+  let count = 0, isolated = 0;
+  for (const coins of [[3,8,10],[4,7],[1,4,5],[4,7,9],[4,6]]) {
+    const {b,dual,query} = create(coins);
+    function direct(values) {
+      const dp = [0];
+      for (let i=1; i<=6*b; i++) {
+        const usable = values.filter(a => a <= i && dp[i-a] !== null);
+        dp.push(usable.length ? 1+Math.min(...usable.map(a => dp[i-a])) : null);
+      }
+      return dp;
+    }
+    const left = direct(coins), right = direct(dual);
+    for (let h=1; h<=6; h++) for (let n=0; n<=b*h; n++) {
+      for (const flip of [false,true]) {
+        const {d,cost,other,relevant,fit} = query(n,h,flip);
+        assert.equal(d,b*h-n);
+        assert.equal(cost,(flip ? right : left)[n]);
+        assert.equal(other,(flip ? left : right)[d]);
+        assert.equal(fit,cost !== null && cost <= h);
+        assert.equal(fit,other !== null && other <= h);
+        assert.equal(fit,relevant.some(([x,y]) => x <= n && y <= d));
+        if (!fit && cost !== null && other !== null) isolated++;
+        count++;
+      }
+    }
+  }
+  console.log(count,"coin queries,",isolated,"separately possible but incompatible");
+}
+
 const pt = Symbolic.partitionTools(SK_NUMBERS);
 let partitionsChecked = 0;
 function doublePartitions(m) {

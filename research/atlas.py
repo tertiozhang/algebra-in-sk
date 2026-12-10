@@ -86,6 +86,7 @@ from factorial_marks import build as factorial_mark_terms
 from symmetric_card import build as symmetric_card_terms
 from residue_pairs import build as residue_pair_terms
 from consecutive_runs import build as consecutive_run_terms
+from coin_frontier import build as coin_frontier_terms
 from first_mark import build as first_mark
 from stream_equality import build as streams
 from stream_integers import build as integers
@@ -323,6 +324,7 @@ if __name__ == "__main__":
     numbers["symmetricCard"] = symmetric_card_terms()
     numbers["residuePairs"] = residue_pair_terms()
     numbers["consecutiveRuns"] = consecutive_run_terms()
+    numbers["coinFrontier"] = coin_frontier_terms()
     js += "const SK_NUMBERS = " + json.dumps(numbers, indent=2) + ";\n"
     if args.write:
         OUT.write_text(js, encoding="utf-8")
