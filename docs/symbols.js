@@ -237,13 +237,27 @@ const Symbolic = (() => {
     return {values, ...run, closed:write(closed)};
   }
 
+  function directTest(data, x, y) {
+    const {I, T} = numbers(data);
+    const p = apply(y, parse(data.divisibility.cell), "K", T, I);
+    const step = apply("S", apply("S", I, ["K", p]), ["K", I]);
+    return apply(x, step, "K", "a", ["K", "b"]);
+  }
+
+  function six(data, index, task) {
+    const {B, numeral} = numbers(data), row = data.sixes[index];
+    const term = apply(B, ...row.factors.map(numeral));
+    const input = task ? directTest(data, numeral(task), term) : apply(term, "f", "x");
+    const run = record(input, row.costs[task]);
+    let goal = "x";
+    for (let i = 0; i < 6; i++) goal = ["f", goal];
+    if (write(run.result) !== (task ? "b" : write(goal))) throw Error("Unexpected result for six");
+    return {...run, answer:write(run.result), term:write(term)};
+  }
+
   function divides(data, n, m, mode) {
-    const {I, T, numeral} = numbers(data), row = data.divisibility;
-    function direct(x, y) {
-      const p = apply(y, parse(row.cell), "K", T, I);
-      const step = apply("S", apply("S", I, ["K", p]), ["K", I]);
-      return apply(x, step, "K", "a", ["K", "b"]);
-    }
+    const {numeral} = numbers(data), row = data.divisibility;
+    const direct = (x, y) => directTest(data, x, y);
     const closed = parse(row.term);
     trace(apply(closed, "n", "m", "a", "b"), direct("n", "m"), 56);
     const costs = m === null ? [row.rows[row.limit+1][n][0], data.blocks.costs[n]] : row.rows[m][n];
@@ -288,5 +302,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, logic, calculate, write, showSteps};
 })();

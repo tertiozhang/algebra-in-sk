@@ -532,4 +532,52 @@ Test 9 V a b →* b      362
 
 Both `U` and `V` can keep producing `N`. Here **the choice of representation changes the cost of reaching the same answer**. The [proof](../../研究日志.md#L2673) explains why even a different pure SK expression cannot distinguish the two by their final normal forms.
 
+## Which six takes fewer steps?
+
+Go back to walking six squares on paper. You can take two trips of three squares each, or three trips of two squares each. Give these expressions names.
+
+```text
+I := S K K           B := S (K S) K       N := S B
+1 := I               2 := N 1             3 := N 2
+SixA := B 2 3           SixB := B 3 2
+
+SixA f x →* 2 (3 f) x →* 3 f (3 f x) →* f (f (f (f (f (f x)))))
+SixB f x →* 3 (2 f) x →* 2 f (2 f (2 f x)) →* f (f (f (f (f (f x)))))
+```
+
+Both give six. Each uses 25 copies of S and K when written out. Each time another `f` appears, record the steps since the last one. We always reduce the leftmost outermost expression that matches a rule, one rule at a time.
+
+| Term | 1st | 2nd | 3rd | 4th | 5th | 6th | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `SixA` | 14 | 5 | 2 | 7 | 5 | 2 | 35 |
+| `SixB` | 14 | 2 | 10 | 2 | 7 | 2 | 37 |
+
+`SixA` finishes first. Now change the question. With just one bean, can you fill bags that hold six beans each and have none left over?
+
+By the second square we know the bag is too big. Look at the first two columns. `SixA` takes 14 + 5 = 19 steps. `SixB` needs only 14 + 2 = 16. Add the same 28 steps for `Test` to each and the order reverses.
+
+```text
+Test 1 SixA a b →* b      47
+Test 1 SixB a b →* b      44
+```
+
+[Switch questions](https://tertiozhang.github.io/algebra-in-sk/#numbers/sixes). Try three beans. Add the first four columns in each row before you look. Will the two terms finish together?
+
+### What if we need every action?
+
+Recall that `u v` reads as `v^u`. The term `2 3` triples the count twice, giving nine. Here `f¹⁸ x` means applying f eighteen times starting at x. The right column still counts reductions.
+
+```text
+Nine := 2 3
+M := B Nine 2       M f x →* f¹⁸ x          126
+W := B 2 Nine       W f x →* f¹⁸ x          129
+
+M 2 f x →* f²⁶²¹⁴⁴ x                2,875,455
+W 2 f x →* f²⁶²¹⁴⁴ x                2,863,573
+```
+
+When 18 acts as the exponent, each action asks for the remaining work twice. The work to reach the last action is repeated 131,072 times. Reading `W` alone costs three extra steps. Give it `2` and it saves 11,882 steps. Both runs read all 262,144 actions.
+
+This matters when searching for expressions. Keeping only the fastest way to read 18 would lose the faster choice for the next calculation. [See the search limits, counting rules and proof](../../研究日志.md#L2762).
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

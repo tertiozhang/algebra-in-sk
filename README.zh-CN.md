@@ -26,6 +26,8 @@
 
 [一次、两次、四次](book/zh/natural-numbers.md#一次两次四次)。用另一种写法给出同样的无限后继，把读取前 d 层的总步数从平方增长降到线性增长。[逐层对比](https://tertiozhang.github.io/algebra-in-sk/#numbers/blocks)，看看为什么到第十层才反超。
 
+[两种六，哪种更快？](book/zh/natural-numbers.md#两种六哪种更快) 完整读数时，`2 × 3` 先到。只问 6 能否整除 1 时，`3 × 2` 先到。[切换问题](https://tertiozhang.github.io/algebra-in-sk/#numbers/sixes)，看搜索时为什么值得保留两种表示。
+
 **[《从 S 和 K 开始的数学》第一册](book/zh/README.md)** · [English edition](book/en/README.md)
 
 从[第一课](book/zh/01-reading.md)开始，先读短式，再代入和展开，用两条基本规则核对它为什么成立。借此认识有序对、结合律、群和无限序列。到[第八课](book/zh/08-counting.md)，同一个复合算子还能做乘法。八课共 24 道练习，附解答。
@@ -175,7 +177,7 @@ python3 -B verify.py
 
 第一条命令会找到 K 和 S K，并打印规约过程。第二条同时寻找一种打包方式和两个解包算子。[求解器](research/synthesize.py)默认搜索至多三个叶子的函数体，每侧至多规约 64 步。找到公共规约结果可以作为证明，预算耗尽时结论仍然是未知。
 
-`verify.py` 依次运行 65 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 依次运行 66 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

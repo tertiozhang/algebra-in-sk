@@ -150,6 +150,24 @@ for (let n = 0; n <= bound; n++) {
 }
 console.log(divisibility, "divisibility traces including endless inputs");
 
+for (const [index, row] of SK_NUMBERS.sixes.entries()) {
+  const read = Symbolic.six(SK_NUMBERS, index, 0);
+  assert.equal(read.term.match(/[SK]/g).length, 25);
+  let at = 0;
+  for (const [i, gap] of row.gaps.entries()) {
+    at += gap;
+    const layers = line => (line.match(/^(?:f \()*(?:f )?/) || [""])[0].split("f").length-1;
+    assert.equal(layers(read.line(at-1)), i);
+    assert.equal(layers(read.line(at)), i+1);
+  }
+  assert.equal(at, read.rules.length);
+  for (let n = 1; n <= 5; n++) {
+    const run = Symbolic.six(SK_NUMBERS, index, n);
+    assert.equal(run.rules.length, 21*n+7+row.gaps.slice(0, n+1).reduce((a, b) => a+b, 0));
+  }
+}
+console.log("12 traces for two representations of six");
+
 let decisions = 0;
 assert.equal(Object.keys(SK_NUMBERS.tests).length, 16);
 for (const bits of Object.keys(SK_NUMBERS.tests)) {

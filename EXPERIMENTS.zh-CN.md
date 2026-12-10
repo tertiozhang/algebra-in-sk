@@ -22,6 +22,8 @@
 
 [分组展开](research/number_blocks.py)核对 63 叶的 V、前 1,024 层的逐层与累计步数，给上项增加 13 条[网页路径](https://tertiozhang.github.io/algebra-in-sk/#numbers/blocks)。[推导与边界](研究日志.md#L2673)解释为什么最终正规形无法区分 U、V，步数比却可以无界。
 
+[自然数的表示和逐步成本](research/number_profiles.py)在指定算术语法中反推 1 至 256 的最短写法。用 854 棵树校验按各步成本剪枝的结果，完整重放两种 2 的 18 次方。[交互页](https://tertiozhang.github.io/algebra-in-sk/#numbers/sixes)展示两种 6 的 12 条路径。见[算法、证明与反例](研究日志.md#L2762)。
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。
@@ -277,6 +279,7 @@ python3 -B research/number_remainder.py
 python3 -B research/number_division.py
 python3 -B research/number_divisibility.py
 python3 -B research/number_blocks.py
+python3 -B research/number_profiles.py
 python3 -B research/atlas.py
 python3 -B research/semigroups.py
 python3 -B research/check_synthesis.py

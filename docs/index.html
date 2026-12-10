@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=blocks1">
-  <script defer src="actions.js?v=blocks1"></script>
-  <script defer src="symbols.js?v=blocks1"></script>
-  <script defer src="numbers.js?v=blocks1"></script>
-  <script defer src="atlas.js?v=blocks1"></script>
+  <link rel="stylesheet" href="lesson.css?v=sixes1">
+  <script defer src="actions.js?v=sixes1"></script>
+  <script defer src="symbols.js?v=sixes1"></script>
+  <script defer src="numbers.js?v=sixes1"></script>
+  <script defer src="atlas.js?v=sixes1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -260,6 +260,26 @@
           </details>
           <details id="testSteps" class="steps"></details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/number_divisibility.py">Check the two methods ↗</a>
+        </section>
+        <section class="logicLab" id="sixes" aria-label="Two ways to write six">
+          <h2>Which six takes fewer steps?</h2>
+          <p>Both products contain 25 copies of S and K. Reading six uses all six actions. Switch to a divisibility question to see how early the answer becomes clear.</p>
+          <div class="logicInputs"><label>Question <select id="sixTask">
+            <option value="0">Read all six actions</option>
+          </select></label></div>
+          <div id="sixModes" class="probePair" role="group" aria-label="Representation of six">
+            <button>2 × 3<span></span></button>
+            <button>3 × 2<span></span></button>
+          </div>
+          <p id="sixCost" aria-live="polite"></p>
+          <table id="sixTable" aria-label="Steps to reveal each action">
+            <thead><tr><th>Action</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p id="sixReason"></p>
+          <div class="skline" id="sixFormula"></div>
+          <details id="sixSteps" class="steps"></details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/number_profiles.py">How the search retains different ways to write six ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>

@@ -44,6 +44,7 @@ from number_remainder import build as number_remainder
 from number_division import build as number_division
 from number_divisibility import build as number_divisibility
 from number_blocks import build as number_blocks
+from number_profiles import build as number_profiles
 from first_mark import build as first_mark
 from stream_equality import build as streams
 from stream_integers import build as integers
@@ -239,6 +240,7 @@ if __name__ == "__main__":
                                           numbers["remainder"]["divisors"])
     numbers["divisibility"] = number_divisibility(numbers["remainder"]["limit"])
     numbers["blocks"] = number_blocks(numbers["divisibility"]["limit"])
+    numbers["sixes"] = number_profiles()
     js += "const SK_NUMBERS = " + json.dumps(numbers, indent=2) + ";\n"
     if args.write:
         OUT.write_text(js, encoding="utf-8")

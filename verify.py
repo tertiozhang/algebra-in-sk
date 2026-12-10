@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent
 EXPERIMENTS = (
     "book_replay", "number_steps", "number_order", "number_choice",
     "number_observation", "number_flip", "number_remainder", "number_division",
-    "number_divisibility", "number_blocks",
+    "number_divisibility", "number_blocks", "number_profiles",
     "count_separation", "parallel_counts", "carry_groups",
     "first_last", "square", "program_group", "cube_certificate", "partial_extensions",
     "observable_states", "row_factor", "hidden_groups", "color_capacity",

@@ -342,6 +342,47 @@
   }
   divisibility();
 
+  const sixTask = el("sixTask"), sixModes = el("sixModes").querySelectorAll("button");
+  for (let n = 1; n < 6; n++) sixTask.add(new Option("Does 6 divide " + n + "?", n));
+  let sixIndex = 0;
+  sixTask.onchange = showSix;
+  sixModes.forEach((b, i) => { b.onclick = () => { sixIndex = i; showSix(); }; });
+  function showSix() {
+    const task = +sixTask.value, depth = task ? task+1 : 6;
+    const run = Symbolic.six(SK_NUMBERS, sixIndex, task);
+    const rows = SK_NUMBERS.sixes, current = rows[sixIndex];
+    const table = el("sixTable").tBodies[0];
+    table.replaceChildren();
+    rows.forEach(({factors, gaps, costs}, i) => {
+      sixModes[i].setAttribute("aria-pressed", i === sixIndex);
+      sixModes[i].querySelector("span").textContent = costs[task] + " steps";
+      const tr = table.insertRow(), th = document.createElement("th");
+      tr.classList.toggle("selected", i === sixIndex);
+      th.scope = "row";
+      th.textContent = factors.join(" × ");
+      tr.append(th);
+      gaps.forEach((gap, j) => {
+        const td = tr.insertCell();
+        td.textContent = gap;
+        if (j >= depth) td.className = "skipped";
+      });
+    });
+    const difference = rows[0].costs[task] - rows[1].costs[task];
+    const faster = rows[+(difference > 0)].factors.join(" × ");
+    el("sixCost").textContent = (task ? "No. " : "Both give six. ") +
+      (difference ? faster + " saves " + Math.abs(difference) + " steps." : "The costs are equal.");
+    const spent = current.gaps.slice(0, depth).reduce((a, b) => a+b, 0);
+    el("sixReason").textContent = task ?
+      "After " + depth + " actions we know the group is too big for " + task +
+      ". The highlighted actions take " + spent + " steps in the selected row. The rest of the test adds " +
+      (run.rules.length-spent) + " steps for either row." :
+      "Each entry counts the steps to reveal one more action. Add the six entries to get the full cost. Try asking whether 6 divides 1.";
+    const name = "B " + current.factors.join(" ");
+    el("sixFormula").textContent = (task ? "Test " + task + " (" + name + ") a b" : name + " f x") + " →* " + run.answer;
+    Symbolic.showSteps(el("sixSteps"), run);
+  }
+  showSix();
+
   const labels = {
     "1110":"NAND", "0001":"AND", "0111":"OR", "0110":"Exclusive OR",
     "1001":"Equivalence", "1000":"NOR", "1101":"m implies n", "1011":"n implies m",
