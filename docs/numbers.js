@@ -1418,6 +1418,76 @@
   el("peSource").onchange = el("peStep").onchange = showPeriods;
   showPeriods();
 
+  const rootOf = Symbolic.permutationRootTools(SK_NUMBERS);
+  const rootData = SK_NUMBERS.permutationRoots;
+  const hrTarget = el("hrTarget"), hrChoice = el("hrChoice"), hrMore = el("hrMore");
+  const hrLetter = i => String.fromCharCode(65+i);
+  function hrCycles(p) {
+    const seen = new Set(), parts = [];
+    for (let i = 0; i < p.length; i++) {
+      if (seen.has(i)) continue;
+      const part = [];
+      for (let j = i; !seen.has(j); j = p[j]) {
+        seen.add(j);
+        part.push(hrLetter(j));
+      }
+      parts.push("(" + part.join(" ") + ")");
+    }
+    return parts.join(" ");
+  }
+  function showPermutationRoot() {
+    const ex = rootData.examples[+hrTarget.value], count = ex.roots.length;
+    const extra = ex.missing.reduce((a,b) => a+b,0);
+    const {target,goal,source,root,result,renamed} = rootOf(+hrTarget.value,+hrChoice.value,hrMore.checked);
+    el("hrCount").classList.toggle("noRoot",!count);
+    el("hrCount").textContent = count ?
+      count + (count === 1 ? " square root" : " square roots") + " on the original letters." :
+      "No square root on the original letters. At least " + extra + " new states are needed.";
+    const routes = el("hrRoutes");
+    routes.replaceChildren();
+    function line(label,value,style) {
+      const block = document.createElement("div"), title = document.createElement("strong");
+      if (style) block.className = style;
+      title.textContent = label;
+      block.append(title,value);
+      routes.append(block);
+    }
+    line("Target T",hrCycles(target));
+    el("hrWitness").hidden = !source;
+    el("hrRenamed").hidden = !renamed;
+    el("hrRenamed").textContent = renamed ? "Exchange the names A and B. The target stays the same, but R becomes " +
+      hrCycles(renamed) + ", the other root. Neither choice respects every renaming." : "";
+    el("hrTerm").textContent = source || "";
+    if (!source) {
+      el("hrReason").textContent = "Every even length needs an even number of cycles of that length. " +
+        (ex.missing.length === 1 ? "The swap has no partner." :
+        "A 2-cycle cannot pair with a 4-cycle, even though the permutation has even parity.");
+      return;
+    }
+    if (hrMore.checked) line("Extended target",hrCycles(goal));
+    line("One step R",hrCycles(root),"hrRoot");
+    line("Two steps R²",hrCycles(result),"hrResult");
+    line("Follow A",["A",hrLetter(root[0]),hrLetter(result[0])].join(" → "),"hrPath");
+    el("hrReason").textContent = hrMore.checked ?
+      "Each unpaired even cycle now has a partner. The first step may leave the original set. The second step returns every original letter to its prescribed destination." :
+      "The second step matches the target on all " + target.length + " letters." +
+      (count > 1 ? " Change the root to see which intermediate moves are possible." : "");
+  }
+  function choosePermutationTarget() {
+    const count = rootData.examples[+hrTarget.value].roots.length;
+    hrChoice.replaceChildren();
+    for (let i = 0; i < count; i++) hrChoice.add(new Option((i+1)+" of "+count,i));
+    el("hrChoiceLabel").hidden = count < 2;
+    el("hrMoreLabel").hidden = count !== 0;
+    hrMore.checked = false;
+    showPermutationRoot();
+  }
+  el("hrSquare").textContent = rootData.square;
+  el("hrHalf").textContent = rootData.half;
+  hrChoice.onchange = hrMore.onchange = showPermutationRoot;
+  hrTarget.onchange = choosePermutationTarget;
+  choosePermutationTarget();
+
   const partTools = Symbolic.partitionTools(SK_NUMBERS);
   const partTotal = el("partTotal"), partStart = el("partStart");
   const partText = p => p.length ? p.join(" + ") : "∅";

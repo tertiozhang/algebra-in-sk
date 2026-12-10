@@ -2418,4 +2418,88 @@ Could exactly five states first return at step n? Only if n divides five. Those 
 
 [Switch between five records](https://tertiozhang.github.io/algebra-in-sk/#numbers/periods) · [Why six is the first obstruction](../../research/period_inversion.md) · [Replay the calculations](../../research/period_inversion.py)
 
+## Can two identical steps make one move?
+
+Start with three moves. The letter h receives four things in order. The numeral `2` still means to do the same thing twice.
+
+```text
+I  := S K K
+B  := S (K S) K
+2  := S B I
+2 R x →* R (R x)
+
+T  := [habcd] h b a d c
+R₁ := [habcd] h c d b a
+R₂ := [habcd] h d c a b
+```
+
+T swaps the first two things and also swaps the last two. Now try using just R₁ twice.
+
+```text
+R₁ h a b c d     →* h c d b a
+2 R₁ h a b c d   →* R₁ (R₁ h) a b c d
+                 →* R₁ h c d b a
+                 →* h b a d c
+2 R₂ h a b c d   →* h b a d c
+```
+
+R₁ twice gives T. R₂ twice also gives T. We call each a **square root** of T. Squaring a move means following it with the same move.
+
+Name the four positions A, B, C and D. Draw an arrow from each output position to the position it reads. For example, the first position of R₁ reads the third, so draw A → C. Write a trip around the arrows in parentheses. The last letter leads back to the first.
+
+```text
+T  = (A B)(C D)
+R₁ = (A C B D)       A → C → B
+R₂ = (A D B C)       A → D → B
+```
+
+Advance two places at a time around a four-position cycle. A and B form one small cycle, C and D another. To reverse the process, alternate the letters from the two small cycles. After A we can put C or D. This gives exactly two roots.
+
+### What if there are only A and B?
+
+Could we make a single swap by repeating a move on two positions? The only reversible choices are to stay put or to swap. Either one brings us back after two steps. Sending both positions to the same place would lose the distinction between them.
+
+If the first step may visit new positions, adding C and D works. Adding C alone is insufficient. Moving two places at a time around a three-position cycle still visits all three, so it cannot produce the required pair. **A single swap needs at least two new positions.**
+
+In general an odd cycle can stand alone. For example, on a three-position cycle two moves of two places travel four places, landing one place ahead. An even cycle needs a partner of the same length. A cycle of length two cannot partner one of length four.
+
+### What if no name may be favored?
+
+Exchange the names A and B. `Swap` exchanges the first two slots of an input row. `Name` makes that exchange on both sides of the move so that the input and output use the same new names.
+
+```text
+Swap := [hxy] h y x
+Name := [r] B Swap (B r Swap)
+
+Name T  h a b c d →* h b a d c
+Name R₁ h a b c d →* h d c a b
+Name R₂ h a b c d →* h c d b a
+```
+
+T stays the same while R₁ and R₂ exchange places. From T we can find **all** the answers. But here we cannot choose just one in a way that gives the same outcome whether we rename before choosing or after.
+
+### Give any move a left and a right copy
+
+Make left and right copies of every position. `L` selects the first option, `Rgt` the second. Give the desired move F directly to `Half`.
+
+```text
+L    := K
+Rgt  := K I
+Pair := [abh] h a b
+Half := [fp] p ([bx] b (Pair Rgt x) (Pair L (f x)))
+```
+
+```text
+Half F (Pair L x)     ⇒ Pair Rgt x
+Half F (Pair Rgt x)   ⇒ Pair L (F x)
+2 (Half F) (Pair L x) h   →* h L (F x)
+2 (Half F) (Pair Rgt x) h →* h Rgt (F x)
+```
+
+Starting on the left, the first step changes only the mark. The second applies F and restores the mark. Starting on the right, F runs one step earlier. Either way, two steps perform F once and bring the mark back.
+
+For two swaps we originally needed no extra positions. Requiring the choice to respect every renaming forces us to give each of the four positions a partner. Rename each partner along with the original and the construction still works.
+
+[Change the root or add positions](https://tertiozhang.github.io/algebra-in-sk/#numbers/half-steps) · [Why the number of extra positions is minimal](../../research/permutation_roots.md) · [Replay the calculations](../../research/permutation_roots.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

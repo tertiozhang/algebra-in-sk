@@ -651,6 +651,55 @@ const Symbolic = (() => {
     };
   }
 
+  function permutationRootTools(data) {
+    const {observe} = partitionTools(data), {I,B} = numbers(data);
+    const {square,half,examples} = data.permutationRoots;
+    const twice = parse(square), phase = parse(half);
+    const pairTerm = parse(data.rationals.pair);
+    for (const flag of ["K", ["K",I]]) {
+      const state = apply(pairTerm,flag,"x");
+      const out = observe(apply(twice,[phase,"f"],state,"out"));
+      if (write(out) !== write(apply("out",flag,["f","x"]))) throw Error("Phase mismatch");
+    }
+    function row(t,n) {
+      const names = Array.from({length:n},(_,i) => "x"+i);
+      let out = observe(apply(t,"h",...names));
+      const cells = [];
+      while (Array.isArray(out)) {
+        cells.push(names.indexOf(out[1]));
+        out = out[0];
+      }
+      if (out !== "h" || cells.length !== n || cells.includes(-1) || new Set(cells).size !== n)
+        throw Error("Expected a permutation of all labels");
+      return cells.reverse();
+    }
+    return (index, choice = 0, extend = false) => {
+      const ex = examples[index], target = row(parse(ex.target),ex.size);
+      const goal = target.slice();
+      if (extend) for (const d of ex.missing) {
+        const start = goal.length;
+        for (let i = 0; i < d; i++) goal.push(start+(i+1)%d);
+      }
+      const source = extend ? ex.extra : ex.roots[choice];
+      if (!source) {
+        if (extend || ex.roots.length || !ex.missing.length) throw Error("Missing root example");
+        return {target,goal,source:null};
+      }
+      const r = parse(source), root = row(r,goal.length), result = row([twice,r],goal.length);
+      if (String(result) !== String(goal) || root.some((j,i) => root[j] !== goal[i]))
+        throw Error("A square disagrees with the target");
+      let renamed;
+      if (index === 1) {
+        const swap = parse(data.permutations.swap);
+        const conjugate = apply(B,swap,apply(B,r,swap));
+        renamed = row(conjugate,4);
+        if (String(renamed) === String(root) || String(row([twice,conjugate],4)) !== String(target))
+          throw Error("Relabeling should exchange the two roots");
+      }
+      return {target,goal,source,root,result,renamed};
+    };
+  }
+
   function forward(data, weights, n) {
     const {numeral} = numbers(data);
     const {unit, allow, at} = data.forward;
@@ -1015,5 +1064,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

@@ -47,6 +47,16 @@
 #ratWalk span{background:#e7e3ff;color:#4430b0;border-radius:5px;padding:1px 6px;font-weight:600}
 #ratJoin{white-space:pre-wrap}
 #rootOrder{white-space:pre-wrap}
+#hrTarget{max-width:100%}
+#hrRoutes{display:grid;gap:6px}
+#hrRoutes div{display:grid;grid-template-columns:135px 1fr;align-items:center;gap:6px;border-radius:8px;padding:9px 12px;background:#f2f4fa;font:1.1rem/1.45 var(--math)}
+#hrRoutes strong{font:600 .9rem/1.5 system-ui}
+#hrRoutes .hrRoot{background:#efecff;color:#4431a6}
+#hrRoutes .hrResult{background:#e0f6ed;color:#075640}
+#hrRoutes .hrPath{font:1.08rem/1.45 var(--mono)}
+#hrCount.noRoot{color:#963d0a}
+#hrTerm{max-height:13rem;overflow:auto}
+@media(max-width:540px){#hrRoutes div{grid-template-columns:1fr}}
 #peSource{max-width:100%}
 #peTable{width:100%;border-collapse:separate;border-spacing:3px;text-align:center;font-variant-numeric:tabular-nums}
 #peTable th,#peTable td{padding:9px 2px;border-radius:6px;border:0;text-align:center;background:#f3f5fa}

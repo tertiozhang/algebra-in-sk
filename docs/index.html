@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=period1">
-  <script defer src="actions.js?v=period1"></script>
-  <script defer src="symbols.js?v=period1"></script>
-  <script defer src="numbers.js?v=period1"></script>
-  <script defer src="atlas.js?v=period1"></script>
+  <link rel="stylesheet" href="lesson.css?v=half1">
+  <script defer src="actions.js?v=half1"></script>
+  <script defer src="symbols.js?v=half1"></script>
+  <script defer src="numbers.js?v=half1"></script>
+  <script defer src="atlas.js?v=half1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1038,6 +1038,45 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <strong>Total</strong><div id="peTotal" class="skline"></div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/period_inversion.md">Why six is the first obstruction for these two-valued counts ↗</a>
+        </section>
+        <section class="logicLab" id="half-steps" aria-label="Permutation square roots">
+          <h2>Can two identical steps make this move?</h2>
+          <p>In (A B C), A goes to B, B goes to C and C returns to A. We want one move R whose second application gives the target T on every letter.</p>
+          <div class="logicInputs">
+            <label>Target <select id="hrTarget">
+              <option value="0">One swap</option>
+              <option value="1" selected>Two swaps</option>
+              <option value="2">One 3-cycle</option>
+              <option value="3">Two 3-cycles</option>
+              <option value="4">A 2-cycle and a 4-cycle</option>
+              <option value="5">Four fixed points</option>
+            </select></label>
+            <label id="hrChoiceLabel">Root <select id="hrChoice"></select></label>
+            <label id="hrMoreLabel" hidden><input type="checkbox" id="hrMore"> Add the fewest new states</label>
+          </div>
+          <div aria-live="polite">
+            <p id="hrCount"></p>
+            <div id="hrRoutes"></div>
+            <p id="hrReason"></p>
+            <p id="hrRenamed" hidden></p>
+          </div>
+          <details>
+            <summary>How are the roots found and checked?</summary>
+            <p>Squaring a cycle of even length splits it into two equal cycles. Pair cycles of the same length and interleave their letters to reverse that step. An odd cycle can also stand alone. Python finds every root on the original letters. The browser applies each selected SK program twice and checks all letters.</p>
+            <div id="hrWitness"><strong>Selected R</strong><div id="hrTerm" class="skline"></div></div>
+            <strong>Apply twice</strong><div id="hrSquare" class="skline"></div>
+          </details>
+          <details>
+            <summary>Can the choice respect every renaming?</summary>
+            <p>On the original set this is possible exactly when all cycles have odd length. Advancing (d + 1)/2 places on an odd cycle of length d needs no starting label.</p>
+            <p>A rotation of one even cycle leaves the target unchanged but breaks any pairing with another cycle. To respect every renaming on an enlarged set, give each state on an even cycle its own copy. Two swaps need four new states under this stronger condition, even though either root works without extra states if we choose a pairing by hand.</p>
+          </details>
+          <details>
+            <summary>A half step for any action on two copies</summary>
+            <p>Mark each state x as left or right. Half F takes (left, x) to (right, x) and (right, x) to (left, F x). Two steps restore the mark and apply F exactly once. This doubles the available states, which can be more than necessary.</p>
+            <strong>Half</strong><div id="hrHalf" class="skline"></div>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/permutation_roots.md">Why the extra states are necessary ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>

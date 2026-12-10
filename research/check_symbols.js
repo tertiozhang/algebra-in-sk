@@ -630,6 +630,30 @@ console.log("145 pairs of schedules and 6 triples in both forms");
   console.log("30 period counts and inverse sums, including the rejected maximum");
 }
 
+{
+  const find = Symbolic.permutationRootTools(SK_NUMBERS);
+  const targets = [[1,0],[1,0,3,2],[1,2,0],[1,2,0,4,5,3],[1,0,3,4,5,2],[0,1,2,3]];
+  const counts = [0,2,1,4,0,10];
+  for (const [i,ex] of SK_NUMBERS.permutationRoots.examples.entries()) {
+    assert.deepEqual(Array.from(find(i).target),targets[i]);
+    assert.equal(ex.roots.length,counts[i]);
+    const seen = new Set();
+    for (let j = 0; j < counts[i]; j++) {
+      const {root,result,renamed} = find(i,j);
+      if (i === 1) assert.deepEqual(Array.from(renamed),Array.from(find(i,1-j).root));
+      seen.add(String(root));
+      assert.deepEqual(Array.from(result),targets[i]);
+    }
+    assert.equal(seen.size,counts[i]);
+    if (!counts[i]) {
+      assert.equal(find(i).source,null);
+      const {result} = find(i,0,true);
+      assert.deepEqual(Array.from(result),i ? [1,0,3,4,5,2,7,6,9,10,11,8] : [1,0,3,2]);
+    }
+  }
+  console.log("17 distinct permutation roots, 2 minimal extensions, 2 phase identities");
+}
+
 const pt = Symbolic.partitionTools(SK_NUMBERS);
 let partitionsChecked = 0;
 function doublePartitions(m) {
