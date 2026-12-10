@@ -56,6 +56,8 @@
 
 [同余网格](research/square_grids.py)从坐标投影推断网格，核对模数 1 至 128、整数搜索 0 至 10,000 和两套规约器的 SK 对照。见[中文推导](研究日志.md#L3900)及[英文证明和额外对照](research/square_grids.md)。
 
+[最少网格](research/square_covers.py)只细分与目标余数相符的网格。逐点核对模数 1 至 96，独立枚举模数 1 至 32 的合法网格，用两套规约器重放按下界选出的局部搜索。[中文推导](研究日志.md#L3979)和[英文证明及模数 1 至 160 的表示对照](research/square_covers.md)。
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。
@@ -328,6 +330,7 @@ python3 -B research/square_stars.py
 python3 -B research/square_rewind.py
 python3 -B research/square_windows.py
 python3 -B research/square_grids.py
+python3 -B research/square_covers.py
 python3 -B research/atlas.py
 python3 -B research/semigroups.py
 python3 -B research/check_synthesis.py

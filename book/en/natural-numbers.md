@@ -1242,4 +1242,37 @@ Finding the smallest first number for 50 originally took 11 probes and 14,706 SK
 
 [Compare the two paths](https://tertiozhang.github.io/algebra-in-sk/#numbers/grids) · [Why one grid per remainder stops at four](../../research/square_grids.md) · [Replay](../../research/square_grids.py)
 
+## When is it safe to stop?
+
+Write 65 as a sum of two squares. Make the smaller number as small as possible. Keep addition `A`, the sum of squares `F` and `Twice` from above. `Quad` multiplies by four. Write `N³` and `N⁴` for three and four successive applications of the successor. Give the same `Search` three ways to read its inputs.
+
+```text
+Quad := B 4
+U := [uvh] h (Quad u)      (N  (A (Quad u) (Twice v)))
+V := [uvh] h (N (Quad u))  (N⁴ (A (Quad u) (Quad v)))
+W := [uvh] h (N³ (Quad u)) (N⁴ (A (Quad u) (Quad v)))
+
+U 1 1 F ⇓ 65        4 × 4 + 7 × 7 = 65
+V 0 1 F ⇓ 65        1 × 1 + 8 × 8 = 65
+
+Search U 65 ⇓ (4, 7)
+Search V 65 ⇓ (1, 8)
+```
+
+Why three groups? Dividing 65 by eight leaves one. A square can leave only zero, one or four. To get one, we need a multiple of four and an odd number. Look at the smaller number x and the gap d.
+
+| Decoder | First numbers x | Gaps d |
+|---|---|---|
+| U | 0, 4, 8, … | 1, 3, 5, … |
+| V | 1, 5, 9, … | 3, 7, 11, … |
+| W | 3, 7, 11, … | 1, 5, 9, … |
+
+For example, V starts x at one and adds four each time. To make the larger number a multiple of four, the gap must start at three and go up by four. With u=0 and v=1 we get x=1 and gap 7, giving (1,8).
+
+**U starts lowest, yet its answer starts too high.** It finds (4,7). We must still try V because it can start at one. V does find (1,8). Now we can skip all of W because it starts at three.
+
+Try asking for the smallest gap. Swap u and v on the right of each definition to give the gap priority. U gives a gap of three. Which group can we skip? V cannot improve on three. W can have a gap of one, so we must check it. W has no solution, leaving (4,7).
+
+Here Python chooses which groups to try. Each group runs the same SK search. [Why exactly three groups?](../../research/square_covers.md) · [Replay](../../research/square_covers.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.
