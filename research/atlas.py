@@ -40,6 +40,7 @@ from number_order import extend as add_order
 from number_choice import build as number_choice
 from number_observation import build as number_parity
 from number_flip import build as number_flip
+from number_remainder import build as number_remainder
 from first_mark import build as first_mark
 from stream_equality import build as streams
 from stream_integers import build as integers
@@ -230,6 +231,7 @@ if __name__ == "__main__":
     numbers["choice"] = number_choice()
     numbers["parity"] = number_parity()
     numbers["flip"] = number_flip(numbers["parity"]["limit"])
+    numbers["remainder"] = number_remainder()
     js += "const SK_NUMBERS = " + json.dumps(numbers, indent=2) + ";\n"
     if args.write:
         OUT.write_text(js, encoding="utf-8")

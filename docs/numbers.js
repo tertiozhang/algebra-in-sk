@@ -197,6 +197,41 @@
   }
   flip();
 
+  const remN = el("remN"), remM = el("remM");
+  for (let i = 0; i <= SK_NUMBERS.remainder.limit; i++) remN.add(new Option(i, i));
+  for (let i = 1; i <= SK_NUMBERS.remainder.divisors; i++) remM.add(new Option(i, i));
+  remN.value = 8;
+  remM.value = 3;
+  remN.onchange = remM.onchange = remainder;
+  function remainder() {
+    const n = +remN.value, m = +remM.value;
+    const run = Symbolic.remainder(SK_NUMBERS, n, m);
+    const r = run.answer, q = (n - r) / m;
+    el("remResult").textContent = n + " mod " + m + " = " + r;
+    el("remGroups").textContent = q + (q === 1 ? " full group" : " full groups") +
+      " of " + m + ", with " + r + " left over.";
+    const labels = run.cycle.map(t => t.replaceAll("(S K K)", "I").replace("S K K", "I"));
+    el("remCycle").replaceChildren(...labels.map((t, i) => {
+      const card = document.createElement("div"), count = document.createElement("b");
+      count.textContent = i;
+      card.append(count, t);
+      card.setAttribute("aria-current", i === r);
+      return card;
+    }));
+    el("remWalk").textContent = "Start at 0. " + run.history.join(" → ");
+    el("remRead").textContent = "Rem " + n + " " + m + " f x →* " + run.path.at(-1);
+    const options = labels.map((_, j) => {
+      const i = m - 1 - j;
+      let t = String(i);
+      for (let k = 0; k < i; k++) t = "(K " + t + ")";
+      return t;
+    });
+    el("remDecode").textContent = labels[r] + " " + options.join(" ") + " →* " + r;
+    el("remTerm").textContent = run.closed;
+    Symbolic.showSteps(el("remSteps"), run);
+  }
+  remainder();
+
   const labels = {
     "1110":"NAND", "0001":"AND", "0111":"OR", "0110":"Exclusive OR",
     "1001":"Equivalence", "1000":"NOR", "1101":"m implies n", "1011":"n implies m",

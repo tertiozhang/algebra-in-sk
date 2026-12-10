@@ -293,4 +293,62 @@ H (H 0) →* H 1 →* 0
 
 Both routes give zero. The stars on the arrows can hide many steps. [Switch between the two orders](https://tertiozhang.github.io/algebra-in-sk/#numbers/flip) for `12 H 0 f x`. Starting outside takes 1,575 steps. Starting inside takes 114. The starting expression and the two rules are identical. What changes is when we make the copies.
 
+## Eight beans in groups of three
+
+Pack eight beans into bags of three. You can fill two bags, with two beans left over. The number left over is the **remainder**. Write `8 mod 3 = 2`. Pairing beans used a cycle of two positions. Here we need three.
+
+Wrap `I` in two layers of `K` and call the result `p`. Start at `p`. Each time you put down a bean, give `p` to the current expression.
+
+```text
+p := K (K I)
+p p       → K I
+(K I) p   → I
+I p       →* p
+```
+
+Label the three positions zero, one and two. Start at the leftmost zero and follow eight arrows. Each arrow here stands for adding one bean.
+
+```text
+0 → 1 → 2 → 0 → 1 → 2 → 0 → 1 → 2
+```
+
+You land at position two. The SK expression there is `I`. Earlier we used `I` for one. How can this position give us the number two?
+
+Look at the three identical lists of options below. Each outer `K` skips an option. Then `I` takes the next one. The selected number has just enough layers of `K` to discard all the options that follow it.
+
+```text
+K (K I) (K (K 2)) (K 1) 0 →* 0
+K I     (K (K 2)) (K 1) 0 →* 1
+I       (K (K 2)) (K 1) 0 →* 2
+```
+
+In the last line, `I` takes `K (K 2)`. The first `K` discards `K 1` and the second discards `0`, leaving `2`. **Give `I` the inputs `f x` and it acts once. Give that same `I` these three options and it selects two.**
+
+### Any positive group size
+
+Let `n` count the beans and `m` be the group size, at least one. This definition builds both the cycle and the options. Recall that `N` adds one more action and `B` composes two actions.
+
+```text
+Send a := S I (K a)                    Send a r →* r a
+Pack   := S (Send K) I                 Pack i   →* i K i
+Fill   := S (S (K S) (S B (K N))) (K Pack)
+Fill g i →* g (N i) (i K i)
+
+p := m K I K
+t := n (Send p) p
+Rem n m := m Fill (K t) 0
+```
+
+- `m K I` wraps `I` in m layers of `K`. Give it one more `K` to remove the outer layer. The resulting `p` takes exactly m moves to return to the start.
+- `n` repeats “give `p` to the current state” n times to reach position `t`.
+- `Fill` starts at zero. Each step advances the count and adds `i K i` to the options. That wraps the number i in i layers of `K`. Finally `K t` discards the count and gives `t` the options in descending order.
+
+```text
+Rem 8 3 f x →* f (f x)
+Rem 9 3 f x →* x
+Rem 8 1 f x →* x
+```
+
+[Change the group size](https://tertiozhang.github.io/algebra-in-sk/#numbers/remainder). With groups of one, each bean fills a bag, so the remainder is always zero.
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

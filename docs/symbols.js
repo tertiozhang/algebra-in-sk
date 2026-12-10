@@ -150,6 +150,47 @@ const Symbolic = (() => {
       row.steps, order === "inner")};
   }
 
+  function remainder(data, n, m) {
+    const {I, numeral} = numbers(data), row = data.remainder;
+    const apply = (t, ...args) => args.reduce((f, a) => [f, a], t);
+    function expand(a, b) {
+      const p = apply(b, "K", I, "K");
+      const t = apply(a, apply("S", I, ["K", p]), p);
+      return apply(b, parse(row.c), ["K", t], numeral(0));
+    }
+    const closed = parse(row.term);
+    trace(apply(closed, "n", "m"), expand("n", "m"), 48);
+    // Display the cycle by reducing the actual state applied to its starting term.
+    function normal(t) {
+      for (let i = 0; i <= 500; i++) {
+        const change = next(t);
+        if (!change) return t;
+        t = change.term;
+      }
+      throw Error("Unresolved remainder state");
+    }
+    const start = normal(apply(numeral(m), "K", I, "K"));
+    const cycle = [];
+    let state = start;
+    for (let i = 0; i < m; i++) {
+      cycle.push(write(state));
+      state = normal([state, start]);
+    }
+    if (new Set(cycle).size !== m || write(state) !== cycle[0])
+      throw Error("Unexpected cycle length");
+    const history = [0];
+    for (let i = 0; i < n; i++) {
+      state = normal([state, start]);
+      history.push(cycle.indexOf(write(state)));
+    }
+    const answer = history.at(-1);
+    let goal = "x";
+    for (let i = 0; i < answer; i++) goal = ["f", goal];
+    const t = expand(numeral(n), numeral(m));
+    return {answer, cycle, history, closed:write(closed),
+      ...trace(apply(t, "f", "x"), goal, row.rows[m-1][n])};
+  }
+
   function logic(data, bits, m, n) {
     const {numeral} = numbers(data);
     const row = data.tests[bits];
@@ -182,5 +223,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, logic, calculate, write, showSteps};
 })();

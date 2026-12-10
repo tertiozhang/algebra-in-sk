@@ -87,6 +87,20 @@ for (const mode of ["odd", "even"]) {
 }
 console.log(orders, "flip traces including peak sizes");
 
+let divisions = 0;
+for (let m = 1; m <= SK_NUMBERS.remainder.divisors; m++) {
+  for (let n = 0; n <= SK_NUMBERS.remainder.limit; n++) {
+    const run = Symbolic.remainder(SK_NUMBERS, n, m);
+    assert.equal(run.closed.match(/[SK]/g).length, 97);
+    assert.equal(run.answer, n % m);
+    assert.equal(run.rules.length, 20*m + 14*n + 8*(n % m) + (n ? 7 : 13));
+    assert.equal(run.path.at(-1).split("f").length - 1, n % m);
+    run.history.forEach((r, j) => assert.equal(r, j % m));
+    divisions++;
+  }
+}
+console.log(divisions, "remainders and state cycles");
+
 let decisions = 0;
 assert.equal(Object.keys(SK_NUMBERS.tests).length, 16);
 for (const bits of Object.keys(SK_NUMBERS.tests)) {

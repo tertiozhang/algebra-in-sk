@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=flip1">
-  <script defer src="actions.js?v=flip1"></script>
-  <script defer src="symbols.js?v=flip1"></script>
-  <script defer src="numbers.js?v=flip1"></script>
-  <script defer src="atlas.js?v=flip1"></script>
+  <link rel="stylesheet" href="lesson.css?v=rem1">
+  <script defer src="actions.js?v=rem1"></script>
+  <script defer src="symbols.js?v=rem1"></script>
+  <script defer src="numbers.js?v=rem1"></script>
+  <script defer src="atlas.js?v=rem1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -170,6 +170,32 @@
           </details>
           <details id="flipSteps" class="steps"></details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/number_flip.py">Search and replay both orders ↗</a>
+        </section>
+        <section id="remainder" class="logicLab" aria-label="Remainders">
+          <h2>What is left over?</h2>
+          <p class="guide">Put objects into equal groups. The remainder counts the objects left after filling as many groups as possible. The group size sets the length of a cycle.</p>
+          <div class="logicInputs">
+            <label>Objects <select id="remN"></select></label>
+            <label>Group size <select id="remM"></select></label>
+          </div>
+          <div id="remResult" aria-live="polite"></div>
+          <p id="remGroups"></p>
+          <div id="remCycle" aria-label="Remainder states"></div>
+          <p id="remWalk"></p>
+          <div id="remRead" class="skline"></div>
+          <details><summary>How does a state become a number?</summary>
+            <p>I stands for S K K. The starting state p has one fewer K wrapper than the group size. Apply the current state to p. Each K drops a wrapper. When you get to I, the next step returns p.</p>
+            <div id="remDecode" class="skline"></div>
+            <p>Each K wrapper skips one option. I takes the next one. The chosen number has just enough K wrappers to discard every option that follows it.</p>
+          </details>
+          <details><summary>One SK term for every positive divisor</summary>
+            <div class="skline">Send a := S I (K a)<br>Pack := S (Send K) I<br>Fill := S (S (K S) (S B (K N))) (K Pack)<br>p := m K I K<br>t := n (Send p) p<br>Rem n m := m Fill (K t) 0</div>
+            <p>B and N are composition and successor. Fill builds the options from zero. Both inputs go into the same 97-symbol term below. With two free inputs it takes 48 steps to reach the definition above.</p>
+            <div id="remTerm" class="skline"></div>
+          </details>
+          <p>The replay starts at the expanded definition of Rem with both numbers in place. It includes the final reading with f and x.</p>
+          <details id="remSteps" class="steps"></details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/number_remainder.py">Check the remainder calculations ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>
