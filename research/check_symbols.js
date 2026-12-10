@@ -399,6 +399,18 @@ for (const {n, rows} of SK_NUMBERS.grids.examples) {
   });
 }
 console.log("28 SK grid searches with independent probe paths");
+for (const {n, runs} of SK_NUMBERS.brackets.examples) {
+  runs.forEach(({pair, cost, head, steps}, i) => {
+    const actual = Symbolic.brackets(SK_NUMBERS, n, i, false);
+    const open = Symbolic.brackets(SK_NUMBERS, n, i, true);
+    assert.equal(JSON.stringify(actual.pair), JSON.stringify(pair));
+    assert.equal(actual.steps, cost);
+    assert.equal(Boolean(open.pending), head === "hole");
+    if (open.pending) assert.equal(open.steps, steps);
+    else assert.equal(JSON.stringify(open), JSON.stringify(actual));
+  });
+}
+console.log("12 grouped SK searches and 12 open last searches");
 
 let decisions = 0;
 assert.equal(Object.keys(SK_NUMBERS.tests).length, 16);

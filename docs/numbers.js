@@ -903,6 +903,34 @@
   }
   gridN.onchange = gridOrder.onchange = showGrid;
   showGrid();
+  const bracketN = el("bracketN"), bracketLast = el("bracketLast");
+  SK_NUMBERS.brackets.examples.forEach(({n}) => bracketN.add(new Option(n, n)));
+  el("bracketTerm").textContent = SK_NUMBERS.brackets.cut;
+  function showBrackets() {
+    const n = +bracketN.value, open = bracketLast.selectedIndex === 1;
+    const runs = [false, true].map(r => Symbolic.brackets(SK_NUMBERS, n, r, open));
+    const body = el("bracketRuns").tBodies[0];
+    body.replaceChildren();
+    runs.forEach(({pending, pair, steps}, i) => {
+      const row = body.insertRow(), label = document.createElement("th");
+      label.scope = "row";
+      label.textContent = i ? "U ⋄ (W ⋄ V)" : "(U ⋄ W) ⋄ V";
+      row.append(label);
+      row.insertCell().textContent = pending ? "Needs V" : pair ? starCell(pair) : "No solution";
+      row.insertCell().textContent = steps.toLocaleString("en-US");
+    });
+    const [l, r] = runs;
+    if (!l.pending && !r.pending && String(l.pair) !== String(r.pair)) throw Error("Answers disagree");
+    el("bracketStory").textContent = open ?
+      (l.pending ? "Both need V. A missing input leaves the answer open." :
+       r.pending ? "Only the left grouping finishes. The right grouping asks for V. Its step count stops at that request." :
+       "Both discard V. Neither needs to know what is in the hole.") :
+      (l.steps === r.steps ? "The same result in exactly the same number of steps. Try leaving V blank." :
+       (l.steps < r.steps ? "The left grouping saves " : "The right grouping saves ") +
+       Math.abs(l.steps-r.steps).toLocaleString("en-US") + " SK steps. Leave V blank to see which grouping needs it.");
+  }
+  bracketN.onchange = bracketLast.onchange = showBrackets;
+  showBrackets();
   showWindow();
   showStar();
 

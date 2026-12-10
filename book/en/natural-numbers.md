@@ -1275,4 +1275,40 @@ Try asking for the smallest gap. Swap u and v on the right of each definition to
 
 Here Python chooses which groups to try. Each group runs the same SK search. [Why exactly three groups?](../../research/square_covers.md) · [Replay](../../research/square_covers.py)
 
+## Can parentheses skip a search?
+
+Order the three searches from the previous example by their smallest possible gaps. U, W and V have lower bounds 1, 1 and 3. We still want the closest pair whose squares add up to 65. This time an SK term decides whether to keep looking.
+
+```text
+Hit  := [xyab] a x y
+Miss := K I
+Best := [xyuv] C x u (Hit u v) (Hit x y) (Hit x y)
+Keep := [bqxy] C y (A x b) (Hit x y) (Hit x y)
+                            (q (Best x y) (Hit x y))
+Cut  := [bpq] p (Keep b q) q
+```
+
+`Hit x y` means a pair was found. `Miss` means this group has no solution. Given two choices `a` and `b`, the first expression computes `a x y` and the second returns `b`. Use the earlier three-way comparison `C` and addition `A`.
+
+`Cut b p q` asks p first. Suppose p finds (x,y) and every gap in q is at least b. If y≤x+b, we can stop. Otherwise we need q too. For a fixed sum of squares, a larger first number x forces a smaller second number y. This brings them closer together. So `Best` compares just the first numbers and keeps the larger one.
+
+Call the three searches for the smallest gap u, w and v, using the swapped inputs from the previous example. Group them in two ways.
+
+```text
+L := Cut 3 (Cut 1 u w) v
+R := Cut 1 u (Cut 3 w v)
+
+u ⇓ (4, 7)      w ⇓ Miss      v ⇓ (1, 8)
+L ⇓ (4, 7)      R ⇓ (4, 7)
+```
+
+**Cover up the last search v and try again.**
+
+- On the left, combining u and w gives (4,7). Its gap is three. Even the best possible gap in v is no smaller, so the cover can stay on.
+- On the right, u gives a gap of three and the remaining group might still give one. Inside that group, w comes up empty. This inner decision cannot see (4,7), so it asks for v.
+
+Replace v by the endless computation `(S I I) (S I I)`. Under leftmost outermost reduction the left expression still gives (4,7). The right expression keeps running. When all three searches finish, both groupings agree on the answer. We have learned to ask one more question. Which inputs does that answer need?
+
+[Leave the last search blank](https://tertiozhang.github.io/algebra-in-sk/#numbers/brackets) · [Compare any number of searches](../../research/square_brackets.md) · [Replay](../../research/square_brackets.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

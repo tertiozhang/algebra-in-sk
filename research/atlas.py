@@ -59,6 +59,7 @@ from square_stars import build as square_stars
 from square_rewind import build as square_rewind
 from square_windows import build as square_windows
 from square_grids import build as square_grids
+from square_brackets import build as square_brackets
 from first_mark import build as first_mark
 from stream_equality import build as streams
 from stream_integers import build as integers
@@ -269,6 +270,7 @@ if __name__ == "__main__":
     numbers["rewind"] = square_rewind()
     numbers["windows"] = square_windows()
     numbers["grids"] = square_grids()
+    numbers["brackets"] = square_brackets()
     js += "const SK_NUMBERS = " + json.dumps(numbers, indent=2) + ";\n"
     if args.write:
         OUT.write_text(js, encoding="utf-8")

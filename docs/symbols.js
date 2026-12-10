@@ -334,6 +334,17 @@ const Symbolic = (() => {
     return readSolution(apply(parse(search), parse(decoders[index]), numbers(data).numeral(n), observer, "m"));
   }
 
+  function brackets(data, n, right, open) {
+    const {numeral} = numbers(data);
+    const {search, observer} = data.squares;
+    const cut = parse(data.brackets.cut), j = parse(search), input = numeral(n);
+    const [u, w, v] = data.brackets.decoders.map(s => apply(j, parse(s), input));
+    const last = open ? "hole" : v;
+    const join = (bound, a, b) => apply(cut, numeral(bound), a, b);
+    const tree = right ? join(1, u, join(3, w, last)) : join(3, join(1, u, w), last);
+    return readSolution(apply(tree, observer, "m"), open);
+  }
+
   function gridSearch(data, index, n, filtered) {
     const {search, observer} = data.squares;
     const run = filtered ? readSolution(apply(parse(data.grids.terms[index]),
@@ -529,7 +540,7 @@ const Symbolic = (() => {
     return {a, b, m, divisor, delta, edges};
   }
 
-  function readSolution(t) {
+  function readSolution(t, stopAtHole = false) {
     function read(value, f, end) {
       let k = 0;
       while (Array.isArray(value) && value[0] === f) {
@@ -540,6 +551,11 @@ const Symbolic = (() => {
       return k;
     }
     for (let steps = 0; steps <= 250000; steps++) {
+      if (stopAtHole) {
+        let h = t;
+        while (Array.isArray(h)) h = h[0];
+        if (h === "hole") return {pending:true, steps};
+      }
       const change = next(t);
       if (change) {
         t = change.term;
@@ -575,5 +591,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, brackets, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

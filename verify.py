@@ -13,7 +13,7 @@ EXPERIMENTS = (
     "number_nested", "number_towers", "number_prefixes", "number_prefix_blocks",
     "diophantine_squares", "square_descent", "square_quarter", "square_guard",
     "square_questions", "square_orders", "square_moduli", "square_stars", "square_rewind",
-    "square_windows", "square_grids", "square_covers",
+    "square_windows", "square_grids", "square_covers", "square_brackets",
     "count_separation", "parallel_counts", "carry_groups",
     "first_last", "square", "program_group", "cube_certificate", "partial_extensions",
     "observable_states", "row_factor", "hidden_groups", "color_capacity",

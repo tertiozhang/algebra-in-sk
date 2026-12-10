@@ -18876,5 +18876,147 @@ const SK_NUMBERS = {
         ]
       }
     ]
+  },
+  "brackets": {
+    "cut": "((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S ((S (K S)) K)))) ((S (K K)) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S (K S)))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S ((S (K S)) ((S (K (S ((S ((S K) K)) (K ((S (K (S ((S K) K)))) K)))))) ((S (K (S (K (S ((S (S S)) (K (S K)))))))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S (K (S (K K)))))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)))))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S ((S (K S)) ((S (K (S ((((S (K S)) K) S) (((S (K S)) K) ((S (K S)) K)))))) K))) (K (K ((S (K (S ((S K) K)))) K)))))) (K (K (K (K ((S K) K))))))))))) (K ((S (K (S (K K)))) ((S (K (S (K (S (K K)))))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))))))) (K ((S ((S (K S)) ((S (K (S (K S)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) K)))) (K ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S (K S)))) ((S ((S (K S)) ((S (K (S (K S)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S ((S K) K)) (K ((S (K (S ((S K) K)))) K)))))))) (K ((S (K (S (K (S ((S (S S)) (K (S K)))))))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S (K (S (K K)))))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)))))))))))) (K ((S (K K)) ((S ((S ((S K) K)) (K ((S (K (S ((S K) K)))) K)))) (K (K (K ((S K) K))))))))))))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S (K (S (K K)))))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))))))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S (K (S (K K)))))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))))))) (K ((S (K (S (K (S (K K)))))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)))))))))))) (K (K ((S K) K))))",
+    "decoders": [
+      "((S (K (S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) (((S (K S)) K) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K))))))))))) ((S (K (S (K K)))) ((S (K (S (K (S ((S (K S)) K)))))) ((S (K (S ((S (K ((((S (K S)) K) S) (((S (K S)) K) ((S (K S)) K))))) (((S (K S)) K) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K))))))))) ((S (K K)) (((S (K S)) K) ((S ((S (K S)) K)) ((S K) K))))))))",
+      "((S (K (S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K (S ((S (K S)) K)))) ((S (K (S ((S (K S)) K)))) ((S (K (S ((S (K S)) K)))) (((S (K S)) K) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K)))))))))))))) ((S (K (S (K K)))) ((S (K (S (K (S ((S (K S)) K)))))) ((S (K (S (K (S ((S (K S)) K)))))) ((S (K (S (K (S ((S (K S)) K)))))) ((S (K (S (K (S ((S (K S)) K)))))) ((S (K (S ((S (K ((((S (K S)) K) S) (((S (K S)) K) ((S (K S)) K))))) (((S (K S)) K) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K))))))))) ((S (K K)) (((S (K S)) K) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K)))))))))))))",
+      "((S (K (S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K (S ((S (K S)) K)))) (((S (K S)) K) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K)))))))))))) ((S (K (S (K K)))) ((S (K (S (K (S ((S (K S)) K)))))) ((S (K (S (K (S ((S (K S)) K)))))) ((S (K (S (K (S ((S (K S)) K)))))) ((S (K (S (K (S ((S (K S)) K)))))) ((S (K (S ((S (K ((((S (K S)) K) S) (((S (K S)) K) ((S (K S)) K))))) (((S (K S)) K) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K))))))))) ((S (K K)) (((S (K S)) K) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K)))))))))))))"
+    ],
+    "examples": [
+      {
+        "n": 65,
+        "runs": [
+          {
+            "pair": [
+              4,
+              7
+            ],
+            "cost": 31148,
+            "head": "p",
+            "steps": 30440
+          },
+          {
+            "pair": [
+              4,
+              7
+            ],
+            "cost": 42401,
+            "head": "hole",
+            "steps": 29498
+          }
+        ]
+      },
+      {
+        "n": 1,
+        "runs": [
+          {
+            "pair": [
+              0,
+              1
+            ],
+            "cost": 1225,
+            "head": "p",
+            "steps": 1065
+          },
+          {
+            "pair": [
+              0,
+              1
+            ],
+            "cost": 909,
+            "head": "p",
+            "steps": 752
+          }
+        ]
+      },
+      {
+        "n": 9,
+        "runs": [
+          {
+            "pair": [
+              0,
+              3
+            ],
+            "cost": 6947,
+            "head": "p",
+            "steps": 6471
+          },
+          {
+            "pair": [
+              0,
+              3
+            ],
+            "cost": 8147,
+            "head": "hole",
+            "steps": 5813
+          }
+        ]
+      },
+      {
+        "n": 25,
+        "runs": [
+          {
+            "pair": [
+              3,
+              4
+            ],
+            "cost": 10306,
+            "head": "p",
+            "steps": 10074
+          },
+          {
+            "pair": [
+              3,
+              4
+            ],
+            "cost": 10304,
+            "head": "p",
+            "steps": 10072
+          }
+        ]
+      },
+      {
+        "n": 33,
+        "runs": [
+          {
+            "pair": null,
+            "cost": 27721,
+            "head": "hole",
+            "steps": 19404
+          },
+          {
+            "pair": null,
+            "cost": 27721,
+            "head": "hole",
+            "steps": 19404
+          }
+        ]
+      },
+      {
+        "n": 41,
+        "runs": [
+          {
+            "pair": [
+              4,
+              5
+            ],
+            "cost": 3733,
+            "head": "p",
+            "steps": 3501
+          },
+          {
+            "pair": [
+              4,
+              5
+            ],
+            "cost": 3293,
+            "head": "p",
+            "steps": 3064
+          }
+        ]
+      }
+    ]
   }
 };

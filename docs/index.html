@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=grids1">
-  <script defer src="actions.js?v=grids1"></script>
-  <script defer src="symbols.js?v=grids1"></script>
-  <script defer src="numbers.js?v=grids1"></script>
-  <script defer src="atlas.js?v=grids1"></script>
+  <link rel="stylesheet" href="lesson.css?v=brackets1">
+  <script defer src="actions.js?v=brackets1"></script>
+  <script defer src="symbols.js?v=brackets1"></script>
+  <script defer src="numbers.js?v=brackets1"></script>
+  <script defer src="atlas.js?v=brackets1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -605,6 +605,31 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <div class="skline" id="gridTerm"></div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/square_grids.md">Why four is the largest modulus for one grid per remainder ↗</a>
+        </section>
+        <section class="logicLab" id="brackets" aria-label="Search parentheses">
+          <h2>Can parentheses skip a search?</h2>
+          <p>Find the closest pair with x² + y² = n. Each target here leaves 1 on division by 8. The same three searches run in the same order whenever needed. Only the parentheses change.</p>
+          <div class="logicInputs">
+            <label>Target <select id="bracketN"></select></label>
+            <label>Last search V <select id="bracketLast"><option>Run if needed</option><option>Leave a hole</option></select></label>
+          </div>
+          <table id="bracketRuns" aria-label="Grouping and cost">
+            <thead><tr><th>Grouping</th><th>Result</th><th>SK steps</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p id="bracketStory" aria-live="polite"></p>
+          <details>
+            <summary>Why U, W, V?</summary>
+            <p>U starts x at 0 and the gap at 1. W starts x at 3 and the gap at 1. V starts x at 1 and the gap at 3. A gap of 3 or less rules out any improvement by V.</p>
+            <p>For 65, U finds (4, 7) and W finds nothing. In (U ⋄ W) ⋄ V the gap of 3 is available at the last decision. In U ⋄ (W ⋄ V) the inner decision sees only W's miss. Try leaving V blank.</p>
+            <p>Each run includes all work from the selected row through readout, or up to the first demand for the hole. The separate step of selecting a remainder is excluded.</p>
+          </details>
+          <details>
+            <summary>Inspect the SK term for Cut</summary>
+            <p>Cut b p q keeps the result from p if its gap is at most b, the smallest possible gap in q. Otherwise it asks q and keeps the better answer.</p>
+            <div id="bracketTerm" class="skline"></div>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/square_brackets.md">From three searches to the Tamari order ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>
