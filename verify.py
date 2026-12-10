@@ -19,7 +19,7 @@ EXPERIMENTS = (
     "quadratic_primes", "signed_quadratics", "surjections", "period_inversion",
     "permutation_roots", "subtraction_roots", "one_law", "midpoints", "divisor_levels",
     "divisibility_product", "factorial_marks", "symmetric_card", "residue_pairs",
-    "consecutive_runs", "coin_frontier", "zeckendorf", "addition_chains",
+    "consecutive_runs", "coin_frontier", "zeckendorf", "addition_chains", "unit_fractions",
     "count_separation", "parallel_counts", "carry_groups",
     "first_last", "square", "program_group", "cube_certificate", "partial_extensions",
     "observable_states", "row_factor", "hidden_groups", "color_capacity",

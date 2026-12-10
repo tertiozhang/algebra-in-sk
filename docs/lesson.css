@@ -93,6 +93,9 @@
 #acMoves button:disabled,#acMoves #acNext:disabled{background:#eff0f5;color:#666d84;border-color:#ddd;cursor:default}
 #acAction{font:550 1rem/1.6 var(--mono);color:#4334b0}
 #acMode{max-width:100%}
+#unit-fractions .mdFormula{overflow-wrap:anywhere}
+#ufEquation,#ufLeast{background:#f3f2ff;padding:12px 14px;border-radius:10px}
+#unit-fractions h3{font-size:1.02rem;margin:22px 0 12px}
 @media(max-width:520px){#cfResults{grid-template-columns:1fr}#cfTable{font-size:.8rem}#cfTable th{overflow-wrap:anywhere}}
 #csControls #csNext{color:white;background:#5145cd;border-color:#5145cd}
 #csControls #csNext:disabled{background:#eff0f5;border-color:#eff0f5;color:#666d84;cursor:default}

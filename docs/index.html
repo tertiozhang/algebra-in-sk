@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=chain1">
-  <script defer src="actions.js?v=chain1"></script>
-  <script defer src="symbols.js?v=chain1"></script>
-  <script defer src="numbers.js?v=chain1"></script>
-  <script defer src="atlas.js?v=chain1"></script>
+  <link rel="stylesheet" href="lesson.css?v=unit1">
+  <script defer src="actions.js?v=unit1"></script>
+  <script defer src="symbols.js?v=unit1"></script>
+  <script defer src="numbers.js?v=unit1"></script>
+  <script defer src="atlas.js?v=unit1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1445,6 +1445,34 @@ Fix j t c = c (Cut j) t</p>
             <p>Each slot stores an action. Composing two actions with B = S (K S) K adds their repetition counts. The host finds the schedule. The SK term runs it on a fresh action f and a seed x. The cost here counts additions, not SK reductions or memory used by the evaluator.</p>
             <p><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/addition_chains.md">Proof, search bounds and live values</a></p>
             <details><summary>Expanded SK program for this schedule</summary><p class="mdFormula" id="acTerm"></p></details>
+          </details>
+        </section>
+        <section class="logicLab" id="unit-fractions" aria-label="Unit fractions">
+          <h2>Can one more solution make the denominator smaller?</h2>
+          <p class="guide">Write 1/n as a sum of two unit fractions. Count each pair once, with x ≤ y. Equal denominators are allowed.</p>
+          <div class="logicInputs">
+            <label>Denominator n <select id="ufN"></select></label>
+            <label>Pair <select id="ufPair"></select></label>
+          </div>
+          <div aria-live="polite">
+            <p class="mdFormula" id="ufEquation"></p>
+            <p id="ufRatio"></p>
+          </div>
+          <h3>Now choose the exact number of pairs</h3>
+          <div class="logicInputs">
+            <label>Exact pair count <select id="ufTarget"></select></label>
+            <button type="button" id="ufSwap">Try 122 pairs</button>
+          </div>
+          <div aria-live="polite">
+            <p class="mdFormula" id="ufLeast"></p>
+            <p id="ufReason"></p>
+          </div>
+          <details>
+            <summary>Why does the minimum drop from 121 to 122 pairs?</summary>
+            <p>For h pairs, the factors 2e + 1 must multiply to 2h − 1. At 121 pairs the product is the prime 241. A single exponent of 120 is forced. At 122 the product is 243. Giving five primes exponent 1 costs 2310. Combining two factors of 3 into 9 gives exponent 4 on 2 and brings the minimum down to 1680.</p>
+            <p>Python finds the minimum and supplies the reduced ratios. In your browser, Side computes both denominators from each selected ratio. Count reads the prime exponents of each example using only S and K.</p>
+            <p><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/unit_fractions.md">Why the search is complete and how large the jumps can be</a></p>
+            <details><summary>Expanded SK terms</summary><p class="mdFormula" id="ufTerms"></p></details>
           </details>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">

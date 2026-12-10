@@ -118,6 +118,8 @@
 
 [加法链与存储](research/addition_chains.py)用正向状态和反向系数独立核对两格加法，检查至 395 的最少次数、依赖图与可行次序。用 SK 复合动作重放 27 个程序。[中文推导](研究日志.md#L6330) · [英文证明](research/addition_chains.md) · [交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers/addition-chains)
 
+[单位分数与精确组数](research/unit_fractions.py)用最简比构造分母，用指数表求组数，直接枚举核对至 n = 1000。反向按乘法分拆求最小分母，核对前 5000 个目标的剪枝结果。[中文推导](研究日志.md#L6454) · [英文证明](research/unit_fractions.md) · [交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers/unit-fractions)
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。
@@ -421,6 +423,7 @@ python3 -B research/consecutive_runs.py
 python3 -B research/coin_frontier.py
 python3 -B research/zeckendorf.py
 python3 -B research/addition_chains.py
+python3 -B research/unit_fractions.py
 python3 -B research/atlas.py
 python3 -B research/semigroups.py
 python3 -B research/check_synthesis.py

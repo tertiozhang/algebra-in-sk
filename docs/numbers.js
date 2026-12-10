@@ -2096,6 +2096,47 @@
   el("acEnd").onclick = () => { acStep = acPlan.rows.length-1; acDisplay(); };
   acChange();
 
+  const uf = SK_NUMBERS.unitFractions, ufRead = Symbolic.fractionTools(SK_NUMBERS);
+  const ufN = el("ufN"), ufPair = el("ufPair"), ufTarget = el("ufTarget");
+  for (const n of Object.keys(uf.samples)) ufN.add(new Option(n,n));
+  for (const h of Object.keys(uf.targets)) ufTarget.add(new Option(h,h));
+  function ufShow() {
+    const n = ufN.value, {es,ratios} = uf.samples[n];
+    const [c,a,b] = ratios[ufPair.selectedIndex];
+    const x = ufRead.side(c,a,b), y = ufRead.side(c,b,a);
+    el("ufEquation").textContent = "1/" + n + " = 1/" + x + " + 1/" + y;
+    el("ufRatio").textContent = "Pair " + (ufPair.selectedIndex+1) + " of " + ufRead.count(es)
+      + ". The reduced ratio is " + a + " ∶ " + b + ". With " + n + " = " + [c,a,b].join(" × ")
+      + ", Side " + [c,a,b].join(" ") + " gives " + x + " and Side " + [c,b,a].join(" ") + " gives " + y + ".";
+  }
+  function ufChange() {
+    ufPair.options.length = 0;
+    for (const [i,[,a,b]] of uf.samples[ufN.value].ratios.entries()) {
+      ufPair.add(new Option((i+1) + " · ratio " + a + " ∶ " + b,i));
+    }
+    if (ufN.value === "12") ufPair.value = "5";
+    ufShow();
+  }
+  function ufInverse() {
+    const h = +ufTarget.value, {n,es} = uf.targets[h];
+    const product = es.map((e,i) => [2,3,5,7,11][i] + (e === 1 ? "" : "^" + e)).join(" × ") || "1";
+    const factors = es.map(e => 2*e+1).join(" × ") || "1";
+    el("ufLeast").textContent = "Least n = " + product + (product === n ? "" : " = " + n);
+    el("ufReason").textContent = "2 × " + h + " − 1 = " + (2*h-1)
+      + (String(2*h-1) === factors ? "" : " = " + factors)
+      + ". SK check   ·   Count [" + es.join(", ") + "] gives " + ufRead.count(es) + ".";
+    el("ufSwap").textContent = h === 121 ? "Try 122 pairs" : "Try 121 pairs";
+  }
+  ufN.onchange = ufChange;
+  ufPair.onchange = ufShow;
+  ufTarget.onchange = ufInverse;
+  el("ufSwap").onclick = () => { ufTarget.value = +ufTarget.value === 121 ? "122" : "121"; ufInverse(); };
+  el("ufTerms").textContent = "Side = " + uf.side + "\n\nCount = " + uf.count;
+  ufN.value = "12";
+  ufTarget.value = "121";
+  ufChange();
+  ufInverse();
+
   const partTools = Symbolic.partitionTools(SK_NUMBERS);
   const partTotal = el("partTotal"), partStart = el("partStart");
   const partText = p => p.length ? p.join(" + ") : "∅";

@@ -651,6 +651,18 @@ const Symbolic = (() => {
     };
   }
 
+  function fractionTools(data) {
+    const {numeral} = numbers(data);
+    const {value} = partitionTools(data);
+    const {side,count} = data.unitFractions;
+    const op = parse(side), tally = parse(count);
+    const nil = parse(data.partitions.nil), cons = parse(data.partitions.cons);
+    return {
+      side:(c,a,b) => value(apply(op,numeral(c),numeral(a),numeral(b))),
+      count:es => value([tally,es.reduceRight((t,e) => apply(cons,numeral(e),t),nil)])
+    };
+  }
+
   function chainTools(data) {
     const {observe,read} = partitionTools(data);
     const {terms,examples} = data.chains;
@@ -1522,5 +1534,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

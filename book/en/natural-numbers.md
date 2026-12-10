@@ -3697,4 +3697,85 @@ Four terms give at most five shortest sums. So five terms really are necessary h
 
 [Step through the live slots](https://tertiozhang.github.io/algebra-in-sk/#numbers/addition-chains) · [Proof and block formula](../../research/addition_chains.md) · [Search and replay](../../research/addition_chains.py)
 
+## Can one more split give a smaller denominator?
+
+Cut a sheet of paper into 12 equal pieces and take one. Can you cut that piece in two so that each part is itself one of some number of equal pieces of the original sheet? A fraction like `1/12`, with 1 on top, is a **unit fraction**. The two parts may be equal. Swapping them counts as the same split.
+
+### Find the two denominators
+
+Use the brackets from Lesson 5 to remove the letters, leaving only S, K and application. On numbers B multiplies, N adds one and Plus adds two numbers. Give `Side` three inputs. Swap the last two inputs to get the other denominator.
+
+```text
+B     := S (K S) K
+N     := S B
+Plus  := B S (B B)
+Side  := [cab] B (B c a) (Plus a b)
+```
+
+Try writing 12 as 2 × 2 × 3. The expression `f²⁰(x)` means starting at x and doing f twenty times.
+
+```text
+Side 2 2 3 f x  →*  B (B 2 2) (Plus 2 3) f x  →*  f²⁰(x)
+Side 2 3 2 f x  →*  B (B 2 3) (Plus 3 2) f x  →*  f³⁰(x)
+
+1/20 + 1/30 = 3/60 + 2/60 = 5/60 = 1/12
+```
+
+Where did 20 come from? Multiplying 2 by 2 gives 4. Adding 2 and 3 gives 5. That makes four rounds of five actions. After the swap each round still has five actions, but now there are six rounds.
+
+### Get every split exactly once
+
+Call the inputs c, a and b. In the next display adjacent letters mean ordinary multiplication. The denominators are in the ratio a to b.
+
+```text
+n = c a b           x = c a (a+b)           y = c b (a+b)
+1/x + 1/y = (b+a) / (c a b (a+b)) = 1/n
+```
+
+Keep a ≤ b and reduce the ratio to lowest terms. This means a and b have no common factor greater than 1. For example, 20 to 30 reduces to 2 to 3. With n = 12 that leaves only one choice for c, namely 12 ÷ (2 × 3) = 2. **The numbers c and a can share a factor.** Requiring all three numbers to be pairwise coprime would lose this split.
+
+Conversely, write the denominators of any split as `x = g a` and `y = g b`, where g is their greatest common divisor. Clearing fractions gives `g a b = n(a+b)`. Both a and b are coprime to a+b, so a b divides n. That gives a whole number c and recovers the split.
+
+### Count without listing the splits
+
+There are two copies of 2 and one copy of 3 in 12. Keep track of left and right for now. Leave both copies of 2 in c, give one or both to a, or give one or both to b. Those are five choices. If both a and b received a 2, the ratio would still reduce. The factor 3 gives three choices, making 15 in all. Only a = b = 1 stays put under a swap. The other 14 choices form seven pairs, giving 7 + 1 = 8 splits.
+
+Give the operator just `[2,1]`, the number of copies of each distinct prime. `Fold` reads from the right. Let t count unequal splits. Restoring order and including the equal split gives 2t + 1 choices. A new prime with e copies multiplies that by 2e + 1. Pairing up again gives `t + e(2t + 1)` unequal splits. The final N includes the equal split.
+
+```text
+Step  := [et] Plus t (B e (N (Plus t t)))
+Count := [l] N (Fold Step 0 l)
+
+Count []    = 1
+Count [2,1] = N (Step 2 (Step 1 0))
+            = N (Step 2 1) = N (1 + 2 × 3) = 8
+```
+
+### Ask the question backwards
+
+What is the least denominator n with exactly h splits? Count the equal split once and restore both orders for the others. The result, 2h − 1, must be a product of factors of the form 2e + 1.
+
+```text
+12 = 2² × 3¹         2 × 8 − 1 = (2 × 2 + 1)(2 × 1 + 1) = 15
+
+h = 4       2h − 1 = 7          Count [3]   = 4       n = 2³ = 8
+h = 5       2h − 1 = 3 × 3      Count [1,1] = 5       n = 2 × 3 = 6
+```
+
+The prime 7 leaves only one choice. We could keep 9 whole, which would require 2⁴ = 16. Splitting 9 into 3 × 3 needs only 6. Asking for one more split has reduced the minimum from 8 to 6.
+
+Should we always split every factor into primes? Try these three inputs to the same `Count`.
+
+```text
+h = 121     241                 Count [120]       = 121     n = 2¹²⁰
+h = 122     3 × 3 × 3 × 3 × 3   Count [1,1,1,1,1] = 122     n = 2310
+h = 122     9 × 3 × 3 × 3       Count [4,1,1,1]   = 122     n = 1680
+```
+
+The prime 241 forces all 120 copies onto one prime, so we choose 2. With 243 we have a choice. Combining two threes raises the exponent of 2 from 1 to 4. That costs a factor of 8 and saves a factor of 11. This time it pays to combine. The full proof shows that 1680 is minimal and that 122 is the first pair count where combining beats splitting completely.
+
+The word **exactly** matters. If we wanted **at least** 121 splits, 1680 would already qualify.
+
+[Choose a split](https://tertiozhang.github.io/algebra-in-sk/#numbers/unit-fractions) · [Proof and search bounds](../../research/unit_fractions.md) · [Construction and checks](../../research/unit_fractions.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

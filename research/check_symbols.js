@@ -982,6 +982,29 @@ console.log("145 pairs of schedules and 6 triples in both forms");
   console.log(27,"addition programs in two or three slots");
 }
 
+{
+  const reader = Symbolic.fractionTools(SK_NUMBERS);
+  const {samples,targets} = SK_NUMBERS.unitFractions;
+  for (const [n,{es,ratios}] of Object.entries(samples)) {
+    const direct = [];
+    for (let x = +n+1; x <= 2*n; x++) {
+      if (n*x % (x-n) === 0) direct.push([x,n*x/(x-n)]);
+    }
+    assert.equal(reader.count(es),direct.length);
+    assert.deepEqual(Array.from(ratios,([c,a,b]) => {
+      assert.equal(c*a*b,+n);
+      return [reader.side(c,a,b),reader.side(c,b,a)];
+    }),direct);
+  }
+  for (const [h,{n,es}] of Object.entries(targets)) {
+    assert.equal(reader.count(es),+h);
+    assert.equal(es.reduce((v,e,i) => v*[2n,3n,5n,7n,11n][i]**BigInt(e),1n).toString(),n);
+  }
+  assert.equal(targets[121].n,(2n**120n).toString());
+  assert.equal(targets[122].n,"1680");
+  console.log(Object.keys(samples).length,"unit fractions and",Object.keys(targets).length,"exact counts");
+}
+
 const pt = Symbolic.partitionTools(SK_NUMBERS);
 let partitionsChecked = 0;
 function doublePartitions(m) {
