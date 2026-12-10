@@ -1,0 +1,115 @@
+"use strict";
+
+// The atlas exports fully parenthesized applications. Keep the tree intact.
+const Symbolic = (() => {
+  function parse(source) {
+    const tokens = source.replace(/\s/g, "");
+    let i = 0;
+    function read() {
+      const c = tokens[i++];
+      if (c === "K" || c === "S") return c;
+      if (c !== "(") throw Error("Expected a closed SK expression");
+      const node = [read(), read()];
+      if (tokens[i++] !== ")") throw Error("Unclosed SK application");
+      return node;
+    }
+    const term = read();
+    if (i !== tokens.length) throw Error("Trailing terms");
+    return term;
+  }
+
+  function write(t, argument = false) {
+    if (typeof t === "string") return t;
+    const text = write(t[0]) + " " + write(t[1], true);
+    return argument ? "(" + text + ")" : text;
+  }
+
+  function next(t) {
+    if (typeof t === "string") return null;
+    const [f, x] = t;
+    if (Array.isArray(f)) {
+      const [g, y] = f;
+      if (g === "K") return {rule: "K", term: y};
+      if (Array.isArray(g) && g[0] === "S")
+        return {rule: "S", term: [[g[1], x], [y, x]]};
+    }
+    const left = next(f);
+    if (left) return {rule: left.rule, term: [left.term, x]};
+    const right = next(x);
+    return right && {rule: right.rule, term: [f, right.term]};
+  }
+
+  function pair(u, v) {
+    const identity = [["S", "K"], "K"];
+    return [["S", [["S", identity], ["K", u]]], ["K", v]];
+  }
+
+  function trace(term, goal, steps) {
+    const path = [write(term)];
+    const rules = [];
+    for (let i = 0; i < steps; i++) {
+      const change = next(term);
+      if (!change) throw Error("Stopped before the recorded step count");
+      term = change.term;
+      rules.push(change.rule);
+      path.push(write(term));
+    }
+    if (next(term) || write(term) !== write(goal))
+      throw Error("The SK result does not match the named output");
+    return {path, rules};
+  }
+
+  function calculate(data, model, inputs) {
+    const row = data.models ? data.models[model] : data;
+    const elements = row.elements || data.elements;
+    const coords = data.coordinates?.map(parse);
+    const points = elements ? elements.map(parse) : coords.flatMap(u => coords.map(v => pair(u, v)));
+    const index = inputs.length === 2 ? inputs[0] * points.length + inputs[1] : inputs[0];
+    const output = data.action[index];
+    const operator = parse(row.term);
+    const term = inputs.reduce((f, i) => [f, points[i]], operator);
+    return {coords, points, operator, output, ...trace(term, points[output], row.steps[index])};
+  }
+
+  function numbers(data) {
+    const {I, B, N, A} = Object.fromEntries(Object.entries(data.terms).map(([k, t]) => [k, parse(t)]));
+    const numeral = k => k === 0 ? ["K", I] : k === 1 ? I : [N, numeral(k - 1)];
+    return {I, B, N, A, numeral};
+  }
+
+  function arithmetic(data, mode, m, n) {
+    const {B, N, A, numeral} = numbers(data);
+    const binary = mode === "add" || mode === "multiply";
+    const key = [mode, m, ...(binary ? [n] : [])].join("-");
+    const [answer, steps] = data.cases[key];
+    const term = binary ? [[mode === "add" ? A : B, numeral(m)], numeral(n)] :
+      mode === "read" ? numeral(m) : [N, numeral(m)];
+    let goal = "x";
+    for (let i = 0; i < answer; i++) goal = ["f", goal];
+    return {answer, ...trace([[term, "f"], "x"], goal, steps)};
+  }
+
+  function showSteps(box, run) {
+    const {path, rules} = run;
+    box.innerHTML = '<summary>Expand into S and K · ' + rules.length +
+      (rules.length === 1 ? ' step' : ' steps') + '</summary>' +
+      '<div class="stepping"><button>Previous</button><output></output><button>Next</button></div>' +
+      '<div class="skline"></div><div class="rule"></div><div class="skline"></div>';
+    const [back, forward] = box.querySelectorAll("button");
+    const [from, to] = box.querySelectorAll(".skline");
+    let i = 0;
+    function draw() {
+      back.disabled = i === 0;
+      forward.disabled = i === rules.length - 1;
+      box.querySelector("output").textContent = "Step " + (i + 1) + " of " + rules.length;
+      from.textContent = path[i];
+      box.querySelector(".rule").textContent = rules[i] === "S" ?
+        "↓   S a b c → a c (b c)" : "↓   K a b → a";
+      to.textContent = path[i + 1];
+    }
+    back.onclick = () => { i--; draw(); };
+    forward.onclick = () => { i++; draw(); };
+    draw();
+  }
+  return {numbers, arithmetic, calculate, write, showSteps};
+})();

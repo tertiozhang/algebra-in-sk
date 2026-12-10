@@ -10,6 +10,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 ## Start from scratch
 
+**[Start with natural numbers](book/en/natural-numbers.md)** · [Try the calculator](https://tertiozhang.github.io/algebra-in-sk/#numbers). Read the SK definitions of `0`, `1` and `2`, then step through successor, addition and multiplication.
+
 **[Mathematics from S and K · Book One](book/en/README.md)** · [中文版](book/zh/README.md)
 
 [Start with Lesson 1](book/en/01-reading.md). Read a short expression, substitute your own inputs and expand the names to check each step. Meet ordered pairs, associativity, groups and infinite sequences. In [Lesson 8](book/en/08-counting.md), the same operator that composes actions also multiplies numbers. Eight lessons include 24 exercises with worked answers.

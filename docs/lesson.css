@@ -1,0 +1,56 @@
+#numberPage h2{font-size:1.1rem;letter-spacing:-.018em;margin:22px 0 10px}
+.guide,.sameNumber p,#countMeaning{color:var(--sub);margin:8px 0 18px;line-height:1.55}
+.guide i,.sameNumber i{font:italic 1.18em var(--math);color:var(--ink)}
+.guide.small{font-size:.91rem;margin-bottom:0}
+.counts,.keys{display:grid;gap:10px}
+.counts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.counts div{border-radius:13px;background:#f3f3ff;padding:14px 18px}
+.counts b,.counts span,.keys b,#operatorSum{font:1.25rem/1.55 var(--math)}
+.counts b,.keys b{color:#4737ba}
+.counts span{display:block;font-size:1.16rem}
+.keys{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 20px}
+.keys div{font-size:.92rem;color:var(--sub);display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px}
+.keys b{min-width:132px;font-size:1.13rem}
+#numberPage summary,#operatorMath summary{color:var(--accent);font-size:.93rem;font-weight:550;display:flex;justify-content:space-between;gap:12px}
+#numberPage summary:after,#operatorMath summary:after{flex:none}
+.counter{border:1px solid var(--line);border-radius:17px;overflow:hidden}
+#numberModes{display:flex;gap:6px;padding:10px 12px;justify-content:space-evenly}
+#numberModes button{color:var(--sub);border-radius:9px;flex:1;padding:6px 4px;font-size:.94rem;font-weight:550}
+#numberModes button[aria-pressed=true],#numberModes button:hover{background:var(--tint);color:var(--accent)}
+.counter .stage{text-align:center;padding:20px}
+.calculation{display:flex;align-items:center;gap:16px;justify-content:center;font:2rem/1.3 var(--math)}
+.calculation :empty:not(select){display:none}
+.calculation select{cursor:pointer;font:inherit;background:#fff;color:#33278f;padding:2px 8px 2px 13px;border:0;border-radius:9px;min-width:62px}
+.calculation output{white-space:pre;color:#adf3db}
+#numberRule,#working{overflow-wrap:anywhere;font:1.25rem/1.45 var(--math)}
+#working span{display:inline-block;max-width:100%}
+#numberRule{color:#bebff9;margin:14px 0 4px;white-space:pre-wrap;font-size:1.12rem}
+#countMeaning{margin:13px 19px;font-size:.96rem}
+.counter details{margin:0 19px;border-bottom:0;border-top:1px solid var(--line)}
+#operatorMath{margin:18px 0}
+#operatorSum{color:#362c9f;overflow-wrap:anywhere}
+.skline,.rule,.stepping{font:.91rem/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.skline{padding:12px 16px;background:#f5f6fb;border-radius:10px;color:#303c66;margin-bottom:14px}
+.rule{color:#4430ad;margin:-4px 0 10px 14px}
+.stepping{display:flex;gap:6px;align-items:center;justify-content:space-between;margin:0 0 12px;color:var(--sub);font-size:.81rem}
+.stepping button{font:500 .88rem/1.3 Arial,sans-serif;padding:7px 11px;color:var(--accent);background:var(--tint);border-radius:7px}
+.stepping button:disabled{cursor:default;color:#767d93;background:#f4f5f9}
+@media(max-width:670px){
+  .counts{grid-template-columns:1fr;gap:5px}
+  .counts div{padding:6px 12px;display:grid;grid-template-columns:42% 58%;align-items:center}
+  .counts b,.counts span,.keys b{font-size:1.08rem}
+  .keys{grid-template-columns:1fr;gap:4px}
+  .keys b{min-width:118px}
+  .keys div{font-size:.88rem}
+  #numberPage h2{margin:16px 0 8px}
+  #numberModes{padding:8px 6px;gap:3px}
+  #numberModes button{font-size:.86rem;flex:auto}
+  .calculation{font-size:1.7rem;gap:10px}
+  .calculation select{min-width:50px}
+  .counter .stage{padding:16px 12px}
+  #working{font-size:1.14rem}
+  #numberRule{font-size:1.02rem}
+  .counter details{margin:0 12px}
+  #countMeaning{margin:12px}
+  .stepping button{padding:7px 8px}
+}

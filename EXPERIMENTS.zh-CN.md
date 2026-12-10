@@ -2,6 +2,8 @@
 
 [回到项目首页](README.md) · [按时间阅读研究日志](研究日志.md)
 
+[从自然数开始](book/zh/natural-numbers.md)给出符号定义与通式推导。[生成程序](research/natural_numbers.py)用两个规约器逐步核对后继、加法、乘法及 84 个具体读数，由 `research/atlas.py` 一同导出。另可运行 `node research/check_symbols.js`，用[网页规约器](docs/symbols.js)重放自然数例题和其他算子的全部输入与表示变体。
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。
@@ -247,6 +249,7 @@ python3 -B research/rewrite_scope.py
 python3 -B research/selector_quotient.py
 python3 -B research/partial_reader.py
 python3 -B research/internal_observation.py
+python3 -B research/natural_numbers.py
 python3 -B research/atlas.py
 python3 -B research/semigroups.py
 python3 -B research/check_synthesis.py

@@ -2,6 +2,8 @@
 
 # Lesson 8 · What can a number do?
 
+[New to SK? Start with natural numbers](natural-numbers.md) for the definitions and a calculator. The two lessons give different SK terms for addition with the same counting behavior.
+
 Let `f` stand for a move and `x` for a starting point. On the right of each arrow, start at x and work outwards. Draw a mark for each f you pass. The first three lines show how we will write zero, one and two. The next four give these numbers to other operators, and even to themselves.
 
 ```text

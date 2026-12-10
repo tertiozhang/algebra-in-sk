@@ -51,17 +51,27 @@ const binary = () => data.arity === 2;
 const index = (a, b) => binary() ? a * points.length + b : a;
 const act = (a, b) => data.action[index(a, b)];
 const join = (a, b) => a - a % data.n + b % data.n;
-const directory = catalog.map(([group, rows]) =>
+const directory = '<div class="group">Start here</div><a class="operator" href="#numbers"><i>ℕ</i>Natural numbers</a>' +
+  catalog.map(([group, rows]) =>
   '<div class="group">' + group + '</div>' + rows.map(([key, symbol, title]) =>
     '<a class="operator" href="#' + key + '"><i>' + symbol + '</i>' + title + '</a>').join("")).join("");
-$("rail").innerHTML = '<div class="railHead">Operators <span>' + ops.size + '</span></div>' + directory;
+$("rail").innerHTML = '<div class="railHead">Topics <span>' + (ops.size + 1) + '</span></div>' + directory;
 $("mobileRail").innerHTML = directory;
-$("browse").querySelector("span").textContent = ops.size;
+$("browse").querySelector("span").textContent = ops.size + 1;
 $("browse").onclick = () => $("drawer").showModal();
 $("close").onclick = () => $("drawer").close();
 $("drawer").onclick = e => { if (e.target === $("drawer") || e.target.closest("a")) $("drawer").close(); };
 function select() {
   const [key, view] = location.hash.slice(1).split("/");
+  const intro = !key || key === "numbers";
+  $("numberPage").hidden = !intro;
+  $("operatorPage").hidden = intro;
+  if (intro) {
+    document.title = "Natural numbers · Algebra in SK";
+    document.querySelectorAll(".operator").forEach(a => a.setAttribute("aria-current", a.hash === "#numbers"));
+    window.scrollTo(0, 0);
+    return;
+  }
   const comparing = (data?.models && !data.elements && SK_DATA[key]?.models && !SK_DATA[key].elements) ||
     (data?.elements && SK_DATA[key]?.elements);
   op = ops.get(key) || ops.get("splice");
@@ -113,9 +123,25 @@ function readout(m, k) {
     '<tr><th>Program F</th><th>F x y</th><th>D F</th><th>F e (F a)</th></tr>' +
     row("H", m) + row("J", m.other) + '</tbody></table>';
 }
+function showMath() {
+  const run = Symbolic.calculate(data, model, inputs);
+  const name = i => run.coords ? pair(i) : "eaz"[i];
+  const symbol = ({left:"L", right:"R", splice:"J", zero:"H", reader:"H", partial:"L"})[op[0]] ||
+    (binary() ? "F" : op[1]);
+  const defs = (run.coords || run.points).map((t, i) =>
+    (run.coords ? i : name(i)) + " := " + Symbolic.write(t));
+  if (run.coords) defs.push("(u, v) := S (S (S K K) (K u)) (K v)");
+  defs.push(symbol + " := " + Symbolic.write(run.operator));
+  $("operatorDefs").textContent = defs.join("\n");
+  const args = inputs.map(name);
+  const infix = binary() && !["left", "right"].includes(op[0]) ? args.join(" ⋆ ") + " := " : "";
+  $("operatorSum").textContent = infix + symbol + " " + args.join(" ") + " →* " + name(run.output);
+  Symbolic.showSteps($("operatorSteps"), run);
+}
 function render() {
   const [a, b] = inputs;
   const out = act(a, b);
+  showMath();
   $("diagram").className = binary() ? "" : "unary";
   $("diagram").innerHTML = (binary() ?
     node(a, 'Left <i>x</i>') + '<span class="sign">' + (data.models || data.elements || op[0] === "splice" ? "⋆" : ",") + '</span>' + node(b, 'Right <i>y</i>') + arrow :

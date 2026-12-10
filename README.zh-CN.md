@@ -8,6 +8,8 @@
 
 ## 从零开始读
 
+**[从自然数开始](book/zh/natural-numbers.md)** · [打开交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers)　从 `0`、`1`、`2` 的 SK 定义出发，试算后继、加法和乘法，逐步展开每一次规约。
+
 **[《从 S 和 K 开始的数学》第一册](book/zh/README.md)** · [English edition](book/en/README.md)
 
 从[第一课](book/zh/01-reading.md)开始，先读短式，再代入和展开，用两条基本规则核对它为什么成立。借此认识有序对、结合律、群和无限序列。到[第八课](book/zh/08-counting.md)，同一个复合算子还能做乘法。八课共 24 道练习，附解答。

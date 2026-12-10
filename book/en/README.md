@@ -4,6 +4,8 @@
 
 **Book One · From choosing to counting**
 
+**[Start with natural numbers](natural-numbers.md)** · [Try the calculator](https://tertiozhang.github.io/algebra-in-sk/#numbers). Read the SK definitions of `0`, `1` and `2`, then step through successor, addition and multiplication.
+
 There is a moon card and a sun card on the table. I give you one instruction. When you see K, keep the card on the left. You can already do the first problem in this book.
 
 We start there. You need no algebra, programming experience or software. A pencil, paper and two cards you can turn over will do.

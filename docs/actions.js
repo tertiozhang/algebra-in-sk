@@ -5,6 +5,10 @@ const SK_DATA = {
     "arity": 2,
     "term": "K",
     "leaves": 1,
+    "coordinates": [
+      "(S K)",
+      "K"
+    ],
     "action": [
       0,
       0,
@@ -65,6 +69,10 @@ const SK_DATA = {
     "arity": 2,
     "term": "(S K)",
     "leaves": 2,
+    "coordinates": [
+      "(S K)",
+      "K"
+    ],
     "action": [
       0,
       1,
@@ -2241,6 +2249,10 @@ const SK_DATA = {
     "arity": 2,
     "term": "((S ((S (K S)) ((S (K K)) ((S (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)))) ((S ((S K) K)) (K K)))))) (K ((S ((S K) K)) (K (S K)))))",
     "leaves": 42,
+    "coordinates": [
+      "(S K)",
+      "K"
+    ],
     "action": [
       0,
       1,
@@ -3112,6 +3124,10 @@ const SK_DATA = {
     "arity": 1,
     "term": "((S ((S (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)))) ((S ((S K) K)) (K (S K))))) ((S ((S K) K)) (K K)))",
     "leaves": 35,
+    "coordinates": [
+      "(S K)",
+      "K"
+    ],
     "action": [
       0,
       2,
@@ -3806,6 +3822,10 @@ const SK_DATA = {
     "arity": 1,
     "term": "((S ((S (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)))) ((S ((S K) K)) (K (S K))))) ((S (K ((S ((S ((S K) K)) (K (S K)))) (K K)))) ((S ((S K) K)) (K K))))",
     "leaves": 47,
+    "coordinates": [
+      "(S K)",
+      "K"
+    ],
     "action": [
       1,
       3,
@@ -3838,6 +3858,10 @@ const SK_DATA = {
     "arity": 1,
     "term": "((S (K (((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)) (S K)))) ((S ((S K) K)) (K (S K))))",
     "leaves": 30,
+    "coordinates": [
+      "(S K)",
+      "K"
+    ],
     "action": [
       0,
       1,
@@ -3862,6 +3886,11 @@ const SK_DATA = {
     "arity": 1,
     "term": "((S ((S (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)))) ((S ((S ((S ((S ((S K) K)) (K K))) (K (K K)))) (K (K K)))) (K (K (K ((S K) K))))))) ((S ((S K) K)) (K (S K))))",
     "leaves": 50,
+    "coordinates": [
+      "((S (K K)) K)",
+      "(K K)",
+      "(K (K ((S K) K)))"
+    ],
     "action": [
       3,
       4,
@@ -3901,6 +3930,10 @@ const SK_DATA = {
     "arity": 1,
     "term": "((S ((S ((S (K S)) ((S (K K)) ((S (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)))) ((S ((S K) K)) (K K)))))) (K ((S ((S K) K)) (K (S K)))))) ((S ((S (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)))) ((S ((S K) K)) (K (S K))))) ((S ((S K) K)) (K K))))",
     "leaves": 78,
+    "coordinates": [
+      "(S K)",
+      "K"
+    ],
     "action": [
       0,
       0,
@@ -3925,6 +3958,10 @@ const SK_DATA = {
     "arity": 1,
     "term": "((S ((S (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)))) ((S ((S K) K)) (K K)))) ((S ((S ((S ((S K) K)) (K K))) ((S (K ((S ((S ((S K) K)) (K (S K)))) (K K)))) ((S ((S K) K)) (K (S K)))))) ((S ((S K) K)) (K (S K)))))",
     "leaves": 62,
+    "coordinates": [
+      "(S K)",
+      "K"
+    ],
     "action": [
       0,
       1,
@@ -3949,6 +3986,10 @@ const SK_DATA = {
     "arity": 1,
     "term": "((S ((S (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)))) ((S ((S K) K)) (K K)))) ((S ((S ((S ((S K) K)) (K K))) (K (S K)))) ((S ((S K) K)) (K (S K)))))",
     "leaves": 46,
+    "coordinates": [
+      "(S K)",
+      "K"
+    ],
     "action": [
       0,
       1,
@@ -3973,6 +4014,10 @@ const SK_DATA = {
     "arity": 1,
     "term": "((S ((S (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)))) ((S ((S ((S ((S K) K)) (K K))) ((S ((S K) K)) (K (S K))))) (K (S K))))) ((S ((S ((S ((S K) K)) (K K))) ((S (K ((S ((S ((S K) K)) (K (S K)))) (K K)))) ((S ((S K) K)) (K (S K)))))) ((S ((S K) K)) (K (S K)))))",
     "leaves": 74,
+    "coordinates": [
+      "(S K)",
+      "K"
+    ],
     "action": [
       0,
       1,
@@ -11478,5 +11523,357 @@ const SK_DATA = {
       2,
       2
     ]
+  }
+};
+const SK_NUMBERS = {
+  "limit": 5,
+  "laws": [
+    5,
+    13,
+    4
+  ],
+  "cases": {
+    "read-0": [
+      0,
+      3
+    ],
+    "next-0": [
+      1,
+      8
+    ],
+    "add-0-0": [
+      0,
+      19
+    ],
+    "multiply-0-0": [
+      0,
+      7
+    ],
+    "add-0-1": [
+      1,
+      18
+    ],
+    "multiply-0-1": [
+      0,
+      7
+    ],
+    "add-0-2": [
+      2,
+      23
+    ],
+    "multiply-0-2": [
+      0,
+      7
+    ],
+    "add-0-3": [
+      3,
+      28
+    ],
+    "multiply-0-3": [
+      0,
+      7
+    ],
+    "add-0-4": [
+      4,
+      33
+    ],
+    "multiply-0-4": [
+      0,
+      7
+    ],
+    "add-0-5": [
+      5,
+      38
+    ],
+    "multiply-0-5": [
+      0,
+      7
+    ],
+    "read-1": [
+      1,
+      2
+    ],
+    "next-1": [
+      2,
+      7
+    ],
+    "add-1-0": [
+      1,
+      18
+    ],
+    "multiply-1-0": [
+      0,
+      9
+    ],
+    "add-1-1": [
+      2,
+      17
+    ],
+    "multiply-1-1": [
+      1,
+      8
+    ],
+    "add-1-2": [
+      3,
+      22
+    ],
+    "multiply-1-2": [
+      2,
+      13
+    ],
+    "add-1-3": [
+      4,
+      27
+    ],
+    "multiply-1-3": [
+      3,
+      18
+    ],
+    "add-1-4": [
+      5,
+      32
+    ],
+    "multiply-1-4": [
+      4,
+      23
+    ],
+    "add-1-5": [
+      6,
+      37
+    ],
+    "multiply-1-5": [
+      5,
+      28
+    ],
+    "read-2": [
+      2,
+      7
+    ],
+    "next-2": [
+      3,
+      12
+    ],
+    "add-2-0": [
+      2,
+      23
+    ],
+    "multiply-2-0": [
+      0,
+      17
+    ],
+    "add-2-1": [
+      3,
+      22
+    ],
+    "multiply-2-1": [
+      2,
+      15
+    ],
+    "add-2-2": [
+      4,
+      27
+    ],
+    "multiply-2-2": [
+      4,
+      25
+    ],
+    "add-2-3": [
+      5,
+      32
+    ],
+    "multiply-2-3": [
+      6,
+      35
+    ],
+    "add-2-4": [
+      6,
+      37
+    ],
+    "multiply-2-4": [
+      8,
+      45
+    ],
+    "add-2-5": [
+      7,
+      42
+    ],
+    "multiply-2-5": [
+      10,
+      55
+    ],
+    "read-3": [
+      3,
+      12
+    ],
+    "next-3": [
+      4,
+      17
+    ],
+    "add-3-0": [
+      3,
+      28
+    ],
+    "multiply-3-0": [
+      0,
+      25
+    ],
+    "add-3-1": [
+      4,
+      27
+    ],
+    "multiply-3-1": [
+      3,
+      22
+    ],
+    "add-3-2": [
+      5,
+      32
+    ],
+    "multiply-3-2": [
+      6,
+      37
+    ],
+    "add-3-3": [
+      6,
+      37
+    ],
+    "multiply-3-3": [
+      9,
+      52
+    ],
+    "add-3-4": [
+      7,
+      42
+    ],
+    "multiply-3-4": [
+      12,
+      67
+    ],
+    "add-3-5": [
+      8,
+      47
+    ],
+    "multiply-3-5": [
+      15,
+      82
+    ],
+    "read-4": [
+      4,
+      17
+    ],
+    "next-4": [
+      5,
+      22
+    ],
+    "add-4-0": [
+      4,
+      33
+    ],
+    "multiply-4-0": [
+      0,
+      33
+    ],
+    "add-4-1": [
+      5,
+      32
+    ],
+    "multiply-4-1": [
+      4,
+      29
+    ],
+    "add-4-2": [
+      6,
+      37
+    ],
+    "multiply-4-2": [
+      8,
+      49
+    ],
+    "add-4-3": [
+      7,
+      42
+    ],
+    "multiply-4-3": [
+      12,
+      69
+    ],
+    "add-4-4": [
+      8,
+      47
+    ],
+    "multiply-4-4": [
+      16,
+      89
+    ],
+    "add-4-5": [
+      9,
+      52
+    ],
+    "multiply-4-5": [
+      20,
+      109
+    ],
+    "read-5": [
+      5,
+      22
+    ],
+    "next-5": [
+      6,
+      27
+    ],
+    "add-5-0": [
+      5,
+      38
+    ],
+    "multiply-5-0": [
+      0,
+      41
+    ],
+    "add-5-1": [
+      6,
+      37
+    ],
+    "multiply-5-1": [
+      5,
+      36
+    ],
+    "add-5-2": [
+      7,
+      42
+    ],
+    "multiply-5-2": [
+      10,
+      61
+    ],
+    "add-5-3": [
+      8,
+      47
+    ],
+    "multiply-5-3": [
+      15,
+      86
+    ],
+    "add-5-4": [
+      9,
+      52
+    ],
+    "multiply-5-4": [
+      20,
+      111
+    ],
+    "add-5-5": [
+      10,
+      57
+    ],
+    "multiply-5-5": [
+      25,
+      136
+    ]
+  },
+  "terms": {
+    "I": "((S K) K)",
+    "B": "((S (K S)) K)",
+    "N": "(S ((S (K S)) K))",
+    "A": "((((S (K S)) K) S) (((S (K S)) K) ((S (K S)) K)))"
   }
 };
