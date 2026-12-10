@@ -1,6 +1,6 @@
 # Algebra in SK · 用 SK 演算子复现和探索数学
 
-[English](README.md) · [研究日志](研究日志.md) · [实验方法与原始数据](EXPERIMENTS.zh-CN.md)
+[English](README.md) · [研究日志](研究日志.md) · [每日回顾](reviews/README.md) · [实验方法与原始数据](EXPERIMENTS.zh-CN.md)
 
 ## 长期研究纲领
 

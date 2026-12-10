@@ -1,6 +1,6 @@
 # 实验方法与复现记录
 
-[回到项目首页](README.md) · [按时间阅读研究日志](研究日志.md)
+[回到项目首页](README.md) · [按时间阅读研究日志](研究日志.md) · [按问题阅读每日回顾](reviews/README.md)
 
 [从自然数开始](book/zh/natural-numbers.md)给出符号定义与通式推导。[生成程序](research/natural_numbers.py)用两个规约器逐步核对后继、加法、乘法及 84 个具体读数，由 `research/atlas.py` 一同导出。另可运行 `node research/check_symbols.js`，用[网页规约器](docs/symbols.js)重放自然数例题和其他算子的全部输入与表示变体。
 
