@@ -150,14 +150,18 @@ const Symbolic = (() => {
       row.steps, order === "inner")};
   }
 
+  const apply = (t, ...args) => args.reduce((f, a) => [f, a], t);
+
+  function remainderTerm(data, a, b) {
+    const {I, numeral} = numbers(data);
+    const p = apply(b, "K", I, "K");
+    const t = apply(a, apply("S", I, ["K", p]), p);
+    return apply(b, parse(data.remainder.c), ["K", t], numeral(0));
+  }
+
   function remainder(data, n, m) {
     const {I, numeral} = numbers(data), row = data.remainder;
-    const apply = (t, ...args) => args.reduce((f, a) => [f, a], t);
-    function expand(a, b) {
-      const p = apply(b, "K", I, "K");
-      const t = apply(a, apply("S", I, ["K", p]), p);
-      return apply(b, parse(row.c), ["K", t], numeral(0));
-    }
+    const expand = (a, b) => remainderTerm(data, a, b);
     const closed = parse(row.term);
     trace(apply(closed, "n", "m"), expand("n", "m"), 48);
     // Display the cycle by reducing the actual state applied to its starting term.
@@ -191,9 +195,22 @@ const Symbolic = (() => {
       ...trace(apply(t, "f", "x"), goal, row.rows[m-1][n])};
   }
 
+  // Retain immutable terms. Only format the two lines the reader is viewing.
+  function record(t, steps) {
+    const history = [t], rules = [];
+    for (let i = 0; i < steps; i++) {
+      const change = next(t);
+      if (!change) throw Error("Stopped before the recorded step count");
+      t = change.term;
+      history.push(t);
+      rules.push(change.rule);
+    }
+    if (next(t)) throw Error("The result still reduces");
+    return {result:t, rules, line:i => write(history[i])};
+  }
+
   function division(data, n, m, mode) {
     const {I, T, N, numeral} = numbers(data), row = data.division;
-    const apply = (t, ...args) => args.reduce((f, a) => [f, a], t);
     const send = a => apply("S", I, ["K", a]);
     function expand(a, b) {
       const start = apply(b, "K", send(numeral(0)), "K");
@@ -204,17 +221,9 @@ const Symbolic = (() => {
     const closed = parse(row.term);
     trace(apply(closed, "n", "m"), expand("n", "m"), 54);
     const reader = ["h", "K", ["S", "K"]][mode];
-    let t = [expand(numeral(n), numeral(m)), reader];
-    // Retain immutable terms. Only format the two lines the reader is viewing.
-    const history = [t], rules = [];
-    for (let i = 0; i < row.rows[m-1][n][mode]; i++) {
-      const change = next(t);
-      if (!change) throw Error("Division ended early");
-      t = change.term;
-      history.push(t);
-      rules.push(change.rule);
-    }
-    if (next(t) || (!mode && t[0][0] !== "h")) throw Error("Unexpected division result");
+    const run = record([expand(numeral(n), numeral(m)), reader], row.rows[m-1][n][mode]);
+    const t = run.result;
+    if (!mode && t[0][0] !== "h") throw Error("Unexpected division result");
     function read(a) {
       let i = 0;
       while (Array.isArray(a) && write(a[0]) === write(N)) {
@@ -225,7 +234,25 @@ const Symbolic = (() => {
       return i;
     }
     const values = mode ? [read(t)] : [read(t[0][1]), read(t[1])];
-    return {values, rules, line:i => write(history[i]), closed:write(closed)};
+    return {values, ...run, closed:write(closed)};
+  }
+
+  function divides(data, n, m, mode) {
+    const {I, T, numeral} = numbers(data), row = data.divisibility;
+    function direct(x, y) {
+      const p = apply(y, parse(row.cell), "K", T, I);
+      const step = apply("S", apply("S", I, ["K", p]), ["K", I]);
+      return apply(x, step, "K", "a", ["K", "b"]);
+    }
+    const closed = parse(row.term);
+    trace(apply(closed, "n", "m", "a", "b"), direct("n", "m"), 56);
+    const costs = row.rows[m ?? row.limit+1][n];
+    if (costs[mode] == null) throw Error("Remainder needs a positive finite divisor");
+    const x = numeral(n), y = m === null ? parse(row.more) : numeral(m);
+    const term = mode ? apply(remainderTerm(data, x, y), ["K", "b"], "a") : direct(x, y);
+    const run = record(term, costs[mode]);
+    if (!["a", "b"].includes(run.result)) throw Error("Expected one of two branches");
+    return {...run, costs, closed:write(closed)};
   }
 
   function logic(data, bits, m, n) {
@@ -261,5 +288,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, logic, calculate, write, showSteps};
 })();

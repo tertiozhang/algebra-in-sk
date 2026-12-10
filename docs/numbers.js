@@ -270,6 +270,54 @@
   }
   divide();
 
+  const testN = el("testN"), testM = el("testM");
+  const methods = el("testModes").querySelectorAll("button");
+  for (let i = 0; i <= SK_NUMBERS.divisibility.limit; i++) {
+    testN.add(new Option(i, i));
+    testM.add(new Option(i, i));
+  }
+  testM.add(new Option("U · endless", "U"));
+  testN.value = 8;
+  testM.value = 12;
+  let method = 0;
+  testN.onchange = testM.onchange = divisibility;
+  methods.forEach((b, i) => { b.onclick = () => { method = i; divisibility(); }; });
+  el("tryEndless").onclick = () => {
+    testM.value = "U";
+    el("endlessInfo").open = false;
+    divisibility();
+  };
+  function divisibility() {
+    const n = +testN.value, m = testM.value === "U" ? null : +testM.value;
+    if (!m) method = 0;
+    const run = Symbolic.divides(SK_NUMBERS, n, m, method);
+    const [direct, via] = run.costs;
+    const yes = run.result === "a";
+    el("testResult").textContent = m === null ? "The test returns " + run.result + " for U" :
+      "Does " + m + " divide " + n + "? " + (yes ? "Yes" : "No");
+    el("testReason").textContent = m === null ?
+      (n ? "The test sees " + (n+1) + " successor layers and discards the rest. The branch b is the same one chosen for every finite m greater than " + n + "." :
+      "Zero selects a without inspecting U. No layer needs to be opened.") :
+      m === 0 ? "Zero times any natural number is zero. This tests multiplication. No division by zero is performed." :
+      yes ? n + " = " + m + " × " + (n / m) + ". Nothing remains." :
+      m > n ? "Even one full group would need more than " + n + " objects." :
+      (n % m) + (n % m === 1 ? " object remains." : " objects remain.");
+    methods.forEach((button, i) => {
+      button.disabled = run.costs[i] == null;
+      button.setAttribute("aria-pressed", method === i);
+      button.querySelector("span").textContent = button.disabled ? "Unavailable" : run.costs[i] + " steps";
+    });
+    el("testCost").textContent = via == null ? "The remainder method needs a positive finite divisor." :
+      via === direct ? "Both methods take the same number of steps." :
+      (direct < via ? "The direct test saves " : "The remainder method saves ") +
+      Math.abs(direct-via) + (Math.abs(direct-via) === 1 ? " step." : " steps.");
+    el("testFormula").textContent = (method ? "Rem " + n + " " + m + " (K b) a" :
+      "Test " + n + " " + (m ?? "U") + " a b") + " →* " + run.result;
+    el("testTerm").textContent = run.closed;
+    Symbolic.showSteps(el("testSteps"), run);
+  }
+  divisibility();
+
   const labels = {
     "1110":"NAND", "0001":"AND", "0111":"OR", "0110":"Exclusive OR",
     "1001":"Equivalence", "1000":"NOR", "1101":"m implies n", "1011":"n implies m",

@@ -22,6 +22,8 @@
 
 [装满了几袋？](book/zh/natural-numbers.md#装满了几袋) 给循环加上圈数，就能[一次取出商和余数](https://tertiozhang.github.io/algebra-in-sk/#numbers/division)。同一个算式也能只交出其中一个数。
 
+[能不能正好分完？](book/zh/natural-numbers.md#能不能正好分完) 只问整除性，可以省去余数表。把一个[永远能再加一的式子](https://tertiozhang.github.io/algebra-in-sk/#numbers/endless)交给它，八颗豆子只需看前九层。
+
 **[《从 S 和 K 开始的数学》第一册](book/zh/README.md)** · [English edition](book/en/README.md)
 
 从[第一课](book/zh/01-reading.md)开始，先读短式，再代入和展开，用两条基本规则核对它为什么成立。借此认识有序对、结合律、群和无限序列。到[第八课](book/zh/08-counting.md)，同一个复合算子还能做乘法。八课共 24 道练习，附解答。
@@ -171,7 +173,7 @@ python3 -B verify.py
 
 第一条命令会找到 K 和 S K，并打印规约过程。第二条同时寻找一种打包方式和两个解包算子。[求解器](research/synthesize.py)默认搜索至多三个叶子的函数体，每侧至多规约 64 步。找到公共规约结果可以作为证明，预算耗尽时结论仍然是未知。
 
-`verify.py` 依次运行 63 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 依次运行 64 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

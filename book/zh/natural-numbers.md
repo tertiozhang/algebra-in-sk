@@ -434,4 +434,67 @@ Load := S (S (K S) (S B (K N))) (K Slot)
 
 </details>
 
+## 能不能正好分完？
+
+八颗豆子，每袋三颗。如果只问有没有剩下，连剩几颗都可以省去。用 `a` 表示“正好分完”，`b` 表示“有剩余”。`n` 是豆子数，`m` 是每袋的容量。先让容量至少为一。
+
+```text
+I := S K K              T := S (K (S I)) K
+Send p := S I (K p)     Cell := S (K K) T
+p := m Cell K T I       Step p := S (Send p) (K I)
+Test n m a b := n (Step p) K a (K b)
+```
+
+看懂这个式子，只要认得两种形状。`K` 表示正好回到起点。`Cell u` 表示还差一步才能到 `u`。`Step` 每次走一步。
+
+```text
+K a (K b)      → a
+Cell u a (K b) →* T u (K b) →* K b u → b
+
+Step p s       →* s p I
+Step p K       →* p
+Step p (Cell u) →* I u →* u
+```
+
+所以 `Cell` 外面只要还剩一层，就会把里面的东西丢掉，选 `b`。试试 `m = 3`。`3 Cell K` 包上三层，后面的 `T I` 拆掉一层，得到 `p = Cell (Cell K)`。左列是已经放下的豆子数。
+
+```text
+0   K
+1   Cell (Cell K)
+2   Cell K
+3   K
+
+Test 6 3 a b →* K a (K b)      → a
+Test 8 3 a b →* Cell K a (K b) →* b
+```
+
+[换几个数试试](https://tertiozhang.github.io/algebra-in-sk/#numbers/divides)。当容量为零时，换个问法更清楚。有没有某个自然数，乘以 `m` 正好得到 `n`？零乘任何自然数都得零，所以 `Test 0 0 a b` 选 `a`，`Test 8 0 a b` 选 `b`。这里没有做除以零的运算。
+
+## 读不完也能算出答案
+
+手里只有八颗豆子。如果数到袋子能放九颗，还有必要知道它到底能放几颗吗？
+
+`N` 表示“再加一”。`Dup` 把收到的式子交给它自己，`Grow` 在外面再包一层 `N`。把 `Grow` 交给它自己，会发生什么？
+
+```text
+N := S (S (K S) K)
+Dup := S I I
+Grow := S (K N) Dup
+U := Grow Grow
+
+U →* N (Dup Grow) →* N (Grow Grow) = N U
+```
+
+每次展开，都多了一层 `N`，里面又出现了原来的 `U`。只用 28 个 S 和 K 就能把 `U` 写完，却永远找不到最后一层。把它交给刚才的算子。
+
+```text
+Test 8 8 a b →* a
+Test 8 9 a b →* b
+Test 8 U a b →* b
+```
+
+八层还不够，八和九的结果恰好不同。一旦看到第九层，第一颗豆子放下后还剩八层 `Cell`。再放七颗，仍然剩一层。它选 `b`，把里面还没读的部分整个丢掉。这里 `U` 已经超出了自然数的范围。我们看到的是同一个算子遇到这种新输入时会做什么。
+
+[逐步看这 318 步](https://tertiozhang.github.io/algebra-in-sk/#numbers/endless) · [为什么换成任何尾巴都可以？](../../研究日志.md#L2599)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。

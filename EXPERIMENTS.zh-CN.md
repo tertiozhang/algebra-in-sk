@@ -18,6 +18,8 @@
 
 [商和余数](research/number_division.py)在循环内携带已完成的圈数。核对 144 叶闭合算子的开放定义、45 个带自由圈数的状态转移和选项，以及[网页](https://tertiozhang.github.io/algebra-in-sk/#numbers/division)中 65 组输入各三种读数。见[联合读数与单独读数的成本证明](研究日志.md#L2541)。
 
+[整除测试](research/number_divisibility.py)核对 90 叶闭合算子、28 叶无穷展开项、25 个开放尾巴与 338 条[网页路径](https://tertiozhang.github.io/algebra-in-sk/#numbers/endless)。见[有限观察界与步数证明](研究日志.md#L2599)。
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。
@@ -271,6 +273,7 @@ python3 -B research/number_observation.py
 python3 -B research/number_flip.py
 python3 -B research/number_remainder.py
 python3 -B research/number_division.py
+python3 -B research/number_divisibility.py
 python3 -B research/atlas.py
 python3 -B research/semigroups.py
 python3 -B research/check_synthesis.py

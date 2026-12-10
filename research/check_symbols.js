@@ -119,6 +119,27 @@ for (let m = 1; m <= SK_NUMBERS.remainder.divisors; m++) {
 }
 console.log(pairs, "joint and individual division results");
 
+let divisibility = 0;
+const bound = SK_NUMBERS.divisibility.limit;
+for (let n = 0; n <= bound; n++) {
+  for (let index = 0; index <= bound+1; index++) {
+    const m = index > bound ? null : index;
+    const direct = Symbolic.divides(SK_NUMBERS, n, m, 0);
+    assert.equal(direct.result, (m ? n % m === 0 : n === 0) ? "a" : "b");
+    assert.equal(direct.closed.match(/[SK]/g).length, 90);
+    divisibility++;
+    if (m) {
+      const via = Symbolic.divides(SK_NUMBERS, n, m, 1);
+      assert.equal(direct.result, via.result);
+      divisibility++;
+    } else {
+      assert.equal(direct.costs[1], null);
+      if (m === null) assert.equal(direct.rules.length, n ? n*n+30*n+14 : 4);
+    }
+  }
+}
+console.log(divisibility, "divisibility traces including endless inputs");
+
 let decisions = 0;
 assert.equal(Object.keys(SK_NUMBERS.tests).length, 16);
 for (const bits of Object.keys(SK_NUMBERS.tests)) {

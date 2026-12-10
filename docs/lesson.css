@@ -66,6 +66,9 @@
 #flipResult{margin:12px 0;font:1.2rem/1.5 var(--math);color:#4030ad}
 #flipOrders small{display:block;margin-top:3px}
 #remResult{font:1.4rem/1.5 var(--math);color:#4030ad}
+#testResult{font:1.32rem/1.45 var(--math);color:#4030ad}
+#testModes button:disabled{color:#626a80;background:#f1f2f5;cursor:default}
+.tryEndless{font:inherit;background:var(--tint);color:#4030ad;border-radius:8px;padding:8px 12px;margin-bottom:10px}
 #divModes{grid-template-columns:repeat(3,minmax(0,1fr))}
 #divModes button{font-size:clamp(.76rem,3.4vw,.91rem)}
 #divModes span{font-size:.94rem}

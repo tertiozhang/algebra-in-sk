@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=div1">
-  <script defer src="actions.js?v=div1"></script>
-  <script defer src="symbols.js?v=div1"></script>
-  <script defer src="numbers.js?v=div1"></script>
-  <script defer src="atlas.js?v=div1"></script>
+  <link rel="stylesheet" href="lesson.css?v=test1">
+  <script defer src="actions.js?v=test1"></script>
+  <script defer src="symbols.js?v=test1"></script>
+  <script defer src="numbers.js?v=test1"></script>
+  <script defer src="atlas.js?v=test1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -224,6 +224,35 @@
           </details>
           <details id="divSteps" class="steps"></details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/number_division.py">Check the division calculations ↗</a>
+        </section>
+        <section id="divides" class="logicLab" aria-label="Divisibility">
+          <h2>Does it divide evenly?</h2>
+          <p class="guide">To test whether m divides n, ask whether n = m × k for some natural number k. For a positive group size, this means every group is full.</p>
+          <div class="logicInputs">
+            <label>Number n <select id="testN"></select></label>
+            <label>Input m <select id="testM"></select></label>
+          </div>
+          <div id="testResult" aria-live="polite"></div>
+          <p id="testReason"></p>
+          <div id="testModes" class="probePair" role="group" aria-label="Test method">
+            <button>Direct test<span></span></button>
+            <button>Via remainder<span></span></button>
+          </div>
+          <p id="testCost"></p>
+          <div class="skline" id="testFormula"></div>
+          <details id="endlessInfo"><summary>Try a term that never finishes expanding</summary>
+            <div class="skline">Dup := S I I<br>Grow := S (K N) Dup<br>U := Grow Grow<br>U →* N U</div>
+            <p>N adds one. U always has another N to show. It has no last layer and represents no finite natural number. The direct test needs at most n + 1 layers, so it can still return a branch.</p>
+            <button class="tryEndless" id="tryEndless">Use U as the input</button>
+          </details>
+          <details><summary>How the direct test works</summary>
+            <p>K marks a full cycle. Cell u has one step left before u. Applying a step to K starts a new cycle. Applying it to Cell u gives u.</p>
+            <div class="skline">Cell := S (K K) T<br>p := m Cell K T I<br>Step p := S (Send p) (K I)<br>Test n m a b := n (Step p) K a (K b)</div>
+            <p>The letters a and b mean yes and no for finite inputs. The replay starts with the expanded definition. Here is the closed test before the four inputs are supplied.</p>
+            <div id="testTerm" class="skline"></div>
+          </details>
+          <details id="testSteps" class="steps"></details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/number_divisibility.py">Check the two methods ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>

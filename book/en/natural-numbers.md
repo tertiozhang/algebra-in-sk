@@ -434,4 +434,67 @@ Replace each name by its definition until only S, K, the inputs and parentheses 
 
 </details>
 
+## Does it divide evenly?
+
+You have eight beans and each bag holds three. If you only want to know whether any beans are left over, you can skip counting the leftovers. Let `a` mean “exact fit” and `b` mean “some left over”. Write `n` for the beans and `m` for the size of a bag. Start with a positive bag size.
+
+```text
+I := S K K              T := S (K (S I)) K
+Send p := S I (K p)     Cell := S (K K) T
+p := m Cell K T I       Step p := S (Send p) (K I)
+Test n m a b := n (Step p) K a (K b)
+```
+
+There are two shapes to recognize. `K` means we are back at the start. `Cell u` means we are one step away from `u`. Each bean triggers one `Step`.
+
+```text
+K a (K b)      → a
+Cell u a (K b) →* T u (K b) →* K b u → b
+
+Step p s       →* s p I
+Step p K       →* p
+Step p (Cell u) →* I u →* u
+```
+
+Even a single remaining `Cell` discards its contents and chooses `b`. Try `m = 3`. The term `3 Cell K` adds three layers. The next two arguments `T I` remove one, giving `p = Cell (Cell K)`. The left column counts the beans so far.
+
+```text
+0   K
+1   Cell (Cell K)
+2   Cell K
+3   K
+
+Test 6 3 a b →* K a (K b)      → a
+Test 8 3 a b →* Cell K a (K b) →* b
+```
+
+[Try other numbers](https://tertiozhang.github.io/algebra-in-sk/#numbers/divides). For a bag size of zero, ask the question in terms of multiplication. Can you multiply `m` by some natural number to get `n`? Zero times any natural number is zero. So `Test 0 0 a b` selects `a` and `Test 8 0 a b` selects `b`. No division by zero occurs.
+
+## A finite answer from an endless input
+
+You have just eight beans. Once you know the bag holds at least nine, do you need to know its exact size?
+
+`N` means “one more”. `Dup` applies its input to itself. `Grow` wraps the result in one more `N`. What happens when you give `Grow` to itself?
+
+```text
+N := S (S (K S) K)
+Dup := S I I
+Grow := S (K N) Dup
+U := Grow Grow
+
+U →* N (Dup Grow) →* N (Grow Grow) = N U
+```
+
+Each time you unfold the term, you get another `N` with the original `U` inside. It takes just 28 copies of S and K to write `U`, yet there is no last layer. Give it to the same test.
+
+```text
+Test 8 8 a b →* a
+Test 8 9 a b →* b
+Test 8 U a b →* b
+```
+
+Eight layers leave the answer open. Eight and nine give opposite results. Once we see the ninth layer, we know eight `Cell` layers remain after the first bean. Seven more beans still leave one layer. It selects `b` and throws away the unread part. The input `U` lies outside the natural numbers. We are seeing how the same operation behaves on a new kind of input.
+
+[Step through all 318 reductions](https://tertiozhang.github.io/algebra-in-sk/#numbers/endless) · [Why does any tail work?](../../研究日志.md#L2599)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.
