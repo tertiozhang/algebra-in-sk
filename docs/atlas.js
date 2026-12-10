@@ -111,6 +111,7 @@ function select() {
     if (view === "half-steps") $("half-steps").scrollIntoView({block:"start"});
     if (view === "subtract-steps") $("subtract-steps").scrollIntoView({block:"start"});
     if (view === "one-law") $("one-law").scrollIntoView({block:"start"});
+    if (view === "midpoints") $("midpoints").scrollIntoView({block:"start"});
     if (view === "nested") {
       $("nestedTask").selectedIndex = 3;
       $("nestedTask").dispatchEvent(new Event("change"));

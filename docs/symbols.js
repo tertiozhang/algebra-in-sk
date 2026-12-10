@@ -651,6 +651,68 @@ const Symbolic = (() => {
     };
   }
 
+  function midpointTools(data) {
+    const {observe,read} = partitionTools(data), {numeral} = numbers(data);
+    const {clocks,ref,avg,reader,zero,one,repeat} = data.midpoints;
+    const m = parse(data.oneLaw.op), iter = parse(repeat), cache = new Map();
+    function clock(n,x,y) {
+      const key = [n,x,y].join("/");
+      if (cache.has(key)) return cache.get(key);
+      const model = clocks[n], points = model.points.map(parse);
+      const args = points.map((_,i) => "a"+i);
+      function index(t) {
+        let out = observe(apply(t,"out",...args));
+        const digits = [];
+        for (let i = 0; i < n; i++) {
+          digits.unshift(args.indexOf(out[1]));
+          out = out[0];
+        }
+        const j = digits[0];
+        if (out !== "out" || j < 0 || digits.some((a,i) => a !== (j-i+n)%n))
+          throw Error("Not a clock reflection");
+        return j;
+      }
+      const ends = points.map(p => index(apply(m,p,points[x],p)));
+      const hits = args.map((_,i) => i).filter(i => ends[i] === y);
+      if (n%2) {
+        const h = apply(parse(model.mid),m);
+        const a = index(apply(h,points[x],points[y]));
+        const b = index(apply(iter,numeral((n-1)/2),m,points[x],points[y]));
+        if (hits.length !== 1 || hits[0] !== a || b !== a) throw Error("Midpoint mismatch");
+      }
+      const result = {ends,hits};
+      cache.set(key,result);
+      return result;
+    }
+    function compare() {
+      const five = clocks[5], toHalf = parse(five.mid), toM = parse(five.recover);
+      const r = parse(ref), origin = parse(zero), h = parse(avg);
+      const x = [r,origin], y = [r,parse(one)];
+      function fraction(t) {
+        const [[[tag,a],b],d] = observe(apply(t,origin,apply(parse(reader),"out","f","x")));
+        if (tag !== "out" || !read(d)) throw Error("Invalid fraction");
+        let p = read(a)-read(b), q = read(d), u = Math.abs(p), v = q;
+        while (v) [u,v] = [v,u%v];
+        return q === u ? String(p/u) : (p/u) + "/" + (q/u);
+      }
+      return [apply(toHalf,m,x,y),apply(h,x,y),apply(toM,h,x,y,x),apply(m,x,y,x)].map(fraction);
+    }
+    function means(n,m) {
+      const x = numeral(n), y = numeral(m);
+      const test = parse(data.divisibility.term), div = parse(data.division.term);
+      const bound = apply(div,y,numeral(2),"K");
+      function accepts(d) {
+        const answer = observe(apply(test,[d,x],y,"yes","no"));
+        if (answer !== "yes" && answer !== "no") throw Error("Expected a divisibility decision");
+        return answer === "yes";
+      }
+      if (!accepts(bound)) return null;
+      for (let d = 0; d <= Math.floor(m/2); d++) if (accepts(numeral(d))) return d;
+      throw Error("No depth matches the decision");
+    }
+    return {clock,compare,means};
+  }
+
   function oneLawTools(data) {
     const {observe} = partitionTools(data);
     const {op,add,neg,move,examples} = data.oneLaw;
@@ -1155,5 +1217,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

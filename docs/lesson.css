@@ -47,6 +47,11 @@
 #ratWalk span{background:#e7e3ff;color:#4430b0;border-radius:5px;padding:1px 6px;font-weight:600}
 #ratJoin{white-space:pre-wrap}
 #rootOrder{white-space:pre-wrap}
+#mdTable{width:100%;table-layout:fixed;border-spacing:3px;text-align:center;font-variant-numeric:tabular-nums}
+#mdTable th,#mdTable td{padding:8px 0;background:#f2f4fa;border-radius:6px;border:0}
+#mdTable th:first-child{width:4em;font-size:.9em}
+#mdTable .mdHit{background:#daf4eb;color:#075640;font-weight:700}
+#mdAnswer,.mdFormula{font:1rem/1.6 var(--mono);white-space:pre-wrap;color:#4334b0}
 #olTable{width:100%;table-layout:fixed;border-spacing:4px;text-align:center}
 #olTable th,#olTable td{padding:7px 0;border-radius:6px;background:#f2f4fa;border:0}
 #olTable th{color:#364664;background:#e6ebf4}

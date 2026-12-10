@@ -98,6 +98,8 @@
 
 [一条恢复等式与阿贝尔堆](research/one_law.py)检查 19 次等式替换、三次运算符的下界、30 对复合词与载体和 112 种原点变换。[中文推导](研究日志.md#L5512) · [英文证明](research/one_law.md) · [交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers/one-law)
 
+[中点、反射和平均数的素因子判据](research/midpoints.py)核对 100 个奇数指数、135 对钟面输入、72 次有理数中点观察和 8 组平均数互译。[中文推导](研究日志.md#L5590) · [英文证明](research/midpoints.md) · [交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers/midpoints)
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。
@@ -391,6 +393,7 @@ python3 -B research/period_inversion.py
 python3 -B research/permutation_roots.py
 python3 -B research/subtraction_roots.py
 python3 -B research/one_law.py
+python3 -B research/midpoints.py
 python3 -B research/atlas.py
 python3 -B research/semigroups.py
 python3 -B research/check_synthesis.py

@@ -708,6 +708,24 @@ console.log("145 pairs of schedules and 6 triples in both forms");
   console.log("7 SK carriers, 28 addition tables and changes from the first origin");
 }
 
+{
+  const {clock,compare,means} = Symbolic.midpointTools(SK_NUMBERS);
+  for (const [n,m,d] of [[2,3,null],[2,4,2],[2,8,3],[3,2,null],
+                          [6,2,1],[6,3,1],[3,6,null],[4,3,null]]) {
+    assert.equal(means(n,m),d);
+  }
+  let pairs = 0;
+  for (let n = 3; n <= 7; n++) for (let x = 0; x < n; x++) for (let y = 0; y < n; y++) {
+    const {hits,ends} = clock(n,x,y);
+    const expected = Array.from({length:n},(_,i) => (2*i-x+n)%n);
+    assert.deepEqual(Array.from(ends),expected);
+    assert.deepEqual(Array.from(hits),expected.flatMap((b,i) => b === y ? [i] : []));
+    pairs++;
+  }
+  assert.deepEqual(Array.from(compare()),["-2","1/2","1/4","-1"]);
+  console.log(pairs,"clock pairs and four rational SK readings");
+}
+
 const pt = Symbolic.partitionTools(SK_NUMBERS);
 let partitionsChecked = 0;
 function doublePartitions(m) {

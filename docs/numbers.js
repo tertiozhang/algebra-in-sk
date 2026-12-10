@@ -1597,6 +1597,72 @@
   olZero.onchange = olStep.onchange = olSet.onchange = showOneLaw;
   showOneLaw();
 
+  const mdRun = Symbolic.midpointTools(SK_NUMBERS);
+  function showMeanDepth() {
+    const [n,m] = el("mdArity").value.split("/").map(Number);
+    const d = mdRun.means(n,m);
+    el("mdDepth").textContent = d === null ?
+      "Impossible at any depth. No power of " + n + " is divisible by " + m + "." :
+      "Minimum depth " + d + ". Use " + n + "^" + d + " = " + n**d +
+      " slots, with " + n**d/m + (n**d/m === 1 ? " copy" : " copies") + " of each input.";
+  }
+  el("mdArity").onchange = showMeanDepth;
+  showMeanDepth();
+  const mdN = el("mdN"), mdX = el("mdX"), mdY = el("mdY");
+  function showMidpoints() {
+    const n = +mdN.value, x = +mdX.value, y = +mdY.value;
+    const {hits,ends} = mdRun.clock(n,x,y);
+    el("mdAnswer").textContent = hits.length ?
+      (hits.length === 1 ? "One midpoint" : "Two midpoints") + "   ·   " +
+        hits.map(t => [x,t,y].join(" → ")).join("   or   ") :
+      "No midpoint. None of the equal steps can reach " + y + " from " + x + ".";
+    const table = el("mdTable");
+    table.replaceChildren();
+    for (const [name,values] of [["Try t",ends.map((_,i) => i)],["Finish",ends]]) {
+      const tr = table.insertRow(), th = document.createElement("th");
+      th.scope = "row";
+      th.textContent = name;
+      tr.append(th);
+      values.forEach((v,i) => {
+        const cell = document.createElement(name === "Try t" ? "th" : "td");
+        if (name === "Try t") cell.scope = "col";
+        if (hits.includes(i)) cell.className = "mdHit";
+        cell.textContent = v;
+        tr.append(cell);
+      });
+    }
+    const count = (n-1)/2;
+    el("mdReason").textContent = n%2 ?
+      "Every finish appears once. A formula for all pairs on this clock needs at least " +
+        count + (count === 1 ? " use" : " uses") + " of M. Both SK constructions agree." :
+      "The second row repeats after " + n/2 + " columns. Each possible finish occurs twice. " +
+        "The other marks cannot be reached by two equal steps from " + x + ".";
+  }
+  function changeMidClock() {
+    for (const box of [mdX,mdY]) {
+      const old = +box.value;
+      box.replaceChildren();
+      for (let j = 0; j < +mdN.value; j++) box.add(new Option(j,j));
+      box.value = String(old % +mdN.value);
+    }
+    showMidpoints();
+  }
+  for (let n = 3; n <= 7; n++) mdN.add(new Option(n,n));
+  mdN.value = "5";
+  mdY.add(new Option(1,1));
+  mdN.onchange = changeMidClock;
+  mdX.onchange = mdY.onchange = showMidpoints;
+  el("mdIter").textContent = SK_NUMBERS.midpoints.repeat;
+  el("mdCompare").ontoggle = () => {
+    if (!el("mdCompare").open || el("mdForward").textContent) return;
+    const [trialH,trueH,trialM,trueM] = mdRun.compare().map(s => s.replace("-", "−"));
+    el("mdForward").textContent = "On the five-mark clock both give 3. On the line the formula gives " +
+      trialH + ", while the midpoint is " + trueH + ".";
+    el("mdBackward").textContent = "On the five-mark clock both give 4. On the line the formula gives " +
+      trialM + ", while M gives " + trueM + ".";
+  };
+  changeMidClock();
+
   const partTools = Symbolic.partitionTools(SK_NUMBERS);
   const partTotal = el("partTotal"), partStart = el("partStart");
   const partText = p => p.length ? p.join(" + ") : "∅";

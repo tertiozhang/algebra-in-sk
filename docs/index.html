@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=origin1">
-  <script defer src="actions.js?v=origin1"></script>
-  <script defer src="symbols.js?v=origin1"></script>
-  <script defer src="numbers.js?v=origin1"></script>
-  <script defer src="atlas.js?v=origin1"></script>
+  <link rel="stylesheet" href="lesson.css?v=middle1">
+  <script defer src="actions.js?v=middle1"></script>
+  <script defer src="symbols.js?v=middle1"></script>
+  <script defer src="numbers.js?v=middle1"></script>
+  <script defer src="atlas.js?v=middle1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1141,6 +1141,51 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <p>The search allowed all four-slot moves, even those that repeat an input. Two necessary identities reduced 174,792,640 four-element sets to 222 candidates. Seven work with this M. Three give a cycle of length four and four give a group in which every element added to itself gives zero.</p>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/one_law.md">How one equation recovers addition in 19 rewrites ↗</a>
+        </section>
+        <section class="logicLab" id="midpoints" aria-label="Midpoints on clocks and on the rational line">
+          <h2>Can two points have two midpoints?</h2>
+          <p>Take two equal steps around a clock. Start at x, land on t, then reach y. The step may wrap around. Try 0 and 1 on five marks, then change to six marks and try 0 and 2.</p>
+          <div class="logicInputs">
+            <label>Clock size <select id="mdN"></select></label>
+            <label>Start x <select id="mdX"></select></label>
+            <label>Finish y <select id="mdY"></select></label>
+          </div>
+          <div aria-live="polite">
+            <p id="mdAnswer"></p>
+            <table id="mdTable" aria-label="Midpoint candidates and their predicted finishes"></table>
+            <p id="mdReason"></p>
+          </div>
+          <details>
+            <summary>How does SK check a midpoint?</summary>
+            <p>Each mark a is a reflection sending i to a − i around the clock. Compose three reflections with M = B (B B) B, where B = S (K S) K. M t x t gives the finish 2t − x. The second row shows it for each candidate t.</p>
+            <p>On an odd clock with 2j + 1 marks, take j steps of x − y starting at x. The term [jmxy] j (m x y) x uses a numeral to direct these steps. The browser checks both this term and a balanced formula against all candidates.</p>
+            <strong>Repeat a move</strong><div id="mdIter" class="skline"></div>
+          </details>
+          <details id="mdCompare">
+            <summary>Why do the five-mark formulas fail on fractions?</summary>
+            <p>Keep the five-mark formulas fixed and interpret them on the rational line. H takes a midpoint and M takes x − y + z. Both calculations below run in SK on rational reflections.</p>
+            <p class="mdFormula">H(0, 1) using M(M(0, 1, 0), 1, 0)</p>
+            <p id="mdForward"></p>
+            <p class="mdFormula">M(0, 1, 0) using H</p>
+            <p>Start with 0, 0, 0, 1, 1, 0, 0, 0. Replace each adjacent pair by its midpoint until one entry remains.</p>
+            <p id="mdBackward"></p>
+            <p>Using M alone keeps integer inputs integral. Using H alone stays between the inputs. Neither can replace the other on the rational line. SK can compute both by working with numerators and denominators.</p>
+          </details>
+          <details>
+            <summary>Can one size of average produce another?</summary>
+            <p>Use only averages of n rational numbers. Inputs may repeat. Can we compute the average of m inputs? Depth counts the most averaging steps on any path.</p>
+            <div class="logicInputs">
+              <label>Available n → wanted m <select id="mdArity">
+                <option value="2/3">2 → 3</option><option value="2/4">2 → 4</option>
+                <option value="2/8">2 → 8</option><option value="3/2">3 → 2</option>
+                <option value="6/2">6 → 2</option><option value="6/3">6 → 3</option>
+                <option value="3/6">3 → 6</option><option value="4/3">4 → 3</option>
+              </select></label>
+            </div>
+            <p id="mdDepth" aria-live="polite"></p>
+            <p>Each layer divides the weights by n. A new prime cannot enter the denominator. The SK divisibility test checks whether m divides a power of n. Checking the exponent ⌊m/2⌋ suffices for m ≥ 2.</p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/midpoints.md">When the formulas translate both ways and how short they can be ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>

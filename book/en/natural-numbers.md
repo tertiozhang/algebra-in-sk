@@ -2695,4 +2695,107 @@ The first two lines are definitions. The third is a consequence. We may swap the
 
 [Change zero and try the sums](https://tertiozhang.github.io/algebra-in-sk/#numbers/one-law) · [Why one equation suffices](../../research/one_law.md) · [Replay the proof and calculations](../../research/one_law.py)
 
+## Can two points have two midpoints?
+
+Keep M from the preceding lesson. This time there are five positions numbered 0 through 4. Each of R₀ through R₄ rearranges them. Its subscript tells us which input supplies the first output.
+
+```text
+B  := S (K S) K
+M  := B (B B) B
+R₀ := [habcde] h a e d c b
+R₁ := [habcde] h b a e d c
+R₂ := [habcde] h c b a e d
+R₃ := [habcde] h d c b a e
+R₄ := [habcde] h e d c b a
+
+M x y z h →* x (y (z h))
+```
+
+Imagine five marks on a clock. After 4 comes 0 again. Start at x and step to t. Take the same number of steps in the same direction once more. If you land on y, call t a **midpoint** of x and y. Going around the clock is allowed.
+
+### Start at 0 and finish at 1
+
+Try 3. Take three steps to 3. The next three steps pass 4 and 0 and land on 1. To check a candidate with M, put it at both ends and put the starting point in the middle.
+
+```text
+M R₃ R₀ R₃ h a b c d e
+ →* R₃ (R₀ (R₃ h)) a b c d e
+ →* R₀ (R₃ h) d c b a e
+ →* R₃ h d e a b c
+ →* h b a e d c
+R₁ h a b c d e →* h b a e d c
+```
+
+The last two lines hand the same list to h. Why does this check a midpoint? M subtracts the second input from the first and adds the third. With t, x, t as inputs, we advance by t − x once more from t. That gives the finish.
+
+Can we compute the midpoint directly? On five marks the following formula works for every pair. Here 2 is the numeral that repeats a move twice. R₂ is a rearrangement.
+
+```text
+Iter := [jmxy] j (m x y) x
+H₅   := [xy] Iter 2 M x y
+
+H₅ R₀ R₁ →* M R₀ R₁ (M R₀ R₁ R₀)
+          ≈ M R₀ R₁ R₄
+          ≈ R₃
+```
+
+Each use of M R₀ R₁ moves back one mark. From 0 we move back to 4, then back to 3. Here ≈ means the same order of five arguments handed to h.
+
+### Add one more mark
+
+On six marks, starting from 0, two equal moves can finish at 0, 2, 4, 0, 2, 4 as we try the possible steps. We cannot finish at 1. Yet we can finish at 2 in two ways.
+
+```text
+0 → 1 → 2
+0 → 4 → 2
+```
+
+So 0 and 2 have two midpoints, 1 and 4. With an odd number of marks each finish occurs once. With an even number, every reachable finish occurs twice.
+
+### Try the same formula on the rational line
+
+A rational number is an integer divided by a positive integer. We now move along a line without wrapping around. What happens to the two steps back from the five-mark clock?
+
+```text
+M(0,1,M(0,1,0)) = 0 − 1 + (0 − 1 + 0) = −2
+H(0,1) = 1/2
+```
+
+Every rational pair has a unique midpoint. Starting with 0 and 1, however, M alone keeps giving us integers at every depth. In the other direction, taking midpoints stays between 0 and 1 and can never give the −1 required by M(0,1,0).
+
+An SK program can use the numerators and denominators directly. Let Q a b d represent (a−b)/d with d positive. A adds natural numbers and B multiplies them. Ref p t computes p − t, the reflection labeled by p. Avg puts two fractions over a common denominator, adds the numerators and doubles the denominator. Half does this to the outputs of two reflections.
+
+```text
+Q    := [abdh] h a b d
+Ref  := [pq] p ([abd] q ([ceg] Q (A (B a g) (B e d)) (A (B b g) (B c d)) (B d g)))
+Avg  := [pq] p ([abd] q ([ceg] Q (A (B a g) (B c d)) (A (B b g) (B e d)) (B 2 (B d g))))
+Half := [uvt] Avg (u t) (v t)
+
+Avg (Q 0 0 1) (Q 1 0 1) ≈ Q 1 0 2
+Avg (Q 1 0 2) (Q 1 0 3) ≈ Q 5 0 12
+Half (Ref p) (Ref q) t  ≈ Ref (Avg p q) t
+```
+
+For example the midpoint of 1/2 and 1/3 is 5/12. Here ≈ means that the fractions have the same value.
+
+### Can averaging in pairs give the average of three numbers?
+
+Suppose each step adds n numbers and divides by n. We may repeat inputs. To give m inputs equal shares after d layers, we need to divide n to the power d slots evenly among them. If a calculation ends early, we can average n copies of its result without changing it.
+
+Use the divisibility test Test and the quotient and remainder operation Div. The expression d n means n to the power d. Div m 2 K gives the whole-number quotient on dividing m by 2. Depth asks whether d layers suffice. Can asks whether any depth will work. Here n and m are at least 2.
+
+```text
+Depth := [nmd] Test (d n) m
+Can   := [nm] Test ((Div m 2 K) n) m
+
+Depth 2 8 2 yes no →* no
+Depth 2 8 3 yes no →* yes
+Can 2 3 yes no     →* no
+Can 6 3 yes no     →* yes
+```
+
+Three layers of pairwise averages can average eight numbers. No power of 2 contains a factor of 3, so no number of layers can give three inputs one third each. A six-input average works immediately. Use two copies of each input.
+
+[Try midpoints and averages](https://tertiozhang.github.io/algebra-in-sk/#numbers/midpoints) · [Why a finite depth check suffices](../../research/midpoints.md#a-prime-factor-test-for-averages-of-other-sizes) · [Replay](../../research/midpoints.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.
