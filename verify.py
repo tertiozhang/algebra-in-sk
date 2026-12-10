@@ -14,7 +14,7 @@ EXPERIMENTS = (
     "diophantine_squares", "square_descent", "square_quarter", "square_guard",
     "square_questions", "square_orders", "square_moduli", "square_stars", "square_rewind",
     "square_windows", "square_grids", "square_covers", "square_brackets", "square_ties",
-    "prime_readings", "count_separation", "parallel_counts", "carry_groups",
+    "prime_readings", "euclid", "count_separation", "parallel_counts", "carry_groups",
     "first_last", "square", "program_group", "cube_certificate", "partial_extensions",
     "observable_states", "row_factor", "hidden_groups", "color_capacity",
     "recover_builder", "uniform_recovery", "marked_cycle", "cycle_order", "first_mark",

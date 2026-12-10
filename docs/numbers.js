@@ -931,6 +931,49 @@
   }
   bracketN.onchange = bracketLast.onchange = showBrackets;
   showBrackets();
+  const ea = el("euclidA"), eb = el("euclidB"), ec = el("euclidC"), shift = el("euclidShift");
+  for (const select of [ea, eb, ec, shift]) {
+    const lo = select === shift ? -12 : 0;
+    const hi = select === shift ? 12 : select === ec ? 31 : SK_NUMBERS.euclid.limit;
+    for (let i = lo; i <= hi; i++) select.add(new Option(i, i));
+  }
+  ea.value = 8;
+  eb.value = 5;
+  ec.value = 1;
+  el("euclidTerm").textContent = SK_NUMBERS.euclid.euclid;
+  el("solveTerm").textContent = SK_NUMBERS.euclid.solve;
+  function showEuclid() {
+    const a = +ea.value, b = +eb.value, c = +ec.value;
+    const {d, x, y} = Symbolic.euclid(SK_NUMBERS, a, b);
+    const answer = Symbolic.euclid(SK_NUMBERS, a, b, c);
+    const equation = (u, v) => a + " × " + (u < 0 ? "(" + u + ")" : u) +
+      (v < 0 ? " − " : " + ") + b + " × " + Math.abs(v);
+    el("euclidCertificate").textContent = "gcd(" + a + ", " + b + ") = " + d +
+      (d ? "\n" + equation(x, y) + " = " + d : " by convention");
+    el("euclidFamily").hidden = !answer || !d;
+    const result = el("euclidResult");
+    if (!d) {
+      result.textContent = c ? "Both steps are zero. Only zero is reachable." :
+        "Every integer pair works. Both steps are zero.";
+      return;
+    }
+    if (!answer) {
+      result.textContent = "No integer solution. Both steps are multiples of " + d +
+        ", but " + c + " is not.";
+      return;
+    }
+    result.textContent = "SK found (x, y) = (" + answer.x + ", " + answer.y + "). " +
+      equation(answer.x, answer.y) + " = " + c + ".";
+    shift.value = 0;
+    shift.onchange = () => {
+      const u = answer.x + (b/d)*Number(shift.value), v = answer.y - (a/d)*Number(shift.value);
+      el("euclidLine").textContent = "(x, y) = (" + u + ", " + v + ")\n" + equation(u, v) + " = " + c;
+    };
+    shift.onchange();
+  }
+  ea.onchange = eb.onchange = ec.onchange = showEuclid;
+  showEuclid();
+
   const primePick = el("primePick"), primeMode = el("primeMode");
   for (const {blocks, value} of SK_NUMBERS.primes.examples) {
     const label = blocks.map(([p, e]) => p + (e === 2 ? "²" : "")).join(" × ");

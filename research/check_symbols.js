@@ -411,6 +411,26 @@ for (const {n, runs} of SK_NUMBERS.brackets.examples) {
   });
 }
 console.log("12 grouped SK searches and 12 open last searches");
+let euclidRuns = 0;
+for (let a = 0; a <= SK_NUMBERS.euclid.limit; a++) {
+  for (let b = 0; b <= SK_NUMBERS.euclid.limit; b++) {
+    let gcd = Math.max(a, b);
+    while (gcd && (a % gcd || b % gcd)) gcd--;
+    const cert = Symbolic.euclid(SK_NUMBERS, a, b);
+    assert.equal(cert.d, gcd);
+    assert.ok(a*cert.x + b*cert.y === gcd);
+    for (const c of [0, 1, 4, 6, 31]) {
+      const answer = Symbolic.euclid(SK_NUMBERS, a, b, c);
+      assert.equal(answer !== null, gcd ? c % gcd === 0 : c === 0);
+      if (answer) {
+        assert.equal(answer.d, gcd);
+        assert.ok(a*answer.x + b*answer.y === c);
+      }
+      euclidRuns++;
+    }
+  }
+}
+console.log(euclidRuns, "integer equations with signed SK witnesses or rejection");
 for (const [i, row] of SK_NUMBERS.primes.examples.entries()) {
   const n = row.blocks.reduce((a, [p, e]) => a * p ** e, 1);
   const isSum = k => {

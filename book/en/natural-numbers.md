@@ -1405,4 +1405,60 @@ Every prime leaving remainder 3 on division by 4 needs its own partner. The 3 an
 
 [Switch readings](https://tertiozhang.github.io/algebra-in-sk/#numbers/primes) · [Why the rule suffices](../../research/prime_readings.md) · [Replay](../../research/prime_readings.py)
 
+## Which totals can we reach?
+
+Start at 0. Take steps of 8 or 5 in either direction. Can you stop at 1? Two steps of 8 forwards and three of 5 backwards work. If the steps have sizes 12 and 8, can you stop at 6?
+
+Combine symbols we already know. `A` adds, `B` multiplies and [DivMod](#how-many-full-bags) hands the quotient and remainder to the next action. `[ab]` leaves places for two inputs. Everything below expands into S and K.
+
+```text
+Lift   := [qhduv] h d v (A u (B q v))
+Pass   := [cjlqr] c r (Lift q l) (Lift q j)
+Loop   := [gabjl] b (K (DivMod a b (Pass (g g b) j l))) (j a 1 0)
+Euclid := Loop Loop
+```
+
+First read the result. `Euclid a b j l` returns three natural numbers d, u and v. The first is the largest unit that divides both step sizes evenly, the **greatest common divisor**. If j is selected, read `a × u − b × v`. If l is selected, reverse the subtraction. The result should be d. Here ⇒ shows the numbers after readout.
+
+```text
+Euclid 8 5 j l  ⇒  j 1 2 3     8 × 2 − 5 × 3 = 1
+Euclid 5 8 j l  ⇒  l 1 3 2     8 × 2 − 5 × 3 = 1
+Euclid 12 8 j l ⇒  j 4 1 1    12 × 1 − 8 × 1 = 4
+```
+
+**Why is 6 out of reach?** Both 12 and 8 are multiples of 4. Every position we reach is a multiple of 4. Since `12 − 8 = 4`, repeating that pair of moves in either direction reaches every multiple of 4. This also proves that 4 is greatest. Any divisor of both 12 and 8 divides their difference, 4.
+
+### How do 8 and 5 lead to 1?
+
+Divide 8 by 5, leaving 3. Then divide 5 by 3. Keep using the smaller remainder.
+
+```text
+8 = 1 × 5 + 3
+5 = 1 × 3 + 2
+3 = 1 × 2 + 1
+2 = 2 × 1 + 0
+```
+
+Why can we replace 8 and 5 by 5 and 3? With the original steps we can make 3 using `8 − 5`. With the new steps we can make 8 using `5 + 3`. **Exactly the same positions remain reachable.** Eventually the steps are 1 and 0, so every integer is reachable. Replace each remainder by the difference that produced it to recover the original moves.
+
+```text
+1 = 3 − 2
+  = 3 − (5 − 3)
+  = 2 × 3 − 5
+  = 2 × (8 − 5) − 5
+  = 2 × 8 − 3 × 5
+```
+
+### Where is the backwards direction stored?
+
+Write a division as `a = q × b + r`. If the smaller problem gives `b × u − r × v`, replace r by `a − q × b`. The result is `b × (u + q × v) − a × v`.
+
+Look back at `Lift`. It changes the counts u, v to v, u + q × v. Then `Pass` swaps j and l to record the reversal. Both counts stay natural. In `Loop`, zero b returns `j a 1 0`. Otherwise we divide and give the next problem to `g g`. In `b (K divide) stop`, zero repetitions select stop and any positive number selects divide. Leftmost outermost reduction skips the discarded branch.
+
+Let x and y count steps, with negative numbers for backwards moves. We get the **integer equation** `8x + 5y = 1`. The equality `8 × 2 + 5 × (−3) = 1` is an example of **Bézout’s identity**. Multiply both counts by 31 to reach 31 with `(62, −93)`. Taking five fewer steps of 8 and eight more of 5 keeps the same total. Do that twelve times to get `(2, 3)`. Try target 31 with t set to −12.
+
+Two zero steps can only reach 0. There is no greatest positive common divisor in that case. We set the result to 0 by convention.
+
+[Try the steps](https://tertiozhang.github.io/algebra-in-sk/#numbers/euclid) · [The solver and all integer solutions](../../research/euclid.md) · [Replay](../../research/euclid.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

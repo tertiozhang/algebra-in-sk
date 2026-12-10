@@ -334,6 +334,44 @@ const Symbolic = (() => {
     return readSolution(apply(parse(search), parse(decoders[index]), numbers(data).numeral(n), observer, "m"));
   }
 
+  function euclid(data, a, b, c) {
+    const {numeral} = numbers(data), terms = data.euclid;
+    const reader = parse(terms.reader);
+    const observe = tag => apply(reader, tag, "f", "x");
+    const solving = c !== undefined;
+    const inputs = [numeral(a), numeral(b)];
+    if (solving) inputs.push(numeral(c));
+    inputs.push(observe("pos"), observe("neg"));
+    if (solving) inputs.push("miss");
+    let t = apply(parse(solving ? terms.solve : terms.euclid), ...inputs);
+    for (let steps = 0; steps <= 250000; steps++) {
+      const change = next(t);
+      if (change) {
+        t = change.term;
+        continue;
+      }
+      if (solving && t === "miss") return null;
+      const values = [];
+      for (let i = 0; i < 3; i++) {
+        let chain = t[1], count = 0;
+        t = t[0];
+        while (Array.isArray(chain) && chain[0] === "f") {
+          count++;
+          chain = chain[1];
+        }
+        if (chain !== "x") throw Error("Malformed Euclidean numeral");
+        values.unshift(count);
+      }
+      if (t !== "pos" && t !== "neg") throw Error("Missing coefficient order");
+      const [d, u, v] = values, sign = t === "pos" ? 1 : -1;
+      const x = sign*u, y = -sign*v;
+      if (a*x + b*y !== (solving ? c : d) || (d ? a % d || b % d : a || b))
+        throw Error("Invalid Euclidean certificate");
+      return {d, x, y};
+    }
+    throw Error("Unknown: Euclidean reduction budget exhausted");
+  }
+
   function primeReading(data, index, mode) {
     const row = data.primes.examples[index];
     const answer = mode ? row.need : row.value;
@@ -637,5 +675,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

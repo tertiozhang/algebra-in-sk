@@ -8,10 +8,10 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
   <link rel="stylesheet" href="lesson.css?v=ties1">
-  <script defer src="actions.js?v=primes1"></script>
-  <script defer src="symbols.js?v=primes1"></script>
-  <script defer src="numbers.js?v=primes1"></script>
-  <script defer src="atlas.js?v=primes1"></script>
+  <script defer src="actions.js?v=euclid1"></script>
+  <script defer src="symbols.js?v=euclid1"></script>
+  <script defer src="numbers.js?v=euclid1"></script>
+  <script defer src="atlas.js?v=euclid1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -677,6 +677,32 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
           <p>Use one block per prime. Keep one copy of each prime that leaves 3 on division by 4 and occurs an odd number of times. Multiply the copies, starting at 1. A result of 1 means the number already works.</p>
           <p>The browser reduces the selected reading in SK. The factorization and the example pair are supplied separately.</p>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_readings.md">Why this multiplier is the smallest ↗</a>
+        </section>
+        <section class="logicLab" id="euclid" aria-label="Bézout’s identity and integer equations">
+          <h2>Which totals can we reach?</h2>
+          <p>Take steps of two sizes, forwards or backwards. Can you land on the target? For example, two steps of 8 forwards and three of 5 backwards take you to 1.</p>
+          <div class="logicInputs">
+            <label>Step a <select id="euclidA"></select></label>
+            <label>Step b <select id="euclidB"></select></label>
+            <label>Target c <select id="euclidC"></select></label>
+          </div>
+          <div id="euclidCertificate" class="skline"></div>
+          <p id="euclidResult" aria-live="polite"></p>
+          <div id="euclidFamily" hidden>
+            <div class="logicInputs">
+              <label>Shift t <select id="euclidShift"></select></label>
+            </div>
+            <div id="euclidLine" class="skline" aria-live="polite"></div>
+            <p>Each shift adds b/d to x and subtracts a/d from y. The two changes cancel. Every integer solution occurs for some integer t.</p>
+          </div>
+          <details>
+            <summary>How can SK express a negative coefficient?</summary>
+            <p>Divide a by b to get quotient q and remainder r. Solve the smaller problem for b and r. On the way back, turn (u, v) into (v, u + qv) and swap the two readers. One reader takes the first contribution minus the second. The other reverses the subtraction.</p>
+            <p>The browser runs two closed SK terms on the original numbers. Euclid returns the greatest common divisor d and its coefficients. Solve returns one solution or reports impossibility. The shift control uses ordinary arithmetic to display the family.</p>
+            <strong>Euclid</strong><div id="euclidTerm" class="skline"></div>
+            <strong>Solve</strong><div id="solveTerm" class="skline"></div>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/euclid.md">Why the certificate proves the answer ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>
