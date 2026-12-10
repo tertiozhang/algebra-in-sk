@@ -2,6 +2,17 @@
 
 # Lesson 7 · A finite expression with no last entry
 
+**Read four entries first.** M stands for one fixed expression we will build in this lesson. Each R moves forward once. The final L reads the current entry.
+
+```text
+M L →* L
+M R L →* R
+M R R L →* L
+M R R R L →* R
+```
+
+These lines cover only four readings. To see why we can always read further, we need the stronger rule `M R R →* M`. Once two moves take us back to the original expression, we can shorten any reading by removing pairs of moves. This is a **periodic sequence**. Its contents repeat at a fixed interval.
+
 Imagine a row of boxes. The first slot of each box holds a slip marked L or R. Its second slot holds the next box. You want to read the third slip. Do you need to know where the last box is?
 
 ## Read one slip or move along
@@ -93,7 +104,7 @@ We have shown that unfolding can continue indefinitely and that every finite pos
 
 </details>
 
-## After you close the book
+## A challenge before counting
 
 In Lesson 1 we asked which two items K received. Now try asking the question in reverse. What inputs could give us a behavior we want? Build a row repeating “left, left, right.” Write down your W and find an argument that covers every position.
 
@@ -105,4 +116,4 @@ Set `W := [x](C[L,C[L,C[R,x x]]])` and `M := W W`. The first three slips are L, 
 
 ---
 
-← [When actions become objects](06-groups.md)　 · 　[Mathematics from S and K](README.md) ↑
+← [When actions become objects](06-groups.md)　 · 　[What can a number do?](08-counting.md) →

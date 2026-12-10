@@ -2,18 +2,19 @@
 
 # Lesson 3 · Keeping two things together
 
-Put the color red and the shape circle into a box. Ask for the color and out comes red. Ask for the shape and out comes a circle. How can we build that box with S and K?
-
-## Write down the behavior first
-
-We already have two ways to ask questions. L chooses the first item, R the second. Put u in the first slot and v in the second. For now write `C[u,v]` for the box. We want
+**Read a box first.** In `C[u,v]`, put u in the first slot and v in the second. Give the box a question q.
 
 ```text
+C[u,v] q →* q u v
 C[u,v] L →* u
 C[u,v] R →* v
 ```
 
-Give the box a question q and have it pass both items to q. Our goal becomes `C[u,v] q →* q u v`. We still have to build something that does this.
+Take q to be R in the first line. This gives `R u v`. Apply the right-hand choice from Lesson 2 and v remains. Use L instead and you get u. These two independent readings let the expression represent an **ordered pair**. We will now check the first line by expanding C into S and K.
+
+Put the color red and the shape circle into a box. Ask for the color and out comes red. Ask for the shape and out comes a circle. How can we build that box with S and K?
+
+Let u be red and v a circle. The box can pass both to q and leave the choice to q. How do we build that action?
 
 ## Work backward from the result
 

@@ -2,11 +2,17 @@
 
 # Lesson 5 · Building an operator from a requirement
 
-We spliced cards by hand. Now we want a term J that takes cards p and q and does the work for us. Write down the requirement first.
+**Check a splice by reading its slots.** Here `J p q` means the same operation as `p ⋆ q` in the previous lesson.
 
 ```text
-J p q →* C[p L, q R]
+J p q →* C[p L,q R]
+J p q L →* p L
+J p q R →* q R
 ```
+
+The second line says that reading the first slot after a splice gives the first slot of the left input. Restore the missing box to see why, `J p q L →* C[p L,q R] L →* p L`. The third line works the same way. Reading a designated slot is called a **projection**. We can check both relationships while p and q are still variables.
+
+Now read the first line backwards. How can we build J from the requirement on the right?
 
 `p L` reads the color of the first card. `q R` reads the shape of the second. Each slot of a pair can hold an expression still waiting to be evaluated.
 

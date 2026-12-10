@@ -2,6 +2,18 @@
 
 # Lesson 6 · When actions become objects
 
+**Pass one action to another.** Let `B := S (K S) K` and `N := C[R,L]`. Use the first line as a shortcut, then see what it says about flipping a card.
+
+```text
+B f g x →* f (g x)
+N L →* R
+N R →* L
+B N N L →* L
+B N N R →* R
+```
+
+Take both f and g to be N. Then `B N N L` reduces to `N (N L)`. Work from the inside, first `N L →* R`, then `N R →* L`. Starting at R reverses these two moves. Joining actions is called **composition**. Being able to undo an action is one of the group properties we will check below.
+
 Write L on one side of a piece of paper and R on the other. Allow two actions.
 
 - Stay. Leave the paper as it is. The term I does this.

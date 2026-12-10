@@ -2,6 +2,17 @@
 
 # Lesson 2 · Choosing the right-hand item
 
+**Start with three short names.** `L := K`, `R := S K`, `I := S K K`. The sign `:=` gives a name to the expression on the right. The arrow `→*` allows any finite number of basic steps, including zero.
+
+```text
+L x y →* x
+R x y →* y
+I x →* x
+R L I →* I
+```
+
+To get the last line, replace x by L and y by I throughout the second line, including the y on the right. R has a fixed spelling. The variables x and y can change. **Selection** depends on position alone. Even an operator can be selected. Now let us check why these names work.
+
 K always chooses the left item. Can we build a right-hand choice using only S and K?
 
 ## The second and last basic rule

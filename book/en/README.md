@@ -2,7 +2,7 @@
 
 # Mathematics from S and K
 
-**Book One · From choosing a card to reading an infinite sequence**
+**Book One · From choosing to counting**
 
 There is a moon card and a sun card on the table. I give you one instruction. When you see K, keep the card on the left. You can already do the first problem in this book.
 
@@ -12,7 +12,15 @@ We start there. You need no algebra, programming experience or software. A penci
 
 ## How to read this book
 
-Each lesson starts with something you can do by hand and gives it a short written form. When you see an arrow, cover what follows and predict the next line. Each lesson ends with three exercises. Select “Check your reasoning” to see worked answers. The 中文 link at the top of each page opens the same lesson in Chinese.
+Each lesson opens with a few **calculations in shorthand**. Cover the answer, put in your own inputs and predict what comes out. Expand the short names and check the steps with S and K. Then ask what mathematicians call the action you just performed. Each lesson ends with three exercises. Select “Check your reasoning” to see worked answers. The 中文 link opens the same lesson in Chinese.
+
+Take `R x y →* y` from Lesson 2. R is a short name for `S K`. The variables x and y can change. Ask R to choose between S and K. The shorthand predicts `R S K →* K`. Expand R to see why.
+
+```text
+S K S K → K K (S K) → K
+```
+
+Those two steps explain “choose the right item.” Short names save ink. To count the actual steps, expand them. The [verification program](../../research/book_replay.py) reads the opening calculations of each lesson in both editions, checks that they match and replays them using the basic rules.
 
 | Lesson | Question | What you will learn to do |
 |---|---|---|
@@ -23,6 +31,7 @@ Each lesson starts with something you can do by hand and gives it a short writte
 | [5 · Building an operator from a requirement](05-making.md) | Can we write the splice with S and K alone? | Build a program and rule out a family of wrong answers |
 | [6 · When actions become objects](06-groups.md) | Why can we skip two flips? | Check every requirement for a group |
 | [7 · A finite expression with no last entry](07-infinity.md) | Can we read the fifth slip if there is no last slip? | Prove that every specified finite position has an answer |
+| [8 · What can a number do?](08-counting.md) | How can we tell two moves from eight? | Represent natural numbers by repetition, then add and multiply |
 
 ## A guide to the notation
 
@@ -36,6 +45,7 @@ Each lesson starts with something you can do by hand and gives it a short writte
 | `[x]` | Turn what follows into an operator waiting for x | [5](05-making.md) |
 | `f ∘ g` | Do g first and f second | [6](06-groups.md) |
 | `≈` | Two actions agree on every input allowed in this lesson | [6](06-groups.md) |
+| `2 f x` | Start at x and do f twice | [8](08-counting.md) |
 
 ## How this book relates to the research
 

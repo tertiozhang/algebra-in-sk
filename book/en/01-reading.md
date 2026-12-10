@@ -2,6 +2,15 @@
 
 # Lesson 1 · Reading an expression
 
+**Start with a calculation.** Think of x and y as cards. Read `→` as “take one step.” K takes two items and keeps the first. In the second line the entire group in parentheses is the first item.
+
+```text
+K x y → x
+K (K x y) z → K x y → x
+```
+
+Put a moon in place of x, a sun in place of y and a star in place of z. The second line takes two steps to reach the moon. Change the cards and see which positions determine the result. We call x, y and z **variables**. They let one line describe many calculations.
+
 Put two cards on a table, a moon on the left and a sun on the right. Ask a friend to follow one instruction.
 
 > When you see K, take the next two items. Keep the first and discard the second.

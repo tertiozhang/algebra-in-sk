@@ -2,6 +2,16 @@
 
 # Lesson 4 · The laws two choices share
 
+**Splice twice.** The notation `p ⋆ q` gives p and q to a splice operator J. In the first line, keep the first slot on the left and the second slot on the right. We build J in the next lesson.
+
+```text
+C[u,v] ⋆ C[w,z] →* C[u,z]
+(C[u,v] ⋆ C[w,z]) ⋆ C[a,b] →* C[u,b]
+C[u,v] ⋆ (C[w,z] ⋆ C[a,b]) →* C[u,b]
+```
+
+Cover the answers to the last two lines. The parentheses in the second line give `C[u,z]` first. Those in the third line give `C[w,b]` first. The intermediate results differ, yet both routes end at `C[u,b]`. Agreement after regrouping, with the order unchanged, is called **associativity**. The six variables can hold arbitrary contents. Try colors and shapes next.
+
 Put a red circle beside a blue square. Make a new card by taking the color from the left card and the shape from the right. Guess the result before looking at the picture.
 
 ![The red circle supplies the color and the blue square supplies the shape, giving a red square](../../docs/splice.svg)
