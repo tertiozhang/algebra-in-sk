@@ -651,6 +651,43 @@ const Symbolic = (() => {
     };
   }
 
+  function consecutiveTools(data) {
+    const {I,numeral} = numbers(data), {observe,value} = partitionTools(data);
+    const t = Object.fromEntries(Object.entries(data.consecutiveRuns).map(([k,v]) => [k,parse(v)]));
+    const nil = parse(data.partitions.nil), cons = parse(data.partitions.cons);
+    const list = xs => xs.reduceRight((r,x) => apply(cons,numeral(x),r),nil);
+    function pair(term,a,b) {
+      const out = apply(term,numeral(a),numeral(b));
+      return [value([out,"K"]),value([out,["K",I]])];
+    }
+    function runs(n) {
+      const rows = [];
+      for (let d = 1; d <= n; d += 2) if (n%d === 0) {
+        const [a,k] = pair(t.at,n,d), [back,q] = pair(t.back,a,k);
+        if (back !== d || back*q !== n) throw Error("Invalid run certificate");
+        rows.push({d,a,k,q});
+      }
+      return rows;
+    }
+    const roof = (n,ds) => value(apply(t.roof,numeral(n),list(ds)));
+    // The measuring device knows the total. The decoder only gets readings.
+    function longest(n) {
+      let best = 1;
+      for (let k = 1; k*(k+1) <= 2*n; k++) {
+        if ((2*n)%k === 0 && (2*n/k-k)%2 === 1) best = k;
+      }
+      return best;
+    }
+    function decode(xs,ys) {
+      const term = ys === undefined ? [t.decode,list(xs)] : apply(t.solve,list(xs),list(ys));
+      const kind = observe(apply(term,["K","exact"],["K","tail"],"unknown"));
+      if (kind === "unknown") return null;
+      if (kind !== "exact" && kind !== "tail") throw Error("Invalid result tag");
+      return {kind,n:value(apply(term,I,I,"unknown"))};
+    }
+    return {runs,roof,longest,decode};
+  }
+
   function residuePairTools(data) {
     const {numeral} = numbers(data), {value} = partitionTools(data);
     const t = Object.fromEntries(Object.entries(data.residuePairs).map(([k,v]) => [k,parse(v)]));
@@ -1380,5 +1417,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

@@ -3254,4 +3254,116 @@ If we had discarded the slips and kept only the two original readings, no progra
 
 [Try another modulus](https://tertiozhang.github.io/algebra-in-sk/#numbers/residue-pairs) · [Which orders preserve remainders?](../../research/residue_pairs.md) · [Replay](../../research/residue_pairs.py)
 
+## Can the longest sum reveal a hidden number?
+
+A box hides a positive integer. You may ask the box to multiply it by any positive integer. It answers just one question. What is the greatest number of consecutive positive integers that add up to the result? A single term counts. For example, 9 can be written as 9, 4 + 5 or 2 + 3 + 4, so the reading is 3.
+
+### From an odd divisor to a whole run
+
+First try the calculation inside the box. Split n objects into an odd number d of equal groups with q objects each and nothing left over. We call d an odd divisor of n. Write `Pair a l` for a run starting at a with l terms. Recall successor N, predecessor P, three-way choice C, multiplication B, addition Plus and the quotient and remainder operation DivMod. The term `u P q` takes u steps back from q. Use Lesson 5 to eliminate the bracketed letters.
+
+```text
+Pair := [abh] h a b
+Half := [x] DivMod x 2 K
+Odd  := [dqu] Pair (u P q) d
+Even := [qu] Pair (N (q P u)) (B 2 q)
+From := [dq] ([u] C u q (Odd d q u) (Even q u) (Even q u)) (Half d)
+At   := [nd] From d (DivMod n d K)
+```
+
+`Half d` gives the quotient u on dividing d by 2. Put q in the middle and write u numbers on each side. Two entries equally far from the middle add up to two copies of q. If the left end stays positive, we have d terms. If it reaches zero or below, take 2q terms starting at u−q+1 instead. The ends add to 2u+1, which is d, and there are q such pairs.
+
+```text
+At 15 1  ↝ From 1 15 ↝ Pair 15 1     15
+At 15 3  ↝ From 3 5  ↝ Pair 4 3      4 + 5 + 6
+At 15 5  ↝ From 5 3  ↝ Pair 1 5      1 + 2 + 3 + 4 + 5
+At 15 15 ↝ From 15 1 ↝ Pair 7 2      7 + 8
+```
+
+Look at the last row. Going seven steps left from 1 would include negative numbers and zero. Cancel opposite numbers in pairs and remove zero. Only 7 and 8 remain. `Even` gives the new start and length directly.
+
+### Can we go back?
+
+`Back` first divides the length by 2, obtaining quotient v and remainder r. For an odd length, the divisor is the length and the group size is the middle number. For an even length, the divisor is the sum of the ends and the group size is half the length. `Roof` reads the length for each odd divisor and keeps the largest. Brackets with commas denote lists as before. For example, `[1,3]` means `Cons 1 (Cons 3 Nil)`.
+
+```text
+Back := [al] DivMod l 2 ([vr]
+          r (K (Pair l (Plus a v))) (Pair (Plus l (P (B 2 a))) v))
+Max  := [lv] C l v v l l
+Roof := [nt] Fold ([dv] Max (At n d (K I)) v) 0 t
+
+Back 7 2 ↝ Pair 15 1
+Back 4 3 ↝ Pair 3 5
+Roof 15 [1,3,5,15] ↝ 5
+```
+
+A run recovers the grouping, and the grouping recovers the original run. So there is one way to write the total for each odd divisor. Starting at 1 and doubling gives 1, 2, 4, 8, 16 and so on. Each has just one odd divisor, 1, and only the one-term sum.
+
+### Hide the total
+
+Ask about the original number, twice that number, four times that number, then eight times. The first column below gives away the answers for checking. The decoder receives only the readings in one row.
+
+```text
+               n    2n    4n    8n
+15             5     5     8    15
+20             5     5     5     5
+30             5     8    15    15
+40             5     5     5     5
+80             5     5     5     5
+threshold      2     4     8    16
+```
+
+For 15 we read 5 twice, yet the next reading is 8. Stopping on a repeat can give a wrong answer. Stop **the first time the reading is smaller than the bottom entry** in its column. That reading is the largest odd divisor of the original number. Doubling never changes the odd divisors. As long as the largest one is still hidden, its run is at least as long as the bottom entry.
+
+Count how many times the final reading repeats after it first appears. If the row ever changed, double the final reading once per repeat. The row for 30 ends with 15, 15, giving 15 × 2. If the entire row stayed constant, a whole family remains. `Tail 20` means 20, 40, 80, 160 and so on by doubling. `Unknown` means we still need another reading.
+
+```text
+Decode [5,5]       ↝ Unknown
+Decode [5,5,8,15]  ↝ Exact 15
+Decode [5,8,15,15] ↝ Exact 30
+Decode [5,5,5]     ↝ Tail 20
+```
+
+### Change the question
+
+Restart from the original number. Ask about three times that number, then nine times, then twenty-seven times. Keep going as long as the reading triples. The first time it falls short, halve the new reading and multiply by the original constant reading. For 40 the readings go from 5 to 15, then reach only 16 instead of 45. We get 5 × 8 = 40.
+
+```text
+Solve [5,5,5] [8]      ↝ Exact 20
+Solve [5,5,5] [15]     ↝ Unknown
+Solve [5,5,5] [15,16]  ↝ Exact 40
+Solve [5,5,5] [15,32]  ↝ Exact 80
+```
+
+Why 3? Write the original number as an odd part m times a factor obtained by doubling 1 repeatedly. Double that factor once more and call it b. A constant row means m is smaller than b. Tripling the number triples its odd part while b stays fixed. When the odd part first passes b it is still below 3b. Every smaller divisor of that odd part is at most a third of it, hence below b. Only the odd part itself can give the longest run. Its length is exactly b.
+
+### Expand the two list readers
+
+Save these definitions for when you want to replay the calculation. `Walk` keeps the bottom entry b, the latest reading z, a candidate w and a result tag h. Here b is just the stopping threshold from the table. `Fresh` starts a new candidate on a change. `Repeat` doubles the candidate on a repeat.
+
+```text
+Exact   := [wabc] a w
+Tail    := [wabc] b w
+Unknown := [abc] c
+Twice   := B 2
+Fresh   := [gbxt] g g (Twice b) x x Exact t
+Repeat  := [gbwhxt] g g (Twice b) x (Twice w) h t
+Follow  := [gbzwhxt] C x z (Fresh g b x t)
+                    (Repeat g b w h x t) (Fresh g b x t)
+Again   := [gbzwht] t (Follow g b z w h) Unknown
+Walk    := [gbzwht] C z b (h w) (Again g b z w h t) (Again g b z w h t)
+Start   := [zt] Walk Walk 2 z z Tail t
+Decode  := [t] t Start Unknown
+```
+
+`Solve` first reads the doubling record x. Only a `Tail` result sends `Triple` to the second list y. The lists contain lengths alone.
+
+```text
+Triple := [gmzt] t ([yr] C y (B 3 z)
+                 (Exact (B m (Half y))) (g g m y r) Unknown) Unknown
+Solve  := [xy] Decode x Exact ([w] x ([mu] Triple Triple m m y) Unknown) Unknown
+```
+
+[Guess the hidden number](https://tertiozhang.github.io/algebra-in-sk/#numbers/consecutive-runs) · [Why we can stop and why there is no fixed budget](../../research/consecutive_runs.md) · [Replay](../../research/consecutive_runs.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

@@ -3254,4 +3254,116 @@ Pick 18 1 9 12 ↝ 9
 
 [换一个模数试试](https://tertiozhang.github.io/algebra-in-sk/#numbers/residue-pairs) · [哪些排法能保留余数](../../研究日志.md#L5960) · [演算程序](../../research/residue_pairs.py)
 
+## 只看最长的连加能猜出原数吗
+
+一个盒子里藏着一个正整数。你可以要求盒子把这个数放大几倍。盒子每次只回答一个问题。把结果写成连续正整数之和，最长能写几项？允许只写一项。比如 9 可以写成 9、4 + 5 或 2 + 3 + 4，读数就是 3。
+
+### 用奇因数找到一整段
+
+先做一遍盒子里的计算。把总数 n 分成 d 组，每组 q 个，d 是奇数，正好分完。我们把这样的 d 叫作 n 的奇因数。用 `Pair a l` 表示从 a 开始、共 l 项的一段。沿用本课的后继 N、前驱 P、三路选择 C、乘法 B、加法 Plus 和商余对 DivMod。`u P q` 就是从 q 退 u 步。方括号里的字母按第五课的方法消去。
+
+```text
+Pair := [abh] h a b
+Half := [x] DivMod x 2 K
+Odd  := [dqu] Pair (u P q) d
+Even := [qu] Pair (N (q P u)) (B 2 q)
+From := [dq] ([u] C u q (Odd d q u) (Even q u) (Even q u)) (Half d)
+At   := [nd] From d (DivMod n d K)
+```
+
+`Half d` 给出 d 除以 2 的商 u。先把 q 放在中间，在左右各写 u 个数，每对离中间一样远的数加起来都是两份 q。若左端仍为正，就有了 d 项。若会碰到 0，就换成 2q 项，从 u−q+1 开始。这时首尾相加是 2u+1，也就是 d，一共有 q 对。
+
+```text
+At 15 1  ↝ From 1 15 ↝ Pair 15 1     15
+At 15 3  ↝ From 3 5  ↝ Pair 4 3      4 + 5 + 6
+At 15 5  ↝ From 5 3  ↝ Pair 1 5      1 + 2 + 3 + 4 + 5
+At 15 15 ↝ From 15 1 ↝ Pair 7 2      7 + 8
+```
+
+最后一行最有意思。从 1 往左退七步，会写出一串负数和零。把相反的数两两消掉，再拿掉零，正好剩下 7 和 8。`Even` 直接写出了消去后的起点和长度。
+
+### 能从一段数走回去吗
+
+`Back` 先把长度除以 2，得到商 v 和余数 r。长度为奇数，奇因数就是长度，每组的个数是中间那个数。长度为偶数，奇因数是首尾之和，每组的个数是长度的一半。`Roof` 对每个奇因数取出长度，保留最大的。这里带逗号的方括号表示前面学过的表，例如 `[1,3]` 就是 `Cons 1 (Cons 3 Nil)`。
+
+```text
+Back := [al] DivMod l 2 ([vr]
+          r (K (Pair l (Plus a v))) (Pair (Plus l (P (B 2 a))) v))
+Max  := [lv] C l v v l l
+Roof := [nt] Fold ([dv] Max (At n d (K I)) v) 0 t
+
+Back 7 2 ↝ Pair 15 1
+Back 4 3 ↝ Pair 3 5
+Roof 15 [1,3,5,15] ↝ 5
+```
+
+走过去再走回来，起点和长度能还原分组，分组也能还原原来的一段。因此有几个奇因数，就有几种写法。1、2、4、8、16 等不断翻倍的数都只有奇因数 1，只能写一项。
+
+### 现在把总数藏起来
+
+先问原数，再问它的两倍、四倍、八倍。下表第一列是为了核对才写出的答案。盒子只把一行中的读数交给解码器。
+
+```text
+               n    2n    4n    8n
+15             5     5     8    15
+20             5     5     5     5
+30             5     8    15    15
+40             5     5     5     5
+80             5     5     5     5
+threshold      2     4     8    16
+```
+
+15 连续两次读到 5，第三次却变成了 8。只凭相邻两次相等就停，会猜错。请在读数**第一次小于底行的数**时停下。这一刻的读数就是原数最大的奇因数。原因是翻倍不会改变奇因数。最大的奇因数若还没露面，它对应的那一段至少有底行那么长。
+
+看最后的数从第一次出现起又重复了几次。只要整行曾经变过，每多重复一次就把最后的数翻一倍。30 的末尾是 15、15，所以答案是 15 × 2。若从头到尾都一样，就只能知道一串可能的数。`Tail 20` 表示 20、40、80、160，接着一直翻倍。`Unknown` 表示读数还不够。
+
+```text
+Decode [5,5]       ↝ Unknown
+Decode [5,5,8,15]  ↝ Exact 15
+Decode [5,8,15,15] ↝ Exact 30
+Decode [5,5,5]     ↝ Tail 20
+```
+
+### 换一种问法
+
+从原数重新出发，问三倍、九倍、二十七倍。只要新读数是上一个的三倍，就继续。第一次没有达到三倍时，把这个新读数减半，乘上原来那个不动的数。以 40 为例，先从 5 变成 15，接下来只有 16，没有达到 45。于是 5 × 8 = 40。
+
+```text
+Solve [5,5,5] [8]      ↝ Exact 20
+Solve [5,5,5] [15]     ↝ Unknown
+Solve [5,5,5] [15,16]  ↝ Exact 40
+Solve [5,5,5] [15,32]  ↝ Exact 80
+```
+
+为什么偏偏选 3？把原数分成奇数部分 m 和一份由 1 不断翻倍得到的因数。把这份因数再翻一倍，叫作 b。读数一直不变时，m 小于 b。每乘一次 3，奇数部分就扩大三倍，b 不变。第一次超过 b 时，新的奇数部分还不到 3b。它的其他因数至多是它的三分之一，所以全都小于 b。最长的一段只能来自它自己，长度恰好是 b。
+
+### 展开两个读表的符号
+
+下面可以留到想亲手展开时再读。`Walk` 记住底行的数 b、刚读到的 z、候选答案 w 和答案种类 h。这里 b 只表示表里的停止门槛。`Fresh` 在读数变化时重记答案，`Repeat` 在读数重复时把候选翻倍。
+
+```text
+Exact   := [wabc] a w
+Tail    := [wabc] b w
+Unknown := [abc] c
+Twice   := B 2
+Fresh   := [gbxt] g g (Twice b) x x Exact t
+Repeat  := [gbwhxt] g g (Twice b) x (Twice w) h t
+Follow  := [gbzwhxt] C x z (Fresh g b x t)
+                    (Repeat g b w h x t) (Fresh g b x t)
+Again   := [gbzwht] t (Follow g b z w h) Unknown
+Walk    := [gbzwht] C z b (h w) (Again g b z w h t) (Again g b z w h t)
+Start   := [zt] Walk Walk 2 z z Tail t
+Decode  := [t] t Start Unknown
+```
+
+`Solve` 先看翻倍记录 x。只有读到 `Tail` 才会请 `Triple` 检查第二张表 y。表中只放项数，不放原数。
+
+```text
+Triple := [gmzt] t ([yr] C y (B 3 z)
+                 (Exact (B m (Half y))) (g g m y r) Unknown) Unknown
+Solve  := [xy] Decode x Exact ([w] x ([mu] Triple Triple m m y) Unknown) Unknown
+```
+
+[试着猜盒子里的数](https://tertiozhang.github.io/algebra-in-sk/#numbers/consecutive-runs) · [停止条件与次数限制的证明](../../研究日志.md#L6031) · [演算程序](../../research/consecutive_runs.py)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。

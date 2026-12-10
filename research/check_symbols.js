@@ -867,6 +867,40 @@ console.log("145 pairs of schedules and 6 triples in both forms");
   console.log(count,"residue pairs observed by SK");
 }
 
+{
+  const cs = Symbolic.consecutiveTools(SK_NUMBERS);
+  let count = 0, restarts = 0;
+  for (const n of [...Array.from({length:45},(_,i) => i+1),48,64,80,100,120]) {
+    const rows = cs.runs(n), spans = [];
+    for (let a=1; a<=n; a++) {
+      let sum = 0;
+      for (let k=1; sum<n; k++) {
+        sum += a+k-1;
+        if (sum === n) spans.push(a+","+k);
+      }
+    }
+    assert.deepEqual(Array.from(rows,r => r.a+","+r.k).sort(),spans.sort());
+    if (n <= 15) assert.equal(cs.roof(n,rows.map(r=>r.d)),cs.longest(n));
+    const xs = [], ys = [];
+    let result = null;
+    for (let i=0; !result && i<10; i++) {
+      xs.push(cs.longest(n*2**i));
+      result = cs.decode(xs);
+    }
+    assert.ok(result);
+    if (result.kind === "tail") {
+      restarts++;
+      assert.equal(xs[0]*2**(xs.length-1),result.n);
+      for (let i=1; !cs.decode(xs,ys) && i<=8; i++) ys.push(cs.longest(n*3**i));
+    }
+    const answer = cs.decode(xs,ys);
+    assert.equal(answer.kind,"exact");
+    assert.equal(answer.n,n);
+    count++;
+  }
+  console.log(count,"consecutive sum puzzles,",restarts,"tripling restarts");
+}
+
 const pt = Symbolic.partitionTools(SK_NUMBERS);
 let partitionsChecked = 0;
 function doublePartitions(m) {

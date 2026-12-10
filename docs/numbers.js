@@ -1885,6 +1885,68 @@
   el("rpTerm").textContent = SK_NUMBERS.residuePairs.pick;
   changeResidueModulus();
 
+  const cs = Symbolic.consecutiveTools(SK_NUMBERS);
+  const csPuzzle = el("csPuzzle"), csNext = el("csNext");
+  const csTotals = [40,15,20,80,25,10,45,1];
+  const doubles = [], triples = [];
+  let tripling = false;
+  function measureRun() {
+    const n = csTotals[+csPuzzle.value];
+    const multiplier = tripling ? 3**(triples.length+1) : 2**doubles.length;
+    const length = cs.longest(n*multiplier);
+    (tripling ? triples : doubles).push(length);
+    const row = el("csTable").insertRow();
+    for (const cell of [tripling ? "Triple" : "Double",multiplier+" × hidden",length]) {
+      row.insertCell().textContent = cell;
+    }
+    const first = cs.decode(doubles);
+    const answer = cs.decode(doubles,triples);
+    const clue = el("csClue");
+    if (answer) {
+      csNext.disabled = true;
+      clue.textContent = tripling
+        ? "The length fell short of tripling. Multiply "+doubles[0]+" by half of "+length+"."
+        : "The final reading gives the largest odd divisor. Double it once for each repeat at the end.";
+      el("csAnswer").textContent = "The hidden number is "+answer.n+".";
+      const list = el("csList");
+      list.replaceChildren();
+      for (const {d,a,k,q} of cs.runs(answer.n)) {
+        const li = document.createElement("li");
+        li.textContent = d+" × "+q+" → "+Array.from({length:k},(_,i) => a+i).join(" + ");
+        list.append(li);
+      }
+      el("csReveal").hidden = false;
+    } else if (first) {
+      tripling = true;
+      clue.textContent = triples.length
+        ? "The length tripled to "+length+". Triple the total again."
+        : "Doubling leaves "+first.n+", "+2*first.n+", "+4*first.n+", … possible. Start again at the hidden number and triple it.";
+    } else {
+      clue.textContent = "The reading is at least "+2*multiplier+". Double the total and read again.";
+    }
+  }
+  function startRun() {
+    doubles.length = triples.length = 0;
+    tripling = false;
+    csNext.disabled = false;
+    el("csReveal").hidden = true;
+    const table = el("csTable");
+    table.replaceChildren();
+    const head = table.insertRow();
+    for (const label of ["Series","Total","Longest run"]) {
+      const th = document.createElement("th");
+      th.scope = "col";
+      th.textContent = label;
+      head.append(th);
+    }
+    measureRun();
+  }
+  csTotals.forEach((_,i) => csPuzzle.add(new Option("ABCDEFGH"[i],i)));
+  csPuzzle.onchange = el("csReset").onclick = startRun;
+  csNext.onclick = measureRun;
+  el("csTerm").textContent = SK_NUMBERS.consecutiveRuns.solve;
+  startRun();
+
   const partTools = Symbolic.partitionTools(SK_NUMBERS);
   const partTotal = el("partTotal"), partStart = el("partStart");
   const partText = p => p.length ? p.join(" + ") : "∅";

@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=respair1">
-  <script defer src="actions.js?v=respair1"></script>
-  <script defer src="symbols.js?v=respair1"></script>
-  <script defer src="numbers.js?v=respair1"></script>
-  <script defer src="atlas.js?v=respair1"></script>
+  <link rel="stylesheet" href="lesson.css?v=runs1">
+  <script defer src="actions.js?v=runs1"></script>
+  <script defer src="symbols.js?v=runs1"></script>
+  <script defer src="numbers.js?v=runs1"></script>
+  <script defer src="atlas.js?v=runs1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1325,6 +1325,32 @@ Fix j t c = c (Cut j) t</p>
             <p>The page groups the inputs and reduces them to each prime power. SK checks the sum and product and computes the local choices and minimum.</p>
             <p><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/residue_pairs.md">Where the information goes</a></p>
             <details><summary>Expanded SK term for the local choice</summary><p class="mdFormula" id="rpTerm"></p></details>
+          </details>
+        </section>
+        <section class="logicLab" id="consecutive-runs" aria-label="Consecutive sums">
+          <h2>Can the longest sum give away a hidden number?</h2>
+          <p>A machine hides a positive integer. Each time you ask, it reports only the longest way to write a total as a sum of consecutive positive integers. For example, 9 = 2 + 3 + 4 gives a reading of 3. A single term counts.</p>
+          <div class="logicInputs" id="csControls">
+            <label>Mystery <select id="csPuzzle"></select></label>
+            <button type="button" id="csNext">Read next length</button>
+            <button type="button" id="csReset">Start over</button>
+          </div>
+          <div aria-live="polite">
+            <table id="csTable" aria-label="Measurements of the hidden number"></table>
+            <p id="csClue"></p>
+            <div id="csReveal" hidden>
+              <p id="csAnswer"></p>
+              <p>Each odd divisor gives one sum. SK also recovers the divisor and quotient from each start and length.</p>
+              <ul id="csList"></ul>
+            </div>
+          </div>
+          <details>
+            <summary>Why switch from doubling to tripling?</summary>
+            <p>With divisor d and quotient q, the length is the smaller of d and 2q. Doubling the total keeps the same odd divisors. The longest length eventually reaches the largest one. Stop when the reading is below twice the current multiplier.</p>
+            <p>If all these readings match, the number could still be any member of a doubling sequence. Restart at the original number and multiply by 3 each time. The first reading that falls short of three times its predecessor determines the missing power of 2.</p>
+            <p>The page measures each length by testing possible run lengths. The SK decoder gets only the two lists of readings. Try A, C and D to see why doubling alone cannot always work.</p>
+            <p><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/consecutive_runs.md">Proof and stopping rule</a></p>
+            <details><summary>Expanded SK term for the decoder</summary><p class="mdFormula" id="csTerm"></p></details>
           </details>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
