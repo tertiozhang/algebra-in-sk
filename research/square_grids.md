@@ -128,4 +128,4 @@ print(plain, filtered, wins)
 
 This gives 2,304,506 versus 783,863 steps with 64 strict improvements. The same equation and requested order can have quite different costs even before applying a congruence.
 
-The representation, proof and compiler template were designed by hand. The program derives strides and offsets, and the closed SK wrapper selects a decoder or a miss. The classification concerns one exact grid per remainder. More general sieves and unions of grids are outside it. For earlier uses of congruence conditions in Diophantine search see [Elsenhans and Jahnel, sections 2 and 3](https://math.nyu.edu/`tschinke/WS04/pdf/jahnel.pdf). We make no historical priority claim.
+The representation, proof and compiler template were designed by hand. The program derives strides and offsets, and the closed SK wrapper selects a decoder or a miss. The classification concerns one exact grid per remainder. More general sieves and unions of grids are outside it. For earlier uses of congruence conditions in Diophantine search see [Elsenhans and Jahnel, sections 2 and 3](https://math.nyu.edu/~tschinke/WS04/pdf/jahnel.pdf). We make no historical priority claim.
