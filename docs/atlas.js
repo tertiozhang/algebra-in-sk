@@ -73,6 +73,7 @@ function select() {
     if (view === "compare") $("comparison").dispatchEvent(new Event("openExample"));
     if (view === "choose") $("threeWay").scrollIntoView({block:"start"});
     if (view === "parity") $("parity").scrollIntoView({block:"start"});
+    if (view === "flip") $("flip").scrollIntoView({block:"start"});
     return;
   }
   const comparing = (data?.models && !data.elements && SK_DATA[key]?.models && !SK_DATA[key].elements) ||

@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=parity1">
-  <script defer src="actions.js?v=parity1"></script>
-  <script defer src="symbols.js?v=parity1"></script>
-  <script defer src="numbers.js?v=parity1"></script>
-  <script defer src="atlas.js?v=parity1"></script>
+  <link rel="stylesheet" href="lesson.css?v=flip1">
+  <script defer src="actions.js?v=flip1"></script>
+  <script defer src="symbols.js?v=flip1"></script>
+  <script defer src="numbers.js?v=flip1"></script>
+  <script defer src="atlas.js?v=flip1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -148,6 +148,28 @@
           </details>
           <details id="paritySteps" class="steps"></details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/number_observation.py">Check the calculations ↗</a>
+        </section>
+        <section id="flip" class="logicLab" aria-label="Reduction order">
+          <h2>Which part should go first?</h2>
+          <p class="guide">If we only need to swap 0 and 1, five symbols suffice. Try the same expression in two different orders. Both use only the S and K rules.</p>
+          <div class="skline">H := S (S K K) K<br>H r →* r (K r)<br>H 0 →* 1 &nbsp; · &nbsp; H 1 →* 0</div>
+          <div class="logicInputs">
+            <label>Number <select id="flipN"></select></label>
+            <label>Test <select id="flipMode"><option value="odd">Odd?</option><option value="even">Even?</option></select></label>
+          </div>
+          <div id="flipResult" aria-live="polite"></div>
+          <div id="flipOrders" class="probePair" role="group" aria-label="Choose reduction order">
+            <button data-order="outer">Outside first<span></span><small></small></button>
+            <button data-order="inner">Inside first<span></span><small></small></button>
+          </div>
+          <p id="flipCost"></p>
+          <details><summary>What gets copied?</summary>
+            <p>Read H (H 0) from the outside and you get (H 0) (K (H 0)). Both copies of H 0 will be used. Start inside and H 0 becomes 1 before it gets copied. Now all that remains is H 1.</p>
+            <p>Outside first picks the leftmost outermost available step. Inside first picks the leftmost innermost one. Peak size counts S, K, f and x in the largest expression seen. No copies share work.</p>
+            <p>H works here because each flip returns exactly the other starting term. It cannot replace a general zero test. For example, H 2 f x stops at S (K x) x.</p>
+          </details>
+          <details id="flipSteps" class="steps"></details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/number_flip.py">Search and replay both orders ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>

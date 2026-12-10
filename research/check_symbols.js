@@ -70,6 +70,23 @@ for (const mode of ["odd", "even"]) {
 }
 console.log(flips, "parity calculations");
 
+let orders = 0;
+for (const mode of ["odd", "even"]) {
+  for (let n = 0; n <= SK_NUMBERS.parity.limit; n++) {
+    const outer = Symbolic.flip(SK_NUMBERS, "outer", mode, n);
+    const inner = Symbolic.flip(SK_NUMBERS, "inner", mode, n);
+    assert.equal(outer.path[0], inner.path[0]);
+    assert.equal(outer.path.at(-1), inner.path.at(-1));
+    assert.equal(inner.rules.length, SK_NUMBERS.parity[mode][n].V7);
+    for (const [name, run] of Object.entries({outer, inner})) {
+      const peak = Math.max(...run.path.map(t => t.match(/[SKfx]/g).length));
+      assert.equal(peak, SK_NUMBERS.flip[mode][n][name].peak);
+      orders++;
+    }
+  }
+}
+console.log(orders, "flip traces including peak sizes");
+
 let decisions = 0;
 assert.equal(Object.keys(SK_NUMBERS.tests).length, 16);
 for (const bits of Object.keys(SK_NUMBERS.tests)) {

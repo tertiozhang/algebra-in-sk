@@ -13775,5 +13775,272 @@ const SK_NUMBERS = {
         "V7": 113
       }
     ]
+  },
+  "flip": {
+    "term": "((S ((S K) K)) K)",
+    "odd": [
+      {
+        "outer": {
+          "steps": 6,
+          "peak": 15
+        },
+        "inner": {
+          "steps": 6,
+          "peak": 15
+        }
+      },
+      {
+        "outer": {
+          "steps": 8,
+          "peak": 18
+        },
+        "inner": {
+          "steps": 8,
+          "peak": 18
+        }
+      },
+      {
+        "outer": {
+          "steps": 25,
+          "peak": 41
+        },
+        "inner": {
+          "steps": 19,
+          "peak": 27
+        }
+      },
+      {
+        "outer": {
+          "steps": 33,
+          "peak": 59
+        },
+        "inner": {
+          "steps": 27,
+          "peak": 34
+        }
+      },
+      {
+        "outer": {
+          "steps": 75,
+          "peak": 82
+        },
+        "inner": {
+          "steps": 38,
+          "peak": 41
+        }
+      },
+      {
+        "outer": {
+          "steps": 83,
+          "peak": 110
+        },
+        "inner": {
+          "steps": 46,
+          "peak": 48
+        }
+      },
+      {
+        "outer": {
+          "steps": 175,
+          "peak": 143
+        },
+        "inner": {
+          "steps": 57,
+          "peak": 55
+        }
+      },
+      {
+        "outer": {
+          "steps": 183,
+          "peak": 181
+        },
+        "inner": {
+          "steps": 65,
+          "peak": 62
+        }
+      },
+      {
+        "outer": {
+          "steps": 375,
+          "peak": 224
+        },
+        "inner": {
+          "steps": 76,
+          "peak": 69
+        }
+      },
+      {
+        "outer": {
+          "steps": 383,
+          "peak": 272
+        },
+        "inner": {
+          "steps": 84,
+          "peak": 76
+        }
+      },
+      {
+        "outer": {
+          "steps": 775,
+          "peak": 325
+        },
+        "inner": {
+          "steps": 95,
+          "peak": 83
+        }
+      },
+      {
+        "outer": {
+          "steps": 783,
+          "peak": 383
+        },
+        "inner": {
+          "steps": 103,
+          "peak": 90
+        }
+      },
+      {
+        "outer": {
+          "steps": 1575,
+          "peak": 446
+        },
+        "inner": {
+          "steps": 114,
+          "peak": 97
+        }
+      }
+    ],
+    "even": [
+      {
+        "outer": {
+          "steps": 5,
+          "peak": 14
+        },
+        "inner": {
+          "steps": 5,
+          "peak": 14
+        }
+      },
+      {
+        "outer": {
+          "steps": 10,
+          "peak": 17
+        },
+        "inner": {
+          "steps": 10,
+          "peak": 17
+        }
+      },
+      {
+        "outer": {
+          "steps": 18,
+          "peak": 38
+        },
+        "inner": {
+          "steps": 18,
+          "peak": 26
+        }
+      },
+      {
+        "outer": {
+          "steps": 45,
+          "peak": 55
+        },
+        "inner": {
+          "steps": 29,
+          "peak": 33
+        }
+      },
+      {
+        "outer": {
+          "steps": 53,
+          "peak": 77
+        },
+        "inner": {
+          "steps": 37,
+          "peak": 40
+        }
+      },
+      {
+        "outer": {
+          "steps": 115,
+          "peak": 104
+        },
+        "inner": {
+          "steps": 48,
+          "peak": 47
+        }
+      },
+      {
+        "outer": {
+          "steps": 123,
+          "peak": 136
+        },
+        "inner": {
+          "steps": 56,
+          "peak": 54
+        }
+      },
+      {
+        "outer": {
+          "steps": 255,
+          "peak": 173
+        },
+        "inner": {
+          "steps": 67,
+          "peak": 61
+        }
+      },
+      {
+        "outer": {
+          "steps": 263,
+          "peak": 215
+        },
+        "inner": {
+          "steps": 75,
+          "peak": 68
+        }
+      },
+      {
+        "outer": {
+          "steps": 535,
+          "peak": 262
+        },
+        "inner": {
+          "steps": 86,
+          "peak": 75
+        }
+      },
+      {
+        "outer": {
+          "steps": 543,
+          "peak": 314
+        },
+        "inner": {
+          "steps": 94,
+          "peak": 82
+        }
+      },
+      {
+        "outer": {
+          "steps": 1095,
+          "peak": 371
+        },
+        "inner": {
+          "steps": 105,
+          "peak": 89
+        }
+      },
+      {
+        "outer": {
+          "steps": 1103,
+          "peak": 433
+        },
+        "inner": {
+          "steps": 113,
+          "peak": 96
+        }
+      }
+    ]
   }
 };

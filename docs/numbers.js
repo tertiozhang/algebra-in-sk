@@ -168,6 +168,35 @@
   }
   parity();
 
+  const flipN = el("flipN"), flipMode = el("flipMode");
+  const orders = el("flipOrders").querySelectorAll("button");
+  let order = "inner";
+  for (let i = 0; i <= SK_NUMBERS.parity.limit; i++) flipN.add(new Option(i, i));
+  flipN.value = 12;
+  flipN.onchange = flipMode.onchange = flip;
+  for (const button of orders) {
+    button.onclick = () => { order = button.dataset.order; flip(); };
+  }
+  function flip() {
+    const mode = flipMode.value, n = +flipN.value;
+    const run = Symbolic.flip(SK_NUMBERS, order, mode, n);
+    const row = SK_NUMBERS.flip[mode][n];
+    el("flipResult").textContent = n + " H " + +(mode === "even") + " f x →* " +
+      run.path.at(-1) + "   ·   Is " + n + " " + mode + "? " + (run.answer ? "Yes" : "No");
+    for (const b of orders) {
+      const name = b.dataset.order;
+      b.setAttribute("aria-pressed", name === order);
+      b.querySelector("span").textContent = row[name].steps + " steps";
+      b.querySelector("small").textContent = "Peak size " + row[name].peak;
+    }
+    const saved = row.outer.steps - row.inner.steps;
+    el("flipCost").textContent = saved ?
+      "Starting inside saves " + saved + " steps by finishing each flip before copying its result." :
+      "Both orders take the same number of steps for this input.";
+    Symbolic.showSteps(el("flipSteps"), run);
+  }
+  flip();
+
   const labels = {
     "1110":"NAND", "0001":"AND", "0111":"OR", "0110":"Exclusive OR",
     "1001":"Equivalence", "1000":"NOR", "1101":"m implies n", "1011":"n implies m",

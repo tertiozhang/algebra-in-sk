@@ -262,4 +262,35 @@ Two flips always bring you back to the same reading. That is why removing pairs 
 
 [Try zero, five and twelve](https://tertiozhang.github.io/algebra-in-sk/#numbers/parity). Computing `Odd 5 f x` takes 61 steps with `V₆` and 46 with `V₇`. At each flip the two versions take six and three steps to reach the same expression. Five flips save fifteen steps. Open “Expand into S and K” to see which rule each step uses.
 
+## Which part should go first?
+
+We used a zero test to flip two numbers. What if we only ask for zero and one to trade places? The search found three shortest solutions, each with five S and K symbols. Call one of them `H`. Recall that `1` stands for `I` and `0` stands for `K I`.
+
+```text
+H := S I K = S (S K K) K
+
+H r → I r (K r) → K r (K r) (K r) → r (K r)
+H 0 →* 0 (K 0) → 1
+H 1 →* 1 (K 1) →* K 1 = 0
+```
+
+Each flip gives back the exact expression for the other number, ready for another flip. So `n H 0` tests for odd numbers and `n H 1` tests for even numbers. We can use twelve as `n` because it tells us how often to repeat the flip. The two starting terms cycle between zero and one. Using `H` as a general zero test would fail. For instance, `H 2 f x` stops at `S (K x) x`.
+
+Try two flips. Start on the outside. The rule for `H r` leaves two copies of `r`. Here each copy is an unfinished `H 0`.
+
+```text
+H (H 0) →* (H 0) (K (H 0))
+        →* 1 (K (H 0))
+        →* K (H 0)
+        →* K 1 = 0
+```
+
+Look at the second line. The first copy has become one, and the copy inside the parentheses still needs work. Go back to the start and do the inside first.
+
+```text
+H (H 0) →* H 1 →* 0
+```
+
+Both routes give zero. The stars on the arrows can hide many steps. [Switch between the two orders](https://tertiozhang.github.io/algebra-in-sk/#numbers/flip) for `12 H 0 f x`. Starting outside takes 1,575 steps. Starting inside takes 114. The starting expression and the two rules are identical. What changes is when we make the copies.
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

@@ -24,8 +24,7 @@ const Symbolic = (() => {
     return argument ? "(" + text + ")" : text;
   }
 
-  function next(t) {
-    if (typeof t === "string") return null;
+  function contract(t) {
     const [f, x] = t;
     if (Array.isArray(f)) {
       const [g, y] = f;
@@ -33,10 +32,21 @@ const Symbolic = (() => {
       if (Array.isArray(g) && g[0] === "S")
         return {rule: "S", term: [[g[1], x], [y, x]]};
     }
-    const left = next(f);
+    return null;
+  }
+
+  function next(t, inside = false) {
+    if (typeof t === "string") return null;
+    if (!inside) {
+      const root = contract(t);
+      if (root) return root;
+    }
+    const [f, x] = t;
+    const left = next(f, inside);
     if (left) return {rule: left.rule, term: [left.term, x]};
-    const right = next(x);
-    return right && {rule: right.rule, term: [f, right.term]};
+    const right = next(x, inside);
+    if (right) return {rule: right.rule, term: [f, right.term]};
+    return inside ? contract(t) : null;
   }
 
   function pair(u, v) {
@@ -44,11 +54,11 @@ const Symbolic = (() => {
     return [["S", [["S", identity], ["K", u]]], ["K", v]];
   }
 
-  function trace(term, goal, steps) {
+  function trace(term, goal, steps, inside = false) {
     const path = [write(term)];
     const rules = [];
     for (let i = 0; i < steps; i++) {
-      const change = next(term);
+      const change = next(term, inside);
       if (!change) throw Error("Stopped before the recorded step count");
       term = change.term;
       rules.push(change.rule);
@@ -131,6 +141,15 @@ const Symbolic = (() => {
       data.parity[mode][n][probe])};
   }
 
+  function flip(data, order, mode, n) {
+    const {numeral} = numbers(data);
+    const seed = +(mode === "even"), answer = (seed + n) % 2;
+    const term = [[numeral(n), parse(data.flip.term)], numeral(seed)];
+    const row = data.flip[mode][n][order];
+    return {answer, ...trace([[term, "f"], "x"], answer ? ["f", "x"] : "x",
+      row.steps, order === "inner")};
+  }
+
   function logic(data, bits, m, n) {
     const {numeral} = numbers(data);
     const row = data.tests[bits];
@@ -163,5 +182,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, logic, calculate, write, showSteps};
 })();
