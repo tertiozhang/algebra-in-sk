@@ -594,6 +594,33 @@ const Symbolic = (() => {
     };
   }
 
+  function boxTools(data) {
+    const {numeral} = numbers(data), {observe, read, value} = partitionTools(data);
+    const diff = parse(data.surjections.diff), fill = parse(data.surjections.fill);
+    const reader = apply(parse(data.clockMeet.read), "pair", "f", "x");
+    const count = (n,k,r) => value(apply(fill,numeral(n),numeral(k),numeral(r)));
+    return (n,k,r) => {
+      const rows = [];
+      for (let j = 0; j <= k; j++) {
+        const row = [];
+        for (let i = 0; i <= k-j; i++) {
+          const t = apply(diff,numeral(n),numeral(j),numeral(r+i));
+          const [[tag,p],q] = observe([t,reader]);
+          if (tag !== "pair") throw Error("Expected a signed difference");
+          const plus = read(p), minus = read(q);
+          row.push({plus, minus, net:plus-minus});
+        }
+        rows.push(row);
+      }
+      const total = count(n,k,r);
+      const old = n ? count(n-1,k,r) : 0;
+      const fewer = n && k ? count(n-1,k-1,r) : 0;
+      if (rows[k][0].net !== total || (n && (k+r)*old+k*fewer !== total))
+        throw Error("Box counts disagree");
+      return {rows,total,old,fewer};
+    };
+  }
+
   function forward(data, weights, n) {
     const {numeral} = numbers(data);
     const {unit, allow, at} = data.forward;
@@ -958,5 +985,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

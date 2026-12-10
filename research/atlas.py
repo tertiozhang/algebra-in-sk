@@ -74,6 +74,7 @@ from root_two import build as root_two_terms
 from quadratic_actions import build as quadratic_terms
 from quadratic_primes import build as quadratic_prime_terms
 from signed_quadratics import build as signed_terms
+from surjections import build as surjection_terms
 from first_mark import build as first_mark
 from stream_equality import build as streams
 from stream_integers import build as integers
@@ -299,6 +300,7 @@ if __name__ == "__main__":
     numbers["quadratic"] = quadratic_terms()
     numbers["quadraticPrimes"] = quadratic_prime_terms()
     numbers["signed"] = signed_terms()
+    numbers["surjections"] = surjection_terms()
     js += "const SK_NUMBERS = " + json.dumps(numbers, indent=2) + ";\n"
     if args.write:
         OUT.write_text(js, encoding="utf-8")

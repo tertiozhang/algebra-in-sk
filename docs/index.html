@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=signed1">
-  <script defer src="actions.js?v=signed1"></script>
-  <script defer src="symbols.js?v=signed1"></script>
-  <script defer src="numbers.js?v=signed1"></script>
-  <script defer src="atlas.js?v=signed1"></script>
+  <link rel="stylesheet" href="lesson.css?v=boxes1">
+  <script defer src="actions.js?v=boxes1"></script>
+  <script defer src="symbols.js?v=boxes1"></script>
+  <script defer src="numbers.js?v=boxes1"></script>
+  <script defer src="atlas.js?v=boxes1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -977,6 +977,37 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <strong>Flip</strong><div id="sqFlip" class="skline"></div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/signed_quadratics.md">Why the two factorizations agree up to a unit ↗</a>
+        </section>
+        <section class="logicLab" id="boxes" aria-label="Required boxes">
+          <h2>How many ways can we fill the boxes?</h2>
+          <p>Put each distinct item in one of three named boxes. A required box must receive at least one item. An optional box may be empty. Order inside a box does not matter.</p>
+          <div class="logicInputs">
+            <label>Items <select id="boxItems">
+              <option>0</option><option>1</option><option>2</option><option selected>3</option><option>4</option>
+            </select></label>
+            <label>Required boxes <select id="boxRequired">
+              <option>0</option><option>1</option><option>2</option><option selected>3</option>
+            </select></label>
+          </div>
+          <div aria-live="polite">
+            <div id="boxNames"></div>
+            <p id="boxStart"></p>
+            <div id="boxTriangle" aria-label="Successive differences"></div>
+            <p id="boxHow"></p>
+            <div id="boxTotal">
+              <div><strong>Signed count</strong><span id="boxSigned"></span></div>
+              <div><strong>Last item</strong><span id="boxLast"></span></div>
+            </div>
+            <p id="boxReason"></p>
+          </div>
+          <details>
+            <summary>Why does one subtraction require one box?</summary>
+            <p>Compare two counts with the same requirements. The right one allows one extra box. Subtract the assignments that avoid it and only those using it remain. Repeat to require another box.</p>
+            <p>Diff uses signed pairs to compute every entry. The page subtracts their two counts for display. Fill works in natural numbers, adding one item at a time. Both SK terms take the item count, the required count and the optional count in that order.</p>
+            <strong>Diff</strong><div id="boxDiff" class="skline"></div>
+            <strong>Fill</strong><div id="boxFill" class="skline"></div>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/surjections.md">How to reverse the differences and recover the original row ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>

@@ -2258,4 +2258,87 @@ Multiplying by U and then by V gets us back to the start. We call V the **multip
 
 [Add a cancelling pair](https://tertiozhang.github.io/algebra-in-sk/#numbers/signed) · [Why the routes always agree](../../research/signed_quadratics.md) · [Replay the calculations](../../research/signed_quadratics.py)
 
+## How many ways can we fill the boxes?
+
+Put three different cards into boxes A, B and C. Each card goes into one box. Ignore the order inside a box. How many assignments put at least one card in every box?
+
+Here are the symbols we need. `Pair a b` represents a−b, `Add` adds the two counts separately, `Neg` swaps them and `N` adds one.
+
+```text
+Power := [nx] Pair (n x) 0
+Delta := [fx] Add (f (N x)) (Neg (f x))
+Diff  := [njr] j Delta (Power n) r
+```
+
+The application `n x` repeats x a total of n times. Here it reads as x to the power n. With two boxes each card has two choices, giving 2 × 2 × 2 = 8 assignments for three cards. `Delta` takes a counting method f and returns another. It asks how many extra assignments we get by allowing one more box.
+
+```text
+Power 3 2 ⇒ Pair 8 0
+Delta (Power 3) 2
+  ⇒ Add (Pair 27 0) (Neg (Pair 8 0))
+  ⇒ Pair 27 8
+
+ 0     1     8    27
+    1     7    19
+       6    12
+          6
+```
+
+The top row counts assignments with 0, 1, 2 and 3 boxes. Each entry below it is the number above to its right minus the one above to its left. Look at 19. Of the 27 assignments into three boxes, 8 avoid C. The remaining 19 use C.
+
+Now look at 12. Among those 19 assignments, 7 use only boxes A and C with C required. Removing them guarantees that both B and C are used. Subtract the 6 assignments that avoid A and all three boxes are used. **Each round of adjacent differences makes one more box compulsory.**
+
+In `Diff n j r`, n counts cards, j counts required boxes and r counts optional boxes. Keep the two signed counts until the end.
+
+```text
+Diff 3 3 0 ⇒ Pair 30 24      30 − 24 = 6
+Diff 3 2 1 ⇒ Pair 28 16      28 − 16 = 12
+Trim (Diff 3 2 1) ⇒ Pair 12 0
+```
+
+Why 30 minus 24? Start with 27 and subtract three groups of 8, one for each box we can leave empty. An assignment putting every card into a single box is subtracted twice. Restore each of those 3 assignments once. That gives (27 + 3) − 24. This is **inclusion–exclusion**.
+
+### Add one card at a time
+
+`A` and `B` add and multiply natural numbers. `P` steps a positive number back once. `Base` gives the counts for no cards. Doing nothing works in exactly one way if no box is required, and in zero ways otherwise. `Grow` receives the whole old row f and produces the row for one more card.
+
+```text
+Base := [j] j (K 0) 1
+Grow := [rfj] A (B (A r j) (f j)) (B j (f (P j)))
+Fill := [njr] n (Grow r) Base j
+```
+
+Keep B and C required and A optional. Look at the last card.
+
+- If the first two cards already used B and C, they did so in 2 orders. The last card has 3 choices.
+- Otherwise the last card is the first to use B or C. Choose that box in 2 ways. The first two cards must avoid it and use the other required box at least once. That gives 4 − 1 = 3 assignments.
+
+```text
+Fill 3 2 1
+  ⇒ 3 × (Fill 2 2 1) + 2 × (Fill 2 1 1)
+  ⇒ 3 × 2 + 2 × 3
+  ⇒ 12
+```
+
+One route requires another box at each step. The other adds another card. Both count the same assignments.
+
+### Keep only the first number of each row
+
+Read 0, 1, 6, 6 down the left edge of the first triangle. Put those numbers in a new top row. This time add adjacent numbers.
+
+```text
+Join   := [fx] Add (f x) (f (N x))
+Encode := [fj] j Delta f 0
+Decode := [fj] j Join f 0
+
+ 0     1     6     6
+    1     7    12
+       8    19
+         27
+```
+
+Read the new left edge and 0, 1, 8, 27 are back! `Encode` and `Decode` each take a program that returns a number at any position and return another such program. This recovery works even for sequences with negative entries. Keep the signs throughout the calculation.
+
+[Change the requirements](https://tertiozhang.github.io/algebra-in-sk/#numbers/boxes) · [Why recovery always works](../../research/surjections.md) · [Replay the calculations](../../research/surjections.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

@@ -1328,6 +1328,49 @@
   el("sqCase").onchange = el("sqExtra").onchange = showSigned;
   showSigned();
 
+  const countBoxes = Symbolic.boxTools(SK_NUMBERS);
+  function showBoxes() {
+    const n = +el("boxItems").value, k = +el("boxRequired").value, r = 3-k;
+    const {rows,total,old,fewer} = countBoxes(n,k,r);
+    const names = el("boxNames"), triangle = el("boxTriangle");
+    names.replaceChildren();
+    triangle.replaceChildren();
+    for (let i = 0; i < 3; i++) {
+      const label = document.createElement("span");
+      label.textContent = "ABC"[i] + (i < k ? " · required" : " · optional");
+      if (i < k) label.className = "required";
+      names.append(label);
+    }
+    const sizes = rows[0].map((_,i) => r+i);
+    el("boxStart").textContent = k ?
+      "Start with unrestricted counts for " + sizes.join(", ") +
+        " boxes, in that order. Each lower entry is the right number above it minus the left." :
+      "All three boxes are optional. Each item has three choices.";
+    for (const row of rows) {
+      const line = document.createElement("div");
+      for (const cell of row) {
+        const span = document.createElement("span");
+        span.textContent = cell.net;
+        line.append(span);
+      }
+      triangle.append(line);
+    }
+    const {plus,minus} = rows[k][0];
+    el("boxHow").textContent = n === 0 ? "There is one empty assignment. It uses no boxes." :
+      n < k ? "There are fewer items than required boxes. No assignment can fill them all." :
+      "The bottom number counts the assignments that meet every requirement.";
+    el("boxSigned").textContent = plus + " − " + minus + " = " + total;
+    el("boxLast").textContent = n ? "3 × " + old + " + " + k + " × " + fewer + " = " + total :
+      (k ? "Required boxes remain empty → 0" : "No requirements → 1");
+    el("boxReason").textContent = !n ? "The recurrence starts here." : !k ?
+      "There is no required box to fill for the first time. The last item can go anywhere." :
+      "If all required boxes were already used, the last item has 3 choices. Otherwise it must fill the only missing box. Choose which required box that is and keep it out of the earlier assignments.";
+  }
+  el("boxDiff").textContent = SK_NUMBERS.surjections.diff;
+  el("boxFill").textContent = SK_NUMBERS.surjections.fill;
+  el("boxItems").onchange = el("boxRequired").onchange = showBoxes;
+  showBoxes();
+
   const partTools = Symbolic.partitionTools(SK_NUMBERS);
   const partTotal = el("partTotal"), partStart = el("partStart");
   const partText = p => p.length ? p.join(" + ") : "∅";

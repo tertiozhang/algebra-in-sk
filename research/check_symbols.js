@@ -593,6 +593,27 @@ console.log("145 pairs of schedules and 6 triples in both forms");
   console.log("5 signed products in two representations and two construction orders");
 }
 
+{
+  const boxes = Symbolic.boxTools(SK_NUMBERS);
+  for (let n = 0; n <= 4; n++) for (let k = 0; k <= 3; k++) {
+    const {rows,total} = boxes(n,k,3-k);
+    let direct = 0;
+    for (let word = 0; word < 3**n; word++) {
+      const used = new Set();
+      for (let i = 0; i < n; i++) used.add(Math.floor(word/3**i)%3);
+      if (Array.from({length:k},(_,i) => i).every(i => used.has(i))) direct++;
+    }
+    assert.equal(total,direct);
+    for (let j = 0; j <= k; j++) for (let i = 0; i <= k-j; i++) {
+      const {plus,minus} = rows[j][i];
+      const a = j && rows[j-1][i], b = j && rows[j-1][i+1];
+      assert.equal(plus, j ? b.plus+a.minus : (3-k+i)**n);
+      assert.equal(minus, j ? b.minus+a.plus : 0);
+    }
+  }
+  console.log("20 box counts checked against assignments and every difference row");
+}
+
 const pt = Symbolic.partitionTools(SK_NUMBERS);
 let partitionsChecked = 0;
 function doublePartitions(m) {

@@ -88,6 +88,8 @@
 
 [先取差还是先加入根号](research/signed_quadratics.py)核对 256 对整数输入、256 对四元输入、错误抵消的反例和五次区间动作往返。[中文推导](研究日志.md#L5070) · [英文证明](research/signed_quadratics.md) · [交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers/signed)
 
+[装盒计数与二项反演](research/surjections.py)核对 41 组带符号差分与自然数递推、24 次序列往返和 2,646 组整数对照。[中文推导](研究日志.md#L5163) · [英文证明](research/surjections.md) · [交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers/boxes)
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。
@@ -376,6 +378,7 @@ python3 -B research/root_two.py
 python3 -B research/quadratic_actions.py
 python3 -B research/quadratic_primes.py
 python3 -B research/signed_quadratics.py
+python3 -B research/surjections.py
 python3 -B research/atlas.py
 python3 -B research/semigroups.py
 python3 -B research/check_synthesis.py
