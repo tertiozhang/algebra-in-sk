@@ -90,7 +90,10 @@
 #prefixTable .picked{background:var(--tint);color:#4030ad;font-weight:700}
 #prefixTable .first{background:#d5f4ea;color:#126449}
 #squareAnswers{font:1.4rem/1.6 var(--math);color:#4030ad;margin-bottom:12px;white-space:pre-line}
-#squareRuns td{font-variant-numeric:tabular-nums;font-size:.96rem}
+#squareRuns td,#gridRuns td{font-variant-numeric:tabular-nums;font-size:.96rem}
+#gridTerm{max-height:13rem;overflow:auto}
+#gridRuns{width:100%}
+#gridRuns th,#gridRuns td{padding:8px 4px;white-space:normal}
 #squareRuns .fewest{background:#d5f4ea;color:#126449;font-weight:650}
 #squareTerms{max-height:18rem;overflow:auto;white-space:pre-wrap}
 #descentPath{font:1.25rem/1.5 var(--math);color:#4030ad}

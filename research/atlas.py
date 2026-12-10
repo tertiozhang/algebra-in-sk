@@ -58,6 +58,7 @@ from square_moduli import build as square_moduli
 from square_stars import build as square_stars
 from square_rewind import build as square_rewind
 from square_windows import build as square_windows
+from square_grids import build as square_grids
 from first_mark import build as first_mark
 from stream_equality import build as streams
 from stream_integers import build as integers
@@ -267,6 +268,7 @@ if __name__ == "__main__":
     numbers["stars"] = square_stars()
     numbers["rewind"] = square_rewind()
     numbers["windows"] = square_windows()
+    numbers["grids"] = square_grids()
     js += "const SK_NUMBERS = " + json.dumps(numbers, indent=2) + ";\n"
     if args.write:
         OUT.write_text(js, encoding="utf-8")

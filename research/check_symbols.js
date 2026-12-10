@@ -385,6 +385,20 @@ for (const {n, xy, gap, depth} of SK_NUMBERS.windows) {
   }
 }
 console.log("10 SK solutions and 15 square windows");
+for (const {n, rows} of SK_NUMBERS.grids.examples) {
+  rows.forEach(([pair, pa, pb, sa, sb], i) => {
+    [false, true].forEach(filtered => {
+      const run = Symbolic.gridSearch(SK_NUMBERS, i, n, filtered);
+      assert.equal(JSON.stringify(run.pair), JSON.stringify(pair));
+      assert.equal(run.trace.length, filtered ? pb : pa);
+      assert.equal(run.steps, filtered ? sb : sa);
+      if (filtered) run.trace.forEach(([x,y]) => {
+        assert(x <= y && (x*x+y*y)%4 === n%4);
+      });
+    });
+  });
+}
+console.log("28 SK grid searches with independent probe paths");
 
 let decisions = 0;
 assert.equal(Object.keys(SK_NUMBERS.tests).length, 16);

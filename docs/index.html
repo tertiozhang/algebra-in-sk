@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=window1">
-  <script defer src="actions.js?v=window1"></script>
-  <script defer src="symbols.js?v=window1"></script>
-  <script defer src="numbers.js?v=window1"></script>
-  <script defer src="atlas.js?v=window1"></script>
+  <link rel="stylesheet" href="lesson.css?v=grids1">
+  <script defer src="actions.js?v=grids1"></script>
+  <script defer src="symbols.js?v=grids1"></script>
+  <script defer src="numbers.js?v=grids1"></script>
+  <script defer src="atlas.js?v=grids1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -579,6 +579,32 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <p>The browser computes the short checks with integers. Both complete searches run in pure SK, including reading the answers. A short check can leave a question open even when a solution exists.</p>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/square_windows.md">How often does one square suffice? ↗</a>
+        </section>
+        <section class="logicLab" id="grids" aria-label="Residue grids">
+          <h2>Can we skip impossible pairs?</h2>
+          <p>A square leaves 0 or 1 on division by four. Use the remainder of n to choose a grid of first numbers and gaps, then run the same SK search.</p>
+          <div class="logicInputs">
+            <label>Target <select id="gridN"></select></label>
+            <label>Find <select id="gridOrder"><option>Smallest x</option><option>Smallest gap</option></select></label>
+          </div>
+          <p id="gridRule"></p>
+          <table id="gridRuns" aria-label="Grid search comparison">
+            <thead><tr><th>Grid</th><th>Answer</th><th>Probes</th><th>SK steps</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p id="gridStory" aria-live="polite"></p>
+          <details>
+            <summary>Compare the paths</summary>
+            <p>Each probe tests one pair (x, y). A repeated pair counts again. The browser reconstructs the paths with integers and checks the answers against both pure SK runs.</p>
+            <strong>Original</strong><div class="skline" id="gridPath0"></div>
+            <strong>Mod 4</strong><div class="skline" id="gridPath1"></div>
+          </details>
+          <details>
+            <summary>Inspect the SK selector</summary>
+            <p>Plan Search n selects a coordinate map or discards Search entirely. The program below is the wrapper for the selected order. Both runs include reading the result.</p>
+            <div class="skline" id="gridTerm"></div>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/square_grids.md">Why four is the largest modulus for one grid per remainder ↗</a>
         </section>
         <section class="logicLab" aria-label="Logic with numbers">
           <h2>What can numbers alone decide?</h2>

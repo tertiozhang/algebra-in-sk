@@ -334,6 +334,38 @@ const Symbolic = (() => {
     return readSolution(apply(parse(search), parse(decoders[index]), numbers(data).numeral(n), observer, "m"));
   }
 
+  function gridSearch(data, index, n, filtered) {
+    const {search, observer} = data.squares;
+    const run = filtered ? readSolution(apply(parse(data.grids.terms[index]),
+      parse(search), numbers(data).numeral(n), observer, "m")) : squares(data, index, n);
+    // Reconstruct probes with ordinary integers independently of the SK evaluation.
+    const trace = [], grid = filtered ? data.grids.grids[n % 4] : [1,0,1,0];
+    if (!grid) {
+      if (run.pair) throw Error("Unexpected solution in an empty grid");
+      return {...run, trace};
+    }
+    const [a,b,c,d] = grid;
+    let u = 0, v = 0, growing = true;
+    for (;;) {
+      const x = a*(index ? v : u)+b;
+      const y = index || filtered ? x+c*(index ? u : v)+d : v;
+      trace.push([x,y]);
+      const score = x*x + y*y;
+      if (score === n) {
+        if (String(run.pair) !== String([x,y])) throw Error("Grid disagrees with SK");
+        return {...run, trace};
+      }
+      if (growing && score < n) v++;
+      else if (growing) { growing = false; v--; }
+      else if (score < n) u++;
+      else if (v) v--;
+      else {
+        if (run.pair) throw Error("Miss disagrees with SK");
+        return {...run, trace};
+      }
+    }
+  }
+
   function squareWindow(n, width) {
     return [n, 2*n].map((t, i) => {
       const trials = [];
@@ -543,5 +575,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

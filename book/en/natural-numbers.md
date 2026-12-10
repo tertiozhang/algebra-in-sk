@@ -1188,4 +1188,58 @@ The first square alone left the question open. The two pure SK searches found th
 
 [Change one try to two](https://tertiozhang.github.io/algebra-in-sk/#numbers/windows) · [How often does the first square suffice?](../../research/square_windows.md) · [Replay](../../research/square_windows.py)
 
+## Can we keep impossible pairs out of the search?
+
+Find two natural numbers whose squares add to 50. Reuse addition `A`, successor `N` and the sum of squares `F`. `Twice` doubles one number. Here are two ways to read a position u,v as a pair.
+
+```text
+Twice := B 2
+D2    := [uvh] h (N (Twice u)) (N (A (Twice u) (Twice v)))
+G2    := [uvh] h (N (Twice v)) (N (A (Twice v) (Twice u)))
+
+D2 0 3 F ⇓ 50
+G2 0 2 F ⇓ 50
+```
+
+Why only odd numbers? Dividing 50 by 4 leaves 2. A square can only leave 0 or 1. To make 2, both squares must leave 1. Both numbers must be odd, and the gap between two odd numbers is even.
+
+In `D2`, u picks an odd number, starting at position 0. The other number is v steps of size two away. Hold u at zero and increase v. The only pairs tried are (1,1), (1,3), (1,5) and (1,7). The fourth already gives the smallest first number. `G2` swaps the jobs of u and v to find the smallest gap first.
+
+The input can choose how to read a position. In this table x is the smaller number and d is the gap. Together they give the pair (x,x+d).
+
+| Remainder on division by 4 | Choices for x | Choices for d |
+|---:|---|---|
+| 0 | Even | Even |
+| 1 | Any natural number | Odd |
+| 2 | Odd | Even |
+| 3 | No pairs | No pairs |
+
+<details>
+<summary>See how 50 selects D2 and 7 skips the whole search</summary>
+
+```text
+D0 := [uvh] h (Twice u) (A (Twice u) (Twice v))
+D1 := [uvh] h u (N (A u (Twice v)))
+Miss := K I
+Skip := K (K Miss)
+Send a := S I (K a)
+R := K (K (K I))
+Route := [n] n (Send R) R (K (K (K Skip))) (K (K (Send D2))) (K (Send D1)) (Send D0)
+Plan := [jn] Route n j n
+
+Route 50 Search →* Search D2
+Plan Search 50  ⇓ (1, 7)
+Plan Search 7   →* Miss
+```
+
+Each application of `Send R` removes a K from the current state until it reaches I. One more step returns to R. The four positions select one of three ways to read a pair or `Skip`. The term `Skip j n` discards both arguments without inspecting j. To search for the smallest gap, swap the roles of u and v in all three decoders.
+
+You can even replace the search program by the looping expression `(S I I) (S I I)`. On input 7, the same reduction order still reports no solution in 96 steps including readout. The remainder is 3, so the loop is never needed.
+
+</details>
+
+Finding the smallest first number for 50 originally took 11 probes and 14,706 SK steps. It now takes 4 probes and 5,809 steps. Try 13 too. The probe count drops from 8 to 7, yet the SK cost rises from 5,288 to 7,829. Computing the new coordinates takes work.
+
+[Compare the two paths](https://tertiozhang.github.io/algebra-in-sk/#numbers/grids) · [Why one grid per remainder stops at four](../../research/square_grids.md) · [Replay](../../research/square_grids.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

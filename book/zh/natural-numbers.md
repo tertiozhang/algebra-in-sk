@@ -1188,4 +1188,58 @@ F 17 7 ⇓ 338
 
 [把一次改成两次](https://tertiozhang.github.io/algebra-in-sk/#numbers/windows) · [这种短证明能覆盖多少题](../../研究日志.md#L3836) · [复核程序](../../research/square_windows.py)
 
+## 能让不可能的数对根本不出现吗？
+
+还是找两个自然数，使它们的平方和等于 50。沿用前面的加法 `A`、后继 `N` 和平方和 `F`。`Twice` 把一个数翻倍。先定义两种把位置 u、v 读成数对的办法。
+
+```text
+Twice := B 2
+D2    := [uvh] h (N (Twice u)) (N (A (Twice u) (Twice v)))
+G2    := [uvh] h (N (Twice v)) (N (A (Twice v) (Twice u)))
+
+D2 0 3 F ⇓ 50
+G2 0 2 F ⇓ 50
+```
+
+为什么只写奇数？50 除以 4 余 2。每个平方除以 4 只能余 0 或 1。要凑出 2，两边就都得余 1，也就是两个数都得是奇数。两个奇数的差一定是偶数。
+
+`D2` 把 u 读成第几个奇数，从 0 开始。v 决定两数相差几个 2。先把 u 固定在 0，逐个增加 v，就只会试 (1,1)、(1,3)、(1,5)、(1,7)。第四次已经找到了首项最小的解。`G2` 把 u 和 v 的职责对调，优先找差最小的解。
+
+还可以让输入自己决定用哪种读法。下表中 x 是较小的数，d 是两数的差。知道它们就能还原 (x,x+d)。
+
+| 平方和除以 4 的余数 | x 可以取 | d 可以取 |
+|---:|---|---|
+| 0 | 偶数 | 偶数 |
+| 1 | 任意自然数 | 奇数 |
+| 2 | 奇数 | 偶数 |
+| 3 | 没有可用的数对 | 没有可用的数对 |
+
+<details>
+<summary>展开看 50 怎样选中 D2，7 怎样跳过整个搜索</summary>
+
+```text
+D0 := [uvh] h (Twice u) (A (Twice u) (Twice v))
+D1 := [uvh] h u (N (A u (Twice v)))
+Miss := K I
+Skip := K (K Miss)
+Send a := S I (K a)
+R := K (K (K I))
+Route := [n] n (Send R) R (K (K (K Skip))) (K (K (Send D2))) (K (Send D1)) (Send D0)
+Plan := [jn] Route n j n
+
+Route 50 Search →* Search D2
+Plan Search 50  ⇓ (1, 7)
+Plan Search 7   →* Miss
+```
+
+`Send R` 让 `R` 每走一步就少一层 K，走到 I 再回到 R。四个位置分别选出三种读法或 `Skip`。`Skip j n` 会丢掉两个输入，连 j 是什么都不用知道。要改为优先找最小差，把三种读法里的 u、v 对调即可。
+
+还可以把搜索程序换成能一直循环的 `(S I I) (S I I)`。输入 7，按本书的规约顺序，连同读数仍只用 96 步就得出无解。因为 7 除以 4 余 3，根本不需要执行那个循环。
+
+</details>
+
+找 50 的最小首项，原来要试 11 次，用 14,706 步 SK 规约。现在试 4 次，用 5,809 步。再试 13，候选从 8 次减到 7 次，规约却从 5,288 步增加到 7,829 步。换读法本身也要做运算。
+
+[比较两条搜索路径](https://tertiozhang.github.io/algebra-in-sk/#numbers/grids) · [为什么单张网格最多能用到模 4](../../研究日志.md#L3900) · [复核程序](../../research/square_grids.py)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。

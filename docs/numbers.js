@@ -872,6 +872,37 @@
       "A short check ran out of room. The SK answers are still valid. Increase the number of squares to see the missing proof.";
   }
   winTarget.onchange = winWidth.onchange = showWindow;
+  const gridN = el("gridN"), gridOrder = el("gridOrder");
+  SK_NUMBERS.grids.examples.forEach(({n}) => gridN.add(new Option(n, n)));
+  function showGrid() {
+    const n = +gridN.value, i = gridOrder.selectedIndex;
+    const [plain, skip] = [false, true].map(f => Symbolic.gridSearch(SK_NUMBERS, i, n, f));
+    if (String(plain.pair) !== String(skip.pair)) throw Error("Different first answers");
+    const rules = ["x and the gap must both be even.", "the gap must be odd.",
+      "x must be odd and the gap even.", "no two squares can add to this remainder."];
+    el("gridRule").textContent = n + " leaves " + n%4 + " on division by 4, so " + rules[n%4];
+    const body = el("gridRuns").tBodies[0];
+    body.replaceChildren();
+    [plain, skip].forEach(({pair, trace, steps}, j) => {
+      const row = body.insertRow(), label = document.createElement("th");
+      label.scope = "row";
+      label.textContent = j ? "Mod 4" : "Original";
+      row.append(label);
+      row.insertCell().textContent = pair ? starCell(pair) : "None";
+      row.insertCell().textContent = trace.length;
+      row.insertCell().textContent = steps.toLocaleString("en-US");
+      el("gridPath" + j).textContent = trace.map(starCell).join(" → ") || "No point visited";
+    });
+    el("gridStory").textContent = !skip.trace.length ?
+      "The selector discards the search program before it tries a single pair." :
+      (skip.steps > plain.steps ? (n ? "Fewer probes, more SK steps. The coordinate arithmetic costs more than the saved probes." :
+        "Both programs try the origin. The selector adds work here.") :
+        "The first answer stays the same. The new coordinates save " +
+        (plain.steps-skip.steps).toLocaleString("en-US") + " SK steps, including selection and readout.");
+    el("gridTerm").textContent = "Plan = " + SK_NUMBERS.grids.terms[i];
+  }
+  gridN.onchange = gridOrder.onchange = showGrid;
+  showGrid();
   showWindow();
   showStar();
 
