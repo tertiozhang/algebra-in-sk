@@ -127,6 +127,7 @@ function select() {
     if (view === "prefix-paths") $("prefix-paths").scrollIntoView({block:"start"});
     if (view === "fair-draws") $("fair-draws").scrollIntoView({block:"start"});
     if (view === "divisor-lamps") $("divisor-lamps").scrollIntoView({block:"start"});
+    if (view === "prufer-trees") $("prufer-trees").scrollIntoView({block:"start"});
     if (view === "hilbert-factors") $("hilbert-factors").scrollIntoView({block:"start"});
     if (view === "clocks") $("clocks").scrollIntoView({block:"start"});
     if (view === "rationals") $("rationals").scrollIntoView({block:"start"});

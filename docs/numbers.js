@@ -1604,6 +1604,59 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const ptTools=Symbolic.pruferTreeTools(SK_NUMBERS);
+  const ptDigits=["ptFirst","ptSecond","ptThird"].map(el), ptEdge=el("ptEdge");
+  for (const input of ptDigits) for (let i=1;i<=5;i++) input.add(new Option(i,i));
+  ptDigits[2].value="2";
+  for (let a=1;a<=5;a++) for (let b=a+1;b<=5;b++) ptEdge.add(new Option(a+"–"+b,[a,b].join(",")));
+  ptEdge.value="1,3";
+  let ptTree;
+  function markTreeEdge() {
+    const [a,b]=ptEdge.value.split(",").map(Number);
+    const has=ptTree.edges.some(([u,v])=>(a===u && b===v)||(a===v && b===u));
+    const family=ptTree.family, hits=ptTree.edgeCount(a,b);
+    el("ptShare").textContent="Edge "+a+"–"+b+(has?" is present. ":" is absent. ")+
+      "Keeping all five degrees, "+hits+" of "+family+" possible trees contain this edge.";
+    const canvas=el("ptDrawing"), ctx=canvas.getContext("2d");
+    // Subtrees occupy consecutive arcs, so two drawn edges never cross.
+    const points=[], neighbors=Array.from({length:6},()=>[]);
+    for (const [u,v] of ptTree.edges) { neighbors[u].push(v); neighbors[v].push(u); }
+    let placed=0;
+    function place(v,parent) {
+      const angle=(placed++*2/5-.5)*Math.PI;
+      points[v-1]=[320+220*Math.cos(angle),180+135*Math.sin(angle)];
+      for (const child of neighbors[v]) if (child!==parent) place(child,v);
+    }
+    place(1,0);
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    for (const [u,v] of ptTree.edges) {
+      ctx.beginPath();
+      ctx.moveTo(...points[u-1]);
+      ctx.lineTo(...points[v-1]);
+      const marked=Math.min(u,v)===a && Math.max(u,v)===b;
+      ctx.strokeStyle=marked?"#5045ba":"#7d879c";
+      ctx.lineWidth=marked?9:4;
+      ctx.stroke();
+    }
+    for (const [i,[x,y]] of points.entries()) {
+      ctx.beginPath(); ctx.arc(x,y,27,0,Math.PI*2);
+      ctx.fillStyle="#fff"; ctx.fill();
+      ctx.strokeStyle="#475569"; ctx.lineWidth=3; ctx.stroke();
+      ctx.font="bold 32px system-ui"; ctx.fillStyle="#25304a";
+      ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText(i+1,x,y);
+    }
+  }
+  function drawPruferWord() {
+    ptTree=ptTools.inspect(ptDigits.map(d=>Number(d.value)));
+    el("ptEdges").textContent="Edges in decoding order: "+ptTree.edges.map(e=>e.join("–")).join(", ")+".";
+    el("ptReading").textContent="Read the edges back in SK: ["+ptTree.recovered.join(", ")+
+      "]. Degrees of labels 1 through 5: "+ptTree.degrees.join(", ")+".";
+    markTreeEdge();
+  }
+  for (const digit of ptDigits) digit.onchange=drawPruferWord;
+  ptEdge.onchange=markTreeEdge;
+  drawPruferWord();
+
   const hilbert=Symbolic.hilbertFactorTools(SK_NUMBERS);
   const hfCase=el("hfCase"), hfA=el("hfA"), hfB=el("hfB");
   const hfExamples=[[4,3,7,2],[5,2,3,4],[7,2,11,3]];

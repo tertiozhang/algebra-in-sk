@@ -35,7 +35,7 @@ EXPERIMENTS = (
     "integer_mean",
     "primitive_roots",
     "root_lifts", "heap_probes", "ruler_distances", "semigroup_carries", "core_hooks",
-    "triple_products", "prefix_paths", "fair_draws", "divisor_lamps", "hilbert_factors",
+    "triple_products", "prefix_paths", "fair_draws", "divisor_lamps", "hilbert_factors", "prufer_trees",
     "count_separation", "parallel_counts", "carry_groups",
     "first_last", "square", "program_group", "cube_certificate", "partial_extensions",
     "observable_states", "row_factor", "hidden_groups", "color_capacity",

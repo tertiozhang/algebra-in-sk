@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=hilb1">
-  <script defer src="actions.js?v=hilb1"></script>
-  <script defer src="symbols.js?v=hilb1"></script>
-  <script defer src="numbers.js?v=hilb1"></script>
-  <script defer src="atlas.js?v=hilb1"></script>
+  <link rel="stylesheet" href="lesson.css?v=prufer2">
+  <script defer src="actions.js?v=prufer2"></script>
+  <script defer src="symbols.js?v=prufer2"></script>
+  <script defer src="numbers.js?v=prufer2"></script>
+  <script defer src="atlas.js?v=prufer2"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1385,6 +1385,24 @@ End reading = Ends d (L−d) R</div>
           <details><summary>What does the order control?</summary>
             <p>The order is the first positive exponent h that returns the first prime to remainder 1. The two primes have inverse residues. One pure power of each prime can be exchanged for h mixed pairs. At h = 2 this preserves the number of atoms. At h = 4 it changes the count by two.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/hilbert_factors.md">Classification, first examples and SK enumeration ↗</a>
+          </details>
+        </section>
+        <section class="logicLab" id="prufer-trees" aria-label="Prüfer tree codes">
+          <h2>Can three labels describe a whole tree?</h2>
+          <p>Choose three entries from 1 to 5. Among the labels still on the board, the SK decoder connects the smallest one missing from the current word to its first entry. Cross out that leaf and the first entry. Join the final two labels.</p>
+          <div class="logicInputs">
+            <label>First entry <select id="ptFirst"></select></label>
+            <label>Second entry <select id="ptSecond"></select></label>
+            <label>Third entry <select id="ptThird"></select></label>
+            <label>Marked edge <select id="ptEdge"></select></label>
+          </div>
+          <canvas id="ptDrawing" width="640" height="360" role="img" aria-label="Labelled tree" aria-describedby="ptEdges"></canvas>
+          <p id="ptEdges" aria-live="polite"></p>
+          <p id="ptReading"></p>
+          <p id="ptShare" aria-live="polite"></p>
+          <details><summary>Why can the word predict an edge count?</summary>
+            <p>A label appears once for each incident edge beyond its last. Reordering the word preserves those degrees. Among all different reorderings, the share of trees containing a given edge is the number of occurrences of either endpoint divided by the word length.</p>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prufer_trees.md">The reversible code and the edge-count proof ↗</a>
           </details>
         </section>
         <section class="logicLab" id="clocks" aria-label="Intersecting clocks">

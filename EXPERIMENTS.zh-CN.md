@@ -180,6 +180,8 @@
 
 [倍数灯阵正演和反演](research/divisor_lamps.py) 以操作顺序控制同一 SK 扫描，比较约数和与平方自由商的逆公式。证明最左亮灯决定最小周期，在全部 2047 个不超过十盏的灯阵上核对轨道。[中文推导](研究日志.md#L8738) · [英文证明](research/divisor_lamps.md)
 
+[标号树的 Prüfer 编码](research/prufer_trees.py) 用闭 SK 项从号码串恢复边，并从无序边集读回号码。按边收缩计数，复核每个度数家族中含指定边的树数。[中文推导](研究日志.md#L8804) · [英文证明](research/prufer_trees.md)
+
 [希尔伯特幺半群中的分解](research/hilbert_factors.py) 由剩余类的阶导出两素数情形的全部分解，并把每种分解写成可接受不同读者的 SK 项。独立按因子拆分复核 441、1296 的最小性和两种整体长度规律。[中文推导](研究日志.md#L8770) · [英文证明](research/hilbert_factors.md)
 
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。

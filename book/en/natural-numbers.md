@@ -6202,4 +6202,57 @@ Count (Ways 4 0 0) ↝ 1
 
 [Change the system and the exponents](https://tertiozhang.github.io/algebra-in-sk/#numbers/hilbert-factors) · [Why 441 and 1296 are the first examples of their kinds](../../research/hilbert_factors.md)
 
+## Can three labels describe a whole tree?
+
+Draw five dots labelled 1 to 5. Connect them so each dot can reach every other and there is no loop. This is a **tree**. A dot with just one connection is a **leaf**. Record the neighbor of the smallest numbered leaf, then erase the leaf and its edge. Stop when only one edge remains. The whole five-dot tree fits into three label slots.
+
+To try this backwards, write **1, 1, 2**. The smallest label missing from that word is 3, so join 3 to the first entry, 1. Cross out vertex 3 and the first entry. The remaining word is 1, 2. The smallest available label missing from it is 4, so join 4 to 1. With just 2 written, the smallest available label missing is now 1. Join 1 to 2. Finally join the remaining labels 2 and 5. Erase the smallest leaf at each step to read back 1, 1, 2.
+
+**Read how many edges meet each dot.** Every occurrence of label v records a neighbor erased before v. One further edge remains when v itself is erased or the last edge is reached. So its number of connections, called its **degree**, is one plus the number of times v appears. Below, `Cons` adds an item to a list and `Nil` is empty. `Fold` processes the list, `Eq` selects the equal or unequal case, `N` adds one and `A` adds two numbers.
+
+```text
+Vertices := Cons 1 (Cons 2 (Cons 3 (Cons 4 (Cons 5 Nil))))
+Word := Cons 1 (Cons 1 (Cons 2 Nil))
+Count := [v] Fold ([at] Eq v a (N t) t) 0
+Degree := [vw] N (Count v w)
+EdgeWeight := [ijw] A (Count i w) (Count j w)
+Degree 1 Word ↝ 3
+Degree 3 Word ↝ 1
+EdgeWeight 1 3 Word ↝ 2
+```
+
+The three words **112, 121, 211** all give the same degrees: 3, 2, 1, 1, 1. They give three different trees. Edge 1–3 appears in the first two. There is a shortcut for this whole family. In three slots, its two endpoints appear twice altogether. Thus the edge occurs in two thirds of the trees. For any word of positive length, the same rule gives the exact fraction among its distinct rearrangements. It can answer the counting question without drawing a single tree.
+
+**Count the rearrangements in SK.** Put one more copy of a label into a word. There are as many insertion positions as the new length. Erasing any copy of that label can undo the insertion, so divide by its new multiplicity. For 112 the shorter word 12 has two arrangements. Inserting another 1 gives 2 × 3 ÷ 2 = 3. Here `B` multiplies Church numerals and `DivMod` passes the quotient and remainder to `K`, which keeps the quotient. The edge count uses the fraction just derived. The empty word represents the single edge on two labels.
+
+```text
+Length := Fold (K N) 0
+Quot := [xy] DivMod x y K
+Grow := [gw] w ([vt] Quot (B (N (Length t)) (g g t)) (N (Count v t))) 1
+Arrange := Grow Grow
+WithEdge := [ijw] w (K (K (Quot (B (Arrange w) (EdgeWeight i j w)) (Length w)))) 1
+Arrange Word ↝ 3
+WithEdge 1 3 Word ↝ 2
+WithEdge 3 4 Word ↝ 0
+WithEdge 1 2 Nil ↝ 1
+```
+
+**Run the tree as an operation.** `Take` finds the first surviving label missing from the remaining word and passes that label and the others to the next operation. `Tree` supplies one pair of endpoints at a time to any operation e you choose. Here `Edges` adds one per pair and starts at zero. The four applications count the four connections just drawn.
+
+```text
+Has := [v] Fold ([at] Eq v a K t) 0
+Seek := [gwlc] l ([at] Has a w
+    (g g w t ([vr] c v (Cons a r))) (c a t)) Nil
+Take := Seek Seek
+Last := [lez] l ([at] t ([bj] e a b z) z) z
+Peel := [glwez] w ([ut] Take w l ([vr] e v u (g g r t e z))) (Last l e z)
+Tree := Peel Peel
+Edges := [abx] N x
+Tree Vertices Word Edges 0 ↝ 4
+```
+
+With n labels there are n choices in each of n−2 slots. Every word gives a tree, and writing its edges back gives exactly that word. On five labels this counts 5 × 5 × 5 = **125** trees. If label 1 must have degree three and label 2 degree two, with the others leaves, only the three arrangements above qualify.
+
+[Change the word or the marked edge](https://tertiozhang.github.io/algebra-in-sk/#numbers/prufer-trees) · [The SK encoder and the proof of the edge fraction](../../research/prufer_trees.md)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

@@ -184,6 +184,8 @@
 
 [只看亮着的灯能找回按过的按钮吗？](book/zh/natural-numbers.md#只看亮着的灯能找回按过的按钮吗) 交换两个 SK 操作的次序就能撤销点灯。总盏数固定后，最左边的亮灯就能决定整排的首次复原时间。[试试灯阵](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-lamps)
 
+[三个号码能写下一整棵树吗？](book/zh/natural-numbers.md#三个号码能写下一整棵树吗) 用 SK 从号码串还原标号树，再从打乱的边读回原串。只数两个号码出现几次，就能算出有多少棵同度数的树含指定边。[试着改写三个号码](https://tertiozhang.github.io/algebra-in-sk/#numbers/prufer-trees)
+
 [两种分解连因子个数也会不同吗？](book/zh/natural-numbers.md#两种分解连因子个数也会不同吗) 只许用除以 4 余 1 的数作因子，441 有两种等长分解。改成除以 5 余 1，1296 的两种分解就有不同长度。[运行同一个 SK 枚举算子](https://tertiozhang.github.io/algebra-in-sk/#numbers/hilbert-factors)
 
 **[《从 S 和 K 开始的数学》第一册](book/zh/README.md)** · [English edition](book/en/README.md)

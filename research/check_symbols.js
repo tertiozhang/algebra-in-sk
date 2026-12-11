@@ -1134,6 +1134,29 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
 }
 
 {
+  const {inspect}=Symbolic.pruferTreeTools(SK_NUMBERS);
+  const tests=[
+    [[],[[1,2]]], [[3],[[1,3],[2,3]]],
+    [[1,1,2],[[3,1],[4,1],[1,2],[2,5]]],
+    [[1,2,1],[[3,1],[4,2],[2,1],[1,5]]],
+    [[2,1,1],[[3,2],[2,1],[4,1],[1,5]]],
+    [[5,5,5],[[1,5],[2,5],[3,5],[4,5]]],
+  ];
+  for (const [word,edges] of tests) {
+    const tree=inspect(word);
+    assert.equal(JSON.stringify(tree.edges),JSON.stringify(edges));
+    assert.equal(String(tree.recovered),String(word));
+    assert.equal(String(tree.degrees),Array.from({length:word.length+2},(_,i)=>
+      1+word.filter(v=>v===i+1).length).join());
+    const factorial=[1,1,2,6];
+    const family=factorial[word.length]/tree.degrees.reduce((k,d)=>k*factorial[d-1],1);
+    assert.equal(tree.family,family);
+    if (word.length) assert.equal(tree.edgeCount(1,3)*word.length,
+      family*word.filter(v=>v===1||v===3).length);
+    else assert.equal(tree.edgeCount(1,2),1);
+  }
+}
+{
   const {inspect}=Symbolic.hilbertFactorTools(SK_NUMBERS);
   for (const [m,p,h] of [[4,3,2],[5,2,4],[7,2,3]]) {
     for (const a of [0,1,h,h+1,8]) for (const b of [0,1,h,h+1,8]) {

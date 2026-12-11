@@ -6202,4 +6202,57 @@ Count (Ways 4 0 0) ↝ 1
 
 [改变模数和两个指数](https://tertiozhang.github.io/algebra-in-sk/#numbers/hilbert-factors) · [为什么 441 和 1296 分别是这两种现象的首例](../../research/hilbert_factors.md)
 
+## 三个号码能写下一整棵树吗？
+
+画五个点，分别写上 1 到 5。用线把它们连起来，让任意两点之间都能走通，又没有环。这样的图叫作**树**。只连着一条边的点叫作**叶子**。找到号码最小的叶子，写下它的邻居，然后擦掉这片叶子和那条边。只剩一条边时停笔。五个点连成的整棵树，只用写三个号码。
+
+倒过来试试。纸上写着 **1、1、2**。没写在纸上的最小号码是 3，就把 3 连到纸上第一项 1。划去顶点 3 和纸上第一项。纸上剩 1、2，还可用却没写在纸上的最小号码是 4，于是把 4 连到 1。纸上只剩 2，此时还可用的 1 第一次没写在纸上，把 1 连到 2。最后连起剩下的 2 和 5。现在照着这棵树从最小的叶子开始擦，会依次读回 1、1、2。
+
+**每个点连了几条边？** 号码 v 每写下一次，就说明 v 的一个邻居先被擦去。等到 v 自己被擦去，或到了最后一条边，它还有一条边。因此一个点的连边数，也叫作它的**度数**，恰好等于它在纸上出现的次数加一。下面用 `Cons` 往清单前面放一项，`Nil` 表示空清单。`Fold` 逐项处理，`Eq` 按相等与否选分支，`N` 加一，`A` 把两个数相加。
+
+```text
+Vertices := Cons 1 (Cons 2 (Cons 3 (Cons 4 (Cons 5 Nil))))
+Word := Cons 1 (Cons 1 (Cons 2 Nil))
+Count := [v] Fold ([at] Eq v a (N t) t) 0
+Degree := [vw] N (Count v w)
+EdgeWeight := [ijw] A (Count i w) (Count j w)
+Degree 1 Word ↝ 3
+Degree 3 Word ↝ 1
+EdgeWeight 1 3 Word ↝ 2
+```
+
+把三个号码换换位置，只有 **112、121、211** 三种写法。每个点的度数仍然依次是 3、2、1、1、1，却得到了三棵不同的树。边 1–3 在前两棵里出现。整个家族还有个捷径：三个位置里，号码 1 和 3 一共出现两次，所以恰有三分之二的树包含这条边。对任意非空号码串，把两个端点的出现次数相加，再除以串长，就得到这条边在所有不同排列中出现的比例。一棵树也不必画，就能回答这个计数问题。
+
+**用 SK 算出有几种排列。** 往号码串里再插入一份号码，可选位置的个数等于新串的长度。反过来擦去这个号码的任意一份，都算一次撤销，所以还要除以它在新串里的份数。例如 12 有两种排列，插入第二个 1，新串就有 2 × 3 ÷ 2 = 3 种排列。这里 `B` 让两个 Church 数相乘，`DivMod` 把商和余数交给 `K`，由它留下商。再乘上面得到的比例，就算出了含指定边的树数。空串对应两个点间唯一的一条边。
+
+```text
+Length := Fold (K N) 0
+Quot := [xy] DivMod x y K
+Grow := [gw] w ([vt] Quot (B (N (Length t)) (g g t)) (N (Count v t))) 1
+Arrange := Grow Grow
+WithEdge := [ijw] w (K (K (Quot (B (Arrange w) (EdgeWeight i j w)) (Length w)))) 1
+Arrange Word ↝ 3
+WithEdge 1 3 Word ↝ 2
+WithEdge 3 4 Word ↝ 0
+WithEdge 1 2 Nil ↝ 1
+```
+
+**把树当作运算来用。** `Take` 找到仍可用且没写在余串里的第一个号码，把它和其余可用号码交给下一步。`Tree` 把每条边的两个端点交给你指定的运算 e。这里让 `Edges` 每接一对端点就加一，从零开始，四次应用读出刚画的四条边。
+
+```text
+Has := [v] Fold ([at] Eq v a K t) 0
+Seek := [gwlc] l ([at] Has a w
+    (g g w t ([vr] c v (Cons a r))) (c a t)) Nil
+Take := Seek Seek
+Last := [lez] l ([at] t ([bj] e a b z) z) z
+Peel := [glwez] w ([ut] Take w l ([vr] e v u (g g r t e z))) (Last l e z)
+Tree := Peel Peel
+Edges := [abx] N x
+Tree Vertices Word Edges 0 ↝ 4
+```
+
+有 n 个点时要写 n−2 个号码，每个位置都有 n 种选择。每串号码都能还原一棵树，沿着这棵树又恰好能写回原串。五个点就有 5 × 5 × 5 = **125** 棵树。若规定 1 连三条边，2 连两条边，其余都是叶子，就只剩上面的三种排列。
+
+[换一串号码或换一条边](https://tertiozhang.github.io/algebra-in-sk/#numbers/prufer-trees) · [SK 编码器与边出现比例的证明](../../research/prufer_trees.md)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。
