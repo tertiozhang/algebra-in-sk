@@ -111,6 +111,7 @@ function select() {
     if (view === "repetends") $("repetends").scrollIntoView({block:"start"});
     if (view === "wythoff") $("wythoff").scrollIntoView({block:"start"});
     if (view === "differences") $("differences").scrollIntoView({block:"start"});
+    if (view === "catalan") $("catalan").scrollIntoView({block:"start"});
     if (view === "clocks") $("clocks").scrollIntoView({block:"start"});
     if (view === "rationals") $("rationals").scrollIntoView({block:"start"});
     if (view === "root-two") $("root-two").scrollIntoView({block:"start"});

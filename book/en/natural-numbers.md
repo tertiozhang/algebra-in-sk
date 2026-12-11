@@ -5013,4 +5013,101 @@ The row `[4,2]` can never reach zero. Every polynomial of finite degree must eve
 
 [Why the arrangement determines the degree](../../research/difference_clocks.md) · [Replay the calculations](../../research/difference_clocks.py)
 
+## Can three positions reveal all the brackets?
+
+Keep three numbers in order. We can combine the first two or the last two first. Multiplication gives the same answer either way. Let us write **which two go first** as a program and choose the operation later.
+
+```text
+Leaf := 0
+Fork := [xybz] b (x b z) (y b z)
+L    := Fork (Fork Leaf Leaf) Leaf
+R    := Fork Leaf (Fork Leaf Leaf)
+
+L b z ↝ b (b z z) z
+R b z ↝ b z (b z z)
+```
+
+Here `0 = K I`, so `Leaf b z` hands back z. Think of a `Fork` as a meeting. The two sides work separately and pass their results to b. The programs `L` and `R` describe two meeting orders. With multiplication and three copies of 2 both give 8. A different b can reveal the order.
+
+### Let the program write its own shape
+
+Use 1 for an opening bracket and 0 for a closing bracket. At a meeting, write an opening bracket, write the left side, close the bracket, then write the right side. A single position writes nothing.
+
+```text
+Wrap := [xyt] Cons 1 (x (Cons 0 (y t)))
+Word := [t] t Wrap I Nil
+
+Word L ↝ [1,1,0,0]
+Word R ↝ [1,0,1,0]
+```
+
+So `L` writes `(())` and `R` writes `()()`. These brackets record shape. They follow a different reading rule from the expressions `(ab)c` and `a(bc)` with letters. The inputs x and y of `Wrap` are both programs waiting for what comes next. Giving the right continuation to the left program joins everything into one line.
+
+How do we read it back? Start with a card marked `Leaf`. Read from right to left. At a closing bracket, put another `Leaf` on top. At an opening bracket, take the top two cards, put the first one on the left, join them with `Fork` and put the result back.
+
+```text
+Push  := Pair Leaf
+Glue  := [xyu] Pair (Fork x y) u
+Pop   := [xt] t (Glue x)
+Step  := [iv] i (K (v Pop)) (Push v)
+Parse := [w] Fold Step (Push Nil) w K
+
+Word (Parse [1,1,0,0]) ↝ [1,1,0,0]
+Word (Parse [1,0,1,0]) ↝ [1,0,1,0]
+```
+
+`Pair` holds the top card and the stack below it. `Fold` works from right to left and `K` picks the top card at the end. Use this reader on balanced words only. For `(())` we first get a stack of three cards, then make two joins. At the second join the left input is already a pair.
+
+### Draw the brackets as triangles
+
+Label the corners of a quadrilateral 0, 1, 2, 3 in order. Take sides 0–1, 1–2 and 2–3 as inputs. Reserve 0–3 for the answer. When two neighboring sides meet, connect their outer endpoints. Combining the first two gives diagonal 0–2. Combining the last two gives 1–3.
+
+Can we record the drawing as one row of numbers? Credit each triangle to its smallest numbered corner. The last two corners always get zero, so we omit them. For each closing bracket `Fans` counts the run of opening brackets immediately before it. `Unfans` turns those counts back into brackets.
+
+```text
+Bump   := [xt] Cons (N x) t
+Mark   := [il] i (K (l Bump Nil)) (Cons 0 l)
+Fans   := Fold Mark Nil
+Expand := [xt] x (Cons 1) (Cons 0 t)
+Unfans := Fold Expand Nil
+
+Fans (Word L) ↝ [2,0]
+Fans (Word R) ↝ [1,1]
+Word (Parse (Unfans [2,0])) ↝ [1,1,0,0]
+```
+
+With diagonal 0–2 the triangles are 012 and 023, both credited to 0. With diagonal 1–3 they are 013 and 123, credited to 0 and 1. Regrouping once flips one diagonal.
+
+One more input gives one more corner. Four inputs have five groupings. The outer split can put one, two or three inputs on the left, giving 2, 1 and 2 possibilities. Open the [pentagon](https://tertiozhang.github.io/algebra-in-sk/#numbers/catalan) and try all five.
+
+### Hide the brackets and show only the result
+
+Put 0, 0 and 1 at three positions in that order and blanks everywhere else. When `Join` sees a blank it keeps the other side. Two active values use **NAND**, which gives 0 only when both inputs are 1. A card `Lit 0` carrying zero is distinguishable from `Blank`.
+
+```text
+Blank := 0
+Lit   := [xhe] h x
+Nand  := [xy] x (y 0)
+Join  := [xy] x ([a] y ([b] Lit (Nand a b)) x) y
+Read  := [vh] v h Nil
+Both  := [fgvh] f v ([xt] g t ([yu] h (Join x y) u))
+Ask   := [tw] t Both Read w K
+Test  := Cons (Lit 0) (Cons (Lit 0) (Cons (Lit 1) Nil))
+```
+
+`Read` takes a card from the front of the list. `Both` lets the left side consume its cards, then hands the rest to the right side. `Ask` takes the final result.
+
+```text
+Ask L Test ↝ Lit (Nand (Nand 0 0) 1) ↝ Lit 0
+Ask R Test ↝ Lit (Nand 0 (Nand 0 1)) ↝ Lit 1
+```
+
+A 0 tells us that the first two meet first. A 1 tells us that the last two meet first. This describes the three positions after blanks have been removed.
+
+Compare `(((ab)c)d)` and `((a(bc))d)`. Test a, b and d and both show `(ab)d`. Try a, b and c instead and you can see the difference. The information gained from a test depends on where you place its inputs.
+
+**A rule to try.** For four positions, ask abc and bcd, then either abd or acd. This identifies all five groupings. Why the choice? The last test just needs a and d as its outer letters. For longer rows, choose one middle position for every pair of endpoints with room between them. Choosing the next test after seeing earlier answers can save more work.
+
+[Proof and search for three-position tests](../../research/catalan.md) · [Replay the calculations](../../research/catalan.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

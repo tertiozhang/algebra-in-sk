@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=diffclock1">
-  <script defer src="actions.js?v=diffclock1"></script>
-  <script defer src="symbols.js?v=diffclock1"></script>
-  <script defer src="numbers.js?v=diffclock1"></script>
-  <script defer src="atlas.js?v=diffclock1"></script>
+  <link rel="stylesheet" href="lesson.css?v=catalan1">
+  <script defer src="actions.js?v=catalan1"></script>
+  <script defer src="symbols.js?v=catalan1"></script>
+  <script defer src="numbers.js?v=catalan1"></script>
+  <script defer src="atlas.js?v=catalan1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1037,6 +1037,35 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <div id="dfRows"></div>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/difference_clocks.md">How the pattern sets the degree ↗</a>
             <details><summary>Expanded SK terms</summary><div class="skline" id="dfCode"></div></details>
+          </details>
+        </section>
+        <section class="logicLab" id="catalan" aria-label="Catalan shapes and three-leaf tests">
+          <h2>Can three inputs reveal the brackets?</h2>
+          <p class="guide">Keep the letters in order. Each way to group them gives one balanced word and one triangulated polygon. Flip a diagonal to change a single pair of brackets, then see which tests can tell the two shapes apart.</p>
+          <div class="logicInputs">
+            <label>Factors <select id="ctSize"><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
+            <label>Grouping <select id="ctShape"></select></label>
+          </div>
+          <div id="ctBoard">
+            <div id="ctPolygon"></div>
+            <div id="ctReadings">
+              <span>Balanced word</span><code id="ctWord"></code>
+              <span>Triangles by smallest vertex</span><code id="ctCounts"></code>
+              <small>Count from vertex 0. The final two counts are always zero and are omitted.</small>
+              <div class="logicInputs"><label>Diagonal <select id="ctEdge"></select></label>
+                <button id="ctFlip" type="button">Flip diagonal</button></div>
+            </div>
+          </div>
+          <p id="ctChange" aria-live="polite"></p>
+          <div class="logicInputs"><label>Active letters <select id="ctQuery"></select></label></div>
+          <div id="ctAnswer" aria-live="polite"></div>
+          <p class="guide">Give the three letters 0, 0 and 1 in that order. All other letters are blanks. A blank leaves its partner alone. Two active values use NAND, which gives 0 only on two ones.</p>
+          <details>
+            <summary>Recover the grouping from answers alone</summary>
+            <p id="ctWhy"></p>
+            <ol id="ctTrace"></ol>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/catalan.md">Why every outside pair matters ↗</a>
+            <details><summary>Expanded SK terms</summary><div class="skline" id="ctCode"></div></details>
           </details>
         </section>
         <section class="logicLab" id="clocks" aria-label="Intersecting clocks">

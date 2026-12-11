@@ -789,6 +789,37 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
   assert.equal(String(bad.rows.at(-1)),"4,2");
   console.log(cases,"SK difference clocks and a nonzero cycle modulo 6");
 }
+{
+  const run = Symbolic.catalanTools(SK_NUMBERS);
+  let shapes=0, flips=0, probes=0;
+  for (let n=3;n<=6;n++) {
+    const ts = run.trees(n);
+    assert.equal(ts.length,[2,5,14,42][n-3]);
+    const rows = new Set();
+    for (const [idx,t] of ts.entries()) {
+      const {word,fans,ask,edges,recovered,trace} = run.inspect(t,n);
+      assert.equal(run.name(t),recovered);
+      assert.equal(edges.length,n-2);
+      assert.ok(trace.length<=2*n-5);
+      assert.equal(word.join(""),fans.map(v=>"1".repeat(v)+"0").join(""));
+      rows.add(fans.join());
+      for (const edge of edges) {
+        const other = run.flip(ts,n,idx,edge);
+        const replacement = run.diagonals(ts[other],n).find(e=>!edges.some(v=>String(e)===String(v)));
+        assert.equal(run.flip(ts,n,other,replacement),idx);
+        flips++;
+      }
+      for (let i=0;i<n;i++) for (let j=i+1;j<n;j++) for (let k=j+1;k<n;k++) {
+        const right = edges.some(([a,b])=>i<a && a<=j && k<b);
+        assert.equal(ask(i,j,k),Number(right));
+        probes++;
+      }
+      shapes++;
+    }
+    assert.equal(rows.size,ts.length);
+  }
+  console.log(shapes,"Catalan shapes,",flips,"directed flips,",probes,"SK probes");
+}
 const meetClocks = Symbolic.clockTools(SK_NUMBERS);
 const smallClocks = [null];
 for (let m = 1; m <= 4; m++) for (let a = 0; a < m; a++) smallClocks.push([a, m]);

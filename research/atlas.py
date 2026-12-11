@@ -79,6 +79,7 @@ from kummer_blocks import build as kummer_terms
 from repetends import build as repetend_terms
 from wythoff import build as wythoff_terms
 from difference_clocks import build as difference_terms
+from catalan import build as catalan_terms
 from clock_meet import build as clock_meet_terms
 from rational_paths import build as rational_terms
 from root_two import build as root_two_terms
@@ -334,6 +335,7 @@ if __name__ == "__main__":
     numbers["repetends"] = repetend_terms()
     numbers["wythoff"] = wythoff_terms()
     numbers["differenceClocks"] = difference_terms()
+    numbers["catalan"] = catalan_terms()
     numbers["clockMeet"] = clock_meet_terms()
     numbers["rationals"] = rational_terms()
     numbers["rootTwo"] = root_two_terms()

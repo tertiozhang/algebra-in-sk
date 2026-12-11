@@ -152,6 +152,8 @@
 
 [一排加法怎样让灯按时亮起](book/zh/natural-numbers.md#一排加法怎样让灯按时亮起) 握手总数的奇偶让灯灭两步、亮两步。两种八步亮四次的图样，模 2 时最低次数却是 4 和 6。把一圈折成两排，就能看出差别。[切换灯号](https://tertiozhang.github.io/algebra-in-sk/#numbers/differences) · [最低次数与反向构造](研究日志.md#L7949)
 
+[只试三个位置能找回所有括号吗](book/zh/natural-numbers.md#只试三个位置能找回所有括号吗) 同一棵 SK 树能写出括号，也能给多边形画对角线。给三个位置填数，其余留空，就能从答案找回隐藏的分组。[翻一条对角线](https://tertiozhang.github.io/algebra-in-sk/#numbers/catalan) · [八个位置怎样从 21 问省到 10 问](研究日志.md#L8019)
+
 **[《从 S 和 K 开始的数学》第一册](book/zh/README.md)** · [English edition](book/en/README.md)
 
 从[第一课](book/zh/01-reading.md)开始，先读短式，再代入和展开，用两条基本规则核对它为什么成立。借此认识有序对、结合律、群和无限序列。到[第八课](book/zh/08-counting.md)，同一个复合算子还能做乘法。八课共 24 道练习，附解答。
@@ -301,7 +303,7 @@ python3 -B verify.py
 
 第一条命令会找到 K 和 S K，并打印规约过程。第二条同时寻找一种打包方式和两个解包算子。[求解器](research/synthesize.py)默认搜索至多三个叶子的函数体，每侧至多规约 64 步。找到公共规约结果可以作为证明，预算耗尽时结论仍然是未知。
 
-`verify.py` 依次运行 128 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 依次运行 129 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

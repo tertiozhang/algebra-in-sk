@@ -330,6 +330,17 @@
 #dfPlayback[hidden]{display:none}
 #dfNext{border-radius:8px;background:#5147cd;color:white;padding:8px 13px;font-weight:600;cursor:pointer}
 #dfNext:hover{background:#3f35ae}
+#ctBoard{display:grid;grid-template-columns:minmax(160px,38%) 1fr;gap:16px;align-items:center;background:#f6f7fb;border-radius:14px;padding:12px;margin:16px 0}
+#ctPolygon svg{display:block;width:100%;max-width:255px;margin:auto}
+#ctReadings{display:grid;gap:5px;min-width:0}
+#ctReadings span,#ctReadings small,#ctChange{color:#525f78}
+#ctReadings code{font:bold 1.08rem ui-monospace,monospace;color:#302387;margin:0 0 6px}
+#ctReadings .logicInputs{margin:8px 0 0}
+#ctFlip{background:#5147cd;color:white;border-radius:8px;font-weight:600;padding:9px 14px;cursor:pointer}
+#ctFlip:hover{background:#3e34a5}
+#ctAnswer{border-radius:10px;background:#e0f7ef;color:#0c5545;padding:14px;margin:10px 0;font-weight:600}
+#ctTrace{line-height:1.8}
+@media(max-width:570px){#ctBoard{grid-template-columns:1fr}#ctPolygon svg{max-width:205px}}
 #wyResult p{margin:5px 0 0}
 @media(max-width:480px){#frPair strong,#frPair span{font-size:.79rem}.frBoard{gap:1px}}
 @media(max-width:460px){#hkPair strong,#hkPair span{font-size:.8rem}.hkBoard{gap:1px}}

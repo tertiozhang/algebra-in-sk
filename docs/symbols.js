@@ -806,6 +806,79 @@ const Symbolic = (() => {
     };
   }
 
+  function catalanTools(data) {
+    const {I,numeral} = numbers(data), {value,values} = partitionTools(data);
+    const ops = Object.fromEntries(Object.entries(data.catalan).map(([k,v])=>[k,parse(v)]));
+    const nil = parse(data.partitions.nil), cons = parse(data.partitions.cons);
+    const list = row => row.reduceRight((t,x)=>apply(cons,x,t),nil);
+    const leaf = t => typeof t==="number";
+    const term = t => leaf(t) ? ops.leaf : apply(ops.fork,term(t[0]),term(t[1]));
+    const name = t => leaf(t) ? "abcdef"[t] : "("+name(t[0])+name(t[1])+")";
+    function trees(n,start=0) {
+      if (n===1) return [start];
+      const ans = [];
+      for (let i=n-1;i>0;i--) for (const a of trees(i,start))
+        for (const b of trees(n-i,start+i)) ans.push([a,b]);
+      return ans;
+    }
+    function diagonals(t,n) {
+      const edges = [];
+      function visit(u) {
+        if (leaf(u)) return [u,u+1];
+        const [i] = visit(u[0]), [,j] = visit(u[1]);
+        if (j-i<n) edges.push([i,j]);
+        return [i,j];
+      }
+      visit(t);
+      return edges;
+    }
+    function flip(ts,n,index,edge) {
+      const from = diagonals(ts[index],n).map(String);
+      if (!from.includes(String(edge))) throw Error("Missing diagonal");
+      const keep = from.filter(s=>s!==String(edge));
+      const choices = [];
+      ts.forEach((t,i)=>{
+        const to = diagonals(t,n).map(String);
+        if (i!==index && keep.every(e=>to.includes(e))) choices.push(i);
+      });
+      if (choices.length!==1) throw Error("Expected one other triangulation");
+      return choices[0];
+    }
+    function inspect(t,n) {
+      const u = term(t), w = [ops.word,u], v = [ops.fans,w];
+      const word = values(w), fans = values(v);
+      const restored = [ops.parse,[ops.unfans,v]];
+      if (String(values([ops.word,restored]))!==String(word)) throw Error("Shape round trip failed");
+      const cache = new Map();
+      function ask(i,j,k) {
+        const key = [i,j,k].join();
+        if (!cache.has(key)) {
+          const args = Array.from({length:n},(_,x)=>x===i || x===j ? [ops.lit,numeral(0)] :
+            x===k ? [ops.lit,I] : ops.blank);
+          cache.set(key,value(apply(ops.ask,u,list(args),I,"empty")));
+        }
+        return cache.get(key);
+      }
+      const stack = [], trace = [];
+      let tree = 0;
+      for (let k=1;k<n;k++) {
+        while (stack.length) {
+          const [i,left] = stack.at(-1), answer = ask(i,i+1,k);
+          trace.push([i,i+1,k,answer]);
+          if (answer) break;
+          stack.pop();
+          tree = [left,tree];
+        }
+        stack.push([k-1,tree]);
+        tree = k;
+      }
+      while (stack.length) tree = [stack.pop()[1],tree];
+      if (name(tree)!==name(t)) throw Error("Probe reconstruction failed");
+      return {word,fans,trace,ask,edges:diagonals(t,n),recovered:name(tree)};
+    }
+    return {trees,name,inspect,diagonals,flip};
+  }
+
   function clockTools(data) {
     const {B, numeral} = numbers(data), {observe, read} = partitionTools(data);
     const {clock, meet, read:reader} = Object.fromEntries(
@@ -2001,5 +2074,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

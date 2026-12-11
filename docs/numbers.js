@@ -1550,6 +1550,94 @@
     rdObserver.observe(el("repetends"));
   } else rdShow();
 
+  const ctRun = Symbolic.catalanTools(SK_NUMBERS);
+  const ctSize = el("ctSize"), ctShape = el("ctShape"), ctEdge = el("ctEdge"), ctQuery = el("ctQuery");
+  let ctTrees, ctState, ctBefore;
+  const ctLetters = a => a.map(i=>"abcdef"[i]).join("");
+  el("ctCode").textContent = Object.entries(SK_NUMBERS.catalan).map(([k,s]) =>
+    k[0].toUpperCase()+k.slice(1)+" = "+s).join("\n\n");
+  function ctDraw() {
+    const n = +ctSize.value;
+    const points = Array.from({length:n+1},(_,i)=>{
+      const angle = Math.PI/2+(2*i+1)*Math.PI/(n+1);
+      return [Math.cos(angle),Math.sin(angle)];
+    });
+    const pos = (i,r) => points[i].map(x=>120+r*x);
+    function tag(name,attrs) {
+      const node = document.createElementNS("http://www.w3.org/2000/svg",name);
+      for (const [k,v] of Object.entries(attrs)) node.setAttribute(k,v);
+      return node;
+    }
+    const svg = tag("svg",{viewBox:"0 0 240 240",role:"img",
+      "aria-label":"Diagonals "+ctState.edges.map(e=>e.join(" to ")).join(", ")});
+    svg.append(tag("polygon",{points:points.map((_,i)=>pos(i,89).join(",")).join(" "),
+      fill:"#e8e6ff",stroke:"#5c54b5","stroke-width":2}));
+    for (const [idx,[a,b]] of ctState.edges.entries()) {
+      const [x1,y1]=pos(a,89), [x2,y2]=pos(b,89), selected = idx===+ctEdge.value;
+      svg.append(tag("line",{x1,y1,x2,y2,stroke:selected ? "#bd4e12" : "#7066cb","stroke-width":selected ? 4 : 2}));
+    }
+    points.forEach((_,i)=>{
+      const [cx,cy]=pos(i,89), [x,y]=pos(i,107);
+      svg.append(tag("circle",{cx,cy,r:3.4,fill:"#392d86"}));
+      const label = tag("text",{x,y,"text-anchor":"middle","dominant-baseline":"central",
+        fill:"#2e3654","font-size":14,"font-weight":600});
+      label.textContent = i;
+      svg.append(label);
+    });
+    el("ctPolygon").replaceChildren(svg);
+  }
+  function ctAsk() {
+    const q = ctQuery.value.split(",").map(Number), [a,b,c] = ctLetters(q);
+    const bit = ctState.ask(...q), pattern = bit ? a+"("+b+c+")" : "("+a+b+")"+c;
+    const old = ctBefore ? ctBefore.ask(...q) : null;
+    el("ctAnswer").textContent = pattern+" gives "+bit+"."+(old===null ? "" : old===bit ?
+      " This test cannot see the flip." : " Before the flip it gave "+old+". This test sees the flip.");
+  }
+  function ctShow(before=null) {
+    const n = +ctSize.value;
+    ctBefore = before;
+    ctState = ctRun.inspect(ctTrees[+ctShape.value],n);
+    const {word,fans,edges,recovered,trace} = ctState;
+    el("ctWord").textContent = word.map(x=>x ? "(" : ")").join("");
+    el("ctCounts").textContent = "["+fans.join(", ")+"]";
+    ctEdge.replaceChildren(...edges.map((e,i)=>new Option(e.join("–"),i)));
+    if (before) {
+      const index = edges.findIndex(e=>!before.edges.some(b=>String(e)===String(b)));
+      ctEdge.value = String(index);
+      const from = fans.findIndex((v,i)=>v<before.fans[i]), to = fans.findIndex((v,i)=>v>before.fans[i]);
+      el("ctChange").textContent = before.recovered+" → "+recovered+". One triangle count moved from vertex "+from+" to vertex "+to+".";
+    } else el("ctChange").textContent = ctTrees.length+" groupings. The selected diagonal is orange.";
+    ctDraw();
+    ctAsk();
+    const fixed = (n-1)*(n-2)/2;
+    el("ctWhy").textContent = "A fixed test list needs "+fixed+(fixed===1 ? " question" : " questions")+" to distinguish all "+ctTrees.length+
+      " groupings. Choosing the next test from earlier answers recovered "+recovered+" in "+trace.length+
+      (trace.length===1 ? " question." : " questions.")+" This strategy uses at most "+(2*n-5)+" for this size.";
+    el("ctTrace").replaceChildren(...trace.map(([i,j,k,v])=>{
+      const item = document.createElement("li");
+      item.textContent = ctLetters([i,j,k])+" → "+v+(v ? " · keep the split open" : " · close the group");
+      return item;
+    }));
+  }
+  function ctChoose() {
+    const n = +ctSize.value;
+    ctTrees = ctRun.trees(n);
+    ctShape.replaceChildren(...ctTrees.map((t,i)=>new Option(ctRun.name(t),i)));
+    ctQuery.replaceChildren();
+    for (let k=2;k<n;k++) for (let i=0;i<k;i++) for (let j=i+1;j<k;j++)
+      ctQuery.add(new Option(ctLetters([i,j,k]),[i,j,k].join()));
+    ctShow();
+  }
+  ctSize.onchange = ctChoose;
+  ctShape.onchange = () => ctShow();
+  ctEdge.onchange = ctDraw;
+  ctQuery.onchange = ctAsk;
+  el("ctFlip").onclick = () => {
+    ctShape.value = String(ctRun.flip(ctTrees,+ctSize.value,+ctShape.value,ctState.edges[+ctEdge.value]));
+    ctShow(ctState);
+  };
+  ctChoose();
+
   const dfRun = Symbolic.differenceTools(SK_NUMBERS);
   const dfPattern = el("dfPattern"), dfMod = el("dfMod");
   let dfData, dfStep = 0;
