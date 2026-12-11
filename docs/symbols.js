@@ -879,6 +879,64 @@ const Symbolic = (() => {
     return {trees,name,inspect,diagonals,flip};
   }
 
+  function carmichaelTools(data) {
+    const {numeral} = numbers(data), {values} = partitionTools(data);
+    const back = parse(data.carmichael.back), mask = parse(data.carmichael.mask);
+    const nil = parse(data.partitions.nil), cons = parse(data.partitions.cons);
+    const saved = new Map();
+    const plans = [
+      {n:561n, primes:[3,11,17], period:80, tests:[[560],[35,70,140,280,560],[1,2,4,8,16,80]]},
+      {n:8911n, primes:[7,19,67], period:198, tests:[[8910],[4455,8910],[1,2,6,18,198]]},
+      {n:52249191673861n, primes:[7,13,19,31,61,109,271,541], period:540,
+        tests:[[52249191673860],[1,5,15,45,135,270,540],[36,60,270],[60,108,270]]}
+    ];
+    function gcd(a,b) {
+      while (b) [a,b] = [b,a%b];
+      return a;
+    }
+    function power(e,n) {
+      let x = 2n, y = 1n;
+      while (e) {
+        if (e%2) y = y*x%n;
+        e = Math.floor(e/2);
+        x = x*x%n;
+      }
+      return y;
+    }
+    function inspect(i,j) {
+      const {n,primes,period,tests} = plans[i], exps = tests[j];
+      const cuts = exps.map(e=>gcd(power(e,n)-1n,n));
+      let blocks = [n];
+      const history = [];
+      for (const g of cuts) {
+        blocks = blocks.flatMap(b=>{
+          const d = gcd(g,b);
+          return [d,b/d].filter(x=>x>1n);
+        }).sort((a,b)=>Number(a-b));
+        history.push(blocks);
+      }
+      const rows = primes.map(p=>cuts.map(g=>Number(g%BigInt(p)===0n)));
+      if (new Set(rows.map(String)).size!==blocks.length) throw Error("Partition mismatch");
+      function replay(k) {
+        const p = primes[k];
+        let t = 1;
+        while (t<p && power(t,BigInt(p))!==1n) t++;
+        if (t>=p || period%t) throw Error("Invalid local order");
+        const key = [i,j,k].join();
+        if (!saved.has(key)) {
+          const small = exps.map(e=>e>period ? e%period : e);
+          const list = small.reduceRight((tail,x)=>apply(cons,numeral(x),tail),nil);
+          const hits = values(apply(mask,[back,numeral(t)],list));
+          if (String(hits)!==String(rows[k])) throw Error("SK order test disagrees with gcd");
+          saved.set(key,{t,hits,small});
+        }
+        return saved.get(key);
+      }
+      return {n,primes,period,exps,cuts,history,blocks,rows,replay};
+    }
+    return {plans,inspect};
+  }
+
   function clockTools(data) {
     const {B, numeral} = numbers(data), {observe, read} = partitionTools(data);
     const {clock, meet, read:reader} = Object.fromEntries(
@@ -2074,5 +2132,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

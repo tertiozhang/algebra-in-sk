@@ -820,6 +820,32 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
   }
   console.log(shapes,"Catalan shapes,",flips,"directed flips,",probes,"SK probes");
 }
+{
+  const run = Symbolic.carmichaelTools(SK_NUMBERS);
+  const lengths = [[1,2,3],[1,2,3],[1,5,8,8]];
+  let count = 0;
+  for (const [i,{tests}] of run.plans.entries()) for (const j of tests.keys()) {
+    const {n,primes,exps,cuts,blocks,history,replay} = run.inspect(i,j);
+    assert.equal(primes.reduce((a,b)=>a*BigInt(b),1n),n);
+    assert.equal(blocks.length,lengths[i][j]);
+    for (const p of primes) {
+      assert.equal((n-1n)%BigInt(p-1),0n);
+      for (let d=2;d*d<=p;d++) assert.notEqual(p%d,0);
+    }
+    for (const [k,e] of exps.entries()) {
+      const expected = primes.filter(p=>2n**BigInt(e%(p-1))%BigInt(p)===1n);
+      assert.equal(cuts[k],expected.reduce((a,b)=>a*BigInt(b),1n));
+      assert.equal(history[k].reduce((a,b)=>a*b,1n),n);
+    }
+    for (const k of primes.keys()) {
+      const {t,hits} = replay(k);
+      assert.equal(String(hits),String(exps.map(e=>Number(e%t===0))));
+      count++;
+    }
+  }
+  assert.equal(String(run.inspect(2,2).cuts),"188461,172081,1117333");
+  console.log(count,"SK order rows across 10 Carmichael experiments");
+}
 const meetClocks = Symbolic.clockTools(SK_NUMBERS);
 const smallClocks = [null];
 for (let m = 1; m <= 4; m++) for (let a = 0; a < m; a++) smallClocks.push([a, m]);

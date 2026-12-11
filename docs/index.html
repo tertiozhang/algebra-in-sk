@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=catalan1">
-  <script defer src="actions.js?v=catalan1"></script>
-  <script defer src="symbols.js?v=catalan1"></script>
-  <script defer src="numbers.js?v=catalan1"></script>
-  <script defer src="atlas.js?v=catalan1"></script>
+  <link rel="stylesheet" href="lesson.css?v=carmichael1">
+  <script defer src="actions.js?v=carmichael1"></script>
+  <script defer src="symbols.js?v=carmichael1"></script>
+  <script defer src="numbers.js?v=carmichael1"></script>
+  <script defer src="atlas.js?v=carmichael1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1066,6 +1066,26 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <ol id="ctTrace"></ol>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/catalan.md">Why every outside pair matters ↗</a>
             <details><summary>Expanded SK terms</summary><div class="skline" id="ctCode"></div></details>
+          </details>
+        </section>
+        <section class="logicLab" id="carmichael" aria-label="Carmichael numbers">
+          <h2>Can one base separate eight primes?</h2>
+          <p class="guide">These composite numbers pass Fermat’s test for every base coprime to them. Keep base 2 and change the exponents. Each test picks out the primes for which 2 raised to that power leaves remainder 1.</p>
+          <div class="logicInputs">
+            <label>Carmichael number <select id="cmNumber"><option value="0">561</option><option value="1">8,911</option><option value="2" selected>52,249,191,673,861</option></select></label>
+            <label>Exponent plan <select id="cmPlan"></select></label>
+          </div>
+          <p class="guide">Start with one group. For each exponent e, compute g = gcd(n, 2ᵉ − 1). Split each group into the factors that divide g and those that do not. The table shows how many groups remain distinct.</p>
+          <div id="cmTable"><table><thead><tr><th>Exponent e</th><th>Divisor g</th><th>Groups</th></tr></thead><tbody id="cmSteps"></tbody></table></div>
+          <p id="cmGroups" aria-live="polite"></p>
+          <p id="cmWhy"></p>
+          <div class="logicInputs"><label>Prime to check <select id="cmPrime"></select></label>
+            <button type="button" id="cmCheck">Check in SK</button></div>
+          <p id="cmResult" aria-live="polite"></p>
+          <details><summary>How the check works</summary>
+            <p>The browser computes the divisors and finds the first positive exponent t that returns 1 modulo the chosen prime. SK checks which exponents are multiples of t. We can first reduce large exponents modulo a common multiple of every t.</p>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/carmichael.md">Why every single chain falls short here ↗</a>
+            <details><summary>Expanded SK terms</summary><div class="skline" id="cmCode"></div></details>
           </details>
         </section>
         <section class="logicLab" id="clocks" aria-label="Intersecting clocks">

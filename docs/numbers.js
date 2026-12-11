@@ -1550,6 +1550,53 @@
     rdObserver.observe(el("repetends"));
   } else rdShow();
 
+  const cmRun = Symbolic.carmichaelTools(SK_NUMBERS);
+  const cmNumber = el("cmNumber"), cmPlan = el("cmPlan"), cmPrime = el("cmPrime");
+  let cmData;
+  el("cmCode").textContent = Object.entries(SK_NUMBERS.carmichael).map(([k,s]) =>
+    k[0].toUpperCase()+k.slice(1)+" = "+s).join("\n\n");
+  function cmPreview() {
+    const k = +cmPrime.value;
+    el("cmResult").textContent = "For "+cmData.primes[k]+", the divisors give ["+cmData.rows[k].join(", ")+
+      "]. A 1 means the prime divides g. Check the same answers using its return time.";
+  }
+  function cmDisplay() {
+    const i = +cmNumber.value, j = +cmPlan.value;
+    cmData = cmRun.inspect(i,j);
+    const {primes,exps,cuts,history,blocks} = cmData;
+    el("cmSteps").replaceChildren(...exps.map((e,k)=>{
+      const row = document.createElement("tr");
+      for (const v of [e,cuts[k],history[k].length]) row.insertCell().textContent = String(v);
+      return row;
+    }));
+    el("cmGroups").textContent = blocks.length+" of "+primes.length+" groups · "+blocks.join(" × ");
+    el("cmWhy").textContent = j===0 ? "Every prime gives the same answer at n − 1. Try a different plan." :
+      i===2 ? (j===1 ? "At base 2 even the best divisibility chain gives five groups. Once a prime enters, it never leaves. Try three separate exponents." :
+      "Each test doubles the group count. Three yes-or-no answers distinguish eight primes, the most possible. Compare the best chain at base 2.") :
+      j===1 ? "Doubling never separates primes that first appear together here. Try a mixed chain." :
+      "Every prime first appears at a different step. Each exponent divides the next.";
+    cmPreview();
+  }
+  function cmReset() {
+    const i = +cmNumber.value;
+    const labels = i===2 ? ["Final exponent","Best chain at base 2","Three separate exponents","Other optimal triple"]
+      : ["Final exponent","Repeated squaring","Mixed chain"];
+    cmPlan.replaceChildren(...labels.map((s,k)=>new Option(s,k)));
+    cmPlan.value = "2";
+    cmPrime.replaceChildren(...cmRun.plans[i].primes.map((p,k)=>new Option(p,k)));
+    cmDisplay();
+  }
+  cmNumber.onchange = cmReset;
+  cmPlan.onchange = cmDisplay;
+  cmPrime.onchange = cmPreview;
+  el("cmCheck").onclick = () => {
+    const k = +cmPrime.value, {t,hits,small} = cmData.replay(k);
+    el("cmResult").textContent = "First return modulo "+cmData.primes[k]+" at t = "+t+". "+
+      (String(small)===String(cmData.exps) ? "" : "Exponents reduced modulo "+cmData.period+". ")+
+      "Mask (Back "+t+") ["+small.join(", ")+"] → ["+hits.join(", ")+"] · agrees with every divisor.";
+  };
+  cmReset();
+
   const ctRun = Symbolic.catalanTools(SK_NUMBERS);
   const ctSize = el("ctSize"), ctShape = el("ctShape"), ctEdge = el("ctEdge"), ctQuery = el("ctQuery");
   let ctTrees, ctState, ctBefore;

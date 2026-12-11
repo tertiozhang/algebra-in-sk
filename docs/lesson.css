@@ -338,6 +338,16 @@
 #ctReadings .logicInputs{margin:8px 0 0}
 #ctFlip{background:#5147cd;color:white;border-radius:8px;font-weight:600;padding:9px 14px;cursor:pointer}
 #ctFlip:hover{background:#3e34a5}
+#cmTable{overflow-x:auto}
+#cmTable table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}
+#cmTable th,#cmTable td{padding:7px 10px;border-bottom:1px solid #e2e5ee}
+#cmTable th{font-size:.86em;color:#596680}
+#cmTable td:last-child{color:#4137b6;font-weight:700}
+#cmGroups,#cmResult{padding:12px 15px;border-radius:10px;background:#f3f3fc;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#cmCheck{background:#5147cd;color:white;border-radius:8px;font-weight:600;padding:9px 14px;cursor:pointer}
+#cmCheck:hover{background:#3e34a5}
+#carmichael select{max-width:100%}
+@media(max-width:540px){#cmTable th,#cmTable td{padding:6px 3px;font-size:12px}}
 #ctAnswer{border-radius:10px;background:#e0f7ef;color:#0c5545;padding:14px;margin:10px 0;font-weight:600}
 #ctTrace{line-height:1.8}
 @media(max-width:570px){#ctBoard{grid-template-columns:1fr}#ctPolygon svg{max-width:205px}}

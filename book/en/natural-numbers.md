@@ -5110,4 +5110,78 @@ Compare `(((ab)c)d)` and `((a(bc))d)`. Test a, b and d and both show `(ab)d`. Tr
 
 [Proof and search for three-position tests](../../research/catalan.md) · [Replay the calculations](../../research/catalan.py)
 
+## How can three questions separate eight prime factors?
+
+Start at 1. Multiply by 2 and keep only the remainder after division by 7. We see 1, 2, 4, 1. The first return takes three steps, and we return every three steps after that. Use `Back 3` as a number that answers questions. Give it a step count x and two choices. It picks the first on a return and the second otherwise.
+
+Reuse the [even division test](#does-it-divide-evenly). `Cons` adds an entry at the front of a list, `Nil` is the empty list and `Fold` processes the entries with one operation. These names are local to this section.
+
+```text
+Back := [tx] Test x t
+Both := [cdxyz] c x (d x y z) z
+Mark := [cxt] Cons (c x 1 0) t
+Mask := [cl] Fold (Mark c) Nil l
+```
+
+`Back 3 6 1 0` expands to `Test 6 3 1 0`. Six steps complete two laps, so we get 1. `Both` takes two operations and returns an operation that requires both returns at once. `Mask` lists the answers.
+
+```text
+Back 3 6 1 0 ↝ 1
+Back 3 8 1 0 ↝ 0
+Mask (Both (Back 3) (Back 4)) [1,2,4,6,12,30] ↝ [0,0,0,0,1,0]
+Mask (Back 12) [1,2,4,6,12,30] ↝ [0,0,0,0,1,0]
+```
+
+There is a general reason for the identical lists. The numbers divisible by both 3 and 4 are exactly the multiples of 12, their **least common multiple**. For any two positive periods, `Both` lets us ask the combined question directly.
+
+### Remember the first return
+
+8911 is 7 × 19 × 67. When we double and take remainders separately for these three primes, the first returns take 3, 18 and 66 steps respectively. Ask only about step 8910 and all three say yes. The same happens for every base coprime to 8911. A composite number with this property is called a **Carmichael number**.
+
+Try five step counts instead. Each divides the next. Such a list is a **divisibility chain**.
+
+```text
+Mask (Back 3)  [1,2,6,18,198] ↝ [0,0,1,1,1]
+Mask (Back 18) [1,2,6,18,198] ↝ [0,0,0,1,1]
+Mask (Back 66) [1,2,6,18,198] ↝ [0,0,0,0,1]
+```
+
+Once a row reaches 1, it stays there. We only need the position of its first 1. Give `When` the successive multipliers. `B` multiplies and `N` adds one. On a hit, return 0. Otherwise pass the product to the remaining operation r and add one to its answer.
+
+```text
+Stop := [cx] c x 0 1
+Step := [cbrx] c x 0 (N (r (B x b)))
+When := [cl] Fold (Step c) (Stop c) l 1
+```
+
+Start at position 0 with exponent 1. Multiplying by 2, 3, 3 and 11 takes us through the five exponents above. The last example visits only 1, 2, 4 and 8. With no hit, it returns one past the last position.
+
+```text
+When (Back 3)  [2,3,3,11] ↝ 2
+When (Back 18) [2,3,3,11] ↝ 3
+When (Back 66) [2,3,3,11] ↝ 4
+When (Back 5)  [2,2,2]    ↝ 4
+```
+
+### Try three exponents that do not divide one another
+
+The eight prime factors of 52,249,191,673,861 are 7, 13, 19, 31, 61, 109, 271 and 541. Keep doubling. Here are their answers in that order.
+
+```text
+Mask (Back 3)   [36,60,270] ↝ [1,1,1]
+Mask (Back 12)  [36,60,270] ↝ [1,1,0]
+Mask (Back 18)  [36,60,270] ↝ [1,0,1]
+Mask (Back 5)   [36,60,270] ↝ [0,1,1]
+Mask (Back 60)  [36,60,270] ↝ [0,1,0]
+Mask (Back 36)  [36,60,270] ↝ [1,0,0]
+Mask (Back 135) [36,60,270] ↝ [0,0,1]
+Mask (Back 540) [36,60,270] ↝ [0,0,0]
+```
+
+Now a 0 can follow a 1. Three questions allow at most eight answer patterns, and we use every one. Only 271 says yes to the third question alone. Three negative answers also identify a prime, 541.
+
+How can we ask before splitting the number? Its greatest common divisor with `2^36 − 1` is 188461, the product of the four primes that say yes to the first question. Use the next two divisors to split each existing group. We go from one group to two, four and eight. Finding the three questions also took work.
+
+The host program computes powers, greatest common divisors and first return times. Given those times, SK runs the divisibility tests, combines them and reads the lists. For this number, no single divisibility chain separates all eight primes at any one fixed coprime base. [Proof and search](../../research/carmichael.md) · [Switch plans](https://tertiozhang.github.io/algebra-in-sk/#numbers/carmichael) · [Replay](../../research/carmichael.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.
