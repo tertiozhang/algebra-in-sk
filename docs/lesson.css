@@ -63,6 +63,10 @@
 #predDefs p,.logicLab p{font-size:.96rem;line-height:1.55;color:var(--sub)}
 #stateStrip,#logicFormula{font:1.14rem/1.6 var(--math);color:#3f319e;white-space:pre-wrap;overflow-wrap:anywhere}
 #stateStrip{margin:10px 19px 14px}
+#wfRows fieldset{border:0;padding:0;margin:0 0 .8rem}
+#wfRows legend{font-weight:600;padding:0;margin-bottom:.3rem}
+#wfRows .logicInputs{gap:.4rem .8rem;margin-bottom:0}
+#wfRows select{margin-left:.2rem}
 #dtBoard{display:grid;gap:3px;max-width:25rem;margin:0 0 1rem}
 #dtBoard button{aspect-ratio:1;min-width:0;border:1px solid #abb3cc;border-radius:4px;background:#eeedf9;color:#302975;font-size:1.2rem;cursor:pointer}
 #dtBoard button[aria-pressed=true]{border-style:dashed;background:white;color:#646a77}

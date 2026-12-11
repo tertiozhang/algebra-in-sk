@@ -1134,6 +1134,41 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
 }
 
 {
+  const windows = Symbolic.windowFiberTools(SK_NUMBERS);
+  const pairs = Array(6).fill(3), triples = [4,5,4,5,4,5];
+  const cases = [[0, [[1,1,1]], null], [0, [[1,2,1]], [0,1,1]],
+    [1, [[0,1,0,1]], null], [1, [[1,2,3,2]], [0,0,1,1]],
+    [1, [[0,0,0,0]], [0,0,0,0]], [2, [pairs], Array(6).fill(0)],
+    [3, [triples], [0,1,0,1,0,1]], [4, [pairs,triples], [0,1,0,1,0,1]],
+    [4, [pairs,[4,5,4,4,4,5]], null], [3, [Array(6).fill(6)], Array(6).fill(0)]];
+  for (const [index, rows, wanted] of cases) {
+    const conf = windows.layouts[index], sol = windows.run(conf, rows);
+    if (!wanted) { assert.equal(sol, null); continue; }
+    assert.equal(String(sol.base), String(wanted));
+    const circles = [];
+    function enumerate(prefix, left) {
+      if (prefix.length === conf.n-1) {
+        const xs = [...prefix, left];
+        if (conf.widths.every((k,r) => rows[r].every((y,i) => y === sum(xs,i,k)))) circles.push(xs);
+        return;
+      }
+      for (let a = 0; a <= left; a++) enumerate([...prefix,a], left-a);
+    }
+    function sum(xs,i,k) { return Array.from({length:k}, (_,j) => xs[(i+j)%conf.n]).reduce((a,b)=>a+b,0); }
+    enumerate([], rows[0].reduce((a,b)=>a+b,0) / conf.widths[0]);
+    assert.equal(sol.count, circles.length);
+    for (const i of [0,conf.n-1]) for (let k=1; k<=conf.n; k++) {
+      const pred = sol.predict(i,k), values = circles.map(xs=>sum(xs,i,k));
+      assert.equal(pred.low, Math.min(...values));
+      assert.equal(pred.high, Math.max(...values));
+      for (let x=Math.max(0,pred.low-1); x<=pred.high+1; x++) {
+        assert.equal(pred.matches(x), values.filter(v=>v===x).length);
+      }
+    }
+  }
+  console.log("Cyclic windows, all compatible circles and conditional counts");
+}
+{
   const domino = Symbolic.dominoStripTools(SK_NUMBERS);
   const cases = [
     [[0,0,0], [3,4,6]], [[0,0,0,0], [5,9,7]], [[0,0,0,0,0], [8,11,13]],

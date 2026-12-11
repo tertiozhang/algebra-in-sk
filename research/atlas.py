@@ -96,6 +96,7 @@ from prefix_paths import build as prefix_path_terms
 from fair_draws import build as fair_draw_terms
 from divisor_lamps import build as divisor_lamp_terms
 from prufer_trees import build as prufer_tree_terms
+from window_fibers import build as window_fiber_terms
 from domino_strips import build as domino_strip_terms
 from balance_weights import build as balance_weight_terms
 from circle_order import build as circle_order_terms
@@ -372,6 +373,7 @@ if __name__ == "__main__":
     numbers["fairDraws"] = fair_draw_terms()
     numbers["divisorLamps"] = divisor_lamp_terms()
     numbers["pruferTrees"] = prufer_tree_terms()
+    numbers["windowFibers"] = window_fiber_terms()
     numbers["dominoStrips"] = domino_strip_terms()
     numbers["balanceWeights"] = balance_weight_terms()
     numbers["circleOrder"] = circle_order_terms()

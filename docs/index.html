@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=domino1">
-  <script defer src="actions.js?v=domino1"></script>
-  <script defer src="symbols.js?v=domino1"></script>
-  <script defer src="numbers.js?v=domino1"></script>
-  <script defer src="atlas.js?v=domino1"></script>
+  <link rel="stylesheet" href="lesson.css?v=window1">
+  <script defer src="actions.js?v=window1"></script>
+  <script defer src="symbols.js?v=window1"></script>
+  <script defer src="numbers.js?v=window1"></script>
+  <script defer src="atlas.js?v=window1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1404,6 +1404,27 @@ End reading = Ends d (L−d) R</div>
             <p>A label appears once for each incident edge beyond its last. Reordering the word preserves those degrees. Among all different reorderings, the share of trees containing a given edge is the number of occurrences of either endpoint divided by the word length.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prufer_trees.md">The reversible code and the edge-count proof ↗</a>
           </details>
+        </section>
+        <section class="logicLab" id="window-fibers" aria-label="Cyclic window sums">
+          <h2>Can sums reveal the numbers around a circle?</h2>
+          <p>Each reading adds consecutive entries, wrapping around the end. Positions keep their labels. Edit the readings to see which circles of nonnegative whole numbers fit them.</p>
+          <div class="logicInputs">
+            <label>Available reports <select id="wfLayout"></select></label>
+            <button type="button" id="wfReset">Restore example readings</button>
+          </div>
+          <div id="wfRows"></div>
+          <p id="wfAnswer" class="skline" aria-live="polite"></p>
+          <div id="wfMore">
+            <p id="wfFamily"></p>
+            <h3>What could another reading be?</h3>
+            <div class="logicInputs">
+              <label>Starting position <select id="wfStart"></select></label>
+              <label>Window width <select id="wfLength"></select></label>
+              <label>Proposed total <select id="wfValue"></select></label>
+            </div>
+            <p id="wfPrediction" aria-live="polite"></p>
+          </div>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/window_fibers.md">Why these are all the circles that fit ↗</a>
         </section>
         <section class="logicLab" id="domino-strips" aria-label="Domino tilings">
           <h2>What does a domino strip remember at its ends?</h2>

@@ -1604,6 +1604,94 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const windows = Symbolic.windowFiberTools(SK_NUMBERS);
+  const wfLayout = el("wfLayout"), wfStart = el("wfStart"), wfLength = el("wfLength"), wfValue = el("wfValue");
+  windows.layouts.forEach(({n, widths}, i) => {
+    wfLayout.add(new Option(n + " places · " + (widths.length === 1 ? "width " : "widths ") + widths.join(" and "), i));
+  });
+  wfLayout.value = "2";
+  let wfInputs, wfSolution, wfRange;
+  function setRange(select, low, high, selected) {
+    select.replaceChildren();
+    for (let i = low; i <= high; i++) select.add(new Option(i, i));
+    select.value = String(Math.max(low, Math.min(high, selected)));
+  }
+  function showWindowTotal() {
+    const x = Number(wfValue.value);
+    let matches;
+    try {
+      matches = wfRange.matches(x);
+    } catch (error) {
+      if (!String(error.message).startsWith("Unknown:")) throw error;
+      el("wfPrediction").textContent = "The conditional count exceeded the SK reduction budget.";
+      return;
+    }
+    el("wfPrediction").textContent = (wfRange.low === wfRange.high ? "Only " + wfRange.low + " is possible. " :
+      "Every integer from " + wfRange.low + " to " + wfRange.high + " is possible. ") +
+      matches + (matches === 1 ? " circle gives " : " circles give ") + "the proposed total " + x + ".";
+  }
+  function chooseWindow() {
+    wfRange = wfSolution.predict(Number(wfStart.value)-1, Number(wfLength.value));
+    setRange(wfValue, Math.max(0, wfRange.low-1), wfRange.high+1, wfRange.low);
+    showWindowTotal();
+  }
+  function readWindows() {
+    const layout = windows.layouts[Number(wfLayout.value)];
+    const rows = wfInputs.map(row => row.map(input => Number(input.value)));
+    try {
+      wfSolution = windows.run(layout, rows);
+    } catch (error) {
+      if (!String(error.message).startsWith("Unknown:")) throw error;
+      wfSolution = null;
+      el("wfMore").hidden = true;
+      el("wfAnswer").textContent = "Undetermined within the SK reduction budget.";
+      return;
+    }
+    el("wfMore").hidden = !wfSolution;
+    if (!wfSolution) {
+      el("wfAnswer").textContent = "No circle of nonnegative whole numbers gives these readings.";
+      return;
+    }
+    const {base, count, slack} = wfSolution, d = layout.classes;
+    const example = base.map((b, i) => b + (i%d === 0 ? slack : 0));
+    el("wfAnswer").textContent = count === 1 ? "One circle fits: [" + example.join(", ") + "]." :
+      count + " circles fit. One example: [" + example.join(", ") + "].";
+    el("wfFamily").textContent = "Base: [" + base.join(", ") + "]. " + (d === 1 ?
+      "Add " + slack + " to every position." :
+      "Choose " + d + " nonnegative offsets adding up to " + slack +
+      ". Repeat these offsets around the circle and add them to the base.");
+    chooseWindow();
+  }
+  function resetWindowReadings() {
+    const {n, widths} = windows.layouts[Number(wfLayout.value)], panel = el("wfRows");
+    panel.replaceChildren();
+    wfInputs = widths.map(k => {
+      const group = document.createElement("fieldset"), legend = document.createElement("legend");
+      legend.textContent = "Width " + k + " · sum starting at each position";
+      const line = document.createElement("div");
+      line.className = "logicInputs";
+      group.append(legend, line);
+      panel.append(group);
+      return Array.from({length:n}, (_, i) => {
+        const label = document.createElement("label"), input = document.createElement("select");
+        label.append(String(i+1), input);
+        input.setAttribute("aria-label", "Width " + k + ", position " + (i+1));
+        const initial = n === 3 ? 1 : n === 4 ? [1,2,3,2][i] : k === 2 ? 3 : 4 + i%2;
+        setRange(input, 0, 6, initial);
+        input.onchange = readWindows;
+        line.append(label);
+        return input;
+      });
+    });
+    setRange(wfStart, 1, n, 1);
+    setRange(wfLength, 1, n, n === 6 ? 3 : 1);
+    readWindows();
+  }
+  wfLayout.onchange = el("wfReset").onclick = resetWindowReadings;
+  wfStart.onchange = wfLength.onchange = chooseWindow;
+  wfValue.onchange = showWindowTotal;
+  resetWindowReadings();
+
   const domino = Symbolic.dominoStripTools(SK_NUMBERS);
   const dtBoard = el("dtBoard"), dtWidth = el("dtWidth"), dtLeft = el("dtLeft"), dtRight = el("dtRight");
   let dtHoles, dtStrip;

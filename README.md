@@ -186,6 +186,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [Can the lamps tell you which buttons were pressed?](book/en/natural-numbers.md#can-the-lamps-tell-you-which-buttons-were-pressed) Reverse a divisibility pass by switching the order of two SK actions. The first lit position determines when the whole board returns. [Try the switchboard](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-lamps)
 
+[Can sums reveal the numbers around a circle?](book/en/natural-numbers.md#can-sums-reveal-the-numbers-around-a-circle) Recover all nonnegative circles from labelled sums, then count how many answers would survive one more reading. [Edit the readings](https://tertiozhang.github.io/algebra-in-sk/#numbers/window-fibers)
+
 [What does a domino strip remember at its ends?](book/en/natural-numbers.md#what-does-a-domino-strip-remember-at-its-ends) One SK action counts tilings on open, cylindrical and half-twisted strips. Sixteen ordinary measurements predict the effect of any extensions. [Remove squares](https://tertiozhang.github.io/algebra-in-sk/#numbers/domino-strips)
 
 [What can a balance weigh after losing a weight?](book/en/natural-numbers.md#what-can-a-balance-weigh-after-losing-a-weight) Three pan choices give powers of three. After a loss, covering each remaining kit’s full range and maximizing a common interval lead to different kits. [Find a placement](https://tertiozhang.github.io/algebra-in-sk/#numbers/balance-weights)

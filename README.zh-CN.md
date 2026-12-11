@@ -184,6 +184,8 @@
 
 [只看亮着的灯能找回按过的按钮吗？](book/zh/natural-numbers.md#只看亮着的灯能找回按过的按钮吗) 交换两个 SK 操作的次序就能撤销点灯。总盏数固定后，最左边的亮灯就能决定整排的首次复原时间。[试试灯阵](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-lamps)
 
+[一圈数能从连续几项的和还原吗？](book/zh/natural-numbers.md#一圈数能从连续几项的和还原吗) 从读数算出全部非负整数解，还能预测再看一个窗口会留下多少解。[修改读数](https://tertiozhang.github.io/algebra-in-sk/#numbers/window-fibers)
+
 [一条骨牌长条的两端能记住什么？](book/zh/natural-numbers.md#一条骨牌长条的两端能记住什么) 同一 SK 算子计算摊平、卷成圆筒、扭半圈三种铺法数。十六次普通测量足以预测任意左右拼接。[动手挖格子](https://tertiozhang.github.io/algebra-in-sk/#numbers/domino-strips)
 
 [丢了一枚砝码还能称多重？](book/zh/natural-numbers.md#丢了一枚砝码还能称多重) 从天平的三种放法推得三的幂。任意丢一枚后，要求各自称满和要求共同称得最远，会选出不同的砝码。[试着称一个数](https://tertiozhang.github.io/algebra-in-sk/#numbers/balance-weights)

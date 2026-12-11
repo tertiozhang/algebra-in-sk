@@ -6430,4 +6430,47 @@ Twist Holes ↝ 1
 
 [Remove squares and compare the three counts](https://tertiozhang.github.io/algebra-in-sk/#numbers/domino-strips) · [Two-hole formula and a way to recover all boundary counts from sixteen measurements](../../research/domino_strips.md)
 
+## Can sums reveal the numbers around a circle?
+
+Imagine six numbered cups containing beans. Starting at every cup, count the beans in that cup and the next one. Each count is 3. If the first cup has `a` beans, the next has `3 − a`, then `a` again. There are four possible circles because `a` can be 0, 1, 2 or 3. Now count three cups starting at the first one. This gives `3 + a`. A reading of 4 tells you at once that the circle is **1, 2, 1, 2, 1, 2**.
+
+How do we handle readings that change around the circle? For four cups suppose the two-cup sums are 1, 2, 3, 2. Sliding from the first sum to the second drops cup 1 and gains cup 3. The increase by 1 says that cup 3 has one more bean than cup 1. The next increase says cup 4 also has one more bean than cup 2. So every answer has shape `(a, b, a+1, b+1)` with `a+b=1`.
+
+Here is how SK reads that shape from the sums themselves. `A` adds and `Sub` subtracts with a floor of zero. `Hop u v h` updates a height when a window changes from reading `u` to `v`. Start at zero. After each hop the height measures how far the current cup stands above the smallest cup seen on that walk. If a new low is reached, the height becomes zero automatically. `Field` indexes the report from zero. `Edge` takes two such readers and the previous height calculation. `Walk` strings two hops together.
+
+```text
+Head := [l] l K 0
+Tail := [l] l 0 Nil
+Field := [ir] Head (i Tail r)
+Hop := [uvh] Sub (A h v) u
+Edge := [ijfr] Hop (i r) (j r) (f r)
+Start := K 0
+Walk := [abcd] Edge (Field c) (Field d) (Edge (Field a) (Field b) Start)
+Report := Cons 1 (Cons 2 (Cons 3 (Cons 2 Nil)))
+Walk 0 1 2 3 Report ↝ 0
+Walk 1 2 3 0 Report ↝ 0
+Walk 2 3 0 1 Report ↝ 1
+Walk 3 0 1 2 Report ↝ 1
+```
+
+The four heights give the base `(0,0,1,1)`. The hidden circle can put one extra bean in each odd-numbered cup or one in each even-numbered cup. That gives the two answers `(1,0,2,1)` and `(0,1,1,2)`. The base by itself would give 0 for the first two-cup sum.
+
+On a longer circle, draw a connection from each cup to the cup one window width ahead. Do this for every measured width. Cups you can reach from one another form a group. The readings fix all the differences within each group. To get every answer, start with the heights above the group minima and add one offset throughout each group. The readings tell us how many units there are to distribute among these offsets. For example, two groups and three units give the four splits (0,3), (1,2), (2,1), (3,0).
+
+`Free q y b` proposes the number of units by subtracting a base window sum `b` from its reading `y` and dividing by the number `q` of occurrences of each group in that window. The solver checks every original reading afterwards. Three cups with all two-cup sums equal to 1 would require half a bean in each cup. `Ways m h` reads Pascal's triangle to count the ways to share `m` units among `h+1` groups.
+
+```text
+Free := [qyb] DivMod (Sub y b) q K
+Ways := [mh] At h (Pascal (A m h))
+Free 1 1 0 ↝ 1
+Ways 1 1 ↝ 2
+Ways 3 1 ↝ 4
+Ways 3 2 ↝ 10
+Ways 1 0 ↝ 1
+```
+
+For the six-cup circle above, the readings of width 2 alone give four possibilities. The readings of width 3 alone (4, 5, 4, 5, 4, 5) give three groups sharing three units, hence ten possibilities. Both widths together connect all six cups. The fixed common offset is 1 and only the original circle fits.
+
+[Edit the readings or try one more observation](https://tertiozhang.github.io/algebra-in-sk/#numbers/window-fibers) · [The proof and the count for each possible next reading](../../research/window_fibers.md)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.
