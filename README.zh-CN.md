@@ -184,6 +184,8 @@
 
 [只看亮着的灯能找回按过的按钮吗？](book/zh/natural-numbers.md#只看亮着的灯能找回按过的按钮吗) 交换两个 SK 操作的次序就能撤销点灯。总盏数固定后，最左边的亮灯就能决定整排的首次复原时间。[试试灯阵](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-lamps)
 
+[哪些牌可以按递增顺序留下？](book/zh/natural-numbers.md#哪些牌可以按递增顺序留下) 每张牌只记一个堆号，就能找回一条最长选法，并证明它已经最长。同样的堆号，有时允许两种或四种选法，恰好三种却不可能。[发牌试试](https://tertiozhang.github.io/algebra-in-sk/#numbers/patience-ranks)
+
 [几辆车能停下来？](book/zh/natural-numbers.md#几辆车能停下来) 任选两个 0 到 3 的数就能构造一份让三辆车都停下的偏好表。圆周上的空位给出解码方法。[改变偏好与编码](https://tertiozhang.github.io/algebra-in-sk/#numbers/parking-flow)
 
 [这些三元组至少要用到多少种对子？](book/zh/natural-numbers.md#这些三元组至少要用到多少种对子) 三张卡至少用六种对子，第四张可以一个新对子也不添。反过来用同一组数位，可以算出给定对子预算时最多能放几张卡。[摆放三元卡](https://tertiozhang.github.io/algebra-in-sk/#numbers/colex-faces)

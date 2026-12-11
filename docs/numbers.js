@@ -1604,6 +1604,39 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const patience = Symbolic.patienceTools(SK_NUMBERS);
+  const patienceExample = el("patienceExample");
+  function showPatience(deck) {
+    const {ranks,positions,fewest,most} = patience.deal(deck);
+    const piles = [];
+    ranks.forEach((r,i) => (piles[r-1] ??= []).push(deck[i]));
+    el("patienceDeck").textContent = "Cards: [" + deck.join(", ") + "]. Pile numbers: [" + ranks.join(", ") + "].";
+    el("patiencePiles").textContent = piles.length ? piles.map((p,i) =>
+      "Pile " + (i+1) + ": [" + p.join(", ") + "]").join(" · ") + ". A strictly increasing selection can use each pile at most once." : "There are no piles.";
+    el("patienceWitness").textContent = "Positions [" + positions.join(", ") + "] give values [" +
+      positions.map(i=>deck[i-1]).join(", ") + "], reaching the upper bound of " + piles.length + ".";
+    el("patienceBounds").textContent = "Minimum number of longest selections: " + fewest +
+      ". Maximum: " + most + ". Different choices of positions count separately.";
+    const selections = [];
+    function collect(start, chosen) {
+      if (chosen.length === positions.length) {
+        selections.push("[" + chosen.join(", ") + "]");
+        return;
+      }
+      for (let i=start; i<deck.length; i++) {
+        if (ranks[i] === chosen.length+1 && (!chosen.length || deck[chosen.at(-1)-1] < deck[i]))
+          collect(i+1,[...chosen,i+1]);
+      }
+    }
+    collect(0,[]);
+    el("patienceChoices").textContent = "On this deck: " + selections.length +
+      (selections.length===1 ? " selection. Positions: " : " selections. Positions: ") + selections.join(" · ") + ".";
+    el("patienceFew").onclick = () => showPatience(patience.sparse(ranks));
+    el("patienceMany").onclick = () => showPatience(ranks);
+  }
+  patienceExample.onchange = () => showPatience(patienceExample.value ? patienceExample.value.split(",").map(Number) : []);
+  patienceExample.onchange();
+
   const parking = Symbolic.parkingTools(SK_NUMBERS);
   function parkingInputs(ids, lo, hi, initial, draw) {
     const inputs = ids.map(el);

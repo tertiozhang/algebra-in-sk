@@ -6729,4 +6729,66 @@ Degree 0 (Code 4 (Decode 3 Digits)) ↝ 1
 
 [Change the preferences or enter a code](https://tertiozhang.github.io/algebra-in-sk/#numbers/parking-flow) · [Proofs and the connection to labelled trees](../../research/parking_flow.md)
 
+## Which cards can you keep in increasing order?
+
+Read these five cards from left to right: **5, 1, 4, 2, 3**. You may skip cards. Each card you keep must be larger than the last one you kept. Keeping 1, 2, 3 works. How could you convince someone that four cards cannot work, without trying every selection?
+
+Deal each card onto the **first pile whose top is at least as large**. Start a new pile on the right if all the tops are smaller. The piles, written in the order the cards arrived, are **[5, 1]**, **[4, 2]** and **[3]**. Within any pile, later cards are smaller or equal. You can therefore keep at most one from each pile. Three piles give an upper bound of three, and the selection 1, 2, 3 reaches it.
+
+`Trace` records the pile number of each card. `Le x y` chooses its first branch when $x\le y$. `Place` gives its result to an operator `c` that accepts a pile number and the new tops. Moving past one top adds one to the pile number. As before, `N` adds one, `Cons` adds an item to the front of a list, and `Nil` is the empty list.
+
+```text
+Lift := [ycrv] c (N r) (Cons y v)
+PlaceStep := [gxlc] l ([yt] Le x y (c 1 (Cons x t)) (g g x t (Lift y c))) (c 1 (Cons x Nil))
+Place := PlaceStep PlaceStep
+Deal := [xfl] Place x l ([ru] Cons r (f u))
+Trace := [w] Fold Deal (K Nil) w Nil
+Deck := Cons 5 (Cons 1 (Cons 4 (Cons 2 (Cons 3 Nil))))
+Ranks := Cons 1 (Cons 1 (Cons 2 (Cons 2 (Cons 3 Nil))))
+Trace Deck ↝ [1,1,2,2,3]
+Trace Ranks ↝ [1,1,2,2,3]
+```
+
+**Recover a longest selection from pile numbers alone.** Start at position 5, in pile 3. Find the closest earlier 2, at position 4. Then find the closest earlier 1, at position 2. At each step that earlier card was the top of the preceding pile when the later card landed, so its value was strictly smaller. Reading the positions forwards gives 2, 4, 5. With just the final top cards this could fail: after dealing 2, 3, 1 the tops read 1, 3, although the 1 arrived last.
+
+In the SK definition, `Rev` reverses the pile numbers. `Pick` keeps a position when its pile equals the one sought. `P` subtracts one down to zero, `Len` counts entries and `Eq` tests for equality.
+
+```text
+Peak := Fold ([rt] Le r t t r) 0
+Turn := [xft] f (Cons x t)
+Rev := [w] Fold Turn I w Nil
+Pick := [rfjqt] Eq r q (f (P j) (P q) (Cons j t)) (f (P j) q t)
+Witness := [w] Fold Pick ([jqt] t) (Rev w) (Len w) (Peak w) Nil
+Peak Ranks ↝ 3
+Witness Ranks ↝ [2,4,5]
+```
+
+**How much freedom did we lose by keeping only the pile numbers?** Try using the pile numbers **1, 1, 2, 2, 3** as card values. The piles are still numbered the same way. There are now four longest selections: choose either 1 and either 2, then take the 3. In the original deck only positions 2, 4, 5 work. That selection works in *every* deck with these pile numbers. Here we count choices of positions even when two give the same values.
+
+`Fewest` counts the cards in the last pile. Each has a chain that must work. `Most` counts every way to read 1, 2, …, up to the last pile in order. At a matching entry `Ways` adds the counts for taking it and skipping it. On an empty deck both answers are one, for the empty selection.
+
+```text
+Fewest := [w] w (K (K (Count (Peak w) w))) 1
+Ways := [hfr] Eq h r (A (f r) (f (N r))) (f r)
+Done := [mr] Eq r (N m) 1 0
+Most := [w] Fold Ways (Done (Peak w)) w 1
+Fewest Ranks ↝ 1
+Most Ranks ↝ 4
+```
+
+To build a deck attaining the minimum, arrange the **positions** from smallest to largest card value. Insert each new first-pile position at the front. For any other pile, insert the position immediately after its parent in this order. Only that parent from the preceding pile will be small enough to use. `Order` keeps pairs of a pile number and an arrival position. `K` reads the pile from a pair and `Right` reads the position.
+
+```text
+AfterStep := [gle] l ([at] Cons a (Eq (N (a K)) (e K) (Cons e t) (g g t e))) Nil
+After := AfterStep AfterStep
+Slot := [el] Le (e K) 1 (Cons e l) (After l e)
+Grow := [rfjl] f (N j) (Slot (Pair r j) l)
+Order := [w] Fold Grow ([jl] Map ([e] e Right) l) w 1 Nil
+Order Ranks ↝ [2,4,5,3,1]
+```
+
+So the smallest card goes at position 2, the next at 4, and so on. This gives our starting deck **5, 1, 4, 2, 3**.
+
+Counts between the extremes can be missing. With pile numbers **1, 1, 2, 3, 3**, every longest selection must pass through the single card in pile 2. Either endpoint can follow it. One or two starts can precede it, so the count can only be two or four. Three is impossible. [Change the deck and compare both extremes](https://tertiozhang.github.io/algebra-in-sk/#numbers/patience-ranks) · [Proof for arbitrary finite decks](../../research/patience_ranks.md)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

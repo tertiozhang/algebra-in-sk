@@ -1134,6 +1134,35 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
 }
 
 {
+  const patience = Symbolic.patienceTools(SK_NUMBERS);
+  function best(deck) {
+    let length = -1, ways = 0;
+    for (let mask=0; mask<2**deck.length; mask++) {
+      const word = deck.filter((_,i)=>mask & (1<<i));
+      if (word.some((x,i)=>i && x<=word[i-1])) continue;
+      if (word.length>length) { length=word.length; ways=0; }
+      if (word.length===length) ways++;
+    }
+    return {length,ways};
+  }
+  for (const sample of [[5,1,4,2,3],[2,3,1,4],[4,2,3,6,5],[2,2,2],[]]) {
+    const first = patience.deal(sample), ranks = Array.from(first.ranks);
+    const sparse = Array.from(patience.sparse(ranks));
+    assert.equal(best(sparse).ways,first.fewest);
+    assert.equal(best(ranks).ways,first.most);
+    for (const word of [sample,sparse,ranks]) {
+      const {positions,ranks:again} = patience.deal(word);
+      const selected = Array.from(positions,i=>word[i-1]);
+      assert.deepEqual(Array.from(again),ranks);
+      assert.ok(positions.every((p,i) => p>=1 && p<=word.length && (!i || p>positions[i-1])));
+      assert.ok(selected.every((v,i) => !i || v>selected[i-1]));
+      assert.equal(selected.length,best(word).length);
+    }
+  }
+  console.log("Patience pile certificates and both extremal decks for every public example");
+}
+
+{
   const parking = Symbolic.parkingTools(SK_NUMBERS);
   const valid = new Set();
   for (let a=1; a<=3; a++) for (let b=1; b<=3; b++) for (let c=1; c<=3; c++) {

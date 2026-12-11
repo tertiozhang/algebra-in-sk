@@ -97,6 +97,7 @@ from fair_draws import build as fair_draw_terms
 from divisor_lamps import build as divisor_lamp_terms
 from prufer_trees import build as prufer_tree_terms
 from parking_flow import build as parking_flow_terms
+from patience_ranks import build as patience_rank_terms
 from colex_faces import build as colex_face_terms
 from chip_path import build as chip_path_terms
 from power_twins import build as power_twin_terms
@@ -378,6 +379,7 @@ if __name__ == "__main__":
     numbers["divisorLamps"] = divisor_lamp_terms()
     numbers["pruferTrees"] = prufer_tree_terms()
     numbers["parkingFlow"] = parking_flow_terms()
+    numbers["patienceRanks"] = patience_rank_terms()
     numbers["colexFaces"] = colex_face_terms()
     numbers["chipPath"] = chip_path_terms()
     numbers["powerTwins"] = power_twin_terms()

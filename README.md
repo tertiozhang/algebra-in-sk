@@ -186,6 +186,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [Can the lamps tell you which buttons were pressed?](book/en/natural-numbers.md#can-the-lamps-tell-you-which-buttons-were-pressed) Reverse a divisibility pass by switching the order of two SK actions. The first lit position determines when the whole board returns. [Try the switchboard](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-lamps)
 
+[Which cards can you keep in increasing order?](book/en/natural-numbers.md#which-cards-can-you-keep-in-increasing-order) Pile numbers give a longest selection and prove its length. Keep the pile numbers fixed and construct decks with the fewest or most longest selections. [Deal the cards](https://tertiozhang.github.io/algebra-in-sk/#numbers/patience-ranks)
+
 [How many cars can park?](book/en/natural-numbers.md#how-many-cars-can-park) Pick two offsets to build a successful preference list for three cars. The vacant space on a circle tells you how to decode them. [Change the street or the code](https://tertiozhang.github.io/algebra-in-sk/#numbers/parking-flow)
 
 [How many pairs must the triples use?](book/en/natural-numbers.md#how-many-pairs-must-the-triples-use) Three triples need at least six pairs, and the fourth can add none. Read the same binomial digits to reverse the question and find the maximum under a pair budget. [Choose the triples](https://tertiozhang.github.io/algebra-in-sk/#numbers/colex-faces)

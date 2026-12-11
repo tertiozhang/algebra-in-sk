@@ -8,10 +8,10 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
   <link rel="stylesheet" href="lesson.css?v=window1">
-  <script defer src="actions.js?v=parking1"></script>
-  <script defer src="symbols.js?v=parking1"></script>
-  <script defer src="numbers.js?v=parking1"></script>
-  <script defer src="atlas.js?v=parking1"></script>
+  <script defer src="actions.js?v=patience1"></script>
+  <script defer src="symbols.js?v=patience1"></script>
+  <script defer src="numbers.js?v=patience1"></script>
+  <script defer src="atlas.js?v=patience1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1404,6 +1404,21 @@ End reading = Ends d (L−d) R</div>
             <p>A label appears once for each incident edge beyond its last. Reordering the word preserves those degrees. Among all different reorderings, the share of trees containing a given edge is the number of occurrences of either endpoint divided by the word length.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prufer_trees.md">The reversible code and the edge-count proof ↗</a>
           </details>
+        </section>
+        <section class="logicLab" id="patience-ranks" aria-label="Increasing subsequences">
+          <h2>Which cards form a longest increasing subsequence?</h2>
+          <p>Read left to right. Put each card on the first pile with a top card at least as large. If none fits, start a new pile.</p>
+          <label>Starting deck <select id="patienceExample">
+            <option value="5,1,4,2,3">5, 1, 4, 2, 3</option><option value="2,3,1,4">2, 3, 1, 4</option>
+            <option value="4,2,3,6,5">One middle card: 4, 2, 3, 6, 5</option>
+            <option value="2,2,2">Three equal cards</option><option value="">Empty deck</option>
+          </select></label>
+          <p id="patienceDeck" aria-live="polite"></p><p id="patiencePiles"></p><p id="patienceWitness"></p>
+          <h3>Keep the pile numbers, change the cards</h3>
+          <p id="patienceBounds"></p><p id="patienceChoices"></p>
+          <div class="logicInputs"><button id="patienceFew">Build a deck attaining the minimum</button>
+            <button id="patienceMany">Build a deck attaining the maximum</button></div>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/patience_ranks.md">Why these are the exact extremes ↗</a>
         </section>
         <section class="logicLab" id="parking-flow" aria-label="Parking preferences and circular codes">
           <h2>Which parking preferences work?</h2>

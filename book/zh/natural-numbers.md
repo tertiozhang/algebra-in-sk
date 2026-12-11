@@ -6729,4 +6729,66 @@ Degree 0 (Code 4 (Decode 3 Digits)) ↝ 1
 
 [更改偏好或输入编码](https://tertiozhang.github.io/algebra-in-sk/#numbers/parking-flow) · [证明及它与带标号树的联系](../../research/parking_flow.md)
 
+## 哪些牌可以按递增顺序留下？
+
+从左到右看五张牌 **5、1、4、2、3**。可以跳过一些牌，每张留下的牌都要比上一张留下的大。选 1、2、3 就行。怎样让别人相信四张一定选不出来，又不用把每种选法都试一遍？
+
+从左向右找，看到**第一张大于或等于新牌的顶牌**，就把新牌压在它上面。如果每堆顶牌都比它小，就在右边开一堆。按到达顺序写下来，三堆分别是 **[5,1]、[4,2]、[3]**。同一堆里，后来的牌只会更小或相等，所以严格递增的选法每堆至多取一张。分成三堆证明最多三张，刚才选出的 1、2、3 说明三张确实可达。
+
+`Trace` 记录每张牌去了第几堆。`Le x y` 在 $x\le y$ 时选第一个分支。`Place` 把堆号和更新后的堆顶交给一个接收两项的算子 `c`。每跳过一堆，堆号就加一。沿用前面的记法，`N` 加一，`Cons` 把一项放到清单前面，`Nil` 是空清单。
+
+```text
+Lift := [ycrv] c (N r) (Cons y v)
+PlaceStep := [gxlc] l ([yt] Le x y (c 1 (Cons x t)) (g g x t (Lift y c))) (c 1 (Cons x Nil))
+Place := PlaceStep PlaceStep
+Deal := [xfl] Place x l ([ru] Cons r (f u))
+Trace := [w] Fold Deal (K Nil) w Nil
+Deck := Cons 5 (Cons 1 (Cons 4 (Cons 2 (Cons 3 Nil))))
+Ranks := Cons 1 (Cons 1 (Cons 2 (Cons 2 (Cons 3 Nil))))
+Trace Deck ↝ [1,1,2,2,3]
+Trace Ranks ↝ [1,1,2,2,3]
+```
+
+**只看堆号，还能找出一条最长选法。** 从第 5 张牌开始，它在第 3 堆。往前找最近的堆号 2，在第 4 张；再往前找最近的堆号 1，在第 2 张。每次往前找到的那张牌，在后一张牌落下时，正是左边相邻一堆的顶牌，所以它必然更小。把位置顺过来就是第 2、4、5 张。若只留下最后的顶牌就可能弄错，例如依次发 2、3、1，最后顶牌是 1、3，其中的 1 却是最后才来的。
+
+下面 `Rev` 把堆号倒过来读。`Pick` 遇到所需堆号时收下当前位置。`P` 减一、减到零就停，`Len` 数清单长度，`Eq` 判断两数是否相等。
+
+```text
+Peak := Fold ([rt] Le r t t r) 0
+Turn := [xft] f (Cons x t)
+Rev := [w] Fold Turn I w Nil
+Pick := [rfjqt] Eq r q (f (P j) (P q) (Cons j t)) (f (P j) q t)
+Witness := [w] Fold Pick ([jqt] t) (Rev w) (Len w) (Peak w) Nil
+Peak Ranks ↝ 3
+Witness Ranks ↝ [2,4,5]
+```
+
+**只留下堆号，牌面还有多少自由？** 把堆号 **1、1、2、2、3** 直接当成新的牌面，再发一次，每张仍然落入原来的堆。这次可以任选一个 1 和一个 2，再选 3，共四种最长选法。原来那副牌只有第 2、4、5 张这一种。凡是堆号相同的牌面，这三个位置都一定可选。这里按位置计数，两种选法即使留下相同的数字也分开算。
+
+`Fewest` 数最后一堆有几张牌，因为每张都带着一条必定可用的链。`Most` 数有几种方法能依次读到堆号 1、2、……、最后一堆。遇到匹配的堆号，`Ways` 把收下和跳过它的两种后续数目相加。空牌列只有一种选法，就是一张也不选，所以两个极值都是一。
+
+```text
+Fewest := [w] w (K (K (Count (Peak w) w))) 1
+Ways := [hfr] Eq h r (A (f r) (f (N r))) (f r)
+Done := [mr] Eq r (N m) 1 0
+Most := [w] Fold Ways (Done (Peak w)) w 1
+Fewest Ranks ↝ 1
+Most Ranks ↝ 4
+```
+
+要造出达到最小值的牌面，把各张牌的**位置**按牌值从小到大排列。新牌若属第一堆，就把它的位置插在最前。若属其他堆，就把它的位置紧贴着插在其前驱之后。这样，前一堆里此前发出的牌，只有这个前驱比它小。`Order` 保存由堆号和到达位置组成的数对。对数对用 `K` 取堆号，用 `Right` 取到达位置。
+
+```text
+AfterStep := [gle] l ([at] Cons a (Eq (N (a K)) (e K) (Cons e t) (g g t e))) Nil
+After := AfterStep AfterStep
+Slot := [el] Le (e K) 1 (Cons e l) (After l e)
+Grow := [rfjl] f (N j) (Slot (Pair r j) l)
+Order := [w] Fold Grow ([jl] Map ([e] e Right) l) w 1 Nil
+Order Ranks ↝ [2,4,5,3,1]
+```
+
+最小的牌放在第 2 个位置，第二小的放在第 4 个位置，依次填完，就得到开头的 **5、1、4、2、3**。
+
+两个极值之间也可能有空缺。换成堆号 **1、1、2、3、3**，每条最长选法都要经过同一张 2 号堆的牌。它必能接到最后两张中的任何一张，前面则有一张或两张牌能接到它。总数只能是 2 或 4，恰好 3 种永远造不出来。[更换牌面，试出两个极值](https://tertiozhang.github.io/algebra-in-sk/#numbers/patience-ranks) · [对任意有限牌列的证明](../../research/patience_ranks.md)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。
