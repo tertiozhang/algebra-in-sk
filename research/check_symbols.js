@@ -880,6 +880,32 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
   assert.equal(run.combine(5,2,3,2),3);
   console.log("32 SK partners, 16 inversion walks and both changes of labels");
 }
+{
+  const run = Symbolic.fourSquareTools(SK_NUMBERS);
+  function independent([a,b,c,d],[e,f,g,h]) {
+    return [a*e-b*f-c*g-d*h,a*f+b*e+c*h-d*g,a*g-b*h+c*e+d*f,a*h+b*g-c*f+d*e];
+  }
+  const basis = [0,1,2,3].map(i=>[0,1,2,3].map(j=>Number(i===j)));
+  for (const reverse of [false,true]) {
+    for (const [x,y] of [...run.examples,...basis.flatMap(x=>basis.map(y=>[x,y]))]) {
+      const expected = reverse ? independent(y,x) : independent(x,y);
+      assert.equal(String(run.multiply(x,y,reverse)),String(expected));
+    }
+    for (const p of [7,23,31,79]) {
+      const {start,steps,out} = run.descend(p,reverse);
+      assert.equal(run.norm(start)%p,0);
+      assert.equal(run.norm(out),p);
+      for (const {m,x,r,z,k,y} of steps) {
+        const bar = r.map((u,i)=>i ? -u : u);
+        assert.equal(String(z),String(reverse ? independent(bar,x) : independent(x,bar)));
+        assert.ok(k<m && run.norm(y)===k*p);
+      }
+    }
+  }
+  assert.equal(String(run.descend(79).out),"1,7,2,-5");
+  assert.equal(String(run.descend(79,true).out),"1,7,2,5");
+  console.log("Four squares: 38 SK products and 10 descent steps");
+}
 const meetClocks = Symbolic.clockTools(SK_NUMBERS);
 const smallClocks = [null];
 for (let m = 1; m <= 4; m++) for (let a = 0; a < m; a++) smallClocks.push([a, m]);

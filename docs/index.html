@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=wilson1">
-  <script defer src="actions.js?v=wilson1"></script>
-  <script defer src="symbols.js?v=wilson1"></script>
-  <script defer src="numbers.js?v=wilson1"></script>
-  <script defer src="atlas.js?v=wilson1"></script>
+  <link rel="stylesheet" href="lesson.css?v=four1">
+  <script defer src="actions.js?v=four1"></script>
+  <script defer src="symbols.js?v=four1"></script>
+  <script defer src="numbers.js?v=four1"></script>
+  <script defer src="atlas.js?v=four1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1107,6 +1107,28 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <p>Join R f g sends x to f(R(g(x))). For pairing operations it multiplies their targets. Since 2 × 8 leaves 1, inverting both ends of a horizontal edge gives a vertical edge on the left. On the right, 2 × 7 leaves 14.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/wilson.md">Proof, search and the link to Wilson’s theorem ↗</a>
             <details><summary>Expanded SK terms</summary><div class="skline" id="wiCode"></div></details>
+          </details>
+        </section>
+        <section class="logicLab" id="four-squares" aria-label="Four-square products">
+          <h2>Can the same product leave different squares?</h2>
+          <p class="guide">A row of four integers represents the sum of their squares. Multiply two rows with the SK rule below. Reversing the inputs preserves the total area, but it can change how that area is divided.</p>
+          <div class="logicInputs">
+            <label>Four-square example <select id="fsCase">
+              <optgroup label="Multiply two rows"><option value="0">3 × 3</option><option value="1">3 × 6</option><option value="2">5 × 13</option></optgroup>
+              <optgroup label="Descend to a prime"><option>7</option><option>23</option><option>31</option><option>79</option></optgroup>
+            </select></label>
+            <button type="button" id="fsOrder" aria-pressed="false">Reverse the product</button>
+          </div>
+          <p id="fsInputs"></p>
+          <div id="fsAreas" aria-hidden="true"></div>
+          <div id="fsAnswer" aria-live="polite"></div>
+          <p id="fsNote"></p>
+          <ol id="fsSteps"></ol>
+          <details><summary>What runs in SK?</summary>
+            <p>Each signed integer is a pair of counts. The SK term forms four dot products, changing the order and signs of the second row each time. The browser reads the differences and draws squares with side lengths proportional to their absolute values.</p>
+            <p>For a prime, the browser also finds a starting multiple, chooses the nearest residues, changes the last three signs and divides the SK product by the old multiplier. Every step checks that the new multiplier is a smaller positive integer.</p>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/four_squares.md">Why four squares suffice and nine sign equations rule out sixteen ↗</a>
+            <details><summary>Expanded SK terms</summary><div class="skline" id="fsCode"></div></details>
           </details>
         </section>
         <section class="logicLab" id="clocks" aria-label="Intersecting clocks">

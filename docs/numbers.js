@@ -1550,6 +1550,59 @@
     rdObserver.observe(el("repetends"));
   } else rdShow();
 
+  const fsRun = Symbolic.fourSquareTools(SK_NUMBERS), fsCase = el("fsCase"), fsOrder = el("fsOrder");
+  const fsVec = x => "("+x.join(", ")+")";
+  const fsTerm = a => (a<0 ? "("+a+")" : a)+"²";
+  el("fsCode").textContent = Object.entries(SK_NUMBERS.fourSquares).map(([k,s]) =>
+    k[0].toUpperCase()+k.slice(1)+" = "+s).join("\n\n");
+  function fsDraw() {
+    const i = +fsCase.value, reverse = fsOrder.getAttribute("aria-pressed")==="true";
+    fsOrder.textContent = reverse ? "Restore the order" : "Reverse the product";
+    const list = el("fsSteps");
+    list.replaceChildren();
+    let result;
+    if (i<3) {
+      const [x,y] = fsRun.examples[i];
+      result = fsRun.multiply(x,y,reverse);
+      const [first,second] = reverse ? [y,x] : [x,y];
+      el("fsInputs").textContent = fsVec(first)+" × "+fsVec(second)+" = "+fsVec(result);
+      el("fsNote").textContent = [
+        "The inputs both represent 3. Reverse them to switch between three nonzero squares and one.",
+        "Both orders give 18. One uses two nonzero squares and the other uses four.",
+        "Here reversing the inputs changes a sign. The four square areas stay the same."
+      ][i];
+    } else {
+      const {start,steps,out} = fsRun.descend(i,reverse);
+      result = out;
+      el("fsInputs").textContent = "Start with "+fsVec(start)+", worth "+fsRun.norm(start)+" = "+
+        steps[0].m+" × "+i+". Multipliers: "+[steps[0].m,...steps.map(s=>s.k)].join(" → ")+".";
+      for (const {m,x,r,z,k,y} of steps) {
+        const li = document.createElement("li");
+        const bar = r.map((u,j)=>j ? -u : u);
+        const [a,b] = reverse ? [bar,x] : [x,bar];
+        li.textContent = "Nearest residues modulo "+m+" give "+fsVec(r)+". Flip the last three signs. "+
+          fsVec(a)+" × "+fsVec(b)+" = "+fsVec(z)+". Divide by "+m+" to get "+fsVec(y)+", worth "+k+" × "+i+".";
+        list.append(li);
+      }
+      el("fsNote").textContent = "Each step removes part of the multiplier. The two orders here can differ only in the last sign.";
+    }
+    const scale = Math.sqrt(fsRun.norm(result));
+    el("fsAreas").replaceChildren(...result.map(a=>{
+      const cell = document.createElement("div"), tile = document.createElement("span"), label = document.createElement("b");
+      tile.style.width = "min("+Math.abs(a)*100/scale+"%, "+Math.abs(a)*84/scale+"px)";
+      label.textContent = fsTerm(a)+" = "+a*a;
+      cell.append(tile,label);
+      return cell;
+    }));
+    el("fsAnswer").textContent = result.map(fsTerm).join(" + ")+" = "+fsRun.norm(result);
+  }
+  fsCase.onchange = () => { fsOrder.setAttribute("aria-pressed","false"); fsDraw(); };
+  fsOrder.onclick = () => {
+    fsOrder.setAttribute("aria-pressed",String(fsOrder.getAttribute("aria-pressed")!=="true"));
+    fsDraw();
+  };
+  fsDraw();
+
   const wiRun = Symbolic.wilsonTools(SK_NUMBERS), wiStart = el("wiStart"), wiToggle = el("wiToggle");
   wiStart.replaceChildren(...wiRun.us.map(x=>new Option(x,x)));
   el("wiCode").textContent = Object.entries(SK_NUMBERS.wilson).map(([k,s]) =>

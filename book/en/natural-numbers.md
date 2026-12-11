@@ -5278,4 +5278,89 @@ The last two lines ask a more restricted question within each system. Can we tur
 
 [Try the diagram](https://tertiozhang.github.io/algebra-in-sk/#numbers/wilson) · [Proof and search](../../research/wilson.md) · [Replay the SK terms](../../research/wilson.py)
 
+## How do we multiply sums of four squares?
+
+Draw four squares with side lengths 1, 2, 0 and 0. The last two are invisible. The total area is 1² + 2² = 5. Write the four numbers as a row `(1,2,0,0)`. Another row `(2,0,3,0)` represents 13. Can we multiply the two rows directly to get a row representing 65?
+
+### A row can receive an operation
+
+Reuse [integers represented by two counts](#what-changes-when-we-allow-subtraction). Here 2 abbreviates `Pair 2 0` and −2 abbreviates `Pair 0 2`. `Neg` exchanges the counts, `Add` adds integers and `ZMul` multiplies them. A negative coordinate records a direction. Use its absolute value for the side length.
+
+```text
+Quad := [abcdh] h a b c d
+Dot  := [pq] p ([abcd] q ([efgh]
+          Add (Add (ZMul a e) (ZMul b f))
+              (Add (ZMul c g) (ZMul d h))))
+```
+
+Write `(a,b,c,d)` for `Quad a b c d`. It hands all four entries to the visiting operation h. `Dot` multiplies matching entries of two rows and adds the four products. This is their **dot product**. A row dotted with itself gives the total area. In this section N denotes that sum of squares.
+
+We want `Mul` to satisfy N(Mul p q) = N(p) × N(q). Use integer combinations of products taking one entry from each row. Require `(1,0,0,0)` to leave any row unchanged on either side. From these conditions the program found four rearrangements of the second row. `Conj` stands for conjugation. The other three names label positions.
+
+```text
+Conj  := [q] q ([abcd] Quad a (Neg b) (Neg c) (Neg d))
+East  := [q] q ([abcd] Quad b a d (Neg c))
+North := [q] q ([abcd] Quad c (Neg d) a b)
+Up    := [q] q ([abcd] Quad d c (Neg b) a)
+```
+
+Give `Make` a calculation m and four rearrangements a, b, c and d. Each adjusted row takes a turn in the dot product with the first row. `Rev` exchanges the inputs before multiplying.
+
+```text
+Make := [mabcdpq] Quad (m p (a q)) (m p (b q))
+                       (m p (c q)) (m p (d q))
+Mul  := Make Dot Conj East North Up
+Swap := [mpq] m q p
+Rev  := Swap Mul
+```
+
+### Multiply by hand
+
+The arrow ↝ means we reduce in SK and then read each integer as the difference of its two counts.
+
+```text
+Conj  (2,0,3,0) ↝ (2,0,-3,0)
+East  (2,0,3,0) ↝ (0,2,0,-3)
+North (2,0,3,0) ↝ (3,0,2,0)
+Up    (2,0,3,0) ↝ (0,3,0,2)
+Mul (1,2,0,0) (2,0,3,0) ↝ (2,4,3,6)
+Rev (1,2,0,0) (2,0,3,0) ↝ (2,4,3,-6)
+```
+
+The first row is `(1,2,0,0)`, so take the first entry of each adjusted row plus twice its second entry. We get 2, 4, 3 and 6. Check the area, 2² + 4² + 3² + 6² = 65. Reversing the order here changes only the last sign.
+
+Why does the area always come out right? Write the second row as (e,f,g,h) and stack the four rearrangements. Each column has sum of squares e² + f² + g² + h². Any two different columns have dot product zero. For the first two columns we get −ef + fe − gh + hg = 0. Expand the four output squares and all the mixed terms cancel. Each squared entry of the first row is left with one copy of the total area of the second row.
+
+### Is it enough to remember four areas?
+
+```text
+Mul (1,0,1,1) (1,1,0,1) ↝ (0,2,2,1)
+Rev (1,0,1,1) (1,1,0,1) ↝ (0,0,0,3)
+Mul (1,1,1,0) (0,2,1,1) ↝ (-3,3,0,0)
+Rev (1,1,1,0) (0,2,1,1) ↝ (-3,1,2,2)
+```
+
+The first two lines both compute 3 × 3. Even the sorted input rows look identical, one zero and three ones each. Yet one result splits 9 into 4 + 4 + 1 and the other puts all 9 in one square. For 3 × 6 we get either 9 + 9 or 9 + 1 + 4 + 4.
+
+For total area alone, the original numbers suffice. To predict which four areas come out of another multiplication, sorted side lengths lose information. Keeping the four signed coordinates in order, together with this multiplication, gives the **integer quaternions** with ordinary integral coordinates.
+
+### From fourteen down to seven
+
+The only four square areas adding up to 7 are 4, 1, 1 and 1. Try recovering them from twice the target. The row `(2,3,1,0)` has total area 14. Subtract the nearest multiple of 2 from each entry, getting `(0,1,1,0)`. At a tie give the remainder the sign of the original entry. Use `Conj` to change the last three signs, then multiply.
+
+```text
+Conj (0,1,1,0) ↝ (0,-1,-1,0)
+Mul (2,3,1,0) (0,-1,-1,0) ↝ (4,-2,-2,-2)
+Mul (4,33,1,0) (4,-5,-1,0) ↝ (182,112,0,-28)
+Mul (13,8,0,-2) (1,1,0,-1) ↝ (3,21,6,-15)
+```
+
+Every entry in the second result is divisible by 2. Divide to get `(2,-1,-1,-1)`. Its area is 7.
+
+The last two lines work toward 79. Start with a row of area 14 × 79. Divide the first product by 14 to get `(13,8,0,-2)`, of area 3 × 79. Divide the next product by 3 to get `(1,7,2,-5)`, of area exactly 79. SK performs the quaternion products. The host program finds the starting row, selects remainders and divides exactly.
+
+For each prime we can descend from a multiple to the prime itself. Then `Mul` combines the representations of prime factors to cover every positive integer. Four zeros cover zero. This is **Lagrange’s four-square theorem**. The [general proof](../../research/four_squares.md) explains why division is exact, why the multiplier decreases and how the program found the multiplication.
+
+[Swap the rows or try a descent](https://tertiozhang.github.io/algebra-in-sk/#numbers/four-squares) · [Replay the reductions](../../research/four_squares.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

@@ -879,6 +879,62 @@ const Symbolic = (() => {
     return {trees,name,inspect,diagonals,flip};
   }
 
+  function fourSquareTools(data) {
+    const {numeral} = numbers(data), {observe,read} = partitionTools(data);
+    const t = Object.fromEntries(Object.entries(data.fourSquares).map(([key,s])=>[key,parse(s)]));
+    const pair = parse(data.rationals.pair), reader = apply(t.read,"out","f","x");
+    const code = a => apply(pair,numeral(Math.max(0,a)),numeral(Math.max(0,-a)));
+    const pack = x => apply(t.quad,...x.map(code));
+    const norm = x => x.reduce((s,a)=>s+a*a,0);
+    const memo = new Map();
+    const examples = [
+      [[1,0,1,1],[1,1,0,1]], [[1,1,1,0],[0,2,1,1]], [[1,2,0,0],[2,0,3,0]]
+    ];
+    function multiply(x,y,reverse=false) {
+      const key = [x,y,reverse].join("/");
+      if (memo.has(key)) return memo.get(key);
+      const z = apply(reverse ? [t.swap,t.mul] : t.mul,pack(x),pack(y));
+      const out = [t.p0,t.p1,t.p2,t.p3].map(pick=>{
+        const [[tag,a],b] = observe(apply(z,pick,reader));
+        if (tag!=="out") throw Error("Expected two counts");
+        return read(a)-read(b);
+      });
+      if (norm(out)!==norm(x)*norm(y)) throw Error("Incorrect product of norms");
+      memo.set(key,out);
+      return out;
+    }
+    function descend(p,reverse=false) {
+      const squares = new Map();
+      for (let a=0;a<=Math.floor(p/2);a++) squares.set(a*a%p,a);
+      let x;
+      for (const [q,a] of squares) {
+        const b = squares.get(p-1-q);
+        if (b!==undefined) { x = [a,b,1,0]; break; }
+      }
+      if (!x) throw Error("Missing prime seed");
+      const start = x, steps = [];
+      let m = norm(x)/p;
+      if (!Number.isInteger(m) || m<1 || m>=p) throw Error("Invalid seed");
+      while (m>1) {
+        const r = x.map(a=>{
+          const b = Math.abs(a)%m;
+          return Math.sign(a)*(2*b>m ? b-m : b);
+        });
+        const k = norm(r)/m;
+        const conjugate = r.map((a,i)=>i ? -a : a);
+        const z = multiply(x,conjugate,reverse);
+        const y = z.map(a=>a/m);
+        if (!y.every(Number.isInteger) || !Number.isInteger(k) || k<1 || k>=m || norm(y)!==k*p)
+          throw Error("Invalid descent");
+        steps.push({m,x,r,z,k,y});
+        x = y;
+        m = k;
+      }
+      return {start,steps,out:x};
+    }
+    return {norm,examples,multiply,descend};
+  }
+
   function wilsonTools(data) {
     const {numeral} = numbers(data), {value,values} = partitionTools(data);
     const mate = parse(data.wilson.mate), moves = parse(data.wilson.moves);
@@ -2167,5 +2223,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();
