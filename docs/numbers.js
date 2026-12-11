@@ -1604,6 +1604,60 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const colex = Symbolic.colexTools(SK_NUMBERS);
+  const colexLayer = el("colexLayer"), colexBudget = el("colexBudget");
+  const colexTriples = Array.from({length:10},(_,i) => colex.decode(5,3,i));
+  const colexBoxes = colexTriples.map(xs => {
+    const label = document.createElement("label"), box = document.createElement("input");
+    box.type = "checkbox";
+    label.append(box," {" + xs.join(", ") + "}");
+    el("colexSets").append(label);
+    box.onchange = drawColex;
+    return box;
+  });
+  function drawColex() {
+    const q = Number(colexLayer.value), name = q === 2 ? "pairs" : "single labels";
+    const selected = colexTriples.filter((_,i)=>colexBoxes[i].checked), faces = new Set();
+    for (const xs of selected) {
+      for (let j=0; j<3; j++) faces.add(q === 1 ? String(xs[j]) : xs.filter((_,i)=>i!==j).join(","));
+    }
+    const m = selected.length, result = colex.minimum(6,3,q,m);
+    el("colexCount").textContent = "Selected triples: " + m + ". Distinct " + name + ": " + faces.size +
+      ". Minimum for this many triples: " + result.size + ".";
+    const faceName = q === 2 ? "pair" : "label";
+    el("colexFrontier").textContent = "Adding {" + result.nextSet.join(", ") +
+      "} after the colex prefix of length " + m + " introduces " + result.gain + " new " + faceName +
+      (result.gain === 1 ? "." : "s.") +
+      (m === 10 ? " This next triple needs a sixth label." : "");
+  }
+  function drawColexBudget() {
+    const q = Number(colexLayer.value), allowed = Number(colexBudget.value);
+    el("colexCapacity").textContent = "Greatest possible number of triples: " + colex.capacity(6,3,q,allowed) + ".";
+  }
+  function chooseColexLayer() {
+    const pairs = colexLayer.value === "2";
+    el("colexUnit").textContent = pairs ? "pairs" : "single labels";
+    colexBudget.replaceChildren();
+    for (let s=0; s<=(pairs ? 10 : 5); s++) colexBudget.add(new Option(s,s));
+    colexBudget.value = pairs ? "7" : "4";
+    drawColex();
+    drawColexBudget();
+  }
+  el("colexCompact").onclick = () => {
+    const m = colexBoxes.filter(box=>box.checked).length;
+    colexBoxes.forEach((box,i)=>box.checked = i<m);
+    drawColex();
+  };
+  function chooseColexFan() {
+    colexBoxes.forEach((box,i)=>box.checked = colexTriples[i][0]===0 && colexTriples[i][1]===1);
+    drawColex();
+  }
+  el("colexFan").onclick = chooseColexFan;
+  colexBudget.onchange = drawColexBudget;
+  colexLayer.onchange = chooseColexLayer;
+  chooseColexFan();
+  chooseColexLayer();
+
   const chipTools = Symbolic.chipPathTools(SK_NUMBERS);
   const chipStart = Array.from(el("chipStart").querySelectorAll("input"));
   const chipSite = el("chipSite"), chipCount = el("chipCount");

@@ -8,10 +8,10 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
   <link rel="stylesheet" href="lesson.css?v=window1">
-  <script defer src="actions.js?v=chip1"></script>
-  <script defer src="symbols.js?v=chip1"></script>
-  <script defer src="numbers.js?v=chip1"></script>
-  <script defer src="atlas.js?v=chip1"></script>
+  <script defer src="actions.js?v=colex1"></script>
+  <script defer src="symbols.js?v=colex1"></script>
+  <script defer src="numbers.js?v=colex1"></script>
+  <script defer src="atlas.js?v=colex1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1404,6 +1404,21 @@ End reading = Ends d (L−d) R</div>
             <p>A label appears once for each incident edge beyond its last. Reordering the word preserves those degrees. Among all different reorderings, the share of trees containing a given edge is the number of occurrences of either endpoint divided by the word length.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prufer_trees.md">The reversible code and the edge-count proof ↗</a>
           </details>
+        </section>
+        <section class="logicLab" id="colex-faces" aria-label="Triples and their smaller subsets">
+          <h2>How few different pairs can these triples contain?</h2>
+          <p>Select triples of labels from 0 to 4. Count each pair or single label once, even when several triples contain it.</p>
+          <fieldset id="colexSets" class="logicInputs"><legend>Triples</legend></fieldset>
+          <div class="logicInputs">
+            <label>Count <select id="colexLayer"><option value="2">Pairs</option><option value="1">Single labels</option></select></label>
+            <button id="colexCompact">Minimize for this many triples</button>
+            <button id="colexFan">Try three sharing a pair</button>
+          </div>
+          <p id="colexCount" aria-live="polite"></p><p id="colexFrontier"></p>
+          <h3>Reverse the question</h3>
+          <label>Maximum distinct <span id="colexUnit">pairs</span> allowed <select id="colexBudget"></select></label>
+          <p id="colexCapacity" aria-live="polite"></p>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/colex_faces.md">How ranks give the minimum and its inverse ↗</a>
         </section>
         <section class="logicLab" id="chip-path" aria-label="Chip-firing with open ends">
           <h2>When do two chip boards reach the same ending?</h2>

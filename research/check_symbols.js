@@ -1134,6 +1134,29 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
 }
 
 {
+  const colex = Symbolic.colexTools(SK_NUMBERS);
+  const triples = [];
+  for (let c=2;c<=5;c++) for (let b=1;b<c;b++) for (let a=0;a<b;a++) triples.push([a,b,c]);
+  for (const q of [1,2]) {
+    const counts = [0], faces = new Set();
+    for (const xs of triples) {
+      xs.forEach((x,j)=>faces.add(q===1 ? String(x) : xs.filter((_,i)=>i!==j).join(",")));
+      counts.push(faces.size);
+    }
+    for (let m=0;m<=10;m++) {
+      const result = colex.minimum(6,3,q,m);
+      assert.deepEqual(Array.from(result.nextSet),triples[m]);
+      assert.equal(colex.rank(result.nextSet),m);
+      assert.equal(result.size,counts[m]);
+      assert.equal(result.gain,counts[m+1]-counts[m]);
+    }
+    for (let s=0;s<=(q===1 ? 5 : 10);s++) {
+      assert.equal(colex.capacity(6,3,q,s),counts.filter(v=>v<=s).length-1);
+    }
+  }
+  console.log("Colex ranks, shadow minima, increments and inverse budgets");
+}
+{
   const chips = Symbolic.chipPathTools(SK_NUMBERS), n = 4;
   function stabilize(holes, site, count) {
     const row = Array.from({length:n}, (_,j) => Number(!holes.includes(j+1)));

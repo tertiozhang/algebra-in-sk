@@ -6600,4 +6600,69 @@ ReadAction 4 OnceSecond ↝ [1,3,4]
 
 [Choose the starting chips and replay both firing orders](https://tertiozhang.github.io/algebra-in-sk/#numbers/chip-path) · [Proof for any number of cells](../../research/chip_path.md)
 
+## How many pairs must the triples use?
+
+Write a triple such as {0,1,2} on a card. Cover one of the three labels and read the pair left over. With several cards, count a pair just once even if you see it again. The three cards 012, 013 and 014 all share the pair 01, but together use **seven** pairs. Can we do better?
+
+| Cards | Different pairs | How many? |
+| --- | --- | ---: |
+| 012, 013, 023 | 01, 02, 03, 12, 13, 23 | 6 |
+| Add 123 | The same six | 6 |
+| Then add 014 | Also 04 and 14 | 8 |
+
+These entries give the **minimum** for three, four and five cards. For any chosen number of cards, one minimizing arrangement is the beginning of this order: compare the largest labels first, then the next largest if tied, and continue. It is called *colexicographic order*. The proof explains why this order works for all sizes.
+
+Give the first triple number 0. The numbers of all triples using labels below 4 run from 0 to 3. The next triple {0,1,4} therefore has number 4. To calculate a number in SK we put the greatest label first in the list. At label `x` with `j` places left, `Bin x j` counts the ways to choose those places entirely below `x`. Recall that `Pascal` constructs a row of counting numbers and `At` reads its column, starting at zero. `Measure` adds one contribution for each label and lowers the place number at each step.
+
+```text
+Bin := [xj] At j (Pascal x)
+Digit := [fxtj] A (f x j) (t (P j))
+Measure := [fjv] Fold (Digit f) (K 0) v j
+Rank := Measure Bin
+NextTriple := Cons 4 (Cons 1 (Cons 0 Nil))
+Rank 3 NextTriple ↝ 4
+```
+
+We can also go backwards. In `Decode n j r`, the available labels are 0 through `n−1`, and `r` must be a valid number for a set of size `j`. At the greatest available label `x`, there are `b = Bin x j` ways to omit it. If `b ≤ r`, skip that entire block, keep `x` and continue at `r−b`. Otherwise leave `x` out. `Le` chooses its first answer when the comparison succeeds. `Deck` builds the labels in decreasing order.
+
+```text
+Push := [p] p ([xt] Pair (N x) (Cons x t))
+Deck := [n] n Push (Pair 0 Nil) Right
+Branch := [xfbjr] Le b r (Cons x (f (P j) (Sub r b))) (f j r)
+Cut := [xfjr] Branch x f (Bin x j) j r
+Decode := [n] Fold Cut (K (K Nil)) (Deck n)
+Decode 5 3 3 ↝ [3,2,1]
+Decode 5 3 4 ↝ [4,1,0]
+Decode 5 2 7 ↝ [4,1]
+```
+
+The number of cards is also the number on the **first card left out**. Read that card with a different rule. To count pairs in triples, lower each binomial column by one. Skip a place if its contribution to the original number was already zero. With four cards, the first one left out is {0,1,4}. Only the 4 contributes: choosing two labels below 4 gives six pairs. To go the other way, read the first forbidden pair and **raise** the column by one. With seven pairs allowed, that forbidden pair has number 7 and is {1,4}. The two contributions are the ways to choose three below 4 (four ways) and two below 1 (zero ways). The largest possible family has four triples.
+
+```text
+Down := [dxj] Le j x (Le d j (Bin x (Sub j d)) 0) 0
+Up := [dxj] Bin x (A j d)
+Low := [njdr] Measure (Down d) j (Decode n j r)
+High := [njdu] Measure (Up d) j (Decode n j u)
+Low 5 3 1 3 ↝ 6
+Low 5 3 1 4 ↝ 6
+Low 5 3 1 5 ↝ 8
+High 5 2 1 6 ↝ 4
+High 5 2 1 7 ↝ 4
+High 5 2 1 8 ↝ 5
+```
+
+Here `d` is how many labels are removed, or restored for the inverse. The first argument of `High` gives room to decode the forbidden face. The size argument `j` is the size of that face. The same list reader now solves both questions.
+
+**Can three ever be the largest possible number of triples under a pair budget?** With at most five pairs we cannot fit three. With six pairs we can already fit four. So the maximum jumps over three. You can predict the jump from the next card. Find the first label missing from it, counting from zero. In 123 that label is 0, so the card adds no new pairs. In 014 it is 2. Deleting either 0 or 1 gives a new pair; deleting 4 gives the previously seen 01. To count new smaller sets after deleting `d` labels, choose all `d` from the consecutive run before the first gap.
+
+```text
+FirstGap := Fold ([xt] C x t t (N t) t) 0
+Gain := [dv] Bin (FirstGap v) d
+Gain 1 (Decode 5 3 3) ↝ 0
+Gain 1 NextTriple ↝ 2
+Gain 2 NextTriple ↝ 1
+```
+
+[Choose the cards or change the pair budget](https://tertiozhang.github.io/algebra-in-sk/#numbers/colex-faces) · [Proof of the minimum, inverse and jump rule](../../research/colex_faces.md)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.
