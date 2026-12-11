@@ -1604,6 +1604,58 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const degreeTool = Symbolic.degreeListTools(SK_NUMBERS);
+  const degreeChoice = el("degreeChoice"), degreeSwitch = el("degreeSwitch");
+  for (const [i, example] of SK_NUMBERS.degreeLists.examples.entries()) {
+    degreeChoice.add(new Option(example.degrees.join(", "), i));
+  }
+  let firstGraph, otherGraph, showOther;
+  function drawDegreeGraph() {
+    const {degrees, rows} = SK_NUMBERS.degreeLists.examples[Number(degreeChoice.value)];
+    const edges = showOther ? otherGraph : firstGraph;
+    const canvas = el("degreePlot");
+    degreeSwitch.disabled = !otherGraph;
+    degreeSwitch.textContent = showOther ? "Restore the first graph" : "Switch two edges";
+    canvas.hidden = edges === null;
+    el("degreeRows").textContent = "Largest-first reduction: " + rows.map(r => "(" + r.join(", ") + ")").join(" → ");
+    if (edges === null) {
+      const [d, ...rest] = rows[rows.length-1];
+      const count = rest.filter(x => x > 0).length;
+      el("degreeVerdict").textContent = "Impossible. A remaining vertex needs " + d +
+        " distinct neighbors, but only " + count + (count === 1 ? " other vertex has" : " other vertices have") + " capacity.";
+      el("degreeEdges").textContent = "";
+      return;
+    }
+    el("degreeVerdict").textContent = showOther ? "Two edges switched. Every person keeps the same count." :
+      "Possible. The SK term returns a graph with these degrees.";
+    const labels = edges.map(([a,b]) => a + "–" + b).join(", ");
+    el("degreeEdges").textContent = "Edges: " + (labels || "none") + ".";
+    canvas.setAttribute("aria-label", "Friendship graph. Edges: " + (labels || "none"));
+    const ctx = canvas.getContext("2d"), n = degrees.length;
+    const points = degrees.map((_,i) => {
+      const angle = 2*Math.PI*i/n - Math.PI/2;
+      return [canvas.width/2 + 86*Math.cos(angle), canvas.height/2 + 86*Math.sin(angle)];
+    });
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.strokeStyle = "#396854"; ctx.lineWidth = 2;
+    for (const [a,b] of edges) {
+      ctx.beginPath(); ctx.moveTo(...points[a-1]); ctx.lineTo(...points[b-1]); ctx.stroke();
+    }
+    ctx.font = "15px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    points.forEach(([x,y],i) => {
+      ctx.beginPath(); ctx.arc(x,y,13,0,2*Math.PI); ctx.fillStyle = "#e2efe6"; ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#172f25"; ctx.fillText(String(i+1),x,y);
+    });
+  }
+  degreeChoice.onchange = () => {
+    firstGraph = degreeTool.witness(SK_NUMBERS.degreeLists.examples[Number(degreeChoice.value)].degrees);
+    otherGraph = firstGraph && degreeTool.alternative(firstGraph);
+    showOther = false;
+    drawDegreeGraph();
+  };
+  degreeSwitch.onclick = () => { showOther = !showOther; drawDegreeGraph(); };
+  degreeChoice.onchange();
+
   const measurePolygon = Symbolic.latticeAreaTools(SK_NUMBERS);
   const polygonSelect = el("polygonShape"), polygonScale = el("polygonScale");
   for (const [i, shape] of SK_NUMBERS.latticeArea.examples.entries()) {

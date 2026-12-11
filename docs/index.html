@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=pick1">
-  <script defer src="actions.js?v=pick1"></script>
-  <script defer src="symbols.js?v=pick1"></script>
-  <script defer src="numbers.js?v=pick1"></script>
-  <script defer src="atlas.js?v=pick1"></script>
+  <link rel="stylesheet" href="lesson.css?v=degree1">
+  <script defer src="actions.js?v=degree1"></script>
+  <script defer src="symbols.js?v=degree1"></script>
+  <script defer src="numbers.js?v=degree1"></script>
+  <script defer src="atlas.js?v=degree1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1404,6 +1404,18 @@ End reading = Ends d (L−d) R</div>
             <p>A label appears once for each incident edge beyond its last. Reordering the word preserves those degrees. Among all different reorderings, the share of trees containing a given edge is the number of occurrences of either endpoint divided by the word length.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prufer_trees.md">The reversible code and the edge-count proof ↗</a>
           </details>
+        </section>
+        <section class="logicLab" id="degree-lists" aria-label="Graph degree lists">
+          <h2>Can everyone have the requested number of friends?</h2>
+          <p>Each number belongs to one person, in label order. A friendship joins two different people and counts once for each of them.</p>
+          <div class="logicInputs">
+            <label>Friend counts <select id="degreeChoice"></select></label>
+            <button type="button" id="degreeSwitch">Switch two edges</button>
+          </div>
+          <p id="degreeVerdict" aria-live="polite"></p>
+          <canvas id="degreePlot" width="430" height="216" role="img" aria-label="Friendship graph"></canvas>
+          <p id="degreeEdges"></p><p id="degreeRows"></p>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/degree_lists.md">Why the largest-first rule finds a graph whenever one exists ↗</a>
         </section>
         <section class="logicLab" id="lattice-area" aria-label="Lattice polygon area">
           <h2>Can counting dots recover an area?</h2>

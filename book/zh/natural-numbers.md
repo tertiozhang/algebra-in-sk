@@ -7366,4 +7366,36 @@ Bend 16 48 97 ↝ 17
 
 把方框换成一个实心五边形，也能让原图数出 16 点、放大两倍数出 48 点。第三次观察才分开：方框放大三倍有 96 点，两次增量分别是 32、48，增量又增加了 16。五边形放大三倍有 97 点，两次增量是 32、49，相差 17。`Bend` 读的就是这两次增量之差。即使不知道有几个孔，它也一定等于原面积的两倍。[切换两块图形](https://tertiozhang.github.io/algebra-in-sk/#numbers/lattice-area) · [放缩证明，以及平面规律在立体中如何失效](../../research/lattice_area.md#recovering-area-by-observing-dilations)
 
+## 每个人都能交到指定数量的朋友吗？
+
+四个人的编号是 1、2、3、4，他们希望各有 2、2、1、1 个朋友。两个人交朋友，就各用掉一个名额。画一条线表示这段友谊，一个人连出去几条线，就说他的**度数**是几。
+
+把关系图本身写成一个动作。交给它规则 `f` 和起始值 `z`，它就对每条边做一次 `f i j`。`Star v q h` 在原图 `h` 上给 `v` 连上清单 `q` 中的各个人。`Net` 先用 `Tags` 给每个数贴上编号，用 `Sort` 按度数从大到小排序，再由 `Round` 逐轮构造图。`Scan` 把成功得到的图交给计数规则，最后一个参数是无解时交回的记号。[展开 Tags、Sort 和 Round 的 SK 定义](../../research/degree_lists.md#the-sk-constructor)
+
+```text
+Star := [vqhfz] FoldList ([jt] f v j t) (h f z) q
+Net := [w] Round Round (Sort (Tags w))
+Scan := [wfzh] Net w ([g] g f z) h
+Tick := [ijt] N t
+Touch := [vijt] Equal v i (N t) (Equal v j (N t) t)
+Possible := [w] Net w (K 1) 0
+Four := Cons 2 (Cons 2 (Cons 1 (Cons 1 Nil)))
+Crowded := Cons 3 (Cons 3 (Cons 1 (Cons 1 Nil)))
+```
+
+**先满足还缺朋友最多的人。** 让 1 号与 2 号、3 号交朋友。移走 1 号后，2 号还缺一个，3 号已经够了，4 号还缺一个。再连上 2–4，四个人的愿望就都满足了。若先让 1 号把 3 号、4 号的名额全用掉，就会把本来可行的清单走成死路。选择剩余名额最多的伙伴有一般证明。[为什么这样选总能保留解](../../research/degree_lists.md#one-choice-suffices-at-each-step)
+
+```text
+Possible Four ↝ 1
+Scan Four Tick 0 r ↝ 3
+Scan Four (Touch 1) 0 r ↝ 2
+Possible Crowded ↝ 0
+Scan Crowded Tick 0 r ↝ r
+Scan Nil Tick 0 r ↝ 0
+```
+
+`Tick` 遇到一条边就加一，一共数出三条。`Touch 1` 只数碰到 1 号的边，同一张图给出二。`Crowded` 中头两个人都要认识另外三个人，后两人就至少各有两个朋友，和他们各要一个相冲突。这里无解会返回预留的记号 `r`。空清单则返回一张真正的空图，边数是零。三个零也给出零条边。要区分这两张图里各有几个独处的人，还要保留输入清单的长度。
+
+**只知道度数，还能漏掉什么？** 六个人各有两个朋友时，可以分成两个三人圈。拆掉两个圈各自的一条边，再把四个端点跨圈连成两对，六个人就围成一个大圈。每个人的度数都没变。因为每人刚好连两条边，每一圈至少要三个人，六人只有这两种形状。在六人中挑三人组成一圈有 20 种选法，两圈互换算同一种，便有 10 种分圈法。六人围成一圈，固定 1 号后其余五人有 120 种排列，顺着数和倒着数是同一圈，便有 60 种。算上编号，这份清单恰好有 70 张图。更一般地，在同一批有编号的人之间，只要两张图的每个人度数都一样，就能经过有限次这样的合法换边把一张变成另一张。[试着换两条边](https://tertiozhang.github.io/algebra-in-sk/#numbers/degree-lists) · [换边证明](../../research/degree_lists.md#from-one-realization-to-every-other)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。

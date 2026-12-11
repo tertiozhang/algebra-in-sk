@@ -7366,4 +7366,36 @@ Bend 16 48 97 ↝ 17
 
 The frame and a solid pentagon both give 16 dots at scale 1 and 48 at scale 2. Scale 3 finally separates them. The frame gives 96: the two increases are 32 and 48, so the increase itself grows by 16. The pentagon gives 97: its increases are 32 and 49, so their difference is 17. `Bend` reads that second difference. It always equals twice the original area, even when the number of holes is unknown. [Compare the two outlines](https://tertiozhang.github.io/algebra-in-sk/#numbers/lattice-area) · [The dilation proof and a solid where the planar rule fails](../../research/lattice_area.md#recovering-area-by-observing-dilations)
 
+## Can everyone have the requested number of friends?
+
+Four people labelled 1, 2, 3 and 4 would like 2, 2, 1 and 1 friends respectively. Each friendship uses one place at each end. Draw a line for that friendship. The number of lines meeting a person is their **degree**.
+
+Represent the graph itself as an action. Give it a rule `f` and a starting value `z`, and it applies `f i j` once for every edge. `Star v q h` attaches vertex `v` to each person on list `q`, extending graph `h`. In `Net`, `Tags` labels the requests before `Sort` arranges them by decreasing degree. `Round` constructs a graph one vertex at a time. `Scan` gives the resulting graph a counting rule. Its last argument is the value to return if the requests are impossible. [Expand the SK definitions of Tags, Sort and Round](../../research/degree_lists.md#the-sk-constructor)
+
+```text
+Star := [vqhfz] FoldList ([jt] f v j t) (h f z) q
+Net := [w] Round Round (Sort (Tags w))
+Scan := [wfzh] Net w ([g] g f z) h
+Tick := [ijt] N t
+Touch := [vijt] Equal v i (N t) (Equal v j (N t) t)
+Possible := [w] Net w (K 1) 0
+Four := Cons 2 (Cons 2 (Cons 1 (Cons 1 Nil)))
+Crowded := Cons 3 (Cons 3 (Cons 1 (Cons 1 Nil)))
+```
+
+**Start with the person who needs the most friends.** Join person 1 to people 2 and 3. Set person 1 aside. Person 2 still needs one friend, person 3 has enough, and person 4 still needs one. Add the edge 2–4. All four requests are met. Giving person 1 both of the degree-one partners instead would leave person 2 stranded. Choosing partners with the most unfilled places always preserves an existing solution. [Why this choice works](../../research/degree_lists.md#one-choice-suffices-at-each-step)
+
+```text
+Possible Four ↝ 1
+Scan Four Tick 0 r ↝ 3
+Scan Four (Touch 1) 0 r ↝ 2
+Possible Crowded ↝ 0
+Scan Crowded Tick 0 r ↝ r
+Scan Nil Tick 0 r ↝ 0
+```
+
+`Tick` counts three edges. Give the same graph `Touch 1` and it counts the two edges incident to person 1. In `Crowded`, both of the first two people have to know everyone. The last two people would then each have at least two friends, exceeding their requests. This failure returns the reserved marker `r`. The empty list succeeds and its graph has zero edges. Three requests of zero give the same edge count. Keep the original list length to tell how many isolated people there are in these two examples.
+
+**What can degrees hide?** Six people with two friends each can form two separate triangles. Open one edge in each triangle and reconnect their four endpoints across the gap to make a six-person ring. Nobody's friend count changes. Every person has two edges, so each component is a cycle of at least three people. Six people can form only these two shapes. There are 20 choices of a first triple. Exchanging the two triples gives the same graph, leaving 10 pairs of triangles. For a ring, fix person 1 at the start. The five others have 120 orders, and reversal gives the same ring, leaving 60. The degree list therefore has exactly 70 labelled realizations. More generally, any two graphs on the same labelled people with the same degree at each label can be joined by a sequence of such legal switches. [Switch two edges](https://tertiozhang.github.io/algebra-in-sk/#numbers/degree-lists) · [Proof for all finite graphs](../../research/degree_lists.md#from-one-realization-to-every-other)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

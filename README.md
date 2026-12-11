@@ -186,6 +186,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [Can the lamps tell you which buttons were pressed?](book/en/natural-numbers.md#can-the-lamps-tell-you-which-buttons-were-pressed) Reverse a divisibility pass by switching the order of two SK actions. The first lit position determines when the whole board returns. [Try the switchboard](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-lamps)
 
+[Can everyone have the requested number of friends?](book/en/natural-numbers.md#can-everyone-have-the-requested-number-of-friends) Construct a labelled graph in SK, then switch two edges to see what degrees can hide. [Try a degree list](https://tertiozhang.github.io/algebra-in-sk/#numbers/degree-lists)
+
 [Can counting dots recover an area?](book/en/natural-numbers.md#can-counting-dots-recover-an-area) Give one SK boundary different edge rules, then recover the area of a lattice polygon from three dilations, even with holes. [Compare polygons](https://tertiozhang.github.io/algebra-in-sk/#numbers/lattice-area)
 
 [Which points can you see from the origin?](book/en/natural-numbers.md#which-points-can-you-see-from-the-origin) Decide exact visibility patterns with one closed SK term and construct completely hidden squares in a lattice of positive visible density. [Choose a pattern](https://tertiozhang.github.io/algebra-in-sk/#numbers/visible-patches)

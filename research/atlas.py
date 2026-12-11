@@ -109,6 +109,7 @@ from fixed_divisors import build as fixed_divisor_terms
 from permutation_lifts import build as permutation_lift_terms
 from visible_patches import build as visible_patch_terms
 from lattice_area import build as lattice_area_terms
+from degree_lists import build as degree_list_terms
 from colex_faces import build as colex_face_terms
 from chip_path import build as chip_path_terms
 from power_twins import build as power_twin_terms
@@ -402,6 +403,7 @@ if __name__ == "__main__":
     numbers["permutationLifts"] = permutation_lift_terms()
     numbers["visiblePatches"] = visible_patch_terms()
     numbers["latticeArea"] = lattice_area_terms()
+    numbers["degreeLists"] = degree_list_terms()
     numbers["colexFaces"] = colex_face_terms()
     numbers["chipPath"] = chip_path_terms()
     numbers["powerTwins"] = power_twin_terms()

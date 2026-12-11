@@ -184,6 +184,8 @@
 
 [只看亮着的灯能找回按过的按钮吗？](book/zh/natural-numbers.md#只看亮着的灯能找回按过的按钮吗) 交换两个 SK 操作的次序就能撤销点灯。总盏数固定后，最左边的亮灯就能决定整排的首次复原时间。[试试灯阵](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-lamps)
 
+[每个人都能交到指定数量的朋友吗？](book/zh/natural-numbers.md#每个人都能交到指定数量的朋友吗) 从一串自然数构造带编号的关系图，再用两条边把两个三人圈连成一个六人环。[尝试换边](https://tertiozhang.github.io/algebra-in-sk/#numbers/degree-lists)
+
 [数格点能知道面积吗？](book/zh/natural-numbers.md#数格点能知道面积吗) 给同一段 SK 边界不同的测量规则，比较带孔方框与实心五边形，用三次放缩的格点读数恢复面积。[切换图形](https://tertiozhang.github.io/algebra-in-sk/#numbers/lattice-area)
 
 [从原点能看见哪些格点？](book/zh/natural-numbers.md#从原点能看见哪些格点) 用一个闭合 SK 项判断指定的可见与遮挡图案能否出现，并解释约六成的全局可见率为何容得下任意大的全遮挡方块。[选择图案](https://tertiozhang.github.io/algebra-in-sk/#numbers/visible-patches)

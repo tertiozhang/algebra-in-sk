@@ -408,7 +408,7 @@
 #primRootCycle .unit{color:#175738;background:#d9f1e5;font-weight:650}
 #primitive-roots #primRootResult{color:var(--ink);font-weight:650}
 #primRootChecks{padding-left:1.35em}
-#latticePolygonPlot{display:block;max-width:100%;height:auto;background:#fafbf9;border-radius:6px}
+#degreePlot:not([hidden]),#latticePolygonPlot{display:block;max-width:100%;height:auto;background:#fafbf9;border-radius:6px}
 #visiblePatchGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-width:320px}
 #visiblePatchGrid button{cursor:pointer;font:inherit;color:var(--ink);padding:8px;border:1px solid #b4b9c4;border-radius:6px;background:white}
 #visiblePatchGrid button[aria-pressed="true"]{background:#e2f3e8;border-color:#5e8e72}

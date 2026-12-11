@@ -1134,6 +1134,39 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
 }
 
 {
+  const {witness, alternative} = Symbolic.degreeListTools(SK_NUMBERS);
+  const feasible = [true,false,true,true,true,false,false];
+  const native = xs => Array.from(xs, e => Array.from(e));
+  function checkEdges(edges, degrees) {
+    const counts = Array(degrees.length).fill(0), pairs = new Set();
+    for (const [a,b] of edges) {
+      assert.ok(a >= 1 && b >= 1 && a <= counts.length && b <= counts.length && a !== b);
+      const key = Math.min(a,b) + "-" + Math.max(a,b);
+      assert.ok(!pairs.has(key));
+      pairs.add(key); counts[a-1]++; counts[b-1]++;
+    }
+    assert.deepEqual(counts, Array.from(degrees));
+    return pairs;
+  }
+  for (const [i,{degrees}] of SK_NUMBERS.degreeLists.examples.entries()) {
+    const graph = witness(degrees);
+    assert.equal(graph !== null, feasible[i]);
+    if (graph === null) continue;
+    const pairs = checkEdges(graph, degrees), alt = alternative(graph);
+    if (alt) {
+      const others = checkEdges(alt, degrees);
+      assert.equal([...others].filter(e => !pairs.has(e)).length, 2);
+    }
+    if (i === 2) {
+      assert.deepEqual(native(graph), [[1,2],[1,3],[4,5],[4,6],[5,6],[2,3]]);
+      assert.ok(alt);
+    }
+  }
+  assert.deepEqual(native(witness([])), []);
+  console.log("SK friendship graph witnesses, failed rows and degree-preserving switches");
+}
+
+{
   const inspect = Symbolic.latticeAreaTools(SK_NUMBERS);
   const expected = [[6,6,7,19,37],[3,3,4,10,19],[10,12,12,33,64],
     [14,16,16,45,88],[16,16,16,48,96],[17,13,16,48,97]];
