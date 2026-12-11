@@ -127,6 +127,7 @@ function select() {
     if (view === "prefix-paths") $("prefix-paths").scrollIntoView({block:"start"});
     if (view === "fair-draws") $("fair-draws").scrollIntoView({block:"start"});
     if (view === "divisor-lamps") $("divisor-lamps").scrollIntoView({block:"start"});
+    if (view === "fixed-divisors") $("fixed-divisors").scrollIntoView({block:"start"});
     if (view === "exact-covers") $("exact-covers").scrollIntoView({block:"start"});
     if (view === "cyclotomic") $("cyclotomic").scrollIntoView({block:"start"});
     if (view === "markov-routes") $("markov-routes").scrollIntoView({block:"start"});

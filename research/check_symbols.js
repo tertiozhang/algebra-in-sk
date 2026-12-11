@@ -1134,6 +1134,29 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
 }
 
 {
+  const inspect = Symbolic.fixedDivisorTools(SK_NUMBERS);
+  const gcd = (a, b) => b ? gcd(b, a % b) : a;
+  for (const example of SK_NUMBERS.fixedDivisors.examples) {
+    const {coefficients, start} = example;
+    const evaluate = x => {
+      let term = 1, result = 0;
+      for (const [k, c] of coefficients.entries()) {
+        result += c * term;
+        term *= x - k;
+      }
+      return Math.abs(result);
+    };
+    const expected = Array.from({length:25}, (_, i) => evaluate(i - 12)).reduce(gcd, 0);
+    const answer = inspect(example);
+    assert.deepEqual(Array.from(answer.magnitudes), Array.from(coefficients, (_, i) => evaluate(start + i)));
+    assert.equal(answer.samples, expected);
+    assert.equal(answer.weights, expected);
+    assert.equal(answer.monic, coefficients.at(-1) === 1 ? expected : null);
+  }
+  console.log("Fixed divisors from samples, monic degree and factorial coordinates");
+}
+
+{
   const inspect = Symbolic.exactCoverTools(SK_NUMBERS);
   for (const example of SK_NUMBERS.exactCovers.examples) {
     const {rows, width} = example;

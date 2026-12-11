@@ -105,6 +105,7 @@ from power_arrivals import build as power_arrival_terms
 from markov_routes import build as markov_route_terms
 from cyclotomic_streams import build as cyclotomic_terms
 from exact_covers import build as cover_terms
+from fixed_divisors import build as fixed_divisor_terms
 from colex_faces import build as colex_face_terms
 from chip_path import build as chip_path_terms
 from power_twins import build as power_twin_terms
@@ -394,6 +395,7 @@ if __name__ == "__main__":
     numbers["markovRoutes"] = markov_route_terms()
     numbers["cyclotomic"] = cyclotomic_terms()
     numbers["exactCovers"] = cover_terms()
+    numbers["fixedDivisors"] = fixed_divisor_terms()
     numbers["colexFaces"] = colex_face_terms()
     numbers["chipPath"] = chip_path_terms()
     numbers["powerTwins"] = power_twin_terms()

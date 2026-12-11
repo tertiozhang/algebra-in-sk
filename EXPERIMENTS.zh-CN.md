@@ -180,6 +180,8 @@
 
 [倍数灯阵正演和反演](research/divisor_lamps.py) 以操作顺序控制同一 SK 扫描，比较约数和与平方自由商的逆公式。证明最左亮灯决定最小周期，在全部 2047 个不超过十盏的灯阵上核对轨道。[中文推导](研究日志.md#L8738) · [英文证明](research/divisor_lamps.md)
 
+[整系数多项式的固定除数](research/fixed_divisors.py) 给定次数界，从连续取值或下降阶乘系数计算全体值的最大公因数，用不可区分的询问记录证明所需次数。[证明](research/fixed_divisors.md) · [研究日志](研究日志.md#L9100)
+
 [等差数列的精确覆盖](research/exact_covers.py) 从两个计数串返回首个差异，按周期证明有限检查界，构造达到界的反例，用分圆多项式核对极大模数的相位。[证明](research/exact_covers.md) · [研究日志](研究日志.md#L9084)
 
 [分圆多项式的系数](research/cyclotomic_streams.py) 分别从素因数和按次数剪枝的因子构造两条 SK 数串，以整式长除独立核对，解释第一个 −2 与任意整数系数的构造。[一般证明](research/cyclotomic_streams.md) · [研究日志](研究日志.md#L9068)

@@ -7181,4 +7181,52 @@ There is a shortcut when the only other row covers the even numbers. The rows wi
 
 For two allowed periods $m,n$, the sufficient number is exactly $m+n-\gcd(m,n)$ in the worst case. For 101 and 103 this gives 203 positions out of a common period of 10,403. There are choices of rows that match at the first 202 positions and fail at the next. [Inspect the counts](https://tertiozhang.github.io/algebra-in-sk/#numbers/exact-covers) · [Construct the last possible gap or overlap](../../research/exact_covers.md#two-periods-attain-the-bound)
 
+## What divides every value of a polynomial?
+
+Multiply three consecutive integers. At inputs 0, 1, 2 and 3, the expression $x(x-1)(x-2)$ gives 0, 0, 0 and 6. Why can we stop there? One out of every three consecutive integers is a multiple of 3, and at least one is even. So **every product is divisible by 6**. Since 6 itself occurs, no larger positive number divides them all. This greatest common divisor is called the *fixed divisor*.
+
+First give the polynomial an SK name. The list entries multiply the expressions $1,x,x(x-1),x(x-1)(x-2),\ldots$ in order. A pair represents its first count minus its second. `Mag` takes the absolute value, `Up` adds one and `Down` subtracts one. `N` and `P` advance and retreat one natural count. `Eq a b yes no` chooses the first answer when the counts agree. `FoldList` applies one operation per list entry, starting with the head and giving the operation the folded tail. `Nest c f x` computes $c+x f(x-1)$, returning $c$ immediately at zero. [Signed addition and multiplication](#what-changes-when-we-allow-subtraction) · [The SK list fold](../../research/partitions.py)
+
+```text
+Z0 := Pair 0 0
+Z1 := Pair 1 0
+Mag := [v] Trim v Plus
+Up := [v] v ([ab] b (K (Pair a (P b))) (Pair (N a) b))
+Down := [v] v ([ab] a (K (Pair (P a) b)) (Pair a (N b)))
+Nest := [cfx] x ([ab] Eq a b c (Add c (ZMul x (f (Down x)))))
+Value := [l] FoldList Nest (K Z0) l
+Cubic := Cons Z0 (Cons Z0 (Cons Z0 (Cons Z1 Nil)))
+Mag (Value Cubic (Pair 3 0)) ↝ 6
+```
+
+For an integer polynomial of degree at most $d$, any $d+1$ consecutive values suffice. A *degree* is the largest exponent after expanding. For degree three the fourth difference vanishes, so each next value is obtained from the previous four by integer additions and subtractions. The same equality also gives the preceding value. Any common divisor of four consecutive values therefore divides every value in both directions.
+
+```text
+Stop := [xg] g
+Probe := [fhxg] Eq g 1 1 (h (Up x) (Gcd g (Mag (f x))))
+Scan := [nfxg] n (Probe f) Stop x g
+All := [dfx] Scan (N d) f x 0
+FactStep := [hbw] h (N b) (B b w)
+Fact := [d] d FactStep (K I) 1 1
+Monic := [dfx] Scan d f x (Fact d)
+All 3 (Value Cubic) Z0 ↝ 6
+Monic 3 (Value Cubic) Z0 ↝ 6
+```
+
+`All` starts the running gcd at 0. Once the gcd reaches 1, `Probe` returns 1 immediately. If the leading coefficient is 1 (a *monic* polynomial), start at $d!$ instead. Here $3!=1\times2\times3=6$. The third difference of any monic cubic is 6, so combining 6 with its first three values suffices. `Monic` gets 6 from the three zeros. Giving the correct degree matters. If we call $x(x-1)$ linear, the inputs 0 and 1 both give zero and we miss the 2 at the next input.
+
+When the coefficient list itself is available, multiply entry number $k$ by $k!$, starting with $0!=1$, and take the gcd. For our list the weighted entries are $0,0,0,6$. Adding 2 to the polynomial changes only the first entry. Its fixed divisor drops to $\gcd(2,6)=2$.
+
+```text
+End := [bwg] g
+Weigh := [chbwg] Eq g 1 1 (h (N b) (B b w) (Gcd g (B w (Mag c))))
+Weights := [l] FoldList Weigh End l 1 1 0
+Weights Cubic ↝ 6
+Weights (Cons (Pair 2 0) (Cons Z0 (Cons Z0 (Cons Z1 Nil)))) ↝ 2
+```
+
+For a particular polynomial, two well-chosen values can always give the right gcd. Finding the right pair depends on the polynomial. For $x^2+5x+12$, inputs 0 and 1 give 12 and 18, with gcd 6. Change the second input to 2 and the values become 12 and 26. Their gcd is 2, which is the fixed divisor. [Why a suitable pair always exists](../../research/fixed_divisors.md#two-well-chosen-values-for-a-particular-polynomial)
+
+[Try eight polynomials](https://tertiozhang.github.io/algebra-in-sk/#numbers/fixed-divisors) · [Proof, including why two adaptive queries cannot suffice for every monic cubic](../../research/fixed_divisors.md)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

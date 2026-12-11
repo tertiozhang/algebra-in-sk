@@ -7181,4 +7181,52 @@ Same 8 (Fine Right) (Coarse Right) 1 ([iab] 0) ↝ 1
 
 只允许两种步长 $m,n$ 时，最坏情况恰好要查 $m+n-\gcd(m,n)$ 位。步长 101 与 103 的共同周期是 10,403，而查 203 位就够。也确实有选择各行起点的办法，让前 202 位都正确，下一位才露出空缺或重叠。[切换覆盖和反例](https://tertiozhang.github.io/algebra-in-sk/#numbers/exact-covers) · [构造最后一位才出错的例子](../../research/exact_covers.md#two-periods-attain-the-bound)
 
+## 什么数能整除一个多项式的所有取值？
+
+把三个连续整数相乘。把 0、1、2、3 依次代入 $x(x-1)(x-2)$，得到 0、0、0、6。为什么这就可以收手了？三个连续整数里一定有一个是 3 的倍数，至少有一个是偶数，所以**每个乘积都能被 6 整除**。又因为 6 本身出现过，更大的正整数不可能整除全部结果。这个最大公因数叫作多项式的**固定除数**。
+
+先给多项式一个 SK 名字。清单里的各项依次是 $1,x,x(x-1),x(x-1)(x-2),\ldots$ 的系数。数对用前一个数减后一个数表示整数。`Mag` 取绝对值，`Up` 给整数加一，`Down` 减一。`N` 和 `P` 分别让自然数前进、后退一步。`Eq a b yes no` 在两个数相等时选前一个答案。`FoldList` 从表头起，对每个系数做一次指定运算，把表尾的折叠结果交给该运算。`Nest c f x` 计算 $c+x f(x-1)$，遇到零就直接返回 $c$。[有符号的加法和乘法](#允许相减后会发生什么) · [清单折叠的 SK 定义](../../research/partitions.py)
+
+```text
+Z0 := Pair 0 0
+Z1 := Pair 1 0
+Mag := [v] Trim v Plus
+Up := [v] v ([ab] b (K (Pair a (P b))) (Pair (N a) b))
+Down := [v] v ([ab] a (K (Pair (P a) b)) (Pair a (N b)))
+Nest := [cfx] x ([ab] Eq a b c (Add c (ZMul x (f (Down x)))))
+Value := [l] FoldList Nest (K Z0) l
+Cubic := Cons Z0 (Cons Z0 (Cons Z0 (Cons Z1 Nil)))
+Mag (Value Cubic (Pair 3 0)) ↝ 6
+```
+
+把多项式展开，出现的最高指数叫作它的**次数**。整系数多项式的次数只要不超过 $d$，就能用连续 $d+1$ 个输入求出固定除数。以三次为例，把相邻两项相减，一连做四轮，结果必为零。由这个等式，连续四个值经过整数加减就能算出后一个值，也能倒算前一个值。能整除这四个值的数，就能沿两个方向一直整除下去。
+
+```text
+Stop := [xg] g
+Probe := [fhxg] Eq g 1 1 (h (Up x) (Gcd g (Mag (f x))))
+Scan := [nfxg] n (Probe f) Stop x g
+All := [dfx] Scan (N d) f x 0
+FactStep := [hbw] h (N b) (B b w)
+Fact := [d] d FactStep (K I) 1 1
+Monic := [dfx] Scan d f x (Fact d)
+All 3 (Value Cubic) Z0 ↝ 6
+Monic 3 (Value Cubic) Z0 ↝ 6
+```
+
+`All` 从 0 开始逐个取最大公因数。一旦得 1，`Probe` 可以当场交卷。若最高次项的系数为 1，称为**首一多项式**，可以从 $d!$ 开始。这里的 $3!=1\times2\times3=6$。首一三次多项式做三轮相邻差，结果总是 6，所以把前三个值与 6 一起取最大公因数就够了。`Monic` 读到三个零，仍能给出正确答案 6。次数条件很重要。若把 $x(x-1)$ 当成一次式，0 和 1 两个输入都给零，就会漏掉下一个输入给出的 2。
+
+若直接拿到系数清单，还有另一种算法。把从零编号的第 $k$ 项乘上 $k!$，其中 $0!=1$，再取最大公因数。本例四项加权后是 $0,0,0,6$。给整个多项式加 2，只改动常数项，固定除数就成了 $\gcd(2,6)=2$。
+
+```text
+End := [bwg] g
+Weigh := [chbwg] Eq g 1 1 (h (N b) (B b w) (Gcd g (B w (Mag c))))
+Weights := [l] FoldList Weigh End l 1 1 0
+Weights Cubic ↝ 6
+Weights (Cons (Pair 2 0) (Cons Z0 (Cons Z0 (Cons Z1 Nil)))) ↝ 2
+```
+
+给定一个具体的式子，甚至总能挑到两个位置，让两次所得值的最大公因数恰好是答案。但应该挑哪两个，取决于这个式子。例如 $x^2+5x+12$ 在 0、1 处取 12、18，两者最大公因数是 6。把第二个位置改成 2，就得到 12、26，最大公因数是 2，这才是全体值共同拥有的因子中最大的一个。[为什么总有这样一对位置](../../research/fixed_divisors.md#two-well-chosen-values-for-a-particular-polynomial)
+
+[切换八个多项式](https://tertiozhang.github.io/algebra-in-sk/#numbers/fixed-divisors) · [一般证明，以及为什么查两次无法判定所有首一三次式](../../research/fixed_divisors.md)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。

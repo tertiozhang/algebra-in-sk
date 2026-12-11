@@ -8,10 +8,10 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
   <link rel="stylesheet" href="lesson.css?v=window1">
-  <script defer src="actions.js?v=cover1"></script>
-  <script defer src="symbols.js?v=cover1"></script>
-  <script defer src="numbers.js?v=cover1"></script>
-  <script defer src="atlas.js?v=cover1"></script>
+  <script defer src="actions.js?v=fdiv1"></script>
+  <script defer src="symbols.js?v=fdiv1"></script>
+  <script defer src="numbers.js?v=fdiv1"></script>
+  <script defer src="atlas.js?v=fdiv1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1404,6 +1404,13 @@ End reading = Ends d (L−d) R</div>
             <p>A label appears once for each incident edge beyond its last. Reordering the word preserves those degrees. Among all different reorderings, the share of trees containing a given edge is the number of occurrences of either endpoint divided by the word length.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prufer_trees.md">The reversible code and the edge-count proof ↗</a>
           </details>
+        </section>
+        <section class="logicLab" id="fixed-divisors" aria-label="Fixed divisors">
+          <h2>What divides every value of a polynomial?</h2>
+          <p>A fixed divisor divides the result at every integer input. For a polynomial of degree at most d with integer coefficients, d + 1 consecutive values determine their greatest common divisor.</p>
+          <label>Polynomial <select id="fixedChoice"></select></label>
+          <p id="fixedSamples" aria-live="polite"></p><p id="fixedWeights"></p><p id="fixedMonic"></p>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/fixed_divisors.md">Why consecutive samples suffice and how many are necessary ↗</a>
         </section>
         <section class="logicLab" id="exact-covers" aria-label="Exact covers">
           <h2>How many positions certify an infinite cover?</h2>

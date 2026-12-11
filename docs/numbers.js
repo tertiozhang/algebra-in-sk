@@ -1604,6 +1604,30 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const fixedChoice = el("fixedChoice");
+  const inspectDivisor = Symbolic.fixedDivisorTools(SK_NUMBERS);
+  for (const [i, example] of SK_NUMBERS.fixedDivisors.examples.entries()) {
+    fixedChoice.add(new Option(example.label, i, false, i === 1));
+  }
+  function drawFixedDivisor() {
+    const example = SK_NUMBERS.fixedDivisors.examples[Number(fixedChoice.value)];
+    const {magnitudes, samples, weights, monic} = inspectDivisor(example);
+    const degree = example.coefficients.length - 1;
+    const end = example.start + degree;
+    el("fixedSamples").textContent = "At x = " + magnitudes.map((_, i) => example.start + i).join(", ") +
+      " the absolute values are " + magnitudes.join(", ") + ". Their gcd is " + samples + ".";
+    el("fixedWeights").textContent = "The SK calculation from the coefficients also gives " + weights + "." +
+      (samples === 0 ? " For the zero polynomial the gcd is defined to be zero." : " This divides every value, including those at negative integers.");
+    el("fixedMonic").hidden = monic === null;
+    if (monic !== null) {
+      const cap = Array.from({length:degree}, (_, i) => i + 1).reduce((a, b) => a * b, 1);
+      el("fixedMonic").textContent = "The leading coefficient is 1. Start the gcd at " + degree + "! = " + cap +
+        " and omit x = " + end + ". The SK calculation gives " + monic + ".";
+    }
+  }
+  fixedChoice.onchange = drawFixedDivisor;
+  drawFixedDivisor();
+
   const inspectCover = Symbolic.exactCoverTools(SK_NUMBERS);
   const coverSelect = el("coverSelect");
   for (const [i, example] of SK_NUMBERS.exactCovers.examples.entries()) {
