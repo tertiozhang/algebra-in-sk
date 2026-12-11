@@ -879,6 +879,38 @@ const Symbolic = (() => {
     return {trees,name,inspect,diagonals,flip};
   }
 
+  function fairDrawTools(data) {
+    const {observe,read}=partitionTools(data);
+    const terms=Object.fromEntries(Object.entries(data.fairDraws).map(([k,v])=>[k,parse(v)]));
+    const cons=parse(data.partitions.cons), nil=parse(data.partitions.nil);
+    const head=apply(cons,"K"), tail=apply(cons,["K",numbers(data).I]);
+    const digit=apply(terms.digitReader,"mark","head","tail","end","f","x");
+    const pair=apply(terms.pairReader,"mark","join","head","tail","end","f","x");
+    function draw(mode,tape) {
+      const stream=[...tape].reduceRight((u,toss)=>[toss==="H"?head:tail,u],nil);
+      const out=observe(apply(terms[mode],mode==="one"?digit:pair,"wait",stream));
+      if (out==="wait") return null;
+      const [[tag,item],suffix]=out;
+      if (tag!=="mark") throw Error("Invalid draw");
+      let value;
+      if (mode==="one") value=[read(item)];
+      else {
+        const [[join,x],y]=item;
+        if (join!=="join") throw Error("Invalid pair");
+        value=[read(x),read(y)];
+      }
+      let rest=suffix, unused="";
+      while (rest!=="end") {
+        const [toss,next]=rest;
+        if (toss!=="head" && toss!=="tail") throw Error("Invalid toss");
+        unused+=toss==="head"?"H":"T";
+        rest=next;
+      }
+      return {value,unused};
+    }
+    return {draw};
+  }
+
   function prefixPathTools(data) {
     const {I,N,B,numeral}=numbers(data), zero=numeral(0);
     const {observe,read}=partitionTools(data);
@@ -2622,5 +2654,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, harmonicTools, integerMeanTools, primitiveRootTools, rootLiftTools, heapProbeTools, rulerTools, semigroupTools, coreHookTools, tripleProductTools, prefixPathTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, harmonicTools, integerMeanTools, primitiveRootTools, rootLiftTools, heapProbeTools, rulerTools, semigroupTools, coreHookTools, tripleProductTools, prefixPathTools, fairDrawTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

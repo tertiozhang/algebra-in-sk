@@ -6047,4 +6047,45 @@ Pack := [mq] Fold (More m) Done q Start
 
 [切换顺序，运行分配出的路径](https://tertiozhang.github.io/algebra-in-sk/#numbers/prefix-paths) · [两种判据与有限深度精确界的证明](../../research/prefix_paths.md)
 
+## 公平硬币能在三个结果中等可能地选一个吗？
+
+独立投一枚公平硬币两次，有四种等可能的记录。用 H 表示正面、T 表示反面。规定 HH 选 0，HT 选 1，TH 选 2。剩下的 TT 怎么办？从头再试。例如先投出 TT，再投出 HT，结果就是 1。
+
+`H u` 和 `T u` 表示在记录 u 的前面放一次投掷，`Nil` 表示手里已经没有记录。`Branch p q w` 读到正面就把剩余记录交给 p，反面就交给 q，空记录则返回 w。`Draw` 连读两次，前三种组合分别交给 a、b、c，第四种回到同一条规则。`One` 把选中的数字和用剩的记录一起交给读者 h。以下用 `K` 只取数字，约定用数字 3 表示还需要更多投掷。
+
+```text
+H := Cons K
+T := Cons (K I)
+Branch := [pqwu] u ([it] i p q t) w
+Round := [gabcw] Branch (Branch a b w) (Branch c (g g a b c w) w) w
+Draw := Round Round
+One := [hw] Draw (h 0) (h 1) (h 2) w
+One K 3 (T (T (H (T Nil)))) ↝ 1
+One K 3 (T (T Nil)) ↝ 3
+```
+
+为什么三个数字的机会恰好相等？指定一个数字，它在第一轮出现的机会是 1/4，在第二轮才出现的机会是 1/16，在第三轮才出现是 1/64，如此相加恰好是三分之一。经过 r 轮还没有结果的机会是 1/4ʳ，随着 r 增大趋向零。一直给它反面 TTTT…，这个程序就会一直要求继续投掷。
+
+**如果规定最多投几次，答案就变了。** 例如最多投四次，共有 16 种等可能的完整记录。提前决定的情况也把后面没用到的投掷补全。16 种记录无法均分给三个结果。无论上限 k 取多大，2 的 k 次方都不能被 3 整除。
+
+**剩下的投掷还能交给下一次演算。** 在 HHTT 上，第一次只读 HH。`Peek` 看余下的第一枚硬币，见到反面便返回 1。`Twice` 则把剩下的记录直接交给第二次抽取。在 HTTH 上得到数对 (1,2)。在 HHTT 上第二次抽取还需继续。
+
+```text
+Tape := H (H (T (T Nil)))
+Peek := [nt] Branch (K 0) (K 1) 2 t
+One Peek 3 Tape ↝ 1
+Twice := [hw] One ([x] One ([y] h (Pair x y)) w) w
+FirstDigit := [pt] p K
+SecondDigit := [pt] p (K I)
+Twice FirstDigit 3 (H (T (T (H Nil)))) ↝ 1
+Twice SecondDigit 3 (H (T (T (H Nil)))) ↝ 2
+Twice FirstDigit 3 Tape ↝ 3
+```
+
+若要独立地选两个数，也可以把九个有序数对排成三行三列，直接挑一格。投四次有 16 种记录，按 H 在 T 前的顺序，前九种各分给一格。余下七种各再投一次，得到 14 种五次投掷的记录，再取九种。剩下五种各延长一次，得到十种六次投掷的记录，再取九种，最后一种回到起点。每一轮九格分到的机会都相同，六次后仍须从头再来的机会只有 1/64。
+
+抽一个数平均投 **8/3 次**。分两次抽，平均投 **16/3 次**。把数对当作一个对象直接抽，平均只投 **14/3 次**。两种方法都让每个数对恰以 1/9 的概率出现。在 HHTT 上能看清节省是怎么来的。分开抽时，后面的 TT 只能要求重来；合起来抽时，完整的四次记录已经选出了 (1,0)。这里计算的是从输入读了多少次投掷，S 和 K 的规约始终按确定的规则执行。
+
+[给三种方法输入同一串投掷](https://tertiozhang.github.io/algebra-in-sk/#numbers/fair-draws) · [为什么单抽和直接抽数对都已达到各自的最优平均代价](../../research/fair_draws.md)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。

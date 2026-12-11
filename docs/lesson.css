@@ -47,6 +47,8 @@
 .pfTable{border-collapse:collapse;margin:12px 0;max-width:100%;font-variant-numeric:tabular-nums}
 .pfTable td,.pfTable th{padding:4px 10px;border-bottom:1px solid #d9dde4;text-align:left}
 .pfTable td:nth-child(3){font-family:var(--mono)}
+#fair-draws td:last-child{overflow-wrap:anywhere;font-family:var(--mono)}
+#fdTape{max-width:100%;font-family:var(--mono)}
 .rulerTrack .hit{color:#6b3100;background:#ffead6}
 .rulerTrack .hit::before{border-color:#a24c00}
 .rule{color:#4430ad;margin:-4px 0 10px 14px}

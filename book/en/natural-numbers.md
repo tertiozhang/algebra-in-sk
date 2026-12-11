@@ -6047,4 +6047,45 @@ Pack := [mq] Fold (More m) Done q Start
 
 [Change the order and run the paths](https://tertiozhang.github.io/algebra-in-sk/#numbers/prefix-paths) · [Proof of both tests and the sharp finite-depth bound](../../research/prefix_paths.md)
 
+## Can a fair coin choose among three?
+
+Four equally likely records are possible after two independent fair tosses. Give HH to 0, HT to 1, and TH to 2. When TT comes up, try again. For example, TT followed by HT gives 1.
+
+Write `H u` or `T u` for a toss followed by the rest of the record u. `Nil` marks the end of the available input. `Branch p q w` passes the rest to p for heads and to q for tails. On empty input it gives w. `Draw` uses this operation twice. Its three handlers a, b, c correspond to the three successful pairs. The fourth branch returns to the same rule. `One` gives its reader h both the chosen digit and the unused tosses. Here the reader `K` keeps the digit, and we choose the number 3 as the marker for needing more input.
+
+```text
+H := Cons K
+T := Cons (K I)
+Branch := [pqwu] u ([it] i p q t) w
+Round := [gabcw] Branch (Branch a b w) (Branch c (g g a b c w) w) w
+Draw := Round Round
+One := [hw] Draw (h 0) (h 1) (h 2) w
+One K 3 (T (T (H (T Nil)))) ↝ 1
+One K 3 (T (T Nil)) ↝ 3
+```
+
+Why are the three digits equally likely? On each attempt each digit gets the same chance. For any particular digit the chance of getting it on the first attempt is 1/4, on the second it is 1/16, on the third it is 1/64, and so on. These shares add to exactly one third. The chance of still waiting after r attempts is 1/4ʳ, which shrinks to zero. The endless record TTTT… keeps asking for tosses forever.
+
+**A fixed deadline changes the answer.** With at most four tosses there are 16 equally likely complete records. Count even the unused tosses after an early decision. You cannot divide 16 records into three equal groups. The same obstruction holds for any deadline k because no power of two is divisible by three.
+
+**Tosses left over can run another computation.** On HHTT the first draw reads HH. `Peek` looks at the next toss and returns 1 for tails. `Twice` instead sends the untouched suffix into a second draw. On HTTH it returns the pair (1,2). On HHTT the second draw still needs input.
+
+```text
+Tape := H (H (T (T Nil)))
+Peek := [nt] Branch (K 0) (K 1) 2 t
+One Peek 3 Tape ↝ 1
+Twice := [hw] One ([x] One ([y] h (Pair x y)) w) w
+FirstDigit := [pt] p K
+SecondDigit := [pt] p (K I)
+Twice FirstDigit 3 (H (T (T (H Nil)))) ↝ 1
+Twice SecondDigit 3 (H (T (T (H Nil)))) ↝ 2
+Twice FirstDigit 3 Tape ↝ 3
+```
+
+Suppose we want two independent digits. We can also choose one entry directly from a three-by-three table. At four tosses, 16 equally likely records are available. In H-before-T order, give the first nine one pair each. Extend the remaining seven in both directions. That gives 14 records at five tosses. Assign nine again. Extend the remaining five to get ten at six tosses. Assign nine and restart on the last one. The same rule now repeats. Every pair has an equal share at each assignment, and the chance of restarting an entire block is just 1/64.
+
+A single digit takes **8/3 tosses on average**. Two separate draws take **16/3**, while the joint draw takes **14/3**. Both give each pair probability 1/9. The reason the saving is possible is visible on HHTT. Its last two tosses force the separate method to retry. The joint method can already use the whole four-toss record for the pair (1,0). These averages count tosses read from the supplied input. The two SK reduction rules themselves make deterministic choices at every step.
+
+[Try both methods on the same tosses](https://tertiozhang.github.io/algebra-in-sk/#numbers/fair-draws) · [Why both expected costs are optimal for their respective single draws](../../research/fair_draws.md)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

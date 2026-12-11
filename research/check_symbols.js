@@ -1074,6 +1074,40 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
   console.log("Binary path construction and numeric execution for every displayed prefix");
 }
 
+{
+  const {draw}=Symbolic.fairDrawTools(SK_NUMBERS);
+  const single=(s)=>{
+    for (let i=0;i+1<s.length;i+=2) {
+      const digit=["HH","HT","TH"].indexOf(s.slice(i,i+2));
+      if (digit>=0) return {value:[digit],unused:s.slice(i+2)};
+    }
+    return null;
+  };
+  for (let depth=0;depth<=6;depth++) {
+    const histogram=Array(9).fill(0);
+    for (let mask=0;mask<2**depth;mask++) {
+      const tape=Array.from({length:depth},(_,i)=>((mask>>(depth-1-i))&1)?"T":"H").join("");
+      const one=single(tape), two=one&&single(one.unused);
+      const expected=two&&{value:[one.value[0],two.value[0]],unused:two.unused};
+      function plain(hit) {return hit&&{value:Array.from(hit.value),unused:hit.unused};}
+      assert.deepEqual(plain(draw("one",tape)),one);
+      assert.deepEqual(plain(draw("twice",tape)),expected);
+      const joint=draw("joint",tape);
+      if (joint) {
+        const [x,y]=joint.value;
+        assert.ok(x>=0 && x<3 && y>=0 && y<3);
+        assert.ok(tape.endsWith(joint.unused));
+        histogram[3*x+y]++;
+      }
+    }
+    assert.ok(histogram.every(n=>n===Math.floor(2**depth/9)));
+  }
+  const restart=draw("joint","TTTTTTHHHHT");
+  assert.deepEqual(Array.from(restart.value),[0,0]);
+  assert.equal(restart.unused,"T");
+  console.log("Three exact coin samplers and their suffixes checked through depth six");
+}
+
 const meetClocks = Symbolic.clockTools(SK_NUMBERS);
 const smallClocks = [null];
 for (let m = 1; m <= 4; m++) for (let a = 0; a < m; a++) smallClocks.push([a, m]);

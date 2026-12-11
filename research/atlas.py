@@ -93,6 +93,7 @@ from semigroup_carries import build as semigroup_terms
 from core_hooks import build as core_hook_terms
 from triple_products import build as triple_product_terms
 from prefix_paths import build as prefix_path_terms
+from fair_draws import build as fair_draw_terms
 from clock_meet import build as clock_meet_terms
 from rational_paths import build as rational_terms
 from root_two import build as root_two_terms
@@ -362,6 +363,7 @@ if __name__ == "__main__":
     numbers["coreHooks"] = core_hook_terms()
     numbers["tripleProducts"] = triple_product_terms()
     numbers["prefixPaths"] = prefix_path_terms()
+    numbers["fairDraws"] = fair_draw_terms()
     numbers["clockMeet"] = clock_meet_terms()
     numbers["rationals"] = rational_terms()
     numbers["rootTwo"] = root_two_terms()

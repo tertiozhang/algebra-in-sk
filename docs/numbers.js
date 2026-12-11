@@ -1604,6 +1604,28 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const fairDraw=Symbolic.fairDrawTools(SK_NUMBERS), tape=el("fdTape");
+  function showDraws() {
+    const record=tape.value.trim().toUpperCase();
+    const valid=/^[HT]*$/.test(record);
+    el("fdMessage").textContent=valid?"":"Enter H or T for each toss.";
+    const rows=[];
+    if (valid) for (const [mode,label] of [["one","One draw"],["twice","Two separate draws"],["joint","One joint pair"]]) {
+      const result=fairDraw.draw(mode,record);
+      const tr=document.createElement("tr");
+      for (const value of [label,result?result.value.join(", "):"More tosses needed",
+                           result?record.length-result.unused.length:record.length,result?.unused||"None"]) {
+        const td=document.createElement("td");
+        td.textContent=value;
+        tr.append(td);
+      }
+      rows.push(tr);
+    }
+    el("fdRows").replaceChildren(...rows);
+  }
+  tape.oninput=showDraws;
+  showDraws();
+
   const pathLab=Symbolic.prefixPathTools(SK_NUMBERS), pfLengths=el("pfLengths");
   const pfMode=el("pfMode"), pfCount=el("pfCount");
   pathLab.examples.forEach((ds,i)=>pfLengths.add(new Option(ds.length?ds.join(", "):"Empty list",i)));
