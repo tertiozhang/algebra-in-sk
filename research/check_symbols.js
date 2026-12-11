@@ -1134,6 +1134,44 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
 }
 
 {
+  const {counts,decode,clash,compare,reaches} = Symbolic.partitionAlphabetTools(SK_NUMBERS);
+  function ways(parts,n,maxCopies) {
+    if (!parts.length) return Number(n === 0);
+    let sum = 0;
+    for (let j = 0; j <= maxCopies && j*parts[0] <= n; j++) sum += ways(parts.slice(1),n-j*parts[0],maxCopies);
+    return sum;
+  }
+  for (const parts of [[1,3],[1,4],[2,3]]) {
+    for (const n of [2,3,4,5]) {
+      const data = Array.from(counts(parts,n));
+      assert.deepEqual(data,Array.from({length:n+1},(_,i) => ways(parts,i,n)));
+      for (const r of [0,2,3,4]) {
+        const report = Array.from(decode(r,data));
+        let options = Array.from({length:2**n},(_,mask) => Array.from({length:n},(_,i) => i+1).filter(d => mask & (1<<(d-1))));
+        let failed = 0;
+        for (let i = 1; i <= n; i++) {
+          options = options.filter(xs => ways(xs,i,r ? r-1 : n) === data[i]);
+          if (!options.length) { failed = i; break; }
+        }
+        if (failed) { assert.equal(report[0],0); assert.equal(report[1],failed); }
+        else { assert.equal(options.length,1); assert.deepEqual(report,[1,...options[0]]); }
+        if (r) {
+          assert.deepEqual(Array.from(compare(r,n,parts)),report);
+          let ratio = parts[1]/parts[0];
+          while (ratio % r === 0) ratio /= r;
+          assert.deepEqual(Array.from(clash(r,parts)),ratio === 1 ? parts : []);
+          assert.equal(reaches(r,parts,12),parts.some(a => {
+            while (a < 12) a *= r;
+            return a === 12;
+          }));
+        }
+      }
+    }
+  }
+  console.log("All displayed part sets, copy limits and prefixes agree with independent partition counts");
+}
+
+{
   const {least,candidates,prefix,minimum} = Symbolic.leastDivisorTools(SK_NUMBERS);
   const known = [[1,[1]], [4,[6,8]], [6,[12,32]], [8,[24,30,128]], [9,[36,256]]];
   for (const [d,all] of known) {

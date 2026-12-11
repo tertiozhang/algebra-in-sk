@@ -7570,3 +7570,39 @@ Prefix 3 5       ⇓ [2, 3, 5, 7, 8]
 Why does `Prefix 2 3` return a **4** between two primes? Starting with 6 = 2 × 3, you have four divisors. To double their number, you could introduce 5, at a cost of multiplying by 5. Or you could increase the exponent of 2 from one to three, giving four choices for that exponent instead of two. It costs only a factor of 4. This gives 6 × 4 = **24**. Repeating the process chooses 5 next and gives **120**, with sixteen divisors.
 
 `Offers 2` is a finite expression describing an endless list of such factors. `Prefix` asks it for a finite list; `Minimum` asks it for the product. With three choices at each stage, use `Offers 3` and square the product of the labels. Its fifth entry is 8, the first cube of an earlier prime. Buying five levels gives 243 divisors. The proof explains why taking the cheapest levels works when the required count is a power of one prime. [Try another divisor count](https://tertiozhang.github.io/algebra-in-sk/#numbers/least-divisor-counts) · [The exchange argument](../../research/least_divisor_counts.md#when-each-increase-has-a-price)
+
+## Can the same counts come from different part sizes?
+
+With as many ones and threes as you want, there are two ways to make 3. You can take three ones or one three. Changing the order of a sum gives the same partition. Now erase the sums and keep just the number of ways to make each total. Can you recover the sizes you were allowed to use?
+
+`Allow` adds a size with unlimited copies. `Cap r` adds a size with at most r−1 copies. To see why, take the old counts and add r copies of their list, shifted by zero, one, …, r−1 times the new size. Each shift counts the partitions using that many copies. `Sample` starts at total zero, so its first entry counts the one empty sum. The bracketed definitions below expand into S and K. [Definitions of the stream and decoding steps](../../research/partition_alphabets.md#closed-sk-terms)
+
+```text
+Cap := [rdt] r ([u] Zip Zip t (d Pad u)) (Zeros Zeros)
+Counts := [hv] Fold h Unit v
+Sample := [nv] Take (N n) (Counts Allow v)
+Decode := [hv] v ([av] Equal a 1 (Walk Walk h 1 Unit v I) (Bad 0 1 1 a)) (Cons 1 Nil)
+Compare := [rnv] Decode (Cap r) (Sample n v)
+A := Cons 1 (Cons 3 Nil)
+Table := Sample 4 A
+Reach := [rvn] IsZero n 0 (Member n v K (Up Up r ([a] Member a v) n (K K) 0))
+```
+
+`Decode` takes a rule and the count list. Its first output entry is a label. **1** means the remaining entries are the forced sizes through the last total read. **0** introduces four numbers giving the first impossible total, its two possible counts, and the count actually observed. `Compare` puts counting and decoding together. `Clash` looks for two source sizes that one can reach from the other by repeated multiplication by r.
+
+```text
+Table                 ⇓ [1, 1, 1, 2, 2]
+Decode Allow Table    ⇓ [1, 1, 3]
+Compare 2 4 A         ⇓ [1, 1, 2, 3, 4]
+Compare 3 2 A         ⇓ [1, 1]
+Compare 3 4 A         ⇓ [0, 3, 0, 1, 2]
+Compare 4 4 A         ⇓ [1, 1, 3, 4]
+Clash 2 A             ⇓ []
+Clash 3 A             ⇓ [1, 3]
+Reach 2 A 12 1 0      ⇓ 1
+Reach 2 A 5 1 0       ⇓ 0
+```
+
+**At most one copy.** The counts at totals 1 and 2 are both one. You need a 1 and, since you cannot reuse it, a 2. They already make 3 in one way, as 1+2. The second way forces size 3 in. At total 4 only 1+3 works so far, so the second way forces size 4 in. Continuing gives the two disjoint lists 1, 2, 4, 8, … and 3, 6, 12, 24, …. Any pile of ones or threes can be grouped using powers of two. Every total keeps exactly its original number of partitions. A finite expression, `Reach 2 A`, now represents the entire infinite set of sizes. Ask about 12 and it answers yes, because 12 = 3 × 2 × 2. Ask about 5 and it answers no.
+
+**At most two copies.** You still need 1. Now 1+1 already accounts for the only way to make 2, so size 2 must be absent. At total 3 the smaller sizes give zero ways. Adding size 3 gives one, but the count list asks for two. No choice beyond 3 can fix this. Notice how the earlier read through total 2 succeeded. It told us exactly which sizes were possible *up to that point*. [Change the limit or the last total read](https://tertiozhang.github.io/algebra-in-sk/#numbers/partition-alphabets)

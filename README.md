@@ -190,6 +190,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [What is the smallest integer with eight divisors?](book/en/natural-numbers.md#what-is-the-smallest-integer-with-eight-divisors) Fold the possible exponent lists in SK. When the divisor count is a prime power, one infinite stream gives successive minima. [Choose a divisor count](https://tertiozhang.github.io/algebra-in-sk/#numbers/least-divisor-counts)
 
+[Can the same counts come from different part sizes?](book/en/natural-numbers.md#can-the-same-counts-come-from-different-part-sizes) Recover allowed sizes from partition counts and find the first total where a new copy limit becomes impossible. [Change the copy limit](https://tertiozhang.github.io/algebra-in-sk/#numbers/partition-alphabets)
+
 [Why does allowing four add three assignments?](book/en/natural-numbers.md#why-does-allowing-four-add-three-assignments) Count slot assignments by finite differences. When eligibility depends on the gcd, allowing exactly the squares gives an odd count at every size. [Change the rule](https://tertiozhang.github.io/algebra-in-sk/#numbers/gcd-assignments)
 
 [Can everyone choose a different slot?](book/en/natural-numbers.md#can-everyone-choose-a-different-slot) Move two seated people to make room for a third. If that fails, SK names the smallest group with too few choices. [Change a slot](https://tertiozhang.github.io/algebra-in-sk/#numbers/representatives)

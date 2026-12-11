@@ -188,6 +188,8 @@
 
 [恰好有八个约数的最小正整数是多少？](book/zh/natural-numbers.md#恰好有八个约数的最小正整数是多少) 用 SK 枚举可能的指数分配。约数个数是同一素数的幂时，一个可无限展开的算子便能逐次给出所需因子。[选择约数个数](https://tertiozhang.github.io/algebra-in-sk/#numbers/least-divisor-counts)
 
+[同样的分拆数量，能来自不同的加数吗？](book/zh/natural-numbers.md#同样的分拆数量能来自不同的加数吗) 逐项反推加数，改变允许的重复次数，找出第一次不能保留原计数的总和。[切换次数](https://tertiozhang.github.io/algebra-in-sk/#numbers/partition-alphabets)
+
 [为什么多允许一个四就多出三种分法？](book/zh/natural-numbers.md#为什么多允许一个四就多出三种分法) 用差分算出所有分配的数量。只按最大公因数配对时，恰好允许平方数就能让每个规模的方案数都是奇数。[改变许可](https://tertiozhang.github.io/algebra-in-sk/#numbers/gcd-assignments)
 
 [每个人都能选到不同的位置吗？](book/zh/natural-numbers.md#每个人都能选到不同的位置吗) 连续换两次座，让第三个人坐下。如果换座失败，SK 会列出哪几个人合起来少一个位置。[改一项选择](https://tertiozhang.github.io/algebra-in-sk/#numbers/representatives)

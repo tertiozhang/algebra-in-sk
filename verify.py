@@ -37,7 +37,7 @@ EXPERIMENTS = (
     "root_lifts", "heap_probes", "ruler_distances", "semigroup_carries", "core_hooks",
     "triple_products", "prefix_paths", "fair_draws", "divisor_lamps", "hilbert_factors", "prufer_trees",
     "circle_order",
-    "balance_weights", "domino_strips", "window_fibers", "power_twins", "chip_path", "colex_faces", "parking_flow", "patience_ranks", "factorial_zeros", "perfect_divisors", "idempotent_splits", "power_arrivals", "markov_routes", "cyclotomic_streams", "exact_covers", "fixed_divisors", "permutation_lifts", "visible_patches", "lattice_area", "degree_lists", "word_rings", "distinct_representatives", "gcd_assignments", "pascal_lcm", "least_divisor_counts",
+    "balance_weights", "domino_strips", "window_fibers", "power_twins", "chip_path", "colex_faces", "parking_flow", "patience_ranks", "factorial_zeros", "perfect_divisors", "idempotent_splits", "power_arrivals", "markov_routes", "cyclotomic_streams", "exact_covers", "fixed_divisors", "permutation_lifts", "visible_patches", "lattice_area", "degree_lists", "word_rings", "distinct_representatives", "gcd_assignments", "pascal_lcm", "least_divisor_counts", "partition_alphabets",
     "count_separation", "parallel_counts", "carry_groups",
     "first_last", "square", "program_group", "cube_certificate", "partial_extensions",
     "observable_states", "row_factor", "hidden_groups", "color_capacity",

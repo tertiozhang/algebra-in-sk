@@ -1604,6 +1604,36 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const alphabet = Symbolic.partitionAlphabetTools(SK_NUMBERS);
+  const alphabetSource = el("alphabetSource"), alphabetLimit = el("alphabetLimit"), alphabetEnd = el("alphabetEnd");
+  function drawAlphabet() {
+    const parts = alphabetSource.value.split(",").map(Number);
+    const n = Number(alphabetEnd.value), r = Number(alphabetLimit.value);
+    const counts = alphabet.counts(parts,n);
+    const [accepted,...fields] = alphabet.decode(r,counts);
+    el("alphabetCounts").textContent = "Partition counts for totals 0 through " + n + ": " + counts.join(", ") + ".";
+    if (accepted) {
+      el("alphabetDecoded").textContent = "Forced sizes through " + n + ": " + (fields.join(", ") || "none") + ".";
+    } else {
+      const [d,low,high,actual] = fields;
+      el("alphabetDecoded").textContent = "First impossible total: " + d + ". Smaller sizes give " + low +
+        " ways. Adding size " + d + " gives " + high + ". The source requires " + actual + ".";
+    }
+    const pair = r ? alphabet.clash(r,parts) : [];
+    let message = "With unlimited copies the original sizes are uniquely determined by all the counts.";
+    if (pair.length) {
+      message = "No set of sizes works for every total. Multiplying " + pair[0] + " by " + r +
+        " one or more times reaches the other source size " + pair[1] + ". The first conflict is at total " + pair[1] + ".";
+    } else if (r) {
+      const example = alphabet.reaches(r,parts,12) ? "includes" : "excludes";
+      message = "All totals can match. Take each source size and all its products with powers of " + r +
+        ". This infinite set " + example + " size 12.";
+    }
+    el("alphabetTheorem").textContent = message;
+  }
+  alphabetSource.onchange = alphabetLimit.onchange = alphabetEnd.onchange = drawAlphabet;
+  drawAlphabet();
+
   const divisorMinimum = Symbolic.leastDivisorTools(SK_NUMBERS);
   const divisorCount = el("leastDivisorCount");
   function drawDivisorMinimum() {
