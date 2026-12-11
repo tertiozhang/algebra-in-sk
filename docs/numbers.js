@@ -1604,6 +1604,41 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const patchTool = Symbolic.visiblePatchTools(SK_NUMBERS);
+  const patchButtons = [];
+  let patchMask = 0;
+  for (const k of [2,3,0,1]) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.onclick = () => { patchMask ^= 1 << k; drawVisiblePatch(); };
+    el("visiblePatchGrid").appendChild(button);
+    patchButtons[k] = button;
+  }
+  function drawVisiblePatch() {
+    const result = patchTool.inspect(patchMask);
+    patchButtons.forEach((button, k) => {
+      const light = Boolean(patchMask & (1 << k));
+      const label = "(" + (k % 2) + ", " + Math.floor(k / 2) + ") " + (light ? "visible" : "hidden");
+      button.textContent = label;
+      button.setAttribute("aria-pressed", String(light));
+      button.setAttribute("aria-label", "Offset " + label);
+    });
+    el("visiblePatchVerdict").textContent = result.allowed
+      ? "This pattern occurs. Place offset (0, 0) at (" + result.x + ", " + result.y + ")."
+      : "This pattern is impossible. One of the four points has two even coordinates at every translation.";
+    const reading = el("visiblePatchReadings");
+    reading.replaceChildren();
+    if (result.allowed) {
+      for (const [k, cell] of result.readings.entries()) {
+        const li = document.createElement("li");
+        li.textContent = "(" + (result.x + k % 2) + ", " + (result.y + Math.floor(k / 2)) + ") — " +
+          (cell.visible ? "visible" : cell.between + (cell.between === 1 ? " point" : " points") + " in the way");
+        reading.appendChild(li);
+      }
+    }
+  }
+  drawVisiblePatch();
+
   const liftPrime = el("permutationLiftPrime");
   const liftExpression = el("permutationLiftExpression");
   const inspectPermutationLift = Symbolic.permutationLiftTools(SK_NUMBERS);

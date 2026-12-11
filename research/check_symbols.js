@@ -1134,6 +1134,27 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
 }
 
 {
+  const tool = Symbolic.visiblePatchTools(SK_NUMBERS);
+  const gcd = (a,b) => b ? gcd(b, a % b) : a;
+  for (let mask=0; mask<16; mask++) {
+    const result = tool.inspect(mask);
+    assert.equal(result.allowed, mask !== 15);
+    if (result.allowed) {
+      for (const [k, cell] of result.readings.entries()) {
+        const d = gcd(result.x + k % 2, result.y + Math.floor(k/2));
+        assert.equal(cell.visible, d === 1);
+        assert.equal(cell.visible, Boolean(mask & (1 << k)));
+        assert.equal(cell.between, d-1);
+      }
+    }
+  }
+  const scattered = Array.from({length:9}, (_, k) => [2*(k % 3), 2*Math.floor(k/3)]);
+  assert.equal(tool.allowed(scattered), false);
+  assert.equal(tool.allowed(scattered.slice(1)), true);
+  console.log("Exact visible patches, measured blockers and a mod-three obstruction");
+}
+
+{
   const inspect = Symbolic.permutationLiftTools(SK_NUMBERS);
   const polynomials = {identity:x=>x, cube:x=>x**3, shift:x=>x+3*x*x, flat:x=>x+2*x**3};
   for (const p of [2, 3]) {

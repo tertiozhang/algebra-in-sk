@@ -7275,4 +7275,51 @@ Test 3 Shift 1 0 ↝ 1
 
 [Switch prime or expression](https://tertiozhang.github.io/algebra-in-sk/#numbers/permutation-lifts) · [Why two probes per box are sharp and how many permutations exist modulo 9](../../research/permutation_lifts.md)
 
+## Which points can you see from the origin?
+
+Mark $(2,3)$ on squared paper by moving two squares right and three up. Draw a straight segment back to the origin. It meets no other lattice point along the way. Now continue on the same ray to $(14,21)$. Both coordinates of $(2,3)$ have been multiplied by 7, and you pass its first six multiples before reaching the seventh. The first point is **visible** and the second is **hidden**.
+
+```text
+Visible := [xy] Eq (Gcd x y) 1
+Between := [xy] P (Gcd x y)
+Visible 2 3 1 0 ↝ 1
+Visible 14 21 1 0 ↝ 0
+Between 14 21 ↝ 6
+```
+
+`Gcd` finds the greatest common divisor of the coordinates. It tells us how many copies of the smallest integer step make up the segment. Subtract one to count the points strictly between its ends. `Eq` checks equality, `P` steps a natural number back by one, and the final `1 0` reads true or false as a number. [Euclid's algorithm in SK](../../research/euclid.py)
+
+**Can you draw a pattern and find somewhere it occurs?** Start with four corners of a unit square. There is one even and one odd horizontal coordinate, and likewise for the vertical coordinates. One corner necessarily has two even coordinates. All four cannot be visible. All four *can* be hidden: at lower left $(14,20)$ their gcds in row order are 2, 5, 7 and 3. Of the 16 possible patterns of four lights, only the all-visible one is impossible. [Toggle the four corners](https://tertiozhang.github.io/algebra-in-sk/#numbers/visible-patches)
+
+Record the required lights by their offsets from the lower left. `Pair i j` holds two coordinates, `Cons` adds a list entry and `Nil` is the empty list. Start with a blank for every pair of remainders modulo $p$. `Block` crosses out the pair occupied by one light. `FoldList` does this for the entire list. `Gap` asks whether a blank remains. `Any p q` gives the numbers 0 through $p-1$ to a predicate $q$ and returns true as soon as one passes.
+
+```text
+Try := [qha] q a K (h (N a))
+Any := [nq] n (Try q) (K 0) 0
+Free := [ab] K
+Block := [pvh] v ([ijab] Eq (Rem i p) a (Eq (Rem j p) b 0 (h a b)) (h a b))
+Gap := [pm] Any p ([a] Any p (m a))
+Fits := [pl] Gap p (FoldList (Block p) Free l)
+Three := Cons (Pair 0 1) (Cons (Pair 1 0) (Cons (Pair 1 1) Nil))
+Four := Cons (Pair 0 0) Three
+Fits 2 Four 1 0 ↝ 0
+Fits 2 Three 1 0 ↝ 1
+```
+
+Why must a blank remain? A translation rearranges the residue pairs. If lights cover every pair, some light always lands at a point with both coordinates divisible by $p$. Conversely, if there is a blank for every prime, the Chinese remainder theorem gives a placement that keeps every required light visible. Any finite collection of other specified points can be made hidden there. In growing squares the fraction of visible points approaches 60.8%, yet elsewhere arbitrarily large squares can be completely hidden. [Build a placement and count the visible fraction](../../research/visible_patches.md)
+
+With $n$ lights, only moduli satisfying $m^2\le n$ need to be checked. A larger table necessarily has a blank. It suffices to try consecutive moduli starting at 2. A full table for a composite would give a full table for each prime dividing it. `B m m` gives $m^2$. Applying `P` to it $n$ times leaves a positive number when the table is too large to fill. At that point the check succeeds. The empty list says that any finite collection of specified points can all be hidden.
+
+```text
+Length := FoldList ([xh] N h) 0
+Step := [lnhm] (n P (B m m)) (K K) (Fits m l (h (N m)) 0)
+Bounded := [ln] n (Step l n) (K K) 2
+Allowed := [l] Bounded l (Length l)
+Allowed Four 1 0 ↝ 0
+Allowed Three 1 0 ↝ 1
+Allowed Nil 1 0 ↝ 1
+```
+
+[The general test and the 377 patterns in a three-by-three square](../../research/visible_patches.md#what-can-and-cannot-occur)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

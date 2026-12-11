@@ -7275,4 +7275,51 @@ Test 3 Shift 1 0 ↝ 1
 
 [切换素数和算式](https://tertiozhang.github.io/algebra-in-sk/#numbers/permutation-lifts) · [为什么每格查两次恰好够，以及模 9 有多少种置换](../../research/permutation_lifts.md)
 
+## 从原点能看见哪些格点？
+
+在方格纸上标出 $(2,3)$，意思是向右走 2 格、向上走 3 格。把它和原点连起来，途中没有碰到别的格点。沿这条直线走到 $(14,21)$ 就不同了。它等于把 $(2,3)$ 的两个坐标都乘以 7，途中依次遇到一倍到六倍的位置。称前一个点**可见**，后一个点**被挡住**。
+
+```text
+Visible := [xy] Eq (Gcd x y) 1
+Between := [xy] P (Gcd x y)
+Visible 2 3 1 0 ↝ 1
+Visible 14 21 1 0 ↝ 0
+Between 14 21 ↝ 6
+```
+
+`Gcd` 求两个坐标的最大公因数。它告诉你整条线段由多少段最小的整数步组成。减去一步，就得到两端之间的格点数。`Eq` 判断是否相等，`P` 给自然数减一，末尾的 `1 0` 把真假读成 1 或 0。[欧几里得算法的 SK 实现](../../research/euclid.py)
+
+**能自己指定一个图案，再把它搬到方格纸上的某处吗？** 先试相邻四点。它们的横坐标一奇一偶，纵坐标也一奇一偶，所以一定有个点的两个坐标都是偶数。四点全可见无论怎样搬都办不到。四点全被挡住却办得到。取左下角 $(14,20)$，四点的最大公因数依次是 2、5、7、3。事实上，四个位置的 16 种明暗图案只有全亮这一种不能出现。[亲手切换四个位置](https://tertiozhang.github.io/algebra-in-sk/#numbers/visible-patches)
+
+用清单记录要求可见的点相对左下角的位置。`Pair i j` 放一对坐标，`Cons` 把一项放到清单前面，`Nil` 是空清单。先把除以 $p$ 的每一对余数都留空。`Block` 取一个位置，把它占用的那一对余数划掉。`FoldList` 对整张清单做这件事。`Gap` 问，有没有一对余数还是空的？`Any p q` 把 0 到 $p-1$ 交给判断式 $q$，只要有一个为真就返回真。
+
+```text
+Try := [qha] q a K (h (N a))
+Any := [nq] n (Try q) (K 0) 0
+Free := [ab] K
+Block := [pvh] v ([ijab] Eq (Rem i p) a (Eq (Rem j p) b 0 (h a b)) (h a b))
+Gap := [pm] Any p ([a] Any p (m a))
+Fits := [pl] Gap p (FoldList (Block p) Free l)
+Three := Cons (Pair 0 1) (Cons (Pair 1 0) (Cons (Pair 1 1) Nil))
+Four := Cons (Pair 0 0) Three
+Fits 2 Four 1 0 ↝ 0
+Fits 2 Three 1 0 ↝ 1
+```
+
+为什么要留一对？平移会轮换余数的位置。如果可见点把每一对余数都占满，无论怎样平移，总有一个点移到两个坐标都被 $p$ 整除的位置。反过来，若每个素数都留出一对，就能用中国剩余定理找到同时满足要求的位置，还能让其余指定的有限多个点全被挡住。这解释了一个乍看矛盾的现象：在越来越大的正方形中，可见点的比例趋近 60.8%，但在别处，任意大的正方形都可以一个可见点也没有。[构造位置和计算比例](../../research/visible_patches.md)
+
+数清楚有 $n$ 个指定的亮点后，只需检查 $m^2\le n$ 的模数，因为再大的余数表一定有空位。从 2 顺次检查即可。若一个合数的表被占满，它的每个素因子的表也必被占满。`B m m` 给出 $m^2$，`n P (B m m)` 给出它减去 $n$ 后剩下的自然数。只要有剩余，就可以宣布成功。空清单的结果表示，任意有限个指定位置都能同时被挡住。
+
+```text
+Length := FoldList ([xh] N h) 0
+Step := [lnhm] (n P (B m m)) (K K) (Fits m l (h (N m)) 0)
+Bounded := [ln] n (Step l n) (K K) 2
+Allowed := [l] Bounded l (Length l)
+Allowed Four 1 0 ↝ 0
+Allowed Three 1 0 ↝ 1
+Allowed Nil 1 0 ↝ 1
+```
+
+[一般判据与 377 种三乘三图案](../../research/visible_patches.md#what-can-and-cannot-occur)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。

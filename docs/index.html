@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=window1">
-  <script defer src="actions.js?v=plift1"></script>
-  <script defer src="symbols.js?v=plift1"></script>
-  <script defer src="numbers.js?v=plift1"></script>
-  <script defer src="atlas.js?v=plift1"></script>
+  <link rel="stylesheet" href="lesson.css?v=patch1">
+  <script defer src="actions.js?v=patch1"></script>
+  <script defer src="symbols.js?v=patch1"></script>
+  <script defer src="numbers.js?v=patch1"></script>
+  <script defer src="atlas.js?v=patch1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1404,6 +1404,13 @@ End reading = Ends d (L−d) R</div>
             <p>A label appears once for each incident edge beyond its last. Reordering the word preserves those degrees. Among all different reorderings, the share of trees containing a given edge is the number of occurrences of either endpoint divided by the word length.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prufer_trees.md">The reversible code and the edge-count proof ↗</a>
           </details>
+        </section>
+        <section class="logicLab" id="visible-patches" aria-label="Visible lattice points">
+          <h2>Which patterns can you see from the origin?</h2>
+          <p>Toggle the four offsets to choose an exact pattern of visible and hidden points. A point is visible if the straight segment from the origin meets no other lattice point before it.</p>
+          <div id="visiblePatchGrid" role="group" aria-label="Visibility required at each offset"></div>
+          <p id="visiblePatchVerdict" aria-live="polite"></p><ul id="visiblePatchReadings"></ul>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/visible_patches.md">Why one pattern is impossible and arbitrarily large hidden squares exist ↗</a>
         </section>
         <section class="logicLab" id="permutation-lifts" aria-label="Polynomial permutations">
           <h2>Which polynomials still permute the next digit?</h2>

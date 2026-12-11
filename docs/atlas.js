@@ -127,6 +127,7 @@ function select() {
     if (view === "prefix-paths") $("prefix-paths").scrollIntoView({block:"start"});
     if (view === "fair-draws") $("fair-draws").scrollIntoView({block:"start"});
     if (view === "divisor-lamps") $("divisor-lamps").scrollIntoView({block:"start"});
+    if (view === "visible-patches") $("visible-patches").scrollIntoView({block:"start"});
     if (view === "permutation-lifts") $("permutation-lifts").scrollIntoView({block:"start"});
     if (view === "fixed-divisors") $("fixed-divisors").scrollIntoView({block:"start"});
     if (view === "exact-covers") $("exact-covers").scrollIntoView({block:"start"});
