@@ -6473,4 +6473,65 @@ For the six-cup circle above, the readings of width 2 alone give four possibilit
 
 [Edit the readings or try one more observation](https://tertiozhang.github.io/algebra-in-sk/#numbers/window-fibers) · [The proof and the count for each possible next reading](../../research/window_fibers.md)
 
+## Which power first tells two lists apart?
+
+Write 0 on a left slip of paper and leave a right slip empty. Choose a positive number, say 1. Keep both slips, copy each number to the **other** slip, and add 1 to the copy. For the next round, do the same with a shift of 2, using the entries present at the start of that round. What changes if you take another round with 3?
+
+| Shifts used | Left, sorted | Right, sorted |
+| --- | --- | --- |
+| None | 0 | empty |
+| 1 | 0 | 1 |
+| 1, 2 | 0, 3 | 1, 2 |
+| 1, 2, 3 | 0, 3, 4, 5 | 1, 2, 3, 6 |
+
+In SK a list here takes a handler `f` and an ending `z`. `Point x` hands one entry to that handler. `Cat` puts two lists together. `Shift h` changes the handler so that it sees each entry increased by `h`. `Mix h` takes a pair of lists and returns a new pair. `K` reads the left list and `Right` reads the right one.
+
+```text
+Empty := 0
+Point := [xfz] f x z
+Cat := [abfz] a f (b f z)
+Shift := [hlfz] l ([xt] f (A h x) t) z
+Seed := Pair (Point 0) Empty
+Mix := [hp] p ([ab] Pair (Cat a (Shift h b)) (Cat b (Shift h a)))
+Right := S K
+First := [l] l K 0
+First (Mix 2 (Mix 1 Seed) Right) ↝ 1
+First (Mix 1 (Mix 2 Seed) Right) ↝ 2
+```
+
+Doing the first two rounds in opposite orders gives the same numbers on each side. The SK operation `First` can still tell in which order the right list delivers them. When counting entries or adding their powers, the order drops out and repeated entries still count.
+
+Cancel one 3 from both final slips. The remaining lists are **0, 4, 5** and **1, 2, 6**. Each has three entries, their sums are both 9, and their squares add up to 41 on each side. Cubing gives the first difference. Here `M` multiplies, and `Power 0` returns 1 even on input zero, so it counts entries.
+
+```text
+Weigh := [pl] l ([xt] A (p x) t) 0
+Power := [ex] e (M x) 1
+Example := Mix 3 (Mix 2 (Mix 1 Seed))
+Weigh (Power 2) (Example K) ↝ 50
+Weigh (Power 2) (Example Right) ↝ 50
+LeftList := Cat (Point 0) (Cat (Point 4) (Point 5))
+RightList := Cat (Point 1) (Cat (Point 2) (Point 6))
+Weigh (Power 0) LeftList ↝ 3
+Weigh (Power 1) LeftList ↝ 9
+Weigh (Power 1) RightList ↝ 9
+Weigh (Power 2) LeftList ↝ 41
+Weigh (Power 2) RightList ↝ 41
+Weigh (Power 3) LeftList ↝ 189
+Weigh (Power 3) RightList ↝ 225
+```
+
+You can predict the first difference using just two numbers. Begin with degree 0 and gap 1. For each new shift `h`, increase the degree by one and multiply the gap by both the new degree and `h`. The shifts 1, 2, 3 give the pairs (1,1), (2,4), (3,36). Each shift replaces a reading at `x` by its difference from the reading at `x+h`. Taking the difference of a power lowers its degree by one. After three such differences, every power below the cube has vanished.
+
+```text
+GapStep := [hp] p ([rg] Pair (N r) (M (M (N r) h) g))
+Gap := Fold GapStep (Pair 0 1)
+Shifts := Cons 1 (Cons 2 (Cons 3 Nil))
+Gap Shifts K ↝ 3
+Gap Shifts Right ↝ 36
+```
+
+There is no shorter pair of unequal lists with equal counts, sums and square sums. For two entries, their sum and square sum also fix their product, which pins down the pair. The three-entry example even lets us read back its shifts. Reflect the left entries about the middle of 0 and 6: subtracting each one from 6 gives precisely the right entries. The two smaller right entries 1 and 2 and their sum 3 are the three shifts. For disjoint triples with these equal readings and joint minimum zero, this mirror test is enough. The search also found (0,6,11) and (2,3,12). Both sum to 17 and have square sum 157. Subtracting each left entry from the maximum 12 gives (1,6,12), which differs from the right triple. This pair satisfies the same equations and requires another construction.
+
+[Change the shifts, cancel matching entries or try the triples found by search](https://tertiozhang.github.io/algebra-in-sk/#numbers/power-twins) · [General proof and recognition rule](../../research/power_twins.md)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

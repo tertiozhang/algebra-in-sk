@@ -879,6 +879,59 @@ const Symbolic = (() => {
     return {trees,name,inspect,diagonals,flip};
   }
 
+  function powerTwinTools(data) {
+    const ops = Object.fromEntries(Object.entries(data.powerTwins).map(([k, v]) => [k, parse(v)]));
+    const {numeral} = numbers(data), {observe, read, value} = partitionTools(data);
+    const cons = parse(data.partitions.cons), nil = parse(data.partitions.nil);
+    const list = xs => xs.reduceRight((rest,x) => apply(cons,numeral(x),rest),nil);
+    const stream = xs => xs.reduceRight((rest,x) => apply(ops.pair,numeral(x),rest),ops.end);
+    const mark = apply(ops.mark, "item", "f", "x");
+    function unpack(bag) {
+      let out = observe(apply(bag, mark, "end"));
+      const xs = [];
+      while (out !== "end") {
+        const [[tag,x],rest] = out;
+        if (tag !== "item") throw Error("Invalid multiset observation");
+        xs.push(read(x));
+        out = rest;
+      }
+      return xs.sort((a,b)=>a-b);
+    }
+    function make(shifts) {
+      const input = list(shifts), pair = apply(ops.make, input), gap = apply(ops.gap, input);
+      return {rows: [ops.left,ops.right].map(side=>unpack(apply(pair,side))),
+        order: value(apply(gap,ops.left)), difference: value(apply(gap,ops.right))};
+    }
+    function coefficients(rows) {
+      const degree = Math.max(0,...rows.flat()), result = Array(degree+1).fill(0);
+      for (const x of rows[0]) result[x]++;
+      for (const x of rows[1]) result[x]--;
+      while (result.length && result[result.length-1] === 0) result.pop();
+      return result;
+    }
+    function recover(coeffs) {
+      let row = coeffs.slice();
+      if (row[0] !== 1) return null;
+      const shifts = [];
+      while (row.length > 1) {
+        const left = stream(row.map(v=>Math.max(v,0))), right = stream(row.map(v=>Math.max(-v,0)));
+        const h = value(apply(ops.lead,numeral(row.length-1),left,right));
+        if (!h) return null;
+        const quot = apply(ops.quot,numeral(h));
+        const q = row.map((_,i) => value(apply(quot,numeral(i),left)) - value(apply(quot,numeral(i),right)));
+        if (q.slice(-h).some(v=>v!==0)) return null;
+        shifts.push(h);
+        row = q.slice(0,-h);
+      }
+      return shifts;
+    }
+    function moments(rows,k) {
+      const probe = apply(ops.weigh,apply(ops.power,numeral(k)));
+      return rows.map(xs=>value(apply(probe,apply(ops.bag,list(xs)))));
+    }
+    return {make, coefficients, recover, moments};
+  }
+
   function windowFiberTools(data) {
     const {layouts, terms} = data.windowFibers;
     const ops = Object.fromEntries(Object.entries(terms).map(([key, term]) => [key, parse(term)]));
@@ -2838,5 +2891,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, harmonicTools, integerMeanTools, primitiveRootTools, rootLiftTools, heapProbeTools, rulerTools, semigroupTools, coreHookTools, tripleProductTools, prefixPathTools, fairDrawTools, divisorLampTools, windowFiberTools, dominoStripTools, balanceWeightTools, circleOrderTools, pruferTreeTools, hilbertFactorTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, harmonicTools, integerMeanTools, primitiveRootTools, rootLiftTools, heapProbeTools, rulerTools, semigroupTools, coreHookTools, tripleProductTools, prefixPathTools, fairDrawTools, divisorLampTools, powerTwinTools, windowFiberTools, dominoStripTools, balanceWeightTools, circleOrderTools, pruferTreeTools, hilbertFactorTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

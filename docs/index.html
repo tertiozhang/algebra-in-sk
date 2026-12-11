@@ -8,10 +8,10 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
   <link rel="stylesheet" href="lesson.css?v=window1">
-  <script defer src="actions.js?v=window1"></script>
-  <script defer src="symbols.js?v=window1"></script>
-  <script defer src="numbers.js?v=window1"></script>
-  <script defer src="atlas.js?v=window1"></script>
+  <script defer src="actions.js?v=powers1"></script>
+  <script defer src="symbols.js?v=powers1"></script>
+  <script defer src="numbers.js?v=powers1"></script>
+  <script defer src="atlas.js?v=powers1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1403,6 +1403,28 @@ End reading = Ends d (L−d) R</div>
           <details><summary>Why can the word predict an edge count?</summary>
             <p>A label appears once for each incident edge beyond its last. Reordering the word preserves those degrees. Among all different reorderings, the share of trees containing a given edge is the number of occurrences of either endpoint divided by the word length.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prufer_trees.md">The reversible code and the edge-count proof ↗</a>
+          </details>
+        </section>
+        <section class="logicLab" id="power-twins" aria-label="Equal sums of powers">
+          <h2>Which power first tells two lists apart?</h2>
+          <p>Start with zero on the left and an empty right side. For each shift, keep the old entries and add a shifted copy of each list to the opposite side. Each occurrence counts.</p>
+          <div class="logicInputs">
+            <label>Example <select id="pwExample">
+              <option value="1,2,3">Shifts 1, 2, 3</option><option value="1,2,4">Shifts 1, 2, 4</option>
+              <option value="1,1,2">Shifts 1, 1, 2</option><option value="1,6">Shifts 1, 6</option>
+              <option value="2,3">Shifts 2, 3</option><option value="other">Equal-square triples found by search</option>
+            </select></label>
+            <label><input type="checkbox" id="pwCancel" checked> Cancel matching entries</label>
+            <label>Read <select id="pwDegree"><option value="0">Number of entries</option><option value="1">Sum</option>
+              <option value="2" selected>Sum of squares</option><option value="3">Sum of cubes</option></select></label>
+          </div>
+          <p id="pwLeft" class="skline"></p>
+          <p id="pwRight" class="skline"></p>
+          <p id="pwResult" aria-live="polite"></p>
+          <p id="pwGap"></p>
+          <details><summary>Can the shifts be recovered after cancellation?</summary>
+            <p id="pwRecovered"></p>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/power_twins.md">The recognition rule and the smallest triples ↗</a>
           </details>
         </section>
         <section class="logicLab" id="window-fibers" aria-label="Cyclic window sums">

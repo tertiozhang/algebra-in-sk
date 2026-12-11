@@ -1134,6 +1134,30 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
 }
 
 {
+  const twins = Symbolic.powerTwinTools(SK_NUMBERS);
+  for (const hs of [[],[1,2,3],[1,2,4],[1,1,2],[1,6],[2,3]]) {
+    const result = twins.make(hs), expected = [[],[]];
+    for (let mask=0; mask<2**hs.length; mask++) {
+      const taken = hs.filter((_,i) => mask & (1<<i));
+      expected[taken.length%2].push(taken.reduce((sum,x)=>sum+x,0));
+    }
+    expected.forEach(xs=>xs.sort((a,b)=>a-b));
+    assert.equal(JSON.stringify(result.rows), JSON.stringify(expected));
+    assert.equal(result.order, hs.length);
+    assert.equal(result.difference, hs.reduce((g,h,i)=>g*h*(i+1),1));
+    const poly = twins.coefficients(expected);
+    assert.equal(String(twins.recover(poly)), String(hs));
+    const reduced = [1,-1].map(s=>poly.flatMap((v,i)=>Array(Math.max(s*v,0)).fill(i)));
+    for (const rows of [expected,reduced]) for (let k=0; k<=3; k++) {
+      assert.equal(String(twins.moments(rows,k)), String(rows.map(xs=>xs.reduce((a,x)=>a+x**k,0))));
+    }
+  }
+  const other = [[0,6,11],[2,3,12]];
+  assert.equal(twins.recover(twins.coefficients(other)), null);
+  for (let k=0;k<=3;k++) assert.equal(String(twins.moments(other,k)),String(other.map(xs=>xs.reduce((a,x)=>a+x**k,0))));
+  console.log("Matched power sums, predicted gaps and inverse shift recognition");
+}
+{
   const windows = Symbolic.windowFiberTools(SK_NUMBERS);
   const pairs = Array(6).fill(3), triples = [4,5,4,5,4,5];
   const cases = [[0, [[1,1,1]], null], [0, [[1,2,1]], [0,1,1]],

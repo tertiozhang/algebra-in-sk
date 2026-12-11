@@ -127,6 +127,7 @@ function select() {
     if (view === "prefix-paths") $("prefix-paths").scrollIntoView({block:"start"});
     if (view === "fair-draws") $("fair-draws").scrollIntoView({block:"start"});
     if (view === "divisor-lamps") $("divisor-lamps").scrollIntoView({block:"start"});
+    if (view === "power-twins") $("power-twins").scrollIntoView({block:"start"});
     if (view === "window-fibers") $("window-fibers").scrollIntoView({block:"start"});
     if (view === "domino-strips") $("domino-strips").scrollIntoView({block:"start"});
     if (view === "balance-weights") $("balance-weights").scrollIntoView({block:"start"});

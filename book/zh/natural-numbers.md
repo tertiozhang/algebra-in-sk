@@ -6473,4 +6473,65 @@ Ways 1 0 ↝ 1
 
 [修改读数，试试再看一眼能排除几个答案](https://tertiozhang.github.io/algebra-in-sk/#numbers/window-fibers) · [一般证明与每种追加读数的答案数](../../research/window_fibers.md)
 
+## 哪个幂次最先分得清两张清单？
+
+左边的纸上写一个 0，右边留空。选一个正数，比如 1。原来的数都保留，把每个数抄到**另一张**纸上，抄过去时加 1。第二轮改为加 2，只抄这一轮开始时已有的数。第三轮再改为加 3，看看两边变成什么。
+
+| 用过的平移量 | 左边，从小到大 | 右边，从小到大 |
+| --- | --- | --- |
+| 无 | 0 | 空 |
+| 1 | 0 | 1 |
+| 1、2 | 0、3 | 1、2 |
+| 1、2、3 | 0、3、4、5 | 1、2、3、6 |
+
+这里一张清单在 SK 里接收处理办法 `f` 和结束值 `z`。`Point x` 交出一个数，`Cat` 接起两张清单。`Shift h` 改动处理办法，让它每次读到的数都增加 `h`。`Mix h` 接收一对清单，交出新的一对。`K` 读左边，`Right` 读右边。
+
+```text
+Empty := 0
+Point := [xfz] f x z
+Cat := [abfz] a f (b f z)
+Shift := [hlfz] l ([xt] f (A h x) t) z
+Seed := Pair (Point 0) Empty
+Mix := [hp] p ([ab] Pair (Cat a (Shift h b)) (Cat b (Shift h a)))
+Right := S K
+First := [l] l K 0
+First (Mix 2 (Mix 1 Seed) Right) ↝ 1
+First (Mix 1 (Mix 2 Seed) Right) ↝ 2
+```
+
+前两轮交换先后顺序，两边仍各自含有相同的数。但是问 `First` “你最先交出哪个数”，右边的两个 SK 表达式会给出不同答案。数项数或把各项的幂相加时，顺序才不影响结果，重复的数仍然要逐次计入。
+
+从最后的两张纸上各划掉一个 3，剩下 **0、4、5** 和 **1、2、6**。两边都是三项，总和都是 9，平方和也都是 41。取立方才第一次把它们分开。下面 `M` 做乘法，`Power 0` 对零也返回 1，所以零次幂和刚好数出项数。
+
+```text
+Weigh := [pl] l ([xt] A (p x) t) 0
+Power := [ex] e (M x) 1
+Example := Mix 3 (Mix 2 (Mix 1 Seed))
+Weigh (Power 2) (Example K) ↝ 50
+Weigh (Power 2) (Example Right) ↝ 50
+LeftList := Cat (Point 0) (Cat (Point 4) (Point 5))
+RightList := Cat (Point 1) (Cat (Point 2) (Point 6))
+Weigh (Power 0) LeftList ↝ 3
+Weigh (Power 1) LeftList ↝ 9
+Weigh (Power 1) RightList ↝ 9
+Weigh (Power 2) LeftList ↝ 41
+Weigh (Power 2) RightList ↝ 41
+Weigh (Power 3) LeftList ↝ 189
+Weigh (Power 3) RightList ↝ 225
+```
+
+只记两个数就能预告第一次差异。开始时记“第 0 次幂，相差 1”。每来一个平移量 `h`，就把幂次加一，并让差距乘上新的幂次、再乘 `h`。平移 1、2、3 依次得到 (1,1)、(2,4)、(3,36)。为什么这样算？每一轮都把一个读数换成它在 `x` 和 `x+h` 两处的差。对一个幂做一次这样的减法，次数就降一。做三次以后，低于立方的幂已经全部消掉。
+
+```text
+GapStep := [hp] p ([rg] Pair (N r) (M (M (N r) h) g))
+Gap := Fold GapStep (Pair 0 1)
+Shifts := Cons 1 (Cons 2 (Cons 3 Nil))
+Gap Shifts K ↝ 3
+Gap Shifts Right ↝ 36
+```
+
+如果要求两边项数、和、平方和都一样，却又确实是不同的数，那么每边三项已经最短。每边只有两个数时，知道和与平方和就能求出乘积，两个数也就确定了。在这个三项例子里，还能从划掉 3 后的结果倒推。用 6 分别减去左边三个数，恰好就是右边三个数；右边较小的两个数 1 和 2，加上它们的和 3，就是三次平移量。在两张没有共有项、最小值已经移到 0 的三项清单上，这样照镜子就能判断生成方式。程序还找到了 (0,6,11) 和 (2,3,12)。两边的和都是 17，平方和都是 157。用最大值 12 减去左边每一项，得到 (1,6,12)，与右边对不上。这一对满足同样的等式，还需要另一种生成办法。
+
+[改动平移量、划掉共有项，或试试搜索发现的另一对清单](https://tertiozhang.github.io/algebra-in-sk/#numbers/power-twins) · [一般证明与反推规则](../../research/power_twins.md)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。

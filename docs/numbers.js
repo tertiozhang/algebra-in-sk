@@ -1604,6 +1604,46 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const twins = Symbolic.powerTwinTools(SK_NUMBERS);
+  const pwExample = el("pwExample"), pwDegree = el("pwDegree"), pwCancel = el("pwCancel");
+  let pwRaw, pwPolynomial, pwGap, pwRows;
+  function probeTwins() {
+    const [left,right] = twins.moments(pwRows, Number(pwDegree.value));
+    const label = pwDegree.options[pwDegree.selectedIndex].text;
+    el("pwResult").textContent = label + ": " + left + " on the left and " + right + " on the right. " +
+      (left === right ? "This reading agrees." : "The readings differ by " + Math.abs(left-right) + ".");
+  }
+  function showTwinRows() {
+    pwRows = pwCancel.checked ? [1,-1].map(sign => pwPolynomial.flatMap((v,i) =>
+      Array(Math.max(sign*v,0)).fill(i))) : pwRaw;
+    el("pwLeft").textContent = "Left   [" + pwRows[0].join(", ") + "]";
+    el("pwRight").textContent = "Right  [" + pwRows[1].join(", ") + "]";
+    probeTwins();
+  }
+  function chooseTwins() {
+    if (pwExample.value === "other") {
+      pwRaw = [[0,6,11],[2,3,12]];
+      pwGap = "These triples agree on count, sum and squares. Their first different reading is the sum of cubes.";
+    } else {
+      const shifts = pwExample.value.split(",").map(Number);
+      const made = twins.make(shifts);
+      pwRaw = made.rows;
+      pwGap = "Computed from the shifts alone: the first separating power is " + made.order +
+        ", with a difference of " + made.difference + ".";
+    }
+    pwPolynomial = twins.coefficients(pwRaw);
+    const found = twins.recover(pwPolynomial);
+    el("pwRecovered").textContent = found === null ?
+      "No multiset of positive shifts from the stated seed produces this difference. The equal-square identity still holds." :
+      "Reading just the excess copies on each side recovers the shifts " + found.join(", ") + ", up to order.";
+    el("pwGap").textContent = pwGap;
+    showTwinRows();
+  }
+  pwExample.onchange = chooseTwins;
+  pwCancel.onchange = showTwinRows;
+  pwDegree.onchange = probeTwins;
+  chooseTwins();
+
   const windows = Symbolic.windowFiberTools(SK_NUMBERS);
   const wfLayout = el("wfLayout"), wfStart = el("wfStart"), wfLength = el("wfLength"), wfValue = el("wfValue");
   windows.layouts.forEach(({n, widths}, i) => {
