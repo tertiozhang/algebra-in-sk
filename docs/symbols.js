@@ -879,6 +879,41 @@ const Symbolic = (() => {
     return {trees,name,inspect,diagonals,flip};
   }
 
+  function wilsonTools(data) {
+    const {numeral} = numbers(data), {value,values} = partitionTools(data);
+    const mate = parse(data.wilson.mate), moves = parse(data.wilson.moves);
+    const roots = parse(data.wilson.roots), join = parse(data.wilson.join);
+    const us = [1,2,4,7,8,11,13,14], saved = new Map();
+    const named = (n,a) => apply(mate,numeral(n),numeral(a));
+    function partner(a,x) {
+      return us.find(y=>x*y%15===a);
+    }
+    function square(b,x) {
+      const top = partner(2,x), bottom = partner(b,x);
+      return [x,top,bottom,partner(2,bottom)];
+    }
+    const left = [square(8,1),square(8,7)], right = [square(7,1),square(7,4)];
+    const pi = new Map(left.flat().map((x,i)=>[x,right.flat()[i]]));
+    function step(a,x) {
+      const key = a*15+x;
+      if (!saved.has(key)) {
+        const y = value([named(15,a),numeral(x)]);
+        if (y!==partner(a,x)) throw Error("Incorrect SK partner");
+        saved.set(key,y);
+      }
+      return saved.get(key);
+    }
+    function walk(b,x) {
+      const path = [x];
+      for (const a of [1,2,1]) path.push(step(a,path.at(-1)));
+      return {path,end:step(b,x)};
+    }
+    const witnesses = b => values(apply(moves,numeral(15),numeral(2),numeral(b)));
+    const fixed = (n,a) => values(apply(roots,numeral(n),numeral(a)));
+    const combine = (n,a,b,x) => value(apply(join,named(n,1),named(n,a),named(n,b),numeral(x)));
+    return {us,left,right,pi,step,walk,witnesses,fixed,combine};
+  }
+
   function carmichaelTools(data) {
     const {numeral} = numbers(data), {values} = partitionTools(data);
     const back = parse(data.carmichael.back), mask = parse(data.carmichael.mask);
@@ -2132,5 +2167,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

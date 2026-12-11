@@ -846,6 +846,40 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
   assert.equal(String(run.inspect(2,2).cuts),"188461,172081,1117333");
   console.log(count,"SK order rows across 10 Carmichael experiments");
 }
+{
+  const run = Symbolic.wilsonTools(SK_NUMBERS);
+  const {us,pi,step,walk} = run;
+  assert.equal(String([...pi.values()].sort((x,y)=>x-y)),String(us));
+  for (const x of us) {
+    for (const a of [1,2,7,8]) {
+      const y = step(a,x);
+      assert.equal(x*y%15,a);
+      assert.equal(step(a,y),x);
+    }
+    assert.equal(pi.get(step(2,x)),step(2,pi.get(x)));
+    assert.equal(pi.get(step(8,x)),step(7,pi.get(x)));
+    const l = walk(8,x), r = walk(7,pi.get(x));
+    assert.equal(l.path.length,4);
+    assert.equal(r.path.length,4);
+    for (const {path} of [l,r]) {
+      assert.deepEqual([1,2,3].map(i=>path[i-1]*path[i]%15),[1,2,1]);
+    }
+    assert.equal(l.path.at(-1),l.end);
+    assert.notEqual(r.path.at(-1),r.end);
+  }
+  for (const [b,blocks] of [[8,run.left],[7,run.right]]) {
+    assert.equal(String(blocks.flat().sort((x,y)=>x-y)),String(us));
+    for (const [a,c,d,e] of blocks) {
+      assert.deepEqual([a*c%15,d*e%15,a*d%15,c*e%15],[2,2,b,b]);
+    }
+  }
+  assert.deepEqual(Array.from(run.witnesses(8)),[2,7,8,13]);
+  assert.deepEqual(Array.from(run.witnesses(7)),[]);
+  assert.deepEqual(Array.from(run.fixed(7,2)),[3,4]);
+  assert.deepEqual(Array.from(run.fixed(7,3)),[]);
+  assert.equal(run.combine(5,2,3,2),3);
+  console.log("32 SK partners, 16 inversion walks and both changes of labels");
+}
 const meetClocks = Symbolic.clockTools(SK_NUMBERS);
 const smallClocks = [null];
 for (let m = 1; m <= 4; m++) for (let a = 0; a < m; a++) smallClocks.push([a, m]);

@@ -152,6 +152,8 @@
 
 [卡迈克尔数与指数检验](research/carmichael.py) 从周期约束搜索八个素因子的例子，比较 60 条细分链和两套三问方案。核对 1023 个匹配问题和 30 次 SK 读出。[中文证明](研究日志.md#L8096) · [英文证明](research/carmichael.md) · [交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers/carmichael)
 
+[配对、乘法和同构扩展](research/wilson.py) 核对模 2 至 300 的单位群，从两套配对搜索最短区分等式。用两种 SK 表示核对 700 次观察。[中文证明](研究日志.md#L8137) · [英文证明](research/wilson.md) · [交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers/wilson)
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。

@@ -5184,4 +5184,98 @@ How can we ask before splitting the number? Its greatest common divisor with `2^
 
 The host program computes powers, greatest common divisors and first return times. Given those times, SK runs the divisibility tests, combines them and reads the lists. For this number, no single divisibility chain separates all eight primes at any one fixed coprime base. [Proof and search](../../research/carmichael.md) · [Switch plans](https://tertiozhang.github.io/algebra-in-sk/#numbers/carmichael) · [Replay](../../research/carmichael.py)
 
+## Can one new rule tell two matching systems apart?
+
+Write down 1 through 6. Two numbers are partners if their product leaves remainder 1 when divided by 7. For instance, 2 × 4 = 8, so 2 is paired with 4. A number may be its own partner.
+
+### Find a partner
+
+Reuse [the remainder operation Rem](#eight-beans-in-groups-of-three) and [the three-way choice C](#a-comparison-can-choose-a-computation). `Eq x y` abbreviates `C x y 0 K 0`. It takes the first choice on equality and the second otherwise. `B` multiplies and `N` adds one. Write `Mate n a x` to find a partner y for x such that xy leaves remainder a on division by n.
+
+```text
+Hit   := [naxy] Eq (Rem (B x y) n) a
+Try   := [hry] h y y (r (N y))
+First := [nh] n (Try h) (K 0) 1
+Mate  := [nax] First n (Hit n a x)
+```
+
+`Hit` tests the product. `Try` returns the current y on success and otherwise asks the remaining computation r to try the next number. `First` tries n times starting at 1. The final `K 0` reports that no partner was found. Our targets run from 1 to n−1, so the last candidate n can never win.
+
+```text
+Hit 7 1 2 4 1 0 ↝ 1
+Mate 7 1 2 ↝ 4
+Mate 7 1 4 ↝ 2
+Mate 7 1 6 ↝ 6
+Mate 6 1 2 ↝ 0
+```
+
+The last line explains why we restrict the inputs. No multiple of 2 leaves remainder 1 on division by 6. From now on, use only residues with no common factor greater than 1 with n. Call them **units**. Choose a unit as the target too. Each unit now has exactly one partner. Asking twice brings us back. At target 1 the partner is called the **multiplicative inverse**.
+
+Modulo 7, the pairs are 2 with 4 and 3 with 5. The numbers 1 and 6 are their own partners. Multiply all six numbers. Each pair contributes a 1, leaving just 1 × 6. The remainder is 6, one short of 7.
+
+### Who is their own partner?
+
+Let `Keep` save every success. `Nil` is the empty list and `Cons` places an entry at the front. `Moves n a b` finds all u for which a × u × u leaves remainder b on division by n. Set a = 1 to find square roots.
+
+```text
+Keep  := [hry] h y (Cons y (r (N y))) (r (N y))
+All   := [nh] n (Keep h) (K Nil) 1
+Move  := [nabu] Hit n b a (B u u)
+Moves := [nab] All n (Move n a b)
+Roots := [nb] Moves n 1 b
+```
+
+```text
+Roots 7 1 ↝ [1,6]
+Roots 7 2 ↝ [3,4]
+Roots 7 3 ↝ Nil
+Roots 15 1 ↝ [1,4,11,14]
+```
+
+Change the target to 2 modulo 7. Now 3 and 4 are their own partners, since 9 and 16 both leave remainder 2. At target 3 there are no fixed points. The six numbers form three pairs, so their product has the same remainder as 3 × 3 × 3, again 6. One pairing game explains both [Wilson’s theorem and Euler’s criterion](../../research/wilson.md). Modulo 15 the target 1 has four square roots. It matters that 7 was prime.
+
+### Multiply two pairing operations
+
+Fix n. Write Jₐ for `Mate n a` and R for J₁. Giving Jₐ the input 1 recovers a. Now pass two such operations to a third operation.
+
+```text
+Join := [jfgx] f (j (g x))
+
+Join (Mate 5 1) (Mate 5 2) (Mate 5 3) 2 ↝ 3
+Mate 5 1 2 ↝ 3
+```
+
+First find the partner of 2 at target 3, which is 4. The inverse of 4 is still 4. Its partner at target 2 is 3. Multiply the targets themselves and 2 × 3 leaves remainder 1 modulo 5. Using target 1 directly also gives 3.
+
+This works for every unit. Jᵦ sends x to b times the inverse of x. R gives x times the inverse of b. Finally Jₐ gives ab times the inverse of x. So **`Join R Jₐ Jᵦ` and Jₐᵦ agree on every input**. We can use the pairing operations themselves as numbers and multiply them.
+
+### Add the same new operation
+
+Switch to modulus 15. On both sides move horizontally with target 2. Move vertically with target 8 on the left and target 7 on the right. Rename the numbers by matching entries in the same column.
+
+| System | | | | | | | | |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Left | 1 | 2 | 4 | 7 | 8 | 11 | 13 | 14 |
+| Right | 1 | 2 | 11 | 4 | 7 | 8 | 14 | 13 |
+
+From 1 on the left we move horizontally to 2 and vertically to 8. On the right we move from 1 to 2 and 7 respectively. All other points match too. Such a one-to-one correspondence preserving both moves is an **isomorphism**.
+
+Now add the very same inversion R on both sides. Starting at 2, invert, move horizontally and invert. The first three lines trace this walk. The next two give the vertical moves.
+
+```text
+Mate 15 1 2 ↝ 8
+Mate 15 2 8 ↝ 4
+Mate 15 1 4 ↝ 4
+Mate 15 8 2 ↝ 4
+Mate 15 7 2 ↝ 11
+Moves 15 2 8 ↝ [2,7,8,13]
+Moves 15 2 7 ↝ Nil
+```
+
+On the left these three steps always agree with one vertical move. A horizontal pair has product 2 modulo 15. Invert both ends and the product becomes the inverse of 2, which is 8. On the right the vertical target is 7, so the two routes disagree at every point. No choice of names can change this law. The program also checked shorter walks. Counting moves on both sides of the equation, four is the minimum.
+
+The last two lines ask a more restricted question within each system. Can we turn the **horizontal** edges into the **vertical** ones by multiplying every label by one unit u? Each product picks up two factors of u. The left side allows four choices, the right side none. This is distinct from preserving both moves across the systems in the table above.
+
+[Try the diagram](https://tertiozhang.github.io/algebra-in-sk/#numbers/wilson) · [Proof and search](../../research/wilson.md) · [Replay the SK terms](../../research/wilson.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

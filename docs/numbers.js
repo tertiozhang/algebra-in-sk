@@ -1550,6 +1550,50 @@
     rdObserver.observe(el("repetends"));
   } else rdShow();
 
+  const wiRun = Symbolic.wilsonTools(SK_NUMBERS), wiStart = el("wiStart"), wiToggle = el("wiToggle");
+  wiStart.replaceChildren(...wiRun.us.map(x=>new Option(x,x)));
+  el("wiCode").textContent = Object.entries(SK_NUMBERS.wilson).map(([k,s]) =>
+    k[0].toUpperCase()+k.slice(1)+" = "+s).join("\n\n");
+  function wiDraw() {
+    const x = +wiStart.value, y = wiRun.pi.get(x);
+    const extra = wiToggle.getAttribute("aria-pressed")==="true";
+    wiToggle.textContent = extra ? "Remove inversion" : "Add inversion";
+    const output = el("wiResult");
+    output.replaceChildren();
+    for (const [side,blocks,start,b] of [["Left",wiRun.left,x,8],["Right",wiRun.right,y,7]]) {
+      el("wi"+side).replaceChildren(...blocks.map(block=>{
+        const box = document.createElement("div");
+        box.className = "wiBox";
+        box.setAttribute("role","img");
+        box.setAttribute("aria-label","Top row "+block.slice(0,2).join(" and ")+", bottom row "+block.slice(2).join(" and "));
+        for (const v of block) {
+          const dot = document.createElement("span");
+          dot.textContent = String(v);
+          if (start===v) dot.className = "wiPick";
+          box.append(dot);
+        }
+        return box;
+      }));
+      const row = document.createElement("p");
+      if (extra) {
+        const {path,end} = wiRun.walk(b,start);
+        row.textContent = side+" · "+path.join(" → ")+"   "+(path.at(-1)===end ? "=" : "≠")+"   B("+start+") = "+end;
+      } else {
+        row.textContent = side+" · Start at "+start+". Across to "+wiRun.step(2,start)+", vertically to "+wiRun.step(b,start)+".";
+      }
+      output.append(row);
+    }
+    el("wiExplain").textContent = extra ?
+      "Add the same rule R on both sides. It pairs numbers whose product leaves 1. Follow R → A → R. On the left this always lands where B does. On the right it never does." :
+      "The highlighted points correspond. Try adding one more rule to both systems.";
+  }
+  wiStart.onchange = wiDraw;
+  wiToggle.onclick = () => {
+    wiToggle.setAttribute("aria-pressed",String(wiToggle.getAttribute("aria-pressed")!=="true"));
+    wiDraw();
+  };
+  wiDraw();
+
   const cmRun = Symbolic.carmichaelTools(SK_NUMBERS);
   const cmNumber = el("cmNumber"), cmPlan = el("cmPlan"), cmPrime = el("cmPrime");
   let cmData;

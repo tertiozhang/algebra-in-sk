@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=carmichael1">
-  <script defer src="actions.js?v=carmichael1"></script>
-  <script defer src="symbols.js?v=carmichael1"></script>
-  <script defer src="numbers.js?v=carmichael1"></script>
-  <script defer src="atlas.js?v=carmichael1"></script>
+  <link rel="stylesheet" href="lesson.css?v=wilson1">
+  <script defer src="actions.js?v=wilson1"></script>
+  <script defer src="symbols.js?v=wilson1"></script>
+  <script defer src="numbers.js?v=wilson1"></script>
+  <script defer src="atlas.js?v=wilson1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1086,6 +1086,27 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <p>The browser computes the divisors and finds the first positive exponent t that returns 1 modulo the chosen prime. SK checks which exponents are multiples of t. We can first reduce large exponents modulo a common multiple of every t.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/carmichael.md">Why every single chain falls short here ↗</a>
             <details><summary>Expanded SK terms</summary><div class="skline" id="cmCode"></div></details>
+          </details>
+        </section>
+        <section class="logicLab" id="wilson" aria-label="Pairings modulo 15">
+          <h2>Can the same new rule tell two systems apart?</h2>
+          <p class="guide">Multiply the numbers at the ends of an edge and keep the remainder after division by 15. Across a row, the answer is always 2. Down a column, it is 8 on the left and 7 on the right.</p>
+          <div id="wiBoard">
+            <div><h3>Left · target 8</h3><div id="wiLeft"></div></div>
+            <div><h3>Right · target 7</h3><div id="wiRight"></div></div>
+          </div>
+          <p class="guide">Match corners in the same position. This renaming preserves both moves, horizontal A and vertical B. Each side has two identical square patterns.</p>
+          <div class="logicInputs">
+            <label>Left starting point <select id="wiStart"></select></label>
+            <button type="button" id="wiToggle" aria-pressed="false">Add inversion</button>
+          </div>
+          <p id="wiExplain"></p>
+          <div id="wiResult" aria-live="polite"></div>
+          <details><summary>What does SK compute?</summary>
+            <p>Mate 15 a x searches for the first y with xy ≡ a (mod 15). The browser arranges the squares and checks each step of the walk by reducing this SK term. R uses target 1. It pairs each number with its multiplicative inverse.</p>
+            <p>Join R f g sends x to f(R(g(x))). For pairing operations it multiplies their targets. Since 2 × 8 leaves 1, inverting both ends of a horizontal edge gives a vertical edge on the left. On the right, 2 × 7 leaves 14.</p>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/wilson.md">Proof, search and the link to Wilson’s theorem ↗</a>
+            <details><summary>Expanded SK terms</summary><div class="skline" id="wiCode"></div></details>
           </details>
         </section>
         <section class="logicLab" id="clocks" aria-label="Intersecting clocks">

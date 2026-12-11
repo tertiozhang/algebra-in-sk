@@ -346,6 +346,19 @@
 #cmGroups,#cmResult{padding:12px 15px;border-radius:10px;background:#f3f3fc;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 #cmCheck{background:#5147cd;color:white;border-radius:8px;font-weight:600;padding:9px 14px;cursor:pointer}
 #cmCheck:hover{background:#3e34a5}
+#wiBoard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#wiBoard>div{background:#f6f7fb;border-radius:12px;padding:12px 6px}
+#wiBoard h3{text-align:center;margin:0 0 12px;font-size:1rem}
+#wiLeft,#wiRight{display:flex;justify-content:space-evenly;gap:12px;flex-wrap:wrap}
+.wiBox{display:grid;grid-template-columns:repeat(2,36px);gap:24px 48px;position:relative;isolation:isolate}
+.wiBox:before{content:"";position:absolute;inset:16px;border:3px solid #6558d6;border-inline-color:#138172;z-index:-1}
+.wiBox span{border:1px solid #c7cee0;background:white;display:grid;place-items:center;font-weight:600;height:36px;border-radius:50%;box-sizing:border-box}
+.wiBox span.wiPick{background:#4436b5;color:white;border-color:#4436b5}
+#wiToggle{background:#5045cb;color:white;border-radius:8px;font-weight:600;padding:9px 14px;cursor:pointer}
+#wiToggle:hover{background:#3d319d}
+#wiResult{padding:12px 15px;border-left:3px solid #6558d6;background:#f7f7fd;font-variant-numeric:tabular-nums}
+#wiResult p{margin:3px 0;color:var(--ink)}
+@media(max-width:700px){#wiLeft,#wiRight{flex-direction:column;align-items:center;gap:18px}.wiBox{column-gap:32px}#wiBoard h3{font-size:.87rem}}
 #carmichael select{max-width:100%}
 @media(max-width:540px){#cmTable th,#cmTable td{padding:6px 3px;font-size:12px}}
 #ctAnswer{border-radius:10px;background:#e0f7ef;color:#0c5545;padding:14px;margin:10px 0;font-weight:600}
