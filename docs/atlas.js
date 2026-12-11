@@ -127,6 +127,7 @@ function select() {
     if (view === "prefix-paths") $("prefix-paths").scrollIntoView({block:"start"});
     if (view === "fair-draws") $("fair-draws").scrollIntoView({block:"start"});
     if (view === "divisor-lamps") $("divisor-lamps").scrollIntoView({block:"start"});
+    if (view === "gcd-assignments") $("gcd-assignments").scrollIntoView({block:"start"});
     if (view === "representatives") $("representatives").scrollIntoView({block:"start"});
     if (view === "word-rings") $("word-rings").scrollIntoView({block:"start"});
     if (view === "degree-lists") $("degree-lists").scrollIntoView({block:"start"});

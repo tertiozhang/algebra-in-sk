@@ -112,6 +112,7 @@ from lattice_area import build as lattice_area_terms
 from degree_lists import build as degree_list_terms
 from word_rings import build as word_ring_terms
 from distinct_representatives import build as representative_terms
+from gcd_assignments import build as gcd_assignment_terms
 from colex_faces import build as colex_face_terms
 from chip_path import build as chip_path_terms
 from power_twins import build as power_twin_terms
@@ -408,6 +409,7 @@ if __name__ == "__main__":
     numbers["degreeLists"] = degree_list_terms()
     numbers["wordRings"] = word_ring_terms()
     numbers["representatives"] = representative_terms()
+    numbers["gcdAssignments"] = gcd_assignment_terms()
     numbers["colexFaces"] = colex_face_terms()
     numbers["chipPath"] = chip_path_terms()
     numbers["powerTwins"] = power_twin_terms()

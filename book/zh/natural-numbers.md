@@ -7461,3 +7461,44 @@ Report Nil Slots ↝ [1,0,0,0]
 第二行开头的 0 表示出现短缺。后面列出的三个人加起来只能坐 A 和 B，根本没有第三个位置。划掉三人中的**任意一人**，剩下两人都能坐下。第三行只有一个人申请，而他的清单是空的，他一个人就构成短缺。最后一行没有人申请，分配成功，三个位置全空。
 
 任取一群人，把他们清单里的位置合起来，重复的位置只数一次。每群人的可选位置数都至少等于人数，就一定能给所有人分配不同的位置。这就是**霍尔婚配定理**。第一次安排失败时，SK 搜索能找出造成短缺的最小人群。在已经处理的人里，单独移走谁能恢复分配，这份名单恰好全部列出。[改变一个人的选项](https://tertiozhang.github.io/algebra-in-sk/#numbers/representatives) · [为什么这个人群唯一](../../research/distinct_representatives.md#why-failure-identifies-the-least-deficient-group)
+
+## 为什么多允许一个四就多出三种分法？
+
+四个人和四个位置都从 1 编到 4。约定一个人和一个位置的编号，除了 1 以外没有共同的约数，就可以配对。比如 2 号可以坐 3 号位，却不能坐 4 号位，因为 2 和 4 都能被 2 整除。两个数最大的共同约数叫**最大公因数**，英文缩写是 gcd。
+
+用 K 表示允许，用 0 表示禁止。`Four` 把四项合成一张清单。`Grid` 里每张小清单表示一个位置，从上到下依次写四个人能否坐这里。最后一项 z 决定 4 号能不能坐 4 号位。`OnlyOne` 和 `AllowFour` 把这两张表换成更短的写法，每个可能的最大公因数只用写一个选择。
+
+```text
+TwoEntries := [ab] Cons a (Cons b Nil)
+Four := [abcd] Cons a (Cons b (Cons c (Cons d Nil)))
+Grid := [z] Four (Four K K K K) (Four K 0 K 0) (Four K K 0 K) (Four K 0 K z)
+OnlyOne := Four K 0 0 0
+AllowFour := Four K 0 0 K
+Delta := [cfv] Sub (f (Bump c v)) (f v)
+Ways := [c] Cover c (Map (K 0) c)
+CountRule := [l] Ways (Table l)
+GcdOdd := [l] All (Recover l)
+Dark := [g] Cons 0 (g g)
+OnlyOneForever := Cons K (Dark Dark)
+```
+
+`Ways` 数出完整分配的种数。它通过 `Cover` 为每个位置施用一次 `Delta`。想象给一部分人多提供一个位置。列 c 记下哪些人可以选它，`Bump` 把这些人的选择数各加一。新选择数算出的总数减掉原来的总数，留下的正好是用过这个新位置的分法。等到四个人必须用完四个位置，每个位置就恰好坐一人。`GcdOdd` 交回一个选择器，给它 1 和 0 就能读出奇偶。`Fault` 则找第一个与“恰好允许平方数”不一致的编号；有限清单从头到尾都一致时给出 0。[展开计数和判奇算子](../../research/gcd_assignments.md#closed-sk-operators)
+
+```text
+Delta (TwoEntries K K) Product (TwoEntries 2 1) ↝ 4
+Ways (Grid 0) ↝ 4
+Ways (Grid K) ↝ 7
+CountRule (Cons K (TwoEntries 0 0)) ↝ 3
+GcdOdd AllowFour 1 0 ↝ 1
+Fault AllowFour ↝ 0
+Fault OnlyOne ↝ 4
+Fault OnlyOneForever ↝ 4
+```
+
+第一行里，两个人原有 2 个和 1 个私人选项。开放一个两人都能选的位置，共有 3 × 2 种选择。减去不碰新位置的 2 × 1 种，还剩 4 种，包括两人都选新位置。
+
+第二行算的是四人分座。2 号和 4 号必须坐奇数位置 1 和 3，有两种坐法。剩下的 1 号和 3 号可以任选顺序坐 2 和 4，又有两种。合起来就是 2 × 2 种。多允许最大公因数 4，只开放了 4 号坐 4 号位这一格。一旦他坐下，前三个人的位置依次可以是 (1,3,2)、(2,3,1)、(3,1,2)，于是恰好多了三种。以 `CountRule` 开头的那一行直接接收三个最大公因数许可，在 SK 内制表、计数，也读出这个 3。
+
+**为什么会遇到平方数？** 6 的约数中，1 和 6 配对，2 和 3 配对。9 的约数中，1 和 9 配对，剩下的 3 只能与自己配对。恰好只有平方数的约数个数为奇数。把最大公因数表拆成因子后，可以证明：截至当前人数，每个编号的许可都与它的约数个数的奇偶一致，方案总数才是奇数，而且这也足以保证奇数。这解释了为什么只改一个 4 就改变了奇偶。[表可以怎样拆开](../../research/gcd_assignments.md#why-only-the-squares-work)
+
+最后一行里，`Dark Dark` 可以不停地产生禁止项，演算却在 4 就给出了答案。**前三项只允许 1，第 4 项又禁止 4，那么以后不管怎样填写，从四人起总数永远是偶数。** 换成九个人并恰好允许 1、4、9，总数是 8,687 种。只读九项许可就能判定奇偶。[试改一个编号](https://tertiozhang.github.io/algebra-in-sk/#numbers/gcd-assignments)

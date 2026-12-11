@@ -1134,6 +1134,33 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
 }
 
 {
+  const inspect = Symbolic.gcdAssignmentTools(SK_NUMBERS);
+  for (let n = 0; n <= 6; n++) {
+    for (let mask = 0; mask < 2**n; mask++) {
+      const rule = Array.from({length:n}, (_,i) => Boolean(mask & (1 << i)));
+      function enumerate(i, used) {
+        if (i > n) return 1;
+        let total = 0;
+        for (let j = 1; j <= n; j++) {
+          let a = i, b = j;
+          while (b) [a,b] = [b,a%b];
+          const slot = 1 << (j-1);
+          if (rule[a-1] && !(used & slot)) total += enumerate(i+1, used | slot);
+        }
+        return total;
+      }
+      const {count, odd, fault} = inspect(rule);
+      assert.equal(count,enumerate(1,0));
+      assert.equal(odd,Boolean(count % 2));
+      assert.equal(fault,rule.findIndex((on,i) => on !== Number.isInteger(Math.sqrt(i+1))) + 1);
+    }
+  }
+  const squares = Array.from({length:9}, (_,i) => Number.isInteger(Math.sqrt(i+1)));
+  assert.equal(inspect(squares).count,8687);
+  console.log("Exact assignment totals, SK parity and the first persistent gcd discrepancy");
+}
+
+{
   const inspect = Symbolic.representativeTools(SK_NUMBERS);
   const slots = [0,1,2];
   let successes = 0;

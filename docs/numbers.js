@@ -1604,6 +1604,34 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const inspectGcdAssignment = Symbolic.gcdAssignmentTools(SK_NUMBERS);
+  const gcdBoardSize = el("gcdBoardSize"), gcdPermissions = el("gcdPermissions");
+  const gcdAllowed = Array.from({length:9}, (_,i) => {
+    const label = document.createElement("label"), input = document.createElement("input");
+    input.type = "checkbox";
+    input.checked = i === 0;
+    input.setAttribute("aria-label", "Allow gcd " + (i+1));
+    label.append(input, String(i+1));
+    gcdPermissions.append(label);
+    input.onchange = drawGcdAssignments;
+    return input;
+  });
+  function drawGcdAssignments() {
+    const size = Number(gcdBoardSize.value);
+    gcdAllowed.forEach((input,i) => { input.parentElement.hidden = i >= size; });
+    const rule = gcdAllowed.slice(0,size).map(input => input.checked);
+    const {count,odd,fault} = inspectGcdAssignment(rule);
+    el("gcdAssignmentTotal").textContent = count.toLocaleString("en-US") +
+      (count === 1 ? " assignment" : " assignments") + " · " + (odd ? "odd" : "even") + ".";
+    el("gcdAssignmentReason").textContent = fault
+      ? "The rule first differs from the squares at " + fault + ". Keeping choices 1 through " +
+        fault + " fixes an even count at every size from " + fault + " onward."
+      : "Exactly the squares through " + size + " are checked. Every size from 1 through " +
+        size + " has an odd count.";
+  }
+  gcdBoardSize.onchange = drawGcdAssignments;
+  drawGcdAssignments();
+
   const readMatching = Symbolic.representativeTools(SK_NUMBERS);
   const slotNames = ["A","B","C"];
   const slotInputs = [[0,1],[1,2],[0]].map((allowed, i) => {

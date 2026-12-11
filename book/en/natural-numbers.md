@@ -7461,3 +7461,44 @@ Read the first line as “success, with people 3, 1 and 2 in slots A, B and C”
 The second line begins with 0. The people named after it can use only A and B between them. Three people cannot share two slots under our rule. Cross out **any one** of the three and the others can be seated. The third line shows how a single person with no choices gives a one-person shortage. In the last line nobody applied, so the assignment succeeds and all three slots are empty.
 
 For any group, count the different slots on all its rows together. Everyone can be seated exactly when each group has at least as many slots as people. This is **Hall's marriage theorem**. At the first failed arrival the SK search finds the smallest group responsible. Within the prefix processed so far, removing exactly one person repairs the assignment precisely when that person belongs to the reported group. [Change the allowed slots](https://tertiozhang.github.io/algebra-in-sk/#numbers/representatives) · [Why the group is unique](../../research/distinct_representatives.md#why-failure-identifies-the-least-deficient-group)
+
+## Why does allowing four add three assignments?
+
+Number four people and four slots from 1 to 4. Allow a person to take a slot if their numbers have no shared divisor larger than 1. For instance, person 2 can take slot 3, but not slot 4, because 2 divides both 2 and 4. The largest shared divisor is called the **greatest common divisor**, or gcd.
+
+Use K to mark an allowed choice and 0 for a forbidden one. `Four` makes a list. Each inner list in `Grid` is a slot's column, read from person 1 to person 4. Its last entry z controls whether person 4 may take slot 4. The lists `OnlyOne` and `AllowFour` record the same two rules by giving just one answer for each possible gcd.
+
+```text
+TwoEntries := [ab] Cons a (Cons b Nil)
+Four := [abcd] Cons a (Cons b (Cons c (Cons d Nil)))
+Grid := [z] Four (Four K K K K) (Four K 0 K 0) (Four K K 0 K) (Four K 0 K z)
+OnlyOne := Four K 0 0 0
+AllowFour := Four K 0 0 K
+Delta := [cfv] Sub (f (Bump c v)) (f v)
+Ways := [c] Cover c (Map (K 0) c)
+CountRule := [l] Ways (Table l)
+GcdOdd := [l] All (Recover l)
+Dark := [g] Cons 0 (g g)
+OnlyOneForever := Cons K (Dark Dark)
+```
+
+`Ways` counts complete assignments. Its helper `Cover` applies one `Delta` per slot. Imagine offering one more slot to the people marked in column c. `Bump` adds one to each of their option counts in v. Subtracting the old count from the new retains exactly the choices that use the added slot. Once all four slots must be used by four people, each has one occupant. `GcdOdd` returns a selector. Give it 1 and 0 to read the answer as a numeral. `Fault` gives the first gcd where the permission differs from “allow exactly the squares”, or 0 if the supplied list agrees to its end. [Expand the counting and parity operators](../../research/gcd_assignments.md#closed-sk-operators)
+
+```text
+Delta (TwoEntries K K) Product (TwoEntries 2 1) ↝ 4
+Ways (Grid 0) ↝ 4
+Ways (Grid K) ↝ 7
+CountRule (Cons K (TwoEntries 0 0)) ↝ 3
+GcdOdd AllowFour 1 0 ↝ 1
+Fault AllowFour ↝ 0
+Fault OnlyOne ↝ 4
+Fault OnlyOneForever ↝ 4
+```
+
+In the first line two people start with two and one private options. Opening a shared slot gives 3 × 2 choices. Subtract the 2 × 1 choices that ignore it and four remain, including both people choosing the new slot.
+
+The second line counts assignments on the four-person board. People 2 and 4 need the odd slots, 1 and 3. They can take them in either order. People 1 and 3 then take slots 2 and 4 in either order. That gives 2 × 2 assignments. Allowing gcd 4 opens just one cell. If person 4 takes slot 4, the first three people can take slots in exactly these orders: (1,3,2), (2,3,1), (3,1,2). The line starting with `CountRule` obtains this three straight from the three gcd permissions. It builds the board in SK and counts it. That adds three to the original four.
+
+**Why squares?** The divisors of 6 pair as 1 with 6 and 2 with 3. The divisors of 9 pair as 1 with 9, leaving 3 paired with itself. Exactly the squares have an odd number of divisors. A factorization of the gcd table shows that the assignment count is odd precisely when every gcd permission through the current size agrees with this divisor parity. This explains why changing permission 4 changed the answer from even to odd. [Read the factorization](../../research/gcd_assignments.md#why-only-the-squares-work)
+
+In the last line, `Dark Dark` keeps producing forbidden entries forever. The calculation still finishes at 4. No matter what permissions follow the first four, **keeping 4 forbidden after allowing only 1 through position 3 makes the count even at every size from four onward**. If you allow exactly 1, 4 and 9 on a nine-person board, there are 8,687 assignments. Their parity follows from the nine permissions alone. [Change the gcd permissions](https://tertiozhang.github.io/algebra-in-sk/#numbers/gcd-assignments)
