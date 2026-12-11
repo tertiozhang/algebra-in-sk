@@ -1604,6 +1604,50 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const jc=Symbolic.circleOrderTools(SK_NUMBERS);
+  const jcSize=el("jcSize"), jcMode=el("jcMode"), jcInput=el("jcInput");
+  const jcTarget=el("jcTarget"), jcAfter=el("jcAfter");
+  function circleOptions(input,first,last,selected) {
+    input.replaceChildren();
+    for (let i=first;i<=last;i++) input.add(new Option(i,i));
+    input.value=String(selected);
+  }
+  function showCircleQuery() {
+    const n=Number(jcSize.value), i=Number(jcInput.value);
+    const givenTurn=jcMode.value==="turn";
+    const j=givenTurn?i:jc.when(n,i), x=givenTurn?jc.pick(n,i):i;
+    el("jcAnswer").textContent="Turn "+j+" marks label "+x+
+      (j===n?" (the survivor).":".");
+    const backward=n-j, odd=2*backward+1, reflected=2*n+1-x;
+    let d=odd;
+    const chain=[d];
+    while (d<=n) { d*=2; chain.push(d); }
+    el("jcMirror").textContent=givenTurn?
+      backward+" later marks give the odd number "+odd+". Double until above "+n+": "+
+        chain.join(" → ")+". Reflect: "+(2*n+1)+" − "+d+" = "+x+".":
+      "Reflect: "+(2*n+1)+" − "+x+" = "+reflected+". Remove factors of two: "+
+        chain.reverse().join(" → ")+". The odd result "+odd+" means "+backward+" later marks.";
+    const live=Array.from({length:n},(_,k)=>k+1), order=[];
+    while (live.length) { live.push(live.shift()); order.push(live.shift()); }
+    el("jcOrder").textContent="Circle replay: "+order.join(" → ")+".";
+  }
+  function setCircleSize() {
+    const n=Number(jcSize.value);
+    circleOptions(jcInput,1,n,Math.min(n,Number(jcInput.value)||4));
+    showCircleQuery();
+  }
+  function showCircleSizes() {
+    const r=Number(jcAfter.value), x=Number(jcTarget.value), found=jc.sizes(r,x,4);
+    el("jcSizes").textContent=found.length===0?"No circle size fits.":
+      found.length===1?"Only circle size "+found[0]+" fits.":
+      "Infinitely many circle sizes. First four: "+found.join(", ")+", …";
+  }
+  circleOptions(jcSize,1,8,7); circleOptions(jcTarget,1,11,5); circleOptions(jcAfter,0,4,2);
+  jcSize.onchange=setCircleSize;
+  jcMode.onchange=jcInput.onchange=showCircleQuery;
+  jcTarget.onchange=jcAfter.onchange=showCircleSizes;
+  setCircleSize(); showCircleSizes();
+
   const ptTools=Symbolic.pruferTreeTools(SK_NUMBERS);
   const ptDigits=["ptFirst","ptSecond","ptThird"].map(el), ptEdge=el("ptEdge");
   for (const input of ptDigits) for (let i=1;i<=5;i++) input.add(new Option(i,i));

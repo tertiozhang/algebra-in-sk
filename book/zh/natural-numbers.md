@@ -6255,4 +6255,66 @@ Tree Vertices Word Edges 0 ↝ 4
 
 [换一串号码或换一条边](https://tertiozhang.github.io/algebra-in-sk/#numbers/prufer-trees) · [SK 编码器与边出现比例的证明](../../research/prufer_trees.md)
 
+## 第几次会划掉哪个号码？
+
+画七个点围成一圈，依次写上 1 到 7。跳过 1，划掉 2，跳过 3，划掉 4，此后只数还在圈里的点。把最后留下的点记在末次。顺序是 **2、4、6、1、5、3、7**。留意划掉 6 之后的接缝：接着跳过 7，划掉 1。若回到 1 又从头起数，顺序就变了。
+
+**给程序一个次序。** 先问后来还有几个点。七个点的第五次之后还剩两个。把二翻倍再加一，得到奇数 5。从 5 开始翻倍，直到第一次超过七：5 → 10。再从 2 × 7 + 1 = 15 里面减去 10，就取回了号码 **5**。下面让 `B 2` 把 Church 数翻倍，用前驱 `P` 做减法。前面学过的配对算式 `a T 0 (b T D)` 判断 a 是否小于等于 b。
+
+```text
+Double := B 2
+Odd := [a] N (Double a)
+Sub := [ab] b P a
+Mirror := [na] Sub (Odd n) a
+Le := [ab] (a T 0 (b T D)) (K K) 0
+Grow := [gnd] Le d n (g g n (Double d)) d
+Rise := Grow Grow
+Pick := [nj] Mirror n (Rise n (Odd (Sub n j)))
+Mirror 7 5 ↝ 10
+Rise 7 5 ↝ 10
+Pick 7 5 ↝ 5
+Pick 7 7 ↝ 7
+Pick 8 8 ↝ 1
+```
+
+最后一次之后还剩零个点，起点奇数就是 1。设不超过 n 的最大 2 的幂为 p，那么从 1 翻倍时第一个超过 n 的数是 2p。最后留下的号码便是 **2(n−p)+1**。七是 4+3，留下 7。八是 8+0，留下 1。
+
+**反过来给它一个号码。** 同样先取 15 − 5 = 10。只要是偶数就除以二，一直除到奇数 5。因为 5 = 2 × 2 + 1，后面还有两个点，所以号码 5 排在第 7 − 2 = **5** 次。另试号码 1。用 15 减去它得到 14，对半得到 7，这意味着后面还有三个点。因此号码 1 在第四次被划掉。
+
+```text
+Strip := [gy] DivMod y 2 ([qr] r (K q) (g g q))
+Back := Strip Strip
+When := [nx] Sub n (Back (Mirror n x))
+Back 10 ↝ 2
+When 7 5 ↝ 5
+When 7 1 ↝ 4
+When 7 (Pick 7 4) ↝ 4
+```
+
+为什么两个方向用的是同一个奇数？第一圈划掉 2、4、6，用 15 减去它们得到 13、11、9，正好对应后来还有六、五、四个点。接着划掉 1，得到的 14 是 7 的两倍。余下的点成了一个小圈。用小圈的号码做同样的减法，得到的数恰好是原来的一半，所以除尽因子二会得到同一个奇数。这一步一直能缩到只剩一个点。
+
+**若只知道号码和它后面还有几个点呢？** 假设号码 5 之后还有两个点。后面有两个，对应奇数 5。把观察到的号码 5 除以二，商是 2，余 1。符合条件的圈大小恰好是 2 + 5、2 + 10、2 + 20、2 + 40……。把观察到的号码换成 4，就只有大小为 4 的圈。换成 6，则一个也没有。因为偶数号在第一圈就划掉了：号码 4 总是第二次，号码 6 总是第三次。若再有两个点，总数分别应为四和五，而五个点的圈里根本没有号码 6。
+
+`Sizes r x` 中的 r 是后来还有几个点，x 是看到的号码。`DivMod` 把商 b 和余数 t 交给下一步。奇数分支从 2r+1 出发，翻倍直到第一次严格大于 b，起点已经够大时就取起点。偶数分支只需检查 r 是否至少为 b。奇数分支交出一张能一直延长的清单，`Clip` 只取要求的前几项，`Length` 数实际取到了几项。
+
+```text
+More := [gbd] Cons (A b d) (g g b (Double d))
+Stream := More More
+Sizes := [rx] DivMod x 2 ([bt] t
+    (K (Stream b (Rise b (Odd r))))
+    (Le b r (Cons (A r b) Nil) Nil))
+Copy := [fl] l ([yt] Cons y (f t)) Nil
+Clip := [n] n Copy (K Nil)
+Length := Fold (K N) 0
+Length (Clip 4 (Sizes 2 4)) ↝ 1
+Length (Clip 4 (Sizes 2 6)) ↝ 0
+Length (Clip 4 (Sizes 2 5)) ↝ 4
+First := [l] l K 0
+First (Sizes 2 5) ↝ 7
+First (Sizes 2 11) ↝ 15
+Fold A 0 (Clip 3 (Sizes 2 5)) ↝ 41
+```
+
+[改动圆圈，或反问有多大的圈符合条件](https://tertiozhang.github.io/algebra-in-sk/#numbers/circle-order) · [适用于所有圈大小的推导](../../research/circle_order.md)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。

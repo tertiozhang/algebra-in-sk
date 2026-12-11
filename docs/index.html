@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=prufer2">
-  <script defer src="actions.js?v=prufer2"></script>
-  <script defer src="symbols.js?v=prufer2"></script>
-  <script defer src="numbers.js?v=prufer2"></script>
-  <script defer src="atlas.js?v=prufer2"></script>
+  <link rel="stylesheet" href="lesson.css?v=circle1">
+  <script defer src="actions.js?v=circle1"></script>
+  <script defer src="symbols.js?v=circle1"></script>
+  <script defer src="numbers.js?v=circle1"></script>
+  <script defer src="atlas.js?v=circle1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1403,6 +1403,28 @@ End reading = Ends d (L−d) R</div>
           <details><summary>Why can the word predict an edge count?</summary>
             <p>A label appears once for each incident edge beyond its last. Reordering the word preserves those degrees. Among all different reorderings, the share of trees containing a given edge is the number of occurrences of either endpoint divided by the word length.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prufer_trees.md">The reversible code and the edge-count proof ↗</a>
+          </details>
+        </section>
+        <section class="logicLab" id="circle-order" aria-label="Josephus circle">
+          <h2>Which label goes out on a given turn?</h2>
+          <p>Arrange the labels in a circle. Skip 1, mark 2, then keep skipping one live label and marking the next. Count the last label as the final turn.</p>
+          <div class="logicInputs">
+            <label>Circle size <select id="jcSize"></select></label>
+            <label>Given <select id="jcMode"><option value="turn">Turn</option><option value="label">Label</option></select></label>
+            <label>Value <select id="jcInput"></select></label>
+          </div>
+          <p id="jcAnswer" class="skline" aria-live="polite"></p>
+          <p id="jcMirror"></p>
+          <p id="jcOrder"></p>
+          <h3>Which circle sizes fit the same observation?</h3>
+          <div class="logicInputs">
+            <label>Observed label <select id="jcTarget"></select></label>
+            <label>Labels marked after it <select id="jcAfter"></select></label>
+          </div>
+          <p id="jcSizes" aria-live="polite"></p>
+          <details><summary>Why does an odd label give infinitely many sizes?</summary>
+            <p>Write the observed label as 2b + 1 and let r labels follow it. Start at 2r + 1 and double until the value first exceeds b. Add b to that value and to each later doubling to get every possible size. For an even label 2b there is just one candidate, r + b, and it works exactly when r is at least b.</p>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/circle_order.md">The order in both directions and all possible circle sizes ↗</a>
           </details>
         </section>
         <section class="logicLab" id="clocks" aria-label="Intersecting clocks">

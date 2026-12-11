@@ -1134,6 +1134,29 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
 }
 
 {
+  const circle=Symbolic.circleOrderTools(SK_NUMBERS);
+  for (let n=1;n<=8;n++) {
+    const queue=Array.from({length:n},(_,i)=>i+1);
+    for (let j=1;j<=n;j++) {
+      queue.push(queue.shift());
+      const x=queue.shift();
+      assert.equal(circle.pick(n,j),x);
+      assert.equal(circle.when(n,x),j);
+    }
+  }
+  for (let r=0;r<=4;r++) for (let x=1;x<=11;x++) {
+    const expected=[];
+    // Simulate every size through 160. This covers the first four for these controls.
+    for (let n=Math.max(r+1,x);n<=160 && expected.length<4;n++) {
+      const live=Array.from({length:n},(_,i)=>i+1);
+      while (live.length>r+1) { live.push(live.shift()); live.shift(); }
+      if (live[1%live.length]===x) expected.push(n);
+    }
+    assert.equal(String(circle.sizes(r,x,4)),String(expected));
+  }
+  console.log("Josephus turns, labels and inverse size families");
+}
+{
   const {inspect}=Symbolic.pruferTreeTools(SK_NUMBERS);
   const tests=[
     [[],[[1,2]]], [[3],[[1,3],[2,3]]],

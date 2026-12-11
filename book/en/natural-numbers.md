@@ -6255,4 +6255,66 @@ With n labels there are n choices in each of n−2 slots. Every word gives a tre
 
 [Change the word or the marked edge](https://tertiozhang.github.io/algebra-in-sk/#numbers/prufer-trees) · [The SK encoder and the proof of the edge fraction](../../research/prufer_trees.md)
 
+## Which label goes out on a given turn?
+
+Draw seven dots around a circle and number them 1 through 7. Skip 1, cross out 2, skip 3, cross out 4, and keep counting only dots still present. Count the last dot as the final turn. The order is **2, 4, 6, 1, 5, 3, 7**. Notice what happens after crossing out 6. You skip 7 and cross out 1. Restarting the count at 1 would change the answer.
+
+**Give the program a turn.** Write down how many dots go out later. On turn five of seven, two go out later. Double that count and add one to get the odd number 5. Starting at 5, double until the result first exceeds seven: 5 → 10. Subtract 10 from 2 × 7 + 1 = 15 to recover the label **5**. The expression below uses `B 2` to double a Church numeral, predecessor `P` for subtraction, and the earlier pairing test `a T 0 (b T D)` to decide whether a is at most b.
+
+```text
+Double := B 2
+Odd := [a] N (Double a)
+Sub := [ab] b P a
+Mirror := [na] Sub (Odd n) a
+Le := [ab] (a T 0 (b T D)) (K K) 0
+Grow := [gnd] Le d n (g g n (Double d)) d
+Rise := Grow Grow
+Pick := [nj] Mirror n (Rise n (Odd (Sub n j)))
+Mirror 7 5 ↝ 10
+Rise 7 5 ↝ 10
+Pick 7 5 ↝ 5
+Pick 7 7 ↝ 7
+Pick 8 8 ↝ 1
+```
+
+For the last turn there are zero later marks, so the starting odd number is 1. If the largest power of two at most n is p, the first doubling above n is 2p. The last label is therefore **2(n−p)+1**. Seven is 4+3 and leaves label 7. Eight is 8+0 and leaves label 1.
+
+**Now give it a label.** Start with the same reflection, 15 − 5 = 10. Halve while even until you reach the odd number 5. Since 5 = 2 × 2 + 1, two dots go out later. That puts label 5 on turn 7 − 2 = **5**. Another example is label 1. Its reflection 14 halves to 7, which means three later marks. Label 1 goes out on turn four.
+
+```text
+Strip := [gy] DivMod y 2 ([qr] r (K q) (g g q))
+Back := Strip Strip
+When := [nx] Sub n (Back (Mirror n x))
+Back 10 ↝ 2
+When 7 5 ↝ 5
+When 7 1 ↝ 4
+When 7 (Pick 7 4) ↝ 4
+```
+
+Why does the same odd number work in both directions? In the first sweep the labels 2, 4, 6 have reflected values 13, 11, 9. They already give six, five and four later marks. Crossing out 1 gives 14, twice 7. What remains is a smaller circle. Each reflected value there is half its old value, so removing factors of two always leads to the same odd number. This argument repeats down to a single dot.
+
+**What if we only know the label and how many followed it?** Suppose two dots went out after label 5. The odd number for two later marks is 5. Divide the observed label 5 by two: the quotient is 2 with one left over. The possible sizes are exactly 2 + 5, 2 + 10, 2 + 20, 2 + 40, … . For label 4 there is only one possible size, 4. For label 6 there is none. In an even label's first sweep, label 4 always goes out second and label 6 third. A total of four or five dots would respectively be required, and five dots cannot include a label 6.
+
+In `Sizes r x`, r is the number of later marks and x the observed label. `DivMod` gives quotient b and remainder t to the next operation. The odd branch starts at the first doubling of 2r+1 strictly above b, counting the starting value too. The even branch checks whether r is at least b. The odd branch returns a list that keeps growing. `Clip` takes only the requested entries and `Length` counts what it received.
+
+```text
+More := [gbd] Cons (A b d) (g g b (Double d))
+Stream := More More
+Sizes := [rx] DivMod x 2 ([bt] t
+    (K (Stream b (Rise b (Odd r))))
+    (Le b r (Cons (A r b) Nil) Nil))
+Copy := [fl] l ([yt] Cons y (f t)) Nil
+Clip := [n] n Copy (K Nil)
+Length := Fold (K N) 0
+Length (Clip 4 (Sizes 2 4)) ↝ 1
+Length (Clip 4 (Sizes 2 6)) ↝ 0
+Length (Clip 4 (Sizes 2 5)) ↝ 4
+First := [l] l K 0
+First (Sizes 2 5) ↝ 7
+First (Sizes 2 11) ↝ 15
+Fold A 0 (Clip 3 (Sizes 2 5)) ↝ 41
+```
+
+[Change the circle or ask for compatible sizes](https://tertiozhang.github.io/algebra-in-sk/#numbers/circle-order) · [The correspondence and its proof for every circle size](../../research/circle_order.md)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.
