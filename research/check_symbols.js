@@ -1134,6 +1134,22 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
 }
 
 {
+  const domino = Symbolic.dominoStripTools(SK_NUMBERS);
+  const cases = [
+    [[0,0,0], [3,4,6]], [[0,0,0,0], [5,9,7]], [[0,0,0,0,0], [8,11,13]],
+    [[0,0,0,0,0,0], [13,20,18]], [[1,0,0,0], [0,0,0]], [[3,0,0,0], [3,3,3]],
+    [[0,0,1,1,0,0], [4,6,5]], [[0,0,1,2,0,0], [0,0,1]]
+  ];
+  for (const [holes, counts] of cases) {
+    const strip = domino.inspect(holes);
+    assert.deepEqual([strip.open, strip.ring, strip.twist], counts);
+    assert.equal(strip.entry(0, 0), counts[0]);
+    assert.equal([0,1,2,3].reduce((s,i) => s + strip.entry(i,i), 0), strip.ring);
+    assert.equal([0,2,1,3].reduce((s,j,i) => s + strip.entry(i,j), 0), strip.twist);
+  }
+  console.log("Domino holes, recovered boundary counts and two ways to join the ends");
+}
+{
   const tools = Symbolic.balanceWeightTools(SK_NUMBERS);
   for (const kit of [[1,2,3], [1,1,3], [1,3,9], [1,1,3,5]]) {
     let robust = true;

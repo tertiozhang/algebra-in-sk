@@ -6368,4 +6368,66 @@ Ask TwoWeights 5 (K 1) 0 ↝ 1
 
 [取走一枚砝码，试着称一个数](https://tertiozhang.github.io/algebra-in-sk/#numbers/balance-weights) · [一般证明与 SK 放法搜索](../../research/balance_weights.md)
 
+## 一条骨牌长条的两端能记住什么？
+
+一块骨牌盖住共用一条边的两个方格。给你一条只有两行的棋盘，上面可以预先挖掉一些格子。从左往右铺，在刚铺好的一列后面画条线。横放的骨牌可能跨过这条线。只有四种情形：没有骨牌伸过去，只有上面伸过去，只有下面伸过去，或者上下都伸过去。按这个次序记下四种情形各有多少种铺法。
+
+`Quad` 把这四个数交给读数的操作。新的一列若完好，而且左边没有骨牌伸进来，可以竖放一块，让右边空着，也可以横放两块，让上下都伸出去。如果已有一行被盖住，就只能让另一行伸出去。如果两行都已盖住，右边自然是空的。这就写出了下面 `Clean` 的四个数。`A` 把铺法数相加。`TopHole` 挖去上格，`BottomHole` 挖去下格，`Gone` 把两格都挖去。`Open` 从没有骨牌伸入开始，只数最后也没有骨牌伸出去的铺法。
+
+```text
+Quad := [abcdh] h a b c d
+Clean := [v] v ([abcd] Quad (A a d) c b a)
+TopHole := [v] v ([abcd] Quad c 0 a 0)
+BottomHole := [v] v ([abcd] Quad b a 0 0)
+Gone := [v] v ([abcd] Quad a 0 0 0)
+First := [abcd] a
+EmptyEnd := Quad 1 0 0 0
+Open := [t] t EmptyEnd First
+After := [lr] B r l
+Open Clean ↝ 1
+Open Gone ↝ 1
+Open (After Clean Clean) ↝ 2
+Open (After Gone Clean) ↝ 1
+Open (4 Clean) ↝ 5
+```
+
+`After l r` 把右边的一段接在左边的一段后面。一列完好的格子有 1 种铺法，两格都挖掉也有 1 种铺法（什么都不用放）。给它们各接上同一列完好的格子，前者变成 2 种，后者仍是 1 种。把长条保留为 SK 算子，就记住了它能怎样跟邻居接起来。数字 4 也能当操作用，`4 Clean` 就是连用四次完整列。
+
+把至少三列的长条首尾相接。卷成圆筒时，从右端伸出的骨牌要接回左端的同一行。先扭半圈再接时，上面接下面，下面接上面。两行都空、两行都占的情形怎样接都一样。`Close` 把四种接得上的铺法相加。
+
+```text
+Upper := [abcd] b
+Lower := [abcd] c
+Both := [abcd] d
+UpperEnd := Quad 0 1 0 0
+LowerEnd := Quad 0 0 1 0
+BothEnd := Quad 0 0 0 1
+Close := [ijt] A (A (t EmptyEnd First) (t UpperEnd i))
+    (A (t LowerEnd j) (t BothEnd Both))
+Ring := Close Upper Lower
+Twist := Close Lower Upper
+Ring (4 Clean) ↝ 9
+Twist (4 Clean) ↝ 7
+Ring (5 Clean) ↝ 11
+Twist (5 Clean) ↝ 13
+```
+
+半圈扭转甚至能让一个本来铺不了的棋盘铺好。取六列，挖掉第 3 列上格和第 4 列下格。按国际象棋盘那样黑白相间地涂色，这两个洞同色。摊平或卷成圆筒，每块骨牌都要盖住一黑一白，剩下的格子无法配平。扭半圈后，有一块骨牌可以跨过接缝盖住两个同色格。在这个例子里，它必须连接第 6 列上格和第 1 列下格。其余四块横放，位置也随之确定。
+
+相同字母是同一块骨牌的两端，× 是洞。字母 S 的两格隔着接缝相邻。
+
+| 列 | 1 | 2 | 3 | 4 | 5 | 6 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 上排 | A | A | × | C | C | S |
+| 下排 | S | B | B | × | D | D |
+
+```text
+Holes := After (2 Clean) (After TopHole (After BottomHole (2 Clean)))
+Open Holes ↝ 0
+Ring Holes ↝ 0
+Twist Holes ↝ 1
+```
+
+[挖去几格，看看三种接法各有几种铺法](https://tertiozhang.github.io/algebra-in-sk/#numbers/domino-strips) · [双缺格公式与十六次测量的证明](../../research/domino_strips.md)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。

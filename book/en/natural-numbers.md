@@ -6368,4 +6368,66 @@ Ask TwoWeights 5 (K 1) 0 ↝ 1
 
 [Try removing a piece and ask for a placement](https://tertiozhang.github.io/algebra-in-sk/#numbers/balance-weights) · [General proof and SK search](../../research/balance_weights.md)
 
+## What does a domino strip remember at its ends?
+
+A domino covers two squares sharing an edge. Take a strip two squares high, with any holes already marked. Work from left to right. A horizontal domino may stick across the cut after the column you just filled. There are four possibilities at the cut: nothing sticks out, only the top does, only the bottom does, or both do. Write down the count for each possibility, in that order.
+
+`Quad` gives the four counts to a reader. On an intact column, an empty incoming cut gives two choices. Stand a domino vertically and the next cut is empty, or lay two horizontally and both stick out. If one row is already covered, only the other row can stick out. If both are covered, the new cut is empty. This gives the four outputs of `Clean` below. `A` adds two counts. `TopHole` removes the top square, `BottomHole` the bottom, and `Gone` both. `Open` starts with an empty cut and reads the number of ways to finish with an empty cut.
+
+```text
+Quad := [abcdh] h a b c d
+Clean := [v] v ([abcd] Quad (A a d) c b a)
+TopHole := [v] v ([abcd] Quad c 0 a 0)
+BottomHole := [v] v ([abcd] Quad b a 0 0)
+Gone := [v] v ([abcd] Quad a 0 0 0)
+First := [abcd] a
+EmptyEnd := Quad 1 0 0 0
+Open := [t] t EmptyEnd First
+After := [lr] B r l
+Open Clean ↝ 1
+Open Gone ↝ 1
+Open (After Clean Clean) ↝ 2
+Open (After Gone Clean) ↝ 1
+Open (4 Clean) ↝ 5
+```
+
+`After l r` joins a strip on the left to one on the right. A full column and a column with both squares removed each give 1 on their own. Append the same full column to both, and their counts split into 2 and 1. A strip kept as an SK operation remembers how it can meet a neighbor. The numeral 4 is also an operation: `4 Clean` applies the column four times.
+
+Now join the ends of the strip (use three or more columns). On a cylinder, every row sticking out at the right must meet the same row at the left. With a half-twist it must meet the opposite row. The empty cut and the cut with both rows occupied fit either way. `Close` sums the four compatible counts.
+
+```text
+Upper := [abcd] b
+Lower := [abcd] c
+Both := [abcd] d
+UpperEnd := Quad 0 1 0 0
+LowerEnd := Quad 0 0 1 0
+BothEnd := Quad 0 0 0 1
+Close := [ijt] A (A (t EmptyEnd First) (t UpperEnd i))
+    (A (t LowerEnd j) (t BothEnd Both))
+Ring := Close Upper Lower
+Twist := Close Lower Upper
+Ring (4 Clean) ↝ 9
+Twist (4 Clean) ↝ 7
+Ring (5 Clean) ↝ 11
+Twist (5 Clean) ↝ 13
+```
+
+A half-twist can even make a board tileable. In six columns, remove the top square in column 3 and the bottom square in column 4. On ordinary checkerboard coloring the two holes have the same color. An open strip or straight cylinder cannot cover the remaining colors in pairs. With the twist, one domino can join two squares of the same color. Here it **must** join the top of 6 to the bottom of 1. The four remaining dominoes run horizontally, and all are forced.
+
+Read matching letters as the two ends of one domino. The × marks a hole, and S crosses the seam.
+
+| Column | 1 | 2 | 3 | 4 | 5 | 6 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Top | A | A | × | C | C | S |
+| Bottom | S | B | B | × | D | D |
+
+```text
+Holes := After (2 Clean) (After TopHole (After BottomHole (2 Clean)))
+Open Holes ↝ 0
+Ring Holes ↝ 0
+Twist Holes ↝ 1
+```
+
+[Remove squares and compare the three counts](https://tertiozhang.github.io/algebra-in-sk/#numbers/domino-strips) · [Two-hole formula and a way to recover all boundary counts from sixteen measurements](../../research/domino_strips.md)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

@@ -186,6 +186,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [Can the lamps tell you which buttons were pressed?](book/en/natural-numbers.md#can-the-lamps-tell-you-which-buttons-were-pressed) Reverse a divisibility pass by switching the order of two SK actions. The first lit position determines when the whole board returns. [Try the switchboard](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-lamps)
 
+[What does a domino strip remember at its ends?](book/en/natural-numbers.md#what-does-a-domino-strip-remember-at-its-ends) One SK action counts tilings on open, cylindrical and half-twisted strips. Sixteen ordinary measurements predict the effect of any extensions. [Remove squares](https://tertiozhang.github.io/algebra-in-sk/#numbers/domino-strips)
+
 [What can a balance weigh after losing a weight?](book/en/natural-numbers.md#what-can-a-balance-weigh-after-losing-a-weight) Three pan choices give powers of three. After a loss, covering each remaining kit’s full range and maximizing a common interval lead to different kits. [Find a placement](https://tertiozhang.github.io/algebra-in-sk/#numbers/balance-weights)
 
 [Which label goes out on a given turn?](book/en/natural-numbers.md#which-label-goes-out-on-a-given-turn) Remove every second dot from a circle. One odd number identifies the turn and the label. With the circle size hidden, the SK solver returns no sizes, one size or an infinite list. [Ask in either direction](https://tertiozhang.github.io/algebra-in-sk/#numbers/circle-order)

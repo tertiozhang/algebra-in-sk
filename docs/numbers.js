@@ -1604,6 +1604,51 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const domino = Symbolic.dominoStripTools(SK_NUMBERS);
+  const dtBoard = el("dtBoard"), dtWidth = el("dtWidth"), dtLeft = el("dtLeft"), dtRight = el("dtRight");
+  let dtHoles, dtStrip;
+  const endNames = ["Neither square", "Top square", "Bottom square", "Both squares"];
+  for (const input of [dtLeft, dtRight]) {
+    endNames.forEach((name, index) => input.add(new Option(name, index)));
+    input.value = "0";
+  }
+  function showDominoBoundary() {
+    const count = dtStrip.entry(Number(dtLeft.value), Number(dtRight.value));
+    el("dtBoundary").textContent = count + (count === 1 ? " tiling fits" : " tilings fit") + " the reserved ends.";
+  }
+  function countDominoStrip() {
+    dtStrip = domino.inspect(dtHoles);
+    el("dtCounts").textContent = "Open strip: " + dtStrip.open + "   Cylinder: " + dtStrip.ring +
+      "   Half-twist: " + dtStrip.twist;
+    el("dtRestore").disabled = dtHoles.every(mask => mask === 0);
+    showDominoBoundary();
+  }
+  function makeDominoBoard() {
+    const n = Number(dtWidth.value);
+    dtHoles = Array(n).fill(0);
+    dtBoard.replaceChildren();
+    dtBoard.style.gridTemplateColumns = "repeat(" + n + ", minmax(0, 1fr))";
+    for (let row = 0; row < 2; row++) for (let col = 0; col < n; col++) {
+      const square = document.createElement("button"), bit = 1 << row;
+      square.type = "button";
+      square.setAttribute("aria-label", (row === 0 ? "Top" : "Bottom") + " square in column " + (col + 1));
+      square.setAttribute("aria-pressed", "false");
+      square.textContent = "·";
+      square.onclick = () => {
+        dtHoles[col] ^= bit;
+        const removed = Boolean(dtHoles[col] & bit);
+        square.setAttribute("aria-pressed", String(removed));
+        square.textContent = removed ? "×" : "·";
+        countDominoStrip();
+      };
+      dtBoard.append(square);
+    }
+    countDominoStrip();
+  }
+  dtWidth.onchange = el("dtRestore").onclick = makeDominoBoard;
+  dtLeft.onchange = dtRight.onchange = showDominoBoundary;
+  makeDominoBoard();
+
   const balance = Symbolic.balanceWeightTools(SK_NUMBERS);
   const bwKit = el("bwKit"), bwLoss = el("bwLoss"), bwTarget = el("bwTarget");
   const selectedWeights = () => bwKit.value.split(",").map(Number);

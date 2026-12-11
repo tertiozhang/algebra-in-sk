@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=circle1">
-  <script defer src="actions.js?v=weights1"></script>
-  <script defer src="symbols.js?v=weights1"></script>
-  <script defer src="numbers.js?v=weights1"></script>
-  <script defer src="atlas.js?v=weights1"></script>
+  <link rel="stylesheet" href="lesson.css?v=domino1">
+  <script defer src="actions.js?v=domino1"></script>
+  <script defer src="symbols.js?v=domino1"></script>
+  <script defer src="numbers.js?v=domino1"></script>
+  <script defer src="atlas.js?v=domino1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1403,6 +1403,26 @@ End reading = Ends d (L−d) R</div>
           <details><summary>Why can the word predict an edge count?</summary>
             <p>A label appears once for each incident edge beyond its last. Reordering the word preserves those degrees. Among all different reorderings, the share of trees containing a given edge is the number of occurrences of either endpoint divided by the word length.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prufer_trees.md">The reversible code and the edge-count proof ↗</a>
+          </details>
+        </section>
+        <section class="logicLab" id="domino-strips" aria-label="Domino tilings">
+          <h2>What does a domino strip remember at its ends?</h2>
+          <p>A domino covers two squares sharing an edge. Select a square to remove or restore it. Each count uses the same strip of available squares.</p>
+          <div class="logicInputs">
+            <label>Columns <select id="dtWidth"><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
+            <button type="button" id="dtRestore">Restore all squares</button>
+          </div>
+          <div id="dtBoard" role="group" aria-label="Squares to remove"></div>
+          <p id="dtCounts" class="skline" aria-live="polite"></p>
+          <p>On a cylinder, the ends meet in the same row. With a half-twist, the top meets the bottom. Squares keep their positions when counting distinct tilings.</p>
+          <details><summary>How many tilings fit a particular boundary?</summary>
+            <p>Reserve squares at each end for dominoes extending outside the strip. The SK operator recovers the count for these boundary conditions using ordinary open-strip counts.</p>
+            <div class="logicInputs">
+              <label>Left end <select id="dtLeft"></select></label>
+              <label>Right end <select id="dtRight"></select></label>
+            </div>
+            <p id="dtBoundary" aria-live="polite"></p>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/domino_strips.md">The sixteen measurements and what they determine ↗</a>
           </details>
         </section>
         <section class="logicLab" id="balance-weights" aria-label="Two-pan balance">
