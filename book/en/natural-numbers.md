@@ -6923,4 +6923,54 @@ Rule 7 1 Right ↝ [1,2,4,7]
 
 For 496 the odd factor is 31. Exactly fifteen totals have two selections: the positive multiples of 31 below 496. After cancellation, those fifteen pairs use just **four** exchanges, one for each single card 31, 62, 124 and 248. [Try other sums](https://tertiozhang.github.io/algebra-in-sk/#numbers/perfect-divisors) · [Proof that every fixed exchange is needed](../../research/perfect_divisors.md)
 
+## Which residues can tell factors apart?
+
+Square 6 to get 36 and divide by 15. The remainder is 6 again. A residue that survives squaring this way is called **idempotent**. Why does 6 work? Write 15 as $3\times5$. The remainder of 6 is 0 modulo 3 and 1 modulo 5. Squaring leaves both 0 and 1 unchanged. Conversely, among the numbers from 0 to 14, only 6 is both a multiple of 3 and one more than a multiple of 5.
+
+**Read factors from a residue and build the residue from its factors.** If $n$ divides $x^2-x=x(x-1)$, each whole prime power in $n$ must divide one side of this product, since consecutive integers have no common prime factor. For example, the entire factor 4 in 12 must divide either $x$ or $x-1$. Testing only the prime 2 can mislead us. The number 2 has remainder 0 modulo 2, yet squaring it changes its remainder modulo 4 from 2 to 0.
+
+Use the earlier SK names to define the new ones. `Clock r m` describes numbers with remainder $r$ and period $m$. `Meet` intersects two such schedules. `Gcd` takes a greatest common divisor, `DivMod` hands its quotient and remainder to a receiver, and `Rem` keeps the remainder. `P` subtracts one, stopping at zero. `Make a b` asks for zero modulo $a$ and one modulo $b$, returning the least nonnegative representative and its period. `Split n x` returns the products of the factors of $n$ assigned to $x$ and $x-1$. Read the first entry with `K` and the second with `Right`. The fallback 99 makes failure visible in these examples.
+
+```text
+Make := [ab] Meet (Clock 0 a) (Clock (Rem 1 b) b)
+Quot := [bd] DivMod b d K
+Child := [bhd] h d (Quot b d)
+Cut := [ebh] Child b h (Gcd b e)
+Check := [xhzdv] (Rem (P x) v) (K z) (h d v)
+Split := [nxhz] Cut x n (Check x h z)
+Make 3 5 K 99 ↝ 6
+Make 3 5 Right 99 ↝ 15
+Make 2 4 K 99 ↝ 99
+Split 15 6 K 99 ↝ 3
+Split 15 6 Right 99 ↝ 5
+Split 15 2 K 99 ↝ 99
+```
+
+For `Split 15 6`, the first product is $\gcd(15,6)=3$ and the remaining product is $15/3=5$. Since 5 divides $6-1$, the split succeeds. With input 2 the products would be 1 and 15, but 15 does not divide $2-1$. The reverse question can also fail. An even number cannot be one more than a multiple of 4.
+
+**What information does one residue reveal?** Modulo 30, the residue 6 splits the factors into two groups with products 6 and 5. It leaves 2 and 3 together. A second residue, 10, is divisible by 2 and leaves 1 modulo 3, so it separates them. `Fork` hands the two group products to a supplied operator. Give the second split to the first as its receiver, and use `Cons` to collect the results in a list ending at `Nil`.
+
+```text
+PairFold := [fzdv] f d (f v z)
+Fork := [efbz] Cut e b (PairFold f z)
+Fork 6 Cons 30 Nil ↝ [6,5]
+Fork 6 (Fork 10 Cons) 30 Nil ↝ [2,3,5,1]
+Fork 6 (Fork 6 Cons) 15 Nil ↝ [3,1,1,5]
+```
+
+The four positions mean “zero then zero, zero then one, one then zero, one then one.” A product of 1 marks an empty group. Repeating the same question leaves the same factors together. In general $k$ residues allow at most $2^k$ different answers. To distinguish $r$ whole prime powers this way we need $2^k\ge r$. That many questions also suffice. Give each prime power a different sequence of answers, then use `Make` to construct the residue for each column. This construction starts with the factorization in hand.
+
+**What operation can the number perform?** `Project n e` multiplies its input by $e$ and takes the remainder. It preserves the input on factors where $e$ is one, and clears it on factors where $e$ is zero. Applying it twice has the same effect as applying it once. `Flip` interchanges the groups. `Sub` subtracts on natural numbers, stopping at zero.
+
+```text
+Project := [nex] Rem (B e x) n
+Flip := [ne] Rem (Sub (N n) e) n
+Project 15 6 2 ↝ 12
+Project 15 6 12 ↝ 12
+Flip 15 6 ↝ 10
+Project 15 6 10 ↝ 0
+```
+
+Modulo 15, the residues 6 and 10 preserve opposite groups. Passing a number through both projections leaves zero. [Try separating the factors of 30](https://tertiozhang.github.io/algebra-in-sk/#numbers/idempotent-splits) · [Proof and experiment](../../research/idempotent_splits.md)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

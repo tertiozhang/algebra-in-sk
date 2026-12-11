@@ -8,10 +8,10 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
   <link rel="stylesheet" href="lesson.css?v=window1">
-  <script defer src="actions.js?v=perfect1"></script>
-  <script defer src="symbols.js?v=perfect1"></script>
-  <script defer src="numbers.js?v=perfect1"></script>
-  <script defer src="atlas.js?v=perfect1"></script>
+  <script defer src="actions.js?v=split1"></script>
+  <script defer src="symbols.js?v=split1"></script>
+  <script defer src="numbers.js?v=split1"></script>
+  <script defer src="atlas.js?v=split1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1404,6 +1404,15 @@ End reading = Ends d (L−d) R</div>
             <p>A label appears once for each incident edge beyond its last. Reordering the word preserves those degrees. Among all different reorderings, the share of trees containing a given edge is the number of occurrences of either endpoint divided by the word length.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prufer_trees.md">The reversible code and the edge-count proof ↗</a>
           </details>
+        </section>
+        <section class="logicLab" id="idempotent-splits" aria-label="Idempotent residues">
+          <h2>Which factors can two residues tell apart?</h2>
+          <p>Square 6 and divide by 30. The remainder is 6 again. Such a residue is called idempotent. It is zero on some prime-power factors and one on the others.</p>
+          <label>First residue <select id="splitFirst"><option selected>6</option><option>10</option><option>15</option><option>1</option><option>2</option></select></label>
+          <label>Second residue <select id="splitSecond"><option>6</option><option selected>10</option><option>15</option><option>1</option><option>2</option></select></label>
+          <p id="splitResult" aria-live="polite"></p>
+          <p id="splitCells" aria-live="polite"></p>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/idempotent_splits.md">How many residues suffice? ↗</a>
         </section>
         <section class="logicLab" id="perfect-divisors" aria-label="Even perfect numbers">
           <h2>Which sums of proper divisors have two answers?</h2>

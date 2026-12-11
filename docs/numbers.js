@@ -1604,6 +1604,32 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const splitTool = Symbolic.idempotentTools(SK_NUMBERS);
+  const splitFirst = el("splitFirst"), splitSecond = el("splitSecond");
+  function drawSplits() {
+    const probes = [Number(splitFirst.value), Number(splitSecond.value)];
+    const pairs = probes.map(e => splitTool.split(30, e));
+    const failed = pairs.indexOf(null);
+    if (failed >= 0) {
+      const e = probes[failed];
+      el("splitResult").textContent = e + " squared leaves " + (e*e % 30) + " modulo 30. This residue fails the idempotence test.";
+      el("splitCells").textContent = "";
+      return;
+    }
+    const [a,b] = pairs[0];
+    const [e] = splitTool.make(a,b);
+    el("splitResult").textContent = "Split(30, " + probes[0] + ") gives " + a + " and " + b +
+      ". Asking for remainder 0 modulo " + a + " and remainder 1 modulo " + b +
+      " recovers " + e + " modulo 30.";
+    const cells = splitTool.blocks(30, probes);
+    const occupied = cells.filter(b => b > 1).length;
+    el("splitCells").textContent = "Products for the four answer pairs (0,0), (0,1), (1,0), (1,1): " +
+      cells.join(", ") + ". A 1 marks an empty group. By taking groups together or leaving them out, " +
+      "these probes can select " + 2**occupied + " of the 8 possible subsets of {2, 3, 5}.";
+  }
+  splitFirst.onchange = splitSecond.onchange = drawSplits;
+  drawSplits();
+
   const perfect = Symbolic.perfectTools(SK_NUMBERS);
   const perfectFactor = el("perfectFactor"), perfectTarget = el("perfectTarget");
   function choosePerfect() {

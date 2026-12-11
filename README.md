@@ -186,6 +186,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [Can the lamps tell you which buttons were pressed?](book/en/natural-numbers.md#can-the-lamps-tell-you-which-buttons-were-pressed) Reverse a divisibility pass by switching the order of two SK actions. The first lit position determines when the whole board returns. [Try the switchboard](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-lamps)
 
+[Which residues can tell factors apart?](book/en/natural-numbers.md#which-residues-can-tell-factors-apart) Recover coprime factors from a residue that survives squaring. Two such residues can distinguish four prime-power factors. [Change the residues](https://tertiozhang.github.io/algebra-in-sk/#numbers/idempotent-splits)
+
 [Which divisors can we add in two different ways?](book/en/natural-numbers.md#which-divisors-can-we-add-in-two-different-ways) Build 28 from 7, recover 7 from 28, and account for every equal pair of divisor sums with two exchanges. [Choose a target](https://tertiozhang.github.io/algebra-in-sk/#numbers/perfect-divisors)
 
 [Can a factorial end in exactly five zeros?](book/en/natural-numbers.md#can-a-factorial-end-in-exactly-five-zeros) Two integer endpoints give every answer. Bases 5, 10 and 120 count the same zeros on every factorial, and the first nonzero reading explains why. [Change the base](https://tertiozhang.github.io/algebra-in-sk/#numbers/factorial-zeros)

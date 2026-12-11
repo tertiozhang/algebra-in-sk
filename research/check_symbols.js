@@ -1134,6 +1134,27 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
 }
 
 {
+  const tool = Symbolic.idempotentTools(SK_NUMBERS);
+  const inputs = [6,10,15,1,2];
+  const factors = [2,3,5];
+  for (const x of inputs) {
+    const pair = tool.split(30,x);
+    if (x*x % 30 !== x) { assert.equal(pair,null); continue; }
+    assert.ok(pair && pair[0]*pair[1] === 30);
+    assert.equal(x%pair[0],0);
+    assert.equal(x%pair[1],1%pair[1]);
+    assert.deepEqual(Array.from(tool.make(...pair)),[x,30]);
+    for (const y of inputs.filter(y => y*y % 30 === y)) {
+      const expected = [1,1,1,1];
+      for (const p of factors) expected[2*(x%p)+y%p] *= p;
+      assert.deepEqual(Array.from(tool.blocks(30,[x,y])),expected);
+    }
+  }
+  assert.equal(tool.make(2,4),null);
+  console.log("Two modular idempotents separate prime-power factors");
+}
+
+{
   const perfect = Symbolic.perfectTools(SK_NUMBERS);
   for (const [q,n] of [[3,6],[7,28],[11,0],[15,0],[31,496]]) {
     assert.equal(perfect.build(q),n);
