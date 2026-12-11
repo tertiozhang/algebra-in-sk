@@ -951,6 +951,24 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
   console.log("30 SK actions, orbit lengths and power certificates");
 }
 
+{
+  const run = Symbolic.rootLiftTools(SK_NUMBERS);
+  const expected=["0,2","","0,4","","7","18"];
+  expected.forEach((s,i)=>assert.equal(run.lift(i).roots.join(),s));
+  const words=new Set();
+  for (let n=0;n<64;n++) {
+    const input=Array.from({length:6},(_,i)=>n>>i&1);
+    const {bits}=run.complete(input);
+    assert.equal(bits.slice(0,6).join(),input.join());
+    assert.equal(bits[6],bits[0]^bits[2]^bits[4]);
+    assert.equal(bits[7],bits[1]^bits[3]^bits[5]);
+    words.add(bits.join(""));
+  }
+  assert.equal(words.size,64);
+  assert.ok(!words.has("00000001"));
+  console.log("6 local lifts and 64 distinct polynomial continuations modulo 16");
+}
+
 const meetClocks = Symbolic.clockTools(SK_NUMBERS);
 const smallClocks = [null];
 for (let m = 1; m <= 4; m++) for (let a = 0; a < m; a++) smallClocks.push([a, m]);

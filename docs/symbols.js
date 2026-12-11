@@ -879,6 +879,50 @@ const Symbolic = (() => {
     return {trees,name,inspect,diagonals,flip};
   }
 
+  function rootLiftTools(data) {
+    const {numeral,I,N} = numbers(data), {value} = partitionTools(data);
+    const terms=Object.fromEntries(Object.entries(data.rootLifts.terms).map(([k,s])=>[k,parse(s)]));
+    const readers=data.rootLifts.readers.map(s=>parse(s)), zero=numeral(0);
+    const cases=[[2,2,0,0],[2,4,2,0],[2,4,0,0],[2,2,1,1],[5,5,2,1],[5,5,3,1]];
+    const memo=new Map();
+    function lift(index) {
+      if (memo.has(index)) return memo.get(index);
+      const [p,m,a,c]=cases[index], f=x=>x*x+c;
+      let table=I;
+      for (let s=p-1;s>=0;s--) {
+        let inv=0;
+        if (s) {inv=1; while (s*inv%p!==1) inv++;}
+        table=apply(terms.pair,numeral(inv),table);
+      }
+      const response=apply(terms.lift,numeral(p),numeral(m),[terms.look,table],
+        c ? terms.plusOne : terms.square,numeral(a));
+      const code=value(apply(response,numeral(p+1),N,zero));
+      const digits=code===p+1 ? Array.from({length:p},(_,j)=>j) : code ? [code-1] : [];
+      const roots=digits.map(t=>a+m*t), candidates=Array.from({length:p},(_,t)=>a+m*t);
+      if (roots.join()!==candidates.filter(x=>f(x)%(p*m)===0).join()) throw Error("Lift disagrees with substitution");
+      const u=f(a)/m%p, v=f(a+m)/m%p, report={p,m,a,c,u,v,roots,candidates};
+      memo.set(index,report);
+      return report;
+    }
+    function complete(input) {
+      const term=apply(terms.complete,...input.map(b=>b ? "K":zero));
+      const bits=readers.map(r=>value(apply(term,r,I,zero)));
+      let diffs=[...input];
+      const coeff=[];
+      for (const scale of [8,8,4,4,1,1]) {
+        coeff.push(scale*diffs[0]);
+        diffs=diffs.slice(1).map((b,j)=>b^diffs[j]);
+      }
+      for (let x=0;x<16;x++) {
+        let y=0;
+        for (let j=coeff.length-1;j>=0;j--) y=coeff[j]+(x-j)*y;
+        if ((y%16+16)%16!==8*bits[x%8]) throw Error("Interpolated polynomial disagrees with SK");
+      }
+      return {bits,coeff};
+    }
+    return {cases,lift,complete};
+  }
+
   function primitiveRootTools(data) {
     const {B,I,numeral} = numbers(data), {value} = partitionTools(data);
     const {terms,examples,points} = data.primitiveRoots;
@@ -2339,5 +2383,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, harmonicTools, integerMeanTools, primitiveRootTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, harmonicTools, integerMeanTools, primitiveRootTools, rootLiftTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

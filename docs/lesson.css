@@ -375,6 +375,14 @@
 #primRootCycle .unit{color:#175738;background:#d9f1e5;font-weight:650}
 #primitive-roots #primRootResult{color:var(--ink);font-weight:650}
 #primRootChecks{padding-left:1.35em}
+#liftGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:620px}
+#liftGrid button,#liftGrid output{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 10px;border:1px solid #91b7a2;border-radius:6px;background:#e4f2e9;color:#164932;font:inherit;line-height:1.3}
+#liftGrid button{cursor:pointer}
+#liftGrid output{border-style:dashed}
+#liftGrid .stopped{background:#fbeae0;color:#743710;border-color:#cc9d83}
+#liftGrid small{font-size:.72rem}
+#liftLocalResult,#liftPolynomial{font-variant-numeric:tabular-nums}
+@media(max-width:460px){#liftGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #fsAreas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#f6f7fb;border-radius:12px;padding:16px 6px}
 #fsAreas>div{display:grid;justify-items:center;align-items:end;gap:8px;grid-template-rows:84px auto;font-variant-numeric:tabular-nums}
 #fsAreas span{display:block;background:#6658d6;border-radius:3px;aspect-ratio:1;max-width:100%}

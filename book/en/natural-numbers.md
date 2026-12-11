@@ -5593,4 +5593,81 @@ Given only the two orders, multiply together the primes with **matching positive
 
 [Combine two multipliers](https://tertiozhang.github.io/algebra-in-sk/#numbers/primitive-roots) · [Replay the reductions](../../research/primitive_roots.py)
 
+## How can the same remainder table continue?
+
+Put 2 into `x²+1` to get 5. Division by 5 leaves zero, so 2 is a **root modulo 5**. Now divide by 25. The residues 2, 7, 12, 17 and 22 all reduce to 2 modulo 5. Which ones are still roots? Try just the first two.
+
+### Give the polynomial to the program
+
+Pass from modulus `m=pᵏ` to `pm`, where p is prime and k is at least one. Let a be the starting root. Every candidate has the form `a+tm` with `0≤t<p`. `Lift` takes the polynomial as a function and returns an operator. Give the operator three actions for **all digits, one digit, or no digits**. Below, `Read` reports these outcomes as p+1, 1+t and 0 respectively.
+
+```text
+Every := [ayz] a
+Empty := [ayz] z
+Only  := [tayz] y t
+Read  := [pr] r (N p) N 0
+Mult  := [pxy] Rem (B x y) p
+Sub   := [pxy] Rem (A y (B (P p) x)) p
+Pick  := [piud] d (K (Only (Mult p (i d) (Sub p u 0)))) (u (K Empty) Every)
+Line  := [piuv] Pick p i u (Sub p u v)
+```
+
+`Mult p x y` gives the remainder of the product. `Sub p x y` gives the remainder of `y−x`. The input `i` looks up a multiplicative inverse modulo p. For instance, the inverse of 2 modulo 5 is 3 because `2×3` leaves remainder 1. `Line` takes the first two readings u and v. `Pick` uses their difference d to select an action. `N` adds one, `P` steps back, `A` adds and `B` multiplies Church numerals.
+
+```text
+Sample := [pmfx] Rem (DivMod (f x) m K) p
+Lift   := [pmifa] Line p i (Sample p m f a) (Sample p m f (A a m))
+Square := [x] B x x
+Plus   := B N Square
+Tail   := [t] t 0
+Look   := [lx] x Tail l K
+Inv    := Look (Pair 0 (Pair 1 (Pair 3 (Pair 2 (Pair 4 I)))))
+```
+
+`DivMod n m K` takes the quotient. Since a is a root, both `f(a)` and `f(a+m)` divide exactly by m. `Sample` divides by m and takes the quotient modulo p. `Square` squares its input and `Plus` adds one to its square. `Inv` stores the inverses of 1, 2, 3 and 4 modulo 5, in order 1, 3, 2 and 4.
+
+```text
+Sample 5 5 Plus 2 ↝ 1
+Sample 5 5 Plus 7 ↝ 0
+Read 5 (Lift 5 5 Inv Plus 2)   ↝ 2
+Read 5 (Lift 5 5 Inv Plus 3)   ↝ 4
+Read 2 (Lift 2 2 I Square 0)   ↝ 3
+Read 2 (Lift 2 4 I Square 2)   ↝ 0
+Read 2 (Lift 2 4 I Square 0)   ↝ 3
+```
+
+For `Plus`, the readings at 2 and 7 are 1 and 0 because `5÷5=1` and `50÷5=10`. Going from 1 to 0 modulo 5 amounts to adding 4. All five candidates follow this same step, giving **1, 0, 4, 3, 2**. Only the second entry is zero. Its digit is 1 and the lifted root is `2+1×5=7`. The operator returns `Only 1`, which `Read` displays as 2.
+
+Why does the step stay the same? Expand each power of `a+tm` in the polynomial. Every term with two factors of m is divisible by pm. What survives is a constant plus a multiple of t. Each step therefore adds the same number modulo p.
+
+Try squaring. From 0 modulo 2, both 0 and 2 are roots modulo 4. From 2 modulo 4, the squares of 2 and 6 both leave remainder 4 modulo 8, so this branch stops. From 0 modulo 4, both 0 and 4 still work.
+
+### Can eight positions stop independently?
+
+Now suppose all we know is a table. An integer-coefficient polynomial H gives remainder zero modulo 8 at every integer input. Modulo 16 its output can be 0 or 8. Record these as 0 and 1, with 1 meaning that the root stops.
+
+```text
+Xor      := [ab] a (b 0 K) b
+Complete := [abcdefh] h a b c d e f (Xor a (Xor c e)) (Xor b (Xor d f))
+AtSix    := [abcdefgh] g
+AtSeven  := [abcdefgh] h
+```
+
+`K` represents true and `0=K I` represents false. `Xor` gives true when its two inputs differ. `Complete` takes six Boolean choices for positions 0 through 5 and returns a table with eight entries. To fill in positions 6 and 7, group positions 0, 2, 4, 6 together. An even number of them must be true. The same holds for 1, 3, 5, 7. Three entries in each group are already known, which determines the fourth.
+
+```text
+Table := Complete 0 0 0 0 0 K
+```
+
+```text
+Table AtSix 1 0   ↝ 0
+Table AtSeven 1 0 ↝ 1
+```
+
+Among the first six positions only 5 stops, so 7 must stop too. One polynomial realizing this table is `H(x)=x(x−1)(x−2)(x−3)(x−4)`. At each of 0 through 4 the product has a zero factor. At 5, 6 and 7 it gives 120, 720 and 2520, with remainders **8, 0, 8** modulo 16. The table repeats when the input increases by eight. Both candidates above each old root therefore lift together or stop together.
+
+As H ranges over integer-coefficient polynomials, the first six entries can be chosen freely. Each choice has a polynomial witness, giving `2⁶=64` continuations. Fixing the polynomial selects one particular continuation. [General proof](../../research/root_lifts.md)
+
+[Toggle six positions and see the corresponding polynomial](https://tertiozhang.github.io/algebra-in-sk/#numbers/root-lifts) · [Replay the reductions](../../research/root_lifts.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

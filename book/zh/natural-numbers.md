@@ -5593,4 +5593,81 @@ Weight Large ↝ 2
 
 [试着组合两个乘数](https://tertiozhang.github.io/algebra-in-sk/#numbers/primitive-roots) · [重放 SK 演算](../../research/primitive_roots.py)
 
+## 同一张余数表下一步可以怎么变
+
+把 2 代入 `x²+1` 得 5。它除以 5 余 0，所以称 2 为这个多项式**模 5 的根**。改用 25，余数为 2、7、12、17、22 的数，除以 5 都余 2。哪些仍然是根？只需试前两个。
+
+### 让多项式自己进入演算
+
+从模 `m=pᵏ` 升到模 `pm`，其中 p 是素数，k 至少为 1。把起始根记作 a。一条支路上的候选数都可写为 `a+tm`，其中 `0≤t<p`。一般做法是让 `Lift` 接收多项式代表的函数，再返回一个算子。调用它时给三个动作，分别处理**所有 t、唯一的 t、没有 t**。下式的 `Read` 把这三种结果读成数字，依次是 p+1、1+t、0。
+
+```text
+Every := [ayz] a
+Empty := [ayz] z
+Only  := [tayz] y t
+Read  := [pr] r (N p) N 0
+Mult  := [pxy] Rem (B x y) p
+Sub   := [pxy] Rem (A y (B (P p) x)) p
+Pick  := [piud] d (K (Only (Mult p (i d) (Sub p u 0)))) (u (K Empty) Every)
+Line  := [piuv] Pick p i u (Sub p u v)
+```
+
+`Mult p x y` 算乘积的余数。`Sub p x y` 算 `y−x` 的余数。`i` 是模 p 的乘法逆元表。比如模 5 时，2 的逆元是 3，因为 `2×3` 除以 5 余 1。`Line` 接收头两次读数 u、v，`Pick` 按它们的差 d 选择下一步。`N` 加一，`P` 退一步，`A` 加，`B` 在 Church 数上做乘法。
+
+```text
+Sample := [pmfx] Rem (DivMod (f x) m K) p
+Lift   := [pmifa] Line p i (Sample p m f a) (Sample p m f (A a m))
+Square := [x] B x x
+Plus   := B N Square
+Tail   := [t] t 0
+Look   := [lx] x Tail l K
+Inv    := Look (Pair 0 (Pair 1 (Pair 3 (Pair 2 (Pair 4 I)))))
+```
+
+`DivMod n m K` 取整除的商。已知 a 是根，`f(a)` 和 `f(a+m)` 都能整除以 m。`Sample` 先除以 m，再看商除以 p 余几。`Square` 给出平方，`Plus` 给出平方加一。`Inv` 存模 5 时 1、2、3、4 的逆元，依次是 1、3、2、4。
+
+```text
+Sample 5 5 Plus 2 ↝ 1
+Sample 5 5 Plus 7 ↝ 0
+Read 5 (Lift 5 5 Inv Plus 2)   ↝ 2
+Read 5 (Lift 5 5 Inv Plus 3)   ↝ 4
+Read 2 (Lift 2 2 I Square 0)   ↝ 3
+Read 2 (Lift 2 4 I Square 2)   ↝ 0
+Read 2 (Lift 2 4 I Square 0)   ↝ 3
+```
+
+`Plus` 在 2 和 7 的读数依次是 1、0，因为 `5÷5=1`，`50÷5=10`。模 5 时从 1 走到 0 等于加 4。接下来所有候选的读数按同一个步长走，为 **1、0、4、3、2**。只有第二项为零，故唯一的 t 是 1，模 25 的根是 `2+1×5=7`。算子返回 `Only 1`，`Read` 把它读成 2。
+
+为什么能一直用这个步长？把多项式里的每一项展开成 `a+tm` 的幂。含两个 m 的项都能整除以 pm，剩余部分只有常数和 t 的一次项。所以每走一步，新的余数都增加同一个数。
+
+再试平方。从 0 模 2 出发，到模 4 时 0 和 2 都是根。从 2 模 4 往上，2 和 6 的平方除以 8 都余 4，这一支中断。从 0 模 4 往上，0 和 4 仍然都是根。
+
+### 八个位置能不能各自选择中断
+
+现在给出的信息只有一张表。某个整系数多项式 H，无论输入什么整数，除以 8 都余 0。改用 16，输出可能为 0 或 8。把前者记为 0，后者记为 1。这里的 1 表示这一位置的根中断。
+
+```text
+Xor      := [ab] a (b 0 K) b
+Complete := [abcdefh] h a b c d e f (Xor a (Xor c e)) (Xor b (Xor d f))
+AtSix    := [abcdefgh] g
+AtSeven  := [abcdefgh] h
+```
+
+`K` 表示真，`0=K I` 表示假。`Xor` 在两个输入不同的时候给出真。`Complete` 接收位置 0 到 5 的六个真假选择，再交回一张八项表。它怎样填写位置 6 和 7？把 0、2、4、6 上的四项放一起，其中真值必须有偶数个。1、3、5、7 上也必须有偶数个。两组各有三项已经知道，第四项就确定了。
+
+```text
+Table := Complete 0 0 0 0 0 K
+```
+
+```text
+Table AtSix 1 0   ↝ 0
+Table AtSeven 1 0 ↝ 1
+```
+
+这里前六项中只有位置 5 中断，于是位置 7 也要中断。一个实现这张表的多项式是 `H(x)=x(x−1)(x−2)(x−3)(x−4)`。代入 0 到 4，乘积都有零因子。代入 5、6、7，依次得到 120、720、2520，除以 16 的余数是 **8、0、8**。输入再加 8 时表重复，因此每个旧根的两个候选要么都延伸，要么都中断。
+
+允许改变 H 的整系数表达式，前六个位置可以任意选择。每个选择都有一个具体多项式，全部共有 `2⁶=64` 种延伸。固定 H 的表达式后，其中一种就完全确定了。[中文证明](../../研究日志.md#L8427)
+
+[切换六个位置并查看对应多项式](https://tertiozhang.github.io/algebra-in-sk/#numbers/root-lifts) · [重放演算](../../research/root_lifts.py)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。

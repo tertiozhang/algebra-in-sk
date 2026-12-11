@@ -1550,6 +1550,43 @@
     rdObserver.observe(el("repetends"));
   } else rdShow();
 
+  const liftRun=Symbolic.rootLiftTools(SK_NUMBERS), liftCase=el("liftCase");
+  const liftInput=[0,0,0,0,0,1];
+  const liftTiles=Array.from({length:8},(_,j)=>{
+    const tile=document.createElement(j<6?"button":"output");
+    if (j<6) {
+      tile.type="button";
+      tile.setAttribute("aria-label","Stop roots at residue "+j);
+      tile.onclick=()=>{liftInput[j]^=1; drawLiftWord();};
+    }
+    el("liftGrid").append(tile);
+    return tile;
+  });
+  function drawLiftWord() {
+    const {bits,coeff}=liftRun.complete(liftInput);
+    liftTiles.forEach((tile,j)=>{
+      const stopped=!!bits[j], title=document.createElement("strong"), state=document.createElement("small");
+      title.textContent="x = "+j;
+      state.textContent=(j>=6?"Inferred · ":"")+(stopped?"both stop":"both lift");
+      tile.classList.toggle("stopped",stopped);
+      if (j<6) tile.setAttribute("aria-pressed",String(stopped));
+      tile.replaceChildren(title,state);
+    });
+    const terms=coeff.flatMap((c,j)=>c ? [j===0?String(c):(c===1?"":String(c))+(j===1?"x":"(x)"+["","","₂","₃","₄","₅"][j])] : []);
+    el("liftPolynomial").textContent="H(x) = "+(terms.join(" + ")||"0")+". At x = 0 through 7 its remainders modulo 16 are "+bits.map(b=>8*b).join(", ")+".";
+  }
+  function drawLiftCase() {
+    const {p,m,a,u,v,roots,candidates}=liftRun.lift(+liftCase.value);
+    const outcome=roots.length===p ? "All "+p+" candidates are roots." :
+      roots.length ? "Only "+roots[0]+" is a root." : "No candidate is a root.";
+    el("liftLocalResult").textContent="Candidates modulo "+(p*m)+" are "+candidates.join(", ")+". "+outcome;
+    el("liftSamples").textContent="After dividing by "+m+", the values at "+a+" and "+(a+m)+
+      " give digits "+u+" and "+v+" modulo "+p+". Each step adds "+((v-u+p)%p)+" modulo "+p+".";
+  }
+  liftCase.onchange=drawLiftCase;
+  drawLiftCase();
+  drawLiftWord();
+
   const primRoot=Symbolic.primitiveRootTools(SK_NUMBERS);
   const primRootCase=el("primRootCase"), primRootMode=el("primRootMode");
   function showPrimitiveRoot() {

@@ -118,6 +118,7 @@ function select() {
     if (view === "harmonic") $("harmonic").scrollIntoView({block:"start"});
     if (view === "integer-mean") $("integer-mean").scrollIntoView({block:"start"});
     if (view === "primitive-roots") $("primitive-roots").scrollIntoView({block:"start"});
+    if (view === "root-lifts") $("root-lifts").scrollIntoView({block:"start"});
     if (view === "clocks") $("clocks").scrollIntoView({block:"start"});
     if (view === "rationals") $("rationals").scrollIntoView({block:"start"});
     if (view === "root-two") $("root-two").scrollIntoView({block:"start"});

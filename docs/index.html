@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=roots1">
-  <script defer src="actions.js?v=roots1"></script>
-  <script defer src="symbols.js?v=roots1"></script>
-  <script defer src="numbers.js?v=roots1"></script>
-  <script defer src="atlas.js?v=roots1"></script>
+  <link rel="stylesheet" href="lesson.css?v=lift1">
+  <script defer src="actions.js?v=lift1"></script>
+  <script defer src="symbols.js?v=lift1"></script>
+  <script defer src="numbers.js?v=lift1"></script>
+  <script defer src="atlas.js?v=lift1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1200,6 +1200,25 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <p>A nonzero residue selects a leaf in a table. Multiplying by a fixed number acts on that selector. The program computes the exponent from the two factored cycle lengths, composes the actions and checks the displayed powers. The page independently walks the orbit using ordinary multiplication.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/primitive_roots.md">Proof of the exponent rule and the minimum number of return tests ↗</a>
           </details>
+        </section>
+        <section class="logicLab" id="root-lifts" aria-label="Lifting polynomial roots">
+          <h2>Which roots survive the next modulus?</h2>
+          <p>Start with a residue that solves the equation. Each candidate in the next row reduces to that same starting residue.</p>
+          <div class="logicInputs"><label>Equation and starting root <select id="liftCase">
+            <option value="0">x² · 0 modulo 2</option><option value="1">x² · 2 modulo 4</option>
+            <option value="2">x² · 0 modulo 4</option><option value="3">x² + 1 · 1 modulo 2</option>
+            <option value="4" selected>x² + 1 · 2 modulo 5</option><option value="5">x² + 1 · 3 modulo 5</option>
+          </select></label></div>
+          <div aria-live="polite"><p id="liftLocalResult"></p><p id="liftSamples"></p></div>
+          <h3>Design a continuation from 8 to 16</h3>
+          <p>Start with a polynomial that gives zero everywhere modulo 8. Toggle the first six residues to choose which roots stop. The last two follow from those choices. Each tile covers both x and x+8 modulo 16.</p>
+          <div id="liftGrid" aria-label="Roots modulo 8 and their lifts"></div>
+          <p id="liftLaw">Among the even positions, an even number must stop. The same rule holds among the odd positions.</p>
+          <details><summary>See an integer polynomial for these choices</summary>
+            <p id="liftPolynomial" aria-live="polite"></p>
+            <p>(x)ⱼ is the product of j consecutive integers starting at x and counting down. The empty product is 1.</p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/root_lifts.md">Why six choices are possible and sufficient ↗</a>
         </section>
         <section class="logicLab" id="clocks" aria-label="Intersecting clocks">
           <h2>When do the clocks ring together?</h2>
