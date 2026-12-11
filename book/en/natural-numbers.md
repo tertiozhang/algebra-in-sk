@@ -7029,4 +7029,62 @@ Power 24 2 4 ↝ 16
 
 Among all positive moduli, only **8 and 24** require raising the exponent of the unit group, from 2 to 4 in both cases. The proof covers arbitrarily large moduli. [Change the power at each step](https://tertiozhang.github.io/algebra-in-sk/#numbers/power-arrivals) · [Why only two exceptions occur](../../research/power_arrivals.md)
 
+## How can a route describe an integer solution?
+
+Look for three positive integers $x,y,z$ in increasing or equal order such that $x^2+y^2+z^2=3xyz$. For $(1,2,5)$ both sides equal 30. A solution is called a **Markov triple**. Keep 2 and 5 and replace 1 by $3\times2\times5-1=29$. This gives another solution, $(2,5,29)$. Replacing 29 by the same rule gives back 1.
+
+**Why does the swap work?** Keep $x,y$ fixed and rearrange the equation as $z(3xy-z)=x^2+y^2$. Its two factors can trade places. Both $z$ and $3xy-z$ can therefore serve as the third number. This is the operator `Other`. Below, `B` on two numerals multiplies them. `Sub` subtracts, stopping at zero. `Triple` hands three numbers to a receiver, and `[xyz] z` selects the third. On a solution the subtraction always leaves a positive number.
+
+```text
+Other := [xyz] Sub (B 3 (B x y)) z
+GoL := [t] t ([xyz] Triple x z (Other x z y))
+GoR := [t] t ([xyz] Triple y z (Other y z x))
+Other 2 5 29 ↝ 1
+Other 2 5 1 ↝ 29
+GoL (Triple 1 1 2) ([xyz] z) ↝ 5
+GoR (Triple 1 2 5) ([xyz] z) ↝ 29
+```
+
+**Why do we find every solution?** For a sorted solution other than $(1,1,1)$ and $(1,1,2)$, replacing the largest number gives a number smaller than the old middle one. Replacing either of the others makes the maximum grow. Every solution except the root $(1,1,1)$ therefore has one smaller neighbor. For example, $(2,5,29)$ goes back to $(1,2,5)$, then to $(1,1,2)$ and finally to $(1,1,1)$. The decreasing numbers cannot fall forever. [Proof of the descent inequality](../../research/markov_routes.md#descent-and-its-two-exceptions)
+
+For the outward route from $(1,1,2)$, write L to keep the smallest and largest numbers, or R to keep the middle and largest. The first two entries coincide at the start, so we name that single turn L. Thus **LR** is the complete address of $(2,5,29)$. The address describes the entire sorted triple. Given only its largest member, we lack the two other inputs to the return rule.
+
+`Step` checks one move. It selects `a,b` at the two starting triples, passes the parent to `l` or `r` when it can continue, and selects `m` on failure. Here `Le` tests less than or equal, `Eq` tests equality, and `N` adds one. `Route` puts these choices together. Supply “add one” for both turns to read the length. The value 99 marks failure in the examples. The candidate $(1,4,10)$ passes the first step but reaches $(1,2,4)$, where the next step fails.
+
+```text
+Return := [xylrmu] u (K (Le (N u) y (Le x u (l (Triple x u y)) (r (Triple u x y))) m)) m
+Tip := [zabm] Eq z 1 a (Eq z 2 b m)
+Case := [ablrmxyz] Le 1 x (Le x y (Le y z (Eq y 1 (Tip z a b m) (Return x y l r m (Other x y z))) m) m) m
+Step := [tablrm] t (Case a b l r m)
+Fold := [gablrhmt] Step t (h a) (h b) (g g a b l r (B h l) m) (g g a b l r (B h r) m) m
+Route := [tablrm] Fold Fold a b l r I m t
+Step (Triple 2 5 29) 0 0 I I 99 ([xyz] z) ↝ 5
+Route (Triple 2 5 29) 0 0 N N 99 ↝ 2
+Route (Triple 1 4 10) 0 0 N N 99 ↝ 99
+```
+
+**The same LR can act on functions.** Write two numbers $(u,v)$ on a slip of paper. `Upper` changes them to $(u+v,v)$ and `Lower` changes them to $(u,u+v)$. Now keep two functions $X,Y$ that act on these slips. L retains $X$ and the composite $X\circ Y$. R retains $Y$ and $X\circ Y$. Here `B X Y` means to run $Y$ first and then $X$.
+
+How do we read a number from a function? Supply $(1,0)$ and $(0,1)$. Add the first entry of the first output and the second entry of the second output. The sum is called the **trace** of the matrix. For example, running `Lower` and then `Upper` gives outputs $(2,1)$ and $(1,1)$, with trace $2+1=3$. On this tree the traces of $X,Y,X\circ Y$, each divided by three, give the triple. Below, `Right` takes the second entry and `Quot` takes a quotient. The last line feeds the route read from three numbers directly to the function actions, without first printing LR.
+
+```text
+Upper := [p] p ([xy] Pair (Plus x y) y)
+Lower := [p] p ([xy] Pair x (Plus x y))
+Seed := Pair (B Upper Lower) (B Lower Upper)
+Keep := [p] p ([xy] Pair x (B x y))
+Swap := [p] p ([xy] Pair y (B x y))
+East := Pair 1 0
+North := Pair 0 1
+Trace := [f] Plus (f East K) (f North Right)
+Label := [f] Quot (Trace f) 3
+Decode := [p] p ([xy] Triple (Label x) (Label y) (Label (B x y)))
+Trace (B Upper Lower) ↝ 3
+Decode Seed ([xyz] z) ↝ 2
+Decode (Keep Seed) ([xyz] z) ↝ 5
+Decode (Swap (Keep Seed)) ([xyz] z) ↝ 29
+Decode (Route (Triple 2 5 29) 0 Seed Keep Swap 99) ([xyz] z) ↝ 29
+```
+
+One realization grows by multiplication and subtraction. The other grows by selecting and composing functions. Both decode to the same three numbers at every node. Reduction cost depends on how the result is observed. [Compare the two realizations](https://tertiozhang.github.io/algebra-in-sk/#numbers/markov-routes) · [Why traces follow the same swaps](../../research/markov_routes.md#lifting-the-route-to-column-actions)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

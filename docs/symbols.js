@@ -879,6 +879,52 @@ const Symbolic = (() => {
     return {trees,name,inspect,diagonals,flip};
   }
 
+  function markovTools(data) {
+    const {B, I, numeral} = numbers(data), {observe, read} = partitionTools(data);
+    const ops = Object.fromEntries(Object.entries(data.markovRoutes).map(([k, s]) => [k, parse(s)]));
+    const pair = parse(data.rationals.pair);
+    const pairReader = apply(parse(data.clockMeet.read), "pair", "f", "x");
+    const tripleReader = apply(parse(data.euclid.reader), "triple", "f", "x");
+    const encode = v => apply(ops.triple, ...v.map(numeral));
+    function coordinates(t) {
+      const [[[tag, x], y], z] = observe(apply(t, tripleReader));
+      if (tag !== "triple") throw Error("Malformed Markov triple");
+      return [read(x), read(y), read(z)];
+    }
+    function recover(values) {
+      const moves = [], parents = [values];
+      let t = encode(values);
+      for (;;) {
+        const turn = observe(apply(ops.step, t, "top", "neck", apply("K","L"), apply("K","R"), "miss"));
+        if (turn === "miss") return {root:null, parents};
+        if (turn === "top" || turn === "neck") return {root:turn, path:moves.reverse().join(""), parents};
+        if (turn !== "L" && turn !== "R") throw Error("Malformed Markov turn");
+        moves.push(turn);
+        const parent = coordinates(apply(ops.step, t, "top", "neck", I, I, "miss"));
+        parents.push(parent);
+        t = encode(parent);
+      }
+    }
+    function run(path) {
+      if (typeof path !== "string" || (path !== "" && (path[0] !== "L" || /[^LR]/.test(path)))) {
+        throw Error("A Markov route must be empty or start with L and contain only L and R");
+      }
+      let t = encode([1,1,2]), matrices = ops.seed;
+      for (const turn of path) {
+        t = apply(turn === "L" ? ops.left : ops.right, t);
+        matrices = apply(turn === "L" ? ops.keep : ops.swap, matrices);
+      }
+      const action = apply(matrices, B);
+      const columns = [[1,0],[0,1]].map(v => {
+        const [[tag, x], y] = observe(apply(action, apply(pair, ...v.map(numeral)), pairReader));
+        if (tag !== "pair") throw Error("Malformed matrix column");
+        return [read(x), read(y)];
+      });
+      return {scalar:coordinates(t), lifted:coordinates(apply(ops.decode,matrices)), columns};
+    }
+    return {run, recover};
+  }
+
   function powerArrivalTools(data) {
     const {numeral} = numbers(data);
     const {value, observe, read} = partitionTools(data);
@@ -3069,5 +3115,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, harmonicTools, integerMeanTools, primitiveRootTools, rootLiftTools, heapProbeTools, rulerTools, semigroupTools, coreHookTools, tripleProductTools, prefixPathTools, fairDrawTools, divisorLampTools, powerArrivalTools, idempotentTools, perfectTools, factorialZeroTools, patienceTools, parkingTools, colexTools, chipPathTools, powerTwinTools, windowFiberTools, dominoStripTools, balanceWeightTools, circleOrderTools, pruferTreeTools, hilbertFactorTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, harmonicTools, integerMeanTools, primitiveRootTools, rootLiftTools, heapProbeTools, rulerTools, semigroupTools, coreHookTools, tripleProductTools, prefixPathTools, fairDrawTools, divisorLampTools, markovTools, powerArrivalTools, idempotentTools, perfectTools, factorialZeroTools, patienceTools, parkingTools, colexTools, chipPathTools, powerTwinTools, windowFiberTools, dominoStripTools, balanceWeightTools, circleOrderTools, pruferTreeTools, hilbertFactorTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

@@ -184,6 +184,8 @@
 
 [只看亮着的灯能找回按过的按钮吗？](book/zh/natural-numbers.md#只看亮着的灯能找回按过的按钮吗) 交换两个 SK 操作的次序就能撤销点灯。总盏数固定后，最左边的亮灯就能决定整排的首次复原时间。[试试灯阵](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-lamps)
 
+[怎样用一条路线写出一组整数解？](book/zh/natural-numbers.md#怎样用一条路线写出一组整数解) 同一条 LR 路线既能更新马尔可夫方程的三个数，也能合成两个作用在数对上的 SK 函数。沿唯一的回程读回地址。[切换路线](https://tertiozhang.github.io/algebra-in-sk/#numbers/markov-routes)
+
 [平方会错过哪个余数？](book/zh/natural-numbers.md#平方会错过哪个余数) 模 56 时，2 的三次方是幂等元 8，反复平方却永远错过它。对所有底数共同求指数时，只有模 8 和模 24 需要把单位群的指数提高。[换一种步子](https://tertiozhang.github.io/algebra-in-sk/#numbers/power-arrivals)
 
 [哪些余数能把因子分开？](book/zh/natural-numbers.md#哪些余数能把因子分开) 从一个平方后不变的余数读出两组互素因子，再看两个余数怎样分开四种素数幂。[更换余数](https://tertiozhang.github.io/algebra-in-sk/#numbers/idempotent-splits)

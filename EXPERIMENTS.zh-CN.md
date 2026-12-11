@@ -180,6 +180,8 @@
 
 [倍数灯阵正演和反演](research/divisor_lamps.py) 以操作顺序控制同一 SK 扫描，比较约数和与平方自由商的逆公式。证明最左亮灯决定最小周期，在全部 2047 个不超过十盏的灯阵上核对轨道。[中文推导](研究日志.md#L8738) · [英文证明](research/divisor_lamps.md)
 
+[马尔可夫三元组的下降与生成](research/markov_routes.py) 用唯一父节点读出路线，分别以坐标代换和函数合成执行，并用判别式核对有界解集。[研究日志](研究日志.md#L9054) · [一般证明](research/markov_routes.md)
+
 [乘方何时到达幂等元](research/power_arrivals.py) 用同一组公因数除法恢复目标、指数门槛与迭代轨道的精确周期，解释所有底数的公共指数何时超过单位群指数。[研究日志](研究日志.md#L9038) · [证明和边界](research/power_arrivals.md)
 
 [幂等余数与互素分解](research/idempotent_splits.py) 双向构造余数和因子，按共同余数分组，确定分开所有素数幂所需的最少余数个数及能够生成的幂等元数。[研究日志](研究日志.md#L9024) · [证明与边界](research/idempotent_splits.md)

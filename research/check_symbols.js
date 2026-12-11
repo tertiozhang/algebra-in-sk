@@ -1134,6 +1134,27 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
 }
 
 {
+  const tool = Symbolic.markovTools(SK_NUMBERS);
+  for (const path of ["R", "LX", "L\n"]) assert.throws(() => tool.run(path), /Markov route/);
+  for (const [path, wanted] of [["",[1,1,2]],["L",[1,2,5]],["LL",[1,5,13]],
+      ["LR",[2,5,29]],["LLL",[1,13,34]]]) {
+    const {scalar,lifted,columns} = tool.run(path);
+    assert.deepEqual(Array.from(scalar),wanted);
+    assert.deepEqual(Array.from(lifted),wanted);
+    const [[a,c],[b,d]] = columns;
+    assert.equal(a*d-b*c,1);
+    assert.equal(a+d,3*wanted[2]);
+    const back = tool.recover(wanted);
+    assert.equal(back.root,"neck");
+    assert.equal(back.path,path);
+  }
+  assert.equal(tool.recover([1,1,1]).root,"top");
+  assert.deepEqual(Array.from(tool.recover([1,4,10]).parents, v => Array.from(v)),[[1,4,10],[1,2,4]]);
+  for (const t of [[1,4,10],[0,1,1],[2,1,5]]) assert.equal(tool.recover(t).root,null);
+  console.log("Five Markov routes, scalar and matrix realizations, reverse paths and rejected candidates");
+}
+
+{
   const inspect = Symbolic.powerArrivalTools(SK_NUMBERS);
   for (const n of [3,7,8,15,24,56]) {
     const a = n === 15 ? 6 : 2;

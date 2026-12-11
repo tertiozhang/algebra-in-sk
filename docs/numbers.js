@@ -1604,6 +1604,31 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const markov = Symbolic.markovTools(SK_NUMBERS), markovRoute = el("markovRoute");
+  function drawMarkov() {
+    const choice = markovRoute.value;
+    const run = choice === "invalid" ? null : markov.run(choice);
+    const t = run ? run.scalar : [1,4,10];
+    const show = values => "(" + values.join(", ") + ")";
+    const back = markov.recover(t);
+    el("markovNumbers").textContent = run ? "Coordinate replacement gives " + show(t) + "." :
+      "Candidate " + show(t) + " fails the equation: the sum of squares is 117 and three times the product is 120.";
+    if (run) {
+      const [u,v] = run.columns;
+      el("markovMatrices").textContent = "Function composition gives " + show(run.lifted) +
+        ". The product sends (1, 0) to " + show(u) + " and (0, 1) to " + show(v) +
+        ". Its diagonal sum is " + u[0] + " + " + v[1] + " = " + (u[0]+v[1]) +
+        ", three times the largest number.";
+    } else {
+      el("markovMatrices").textContent = "";
+    }
+    el("markovParents").textContent = "Descent: " + back.parents.map(show).join(" → ") +
+      (back.root === null ? ". Rejected here. No route reaches this candidate." :
+        ". Recovered route: " + (back.path || "empty") + ". The starting triple descends once more to (1, 1, 1).");
+  }
+  markovRoute.onchange = drawMarkov;
+  drawMarkov();
+
   const powerArrival = Symbolic.powerArrivalTools(SK_NUMBERS);
   const arrivalModulus = el("arrivalModulus"), arrivalStride = el("arrivalStride");
   function drawArrival() {

@@ -8,10 +8,10 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
   <link rel="stylesheet" href="lesson.css?v=window1">
-  <script defer src="actions.js?v=arrival1"></script>
-  <script defer src="symbols.js?v=arrival1"></script>
-  <script defer src="numbers.js?v=arrival1"></script>
-  <script defer src="atlas.js?v=arrival1"></script>
+  <script defer src="actions.js?v=markov1"></script>
+  <script defer src="symbols.js?v=markov1"></script>
+  <script defer src="numbers.js?v=markov1"></script>
+  <script defer src="atlas.js?v=markov1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1404,6 +1404,16 @@ End reading = Ends d (L−d) R</div>
             <p>A label appears once for each incident edge beyond its last. Reordering the word preserves those degrees. Among all different reorderings, the share of trees containing a given edge is the number of occurrences of either endpoint divided by the word length.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prufer_trees.md">The reversible code and the edge-count proof ↗</a>
           </details>
+        </section>
+        <section class="logicLab" id="markov-routes" aria-label="Markov triples">
+          <h2>Can a route generate every Markov triple?</h2>
+          <p>Start at (1, 1, 2). At each turn keep the largest number and one other number, then replace the discarded one. L keeps the smaller one, R the middle one. The equal entries at the start give a single first turn, L.</p>
+          <label>Route or candidate <select id="markovRoute">
+            <option value="">Starting triple</option><option>L</option><option>LL</option><option selected>LR</option><option>LLL</option>
+            <option value="invalid">Test (1, 4, 10)</option>
+          </select></label>
+          <p id="markovNumbers" aria-live="polite"></p><p id="markovMatrices"></p><p id="markovParents"></p>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/markov_routes.md">Why each solution has one route ↗</a>
         </section>
         <section class="logicLab" id="power-arrivals" aria-label="Idempotent powers">
           <h2>Can repeated squaring skip an idempotent power?</h2>

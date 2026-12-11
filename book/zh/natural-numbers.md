@@ -7029,4 +7029,62 @@ Power 24 2 4 ↝ 16
 
 在所有正模数里，只有 **8 和 24** 必须把单位群的指数再提高，两者都是从 2 提高到 4。这个结论对任意大的模数都有证明。[试着换步子](https://tertiozhang.github.io/algebra-in-sk/#numbers/power-arrivals) · [为什么只有两个例外](../../research/power_arrivals.md)
 
+## 怎样用一条路线写出一组整数解？
+
+找三个正整数，从小到大写成 $x,y,z$，使 $x^2+y^2+z^2=3xyz$。例如 $(1,2,5)$ 是一组解，左右两边都等于 30。这样的三元组叫作**马尔可夫三元组**。留下 2 和 5，把 1 换成 $3\times2\times5-1=29$，又得到一组解 $(2,5,29)$。再用 29 去换，就会拿回 1。
+
+**为什么能换？** 固定两个数 $x,y$，把等式整理成 $z(3xy-z)=x^2+y^2$。左边的两个因子可以交换，所以 $z$ 和 $3xy-z$ 都能充当第三个数。`Other` 就是这个代换。下面的 `B` 放在数前面表示乘法，`Sub` 表示减到零就停的减法，`Triple` 将三个数交给指定接收者，`[xyz] z` 只看第三个。对真正的解，被减数总是足够大。
+
+```text
+Other := [xyz] Sub (B 3 (B x y)) z
+GoL := [t] t ([xyz] Triple x z (Other x z y))
+GoR := [t] t ([xyz] Triple y z (Other y z x))
+Other 2 5 29 ↝ 1
+Other 2 5 1 ↝ 29
+GoL (Triple 1 1 2) ([xyz] z) ↝ 5
+GoR (Triple 1 2 5) ([xyz] z) ↝ 29
+```
+
+**为什么所有解都能找到？** 对排好序的解，除了 $(1,1,1)$ 和 $(1,1,2)$，把最大的数换掉，新数都比原来中间的数小。换掉任意一个较小的数，最大数都会增长。因此，除了起点 $(1,1,1)$，每组解都只有一个往回走的邻居。例子中，$(2,5,29)$ 回到 $(1,2,5)$，再回到 $(1,1,2)$，最后到 $(1,1,1)$。数越来越小，不会永远走下去。[下降不等式的证明](../../research/markov_routes.md#descent-and-its-two-exceptions)
+
+从 $(1,1,2)$ 出发向外走，L 保留最小数和最大数，R 保留中间数和最大数。第一次因为前两个数相等，只记作 L。所以 **LR** 就是 $(2,5,29)$ 的完整地址。这里的地址对应整个有序三元组。只有最大数时，上面的回程公式还缺另外两个输入。
+
+`Step` 检查一步：遇到起始两组分别选 `a,b`，可以继续便把父节点交给 `l` 或 `r`，走不通就选 `m`。其中 `Le` 判断是否不大于，`Eq` 判断相等，`N` 加一。`Route` 把每次的选择接起来。把 L、R 两个动作都设为加一，就能读出路线长度。例子里的 99 用来标出失败。$(1,4,10)$ 虽然能退到 $(1,2,4)$，第二步就失败了。
+
+```text
+Return := [xylrmu] u (K (Le (N u) y (Le x u (l (Triple x u y)) (r (Triple u x y))) m)) m
+Tip := [zabm] Eq z 1 a (Eq z 2 b m)
+Case := [ablrmxyz] Le 1 x (Le x y (Le y z (Eq y 1 (Tip z a b m) (Return x y l r m (Other x y z))) m) m) m
+Step := [tablrm] t (Case a b l r m)
+Fold := [gablrhmt] Step t (h a) (h b) (g g a b l r (B h l) m) (g g a b l r (B h r) m) m
+Route := [tablrm] Fold Fold a b l r I m t
+Step (Triple 2 5 29) 0 0 I I 99 ([xyz] z) ↝ 5
+Route (Triple 2 5 29) 0 0 N N 99 ↝ 2
+Route (Triple 1 4 10) 0 0 N N 99 ↝ 99
+```
+
+**同一个 LR 还能操作函数。** 拿一张写着两个数 $(u,v)$ 的纸条。`Upper` 把它变成 $(u+v,v)$，`Lower` 把它变成 $(u,u+v)$。现在保存的是两个可以作用在纸条上的函数 $X,Y$。用 L 就留下 $X$ 与合成函数 $X\circ Y$，用 R 就留下 $Y$ 与 $X\circ Y$。这里 `B X Y` 表示先执行 $Y$ 再执行 $X$。
+
+怎样从函数读回数字？分别送入 $(1,0)$ 和 $(0,1)$，取第一个输出的第一项、第二个输出的第二项，把它们相加。这个和叫矩阵的**迹**。例如先做 `Lower` 再做 `Upper`，两次输出是 $(2,1)$ 和 $(1,1)$，所以迹是 $2+1=3$。在这棵树里，将 $X,Y,X\circ Y$ 的迹各除以 3，就读回三元组。下方的 `Right` 取数对的第二项，`Quot` 取商。最后一行直接把从三个数读出的路线交给两个函数，途中无须先把 LR 打印出来。
+
+```text
+Upper := [p] p ([xy] Pair (Plus x y) y)
+Lower := [p] p ([xy] Pair x (Plus x y))
+Seed := Pair (B Upper Lower) (B Lower Upper)
+Keep := [p] p ([xy] Pair x (B x y))
+Swap := [p] p ([xy] Pair y (B x y))
+East := Pair 1 0
+North := Pair 0 1
+Trace := [f] Plus (f East K) (f North Right)
+Label := [f] Quot (Trace f) 3
+Decode := [p] p ([xy] Triple (Label x) (Label y) (Label (B x y)))
+Trace (B Upper Lower) ↝ 3
+Decode Seed ([xyz] z) ↝ 2
+Decode (Keep Seed) ([xyz] z) ↝ 5
+Decode (Swap (Keep Seed)) ([xyz] z) ↝ 29
+Decode (Route (Triple 2 5 29) 0 Seed Keep Swap 99) ([xyz] z) ↝ 29
+```
+
+向外走时，数值写法要算乘积和差，函数写法每一步只做选择和合成。两种写法在树上每个节点都读出相同的三个数。实际规约步数还取决于怎样读出结果。[比较两种写法](https://tertiozhang.github.io/algebra-in-sk/#numbers/markov-routes) · [为什么迹遵守同一条代换](../../research/markov_routes.md#lifting-the-route-to-column-actions)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。
