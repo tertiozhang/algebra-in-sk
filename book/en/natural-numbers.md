@@ -7398,4 +7398,35 @@ Scan Nil Tick 0 r ↝ 0
 
 **What can degrees hide?** Six people with two friends each can form two separate triangles. Open one edge in each triangle and reconnect their four endpoints across the gap to make a six-person ring. Nobody's friend count changes. Every person has two edges, so each component is a cycle of at least three people. Six people can form only these two shapes. There are 20 choices of a first triple. Exchanging the two triples gives the same graph, leaving 10 pairs of triangles. For a ring, fix person 1 at the start. The five others have 120 orders, and reversal gives the same ring, leaving 60. The degree list therefore has exactly 70 labelled realizations. More generally, any two graphs on the same labelled people with the same degree at each label can be joined by a sequence of such legal switches. [Switch two edges](https://tertiozhang.github.io/algebra-in-sk/#numbers/degree-lists) · [Proof for all finite graphs](../../research/degree_lists.md#from-one-realization-to-every-other)
 
+## Can eight letters contain every three-letter word?
+
+Choose A or B three times and you can make eight words. Write letters in a ring. Start at any position and read three letters clockwise. Eight different words need at least eight starting positions. Can eight letters really suffice?
+
+Label A and B by 0 and 1. The term `Ring q n` returns a list of letters for a ring covering all length-n words over q symbols. To build the example, remember the last two letters. Number AA, AB, BA and BB as 0, 1, 2 and 3. `Shift` slides the window. Appending A at AB reads the word ABA and leaves BA as the next ending.
+
+```text
+Shift := [qmva] Div (Plus (B q v) a) m Right
+Run := [qml] Walk (Bank q m l) 0
+Down := [n] n ([fd] Cons (P d) (f (P d))) (K Nil) n
+Uniform := [qm] Run q m (m (Cons (Down q)) Nil)
+Ring := [qn] Uniform q ((P n) (B q) 1)
+AB := Cons 0 (Cons 1 Nil)
+```
+
+`Down 2` lists B first and A second. `Uniform` gives every ending its own copy of this list. `Bank` computes the next ending for each choice. `Walk` uses up one entry on each step, so a return to the same ending must take the next entry. `Right` selects the remainder after division, `B` multiplies in this expression and `P` takes the predecessor. [Expand Bank and Walk into SK](../../research/word_rings.md#the-sk-constructor)
+
+```text
+Down 3 ↝ [2,1,0]
+Shift 2 4 1 0 ↝ 2
+Ring 2 3 ↝ [1,1,1,0,1,0,0,0]
+Run 2 4 (4 (Cons AB) Nil) ↝ [0,1,0,0]
+Ring 3 2 ↝ [2,2,1,2,0,1,1,0,0]
+```
+
+The third line emits **BBBABAAA**. Rotate the same ring to start at AAA and it reads **AAABBBAB**. Its eight successive windows are **AAA, AAB, ABB, BBB, BBA, BAB, ABA, BAA**. The last two cross the seam. All eight starting places are used. A ring with this property is a **de Bruijn cycle**.
+
+**Why save A for last?** Suppose the walk returned to AA and ran out of exits there too soon. The used edges form a closed walk, so arrivals match departures at every ending. The unused edges still balance as well. From any ending with an unused departure, the last A remains available. Follow it. That unused arrival means the next ending also has an unused departure. At most two appended As lead to AA, contradicting exhaustion there. In the fourth line each ending instead prefers A. It emits ABAA and stops. The last exit from BB leads back to BB itself.
+
+With three symbols the last line uses nine positions to cover all two-letter words. With two symbols and words of length three there are exactly two rings up to rotation. The other one starts **AAABABBB**. [Change the four preferences](https://tertiozhang.github.io/algebra-in-sk/#numbers/word-rings) · [Count all the rings](../../research/word_rings.md#counting-the-rings)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

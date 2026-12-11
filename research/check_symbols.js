@@ -1134,6 +1134,29 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
 }
 
 {
+  const inspect = Symbolic.wordRingTools(SK_NUMBERS);
+  const classes = new Set();
+  let complete = 0;
+  for (let mask = 0; mask < 16; mask++) {
+    const first = Array.from({length:4}, (_,i) => (mask >> i) & 1);
+    const {letters, windows, trap} = inspect(first);
+    const found = new Set(windows);
+    assert.equal(found.size, letters.length);
+    assert.equal(letters.length === 8, trap === null);
+    if (letters.length === 8) {
+      const word = letters.join("");
+      classes.add(Array.from({length:8}, (_,i) => word.slice(i) + word.slice(0,i)).sort()[0]);
+      complete++;
+    }
+    if (mask === 0) assert.deepEqual(Array.from(windows),[0,1,2,4]);
+    if (mask === 15) assert.equal(letters.join(""),"11101000");
+  }
+  assert.equal(complete,4);
+  assert.deepEqual([...classes].sort(),["00010111","00011101"]);
+  console.log("All 16 local exit orders, the two universal three-letter rings and early stops");
+}
+
+{
   const {witness, alternative} = Symbolic.degreeListTools(SK_NUMBERS);
   const feasible = [true,false,true,true,true,false,false];
   const native = xs => Array.from(xs, e => Array.from(e));

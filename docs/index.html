@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=degree1">
-  <script defer src="actions.js?v=degree1"></script>
-  <script defer src="symbols.js?v=degree1"></script>
-  <script defer src="numbers.js?v=degree1"></script>
-  <script defer src="atlas.js?v=degree1"></script>
+  <link rel="stylesheet" href="lesson.css?v=ring1">
+  <script defer src="actions.js?v=ring1"></script>
+  <script defer src="symbols.js?v=ring1"></script>
+  <script defer src="numbers.js?v=ring1"></script>
+  <script defer src="atlas.js?v=ring1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1404,6 +1404,15 @@ End reading = Ends d (L−d) R</div>
             <p>A label appears once for each incident edge beyond its last. Reordering the word preserves those degrees. Among all different reorderings, the share of trees containing a given edge is the number of occurrences of either endpoint divided by the word length.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prufer_trees.md">The reversible code and the edge-count proof ↗</a>
           </details>
+        </section>
+        <section class="logicLab" id="word-rings" aria-label="Universal word rings">
+          <h2>Can eight letters contain every three-letter word?</h2>
+          <p>Start with AA. At each two-letter ending, use its preferred letter once, then use the other one on the next visit. Change a preference to see which words the walk reaches.</p>
+          <div class="logicInputs" id="wordRingChoices" role="group" aria-label="First letter to append at each ending"></div>
+          <p id="wordRingVerdict" aria-live="polite"></p>
+          <div id="wordRingWindows" aria-label="Three-letter words in traversal order"></div>
+          <p id="wordRingReason"></p>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/word_rings.md">Why the last exits decide the walk ↗</a>
         </section>
         <section class="logicLab" id="degree-lists" aria-label="Graph degree lists">
           <h2>Can everyone have the requested number of friends?</h2>

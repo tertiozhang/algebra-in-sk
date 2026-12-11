@@ -7398,4 +7398,35 @@ Scan Nil Tick 0 r ↝ 0
 
 **只知道度数，还能漏掉什么？** 六个人各有两个朋友时，可以分成两个三人圈。拆掉两个圈各自的一条边，再把四个端点跨圈连成两对，六个人就围成一个大圈。每个人的度数都没变。因为每人刚好连两条边，每一圈至少要三个人，六人只有这两种形状。在六人中挑三人组成一圈有 20 种选法，两圈互换算同一种，便有 10 种分圈法。六人围成一圈，固定 1 号后其余五人有 120 种排列，顺着数和倒着数是同一圈，便有 60 种。算上编号，这份清单恰好有 70 张图。更一般地，在同一批有编号的人之间，只要两张图的每个人度数都一样，就能经过有限次这样的合法换边把一张变成另一张。[试着换两条边](https://tertiozhang.github.io/algebra-in-sk/#numbers/degree-lists) · [换边证明](../../research/degree_lists.md#from-one-realization-to-every-other)
 
+## 八个字母能装下所有三字母词吗？
+
+只用 A、B，各取三次，共有八个词。如果把字母写成一圈，每个位置都可以当起点，顺时针连读三个字母。要读出八个不同的词，至少要八个起点。真的只用八个字母就够吗？
+
+给 A、B 编号 0、1。用 `Ring q n` 表示由 q 种字母组成、要覆盖所有长度为 n 的词的环。它交回按顺序写出的字母清单。构造时只记住刚读过的两个字母，把 AA、AB、BA、BB 依次编为 0、1、2、3。`Shift` 是移动窗口的动作。例如在 AB 后加 A，读到 ABA，下一站就记为 BA。
+
+```text
+Shift := [qmva] Div (Plus (B q v) a) m Right
+Run := [qml] Walk (Bank q m l) 0
+Down := [n] n ([fd] Cons (P d) (f (P d))) (K Nil) n
+Uniform := [qm] Run q m (m (Cons (Down q)) Nil)
+Ring := [qn] Uniform q ((P n) (B q) 1)
+AB := Cons 0 (Cons 1 Nil)
+```
+
+`Down 2` 交回先 B 后 A 的清单。`Uniform` 给每个两字母结尾发一份自己的清单，`Bank` 算出每种选择的下一站，`Walk` 每走一步就从当前清单取走一项。再回到同一个结尾，只能用剩下的字母。`Right` 从除法结果里取余数，`B` 在这里做乘法，`P` 是前驱。[展开 Bank 和 Walk 的定义](../../research/word_rings.md#the-sk-constructor)
+
+```text
+Down 3 ↝ [2,1,0]
+Shift 2 4 1 0 ↝ 2
+Ring 2 3 ↝ [1,1,1,0,1,0,0,0]
+Run 2 4 (4 (Cons AB) Nil) ↝ [0,1,0,0]
+Ring 3 2 ↝ [2,2,1,2,0,1,1,0,0]
+```
+
+第三行给出 **BBBABAAA**。把同一个环转一下，从 AAA 开始写就是 **AAABBBAB**。依次从八个位置出发，会读到 **AAA、AAB、ABB、BBB、BBA、BAB、ABA、BAA**。最后两个词要跨过书写的接缝。八个位置一个也没浪费。这样的环叫**德布鲁因环**。
+
+**为什么把 A 留到最后？** 假设提前回到起点 AA，把它能走的路都用完了。已经走过的路是一圈，每个结尾的进入和离开次数相同；剩下的路也进出配对。只要某处还有路，它的最后一个 A 就还在。沿着这个 A 前进，到达的地方也一定还有路。至多连续添两个 A 就回到 AA，这和 AA 已经无路可走矛盾。因此这条规则一定能走完。第四行把每处改为先 A 后 B，只走出 ABAA 就停了，BB 留下的最后一步会回到 BB 自己。
+
+这些字母也可以换成三种。最后一行让九个位置恰好覆盖所有两字母词。对于两种字母和三字母词，只把旋转视作同一个环时，一共恰有两个答案，另一个是 **AAABABBB**。[试试改变四处的出发顺序](https://tertiozhang.github.io/algebra-in-sk/#numbers/word-rings) · [怎样数清所有环](../../research/word_rings.md#counting-the-rings)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。

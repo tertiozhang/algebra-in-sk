@@ -1604,6 +1604,31 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const readWordRing = Symbolic.wordRingTools(SK_NUMBERS);
+  const spell = (value, width) => value.toString(2).padStart(width, "0").replaceAll("0","A").replaceAll("1","B");
+  const wordChoices = Array.from({length:4}, (_,i) => {
+    const label = document.createElement("label"), select = document.createElement("select");
+    label.append("After " + spell(i,2) + " ", select);
+    select.add(new Option("A first", "0")); select.add(new Option("B first", "1", true, true));
+    el("wordRingChoices").appendChild(label);
+    return select;
+  });
+  function drawWordRing() {
+    const {letters, windows, trap} = readWordRing(wordChoices.map(select => Number(select.value)));
+    const word = letters.map(x => x ? "B" : "A").join("");
+    el("wordRingVerdict").textContent = windows.length === 8
+      ? word + " is a complete ring. All 8 words occur once."
+      : "The walk emitted " + word + " and stopped at AA after " + windows.length + " of 8 words.";
+    el("wordRingWindows").replaceChildren(...windows.map(w => {
+      const item = document.createElement("code"); item.textContent = spell(w,3); return item;
+    }));
+    el("wordRingReason").textContent = trap
+      ? "These last exits form a cycle away from AA: " + trap.map(v => spell(v,2)).join(" → ") + "."
+      : "Following the last exit from any other ending leads back to AA.";
+  }
+  wordChoices.forEach(select => { select.onchange = drawWordRing; });
+  drawWordRing();
+
   const degreeTool = Symbolic.degreeListTools(SK_NUMBERS);
   const degreeChoice = el("degreeChoice"), degreeSwitch = el("degreeSwitch");
   for (const [i, example] of SK_NUMBERS.degreeLists.examples.entries()) {
