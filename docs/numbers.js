@@ -1604,6 +1604,32 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const powerArrival = Symbolic.powerArrivalTools(SK_NUMBERS);
+  const arrivalModulus = el("arrivalModulus"), arrivalStride = el("arrivalStride");
+  function drawArrival() {
+    const n = Number(arrivalModulus.value), a = n === 15 ? 6 : 2, d = Number(arrivalStride.value);
+    const r = powerArrival(n, a, d);
+    el("arrivalFirst").textContent = "Among all positive powers, the first idempotent is " +
+      a + "^" + r.first + " ≡ " + r.target + " (mod " + n + "). The gcd divisions give " +
+      r.layers.join(" → ") + ". The order on the surviving factor is " + r.period + ".";
+    let x = a;
+    const path = [x];
+    for (let i = 0; i < r.tail + r.cycle; i++) {
+      let next = 1;
+      for (let j = 0; j < d; j++) next = next*x % n;
+      x = next;
+      path.push(x);
+    }
+    const outcome = r.residual === 1 ? "First hit at step " + r.tail + " (the starting residue is step 0)." :
+      "The orbit misses " + r.target + ". The part of the order coprime to " + d + " is " + r.residual + ".";
+    el("arrivalPath").textContent = "Direct residue check: " + path.join(" → ") + ". " + outcome +
+      " The cycle starts at step " + r.tail + " and has length " + r.cycle + ".";
+    el("arrivalCommon").textContent = "For all bases modulo " + n + ", the least common idempotent exponent is " +
+      r.universal + ". The unit group has exponent " + r.groupExponent + ".";
+  }
+  arrivalModulus.onchange = arrivalStride.onchange = drawArrival;
+  drawArrival();
+
   const splitTool = Symbolic.idempotentTools(SK_NUMBERS);
   const splitFirst = el("splitFirst"), splitSecond = el("splitSecond");
   function drawSplits() {

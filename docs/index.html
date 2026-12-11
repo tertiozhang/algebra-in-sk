@@ -8,10 +8,10 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
   <link rel="stylesheet" href="lesson.css?v=window1">
-  <script defer src="actions.js?v=split1"></script>
-  <script defer src="symbols.js?v=split1"></script>
-  <script defer src="numbers.js?v=split1"></script>
-  <script defer src="atlas.js?v=split1"></script>
+  <script defer src="actions.js?v=arrival1"></script>
+  <script defer src="symbols.js?v=arrival1"></script>
+  <script defer src="numbers.js?v=arrival1"></script>
+  <script defer src="atlas.js?v=arrival1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1404,6 +1404,18 @@ End reading = Ends d (L−d) R</div>
             <p>A label appears once for each incident edge beyond its last. Reordering the word preserves those degrees. Among all different reorderings, the share of trees containing a given edge is the number of occurrences of either endpoint divided by the word length.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prufer_trees.md">The reversible code and the edge-count proof ↗</a>
           </details>
+        </section>
+        <section class="logicLab" id="power-arrivals" aria-label="Idempotent powers">
+          <h2>Can repeated squaring skip an idempotent power?</h2>
+          <p>A residue is idempotent if squaring leaves it unchanged. Compare taking every positive power with repeatedly raising the current residue to the same power.</p>
+          <label>Base and modulus <select id="arrivalModulus">
+            <option value="7">2 modulo 7</option><option value="3">2 modulo 3</option>
+            <option value="8">2 modulo 8</option><option value="15">6 modulo 15</option>
+            <option value="24">2 modulo 24</option><option selected value="56">2 modulo 56</option>
+          </select></label>
+          <label>Power at each step <select id="arrivalStride"><option selected>2</option><option>3</option><option>4</option><option>6</option></select></label>
+          <p id="arrivalFirst"></p><p id="arrivalPath" aria-live="polite"></p><p id="arrivalCommon"></p>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/power_arrivals.md">Why only moduli 8 and 24 need a larger common exponent ↗</a>
         </section>
         <section class="logicLab" id="idempotent-splits" aria-label="Idempotent residues">
           <h2>Which factors can two residues tell apart?</h2>

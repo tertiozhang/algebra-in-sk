@@ -127,6 +127,7 @@ function select() {
     if (view === "prefix-paths") $("prefix-paths").scrollIntoView({block:"start"});
     if (view === "fair-draws") $("fair-draws").scrollIntoView({block:"start"});
     if (view === "divisor-lamps") $("divisor-lamps").scrollIntoView({block:"start"});
+    if (view === "power-arrivals") $("power-arrivals").scrollIntoView({block:"start"});
     if (view === "idempotent-splits") $("idempotent-splits").scrollIntoView({block:"start"});
     if (view === "perfect-divisors") $("perfect-divisors").scrollIntoView({block:"start"});
     if (view === "factorial-zeros") $("factorial-zeros").scrollIntoView({block:"start"});

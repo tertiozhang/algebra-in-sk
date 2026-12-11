@@ -6973,4 +6973,60 @@ Project 15 6 10 ↝ 0
 
 6 和 10 在模 15 时刚好保留相反的两组。用两个算子接连筛选，什么都留不下来。[试着区分模 30 的因子](https://tertiozhang.github.io/algebra-in-sk/#numbers/idempotent-splits) · [证明与实验边界](../../research/idempotent_splits.md)
 
+## 平方会错过哪个余数？
+
+从 2 开始，每次乘 2，除以 56 只留余数。得到 **2、4、8、16、32、8**。其中 8 很特别：$8^2=64$，除以 56 还是余 8。这叫**幂等**。现在换一个动作，每次把手里的数平方。走过的是 **2、4、16、32、16**，接着在 16、32 之间循环。明明 8 是 2 的三次方，怎么走不到？因为反复平方只看指数 1、2、4、8、16……，跳过了所有 3 的倍数。
+
+**不用先算那些幂，也能找出 8。** 把模数 56 除以它和底数 2 的最大公因数，反复做这件事：$56\to28\to14\to7$。此时再没有共同因子，停下来。除掉的三层告诉我们，至少要三个 2 相乘才能让结果在模 8 下为零。剩下的 7 和 2 互素；模 7 的 2、4、1 三步回到 1。要同时满足两边，指数必须至少为 3，又必须是 3 的倍数。最早是 3。上节的 `Make 8 7` 直接找模 8 为零、模 7 为一的数，在模 56 下就是 8。
+
+`Quot` 取商，`Gcd` 取最大公因数，`Eq` 按是否相等选择分支。`N` 加一，`P` 减一、减到零就停。`Order u a` 在互素且 $u>1$ 时给出最小的正指数，使 $a$ 的幂在模 $u$ 下回到 1；把模 1 的周期约定为 1。`B` 作用于两个计数时是乘法。读下面的定义时，`Peel a n` 把除掉的层数和剩下的模数交给接收者；`Profile` 再交出周期。`First` 算第一个合适的正指数，`Target` 用互素的两组因子恢复幂等余数。`Power` 把“乘底数再取余”的算子执行指定次数。
+
+```text
+Layer := [an] Quot n (Gcd n a)
+Advance := [gantcv] Eq v 1 (c t n) (g g a (Quot n v) (N t) c)
+Walk := [gantc] Advance g a n t c (Gcd n a)
+Peel := [an] Walk Walk a n 0
+Unit := [ua] Eq u 1 1 (Order u (Rem a u))
+Profile := [naf] Peel a n ([hu] f h u (Unit u a))
+First := [hl] B l (N (Quot (P h) l))
+Target := [nu] Make (Quot n u) u
+Power := [naj] j (Project n a) (Rem 1 n)
+Layer 2 56 ↝ 28
+Layer 2 28 ↝ 14
+Layer 2 14 ↝ 7
+Layer 2 7 ↝ 7
+Profile 7 2 ([hul] l) ↝ 3
+First 3 3 ↝ 3
+Target 56 7 K 99 ↝ 8
+Power 56 2 3 ↝ 8
+```
+
+**换一种步子，结局也会换。** 记层数为 $h$，周期为 $l$。若每步取 $d$ 次方，第 $t$ 步用到的指数是 $d^t$，起点算第零步。先等到 $d^t\ge h$。还需检查 $l$ 能否整除某个 $d^t$。用同一个 `Peel`，这次把 $l$ 里能被 $d$ 带走的因子逐层除尽。剩下的数叫 $c$。若 $c=1$，两次等待都结束时，便第一次到达目标。若 $c>1$，步子永远跨不到目标上。`Timing` 交出进入循环的步数、$c$ 和循环长度，`Max` 取较大的数，`Le` 检查是否不大于。
+
+```text
+Climb := [gdhtx] Le h x t (g g d h (N t) (B d x))
+Wait := [dh] Climb Climb d h 0 1
+ReadClock := [dhfrc] f (Max (Wait d h) r) c (Unit c d)
+Timing := [dhlf] Peel d l (ReadClock d h f)
+Timing 2 3 3 ([tcp] t) ↝ 2
+Timing 2 3 3 ([tcp] c) ↝ 3
+Timing 2 3 3 ([tcp] p) ↝ 2
+Timing 3 3 3 ([tcp] t) ↝ 1
+Timing 3 3 3 ([tcp] c) ↝ 1
+```
+
+对刚才的模 56，平方两步进入长度为二的循环。改成立方，一步就得到 8，此后总是 8。也有**停在原地却没到幂等元**的例子：模 3 的 2 每次立方仍是 2，每次平方却是 1。
+
+**有没有一个指数能照顾同一模数的所有底数？** 把与模数互素的那些余数都送回 1 所需的最小公共正指数，叫单位群的指数。模 24 时它是 2：任一与 24 互素的数都是奇数，平方在模 8 下余 1，在模 3 下也余 1。但底数 2 的平方是 4，而 4 的平方是 16，两者在模 24 下不同。要让所有底数都到达幂等元，还得等到最大的素数幂里的层数消尽。24 含有 $2^3$，所以要找至少为 3 的最小正偶数，答案是 4。同一个 `First` 给出这个公共指数。
+
+```text
+First 3 2 ↝ 4
+Power 8 2 2 ↝ 4
+Power 8 2 4 ↝ 0
+Power 24 2 2 ↝ 4
+Power 24 2 4 ↝ 16
+```
+
+在所有正模数里，只有 **8 和 24** 必须把单位群的指数再提高，两者都是从 2 提高到 4。这个结论对任意大的模数都有证明。[试着换步子](https://tertiozhang.github.io/algebra-in-sk/#numbers/power-arrivals) · [为什么只有两个例外](../../research/power_arrivals.md)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。

@@ -1134,6 +1134,34 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
 }
 
 {
+  const inspect = Symbolic.powerArrivalTools(SK_NUMBERS);
+  for (const n of [3,7,8,15,24,56]) {
+    const a = n === 15 ? 6 : 2;
+    for (const d of [2,3,4,6]) {
+      const r = inspect(n,a,d);
+      let x = a, first = 1;
+      while (x*x % n !== x) { x = x*a % n; first++; }
+      assert.deepEqual([r.first,r.target],[first,x]);
+      const seen = new Map();
+      x = a;
+      while (!seen.has(x)) {
+        seen.set(x,seen.size);
+        x = Number(BigInt(x)**BigInt(d) % BigInt(n));
+      }
+      assert.deepEqual([r.tail,r.cycle],[seen.get(x),seen.size-seen.get(x)]);
+      assert.equal(r.residual === 1,seen.has(r.target));
+      if (seen.has(r.target)) assert.equal(seen.get(r.target),r.tail);
+      const all = k => Array.from({length:n},(_,i) => BigInt(i)**BigInt(k)%BigInt(n))
+        .every(y => y*y%BigInt(n) === y);
+      let common = 1;
+      while (!all(common)) common++;
+      assert.equal(r.universal,common);
+    }
+  }
+  console.log("24 repeated-power orbits, first idempotents and least common exponents");
+}
+
+{
   const tool = Symbolic.idempotentTools(SK_NUMBERS);
   const inputs = [6,10,15,1,2];
   const factors = [2,3,5];

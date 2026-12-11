@@ -6973,4 +6973,60 @@ Project 15 6 10 ↝ 0
 
 Modulo 15, the residues 6 and 10 preserve opposite groups. Passing a number through both projections leaves zero. [Try separating the factors of 30](https://tertiozhang.github.io/algebra-in-sk/#numbers/idempotent-splits) · [Proof and experiment](../../research/idempotent_splits.md)
 
+## Can squaring skip a power?
+
+Start at 2, multiply by 2 each time, and keep the remainder modulo 56. The sequence begins **2, 4, 8, 16, 32, 8**. The residue 8 is special. Its square is 64, which leaves 8 again. We call it **idempotent**. Now square the current number at every step. This time we see **2, 4, 16, 32, 16**, and the last two repeat. How did we miss the cube of 2? Squaring samples exponents 1, 2, 4, 8, 16 and so on. It skips every multiple of 3.
+
+**Find 8 before computing any of the powers.** Divide 56 by its greatest common divisor with 2, then repeat with the quotient. The successive moduli are $56\to28\to14\to7$. At 7 there is no common factor left. The three divisions tell us it takes three copies of 2 before their product is zero modulo 8. On the remaining modulus 7, the powers 2, 4, 1 return to one after three steps. The exponent must be at least 3 and a multiple of 3. The first one is 3. The previous lesson's `Make 8 7` directly constructs the residue that is zero modulo 8 and one modulo 7. This is 8 modulo 56.
+
+`Quot` takes a quotient, `Gcd` takes a greatest common divisor and `Eq` chooses a branch by equality. `N` adds one and `P` subtracts one, stopping at zero. For coprime inputs with $u>1$, `Order u a` gives the least positive exponent returning one modulo $u$. Assign period one to modulus one. Applied to two numerals, `B` multiplies them. In the definitions below, `Peel a n` passes the number of divisions and the surviving modulus to a receiver. `Profile` also supplies the period. `First` gives the first suitable positive exponent and `Target` recovers the idempotent from the coprime factors. `Power` repeats the operator that multiplies by the base and takes the remainder.
+
+```text
+Layer := [an] Quot n (Gcd n a)
+Advance := [gantcv] Eq v 1 (c t n) (g g a (Quot n v) (N t) c)
+Walk := [gantc] Advance g a n t c (Gcd n a)
+Peel := [an] Walk Walk a n 0
+Unit := [ua] Eq u 1 1 (Order u (Rem a u))
+Profile := [naf] Peel a n ([hu] f h u (Unit u a))
+First := [hl] B l (N (Quot (P h) l))
+Target := [nu] Make (Quot n u) u
+Power := [naj] j (Project n a) (Rem 1 n)
+Layer 2 56 ↝ 28
+Layer 2 28 ↝ 14
+Layer 2 14 ↝ 7
+Layer 2 7 ↝ 7
+Profile 7 2 ([hul] l) ↝ 3
+First 3 3 ↝ 3
+Target 56 7 K 99 ↝ 8
+Power 56 2 3 ↝ 8
+```
+
+**Change the step and the destination may change.** Call the number of divisions $h$ and the period $l$. Raising to the $d$-th power each time samples exponent $d^t$ at step $t$, counting the starting residue as step zero. Wait until $d^t\ge h$. We also need $l$ to divide $d^t$. Apply the same `Peel` to $l$, dividing out everything that $d$ can supply, and call what survives $c$. If $c=1$, the first hit comes when both waits are over. If $c>1$, the steps will always skip the target. `Timing` returns the step where the cycle begins, the surviving factor $c$ and the cycle length. `Max` takes the larger number and `Le` tests less than or equal.
+
+```text
+Climb := [gdhtx] Le h x t (g g d h (N t) (B d x))
+Wait := [dh] Climb Climb d h 0 1
+ReadClock := [dhfrc] f (Max (Wait d h) r) c (Unit c d)
+Timing := [dhlf] Peel d l (ReadClock d h f)
+Timing 2 3 3 ([tcp] t) ↝ 2
+Timing 2 3 3 ([tcp] c) ↝ 3
+Timing 2 3 3 ([tcp] p) ↝ 2
+Timing 3 3 3 ([tcp] t) ↝ 1
+Timing 3 3 3 ([tcp] c) ↝ 1
+```
+
+Modulo 56, two squarings enter a cycle of length two. Cubing reaches 8 in one step and stays there. Even a fixed point can miss the idempotent. Modulo 3, cubing 2 gives 2 again, yet its square is 1.
+
+**Can one exponent work for every base?** The least positive exponent sending all residues coprime to a modulus back to one is called the exponent of its unit group. For 24 it is 2. Every number coprime to 24 is odd, and its square is one modulo both 8 and 3. But the square of 2 is 4, and squaring 4 gives 16, a different residue modulo 24. A common exponent must also clear the deepest prime-power component. Since $2^3$ divides 24, take the first positive even exponent at least 3. That gives 4. The same `First` computes the common exponent.
+
+```text
+First 3 2 ↝ 4
+Power 8 2 2 ↝ 4
+Power 8 2 4 ↝ 0
+Power 24 2 2 ↝ 4
+Power 24 2 4 ↝ 16
+```
+
+Among all positive moduli, only **8 and 24** require raising the exponent of the unit group, from 2 to 4 in both cases. The proof covers arbitrarily large moduli. [Change the power at each step](https://tertiozhang.github.io/algebra-in-sk/#numbers/power-arrivals) · [Why only two exceptions occur](../../research/power_arrivals.md)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

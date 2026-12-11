@@ -186,6 +186,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [Can the lamps tell you which buttons were pressed?](book/en/natural-numbers.md#can-the-lamps-tell-you-which-buttons-were-pressed) Reverse a divisibility pass by switching the order of two SK actions. The first lit position determines when the whole board returns. [Try the switchboard](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-lamps)
 
+[Can squaring skip a power?](book/en/natural-numbers.md#can-squaring-skip-a-power) Recover the unique idempotent among all positive powers and decide whether repeated squaring hits it. Only moduli 8 and 24 need a common exponent larger than that of the unit group. [Compare the orbits](https://tertiozhang.github.io/algebra-in-sk/#numbers/power-arrivals)
+
 [Which residues can tell factors apart?](book/en/natural-numbers.md#which-residues-can-tell-factors-apart) Recover coprime factors from a residue that survives squaring. Two such residues can distinguish four prime-power factors. [Change the residues](https://tertiozhang.github.io/algebra-in-sk/#numbers/idempotent-splits)
 
 [Which divisors can we add in two different ways?](book/en/natural-numbers.md#which-divisors-can-we-add-in-two-different-ways) Build 28 from 7, recover 7 from 28, and account for every equal pair of divisor sums with two exchanges. [Choose a target](https://tertiozhang.github.io/algebra-in-sk/#numbers/perfect-divisors)
