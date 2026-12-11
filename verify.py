@@ -34,7 +34,7 @@ EXPERIMENTS = (
     "harmonic",
     "integer_mean",
     "primitive_roots",
-    "root_lifts", "heap_probes", "ruler_distances", "semigroup_carries",
+    "root_lifts", "heap_probes", "ruler_distances", "semigroup_carries", "core_hooks",
     "count_separation", "parallel_counts", "carry_groups",
     "first_last", "square", "program_group", "cube_certificate", "partial_extensions",
     "observable_states", "row_factor", "hidden_groups", "color_capacity",

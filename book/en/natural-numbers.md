@@ -5877,4 +5877,57 @@ Sym 4 Other 1 0 ↝ 1
 
 [Change the steps and try the carry rule](https://tertiozhang.github.io/algebra-in-sk/#numbers/semigroup-carries) · [Replay the SK operators](../../research/semigroup_carries.py)
 
+## If two hook lengths are missing, which others must be missing?
+
+Draw three cells in the top row, with one cell in each of the next two rows, aligned at the left. A cell’s **hook** consists of that cell, the cells to its right in the same row and the cells below it in the same column. Write the hook length inside each cell.
+
+```text
+5  2  1
+2
+1
+```
+
+The upper-left hook has five cells. The diagram avoids 3 and 4, so it answers a question about all diagrams: forbidding 3 and 4 still allows a hook of length 5. Could we do the same with 7? We will get an answer for every target.
+
+Start with the stream of counts from [forward steps](#what-if-we-can-only-move-forwards). At position n it counts the ways to make n from the chosen lengths. `Unit` starts at one way to make zero. `Allow d` permits another step size d any number of times. As in the [ruler lesson](#can-the-distances-identify-the-ruler), a row of marks is an SK term that hands its first mark and the remaining stream to a reader. `At` reads a position starting at 0. `K` marks an occupied position and `0 = K I` marks an empty one. `Positive` turns any nonzero count into an occupied mark.
+
+```text
+Ways := Allow 4 (Allow 3 Unit)
+Positive := [n] n (K K) 0
+Positive (At 5 Ways) 1 0 ↝ 0
+Positive (At 7 Ways) 1 0 ↝ 1
+```
+
+The lengths down the first column determine the whole diagram. In our example they are 5, 2, 1. The first of these counts the two cells below, so its row has 5−2 = 3 cells. The next counts one below, giving 2−1 = 1. The last gives 1. We can store just the three marks at positions 1, 2 and 5.
+
+Here is how to build those marks for a target of 5. The reachable sums *below* 5 are 0, 3 and 4. Subtract them from 5 to get 5, 2 and 1. For any target h that cannot itself be made, reversing the first h flags of the stream in this way gives a diagram with the desired hook. `Push` places the current flag at the front of a growing stream. `Witness` leaves position zero empty. `Blank` is the all-empty ruler.
+
+```text
+Push := [grv] g (Tail r) (Pair (Positive (r K)) v)
+Witness := [hr] Pair 0 (h Push (K I) r Blank)
+Diagram := Witness 5 Ways
+At 0 Diagram 1 0 ↝ 0
+At 1 Diagram 1 0 ↝ 1
+At 2 Diagram 1 0 ↝ 1
+At 3 Diagram 1 0 ↝ 0
+At 4 Diagram 1 0 ↝ 0
+At 5 Diagram 1 0 ↝ 1
+```
+
+To see a hook of length d, find a mark at x and an empty position at x−d ≥ 0. Take d = 2: marks at 2 and 5 have empty positions at 0 and 3. These are the two cells labelled 2. Take d = 3: the only mark far enough along is 5, and 5−3 = 2 is occupied. Thus there are no cells labelled 3. `Hits` counts marks on the shifted ruler and subtracts those that overlap marks on the original. Give it a scan width n covering the diagram’s marks. The result of `Witness` goes straight into this second SK operator.
+
+```text
+Hits := [ndr] Sub (Count n (d Tail r)) (Count n (Overlap d r))
+Hits 6 2 Diagram ↝ 2
+Hits 6 3 Diagram ↝ 0
+Hits 6 4 Diagram ↝ 0
+Hits 6 5 Diagram ↝ 1
+```
+
+**Every sum of forbidden lengths must also be missing.** If a diagram avoids 3 and 4, you can move a mark back by either length whenever the result is nonnegative and still land on a mark. Moving back by 7 is just moving by 3, then by 4. This is why a 7-hook is impossible. For every positive target outside those sums, `Witness` gives a counterexample. In particular, adding 7 to the list of forbidden lengths changes nothing. Adding 5 removes the diagram we just built.
+
+There are exactly five diagrams avoiding 3 and 4, including the empty one. The only possible first-column marks are 1, 2 and 5. Choosing 5 forces both 2 and 1. Without 5 you can choose each of 1 and 2 independently, giving four more diagrams. Forbidding 4 and 6 behaves differently: every odd target is outside their sums, so diagrams with arbitrarily large odd hooks exist. In general the family is finite exactly when the forbidden lengths have greatest common divisor 1.
+
+[Choose forbidden lengths and inspect a witness](https://tertiozhang.github.io/algebra-in-sk/#numbers/core-hooks) · [Proof of the hook rule and the finite/infinite distinction](../../research/core_hooks.md)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

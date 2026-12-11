@@ -879,6 +879,44 @@ const Symbolic = (() => {
     return {trees,name,inspect,diagonals,flip};
   }
 
+  function coreHookTools(data) {
+    const {numeral,I} = numbers(data), {value} = partitionTools(data);
+    const at=parse(data.forward.at), allow=parse(data.forward.allow), unit=parse(data.forward.unit);
+    const {witness,hits}=Object.fromEntries(Object.entries(data.coreHooks).map(([k,v])=>[k,parse(v)]));
+    const zero=numeral(0), cache=new Map();
+
+    return function inspect(steps,h) {
+      const key=steps.join(",")+"/"+h;
+      if (cache.has(key)) return cache.get(key);
+      const stream=steps.reduce((r,d)=>apply(allow,numeral(d),r),unit);
+      const ways=value(apply(at,numeral(h),stream));
+      const previous=[0];
+      for (let i=1;i<=h;i++) previous.push(steps.find(d=>d<=i && previous[i-d]!==undefined));
+      if (Boolean(ways)!==(previous[h]!==undefined)) throw Error("Hook implication disagrees with step sums");
+      const summands=[], beads=[], cells=[];
+      if (ways) {
+        for (let i=h;i>0;i-=previous[i]) summands.push(previous[i]);
+      } else {
+        const r=apply(witness,numeral(h),stream);
+        for (let i=h;i>0;i--) {
+          const bit=value(apply(at,numeral(i),r,I,zero));
+          if (bit) beads.push(i);
+        }
+        const rows=beads.map((b,i)=>b-beads.length+i+1);
+        rows.forEach((w,i)=>cells.push(Array.from({length:w},(_,j)=>
+          w-j+rows.slice(i+1).filter(other=>other>j).length)));
+        for (const d of [...steps,h]) {
+          const count=value(apply(hits,numeral(h+1),numeral(d),r));
+          if (count!==cells.flat().filter(n=>n===d).length || (d===h)!==(count>0))
+            throw Error("Witness disagrees with its cell hooks");
+        }
+      }
+      const result={ways,summands,beads,cells};
+      cache.set(key,result);
+      return result;
+    };
+  }
+
   function semigroupTools(data) {
     const {numeral,I,B} = numbers(data), {value} = partitionTools(data);
     const {terms,cases} = data.semigroupCarries;
@@ -2492,5 +2530,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, harmonicTools, integerMeanTools, primitiveRootTools, rootLiftTools, heapProbeTools, rulerTools, semigroupTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, harmonicTools, integerMeanTools, primitiveRootTools, rootLiftTools, heapProbeTools, rulerTools, semigroupTools, coreHookTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

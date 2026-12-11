@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=carry1">
-  <script defer src="actions.js?v=carry1"></script>
-  <script defer src="symbols.js?v=carry1"></script>
-  <script defer src="numbers.js?v=carry1"></script>
-  <script defer src="atlas.js?v=carry1"></script>
+  <link rel="stylesheet" href="lesson.css?v=corehook1">
+  <script defer src="actions.js?v=corehook1"></script>
+  <script defer src="symbols.js?v=corehook1"></script>
+  <script defer src="numbers.js?v=corehook1"></script>
+  <script defer src="atlas.js?v=corehook1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1287,6 +1287,21 @@ End reading = Ends d (L−d) R</div>
           <details><summary>Why one row of carries suffices</summary>
             <p>Record the carries when adding the first value in remainder class 1 to each row in order. For a sum starting in rows i and j, take i entries from position j around this circular word. Subtract the sum of its first i entries. Associativity forces that difference to be the carry.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/semigroup_carries.md">Derivation, mirror gaps and the search for addition laws ↗</a>
+          </details>
+        </section>
+        <section class="logicLab" id="core-hooks" aria-label="Forbidden hook lengths">
+          <h2>Which other hook lengths must be missing?</h2>
+          <p>A hook counts one cell, all cells to its right in the same row, and all cells below it in the same column. Forbid two lengths and choose a third to test.</p>
+          <div class="logicInputs">
+            <label>Forbidden lengths <select id="coreSteps"><option>3, 4</option><option>4, 6</option><option>3, 5</option></select></label>
+            <label>Test length <select id="coreTarget"></select></label>
+          </div>
+          <p id="coreVerdict" aria-live="polite"></p>
+          <div id="coreDiagram" aria-label="Witness diagram with the hook length in each cell"></div>
+          <p id="coreDetail"></p>
+          <details><summary>How does SK build a counterexample?</summary>
+            <p>List the sums you can make from the forbidden lengths. For an unreachable target h, keep h minus each sum smaller than h. Those positive numbers become the first-column hook lengths of a diagram. Read every cell to check the two forbidden lengths and the target.</p>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/core_hooks.md">Why this produces every implication and a witness otherwise ↗</a>
           </details>
         </section>
         <section class="logicLab" id="clocks" aria-label="Intersecting clocks">

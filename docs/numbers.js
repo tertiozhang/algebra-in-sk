@@ -1604,6 +1604,33 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const inspectHooks=Symbolic.coreHookTools(SK_NUMBERS);
+  const coreSteps=el("coreSteps"), coreTarget=el("coreTarget");
+  for (let i=1;i<=9;i++) coreTarget.add(new Option(i,i));
+  coreTarget.value="5";
+  function drawCoreHooks() {
+    const steps=coreSteps.value.split(", ").map(Number), h=Number(coreTarget.value);
+    const {ways,summands,beads,cells}=inspectHooks(steps,h);
+    el("coreVerdict").textContent=ways
+      ? h+" is forced to be missing. "+h+" = "+summands.join(" + ")+"."
+      : h+" can occur. This diagram avoids "+steps.join(" and ")+".";
+    el("coreDiagram").replaceChildren(...cells.map(row=>{
+      const line=document.createElement("div");
+      row.forEach(length=>{
+        const cell=document.createElement("span");
+        cell.textContent=length;
+        if (length===h) cell.className="coreTarget";
+        line.append(cell);
+      });
+      return line;
+    }));
+    el("coreDetail").textContent=ways
+      ? "Every diagram avoiding these lengths also avoids their sums."
+      : "First column: "+beads.join(", ")+". Each cell shows its hook length.";
+  }
+  coreSteps.onchange=coreTarget.onchange=drawCoreHooks;
+  drawCoreHooks();
+
   const rulerReader = Symbolic.rulerTools(SK_NUMBERS);
   const rulerSet = el("rulerSet"), rulerMode = el("rulerMode"), rulerD = el("rulerD");
   function drawRulers() {

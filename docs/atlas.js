@@ -122,6 +122,7 @@ function select() {
     if (view === "heap-probes") $("heap-probes").scrollIntoView({block:"start"});
     if (view === "rulers") $("rulers").scrollIntoView({block:"start"});
     if (view === "semigroup-carries") $("semigroup-carries").scrollIntoView({block:"start"});
+    if (view === "core-hooks") $("core-hooks").scrollIntoView({block:"start"});
     if (view === "clocks") $("clocks").scrollIntoView({block:"start"});
     if (view === "rationals") $("rationals").scrollIntoView({block:"start"});
     if (view === "root-two") $("root-two").scrollIntoView({block:"start"});

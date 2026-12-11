@@ -1014,6 +1014,23 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
   console.log("three semigroups, every carry and every displayed membership query");
 }
 
+{
+  const inspect=Symbolic.coreHookTools(SK_NUMBERS);
+  for (const steps of [[3,4],[4,6],[3,5]]) {
+    for (let h=1;h<=9;h++) {
+      const {ways,summands,cells}=inspect(steps,h);
+      if (ways) assert.equal(summands.reduce((x,y)=>x+y,0),h);
+      else {
+        assert.ok(cells.flat().includes(h));
+        assert.ok(steps.every(d=>!cells.flat().includes(d)));
+      }
+    }
+  }
+  assert.deepEqual(Array.from(inspect([3,4],5).cells,row=>Array.from(row)),[[5,2,1],[2],[1]]);
+  assert.deepEqual(Array.from(inspect([4,6],2).beads),[2]);
+  console.log("27 hook implications with direct cell counts for every counterexample");
+}
+
 const meetClocks = Symbolic.clockTools(SK_NUMBERS);
 const smallClocks = [null];
 for (let m = 1; m <= 4; m++) for (let a = 0; a < m; a++) smallClocks.push([a, m]);

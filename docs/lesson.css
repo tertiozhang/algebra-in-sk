@@ -41,6 +41,9 @@
 #carryStrip .reachable{background:#ddf1e9;color:#174e40}
 #carryStrip .gap{background:#f3eae2;color:#6c3a12;text-decoration:line-through}
 #carryStrip .selected{border-color:#463a80}
+#coreDiagram>div{display:flex}
+#coreDiagram span{display:grid;place-items:center;width:2rem;height:2rem;box-sizing:border-box;border:1px solid #a2a9b7;font:1rem var(--mono)}
+#coreDiagram .coreTarget{font-weight:bold;background:#dcefe8;color:#164839;border:2px solid #366657}
 .rulerTrack .hit{color:#6b3100;background:#ffead6}
 .rulerTrack .hit::before{border-color:#a24c00}
 .rule{color:#4430ad;margin:-4px 0 10px 14px}
