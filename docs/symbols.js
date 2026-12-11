@@ -879,6 +879,30 @@ const Symbolic = (() => {
     return {trees,name,inspect,diagonals,flip};
   }
 
+  function integerMeanTools(data) {
+    const {numeral} = numbers(data), {values} = partitionTools(data);
+    const eg = data.integerMean, terms = eg.examples.map(s=>parse(s.term));
+    const cons = parse(data.partitions.cons), out = parse(eg.out);
+    function solve(i,x) {
+      const {n,prefix,stages,slots} = eg.examples[i];
+      const xs = [...prefix,x], last = xs.length;
+      const [mean,...ids] = values(apply(terms[i],out,numeral(x),apply(cons,numeral(last))));
+      if (ids.length!==n || new Set(ids).size!==n || ids.some(j=>j<1 || j>last) ||
+          ids.reduce((s,j)=>s+xs[j-1],0)!==mean*n) throw Error("Invalid SK witness");
+      let y=x, w=[last];
+      const path=stages.map(({fixed,rows})=>{
+        const old=y, p=rows.length, r=fixed ? null : y%p;
+        const [c,u]=rows[fixed ? 0:r];
+        y=fixed ? c:c+Math.floor(y/p);
+        w=fixed ? [...u]:[...u,...w];
+        return {old,p,r,c,value:y,ids:[...w]};
+      });
+      if (y!==mean || w.join()!==ids.join()) throw Error("Stage trace disagrees with SK");
+      return {mean,ids,xs,slots,path};
+    }
+    return {solve,examples:eg.examples};
+  }
+
   function harmonicTools(data) {
     const {numeral} = numbers(data), {observe,read} = partitionTools(data);
     const terms = Object.fromEntries(Object.entries(data.harmonic).map(([k,s])=>[k,parse(s)]));
@@ -2256,5 +2280,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, harmonicTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, harmonicTools, integerMeanTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

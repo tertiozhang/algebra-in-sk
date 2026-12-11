@@ -5443,4 +5443,74 @@ Row 13 1 4 1 ↝ 6
 
 [换一排分母试试](https://tertiozhang.github.io/algebra-in-sk/#numbers/harmonic) · [重放演算](../../research/harmonic.py)
 
+## 最后一个数还没来能先学会怎么选吗
+
+桌上有六张牌，依次写着 **0、0、0、1、1、1**。第七张牌由别人填写。你要拿走恰好四张，让它们的和能平分成四份。一张牌只用一次。怎么用一个程序接住任意的第七张牌？
+
+### 给每张牌一个位置
+
+从左向右编号 1 到 7。相同的数可以写在不同位置。`Put i u` 把位置 i 放在 u 保留的位置之前。我们把一串位置写成“还等着接上尾巴”的函数。`I` 留下空位，`Cons i` 在尾巴前加一个位置，`B u w` 先后接上两段，因为 `B u w t →* u (w t)`。最后交给 `Out`，填入空表 `Nil`，并在最前面写出平均数。
+
+```text
+Put   := [iu] B (Cons i) u
+Out   := [aw] Cons a (w Nil)
+Tail  := [t] t 0
+Table := [ab] Pair a (Pair b I)
+```
+
+`Pair a b` 收到 `K` 时给出第一项，收到 `0 = K I` 时给出第二项。`Table` 排好两个选择，`Tail` 向后移一格。下面 `A` 做加法，[DivMod](#装满了几袋) 把商 q 和余数 r 交给下一步。每个高层符号都可通过括号抽象展开为 S 和 K。
+
+```text
+Take  := [cuqwz] z (A c q) (B u w)
+Fixed := [cuzxw] z c u
+Pick  := [tzwqr] r Tail t K q w z
+Gate  := [ptzxw] DivMod x p (Pick t z w)
+```
+
+`Gate` 等着接收下一个动作 z、数 x 和它携带的位置 w。用余数在表中前进 r 格，`K` 读出所选动作。`Take c u` 把商加上表中的 c，再把 u 中的位置接在 w 之前。`Fixed` 留给已经找到一整组的情形。
+
+### 先平均两张，再平均两对
+
+先放好两对牌。位置 1、2 的平均数是 0，位置 4、5 的平均数是 1。剩下位置 3 的 0、位置 6 的 1，以及迟到的第七张。第一步 `Early` 挑一个和第七张奇偶相同的数，这两张牌就能平分。第二步 `Late` 从两对已经备好的牌里，选出一对，要求它的平均数和第一步算出的平均数奇偶相同。两对张数一样多，所以两个平均数再平均，就是四张牌的平均数。
+
+```text
+Early := Gate 2 (Table (Take 0 (Put 3 I)) (Take 1 (Put 6 I)))
+Late  := Gate 2 (Table (Take 0 (Put 1 (Put 2 I))) (Take 1 (Put 4 (Put 5 I))))
+Both  := B Early Late
+Solve := [x] Both Out x (Put 7 I)
+```
+
+```text
+Early Out 3 (Put 7 I)       ↝ [2,6,7]
+Late Out 2 (Put 6 (Put 7 I)) ↝ [1,1,2,6,7]
+Solve 0 ↝ [0,1,2,3,7]
+Solve 1 ↝ [1,4,5,6,7]
+Solve 2 ↝ [1,4,5,3,7]
+Solve 3 ↝ [1,1,2,6,7]
+Solve 7 ↝ [2,1,2,6,7]
+```
+
+比如第七张是 3，`Early` 选择位置 6 的 1，送出平均数 2 和位置 6、7。`Late` 选择位置 1、2 的一对 0，得到 `(0+2)/2 = 1`。直接用原来的牌核对，`(0+0+1+3)/4 = 1`。方括号里的第一项是答案，后面才是位置。
+
+`Both = B Early Late` 为什么读作先 Early 再 Late？因为 `Both Out →* Early (Late Out)`。Early 填好一个数和一串位置时，接手的正是 Late。换成 7，位置不变，平均数升到 2。换成 2，选中的位置就变了。
+
+### 哪些时候可以忽略最后一张
+
+假如要选三张，前四张已经是 1、1、4、7。位置 1、2、3 的和是 6。下面的动作保存这三个位置和平均数 2，第五张怎么填都行。
+
+```text
+Solid := Fixed 2 (Put 1 (Put 2 (Put 3 I)))
+```
+
+```text
+Solid Out 0 (Put 5 I) ↝ [2,1,2,3]
+Solid Out 9 (Put 5 I) ↝ [2,1,2,3]
+```
+
+**一般结论。** 要保证能选 n 张并得到整数平均数，`2n−1` 张就够了。再少一张可以出错。放 `n−1` 张 0 和 `n−1` 张 1，无论选哪 n 张，和都在 1 到 `n−1` 之间。上面六张牌正是 n=4 的例子。
+
+一般的构造先处理素数张，再把等大的组当成新牌。每张新牌都记得自己用了哪些旧位置。于是一个可继续运算的平均数，也携带了核对它所需的证据。[中文证明](../../研究日志.md#L8326)说明素数时怎样减少搜索，以及为什么按不同顺序分组会改变记录的大小。
+
+[亲手填写最后一张](https://tertiozhang.github.io/algebra-in-sk/#numbers/integer-mean) · [重放 SK 程序](../../research/integer_mean.py)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。

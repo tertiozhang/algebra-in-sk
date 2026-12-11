@@ -1550,6 +1550,39 @@
     rdObserver.observe(el("repetends"));
   } else rdShow();
 
+  const intMean = Symbolic.integerMeanTools(SK_NUMBERS);
+  const intMeanCase = el("intMeanCase"), intMeanInput = el("intMeanInput");
+  intMeanInput.replaceChildren(...Array.from({length:16},(_,i)=>new Option(String(i),String(i))));
+  intMeanInput.value = "3";
+  function intMeanShow() {
+    const i = +intMeanCase.value, x = +intMeanInput.value;
+    const {xs,ids,mean,path,slots} = intMean.solve(i,x);
+    const pos = [...ids].sort((a,b)=>a-b);
+    el("intMeanRow").replaceChildren(...xs.map((v,j)=>{
+      const cell=document.createElement("span"), label=document.createElement("small");
+      const chosen=pos.includes(j+1), last=j===xs.length-1;
+      cell.className = chosen ? "chosen" : "";
+      cell.setAttribute("aria-label","Position "+(j+1)+", value "+v+(last?", last":"")+(chosen?", selected":""));
+      label.textContent = (last?"last ":"")+"#"+(j+1);
+      cell.append(label,document.createTextNode((chosen?"✓ ":"")+v));
+      return cell;
+    }));
+    el("intMeanAnswer").textContent = "Positions "+pos.join(", ")+" give ("+
+      pos.map(j=>xs[j-1]).join(" + ")+") / "+ids.length+" = "+mean+".";
+    el("intMeanTrace").replaceChildren(...path.map(({old,p,r,c,value,ids:w})=>{
+      const li=document.createElement("li");
+      li.textContent = (r===null ? "Fixed group. Ignore the incoming "+old+" and send "+value :
+        "Divide "+old+" by "+p+". Remainder "+r+" selects an offset of "+c+
+        ", giving "+Math.floor(old/p)+" + "+c+" = "+value)+". Carry positions "+w.join(", ")+".";
+      return li;
+    }));
+    el("intMeanCost").textContent = "Stored earlier position labels: "+slots+
+      ". Each appearance counts once. This excludes the arithmetic and SK syntax.";
+    el("intMeanCode").textContent = intMean.examples[i].term;
+  }
+  intMeanCase.onchange = intMeanInput.onchange = intMeanShow;
+  intMeanShow();
+
   const harmSum = Symbolic.harmonicTools(SK_NUMBERS), harmSumCase = el("harmSumCase"), harmSumPower = el("harmSumPower");
   el("harmSumCode").textContent = Object.entries(SK_NUMBERS.harmonic).map(([k,s]) =>
     k[0].toUpperCase()+k.slice(1)+" = "+s).join("\n\n");

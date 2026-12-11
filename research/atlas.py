@@ -84,6 +84,7 @@ from carmichael import build as carmichael_terms
 from wilson import build as wilson_terms
 from four_squares import build as four_square_terms
 from harmonic import build as harmonic_terms
+from integer_mean import build as integer_mean_terms
 from clock_meet import build as clock_meet_terms
 from rational_paths import build as rational_terms
 from root_two import build as root_two_terms
@@ -344,6 +345,7 @@ if __name__ == "__main__":
     numbers["wilson"] = wilson_terms()
     numbers["fourSquares"] = four_square_terms()
     numbers["harmonic"] = harmonic_terms()
+    numbers["integerMean"] = integer_mean_terms()
     numbers["clockMeet"] = clock_meet_terms()
     numbers["rationals"] = rational_terms()
     numbers["rootTwo"] = root_two_terms()

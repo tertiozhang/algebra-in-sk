@@ -364,6 +364,12 @@
 #harmSumStrip span.mid{background:#d8f5ed;color:#116054}
 #harmSumStrip span.den{background:#ffeadc;color:#8b390d}
 #harmonic #harmSumResult{font-weight:600;color:var(--ink);margin:0;overflow-wrap:anywhere}
+#intMeanRow{display:flex;flex-wrap:wrap;gap:5px;margin:15px 0}
+#intMeanRow span{display:grid;justify-items:center;border:1px solid #cbd0dd;color:#50576d;padding:5px 9px;border-radius:6px}
+#intMeanRow span.chosen{border:2px solid #336955;background:#e5f7ed;color:#174c36;padding:4px 8px;font-weight:650}
+#intMeanRow small{font-size:.7rem;font-weight:400}
+#integer-mean #intMeanAnswer{font-weight:650;color:var(--ink)}
+#intMeanTrace{padding-left:22px}
 #fsAreas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#f6f7fb;border-radius:12px;padding:16px 6px}
 #fsAreas>div{display:grid;justify-items:center;align-items:end;gap:8px;grid-template-rows:84px auto;font-variant-numeric:tabular-nums}
 #fsAreas span{display:block;background:#6658d6;border-radius:3px;aspect-ratio:1;max-width:100%}

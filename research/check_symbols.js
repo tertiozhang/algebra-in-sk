@@ -918,6 +918,23 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
   console.log("18 reciprocal sums verified against reduced fractions");
 }
 
+{
+  const run = Symbolic.integerMeanTools(SK_NUMBERS);
+  const slots=[6,6,6,12,14,14];
+  let count=0;
+  run.examples.forEach(({n},i)=>{
+    for (let x=0;x<2*n;x++) {
+      const res=run.solve(i,x);
+      assert.equal(res.slots,slots[i]);
+      if (i===2) assert.ok(!res.ids.includes(2*n-1));
+      if (i===1 && x===3) assert.equal(res.ids.join(),"1,2,6,7");
+      count++;
+    }
+  });
+  assert.notEqual(run.solve(3,3).ids.join(),run.solve(4,3).ids.join());
+  console.log(count+" integral means with exact SK positions");
+}
+
 const meetClocks = Symbolic.clockTools(SK_NUMBERS);
 const smallClocks = [null];
 for (let m = 1; m <= 4; m++) for (let a = 0; a < m; a++) smallClocks.push([a, m]);

@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=harmonic1">
-  <script defer src="actions.js?v=harmonic1"></script>
-  <script defer src="symbols.js?v=harmonic1"></script>
-  <script defer src="numbers.js?v=harmonic1"></script>
-  <script defer src="atlas.js?v=harmonic1"></script>
+  <link rel="stylesheet" href="lesson.css?v=egz1">
+  <script defer src="actions.js?v=egz1"></script>
+  <script defer src="symbols.js?v=egz1"></script>
+  <script defer src="numbers.js?v=egz1"></script>
+  <script defer src="atlas.js?v=egz1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1152,6 +1152,32 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <p>The browser chooses the rule, scales the peak by the exponent and checks the prediction by adding exact fractions independently.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/harmonic.md">Why the same count also works for ordinary powers on odd rows ↗</a>
             <details><summary>Expanded SK terms</summary><div class="skline" id="harmSumCode"></div></details>
+          </details>
+        </section>
+        <section class="logicLab" id="integer-mean" aria-label="Choosing an integer average">
+          <h2>Which positions give an integer average?</h2>
+          <p class="guide">The last number can change after the program has been built. From 2n−1 positions, SK picks exactly n and returns their average. Try the two orders for n = 6 on the same row.</p>
+          <div class="logicInputs">
+            <label>Prepared prefix <select id="intMeanCase">
+              <option value="0">Pick 3 · mixed residues</option>
+              <option value="1" selected>Pick 4 · two pairs</option>
+              <option value="2">Pick 4 · ignore the last number</option>
+              <option value="3">Pick 6 · group by 3, then 2</option>
+              <option value="4">Pick 6 · group by 2, then 3</option>
+              <option value="5">Pick 8 · three pairs in succession</option>
+            </select></label>
+            <label>Last number <select id="intMeanInput"></select></label>
+          </div>
+          <div id="intMeanRow" aria-label="Numbers and their positions"></div>
+          <div aria-live="polite">
+            <p id="intMeanAnswer"></p>
+            <ol id="intMeanTrace"></ol>
+            <p id="intMeanCost"></p>
+          </div>
+          <details><summary>What runs in SK?</summary>
+            <p>The prefix compiler groups earlier entries and prepares tables. Each live stage divides the incoming value, uses the remainder to select earlier positions and sends an average and a list builder to the next stage. A fixed stage can discard the incoming value and its positions. B composes these stages.</p>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/integer_mean.md">Why 2n−1 positions suffice and when the factor order matters ↗</a>
+            <details><summary>Expanded SK program for this prefix</summary><div class="skline" id="intMeanCode"></div></details>
           </details>
         </section>
         <section class="logicLab" id="clocks" aria-label="Intersecting clocks">

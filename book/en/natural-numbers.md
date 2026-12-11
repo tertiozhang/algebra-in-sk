@@ -5443,4 +5443,74 @@ Why can't pairing introduce an unexpected extra factor? The [proof](../../resear
 
 [Try a different row](https://tertiozhang.github.io/algebra-in-sk/#numbers/harmonic) · [Replay the reductions](../../research/harmonic.py)
 
+## Can we choose before the last number arrives?
+
+Six cards on a table read **0, 0, 0, 1, 1, 1**. Someone else will write a number on a seventh card. Pick exactly four cards whose total you can divide evenly among four people. Each position can be used only once. Can we prepare a program that accepts any seventh number?
+
+### Give every card a position
+
+Number the places from 1 to 7. Equal numbers can occupy different places. `Put i u` puts position i before the positions kept by u. Represent a row of positions by a function waiting for its tail. `I` leaves the tail alone, `Cons i` adds one position in front and `B u w` joins two rows because `B u w t →* u (w t)`. Finally `Out` supplies the empty list `Nil` and puts the mean in front.
+
+```text
+Put   := [iu] B (Cons i) u
+Out   := [aw] Cons a (w Nil)
+Tail  := [t] t 0
+Table := [ab] Pair a (Pair b I)
+```
+
+`Pair a b` returns the first entry when given `K` and the second when given `0 = K I`. `Table` prepares two choices and `Tail` moves one slot ahead. Below, `A` adds and [DivMod](#how-many-full-bags) passes quotient q and remainder r to the next action. Bracket abstraction expands these names into S and K.
+
+```text
+Take  := [cuqwz] z (A c q) (B u w)
+Fixed := [cuzxw] z c u
+Pick  := [tzwqr] r Tail t K q w z
+Gate  := [ptzxw] DivMod x p (Pick t z w)
+```
+
+`Gate` waits for a next action z, a number x and its positions w. Move r slots along the table and give the cell `K` to read its action. `Take c u` adds the stored c to the quotient and puts the earlier positions u in front of w. `Fixed` handles a complete group found in advance.
+
+### Average two cards, then average two pairs
+
+Set aside positions 1 and 2 as a pair of mean 0 and positions 4 and 5 as a pair of mean 1. That leaves a 0 at position 3, a 1 at position 6 and the late seventh card. `Early` chooses a card of the same parity as the seventh, so their total splits evenly. `Late` chooses a waiting pair whose mean has the same parity as the new mean. Since the pairs have the same size, averaging their two means gives the mean of all four cards.
+
+```text
+Early := Gate 2 (Table (Take 0 (Put 3 I)) (Take 1 (Put 6 I)))
+Late  := Gate 2 (Table (Take 0 (Put 1 (Put 2 I))) (Take 1 (Put 4 (Put 5 I))))
+Both  := B Early Late
+Solve := [x] Both Out x (Put 7 I)
+```
+
+```text
+Early Out 3 (Put 7 I)       ↝ [2,6,7]
+Late Out 2 (Put 6 (Put 7 I)) ↝ [1,1,2,6,7]
+Solve 0 ↝ [0,1,2,3,7]
+Solve 1 ↝ [1,4,5,6,7]
+Solve 2 ↝ [1,4,5,3,7]
+Solve 3 ↝ [1,1,2,6,7]
+Solve 7 ↝ [2,1,2,6,7]
+```
+
+If the seventh card is 3, `Early` picks the 1 at position 6 and passes along mean 2 and positions 6, 7. `Late` picks the pair of zeros at positions 1 and 2, giving `(0+2)/2 = 1`. Check the original cards. `(0+0+1+3)/4 = 1`. In each bracketed answer, the first entry is the mean and the rest are positions.
+
+Why does `Both = B Early Late` run Early first? `Both Out →* Early (Late Out)`. When Early finishes filling in a number and its positions, Late receives them. Change 3 to 7 to keep the positions and raise the mean to 2. Change 3 to 2 and the positions change.
+
+### When can the program ignore the last card?
+
+Suppose we need three cards and the first four read 1, 1, 4, 7. Positions 1, 2 and 3 already add up to 6. The following action saves those positions and their mean of 2, whatever is written on card five.
+
+```text
+Solid := Fixed 2 (Put 1 (Put 2 (Put 3 I)))
+```
+
+```text
+Solid Out 0 (Put 5 I) ↝ [2,1,2,3]
+Solid Out 9 (Put 5 I) ↝ [2,1,2,3]
+```
+
+**General result.** With `2n−1` cards you can always pick n with an integer mean. One fewer card can fail. Lay down `n−1` zeros and `n−1` ones. Any n cards you can pick have a sum between 1 and `n−1`. Our six cards were exactly this example for n=4.
+
+The general construction first handles prime group sizes, then treats equal-sized groups as new cards. Each new card remembers its old positions. Its mean can enter another calculation while carrying the evidence needed to check the result. The [proof](../../research/integer_mean.md) shows how prime sizes cut down the search and why the order of the factors affects the amount stored.
+
+[Fill in the last card](https://tertiozhang.github.io/algebra-in-sk/#numbers/integer-mean) · [Replay the SK program](../../research/integer_mean.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.
