@@ -5513,4 +5513,84 @@ Solid Out 9 (Put 5 I) ↝ [2,1,2,3]
 
 [亲手填写最后一张](https://tertiozhang.github.io/algebra-in-sk/#numbers/integer-mean) · [重放 SK 程序](../../research/integer_mean.py)
 
+## 两个短循环怎样走遍所有非零余数
+
+从 1 开始，反复乘 2，每次只留下除以 7 的余数。路线是 **1 → 2 → 4 → 1**。乘 6 则走 **1 → 6 → 1**。第一次回到 1 的步数叫作这个乘数的**阶**。这两个动作合在一起，能走到哪儿？
+
+下面把每个余数写成一个选位置的 SK 项。`Pair a b K` 选左边的 a，`Pair a b 0` 选右边的 b。三次左右选择能到八个位置。我们用前六个位置存六个非零余数，后两个位置填入第一项。
+
+```text
+Eight := [abcdefgh] Pair (Pair (Pair a b) (Pair c d)) (Pair (Pair e f) (Pair g h))
+One   := [t] t K K K
+Two   := [t] t K K 0
+Three := [t] t K 0 K
+Four  := [t] t K 0 0
+Five  := [t] t 0 K K
+Six   := [t] t 0 K 0
+```
+
+一条路线可以用来查不同的表。`Four Read` 给出数 4。`Four Home` 给出假，表示当前位置在 1 之外。`T t x →* x t` 让 x 自己去选表 t 的一个位置。
+
+```text
+Read  := Eight 1 2 3 4 5 6 1 1
+Home  := Eight K 0 0 0 0 0 K K
+Twice := T (Eight Two Four Six One Three Five One One)
+Minus := T (Eight Six Five Four Three Two One One One)
+Twice Four Read ↝ 1
+Minus Two Read  ↝ 5
+```
+
+试着沿 `Four` 的三次选择查 `Twice` 的表。第四项是 `One`，读出 1。普通算术给出同样的答案，`4 × 2 = 8`，除以 7 余 1。
+
+### 把两个动作交给第三个动作
+
+`B a b x →* a (b x)` 把两次乘法接起来，`k b` 表示重复 b 共 k 次。`Merge` 要组成 `a bᵏ` 这一个新乘数。它先根据两个阶的素因子分解算 k。
+
+`Factor q i j` 表示素数 q 在两个阶里分别出现 i 次和 j 次。若 i 和 j 相等且大于零，就把累计值 r 乘以 q。`Eq` 是前文的相等测试，`Fold` 逐项应用表里的动作。起点 `I` 在这里表示自然数 1。相同的 `B` 既能把自然数相乘，也能把两个动作复合。
+
+```text
+Factor := [qijr] i (K (Eq i j (B q r) r)) r
+Weight := Fold I I
+Merge  := [dab] B a ((Weight d) b)
+Small  := Cons (Factor 2 0 1) (Cons (Factor 3 1 0) Nil)
+Both   := Merge Small Twice Minus
+At     := [e] e Both One Read
+```
+
+```text
+Weight Small ↝ 1
+At 1 ↝ 5
+At 2 ↝ 4
+At 3 ↝ 6
+At 6 ↝ 1
+```
+
+阶 3 和 2 各自含一个素因子，`Weight Small` 算得 1。于是 `Both x →* Twice (Minus x)`。从 1 出发先乘 6 再乘 2，得到 12，除以 7 余 5。继续用同一动作，路线是 **1 → 5 → 4 → 6 → 2 → 3 → 1**。能走遍全部非零余数的乘数叫作**原根**。
+
+### 怎样用两次提问证明走满六步
+
+我们已经知道第六步会回到 1。所有可能的周期是 1、2、3、6。第二步落在 4，排除周期 1、2。第三步落在 6，排除周期 1、3。于是第一次回到 1 恰好要六步。
+
+```text
+Back  := [uhge] e g u h
+Miss  := [fex] f e 0 x
+Check := [ufgnl] Back u f g n (Fold (Miss (Back u f g)) K l) 0
+Tests := Cons 3 (Cons 2 Nil)
+Large := Cons (Factor 2 1 1) (Cons (Factor 3 1 0) (Cons (Factor 5 0 1) Nil))
+```
+
+```text
+Check One Home Both 6 Tests 1 0  ↝ 1
+Check One Home Twice 6 Tests 1 0 ↝ 0
+Weight Large ↝ 2
+```
+
+`Back` 走 e 步，再用 `Home` 判断到没到 1。`Check` 先验证完整一圈能回家，再逐个检查缩短的步数。`Twice` 在第三步已经回到 1，检测给出 0。
+
+换到模 31。乘 6 的阶为 `6 = 2 × 3`，乘 15 的阶为 `10 = 2 × 5`。素因子 2 在两边各出现一次，因此 `Weight Large` 给出 2。直接乘 `6 × 15` 得余数 28，只有 15 步。按程序乘 `6 × 15²` 得余数 17，完整周期是 30。读者只需检查第 15、10、6 步分别落在 30、25、8。每个数都在 1 之外，30 的所有真因子都被排除了。
+
+只给出两个阶时，把两边**出现次数相同且大于零**的素因子各乘一次，所得 k 能让 `a bᵏ` 的阶达到两个阶的最小公倍数。这里的“最小”指对这两个阶的所有乘数搭配都能保证成功的正指数。实际乘数已知时，有些搭配在更小的 k 已经成功。[一般证明](../../研究日志.md#L8374)
+
+[试着组合两个乘数](https://tertiozhang.github.io/algebra-in-sk/#numbers/primitive-roots) · [重放 SK 演算](../../research/primitive_roots.py)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。

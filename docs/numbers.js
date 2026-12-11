@@ -1550,6 +1550,40 @@
     rdObserver.observe(el("repetends"));
   } else rdShow();
 
+  const primRoot=Symbolic.primitiveRootTools(SK_NUMBERS);
+  const primRootCase=el("primRootCase"), primRootMode=el("primRootMode");
+  function showPrimitiveRoot() {
+    const {p,a,b,m,n,rows,k,result,cycle,probes,passed}=primRoot.solve(+primRootCase.value,+primRootMode.value);
+    const ties=rows.filter(([,i,j])=>i===j).map(([q])=>q);
+    el("primRootRule").textContent="Multiplying by "+a+" has period "+m+" and multiplying by "+b+
+      " has period "+n+". "+(ties.length ? "Matching positive exponents occur at "+ties.join(", ")+". " :
+      "The two periods share no prime with matching positive exponents. ")+"The guaranteed choice is k = "+k+".";
+    el("primRootResult").textContent="Multiplying by "+result+" visits "+cycle.length+" of "+(p-1)+
+      " nonzero residues modulo "+p+". "+(passed ? "It is a primitive root." : "The orbit closes early.");
+    el("primRootCycle").replaceChildren(...[...cycle,1].map((v,j)=>{
+      const cell=document.createElement("span");
+      cell.textContent=j===cycle.length ? "↩ 1" : String(v);
+      if (v===1) cell.className="unit";
+      return cell;
+    }));
+    el("primRootChecks").replaceChildren(...probes.map(([e,r],j)=>{
+      const li=document.createElement("li");
+      const power=document.createElement("sup");
+      power.textContent=e;
+      li.append(String(result),power," ≡ "+r+" (mod "+p+"). "+
+        (j===0 ? "Returns after a full round." : r===1 ? "Returns early at this exponent." :
+          "Rules out every period dividing "+e+"."));
+      return li;
+    }));
+  }
+  primRootCase.onchange=primRootMode.onchange=showPrimitiveRoot;
+  if ("IntersectionObserver" in window) {
+    const watchPrimitiveRoot=new IntersectionObserver(entries=>{
+      if (entries.some(e=>e.isIntersecting)) {showPrimitiveRoot();watchPrimitiveRoot.disconnect();}
+    });
+    watchPrimitiveRoot.observe(el("primitive-roots"));
+  } else showPrimitiveRoot();
+
   const intMean = Symbolic.integerMeanTools(SK_NUMBERS);
   const intMeanCase = el("intMeanCase"), intMeanInput = el("intMeanInput");
   intMeanInput.replaceChildren(...Array.from({length:16},(_,i)=>new Option(String(i),String(i))));

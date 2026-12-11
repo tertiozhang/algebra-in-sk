@@ -935,6 +935,22 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
   console.log(count+" integral means with exact SK positions");
 }
 
+{
+  const run = Symbolic.primitiveRootTools(SK_NUMBERS);
+  const expected=[[5,1,6],[2,1,12],[17,2,30],[3,3,30],[12,3,30],[3,3,3]];
+  for (const [i,[h,k,len]] of expected.entries()) {
+    const res=run.solve(i,4);
+    assert.equal(res.k,k);
+    assert.equal(res.cycle.length,len);
+    assert.equal(res.result,h);
+    for (let mode=0;mode<4;mode++) run.solve(i,mode);
+  }
+  assert.equal(run.solve(2,2).cycle.length,15);
+  assert.equal(run.solve(3,2).passed,0);
+  assert.equal(run.solve(4,3).passed,0);
+  console.log("30 SK actions, orbit lengths and power certificates");
+}
+
 const meetClocks = Symbolic.clockTools(SK_NUMBERS);
 const smallClocks = [null];
 for (let m = 1; m <= 4; m++) for (let a = 0; a < m; a++) smallClocks.push([a, m]);

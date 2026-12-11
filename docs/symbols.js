@@ -879,6 +879,65 @@ const Symbolic = (() => {
     return {trees,name,inspect,diagonals,flip};
   }
 
+  function primitiveRootTools(data) {
+    const {B,I,numeral} = numbers(data), {value} = partitionTools(data);
+    const {terms,examples,points} = data.primitiveRoots;
+    const t = Object.fromEntries(Object.entries(terms).map(([k,s])=>[k,parse(s)]));
+    const nil = parse(data.partitions.nil), cons = parse(data.partitions.cons);
+    const zero = numeral(0), memo = new Map();
+    const list = items => items.reduceRight((tail,x)=>apply(cons,x,tail),nil);
+    function tree(items) {
+      if (items.length===1) return items[0];
+      const mid=items.length/2;
+      return apply(t.pair,tree(items.slice(0,mid)),tree(items.slice(mid)));
+    }
+    function orbit(h,p) {
+      const xs=[1];
+      for (let x=h;x!==1;x=x*h%p) xs.push(x);
+      return xs;
+    }
+    function powers(n) {
+      const factors=new Map();
+      for (let q=2;q<=n;q++) {
+        let e=0;
+        while (n%q===0) {e++; n/=q;}
+        if (e) factors.set(q,e);
+      }
+      return factors;
+    }
+    function solve(i,mode) {
+      const key=i+"/"+mode;
+      if (memo.has(key)) return memo.get(key);
+      const [p,a,b]=examples[i], group=points[p].map(s=>parse(s)), unit=group[0];
+      const table=items=>{
+        const padded=[...items];
+        while (padded.length & (padded.length-1)) padded.push(items[0]);
+        return tree(padded);
+      };
+      const action=h=>[t.flip,table(group.map((_,j)=>group[h*(j+1)%p-1]))];
+      const read=table(group.map((_,j)=>numeral(j+1)));
+      const home=table(group.map((_,j)=>j===0?"K":zero));
+      const m=orbit(a,p).length, n=orbit(b,p).length;
+      const left=powers(m), right=powers(n);
+      const rows=[...new Set([...left.keys(),...right.keys()])].sort((u,v)=>u-v)
+        .map(q=>[q,left.get(q)||0,right.get(q)||0]);
+      const profile=list(rows.map(row=>apply(t.factor,...row.map(numeral))));
+      const k=value([t.weight,profile]), f=action(a), g=action(b);
+      const actions=[f,g,apply(B,f,g),apply(B,f,[numeral(2),g]),apply(t.merge,profile,f,g)];
+      const h=actions[mode], at=e=>value([apply(numeral(e),h,unit),read]);
+      const result=at(1), cycle=orbit(result,p), full=p-1;
+      const exps=[...powers(full).keys()].map(q=>full/q);
+      const probes=[full,...exps].map(e=>[e,at(e)]);
+      const passed=value(apply(t.check,unit,home,h,numeral(full),list(exps.map(numeral)),I,zero));
+      if (!!passed!==(cycle.length===full) || probes.some(([e,r])=>cycle[e%cycle.length]!==r))
+        throw Error("SK certificate and residue orbit disagree");
+      const report={p,a,b,m,n,rows,k,result,cycle,probes,passed};
+      memo.set(key,report);
+      return report;
+    }
+    return {examples,solve};
+  }
+
   function integerMeanTools(data) {
     const {numeral} = numbers(data), {values} = partitionTools(data);
     const eg = data.integerMean, terms = eg.examples.map(s=>parse(s.term));
@@ -2280,5 +2339,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, harmonicTools, integerMeanTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, harmonicTools, integerMeanTools, primitiveRootTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

@@ -5513,4 +5513,84 @@ The general construction first handles prime group sizes, then treats equal-size
 
 [Fill in the last card](https://tertiozhang.github.io/algebra-in-sk/#numbers/integer-mean) · [Replay the SK program](../../research/integer_mean.py)
 
+## How can two short cycles visit every nonzero residue?
+
+Start at 1, keep multiplying by 2 and keep only the remainder on division by 7. The path is **1 → 2 → 4 → 1**. Multiplying by 6 gives **1 → 6 → 1**. The number of steps until the first return to 1 is the **order** of the multiplier. Where can these two actions take us together?
+
+Write each residue as an SK term that selects a position. `Pair a b K` selects a on the left. `Pair a b 0` selects b on the right. Three choices reach eight positions. Put the six nonzero residues in the first six places and repeat the first entry in the remaining places.
+
+```text
+Eight := [abcdefgh] Pair (Pair (Pair a b) (Pair c d)) (Pair (Pair e f) (Pair g h))
+One   := [t] t K K K
+Two   := [t] t K K 0
+Three := [t] t K 0 K
+Four  := [t] t K 0 0
+Five  := [t] t 0 K K
+Six   := [t] t 0 K 0
+```
+
+One path can read several tables. `Four Read` gives the number 4. `Four Home` gives false because the current position is away from 1. `T t x →* x t` lets x select its own entry in t.
+
+```text
+Read  := Eight 1 2 3 4 5 6 1 1
+Home  := Eight K 0 0 0 0 0 K K
+Twice := T (Eight Two Four Six One Three Five One One)
+Minus := T (Eight Six Five Four Three Two One One One)
+Twice Four Read ↝ 1
+Minus Two Read  ↝ 5
+```
+
+Follow the three choices of `Four` through the table for `Twice`. The fourth entry is `One`, which reads back as 1. Ordinary arithmetic gives the same answer. `4 × 2 = 8` leaves remainder 1 on division by 7.
+
+### Give two actions to a third action
+
+`B a b x →* a (b x)` composes two multiplications. `k b` repeats b exactly k times. `Merge` builds the new multiplier `a bᵏ`. It obtains k from the prime factorizations of the two orders.
+
+`Factor q i j` records a prime q that appears i times in one order and j times in the other. When the counts agree and are positive, multiply the running value r by q. `Eq` tests equality and `Fold` applies the actions in the list. Its starting value `I` here represents the number 1. The same `B` can multiply Church numerals and compose actions.
+
+```text
+Factor := [qijr] i (K (Eq i j (B q r) r)) r
+Weight := Fold I I
+Merge  := [dab] B a ((Weight d) b)
+Small  := Cons (Factor 2 0 1) (Cons (Factor 3 1 0) Nil)
+Both   := Merge Small Twice Minus
+At     := [e] e Both One Read
+```
+
+```text
+Weight Small ↝ 1
+At 1 ↝ 5
+At 2 ↝ 4
+At 3 ↝ 6
+At 6 ↝ 1
+```
+
+Orders 3 and 2 each have a prime of their own, so `Weight Small` gives 1. Now `Both x →* Twice (Minus x)`. From 1, multiply by 6 and then by 2. This gives 12, which leaves remainder 5. Repeat the action to obtain **1 → 5 → 4 → 6 → 2 → 3 → 1**. A multiplier reaching every nonzero residue modulo a prime is a **primitive root**.
+
+### How can two questions certify a six-step cycle?
+
+We already know step six returns to 1. The possible periods are 1, 2, 3 and 6. Step two reaches 4, ruling out periods 1 and 2. Step three reaches 6, ruling out periods 1 and 3. The first return must occur at step six.
+
+```text
+Back  := [uhge] e g u h
+Miss  := [fex] f e 0 x
+Check := [ufgnl] Back u f g n (Fold (Miss (Back u f g)) K l) 0
+Tests := Cons 3 (Cons 2 Nil)
+Large := Cons (Factor 2 1 1) (Cons (Factor 3 1 0) (Cons (Factor 5 0 1) Nil))
+```
+
+```text
+Check One Home Both 6 Tests 1 0  ↝ 1
+Check One Home Twice 6 Tests 1 0 ↝ 0
+Weight Large ↝ 2
+```
+
+`Back` walks e steps and consults `Home`. `Check` verifies the full return and then checks each shorter exponent. `Twice` already returns on step three, giving a verdict of 0.
+
+Now work modulo 31. Multiplication by 6 has order `6 = 2 × 3`, and multiplication by 15 has order `10 = 2 × 5`. The prime 2 occurs once on each side, so `Weight Large` gives 2. The plain product `6 × 15` leaves residue 28 and has period 15. The program uses `6 × 15²`, giving 17 with period 30. Steps 15, 10 and 6 reach 30, 25 and 8 respectively. All three lie away from 1, ruling out every proper divisor of 30.
+
+Given only the two orders, multiply together the primes with **matching positive multiplicities**, including each such prime once. The resulting k makes the order of `a bᵏ` the least common multiple of the two orders. This is the smallest positive exponent that works for every pair of those orders. A specific pair can succeed at a smaller exponent. [General proof](../../research/primitive_roots.md)
+
+[Combine two multipliers](https://tertiozhang.github.io/algebra-in-sk/#numbers/primitive-roots) · [Replay the reductions](../../research/primitive_roots.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

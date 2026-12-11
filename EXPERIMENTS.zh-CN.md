@@ -160,6 +160,8 @@
 
 [整数平均数的位置证据](research/integer_mean.py) 编译迟到一项的选数组合子。对 3601 个已排序前缀核对 20881 次输入，另以两种因子顺序核对 99 个紧前缀，两个 SK 规约器重放 96 个完整答案。[中文证明](研究日志.md#L8326) · [英文证明](research/integer_mean.md)
 
+[从两个短循环合成原根](research/primitive_roots.py) 对照 450 组阶的 12956 个指数分类和三个输入的 8262 个分类，两个 SK 规约器重放 222 次读数。[中文证明](研究日志.md#L8374) · [英文证明](research/primitive_roots.md)
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。

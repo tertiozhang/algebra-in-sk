@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=egz1">
-  <script defer src="actions.js?v=egz1"></script>
-  <script defer src="symbols.js?v=egz1"></script>
-  <script defer src="numbers.js?v=egz1"></script>
-  <script defer src="atlas.js?v=egz1"></script>
+  <link rel="stylesheet" href="lesson.css?v=roots1">
+  <script defer src="actions.js?v=roots1"></script>
+  <script defer src="symbols.js?v=roots1"></script>
+  <script defer src="numbers.js?v=roots1"></script>
+  <script defer src="atlas.js?v=roots1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1178,6 +1178,27 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <p>The prefix compiler groups earlier entries and prepares tables. Each live stage divides the incoming value, uses the remainder to select earlier positions and sends an average and a list builder to the next stage. A fixed stage can discard the incoming value and its positions. B composes these stages.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/integer_mean.md">Why 2n−1 positions suffice and when the factor order matters ↗</a>
             <details><summary>Expanded SK program for this prefix</summary><div class="skline" id="intMeanCode"></div></details>
+          </details>
+        </section>
+        <section class="logicLab" id="primitive-roots" aria-label="Primitive roots from shorter cycles">
+          <h2>Can two short cycles reach every nonzero residue?</h2>
+          <div class="logicInputs">
+            <label>Multipliers <select id="primRootCase">
+              <option value="0">2 and 6 modulo 7</option><option value="1">5 and 3 modulo 13</option>
+              <option value="2" selected>6 and 15 modulo 31</option><option value="3">6 and 9 modulo 31</option>
+              <option value="4">6 and 7 modulo 31</option><option value="5">3 and 9 modulo 13</option>
+            </select></label>
+            <label>Action <select id="primRootMode"><option value="0">Use a</option><option value="1">Use b</option><option value="2">Use a × b</option><option value="3">Use a × b²</option><option value="4" selected>Use the guaranteed exponent</option></select></label>
+          </div>
+          <p id="primRootRule"></p>
+          <div aria-live="polite">
+            <p id="primRootResult"></p>
+            <div id="primRootCycle" aria-label="Orbit starting from 1"></div>
+            <ul id="primRootChecks"></ul>
+          </div>
+          <details><summary>What runs in SK?</summary>
+            <p>A nonzero residue selects a leaf in a table. Multiplying by a fixed number acts on that selector. The program computes the exponent from the two factored cycle lengths, composes the actions and checks the displayed powers. The page independently walks the orbit using ordinary multiplication.</p>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/primitive_roots.md">Proof of the exponent rule and the minimum number of return tests ↗</a>
           </details>
         </section>
         <section class="logicLab" id="clocks" aria-label="Intersecting clocks">
