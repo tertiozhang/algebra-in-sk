@@ -184,6 +184,8 @@
 
 [只看亮着的灯能找回按过的按钮吗？](book/zh/natural-numbers.md#只看亮着的灯能找回按过的按钮吗) 交换两个 SK 操作的次序就能撤销点灯。总盏数固定后，最左边的亮灯就能决定整排的首次复原时间。[试试灯阵](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-lamps)
 
+[什么时候能用一个数记住整排筹码？](book/zh/natural-numbers.md#什么时候能用一个数记住整排筹码) 由空格位置直接预测分配终局。在空棋盘上各试一次，就能判断两串投放是否对所有棋盘等效。[试两种分配次序](https://tertiozhang.github.io/algebra-in-sk/#numbers/chip-path)
+
 [哪个幂次最先分得清两张清单？](book/zh/natural-numbers.md#哪个幂次最先分得清两张清单) 两组三个数的和、平方和都相同，立方和才分得开。照一次镜子，就能判断它们能否由同一套平移规则生成。[比较两组数](https://tertiozhang.github.io/algebra-in-sk/#numbers/power-twins)
 
 [一圈数能从连续几项的和还原吗？](book/zh/natural-numbers.md#一圈数能从连续几项的和还原吗) 从读数算出全部非负整数解，还能预测再看一个窗口会留下多少解。[修改读数](https://tertiozhang.github.io/algebra-in-sk/#numbers/window-fibers)

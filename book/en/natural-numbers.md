@@ -6534,4 +6534,70 @@ There is no shorter pair of unequal lists with equal counts, sums and square sum
 
 [Change the shifts, cancel matching entries or try the triples found by search](https://tertiozhang.github.io/algebra-in-sk/#numbers/power-twins) · [General proof and recognition rule](../../research/power_twins.md)
 
+## When can a whole chip board become one number?
+
+Draw four cells in a row. Whenever a cell holds two or more chips, it may give one to the left and one to the right. A chip crossing either end leaves the board. Stop when no cell can give. Starting from `[1,1,2,1]`, you may fire cells 3, 2, 1, 4, 3, 2. Or you may prefer the rightmost available cell and fire 3, 4, 2, 3, 1, 2. Both end at `[1,0,1,1]`. For any finite row, all legal orders give the same ending and fire each cell the same number of times.
+
+To do this in SK, write down just the positions of the empty cells of a stable board, in increasing order. A full board is the empty list `Nil`. In the answers below, `[2]` means that cell 2 is the only hole. Take the missing cells just outside the row to be 0 and 5. The operator `Drop 5 i` adds a chip at cell `i`. Recall that `C x i` selects the first, second or third expression according as `x` is smaller, equal or larger. `Sub` subtracts down to zero.
+
+```text
+Keep := [xz] x (K (Cons x z)) z
+Mirror := [lri] A l (Sub r i)
+Walk := [gmilv] v
+  ([xu] C x i (Keep l (g g m i x u)) (Keep l u) (Cons (Mirror l x i) u))
+  (Cons (Mirror l m i) Nil)
+Drop := [miv] Walk Walk m i 0 v
+Bare := Cons 1 (Cons 2 (Cons 3 (Cons 4 Nil)))
+Drop 5 3 Nil ↝ [2]
+Drop 5 2 (Cons 1 (Cons 3 Nil)) ↝ [2]
+Drop 5 4 (Drop 5 2 (Cons 1 (Cons 3 Nil))) ↝ [3]
+```
+
+Here is what the walk does. A chip landing in a hole fills it. If it lands between holes at `l` and `r`, fill those two holes and leave a single hole at `l + r − i`. Chips arriving at the boundaries 0 and 5 leave. For a full board and a drop at 3, the new hole is 0 + 5 − 3 = 2. This one subtraction predicts the same ending as the six separate firings above. `Walk` holds the last hole until it sees the next one. Giving `Walk` itself as its first input lets it continue down the list.
+
+Now give chips only to cell 1. Each arrival moves the leftmost hole one place to the left. When it reaches cell 1, the next arrival fills it. If the board is full, the next arrival creates a hole in cell 4. From then on the hole goes 4, 3, 2, 1, full, and around again. We can skip several arrivals together. A hole at `x` costs exactly `x` arrivals to remove. `Skip m t` pays these costs out of `t`, where `m` is one more than the number of cells. On reaching a full board it reads the remainder on division by `m`.
+
+```text
+FromFull := [mr] r (K (Cons (Sub m r) Nil)) Nil
+Run := [gmtv] v
+  ([xu] C t x (Cons (Sub x t) u) u (g g m (Sub t x) u))
+  (FromFull m (Rem t m))
+Skip := Run Run
+Skip 5 5 Bare ↝ [1,4]
+Skip 5 5 Nil ↝ []
+Skip 5 6 Bare ↝ [4]
+Skip 5 6 Nil ↝ [4]
+```
+
+**Why six?** The empty board has holes at 1, 2, 3 and 4. Removing the first three costs 1 + 2 + 3 = 6. The only hole left is at 4. From a board whose holes are at 2 and 4 it takes just two arrivals to reach that same cycle. For any stable board, add the positions of all holes except the last to get the exact waiting time. In `WaitStep`, the right-to-left fold carries a flag saying whether there is a larger hole and a running total.
+
+```text
+WaitStep := [xp] p ([bt] Pair 1 (b (A x) t))
+Wait := [v] Fold WaitStep (Pair 0 0) v Right
+Canon := [dmt] C t d t t (A d (Rem (Sub t d) m))
+Wait Bare ↝ 6
+Wait (Cons 2 (Cons 4 Nil)) ↝ 2
+Canon 6 5 5 ↝ 5
+Canon 6 5 11 ↝ 6
+```
+
+For four cells, after six endpoint arrivals **every** board is on the five-state cycle. So adding eleven chips at the left has exactly the same effect as adding six, whatever the starting board. Replacing five by zero already works on a full board, but the two calculations on `Bare` give different results. `Canon 6 5` returns the shortest number of endpoint arrivals that works on every four-cell board.
+
+**How can we decide whether two programs do the same thing?** Allow drops at any cells. Run each program on the empty board and compare the two endings. Why does one test suffice? We can build any stable starting board by dropping one chip in each of its occupied cells. Putting those particular chips in before or after the program gives the same ending. So equality on the empty board remains equality when we add the chips of any chosen starting board.
+
+```text
+Act := [mvz] Fold (Drop m) z v
+Down := [p] p ([xt] Pair (P x) (Cons (P x) t))
+Vacant := [n] n Down (Pair (N n) Nil) Right
+ReadAction := [nf] f (Vacant n)
+TwiceLeft := Act 5 (Cons 1 (Cons 1 Nil))
+OnceSecond := Act 5 (Cons 2 Nil)
+ReadAction 4 TwiceLeft ↝ [1,3,4]
+ReadAction 4 OnceSecond ↝ [1,3,4]
+```
+
+`Act` turns a list of sites into a function on boards. `Down` builds the list of all holes from right to left. `ReadAction` takes the function itself as input and reads its holes on the empty board. Both programs above leave just one chip at cell 2. So two arrivals at cell 1 have the same effect as one arrival at cell 2 on every stable input. Each operation generated by drops can be represented by the board that it builds from empty.
+
+[Choose the starting chips and replay both firing orders](https://tertiozhang.github.io/algebra-in-sk/#numbers/chip-path) · [Proof for any number of cells](../../research/chip_path.md)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

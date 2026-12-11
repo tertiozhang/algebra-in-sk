@@ -180,6 +180,8 @@
 
 [倍数灯阵正演和反演](research/divisor_lamps.py) 以操作顺序控制同一 SK 扫描，比较约数和与平方自由商的逆公式。证明最左亮灯决定最小周期，在全部 2047 个不超过十盏的灯阵上核对轨道。[中文推导](研究日志.md#L8738) · [英文证明](research/divisor_lamps.md)
 
+[有限路径上的筹码分配与算子相等](research/chip_path.py) 从局部反射直接稳定一枚投放，计算进入循环的准确时间，再以空棋盘区分任意两种投放操作。[研究记录](研究日志.md#L8930) · [一般证明](research/chip_path.md)
+
 [两张清单的幂和相等到哪一阶](research/power_twins.py) 用平移和交换消去低次幂，从抵消后的差恢复全部平移量，证明三项情形的反射判据，并搜索其适用边界。[研究记录](研究日志.md#L8914) · [完整证明](research/power_twins.md)
 
 [从圆周窗口和恢复所有自然数列](research/window_fibers.py) 从移窗差构造组内高度，按组分配剩余份额，重放所有原读数，再预测一次测量的条件计数。[研究记录](研究日志.md#L8894) · [完整证明](research/window_fibers.md)

@@ -879,6 +879,22 @@ const Symbolic = (() => {
     return {trees,name,inspect,diagonals,flip};
   }
 
+  function chipPathTools(data) {
+    const {numeral} = numbers(data), {values, value} = partitionTools(data);
+    const ops = Object.fromEntries(Object.entries(data.chipPath).map(([key, term]) => [key, parse(term)]));
+    const cons = parse(data.partitions.cons), nil = parse(data.partitions.nil);
+    const holes = xs => xs.reduceRight((rest,x) => apply(cons,numeral(x),rest),nil);
+    const drop = (n,i,xs) => values(apply(ops.drop,numeral(n+1),numeral(i),holes(xs)));
+    const skip = (n,t,xs) => values(apply(ops.skip,numeral(n+1),numeral(t),holes(xs)));
+    const wait = xs => value(apply(ops.wait,holes(xs)));
+    const canonical = (d,n,t) => value(apply(ops.canon,numeral(d),numeral(n+1),numeral(t)));
+    function inspect(n, sites, start) {
+      const action = apply(ops.act,numeral(n+1),holes(sites));
+      return {onEmpty:values(apply(ops.readAction,numeral(n),action)), onStart:values(apply(action,holes(start)))};
+    }
+    return {drop, skip, wait, canonical, inspect};
+  }
+
   function powerTwinTools(data) {
     const ops = Object.fromEntries(Object.entries(data.powerTwins).map(([k, v]) => [k, parse(v)]));
     const {numeral} = numbers(data), {observe, read, value} = partitionTools(data);
@@ -2891,5 +2907,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, harmonicTools, integerMeanTools, primitiveRootTools, rootLiftTools, heapProbeTools, rulerTools, semigroupTools, coreHookTools, tripleProductTools, prefixPathTools, fairDrawTools, divisorLampTools, powerTwinTools, windowFiberTools, dominoStripTools, balanceWeightTools, circleOrderTools, pruferTreeTools, hilbertFactorTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, harmonicTools, integerMeanTools, primitiveRootTools, rootLiftTools, heapProbeTools, rulerTools, semigroupTools, coreHookTools, tripleProductTools, prefixPathTools, fairDrawTools, divisorLampTools, chipPathTools, powerTwinTools, windowFiberTools, dominoStripTools, balanceWeightTools, circleOrderTools, pruferTreeTools, hilbertFactorTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

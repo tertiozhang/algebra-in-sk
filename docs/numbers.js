@@ -1604,6 +1604,62 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const chipTools = Symbolic.chipPathTools(SK_NUMBERS);
+  const chipStart = Array.from(el("chipStart").querySelectorAll("input"));
+  const chipSite = el("chipSite"), chipCount = el("chipCount");
+  for (let i=0; i<=16; i++) chipCount.add(new Option(i + (i === 1 ? " chip" : " chips"), i));
+  chipCount.value = "6";
+
+  function chipTrace(source, rightFirst) {
+    const row = source.slice(), moves = [];
+    while (row.some(count => count >= 2)) {
+      const i = rightFirst ? row.length-1-row.slice().reverse().findIndex(x => x >= 2) :
+        row.findIndex(x => x >= 2);
+      row[i] -= 2;
+      if (i > 0) row[i-1]++;
+      if (i < row.length-1) row[i+1]++;
+      moves.push(i+1);
+    }
+    return (moves.join(" → ") || "no firings") + ". Ending [" + row.join(", ") + "].";
+  }
+
+  function compareChipPrograms() {
+    if (!el("chipPrograms").open) return;
+    const pairs = [[[1,1],[2]], [[2,2],[1,3]], [[1,2],[3]]];
+    const holes = chipStart.flatMap((box,j) => box.checked ? [] : [j+1]);
+    const [a,b] = pairs[Number(el("chipPair").value)].map(word => chipTools.inspect(chipStart.length,word,holes));
+    const boardText = empty => "[" + chipStart.map((_,j) => Number(!empty.includes(j+1))).join(", ") + "]";
+    el("chipOnStart").textContent = "On the chosen starting board: " + boardText(a.onStart) + " and " + boardText(b.onStart) + ".";
+    el("chipOnEmpty").textContent = "On the empty board: " + boardText(a.onEmpty) + " and " + boardText(b.onEmpty) + ". " +
+      (String(a.onEmpty) === String(b.onEmpty) ? "The programs agree on every stable board." : "These programs are distinguishable.");
+  }
+  el("chipPair").onchange = compareChipPrograms;
+  el("chipPrograms").ontoggle = compareChipPrograms;
+  function drawChips() {
+    const n = chipStart.length, i = Number(chipSite.value), t = Number(chipCount.value);
+    const source = chipStart.map(box => Number(box.checked));
+    const holes = source.flatMap((v,j) => v ? [] : [j+1]);
+    const afterDrop = i ? chipTools.drop(n,i,holes) : holes;
+    const ending = chipTools.skip(n,t,afterDrop), delay = chipTools.wait(afterDrop);
+    const row = source.map((_,j) => Number(!ending.includes(j+1)));
+    el("chipEnding").textContent = "Stable board   [" + row.join(", ") + "]";
+    el("chipTime").textContent = "After the optional first drop, this board needs " + delay +
+      " more left-end drops to have at most one empty cell. " +
+      (t < delay ? "It still has " + ending.length + " empty cells." :
+        ending.length ? "Its empty cell is now " + ending[0] + "." : "All four cells are now full.");
+    const threshold = n*(n-1)/2, least = chipTools.canonical(threshold,n,t);
+    el("chipCycle").textContent = t === least ?
+      t + " is the shortest number of left-end drops with this effect on every four-cell board." :
+      t + " left-end drops have the same effect as " + least + " on every four-cell board.";
+    if (i) source[i-1]++;
+    source[0] += t;
+    el("chipLeftTrace").textContent = "Leftmost first: " + chipTrace(source,false);
+    el("chipRightTrace").textContent = "Rightmost first: " + chipTrace(source,true);
+    compareChipPrograms();
+  }
+  for (const control of [...chipStart, chipSite, chipCount]) control.onchange = drawChips;
+  drawChips();
+
   const twins = Symbolic.powerTwinTools(SK_NUMBERS);
   const pwExample = el("pwExample"), pwDegree = el("pwDegree"), pwCancel = el("pwCancel");
   let pwRaw, pwPolynomial, pwGap, pwRows;

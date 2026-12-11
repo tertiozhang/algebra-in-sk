@@ -8,10 +8,10 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
   <link rel="stylesheet" href="lesson.css?v=window1">
-  <script defer src="actions.js?v=powers1"></script>
-  <script defer src="symbols.js?v=powers1"></script>
-  <script defer src="numbers.js?v=powers1"></script>
-  <script defer src="atlas.js?v=powers1"></script>
+  <script defer src="actions.js?v=chip1"></script>
+  <script defer src="symbols.js?v=chip1"></script>
+  <script defer src="numbers.js?v=chip1"></script>
+  <script defer src="atlas.js?v=chip1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1404,6 +1404,35 @@ End reading = Ends d (L−d) R</div>
             <p>A label appears once for each incident edge beyond its last. Reordering the word preserves those degrees. Among all different reorderings, the share of trees containing a given edge is the number of occurrences of either endpoint divided by the word length.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prufer_trees.md">The reversible code and the edge-count proof ↗</a>
           </details>
+        </section>
+        <section class="logicLab" id="chip-path" aria-label="Chip-firing with open ends">
+          <h2>When do two chip boards reach the same ending?</h2>
+          <p>A cell holding at least two chips may send one to each neighbor. Chips that go beyond the four cells leave the board. Choose the starting chips, then add more.</p>
+          <fieldset class="logicInputs" id="chipStart"><legend>Cells starting with one chip</legend>
+            <label><input type="checkbox" value="1"> Cell 1</label>
+            <label><input type="checkbox" value="2"> Cell 2</label>
+            <label><input type="checkbox" value="3"> Cell 3</label>
+            <label><input type="checkbox" value="4"> Cell 4</label>
+          </fieldset>
+          <div class="logicInputs">
+            <label>First, add one chip <select id="chipSite"><option value="0">Skip this drop</option>
+              <option value="1">At cell 1</option><option value="2">At cell 2</option>
+              <option value="3">At cell 3</option><option value="4">At cell 4</option></select></label>
+            <label>Then add at cell 1 <select id="chipCount"></select></label>
+          </div>
+          <p id="chipEnding" class="skline" aria-live="polite"></p>
+          <p id="chipTime"></p><p id="chipCycle"></p>
+          <details><summary>Replay the same chips in two firing orders</summary>
+            <p>Place all the selected chips before firing. Each number below is the cell that sends chips next.</p>
+            <p id="chipLeftTrace"></p><p id="chipRightTrace"></p>
+          </details>
+          <details id="chipPrograms"><summary>Can one board test two drop programs?</summary>
+            <p>A program lists the cells receiving one chip each. Compare the programs on your starting board and on an empty board. Matching on the empty board decides equality on every stable board.</p>
+            <label>Programs <select id="chipPair"><option value="0">1, 1 versus 2</option>
+              <option value="1">2, 2 versus 1, 3</option><option value="2">1, 2 versus 3</option></select></label>
+            <p id="chipOnStart"></p><p id="chipOnEmpty"></p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/chip_path.md">Why the shortcut works, and when it becomes exact ↗</a>
         </section>
         <section class="logicLab" id="power-twins" aria-label="Equal sums of powers">
           <h2>Which power first tells two lists apart?</h2>

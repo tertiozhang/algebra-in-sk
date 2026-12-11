@@ -6534,4 +6534,70 @@ Gap Shifts Right ↝ 36
 
 [改动平移量、划掉共有项，或试试搜索发现的另一对清单](https://tertiozhang.github.io/algebra-in-sk/#numbers/power-twins) · [一般证明与反推规则](../../research/power_twins.md)
 
+## 什么时候能用一个数记住整排筹码？
+
+画一排四个格子。哪一格有至少两枚筹码，就可以向左右各分一枚。越过边界的筹码离场。一直分到每格最多只有一枚就停。从 `[1,1,2,1]` 开始，可以依次让第 3、2、1、4、3、2 格分筹码。也可以每次优先选右边，按 3、4、2、3、1、2 的顺序分。两种走法最后都是 `[1,0,1,1]`。对任意长的有限一排，不管怎样选合法的格子，终局相同，连每格分了几次也相同。
+
+怎么用 SK 表示这个终局？每格最多只有一枚筹码，按从小到大的顺序记下空格的位置就够了。全满写成空表 `Nil`。下面答案中的 `[2]` 表示只有第 2 格空着。把两端外面的位置叫作 0 和 5。`Drop 5 i` 表示往第 `i` 格加一枚，再让筹码分完。前文的 `C x i` 根据 `x` 比 `i` 小、相等或大，选出后面三个式子中的一个。`Sub` 做减法，最少减到零。
+
+```text
+Keep := [xz] x (K (Cons x z)) z
+Mirror := [lri] A l (Sub r i)
+Walk := [gmilv] v
+  ([xu] C x i (Keep l (g g m i x u)) (Keep l u) (Cons (Mirror l x i) u))
+  (Cons (Mirror l m i) Nil)
+Drop := [miv] Walk Walk m i 0 v
+Bare := Cons 1 (Cons 2 (Cons 3 (Cons 4 Nil)))
+Drop 5 3 Nil ↝ [2]
+Drop 5 2 (Cons 1 (Cons 3 Nil)) ↝ [2]
+Drop 5 4 (Drop 5 2 (Cons 1 (Cons 3 Nil))) ↝ [3]
+```
+
+这段演算可以用一条规则读懂。筹码落在空格里，就把它填上。如果落在两个空格 `l` 和 `r` 之间，就填上这两个空格，在 `l + r − i` 留下一个新空格；越过 0 或 5 的筹码离场。比如全满时向第 3 格投一枚，最后的空格是 0 + 5 − 3 = 2。开头要分六次筹码才能看到的结果，这里算一次就知道了。`Walk` 暂时记住上一个空格，直到读到下一个。把 `Walk` 自己作为第一个输入，就能沿着清单继续往后读。
+
+现在只往最左边投。每投一枚，最靠左的空格就左移一格；它已经在第 1 格时，再投一枚就填满它。如果整排已满，下一枚会在第 4 格留下空位。随后空位依次走过 4、3、2、1、全满，再从头来。于是可以跳过连续多次投放。位置 `x` 上最靠左的空格正好要投 `x` 枚才能填满。`Skip m t` 从 `t` 枚的额度里逐个扣除这些数，`m` 是格子数加一。等到全满后，只需读出剩余枚数除以 `m` 的余数。
+
+```text
+FromFull := [mr] r (K (Cons (Sub m r) Nil)) Nil
+Run := [gmtv] v
+  ([xu] C t x (Cons (Sub x t) u) u (g g m (Sub t x) u))
+  (FromFull m (Rem t m))
+Skip := Run Run
+Skip 5 5 Bare ↝ [1,4]
+Skip 5 5 Nil ↝ []
+Skip 5 6 Bare ↝ [4]
+Skip 5 6 Nil ↝ [4]
+```
+
+**为什么是六枚？** 空棋盘的四个空格在 1、2、3、4。清掉前三个要 1 + 2 + 3 = 6 枚，那时只剩第 4 格空着。如果一开始只有第 2、4 格空着，两枚就够。对任意稳定棋盘，把最后一个空格以外的所有空格位置相加，就得到进入循环的准确等待次数。下面的 `WaitStep` 从右往左读，随身记下右边是否已有空格，以及目前加到了多少。
+
+```text
+WaitStep := [xp] p ([bt] Pair 1 (b (A x) t))
+Wait := [v] Fold WaitStep (Pair 0 0) v Right
+Canon := [dmt] C t d t t (A d (Rem (Sub t d) m))
+Wait Bare ↝ 6
+Wait (Cons 2 (Cons 4 Nil)) ↝ 2
+Canon 6 5 5 ↝ 5
+Canon 6 5 11 ↝ 6
+```
+
+四格棋盘最多投六枚，**所有**起点就都进入了长度为五的循环。因此从左端投十一枚和投六枚是同一个运算，对每个起点都有效。全满时投五枚和投零枚也一样，但换成空棋盘就能把它们区分开。`Canon 6 5` 算的是对所有四格棋盘都等效的最少投放次数。
+
+**怎样判断两串投放是不是同一个运算？** 允许每次投在任意格子。把两串投放各自在空棋盘上做一遍，比较终局就足够了。为什么只测一次？任何稳定起点都能从空棋盘摆出来：在它有筹码的格子各放一枚。把这些筹码提前放或延后放，终局都一样。于是，只要两串操作在空棋盘上相同，事后再添同一批筹码，就证明它们在那个起点上也相同。
+
+```text
+Act := [mvz] Fold (Drop m) z v
+Down := [p] p ([xt] Pair (P x) (Cons (P x) t))
+Vacant := [n] n Down (Pair (N n) Nil) Right
+ReadAction := [nf] f (Vacant n)
+TwiceLeft := Act 5 (Cons 1 (Cons 1 Nil))
+OnceSecond := Act 5 (Cons 2 Nil)
+ReadAction 4 TwiceLeft ↝ [1,3,4]
+ReadAction 4 OnceSecond ↝ [1,3,4]
+```
+
+`Act` 把一串位置变成可用于任何棋盘的操作；`Down` 从右向左造出全体空格的清单；`ReadAction` 把操作当作输入，读出它在空棋盘留下的空格。上面的两个结果都只在第 2 格留下筹码，所以“往第 1 格投两枚”和“往第 2 格投一枚”对所有稳定起点都等效。每一种这类操作，都可以用它从空棋盘摆出来的那个棋盘表示。
+
+[选择初始棋盘，重放两种分筹码的顺序](https://tertiozhang.github.io/algebra-in-sk/#numbers/chip-path) · [任意格数的证明](../../research/chip_path.md)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。

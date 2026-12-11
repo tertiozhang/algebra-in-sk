@@ -1134,6 +1134,41 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
 }
 
 {
+  const chips = Symbolic.chipPathTools(SK_NUMBERS), n = 4;
+  function stabilize(holes, site, count) {
+    const row = Array.from({length:n}, (_,j) => Number(!holes.includes(j+1)));
+    row[site-1] += count;
+    while (row.some(v=>v>=2)) {
+      const j = row.findIndex(v=>v>=2);
+      row[j] -= 2;
+      if (j>0) row[j-1]++;
+      if (j<n-1) row[j+1]++;
+    }
+    return row.flatMap((x,j)=>x ? [] : [j+1]);
+  }
+  for (let mask=0; mask<16; mask++) {
+    const holes = [1,2,3,4].filter(i => mask & (1<<(i-1)));
+    for (let i=1; i<=n; i++) assert.deepEqual(Array.from(chips.drop(n,i,holes)),stabilize(holes,i,1));
+    const delay = holes.slice(0,-1).reduce((a,b)=>a+b,0);
+    assert.equal(chips.wait(holes),delay);
+    for (let t=0; t<=16; t++) {
+      const got = Array.from(chips.skip(n,t,holes)), k = chips.canonical(6,n,t);
+      assert.deepEqual(got,stabilize(holes,1,t));
+      assert.deepEqual(got,stabilize(holes,1,k));
+      assert.equal(got.length<=1,t>=delay);
+    }
+  }
+  for (const word of [[1,1],[2],[2,2],[1,3],[1,2],[3]]) {
+    for (const holes of [[],[1,2,3,4],[1,3]]) {
+      const got = chips.inspect(n,word,holes);
+      const run = start => word.reduce((hs,i)=>stabilize(hs,i,1),start);
+      assert.deepEqual(Array.from(got.onEmpty),run([1,2,3,4]));
+      assert.deepEqual(Array.from(got.onStart),run(holes));
+    }
+  }
+  console.log("Chip-firing shortcuts, canonical powers and empty-board tests");
+}
+{
   const twins = Symbolic.powerTwinTools(SK_NUMBERS);
   for (const hs of [[],[1,2,3],[1,2,4],[1,1,2],[1,6],[2,3]]) {
     const result = twins.make(hs), expected = [[],[]];

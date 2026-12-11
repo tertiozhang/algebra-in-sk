@@ -186,6 +186,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [Can the lamps tell you which buttons were pressed?](book/en/natural-numbers.md#can-the-lamps-tell-you-which-buttons-were-pressed) Reverse a divisibility pass by switching the order of two SK actions. The first lit position determines when the whole board returns. [Try the switchboard](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-lamps)
 
+[When can a whole chip board become one number?](book/en/natural-numbers.md#when-can-a-whole-chip-board-become-one-number) Predict the stable ending from its holes. Test two drop programs on just the empty board to decide whether they agree on every starting board. [Try both firing orders](https://tertiozhang.github.io/algebra-in-sk/#numbers/chip-path)
+
 [Which power first tells two lists apart?](book/en/natural-numbers.md#which-power-first-tells-two-lists-apart) Compare triples with equal sums and square sums. A reflection test tells exactly which pairs come from shifting and exchanging two lists. [Compare the triples](https://tertiozhang.github.io/algebra-in-sk/#numbers/power-twins)
 
 [Can sums reveal the numbers around a circle?](book/en/natural-numbers.md#can-sums-reveal-the-numbers-around-a-circle) Recover all nonnegative circles from labelled sums, then count how many answers would survive one more reading. [Edit the readings](https://tertiozhang.github.io/algebra-in-sk/#numbers/window-fibers)
