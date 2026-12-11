@@ -5930,4 +5930,62 @@ Hits 6 5 Diagram ↝ 1
 
 [换一组禁令，看程序造出哪张反例图](https://tertiozhang.github.io/algebra-in-sk/#numbers/core-hooks) · [钩长判据与有限性的证明](../../research/core_hooks.md)
 
+## 三个数能藏在同一个和与积后面吗？
+
+三个正整数相加是 13，相乘是 36。**1、6、6** 是一个答案，**2、2、9** 也是。只交换顺序算同一个答案。这两组数能不能从同一条规则算出来？
+
+`Trip` 把三个数交给任意读者。`A` 给 Church 数做加法，`N` 加一，`B` 在两个 Church 数上做乘法。方括号给 SK 表达式的输入命名。`Forge u t` 取正数 u 和正间隔 t，写出三个等距的数 u、z=u+t、v=z+t。`Turn` 在两边各用这三个数一次，把结果作为两组三元组交给读者。
+
+```text
+Trip := [abch] h a b c
+Double := [a] A a a
+Treble := [a] A a (Double a)
+Turn := [uvzh] h (Trip u (Double v) (Treble z)) (Trip (Double u) (Treble v) z)
+Place := [utz] Turn u (A z t) z
+Forge := [ut] Place u t (A u t)
+Left := Forge 1 1 K
+Right := Forge 1 1 0
+```
+
+`K` 选出第一组，`0 = K I` 选出第二组。u 和 t 都取 1，起始三数是 1、2、3。第一边依次把它们乘以 1、3、2，第二边依次乘以 2、1、3。最后做乘法时，两边用到的六个因子完全一样。
+
+```text
+Left ([abc] a) ↝ 1
+Left ([abc] b) ↝ 6
+Left ([abc] c) ↝ 6
+Right ([abc] a) ↝ 2
+Right ([abc] b) ↝ 9
+Right ([abc] c) ↝ 2
+```
+
+第一组的和是 u+2v+3z，第二组是 2u+3v+z。它们相等，因为两端 u、v 的和恰好是中间数 z 的两倍。第一组的最小数是 u，第二组的每个数都比 u 大。这就证明了只要 u 和 t 都是正数，构造出来的两组答案确实不同。
+
+**再量一次，就能分清它们。** 把三个数想成一个盒子的三条边。`Volume` 把三条边相乘，算出体积。`Grow` 给每条边加一，返回的又是一个盒子，可以直接交给 `Volume`。
+
+```text
+Volume := [x] x ([abc] B a (B b c))
+Grow := [x] x ([abc] Trip (N a) (N b) (N c))
+Volume Left ↝ 36
+Volume Right ↝ 36
+Volume (Grow Left) ↝ 98
+Volume (Grow Right) ↝ 90
+```
+
+第一个盒子变成 2×7×7，第二个变成 3×10×3。这个读数总能区分原先同和同积的不同三元组。展开 (a+1)(b+1)(c+1)，多读到的信息恰好是 ab+bc+ca。连同原先的和与积，这三项读数就能确定三条边，允许顺序不同。
+
+**哪些总和能出现两组答案？** 上面构造出的总和是 6u+7t。想凑 43，可以取 u=6、t=1，得到 (6,16,21) 和 (12,24,7)。从 43 起的每个总和都能这样凑出来。把总和减一再除以 6，记商为 q，余数为 r。取 t=r+1，u=q−t。此时 t 在 1 到 6 之间，q 至少是 7，两项一定都是正数。`DivMod` 把商和余数交给 `Split`，`P` 后退一步，`Sub` 做减到零为止的减法。
+
+```text
+Pick := [qt] Forge (Sub q t) t
+Split := [qr] Pick q (N r)
+Auto := [n] DivMod (P n) 6 Split
+Auto 43 K ([abc] a) ↝ 6
+Auto 43 K ([abc] b) ↝ 16
+Auto 43 K ([abc] c) ↝ 21
+```
+
+小于 43 的总和，可以把三元组从小到大列全，避免重复计算排列。完整答案是 **13、14、16、17，以及从 19 起的每个总和**。对每个这样的和，至少有一个积对应两组答案。例如 14 写不成正数的 6u+7t，却有 (1,5,8) 和 (2,2,10) 都给出 40。完整的 SK 程序为这样的小例外保留已核对的答案，再用公式覆盖所有大数。
+
+[选择一个和，再把两个盒子的边加一](https://tertiozhang.github.io/algebra-in-sk/#numbers/triple-products) · [一般证明、有限证据与反向求解](../../research/triple_products.md)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。

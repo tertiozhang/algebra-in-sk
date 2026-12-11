@@ -879,6 +879,43 @@ const Symbolic = (() => {
     return {trees,name,inspect,diagonals,flip};
   }
 
+  function tripleProductTools(data) {
+    const {I,numeral} = numbers(data), zero=numeral(0);
+    const {value,observe,read} = partitionTools(data);
+    const terms=Object.fromEntries(Object.entries(data.tripleProducts).map(([k,v])=>[k,parse(v)]));
+    const reader=apply(parse(data.pythagorean.reader),"row","f","x");
+    const cache=new Map();
+    function options(n) {
+      const choices=[];
+      for (let z=Math.floor(n/7)+1;6*z<n;z++) choices.push({u:7*z-n,t:n-6*z});
+      return choices;
+    }
+    function inspect(n,index,raised) {
+      const key=[n,index,raised].join("/");
+      if (cache.has(key)) return cache.get(key);
+      const choices=options(n), choice=choices[index];
+      const answer=apply(terms.ask,numeral(n),terms.rules);
+      const found=value(apply(answer,["K",I],zero));
+      const rows=[];
+      if (found) {
+        const pair=choice && index!==choices.length-1
+          ? apply(terms.forge,numeral(choice.u),numeral(choice.t)) : apply(answer,I,zero);
+        for (const side of ["K",zero]) {
+          const triple=[pair,side], selected=raised ? [terms.grow,triple] : triple;
+          const [[[tag,a],b],c]=observe([selected,reader]);
+          if (tag!=="row") throw Error("Malformed triple");
+          rows.push([read(a),read(b),read(c)]);
+        }
+        const [x,y]=rows.map(row=>row.reduce((p,a)=>p*a,1));
+        if ((raised ? x===y : x!==y) || rows.some(row=>row.reduce((s,a)=>s+a,0)!==n+(raised?3:0)))
+          throw Error("Triple measurements disagree");
+      }
+      cache.set(key,rows);
+      return rows;
+    }
+    return {options,inspect};
+  }
+
   function coreHookTools(data) {
     const {numeral,I} = numbers(data), {value} = partitionTools(data);
     const at=parse(data.forward.at), allow=parse(data.forward.allow), unit=parse(data.forward.unit);
@@ -2530,5 +2567,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, harmonicTools, integerMeanTools, primitiveRootTools, rootLiftTools, heapProbeTools, rulerTools, semigroupTools, coreHookTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, harmonicTools, integerMeanTools, primitiveRootTools, rootLiftTools, heapProbeTools, rulerTools, semigroupTools, coreHookTools, tripleProductTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

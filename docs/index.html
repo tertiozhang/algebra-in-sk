@@ -8,10 +8,10 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
   <link rel="stylesheet" href="lesson.css?v=corehook1">
-  <script defer src="actions.js?v=corehook1"></script>
-  <script defer src="symbols.js?v=corehook1"></script>
-  <script defer src="numbers.js?v=corehook1"></script>
-  <script defer src="atlas.js?v=corehook1"></script>
+  <script defer src="actions.js?v=triples1"></script>
+  <script defer src="symbols.js?v=triples1"></script>
+  <script defer src="numbers.js?v=triples1"></script>
+  <script defer src="atlas.js?v=triples1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1302,6 +1302,22 @@ End reading = Ends d (L−d) R</div>
           <details><summary>How does SK build a counterexample?</summary>
             <p>List the sums you can make from the forbidden lengths. For an unreachable target h, keep h minus each sum smaller than h. Those positive numbers become the first-column hook lengths of a diagram. Read every cell to check the two forbidden lengths and the target.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/core_hooks.md">Why this produces every implication and a witness otherwise ↗</a>
+          </details>
+        </section>
+        <section class="logicLab" id="triple-products" aria-label="Triples with equal sum and product">
+          <h2>Can three hidden numbers have a twin?</h2>
+          <p>Choose the sum of three positive whole numbers. A twin is a different unordered triple with the same sum and product. Try 13, then add one to each number and read the products again.</p>
+          <div class="logicInputs">
+            <label>Original sum <select id="tpSum"></select></label>
+            <label>Construction <select id="tpChoice"></select></label>
+            <label>Read <select id="tpRead"><option value="0">Original triples</option><option value="1">Add one to every entry</option></select></label>
+          </div>
+          <p id="tpResult" aria-live="polite"></p>
+          <div id="tpRows" class="skline"></div>
+          <p id="tpSource"></p>
+          <details><summary>How can one rule cover every large sum?</summary>
+            <p>For positive u and t, take u, u+t and u+2t. Multiplying them by 1, 3 and 2, or by 2, 1 and 3, gives two triples of sum 6u+7t with the same product. Every sum from 43 onward has this form. A finite check covers the smaller sums.</p>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/triple_products.md">The exact threshold and the proof ↗</a>
           </details>
         </section>
         <section class="logicLab" id="clocks" aria-label="Intersecting clocks">

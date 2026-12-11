@@ -1031,6 +1031,23 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
   console.log("27 hook implications with direct cell counts for every counterexample");
 }
 
+{
+  const {inspect,options}=Symbolic.tripleProductTools(SK_NUMBERS);
+  for (const n of [12,13,14,15,16,17,18,19,42,43,85,169]) {
+    const choices=options(n);
+    for (let i=0;i<Math.max(1,choices.length);i++) {
+      const rows=inspect(n,i,false), grown=inspect(n,i,true);
+      assert.equal(rows.length,[12,15,18].includes(n)?0:2);
+      rows.forEach((r,j)=>r.forEach((x,k)=>assert.equal(grown[j][k],x+1)));
+      if (choices.length) {
+        const {u,t}=choices[i];
+        assert.deepEqual(Array.from(rows[0]),[u,2*(u+2*t),3*(u+t)]);
+      }
+    }
+  }
+  console.log("Equal-product witnesses at twelve sums, before and after translation");
+}
+
 const meetClocks = Symbolic.clockTools(SK_NUMBERS);
 const smallClocks = [null];
 for (let m = 1; m <= 4; m++) for (let a = 0; a < m; a++) smallClocks.push([a, m]);

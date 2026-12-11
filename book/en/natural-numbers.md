@@ -5930,4 +5930,62 @@ There are exactly five diagrams avoiding 3 and 4, including the empty one. The o
 
 [Choose forbidden lengths and inspect a witness](https://tertiozhang.github.io/algebra-in-sk/#numbers/core-hooks) · [Proof of the hook rule and the finite/infinite distinction](../../research/core_hooks.md)
 
+## Can three numbers hide behind the same sum and product?
+
+Suppose three positive whole numbers add up to 13 and multiply to 36. **1, 6, 6** fits. So does **2, 2, 9**. Rearranging a triple counts as the same answer. Can we make the two answers ourselves?
+
+`Trip` hands three numbers to any reader. `A` adds Church numerals, `N` adds one, and `B` multiplies two Church numerals. Brackets bind the inputs of an SK expression. `Forge u t` starts with a positive number u and a positive distance t. It makes three evenly spaced numbers u, z = u+t, v = z+t. The operator `Turn` uses each number once on either side and hands both resulting triples to a reader.
+
+```text
+Trip := [abch] h a b c
+Double := [a] A a a
+Treble := [a] A a (Double a)
+Turn := [uvzh] h (Trip u (Double v) (Treble z)) (Trip (Double u) (Treble v) z)
+Place := [utz] Turn u (A z t) z
+Forge := [ut] Place u t (A u t)
+Left := Forge 1 1 K
+Right := Forge 1 1 0
+```
+
+`K` selects the first triple. The selector `0 = K I` picks the second. For u = t = 1, the three starting numbers are 1, 2 and 3. Inside the first triple, the three multipliers are 1, 3 and 2 in that order. Inside the second they are 2, 1 and 3. Each product uses precisely the same six factors.
+
+```text
+Left ([abc] a) ↝ 1
+Left ([abc] b) ↝ 6
+Left ([abc] c) ↝ 6
+Right ([abc] a) ↝ 2
+Right ([abc] b) ↝ 9
+Right ([abc] c) ↝ 2
+```
+
+The first triple sums to u+2v+3z. The second sums to 2u+3v+z. The totals agree because u+v = 2z. In the first triple, u is the smallest entry. All three entries in the second exceed u. This proves the two triples really are different for all positive u and t.
+
+**One extra measurement separates the two.** Picture each triple as the three side lengths of a box. `Volume` multiplies its sides. `Grow` adds one to every side and returns another box. Feed that box into `Volume` just as before.
+
+```text
+Volume := [x] x ([abc] B a (B b c))
+Grow := [x] x ([abc] Trip (N a) (N b) (N c))
+Volume Left ↝ 36
+Volume Right ↝ 36
+Volume (Grow Left) ↝ 98
+Volume (Grow Right) ↝ 90
+```
+
+For the first box the new volume is 2 × 7 × 7. For the second it is 3 × 10 × 3. This extra reading always distinguishes different triples that shared a sum and product. When (a+1)(b+1)(c+1) is expanded, the new information is ab+bc+ca. Together with the sum and product, that determines all three sides, up to order.
+
+**Which sums can have twins?** In this construction the sum is 6u+7t. To make 43, take u = 6 and t = 1. The triples are (6,16,21) and (12,24,7). We can do this for *every sum from 43 onward*. Divide one less than the sum by 6 to get a quotient q and remainder r. Take t = r+1 and u = q−t. Now t is between 1 and 6 and q is at least 7, so both inputs are positive. `DivMod` hands its quotient and remainder to `Split`, `P` takes one step back, and `Sub` subtracts down to zero.
+
+```text
+Pick := [qt] Forge (Sub q t) t
+Split := [qr] Pick q (N r)
+Auto := [n] DivMod (P n) 6 Split
+Auto 43 K ([abc] a) ↝ 6
+Auto 43 K ([abc] b) ↝ 16
+Auto 43 K ([abc] c) ↝ 21
+```
+
+Below 43 we can list all triples without counting any reordering. The exact answer is **13, 14, 16, 17 and every sum from 19 onward**. At each such sum at least one product has two answers. For example, the construction 6u+7t misses 14, yet (1,5,8) and (2,2,10) both give 40. The complete SK program keeps a checked answer for these small exceptions and uses the formula for larger sums.
+
+[Try a sum, then grow both boxes](https://tertiozhang.github.io/algebra-in-sk/#numbers/triple-products) · [Proof, finite certificates and reconstruction](../../research/triple_products.md)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

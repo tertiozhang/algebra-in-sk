@@ -91,6 +91,7 @@ from heap_probes import build as heap_probe_terms
 from ruler_distances import build as ruler_terms
 from semigroup_carries import build as semigroup_terms
 from core_hooks import build as core_hook_terms
+from triple_products import build as triple_product_terms
 from clock_meet import build as clock_meet_terms
 from rational_paths import build as rational_terms
 from root_two import build as root_two_terms
@@ -358,6 +359,7 @@ if __name__ == "__main__":
     numbers["rulers"] = ruler_terms()
     numbers["semigroupCarries"] = semigroup_terms()
     numbers["coreHooks"] = core_hook_terms()
+    numbers["tripleProducts"] = triple_product_terms()
     numbers["clockMeet"] = clock_meet_terms()
     numbers["rationals"] = rational_terms()
     numbers["rootTwo"] = root_two_terms()

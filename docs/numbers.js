@@ -1604,6 +1604,37 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const twin=Symbolic.tripleProductTools(SK_NUMBERS), tpSum=el("tpSum");
+  const tpChoice=el("tpChoice"), tpRead=el("tpRead");
+  [12,13,14,15,16,17,18,19,42,43,85,169].forEach(n=>tpSum.add(new Option(n,n)));
+  tpSum.value="13";
+  function drawTriples() {
+    const n=Number(tpSum.value), i=Number(tpChoice.value), raised=tpRead.value==="1";
+    const rows=twin.inspect(n,i,raised), choice=twin.options(n)[i];
+    el("tpRows").textContent=rows.map(r=>r.join(" × ")+" = "+r.reduce((a,b)=>a*b,1)).join("\n");
+    el("tpResult").textContent=rows.length
+      ? (raised?"After adding one, both sums are "+(n+3)+". The products separate the triples.":
+        "Both triples sum to "+n+" and have the same product.")
+      : "At sum "+n+", every unordered triple has a different product.";
+    el("tpSource").textContent=choice
+      ? n+" = 6 × "+choice.u+" + 7 × "+choice.t+". Each positive solution here gives a different shared product."
+      : "All triples at this small sum were checked in increasing order.";
+    tpRead.disabled=!rows.length;
+  }
+  function selectTripleSum() {
+    const choices=twin.options(Number(tpSum.value));
+    tpChoice.replaceChildren(...(choices.length
+      ? choices.map(({u,t},i)=>new Option("u = "+u+", t = "+t,i))
+      : [new Option("Small-sum check",0)]));
+    tpChoice.value=String(Math.max(0,choices.length-1));
+    tpChoice.disabled=choices.length<2;
+    tpRead.value="0";
+    drawTriples();
+  }
+  tpSum.onchange=selectTripleSum;
+  tpChoice.onchange=tpRead.onchange=drawTriples;
+  selectTripleSum();
+
   const inspectHooks=Symbolic.coreHookTools(SK_NUMBERS);
   const coreSteps=el("coreSteps"), coreTarget=el("coreTarget");
   for (let i=1;i<=9;i++) coreTarget.add(new Option(i,i));
