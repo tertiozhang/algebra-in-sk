@@ -5988,4 +5988,63 @@ Below 43 we can list all triples without counting any reordering. The exact answ
 
 [Try a sum, then grow both boxes](https://tertiozhang.github.io/algebra-in-sk/#numbers/triple-products) · [Proof, finite certificates and reconstruction](../../research/triple_products.md)
 
+## Can these paths share a tree?
+
+Imagine a fork at every step. A path is a string of left and right moves starting at the root. We want lengths **3, 1, 3**. Once a path has been chosen, no other chosen path may begin with it. This lets a reader recognize an endpoint without looking at the next move.
+
+A path can itself be an SK program. Give it two actions and an initial value x. `Root` returns x. `Left p` runs p and then does the left action once more. `Right` appends the right action. Here `N` adds one and `Double` doubles a number. Brackets bind the inputs.
+
+```text
+Root := [lrx] x
+Left := [plrx] l (p l r x)
+Right := [plrx] r (p l r x)
+Route := Right (Left (Left Root))
+Route N Double 1 ↝ 6
+Route Double N 1 ↝ 5
+```
+
+The first reading does 1 → 2 → 3 → 6. Exchange just the two actions and the same path does 1 → 2 → 4 → 5.
+
+Give the three requests the paths **LLL, R, LLR**. They fit, even if requests arrive one at a time. After LLL, the unused branches are LLR, LR and R. For the request of length 1 the first two are too deep. Set them aside and assign R. The saved LLR fits the third request.
+
+Now require the paths to appear **from left to right in the same order as the requests**. The path of length 1 must be L or R. If it is L there is no room before it. If it is R there is no room after it. Trying different paths of length 3 cannot fix this. Swap the order of the requests to 1, 3, 3 and L, RLL, RLR work.
+
+`Pack` takes a rule, the requested lengths, a reader for the successful list of paths, and a value to return on failure. `Keep` adds a skipped branch back to the list using `Cons`. `Drop` skips it permanently: `0 a b` returns b. `Nil` is the empty list. In the last line the reader runs the third returned path directly.
+
+```text
+Keep := Cons
+Drop := 0
+Need := Cons 3 (Cons 1 (Cons 3 Nil))
+Yes := K 1
+Head := [u] u K 0
+TailList := [u] u (S K) Nil
+Third := [u] Head (TailList (TailList u))
+Pack Keep Need Yes 0 ↝ 1
+Pack Drop Need Yes 0 ↝ 0
+Pack Keep Need ([u] Third u N Double 1) 0 ↝ 6
+```
+
+**How much space does a path use?** L or R occupies half the tree. A path of length 2 occupies one quarter. At length d the share is 1/2ᵈ. When left-to-right order is optional, the shares can always be allocated if their sum is at most one. With order fixed, even 1/8 + 1/2 + 1/8 = 3/4 can fail. If the sum is at most one half, every order works. Requests of lengths D, 1, D show how sharp this is: as D grows their total approaches one half, but the middle path still leaves no room on both sides.
+
+<details>
+<summary>The SK definition of Pack</summary>
+
+A free branch is a pair containing its depth b and its path p. `Desc` splits it into left and right children and saves the right child. `Take` takes a request of depth d from the first suitably shallow branch. The rule m is called precisely when a branch was skipped. `Fold` walks the finite request list, and `Sub` is subtraction stopped at zero.
+
+```text
+Start := Cons (Pair 0 Root) Nil
+Stop := [bpfy] y p f
+Desc := [gbpfy] g (N b) (Left p) (Cons (Pair (N b) (Right p)) f) y
+Walk := [gmdfyn] f ([at] a ([bp] Sub b d (K (g g m d t ([wv] y w (m a v)) n))
+    (Sub d b Desc Stop b p t y))) n
+Take := Walk Walk
+Done := [fyn] y Nil
+More := [mdgfyn] Take m d f ([wv] g v ([q] y (Cons w q)) n) n
+Pack := [mq] Fold (More m) Done q Start
+```
+
+</details>
+
+[Change the order and run the paths](https://tertiozhang.github.io/algebra-in-sk/#numbers/prefix-paths) · [Proof of both tests and the sharp finite-depth bound](../../research/prefix_paths.md)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

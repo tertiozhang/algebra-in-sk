@@ -879,6 +879,61 @@ const Symbolic = (() => {
     return {trees,name,inspect,diagonals,flip};
   }
 
+  function prefixPathTools(data) {
+    const {I,N,B,numeral}=numbers(data), zero=numeral(0);
+    const {observe,read}=partitionTools(data);
+    const {examples,pack,reader}=data.prefixPaths;
+    const solve=parse(pack), entry=parse(reader);
+    const {nil,cons,fold,read:readNumber}=Object.fromEntries(
+      Object.entries(data.partitions).map(([k,v])=>[k,parse(v)]));
+    const literal=apply(entry,"entry","L","R","root");
+    const numeric=apply(entry,apply(readNumber,"entry","f","x"),N,apply(B,numeral(2)),I);
+    const cache=new Map();
+
+    function entries(result,view) {
+      let row=observe(apply(result,apply(fold,view,"end"),"fail"));
+      if (row==="fail") return null;
+      const values=[];
+      while (row!=="end") {
+        const [[tag,value],tail]=row;
+        if (tag!=="entry") throw Error("Invalid path list");
+        values.push(value);
+        row=tail;
+      }
+      return values;
+    }
+    function word(t) {
+      const letters=[];
+      while (t!=="root") {
+        const [move,rest]=t;
+        if (move!=="L" && move!=="R") throw Error("Invalid path move");
+        letters.push(move);
+        t=rest;
+      }
+      return letters.reverse().join("");
+    }
+    function inspect(lengths,ordered) {
+      const key=[ordered,...lengths].join("/");
+      if (cache.has(key)) return cache.get(key);
+      const requests=lengths.reduceRight((tail,d)=>apply(cons,numeral(d),tail),nil);
+      const result=apply(solve,ordered ? zero : cons,requests);
+      const raw=entries(result,literal);
+      let rows=null;
+      if (raw!==null) {
+        const values=entries(result,numeric);
+        rows=raw.map((t,i)=>{
+          const path=word(t), n=read(values[i]);
+          if (path.length!==lengths[i] || [...path].reduce((a,x)=>x==="L"?a+1:2*a,1)!==n)
+            throw Error("Path readings disagree");
+          return {path,n};
+        });
+      }
+      cache.set(key,rows);
+      return rows;
+    }
+    return {examples,inspect};
+  }
+
   function tripleProductTools(data) {
     const {I,numeral} = numbers(data), zero=numeral(0);
     const {value,observe,read} = partitionTools(data);
@@ -2567,5 +2622,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, harmonicTools, integerMeanTools, primitiveRootTools, rootLiftTools, heapProbeTools, rulerTools, semigroupTools, coreHookTools, tripleProductTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, harmonicTools, integerMeanTools, primitiveRootTools, rootLiftTools, heapProbeTools, rulerTools, semigroupTools, coreHookTools, tripleProductTools, prefixPathTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

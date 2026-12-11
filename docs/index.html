@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=corehook1">
-  <script defer src="actions.js?v=triples1"></script>
-  <script defer src="symbols.js?v=triples1"></script>
-  <script defer src="numbers.js?v=triples1"></script>
-  <script defer src="atlas.js?v=triples1"></script>
+  <link rel="stylesheet" href="lesson.css?v=pfx1">
+  <script defer src="actions.js?v=pfx1"></script>
+  <script defer src="symbols.js?v=pfx1"></script>
+  <script defer src="numbers.js?v=pfx1"></script>
+  <script defer src="atlas.js?v=pfx1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1318,6 +1318,25 @@ End reading = Ends d (L−d) R</div>
           <details><summary>How can one rule cover every large sum?</summary>
             <p>For positive u and t, take u, u+t and u+2t. Multiplying them by 1, 3 and 2, or by 2, 1 and 3, gives two triples of sum 6u+7t with the same product. Every sum from 43 onward has this form. A finite check covers the smaller sums.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/triple_products.md">The exact threshold and the proof ↗</a>
+          </details>
+        </section>
+        <section class="logicLab" id="prefix-paths" aria-label="Prefix-free binary paths">
+          <h2>Can these paths share a tree?</h2>
+          <p>Each length asks for a path of that many left or right moves. No selected path may be the beginning of another. Try lengths 3, 1, 3 and watch what happens to the last request when order matters.</p>
+          <div class="logicInputs">
+            <label>Lengths <select id="pfLengths"></select></label>
+            <label>Placement <select id="pfMode"><option value="0">Anywhere in the tree</option><option value="1">Left to right</option></select></label>
+            <label>Requests shown <select id="pfCount"></select></label>
+          </div>
+          <p id="pfResult" aria-live="polite"></p>
+          <table class="pfTable" aria-label="Assigned paths and their numeric actions">
+            <thead><tr><th>Request</th><th>Length</th><th>Path</th><th>Run from 1</th></tr></thead>
+            <tbody id="pfRows"></tbody>
+          </table>
+          <p>Each path can also act on a number. Here L adds one and R doubles it.</p>
+          <details><summary>Why can order use up more room?</summary>
+            <p>A length-one path occupies the entire left or right half. If it comes between two longer paths, there is nowhere to put one on either side. Without the order requirement, both long paths can use the same half.</p>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prefix_paths.md">The capacity tests and the smallest obstruction ↗</a>
           </details>
         </section>
         <section class="logicLab" id="clocks" aria-label="Intersecting clocks">

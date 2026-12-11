@@ -1048,6 +1048,32 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
   console.log("Equal-product witnesses at twelve sums, before and after translation");
 }
 
+{
+  const {examples,inspect}=Symbolic.prefixPathTools(SK_NUMBERS);
+  for (const lengths of examples) for (const ordered of [false,true]) {
+    for (let k=0;k<=lengths.length;k++) {
+      const prefix=lengths.slice(0,k), scale=2**Math.max(0,...prefix);
+      let end=0;
+      for (const d of prefix) {
+        const width=scale/(2**d);
+        end=(ordered?Math.ceil(end/width)*width:end)+width;
+      }
+      const rows=inspect(prefix,ordered);
+      assert.equal(rows!==null,end<=scale);
+      if (rows!==null) {
+        assert.equal(rows.length,k);
+        rows.forEach(({path},i)=>{
+          assert.equal(path.length,prefix[i]);
+          rows.forEach((other,j)=>{if(i!==j)assert.ok(!other.path.startsWith(path));});
+          if (ordered && i) assert.ok(rows[i-1].path<path);
+        });
+      }
+    }
+  }
+  assert.deepEqual(Array.from(inspect([3,1,3],false),r=>r.path),["LLL","R","LLR"]);
+  console.log("Binary path construction and numeric execution for every displayed prefix");
+}
+
 const meetClocks = Symbolic.clockTools(SK_NUMBERS);
 const smallClocks = [null];
 for (let m = 1; m <= 4; m++) for (let a = 0; a < m; a++) smallClocks.push([a, m]);

@@ -1604,6 +1604,40 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const pathLab=Symbolic.prefixPathTools(SK_NUMBERS), pfLengths=el("pfLengths");
+  const pfMode=el("pfMode"), pfCount=el("pfCount");
+  pathLab.examples.forEach((ds,i)=>pfLengths.add(new Option(ds.length?ds.join(", "):"Empty list",i)));
+  function drawPaths() {
+    const ds=pathLab.examples[Number(pfLengths.value)].slice(0,Number(pfCount.value));
+    const ordered=pfMode.value==="1", scale=2**Math.max(0,...ds);
+    const weight=ds.reduce((v,d)=>v+scale/(2**d),0);
+    let prefix=ds.length, rows=pathLab.inspect(ds,ordered);
+    while (rows===null) rows=pathLab.inspect(ds.slice(0,--prefix),ordered);
+    let text="Requested capacity: "+weight+" of "+scale+". ";
+    if (prefix<ds.length) {
+      text+="Request "+(prefix+1)+" cannot fit"+(ordered?" in left-to-right order.":".");
+    } else {
+      text+=prefix ? "All requested paths fit." : "The whole tree is available.";
+    }
+    el("pfResult").textContent=text;
+    el("pfRows").replaceChildren(...ds.map((d,i)=>{
+      const tr=document.createElement("tr"), hit=rows[i];
+      for (const v of [i+1,d,hit ? (hit.path||"Root") : i===prefix?"Cannot fit":"Unassigned",hit ? hit.n : "—"]) {
+        const td=document.createElement("td"); td.textContent=v; tr.append(td);
+      }
+      return tr;
+    }));
+  }
+  function resetPathCount() {
+    const n=pathLab.examples[Number(pfLengths.value)].length;
+    pfCount.replaceChildren(...Array.from({length:n+1},(_,k)=>new Option(k,k)));
+    pfCount.value=String(n);
+    drawPaths();
+  }
+  pfLengths.onchange=resetPathCount;
+  pfMode.onchange=pfCount.onchange=drawPaths;
+  resetPathCount();
+
   const twin=Symbolic.tripleProductTools(SK_NUMBERS), tpSum=el("tpSum");
   const tpChoice=el("tpChoice"), tpRead=el("tpRead");
   [12,13,14,15,16,17,18,19,42,43,85,169].forEach(n=>tpSum.add(new Option(n,n)));

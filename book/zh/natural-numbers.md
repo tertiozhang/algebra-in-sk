@@ -5988,4 +5988,63 @@ Auto 43 K ([abc] c) ↝ 21
 
 [选择一个和，再把两个盒子的边加一](https://tertiozhang.github.io/algebra-in-sk/#numbers/triple-products) · [一般证明、有限证据与反向求解](../../research/triple_products.md)
 
+## 这些路径能放进同一棵树吗？
+
+想象每走一步都有一个岔口，可以向左，也可以向右。一条路径就是从树根出发的一串走法。现在需要三条路径，长度依次是 **3、1、3**。一条路径一旦选定，别的路径就不能以它开头。这样一走到终点就能认出来，不必偷看下一步。
+
+路径本身可以是一个 SK 程序。交给它两个动作和一个初值 x。`Root` 原样返回 x。`Left p` 先走完 p，再做一次向左的动作。`Right` 同样在末尾添一次向右。这里 `N` 表示加一，`Double` 表示加倍，方括号给输入命名。
+
+```text
+Root := [lrx] x
+Left := [plrx] l (p l r x)
+Right := [plrx] r (p l r x)
+Route := Right (Left (Left Root))
+Route N Double 1 ↝ 6
+Route Double N 1 ↝ 5
+```
+
+第一次从 1 走到 2、3、6。只交换两个动作，同一条路径就从 1 走到 2、4、5。
+
+给三个请求依次分配 **LLL、R、LLR**（L 向左，R 向右）。即使请求逐个到来也放得下。分出 LLL，空着的分支还有 LLR、LR、R。第二条只许走一步，前两个分支都太深，先搁在一旁，把 R 交出去。第三条需要走三步，先前留下的 LLR 正合适。
+
+现在再加一条：**从左到右看，路径必须按请求先后排列。** 中间那条长度 1 的路径只有 L 和 R 两种选法。选 L，左边放不进第一条。选 R，右边放不进第三条。无论怎样改选那两条长路径都没用。若把请求改成 1、3、3，就可以依次分配 L、RLL、RLR。
+
+`Pack` 接受一条规则、一张长度清单、一个读取成功结果的函数，以及失败时返回的值。`Keep` 用 `Cons` 把跳过的分支放回清单。`Drop` 丢掉该分支，因为 `0 a b` 返回 b。`Nil` 是空清单。最后一行从分配结果直接取出第三条路径，交给它两个动作去运行。
+
+```text
+Keep := Cons
+Drop := 0
+Need := Cons 3 (Cons 1 (Cons 3 Nil))
+Yes := K 1
+Head := [u] u K 0
+TailList := [u] u (S K) Nil
+Third := [u] Head (TailList (TailList u))
+Pack Keep Need Yes 0 ↝ 1
+Pack Drop Need Yes 0 ↝ 0
+Pack Keep Need ([u] Third u N Double 1) 0 ↝ 6
+```
+
+**一条路径占多少空间？** L 和 R 各占半棵树，长度 2 的路径占四分之一，长度 d 的占 1/2ᵈ。若不要求左右顺序，各条路径合计占用至多一整棵树就一定能放下。若固定顺序，连 1/8+1/2+1/8=3/4 都可能放不下。不过合计至多一半时，任意顺序都行。取长度 D、1、D，让 D 越来越大，合计占用就越来越接近一半，但中间那条路径仍然无法同时给两侧留空。
+
+<details>
+<summary>展开 Pack 的 SK 定义</summary>
+
+每个空分支用一对值表示，分别是深度 b 和路径 p。`Desc` 向下分叉，把右分支存起来。`Take` 从第一个足够浅的空分支中分出长度 d 的路径。只有跳过某个分支时才会用到规则 m。`Fold` 依次处理有限清单，`Sub` 是减到零为止的减法。
+
+```text
+Start := Cons (Pair 0 Root) Nil
+Stop := [bpfy] y p f
+Desc := [gbpfy] g (N b) (Left p) (Cons (Pair (N b) (Right p)) f) y
+Walk := [gmdfyn] f ([at] a ([bp] Sub b d (K (g g m d t ([wv] y w (m a v)) n))
+    (Sub d b Desc Stop b p t y))) n
+Take := Walk Walk
+Done := [fyn] y Nil
+More := [mdgfyn] Take m d f ([wv] g v ([q] y (Cons w q)) n) n
+Pack := [mq] Fold (More m) Done q Start
+```
+
+</details>
+
+[切换顺序，运行分配出的路径](https://tertiozhang.github.io/algebra-in-sk/#numbers/prefix-paths) · [两种判据与有限深度精确界的证明](../../research/prefix_paths.md)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。
