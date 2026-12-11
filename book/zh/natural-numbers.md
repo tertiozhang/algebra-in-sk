@@ -6088,4 +6088,71 @@ Twice FirstDigit 3 Tape ↝ 3
 
 [给三种方法输入同一串投掷](https://tertiozhang.github.io/algebra-in-sk/#numbers/fair-draws) · [为什么单抽和直接抽数对都已达到各自的最优平均代价](../../research/fair_draws.md)
 
+## 只看亮着的灯能找回按过的按钮吗？
+
+有六盏灯，起初全暗。按钮 2 会翻转第 2、4、6 盏，按钮 3 会翻转第 3、6 盏。两个按钮各按一次，只有 2、3、4 亮着。现在只给你看最后这排灯，能找出哪些按钮被按过奇数次吗？
+
+`On` 和 `Off` 是选择器，一排灯就是一张选择器清单。`Cell f v` 用 f 处理第一盏，把余下的交给 v。`Copy` 原样保留第一盏，`Flip` 把它翻转。`Pulse w` 原样保留 w 盏，再翻转一盏，如此重复。因此，在第 2 盏后面使用 `Pulse 1`，会保留第 3 盏，翻转第 4 盏，保留第 5 盏，翻转第 6 盏。
+
+```text
+On := K
+Off := K I
+Not := [b] b Off On
+Cell := [fvu] u ([bt] Cons (f b) (v t)) Nil
+Copy := Cell I
+Flip := Cell Not
+Cycle := [gw] w Copy (Flip (g g w))
+Pulse := Cycle Cycle
+```
+
+**倒回去只要交换两次操作的次序。** 从最左边读。右边的按钮影响不到左边，所以第一盏灯就告诉你按钮 1 按过奇数次还是偶数次。若是奇数次，就先从后面的灯中撤销它的影响。此时第二盏就告诉你按钮 2 的答案。依次做下去，每个按钮都能确定。
+
+下式中，f 处理后面各个按钮，p 翻转当前位置之后的相应倍数。往前算，先求后面各按钮的结果 f，再把当前按钮的影响 p 加进去。往回算，先撤销 p，再还原后面的按钮。`B p f` 表示先做 f 再做 p。两种规则只差 p、f 的先后次序。当前位置的编号是 w+1。
+
+```text
+Out := [fp] B p f
+Sweep := [gowu] u ([bt] Cons b (o (g g o (N w)) (b (Pulse w) I) t)) Nil
+Board := [o] Sweep Sweep o 0
+Light := Board Out
+Undo := Board B
+```
+
+`Seed` 记录刚才按过的两个按钮。`Pad 3` 表示三盏暗灯。`At n` 读取第 n 盏，编号从 1 起。给结果传入 1 和 0，就能读出亮或暗。可以直接把 `Light` 算出的整排灯交给 `Undo`。
+
+```text
+Pad := [n] n (Cons Off) Nil
+Seed := Cons Off (Cons On (Cons On (Pad 3)))
+HeadLamp := [u] u K Off
+TailLamp := [u] u (K I) Nil
+At := [nu] HeadLamp (P n TailLamp u)
+At 4 (Light Seed) 1 0 ↝ 1
+At 6 (Light Seed) 1 0 ↝ 0
+At 2 (Undo (Light Seed)) 1 0 ↝ 1
+At 4 (Undo (Light Seed)) 1 0 ↝ 0
+```
+
+**若每一轮都把亮灯当作下一轮的按钮，会怎样？** 每轮都用一排新的暗灯来接收结果。从仅有第 1 盏亮开始，一遍过后全亮。第二遍时，第 n 盏灯每遇到 n 的一个约数就翻转一次。12 的约数可以配成 (1,12)、(2,6)、(3,4)，每对的两次翻转抵消。9 的约数里，3 的搭档就是它自己，所以留下了一次翻转。两遍过后正好只有平方数亮。四遍过后，只有四次方数亮。
+
+```text
+Start := Cons On (Pad 15)
+At 9 (2 Light Start) 1 0 ↝ 1
+At 6 (2 Light Start) 1 0 ↝ 0
+At 4 (4 Light Start) 1 0 ↝ 0
+At 16 (4 Light Start) 1 0 ↝ 1
+```
+
+若总共有 16 盏，起初只有第 1 盏亮，四遍过后除了 1 还有 16 亮。要八遍才能回到原样。如果灯只排到 15，四遍就已经回来了。一般地，固定总盏数后，**最左边哪一盏亮**就决定了整排的首次复原时间。即使灯一直排下去，每个有限前缀也都能复原。只要有一盏亮，越往后看，所需遍数就没有共同的有限上界。
+
+还可以把无穷行直接交给同一个 SK 算子。`DarkTail DarkTail` 会一直给出暗灯，`Endless` 在最前面补一盏亮灯。`Clip n` 把前面的 `Copy` 重复 n 次，到此封口，无需检查后面还有什么。下面两次读数所需的演算都是有限的。
+
+```text
+DarkTail := [g] Cons Off (g g)
+Endless := Cons On (DarkTail DarkTail)
+Clip := [n] n Copy (K Nil)
+At 16 (Clip 16 (4 Light Endless)) 1 0 ↝ 1
+At 8 (Clip 8 (8 Light Endless)) 1 0 ↝ 0
+```
+
+[选择亮灯，向前或向后算一遍](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-lamps) · [精确周期和用无平方因子约数逆推的证明](../../research/divisor_lamps.md)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。

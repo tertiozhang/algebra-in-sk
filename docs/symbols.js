@@ -879,6 +879,32 @@ const Symbolic = (() => {
     return {trees,name,inspect,diagonals,flip};
   }
 
+  function divisorLampTools(data) {
+    const terms=Object.fromEntries(Object.entries(data.divisorLamps).map(([k,v])=>[k,parse(v)]));
+    const cons=parse(data.partitions.cons), nil=parse(data.partitions.nil);
+    const off=["K",numbers(data).I], {observe}=partitionTools(data);
+    const reader=apply(terms.read,"lit","dark","end");
+    function pass(row,reverse=false) {
+      const board=row.reduceRight((tail,on)=>apply(cons,on?"K":off,tail),nil);
+      let out=observe(apply(reader,apply(reverse?terms.recover:terms.light,board)));
+      const result=[];
+      while (out!=="end") {
+        const [mark,tail]=out;
+        if (mark!=="lit" && mark!=="dark") throw Error("Invalid lamp state");
+        result.push(mark==="lit");
+        out=tail;
+      }
+      return result;
+    }
+    function period(row) {
+      const first=row.findIndex(Boolean)+1;
+      let q=1;
+      while (first && first*2**q<=row.length) q*=2;
+      return q;
+    }
+    return {pass,period};
+  }
+
   function fairDrawTools(data) {
     const {observe,read}=partitionTools(data);
     const terms=Object.fromEntries(Object.entries(data.fairDraws).map(([k,v])=>[k,parse(v)]));
@@ -2654,5 +2680,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, harmonicTools, integerMeanTools, primitiveRootTools, rootLiftTools, heapProbeTools, rulerTools, semigroupTools, coreHookTools, tripleProductTools, prefixPathTools, fairDrawTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, harmonicTools, integerMeanTools, primitiveRootTools, rootLiftTools, heapProbeTools, rulerTools, semigroupTools, coreHookTools, tripleProductTools, prefixPathTools, fairDrawTools, divisorLampTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=draw1">
-  <script defer src="actions.js?v=draw1"></script>
-  <script defer src="symbols.js?v=draw1"></script>
-  <script defer src="numbers.js?v=draw1"></script>
-  <script defer src="atlas.js?v=draw1"></script>
+  <link rel="stylesheet" href="lesson.css?v=lamp1">
+  <script defer src="actions.js?v=lamp1"></script>
+  <script defer src="symbols.js?v=lamp1"></script>
+  <script defer src="numbers.js?v=lamp1"></script>
+  <script defer src="atlas.js?v=lamp1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1351,6 +1351,22 @@ End reading = Ends d (L−d) R</div>
           <details><summary>Why can a pair cost fewer tosses?</summary>
             <p>HH, HT and TH choose 0, 1 and 2. TT restarts. One draw takes 8/3 tosses on average. Two separate draws take 16/3. A joint tree assigns all nine pairs directly and takes 14/3. Both give each pair probability 1/9 under independent fair tosses.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/fair_draws.md">The counting bound and the nine-way tree ↗</a>
+          </details>
+        </section>
+        <section class="logicLab" id="divisor-lamps" aria-label="Divisibility switchboard">
+          <h2>Can the lamps tell you which buttons were pressed?</h2>
+          <p>Choose lit positions in a row of 16. A forward pass starts a fresh dark row and, for each chosen number, flips its multiples. Undo a pass recovers the input that produced the displayed row.</p>
+          <div id="lampBoard" role="group" aria-label="Set the lit lamps"></div>
+          <div class="logicInputs">
+            <button id="lampForward" type="button">Forward pass</button>
+            <button id="lampUndo" type="button">Undo a pass</button>
+            <button id="lampClear" type="button">Clear lamps</button>
+            <button id="lampReset" type="button">Restore example</button>
+          </div>
+          <p id="lampResult" aria-live="polite"></p>
+          <details><summary>Why does the first lit lamp determine the period?</summary>
+            <p>Two passes keep only square multiples. Four passes keep fourth-power multiples. After q passes, for q a power of two, the first possible change is at the first lit position times 2 to the power q. Once this lies beyond the board, the whole row returns.</p>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/divisor_lamps.md">Inversion and the exact period of each row ↗</a>
           </details>
         </section>
         <section class="logicLab" id="clocks" aria-label="Intersecting clocks">

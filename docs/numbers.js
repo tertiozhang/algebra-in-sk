@@ -1604,6 +1604,31 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const lampTools=Symbolic.divisorLampTools(SK_NUMBERS);
+  const lampBoard=el("lampBoard"), lampExample=Array.from({length:16},(_,i)=>[2,3,4].includes(i+1));
+  let lamps=lampExample.slice();
+  const lampButtons=lamps.map((_,i)=>{
+    const button=document.createElement("button");
+    button.type="button";
+    button.textContent=String(i+1);
+    button.setAttribute("aria-label","Lamp "+(i+1));
+    button.onclick=()=>{lamps[i]=!lamps[i]; showLamps();};
+    lampBoard.append(button);
+    return button;
+  });
+  function showLamps() {
+    lampButtons.forEach((button,i)=>button.setAttribute("aria-pressed",String(lamps[i])));
+    const labels=lamps.flatMap((on,i)=>on?[i+1]:[]);
+    const period=lampTools.period(lamps);
+    el("lampResult").textContent=(labels.length?"Lit: "+labels.join(", ")+".":"All lamps are dark.")+
+      " First return after "+period+(period===1?" pass.":" passes.");
+  }
+  el("lampForward").onclick=()=>{lamps=lampTools.pass(lamps); showLamps();};
+  el("lampUndo").onclick=()=>{lamps=lampTools.pass(lamps,true); showLamps();};
+  el("lampClear").onclick=()=>{lamps.fill(false); showLamps();};
+  el("lampReset").onclick=()=>{lamps=lampExample.slice(); showLamps();};
+  showLamps();
+
   const fairDraw=Symbolic.fairDrawTools(SK_NUMBERS), tape=el("fdTape");
   function showDraws() {
     const record=tape.value.trim().toUpperCase();

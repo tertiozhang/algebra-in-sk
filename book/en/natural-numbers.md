@@ -6088,4 +6088,71 @@ A single digit takes **8/3 tosses on average**. Two separate draws take **16/3**
 
 [Try both methods on the same tosses](https://tertiozhang.github.io/algebra-in-sk/#numbers/fair-draws) · [Why both expected costs are optimal for their respective single draws](../../research/fair_draws.md)
 
+## Can the lamps tell you which buttons were pressed?
+
+Line up six dark lamps. Button 2 flips lamps 2, 4 and 6. Button 3 flips lamps 3 and 6. Press both and only 2, 3 and 4 stay lit. If someone hands you that final row, can you work out which buttons were pressed an odd number of times?
+
+`On` and `Off` are selectors. A row is a list of them. `Cell f v` applies f to its first lamp and gives the tail to v. `Copy` leaves that lamp alone and `Flip` reverses it. `Pulse w` copies w lamps, flips one, then repeats. So `Pulse 1` on the suffix just after lamp 2 copies lamp 3, flips lamp 4, copies lamp 5 and flips lamp 6.
+
+```text
+On := K
+Off := K I
+Not := [b] b Off On
+Cell := [fvu] u ([bt] Cons (f b) (v t)) Nil
+Copy := Cell I
+Flip := Cell Not
+Cycle := [gw] w Copy (Flip (g g w))
+Pulse := Cycle Cycle
+```
+
+**Reversing a pass changes the order of two actions.** Start at the left. A later button can never affect an earlier lamp, so the first lamp tells you whether button 1 was pressed. If it was, undo its effect on the remaining lamps. Now the second lamp tells you whether button 2 was pressed. Continue this way and every press is determined.
+
+In the term below, f works on the rest of the board and p pulses the later multiples of the current position. For a forward pass, compute f first and add the current pulse afterward. To undo a pass, remove that pulse first and then undo the rest. The expression `B p f` means “do f, then p”. Swapping p and f is the entire change of policy. The current position is w+1.
+
+```text
+Out := [fp] B p f
+Sweep := [gowu] u ([bt] Cons b (o (g g o (N w)) (b (Pulse w) I) t)) Nil
+Board := [o] Sweep Sweep o 0
+Light := Board Out
+Undo := Board B
+```
+
+`Seed` records our two presses. `Pad 3` is a list of three dark lamps. `At n` asks about position n, starting at 1. Give the returned lamp the numbers 1 and 0 to see whether it is on or off. Feeding the computed row straight into `Undo` recovers the original buttons.
+
+```text
+Pad := [n] n (Cons Off) Nil
+Seed := Cons Off (Cons On (Cons On (Pad 3)))
+HeadLamp := [u] u K Off
+TailLamp := [u] u (K I) Nil
+At := [nu] HeadLamp (P n TailLamp u)
+At 4 (Light Seed) 1 0 ↝ 1
+At 6 (Light Seed) 1 0 ↝ 0
+At 2 (Undo (Light Seed)) 1 0 ↝ 1
+At 4 (Undo (Light Seed)) 1 0 ↝ 0
+```
+
+**What happens if we use today's lit lamps as tomorrow's buttons?** Every new pass starts with a fresh dark row. Start with only button 1. One pass lights everything. The next pass flips lamp n once for every divisor of n. Divisors usually come in pairs: 12 has (1,12), (2,6), (3,4). Both flips in each pair cancel. At 9 the middle divisor 3 is its own partner, leaving one flip. Exactly the squares stay lit. After four passes only fourth powers are lit.
+
+```text
+Start := Cons On (Pad 15)
+At 9 (2 Light Start) 1 0 ↝ 1
+At 6 (2 Light Start) 1 0 ↝ 0
+At 4 (4 Light Start) 1 0 ↝ 0
+At 16 (4 Light Start) 1 0 ↝ 1
+```
+
+If the row has 16 lamps and starts with just lamp 1 on, four passes still light 16 as well as 1. Eight passes restore the starting row. If the board ends at 15 instead, it already returns after four. More generally, on a finite board the **first lit position alone** determines when the whole board returns. Every finite prefix of an endless row returns too. If any lamp is lit, the first return times grow without bound as the observed prefix gets longer.
+
+We can give the same SK operator an endless row. `DarkTail DarkTail` keeps producing dark lamps; `Endless` puts one lit lamp first. `Clip n` reuses `Copy` exactly n times, then closes the observed list without inspecting the rest. These two readings take finite work even though their input never runs out.
+
+```text
+DarkTail := [g] Cons Off (g g)
+Endless := Cons On (DarkTail DarkTail)
+Clip := [n] n Copy (K Nil)
+At 16 (Clip 16 (4 Light Endless)) 1 0 ↝ 1
+At 8 (Clip 8 (8 Light Endless)) 1 0 ↝ 0
+```
+
+[Toggle a board and run it in either direction](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-lamps) · [The exact return time and the squarefree inverse](../../research/divisor_lamps.md)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

@@ -1108,6 +1108,31 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
   console.log("Three exact coin samplers and their suffixes checked through depth six");
 }
 
+{
+  const {pass,period}=Symbolic.divisorLampTools(SK_NUMBERS);
+  function forward(row) {
+    return row.map((_,i)=>row.reduce((on,pressed,j)=>pressed&&(i+1)%(j+1)===0?!on:on,false));
+  }
+  for (let n=0;n<=5;n++) for (let mask=0;mask<2**n;mask++) {
+    const row=Array.from({length:n},(_,i)=>Boolean(mask&(1<<i)));
+    const nextRow=Array.from(pass(row));
+    assert.deepEqual(nextRow,forward(row));
+    assert.deepEqual(Array.from(pass(nextRow,true)),row);
+  }
+  for (const labels of [[],[1],[2,3,4],[4,8],[8],[9],[16]]) {
+    const original=Array.from({length:16},(_,i)=>labels.includes(i+1));
+    let row=original, steps=0;
+    do {
+      const nextRow=Array.from(pass(row));
+      assert.deepEqual(nextRow,forward(row));
+      row=nextRow;
+      assert.ok(++steps<=8);
+    } while (row.some((x,i)=>x!==original[i]));
+    assert.equal(steps,period(original));
+  }
+  console.log("Divisibility switchboard inversion and individual first returns");
+}
+
 const meetClocks = Symbolic.clockTools(SK_NUMBERS);
 const smallClocks = [null];
 for (let m = 1; m <= 4; m++) for (let a = 0; a < m; a++) smallClocks.push([a, m]);
