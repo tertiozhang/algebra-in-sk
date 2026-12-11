@@ -1134,6 +1134,26 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
 }
 
 {
+  const inspect = Symbolic.permutationLiftTools(SK_NUMBERS);
+  const polynomials = {identity:x=>x, cube:x=>x**3, shift:x=>x+3*x*x, flat:x=>x+2*x**3};
+  for (const p of [2, 3]) {
+    for (const {key} of SK_NUMBERS.permutationLifts.examples) {
+      const f = polynomials[key], result = inspect(p, key);
+      const table = Array.from({length:p*p}, (_, x) => f(x) % (p*p));
+      assert.deepEqual(Array.from(result.table), table);
+      assert.deepEqual(Array.from(result.probes), table.slice(0, 2*p));
+      assert.deepEqual(Array.from(result.low), table.slice(0, p).map(y => y % p));
+      const slopes = Array.from({length:p}, (_, a) => ((f(a+p)-f(a)) / p) % p);
+      assert.deepEqual(Array.from(result.slopes), slopes);
+      for (const m of [p*p, p**3, p**4]) {
+        assert.equal(result.lifts, new Set(Array.from({length:m}, (_, x) => f(x) % m)).size === m);
+      }
+    }
+  }
+  console.log("Polynomial permutation lifts and all residues reconstructed from two probes per fiber");
+}
+
+{
   const inspect = Symbolic.fixedDivisorTools(SK_NUMBERS);
   const gcd = (a, b) => b ? gcd(b, a % b) : a;
   for (const example of SK_NUMBERS.fixedDivisors.examples) {

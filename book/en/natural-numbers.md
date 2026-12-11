@@ -7229,4 +7229,50 @@ For a particular polynomial, two well-chosen values can always give the right gc
 
 [Try eight polynomials](https://tertiozhang.github.io/algebra-in-sk/#numbers/fixed-divisors) · [Proof, including why two adaptive queries cannot suffice for every monic cubic](../../research/fixed_divisors.md)
 
+## When does a remainder map stay reversible?
+
+Put each input into a box labelled by its remainder on division by 3. The expressions $x$, $x^3$ and $x+3x^2$ all send boxes 0, 1 and 2 back to themselves. Now split each box into three. For instance, box 1 contains the residues 1, 4 and 7 modulo 9. Which expressions still hit every output exactly once? Such a rearrangement is a **permutation**. Each output leads back to a unique input.
+
+Start with three actions. The identity `I = S K K` returns its input. On natural numbers `B` multiplies and `Plus` adds. `Value p f a` gives input $a$ to the expression $f$ and takes its remainder modulo $p^2$. An arrow reads the resulting numeral by applying it to two fresh symbols. [The SK remainder operator](../../research/number_remainder.py)
+
+```text
+Cube := [x] B x (B x x)
+Square := [x] B x x
+Shift := [x] Plus x (B 3 (Square x))
+Value := [pfa] Rem (f a) (B p p)
+Value 3 Cube 1 ↝ 1
+Value 3 Cube 4 ↝ 1
+Value 3 I 4 ↝ 4
+Value 3 Shift 4 ↝ 7
+```
+
+Cubing sends both 1 and 4 to 1 modulo 9, so the output cannot tell them apart. More generally, within one box the inputs advance from $a$ to $a+p$ to $a+2p$. **Each step changes the output by the same amount modulo $p^2$.** When a polynomial is expanded, all terms containing two factors of $p$ vanish modulo $p^2$. Below, `r` and `u` stand for the first two outputs. `Sub m r u` gives the nonnegative remainder of $u-r$ modulo $m$. The step number `t` starts at zero.
+
+```text
+Sum := [mxy] Rem (Plus x y) m
+Sub := [mxy] Rem (Plus y (B (P m) x)) m
+Affine := [mrut] Sum m r (B t (Sub m r u))
+Affine 9 1 1 2 ↝ 1
+Affine 9 1 4 2 ↝ 7
+```
+
+The first calculation recovers the cube at input 7. The second recovers the identity there. Divide the change in output by $p$. If the result is zero modulo $p$, the whole box collapses to one output. Otherwise, since $p$ is prime, the steps visit every output in that box. Check also that different boxes have different low output digits. Together these tests decide the permutation. The proof shows that once an integer polynomial passes at this level, it passes at every higher power of the same prime.
+
+```text
+Not := [v] v (S K) K
+Step := [qha] q a (h (N a)) 0
+Every := [nq] n (Step q) (K K) 0
+Fresh := [lab] Not (Eq (l a) (l b))
+RowOK := [lrua] Eq (r a) (u a) 0 (Every a (Fresh l a))
+Check := [pru] Every p (RowOK ([a] Rem (r a) p) r u)
+Test := [pf] Check p (Value p f) ([a] Value p f (Plus a p))
+Test 3 I 1 0 ↝ 1
+Test 3 Cube 1 0 ↝ 0
+Test 3 Shift 1 0 ↝ 1
+```
+
+`Every n q` checks the predicate at 0 through $n-1$, stopping at the first false answer. `K` selects true and `0 = K I` selects false. The `S K` inside `Not` also selects its second argument. `RowOK` checks for a collision within the current box and uses `Fresh` to compare its low digit with those of earlier boxes. The final `1 0` reads the truth value as a number. One input to `Test` is an executable expression. Replacing that input compares different implementations of the same table modulo 3.
+
+[Switch prime or expression](https://tertiozhang.github.io/algebra-in-sk/#numbers/permutation-lifts) · [Why two probes per box are sharp and how many permutations exist modulo 9](../../research/permutation_lifts.md)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

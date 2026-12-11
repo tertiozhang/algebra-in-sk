@@ -8,10 +8,10 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
   <link rel="stylesheet" href="lesson.css?v=window1">
-  <script defer src="actions.js?v=fdiv1"></script>
-  <script defer src="symbols.js?v=fdiv1"></script>
-  <script defer src="numbers.js?v=fdiv1"></script>
-  <script defer src="atlas.js?v=fdiv1"></script>
+  <script defer src="actions.js?v=plift1"></script>
+  <script defer src="symbols.js?v=plift1"></script>
+  <script defer src="numbers.js?v=plift1"></script>
+  <script defer src="atlas.js?v=plift1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1404,6 +1404,20 @@ End reading = Ends d (L−d) R</div>
             <p>A label appears once for each incident edge beyond its last. Reordering the word preserves those degrees. Among all different reorderings, the share of trees containing a given edge is the number of occurrences of either endpoint divided by the word length.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prufer_trees.md">The reversible code and the edge-count proof ↗</a>
           </details>
+        </section>
+        <section class="logicLab" id="permutation-lifts" aria-label="Polynomial permutations">
+          <h2>Which polynomials still permute the next digit?</h2>
+          <p>A permutation hits every output once. Two inputs above each residue show whether an integer polynomial keeps that property at every higher power of the prime.</p>
+          <div class="logicInputs">
+            <label>Prime <select id="permutationLiftPrime"><option>2</option><option selected>3</option></select></label>
+            <label>Expression <select id="permutationLiftExpression"></select></label>
+          </div>
+          <table class="pfTable" aria-label="Two observations per residue">
+            <thead><tr><th>a</th><th>f(a) mod p</th><th>f(a) mod p²</th><th>f(a + p) mod p²</th><th>Slope mod p</th></tr></thead>
+            <tbody id="permutationLiftRows"></tbody>
+          </table>
+          <p id="permutationLiftTable"></p><p id="permutationLiftVerdict" aria-live="polite"></p>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/permutation_lifts.md">The lifting criterion and the exact query bound ↗</a>
         </section>
         <section class="logicLab" id="fixed-divisors" aria-label="Fixed divisors">
           <h2>What divides every value of a polynomial?</h2>

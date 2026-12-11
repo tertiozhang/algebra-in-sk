@@ -7229,4 +7229,50 @@ Weights (Cons (Pair 2 0) (Cons Z0 (Cons Z0 (Cons Z1 Nil)))) ↝ 2
 
 [切换八个多项式](https://tertiozhang.github.io/algebra-in-sk/#numbers/fixed-divisors) · [一般证明，以及为什么查两次无法判定所有首一三次式](../../research/fixed_divisors.md)
 
+## 一张余数表升一层后还能倒过来吗？
+
+把输入按除以 3 的余数放进三个格子，格子上写 0、1、2。算式 $x$、$x^3$ 和 $x+3x^2$ 都把每个格子送回自己。现在把每格细分，例如原来的 1 分成模 9 的 1、4、7。哪个算式还能让每个输出恰好出现一次？这种能倒过来找到唯一输入的排列叫作**置换**。
+
+先写出三个动作。恒等动作 `I = S K K` 直接交回输入。`B` 在自然数上做乘法，`Plus` 做加法。`Value p f a` 把输入 $a$ 交给算式 $f$，再取除以 $p^2$ 的余数。箭头表示把结果作用在两个新符号上，读出它代表几。[取余算子的定义](../../research/number_remainder.py)
+
+```text
+Cube := [x] B x (B x x)
+Square := [x] B x x
+Shift := [x] Plus x (B 3 (Square x))
+Value := [pfa] Rem (f a) (B p p)
+Value 3 Cube 1 ↝ 1
+Value 3 Cube 4 ↝ 1
+Value 3 I 4 ↝ 4
+Value 3 Shift 4 ↝ 7
+```
+
+立方把 1 和 4 都送到了模 9 的 1，看到这里就知道不能倒过来了。更一般地，在同一格内，输入从 $a$ 到 $a+p$，再到 $a+2p$，**每走一步，输出在模 $p^2$ 下都增加同一个差值**。展开多项式时，含两个 $p$ 的项全被 $p^2$ 整除。下面用 `r`、`u` 代表头两个输出。`Sub m r u` 给出 $u-r$ 除以 $m$ 的非负余数。`t` 是从第一项起走的步数。
+
+```text
+Sum := [mxy] Rem (Plus x y) m
+Sub := [mxy] Rem (Plus y (B (P m) x)) m
+Affine := [mrut] Sum m r (B t (Sub m r u))
+Affine 9 1 1 2 ↝ 1
+Affine 9 1 4 2 ↝ 7
+```
+
+第一行算例重建了立方在 7 处的余数。第二行重建了恒等动作在 7 处的余数。若差值除以 $p$ 后是零模 $p$，这整格都撞在一起。若非零，因 $p$ 是素数，各步就能轮遍这格的所有输出。再检查不同格子的低位互不相同，就判定了整个排列。证明还告诉我们，同一个整系数多项式只要通过这一层，升到以后的每个素数幂也都会通过。
+
+```text
+Not := [v] v (S K) K
+Step := [qha] q a (h (N a)) 0
+Every := [nq] n (Step q) (K K) 0
+Fresh := [lab] Not (Eq (l a) (l b))
+RowOK := [lrua] Eq (r a) (u a) 0 (Every a (Fresh l a))
+Check := [pru] Every p (RowOK ([a] Rem (r a) p) r u)
+Test := [pf] Check p (Value p f) ([a] Value p f (Plus a p))
+Test 3 I 1 0 ↝ 1
+Test 3 Cube 1 0 ↝ 0
+Test 3 Shift 1 0 ↝ 1
+```
+
+`Every n q` 检查从 0 到 $n-1$ 的每一项，遇到假就停。`K` 表示真，`0 = K I` 表示假。`Not` 用到的 `S K` 也选第二个参数。`RowOK` 先查这一格的两个输出有没有撞在一起，再用 `Fresh` 检查它的低位与每个较早的格子是否不同。最后的 `1 0` 把真假读成数。`Test` 的输入里有一个可执行的算式，换掉它，就能检验同一张模 3 表的不同实现。
+
+[切换素数和算式](https://tertiozhang.github.io/algebra-in-sk/#numbers/permutation-lifts) · [为什么每格查两次恰好够，以及模 9 有多少种置换](../../research/permutation_lifts.md)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。

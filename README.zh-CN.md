@@ -184,6 +184,8 @@
 
 [只看亮着的灯能找回按过的按钮吗？](book/zh/natural-numbers.md#只看亮着的灯能找回按过的按钮吗) 交换两个 SK 操作的次序就能撤销点灯。总盏数固定后，最左边的亮灯就能决定整排的首次复原时间。[试试灯阵](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-lamps)
 
+[一张余数表升一层后还能倒过来吗？](book/zh/natural-numbers.md#一张余数表升一层后还能倒过来吗) 让同一张模 3 表的三种实现作用在模 9 上，用每格两个读数判断哪些多项式在所有更高素数幂上仍是置换。[检查置换](https://tertiozhang.github.io/algebra-in-sk/#numbers/permutation-lifts)
+
 [什么数能整除一个多项式的所有取值？](book/zh/natural-numbers.md#什么数能整除一个多项式的所有取值) 从连续取值或系数清单计算固定除数，证明首一多项式在最坏情形下需要多少次查询。[切换多项式](https://tertiozhang.github.io/algebra-in-sk/#numbers/fixed-divisors)
 
 [查多少个位置能断定每个数都恰好出现一次？](book/zh/natural-numbers.md#查多少个位置能断定每个数都恰好出现一次) 用有限次 SK 观察判定覆盖，构造最后一位才出错的例子，再把极大素数幂步长的行合并。[检查计数](https://tertiozhang.github.io/algebra-in-sk/#numbers/exact-covers)

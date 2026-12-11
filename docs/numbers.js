@@ -1604,6 +1604,41 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const liftPrime = el("permutationLiftPrime");
+  const liftExpression = el("permutationLiftExpression");
+  const inspectPermutationLift = Symbolic.permutationLiftTools(SK_NUMBERS);
+  for (const {key, label} of SK_NUMBERS.permutationLifts.examples) {
+    liftExpression.add(new Option(label, key, false, key === "cube"));
+  }
+  function drawPermutationLift() {
+    const p = Number(liftPrime.value);
+    const {probes, table, low, slopes, lifts} = inspectPermutationLift(p, liftExpression.value);
+    const rows = el("permutationLiftRows");
+    rows.replaceChildren();
+    low.forEach((b, a) => {
+      const tr = document.createElement("tr");
+      for (const n of [a, b, probes[a], probes[a+p], slopes[a]]) {
+        const td = document.createElement("td");
+        td.textContent = String(n);
+        tr.appendChild(td);
+      }
+      rows.appendChild(tr);
+    });
+    el("permutationLiftTable").textContent = "Outputs mod " + p*p + " in input order: " + table.join(", ") + ".";
+    const lowPermutes = new Set(low).size === p;
+    const prefix = lowPermutes ? "Each output occurs once mod " + p + ". " : "Outputs already repeat mod " + p + ". ";
+    const zero = slopes.indexOf(0);
+    let explanation = "Every slope is nonzero, so this polynomial permutes the residues at every power of " + p + ".";
+    if (!lifts) {
+      explanation = zero >= 0 ? "Inputs " + zero + " and " + (zero+p) + " both give " + probes[zero] +
+        " mod " + p*p + ". This polynomial fails to permute the residues at every exponent from 2 onward." :
+        "The repeated low digits prevent a permutation at every higher power.";
+    }
+    el("permutationLiftVerdict").textContent = prefix + explanation;
+  }
+  liftPrime.onchange = liftExpression.onchange = drawPermutationLift;
+  drawPermutationLift();
+
   const fixedChoice = el("fixedChoice");
   const inspectDivisor = Symbolic.fixedDivisorTools(SK_NUMBERS);
   for (const [i, example] of SK_NUMBERS.fixedDivisors.examples.entries()) {
