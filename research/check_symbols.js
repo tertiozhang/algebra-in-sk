@@ -1134,6 +1134,24 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
 }
 
 {
+  const inspect = Symbolic.latticeAreaTools(SK_NUMBERS);
+  const expected = [[6,6,7,19,37],[3,3,4,10,19],[10,12,12,33,64],
+    [14,16,16,45,88],[16,16,16,48,96],[17,13,16,48,97]];
+  assert.equal(SK_NUMBERS.latticeArea.examples.length, expected.length);
+  for (const [i, [d,b,...totals]] of expected.entries()) {
+    const result = inspect(i);
+    assert.equal(result.doubleArea,d);
+    assert.equal(result.rim,b);
+    assert.equal(result.recovered,d);
+    for (const [j,t] of totals.entries()) {
+      assert.equal(result.scales[j].total,t);
+      assert.equal(result.scales[j].interior,t-(j+1)*b);
+    }
+  }
+  console.log("Lattice polygons, holes and recovery of area from three positive dilations");
+}
+
+{
   const tool = Symbolic.visiblePatchTools(SK_NUMBERS);
   const gcd = (a,b) => b ? gcd(b, a % b) : a;
   for (let mask=0; mask<16; mask++) {

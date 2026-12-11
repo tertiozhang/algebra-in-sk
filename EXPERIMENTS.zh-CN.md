@@ -180,6 +180,8 @@
 
 [倍数灯阵正演和反演](research/divisor_lamps.py) 以操作顺序控制同一 SK 扫描，比较约数和与平方自由商的逆公式。证明最左亮灯决定最小周期，在全部 2047 个不超过十盏的灯阵上核对轨道。[中文推导](研究日志.md#L8738) · [英文证明](research/divisor_lamps.md)
 
+[格点多边形的面积与放缩](research/lattice_area.py) 将测量规则作用于同一个闭合边界，比较带孔与不带孔的图形，检验三次读数恢复面积的公式。[证明](research/lattice_area.md) · [研究日志](研究日志.md#L9148)
+
 [可见格点与有限图案](research/visible_patches.py) 用 SK 检测剩余类阻碍，以中国剩余定理实现每个可行图案，并按相同的整除商合并格点计数。[证明](research/visible_patches.md) · [研究日志](研究日志.md#L9132)
 
 [多项式置换与素数幂](research/permutation_lifts.py) 用 SK 判定余数表的可逆性，证明查询下界，并构造给定低位、平移和斜率的整系数多项式。[证明](research/permutation_lifts.md) · [研究日志](研究日志.md#L9116)

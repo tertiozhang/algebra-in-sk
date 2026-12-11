@@ -186,6 +186,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [Can the lamps tell you which buttons were pressed?](book/en/natural-numbers.md#can-the-lamps-tell-you-which-buttons-were-pressed) Reverse a divisibility pass by switching the order of two SK actions. The first lit position determines when the whole board returns. [Try the switchboard](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-lamps)
 
+[Can counting dots recover an area?](book/en/natural-numbers.md#can-counting-dots-recover-an-area) Give one SK boundary different edge rules, then recover the area of a lattice polygon from three dilations, even with holes. [Compare polygons](https://tertiozhang.github.io/algebra-in-sk/#numbers/lattice-area)
+
 [Which points can you see from the origin?](book/en/natural-numbers.md#which-points-can-you-see-from-the-origin) Decide exact visibility patterns with one closed SK term and construct completely hidden squares in a lattice of positive visible density. [Choose a pattern](https://tertiozhang.github.io/algebra-in-sk/#numbers/visible-patches)
 
 [When does a remainder map stay reversible?](book/en/natural-numbers.md#when-does-a-remainder-map-stay-reversible) Compare three realizations of one table mod 3, then decide bijectivity at every higher prime power from two readings per residue. [Inspect the permutations](https://tertiozhang.github.io/algebra-in-sk/#numbers/permutation-lifts)

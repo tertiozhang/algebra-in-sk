@@ -1604,6 +1604,46 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const measurePolygon = Symbolic.latticeAreaTools(SK_NUMBERS);
+  const polygonSelect = el("polygonShape"), polygonScale = el("polygonScale");
+  for (const [i, shape] of SK_NUMBERS.latticeArea.examples.entries()) {
+    polygonSelect.add(new Option(shape.label, i, false, shape.label === "Square frame"));
+  }
+  function drawLatticePolygon() {
+    const index = Number(polygonSelect.value), n = Number(polygonScale.value);
+    const result = measurePolygon(index), {rings} = SK_NUMBERS.latticeArea.examples[index];
+    const {interior, total} = result.scales[n-1];
+    const canvas = el("latticePolygonPlot"), ctx = canvas.getContext("2d");
+    const scaled = rings.map(r => r.map(([x,y]) => [n*x,n*y]));
+    const all = scaled.flat(), maxX = Math.max(...all.map(v=>v[0])), maxY = Math.max(...all.map(v=>v[1]));
+    const unit = Math.min((canvas.width-40)/maxX, (canvas.height-40)/maxY);
+    const px = x => (canvas.width-unit*maxX)/2 + x*unit;
+    const py = y => (canvas.height+unit*maxY)/2 - y*unit;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    const outline = new Path2D();
+    for (const r of scaled) {
+      r.forEach(([x,y],i) => i ? outline.lineTo(px(x),py(y)) : outline.moveTo(px(x),py(y)));
+      outline.closePath();
+    }
+    ctx.fillStyle = "#e1f3e8"; ctx.fill(outline,"evenodd");
+    ctx.strokeStyle = "#246547"; ctx.lineWidth = 3; ctx.stroke(outline);
+    for (let x=0; x<=maxX; x++) for (let y=0; y<=maxY; y++) {
+      const a = px(x), b = py(y);
+      const counted = ctx.isPointInPath(outline,a,b,"evenodd") || ctx.isPointInStroke(outline,a,b);
+      ctx.beginPath(); ctx.arc(a,b,counted ? 3 : 2,0,2*Math.PI);
+      ctx.fillStyle = counted ? "#3b4351" : "#c7cbd0"; ctx.fill();
+    }
+    const area = n*n*result.doubleArea/2;
+    el("polygonCounts").textContent = "Scale " + n + ": area " + area + ", " + (total-interior) +
+      " boundary points and " + interior + " interior points. Total: " + total + ".";
+    canvas.setAttribute("aria-label", SK_NUMBERS.latticeArea.examples[index].label + ", " + el("polygonCounts").textContent);
+    el("polygonRecovery").textContent = "Totals at scales 1, 2, 3: " +
+      result.scales.map(s=>s.total).join(", ") + ". Their second difference is " + result.recovered +
+      ", twice the original area.";
+  }
+  polygonSelect.onchange = polygonScale.onchange = drawLatticePolygon;
+  drawLatticePolygon();
+
   const patchTool = Symbolic.visiblePatchTools(SK_NUMBERS);
   const patchButtons = [];
   let patchMask = 0;

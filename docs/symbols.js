@@ -879,6 +879,34 @@ const Symbolic = (() => {
     return {trees,name,inspect,diagonals,flip};
   }
 
+  function latticeAreaTools(data) {
+    const {numeral} = numbers(data), {value} = partitionTools(data);
+    const pair = parse(data.rationals.pair);
+    const terms = Object.fromEntries(Object.entries(data.latticeArea.terms).map(([k, s]) => [k, parse(s)]));
+    function point([x, y]) { return apply(pair, numeral(x), numeral(y)); }
+    function ringWalk(ring) {
+      const tail = ring.slice(1).reduceRight((h, q) => apply(terms.via, point(q), h), terms.end);
+      return apply(terms.loop, point(ring[0]), tail);
+    }
+    const cache = new Map();
+    return function inspect(index) {
+      if (cache.has(index)) return cache.get(index);
+      const {rings} = data.latticeArea.examples[index];
+      const walk = rings.map(ringWalk).reduce((u,v) => apply(terms.join, u, v));
+      const doubleArea = value(apply(terms.read, walk, "K"));
+      const rim = value(apply(terms.read, walk, numeral(0)));
+      const args = [rings.length-1, doubleArea, rim].map(numeral);
+      const scales = [1,2,3].map(n => ({
+        interior:value(apply(terms.inside, ...args, numeral(n))),
+        total:value(apply(terms.total, ...args, numeral(n)))
+      }));
+      const recovered = value(apply(terms.bend, ...scales.map(s => numeral(s.total))));
+      const result = {doubleArea, rim, scales, recovered};
+      cache.set(index, result);
+      return result;
+    };
+  }
+
   function visiblePatchTools(data) {
     const {I, numeral} = numbers(data), {value} = partitionTools(data);
     const pair = parse(data.rationals.pair), cons = parse(data.partitions.cons), nil = parse(data.partitions.nil);
@@ -3218,5 +3246,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, harmonicTools, integerMeanTools, primitiveRootTools, rootLiftTools, heapProbeTools, rulerTools, semigroupTools, coreHookTools, tripleProductTools, prefixPathTools, fairDrawTools, divisorLampTools, visiblePatchTools, permutationLiftTools, fixedDivisorTools, exactCoverTools, cyclotomicTools, markovTools, powerArrivalTools, idempotentTools, perfectTools, factorialZeroTools, patienceTools, parkingTools, colexTools, chipPathTools, powerTwinTools, windowFiberTools, dominoStripTools, balanceWeightTools, circleOrderTools, pruferTreeTools, hilbertFactorTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, harmonicTools, integerMeanTools, primitiveRootTools, rootLiftTools, heapProbeTools, rulerTools, semigroupTools, coreHookTools, tripleProductTools, prefixPathTools, fairDrawTools, divisorLampTools, latticeAreaTools, visiblePatchTools, permutationLiftTools, fixedDivisorTools, exactCoverTools, cyclotomicTools, markovTools, powerArrivalTools, idempotentTools, perfectTools, factorialZeroTools, patienceTools, parkingTools, colexTools, chipPathTools, powerTwinTools, windowFiberTools, dominoStripTools, balanceWeightTools, circleOrderTools, pruferTreeTools, hilbertFactorTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

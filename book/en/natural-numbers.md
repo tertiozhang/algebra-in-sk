@@ -7322,4 +7322,48 @@ Allowed Nil 1 0 ↝ 1
 
 [The general test and the 377 patterns in a three-by-three square](../../research/visible_patches.md#what-can-and-cannot-occur)
 
+## Can counting dots recover an area?
+
+Draw a triangle from $(0,0)$ to $(1,0)$ to $(0,1)$ and back. Two copies make a unit square, so its area is one half. We can store its boundary as an action: give it a rule for an edge and it applies the rule along the sides. `Pair x y` names a vertex. `Via` adds a stop and `End` closes the final side back to the first vertex. `Loop` starts the walk. `Join` lets two boundary walks contribute to the same calculation.
+
+```text
+End := [apfz] f p a z
+Via := [qhapfz] f p q (h a q f z)
+Loop := [ahfz] h a a f z
+Join := [uvfz] u f (v f z)
+Unit := Loop (Pair 0 0) (Via (Pair 1 0) (Via (Pair 0 1) End))
+```
+
+**Give the triangle two different rules.** The first adds up boundary points. On an edge that goes three places across and two up, the `Gcd` of 3 and 2 is 1: there is one primitive step. Adding the step counts around the boundary counts each boundary point once. The second rule measures area. On the edge from $(a,b)$ to $(c,d)$, keep the products $ad$ and $bc$ in two separate sums. Their difference in absolute value is twice the area after the walk closes. `Dist` gives the absolute difference of two natural numbers. `B` multiplies them. The receivers `K` and `0 = K I` read the first and second results.
+
+```text
+Dist := [ab] Plus (a P b) (b P a)
+Rim := [pqz] p ([ab] q ([cd] Plus (Gcd (Dist a c) (Dist b d)) z))
+Pos := [pqz] p ([ab] q ([cd] Plus (B a d) z))
+Neg := [pqz] p ([ab] q ([cd] Plus (B b c) z))
+Measure := [wf] f (Dist (w Pos 0) (w Neg 0)) (w Rim 0)
+Measure Unit K ↝ 1
+Measure Unit 0 ↝ 3
+```
+
+The triangle has double area 1 and three dots on its edges. More generally, in a filled lattice polygon you can go the other way: count each interior dot as one square unit, count each boundary dot as half a square unit, and subtract one. This is **Pick's theorem**. To see why, divide the polygon into triangles until their only lattice points are their corners. Each small triangle has area one half. Counting how the triangles share edges gives the formula. For a connected region add one more square unit per hole. To measure it with `Join`, walk around the holes in the opposite direction to the outside. [Why the small triangles have the same area](../../research/lattice_area.md#why-an-empty-lattice-triangle-has-area-one-half)
+
+A narrow $1\times7$ rectangle has 16 boundary dots and none inside. A $3\times3$ square with the interior of the central unit square removed also has 16 boundary dots and none inside. Their areas are 7 and 8. Counting the hole makes the difference.
+
+**Enlarge a drawing.** Multiplying each coordinate by $n$ multiplies the area by $n^2$ and the boundary dot count by $n$. Below, $h$ counts holes, $d$ is the original double area, and $b$ is the original boundary count. `Inside` gives the interior dots at scale $n$, and `Count` includes the boundary. In these formulas $n$ is a positive integer. `P` subtracts one natural step and `Half` takes the quotient on division by two.
+
+```text
+Half := [x] Div x 2 K
+Inside := [hdbn] Half ((Plus (B n b) (B 2 h)) P (Plus (B n (B n d)) 2))
+Count := [hdbn] Plus (B n b) (Inside h d b n)
+Bend := [abc] (B 2 b) P (Plus a c)
+Measure Unit ([db] Count 0 d b 2) ↝ 6
+Count 1 16 16 2 ↝ 48
+Count 0 17 13 2 ↝ 48
+Bend 16 48 96 ↝ 16
+Bend 16 48 97 ↝ 17
+```
+
+The frame and a solid pentagon both give 16 dots at scale 1 and 48 at scale 2. Scale 3 finally separates them. The frame gives 96: the two increases are 32 and 48, so the increase itself grows by 16. The pentagon gives 97: its increases are 32 and 49, so their difference is 17. `Bend` reads that second difference. It always equals twice the original area, even when the number of holes is unknown. [Compare the two outlines](https://tertiozhang.github.io/algebra-in-sk/#numbers/lattice-area) · [The dilation proof and a solid where the planar rule fails](../../research/lattice_area.md#recovering-area-by-observing-dilations)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

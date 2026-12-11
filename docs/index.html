@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=patch1">
-  <script defer src="actions.js?v=patch1"></script>
-  <script defer src="symbols.js?v=patch1"></script>
-  <script defer src="numbers.js?v=patch1"></script>
-  <script defer src="atlas.js?v=patch1"></script>
+  <link rel="stylesheet" href="lesson.css?v=pick1">
+  <script defer src="actions.js?v=pick1"></script>
+  <script defer src="symbols.js?v=pick1"></script>
+  <script defer src="numbers.js?v=pick1"></script>
+  <script defer src="atlas.js?v=pick1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1404,6 +1404,17 @@ End reading = Ends d (L−d) R</div>
             <p>A label appears once for each incident edge beyond its last. Reordering the word preserves those degrees. Among all different reorderings, the share of trees containing a given edge is the number of occurrences of either endpoint divided by the word length.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prufer_trees.md">The reversible code and the edge-count proof ↗</a>
           </details>
+        </section>
+        <section class="logicLab" id="lattice-area" aria-label="Lattice polygon area">
+          <h2>Can counting dots recover an area?</h2>
+          <p>Compare the square frame and the pentagon. They contain the same number of lattice points at the first two scales. Dark dots in the region and on its edges count. Pale dots lie outside it or in a hole.</p>
+          <div class="logicInputs">
+            <label>Polygon <select id="polygonShape"></select></label>
+            <label>Scale <select id="polygonScale"><option>1</option><option>2</option><option>3</option></select></label>
+          </div>
+          <canvas id="latticePolygonPlot" width="480" height="230" role="img" aria-label="Lattice polygon"></canvas>
+          <p id="polygonCounts" aria-live="polite"></p><p id="polygonRecovery"></p>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/lattice_area.md">Pick’s theorem, the hole correction and a three-dimensional counterexample ↗</a>
         </section>
         <section class="logicLab" id="visible-patches" aria-label="Visible lattice points">
           <h2>Which patterns can you see from the origin?</h2>

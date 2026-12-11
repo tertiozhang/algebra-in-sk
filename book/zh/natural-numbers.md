@@ -7322,4 +7322,48 @@ Allowed Nil 1 0 ↝ 1
 
 [一般判据与 377 种三乘三图案](../../research/visible_patches.md#what-can-and-cannot-occur)
 
+## 数格点能知道面积吗？
+
+在方格纸上从 $(0,0)$ 走到 $(1,0)$，再到 $(0,1)$，最后回到起点。两个这样的三角形能拼出一个单位正方形，所以面积是半格。我们把它的边界记成一个动作：交给它一条计算边的规则，它就让每条边依次参与计算。`Pair x y` 表示一个顶点，`Via` 添加下一站，`End` 把最后一站接回第一站，`Loop` 开始这段路。`Join` 能让两段边界共同参加一次计算。
+
+```text
+End := [apfz] f p a z
+Via := [qhapfz] f p q (h a q f z)
+Loop := [ahfz] h a a f z
+Join := [uvfz] u f (v f z)
+Unit := Loop (Pair 0 0) (Via (Pair 1 0) (Via (Pair 0 1) End))
+```
+
+**把两种规则交给同一个三角形。** 第一种规则数边上的点。例如一条边向右走 3 格、向上走 2 格，两数的最大公因数是 1，这条边就只有一个最小整数步。沿边界把每条边的步数加起来，每个边界点恰好数一次。第二种规则量面积。从 $(a,b)$ 到 $(c,d)$ 时，把 $ad$ 和 $bc$ 分别记在两笔账上。绕完一圈，两笔总账相差多少，面积的两倍就是多少。`Dist` 计算两个自然数的差的绝对值，`B` 做乘法。最后用 `K` 读第一个结果，用 `0 = K I` 读第二个。
+
+```text
+Dist := [ab] Plus (a P b) (b P a)
+Rim := [pqz] p ([ab] q ([cd] Plus (Gcd (Dist a c) (Dist b d)) z))
+Pos := [pqz] p ([ab] q ([cd] Plus (B a d) z))
+Neg := [pqz] p ([ab] q ([cd] Plus (B b c) z))
+Measure := [wf] f (Dist (w Pos 0) (w Neg 0)) (w Rim 0)
+Measure Unit K ↝ 1
+Measure Unit 0 ↝ 3
+```
+
+这个三角形的面积两倍是 1，边界上有 3 个点。对于没有孔的格点多边形，还能反过来量面积：每个内部格点算一格，每个边界格点算半格，最后减一格。这叫**皮克定理**。把多边形分成小三角形，直到每个小三角形只有顶点是格点。这样的小三角形面积都是半格，再数哪些边由两块共用，就能得到公式。若连通图形中有孔，每个孔还要加回一格面积。用 `Join` 合并边界时，沿孔绕行的方向与外圈相反。[为什么小三角形都有半格面积](../../research/lattice_area.md#why-an-empty-lattice-triangle-has-area-one-half)
+
+一个 $1\times7$ 的窄长方形，边界上有 16 个格点，内部一个也没有。从 $3\times3$ 的正方形中挖掉正中一格的内部，留下的方框也是边界 16 个点、内部零个点。两块图形的面积却分别是 7 和 8。这一格的差别正好由孔的个数说明。
+
+**把图形放大再数。** 把所有坐标都乘以 $n$，面积会乘以 $n^2$，边界上的点数会乘以 $n$。下面的 $h$ 是孔数，$d$ 是原面积的两倍，$b$ 是原边界上的格点数。`Inside` 计算放大后的内部点数，`Count` 把边界也算上。这里 $n$ 必须是正整数。`P` 让自然数后退一步，`Half` 取除以二的商。
+
+```text
+Half := [x] Div x 2 K
+Inside := [hdbn] Half ((Plus (B n b) (B 2 h)) P (Plus (B n (B n d)) 2))
+Count := [hdbn] Plus (B n b) (Inside h d b n)
+Bend := [abc] (B 2 b) P (Plus a c)
+Measure Unit ([db] Count 0 d b 2) ↝ 6
+Count 1 16 16 2 ↝ 48
+Count 0 17 13 2 ↝ 48
+Bend 16 48 96 ↝ 16
+Bend 16 48 97 ↝ 17
+```
+
+把方框换成一个实心五边形，也能让原图数出 16 点、放大两倍数出 48 点。第三次观察才分开：方框放大三倍有 96 点，两次增量分别是 32、48，增量又增加了 16。五边形放大三倍有 97 点，两次增量是 32、49，相差 17。`Bend` 读的就是这两次增量之差。即使不知道有几个孔，它也一定等于原面积的两倍。[切换两块图形](https://tertiozhang.github.io/algebra-in-sk/#numbers/lattice-area) · [放缩证明，以及平面规律在立体中如何失效](../../research/lattice_area.md#recovering-area-by-observing-dilations)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。
