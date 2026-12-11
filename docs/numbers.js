@@ -1604,6 +1604,40 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const divisorMinimum = Symbolic.leastDivisorTools(SK_NUMBERS);
+  const divisorCount = el("leastDivisorCount");
+  function drawDivisorMinimum() {
+    const d = Number(divisorCount.value);
+    const candidates = d <= 9 ? divisorMinimum.candidates(d) : [];
+    let amount, explanation = "";
+    if (d === 1) {
+      amount = divisorMinimum.least(d);
+      explanation = "The empty product is 1. Its only positive divisor is 1.";
+    } else {
+      for (const p of [2,3]) {
+        let k = 0, remaining = d;
+        while (remaining % p === 0) { k++; remaining /= p; }
+        if (remaining !== 1) continue;
+        const items = divisorMinimum.prefix(p,k);
+        const product = items.reduce((a,b) => a*b,1);
+        amount = product ** (p-1);
+        explanation = "For " + p + "^" + k + " divisors the SK stream supplies " +
+          items.join(", ") + ". " + (p === 2 ? "Their product" : "The square of their product") +
+          " is " + amount.toLocaleString("en-US") + ".";
+        break;
+      }
+      if (candidates.length) amount = divisorMinimum.least(d);
+    }
+    el("leastDivisorResult").textContent = "Smallest integer: " + amount.toLocaleString("en-US") + ".";
+    el("leastDivisorPlans").textContent = candidates.length ?
+      "Assign larger exponents to smaller primes. The remaining candidates are " + candidates.join(", ") + "." : "";
+    el("leastDivisorPlans").hidden = !candidates.length;
+    el("leastDivisorOffers").textContent = explanation;
+    el("leastDivisorOffers").hidden = !explanation;
+  }
+  divisorCount.onchange = drawDivisorMinimum;
+  drawDivisorMinimum();
+
   const rowLcm = Symbolic.pascalLcmTools(SK_NUMBERS);
   const lcmRow = el("lcmRow"), lcmPrime = el("lcmPrime"), lcmRank = el("lcmRank");
   function drawRowLcm() {

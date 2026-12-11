@@ -127,6 +127,7 @@ function select() {
     if (view === "prefix-paths") $("prefix-paths").scrollIntoView({block:"start"});
     if (view === "fair-draws") $("fair-draws").scrollIntoView({block:"start"});
     if (view === "divisor-lamps") $("divisor-lamps").scrollIntoView({block:"start"});
+    if (view === "least-divisor-counts") $("least-divisor-counts").scrollIntoView({block:"start"});
     if (view === "pascal-lcm") $("pascal-lcm").scrollIntoView({block:"start"});
     if (view === "gcd-assignments") $("gcd-assignments").scrollIntoView({block:"start"});
     if (view === "representatives") $("representatives").scrollIntoView({block:"start"});

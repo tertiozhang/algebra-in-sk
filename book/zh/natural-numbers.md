@@ -7539,3 +7539,34 @@ Value 8 ↝ 280
 **怎样直接找到四个奇数列？** 把 8+1 = 9 按二进制写成 1001。要达到最高指数，列号最左边那一位要比开头的 1 小，其余每一位都要至少等于 1001 里对应的那一位。四种选法是 0001、0011、0101、0111，换成通常的写法就是 1、3、5、7。一个二项式系数都没算，已经选出了所有能被 8 整除的项。
 
 还可以用另一种算法核对整行的最小公倍数。先求从 1 到 9 的最小公倍数，再除以 9，得到 2,520 ÷ 9 = 280。换成任意第 n 行，把这里的 9 换成 n+1，这条规律仍然成立。[选择行号、素数和序号](https://tertiozhang.github.io/algebra-in-sk/#numbers/pascal-lcm) · [为什么这个公式成立](../../research/pascal_lcm.md#recovering-the-whole-integer)
+
+## 恰好有八个约数的最小正整数是多少？
+
+拿一个正整数来整除另一个数，没有余数，它就是后一个数的正约数。24 的八个正约数是 **1、2、3、4、6、8、12、24**。还有更小的数也有八个约数吗？下面的符号是 SK 表达式的缩写。`Each d h z` 把候选数交给指定的运算 `h`，初始值为 `z`。传入 `Smaller` 就取较小的数，传入造清单的运算就能看到按下文规则筛出的每个候选。[Search、Seed 和 TakeStep 的定义](../../research/least_divisor_counts.md#closed-sk-terms)
+
+```text
+Each := [dhz] Search Search d d 1 2 h z
+Smaller := [xy] Le x y x y
+Least := [d] Each d Smaller ((P d) 2)
+Offers := Seed Seed
+Use := [pnhz] n (TakeStep h) (K z) (Offers p)
+Prefix := [pn] Use p n Cons Nil
+Minimum := [pn] (P p) (Use p n B 1)
+```
+
+把 24 拆成 2 × 2 × 2 × 3。要拼出一个约数，可以取 **零、一、二或三个 2**，再取 **零或一个 3**。四种选法乘两种选法，共有八个约数。现在倒过来把八种选法分组。忽略顺序，只有 2 × 2 × 2、4 × 2、单独一个 8。要让整数最小，就从最小的素数用起，把最大的指数给最小的素数。三种分组依次得到 2 × 3 × 5 = 30、2³ × 3 = 24、2⁷ = 128。
+
+```text
+Each 8 Cons Nil  ⇓ [30, 24, 128]
+Least 8          ⇓ 24
+Least 6          ⇓ 12
+Prefix 2 0       ⇓ []
+Prefix 2 3       ⇓ [2, 3, 4]
+Minimum 2 3      ⇓ 24
+Minimum 2 4      ⇓ 120
+Prefix 3 5       ⇓ [2, 3, 5, 7, 8]
+```
+
+为什么 `Prefix 2 3` 在素数后面给出一个 **4**？从 6 = 2 × 3 出发，已经有四个约数。要让约数个数翻倍，可以添一个新的素因子 5，代价是整数乘 5。也可以把 2 的指数从一提到三，这一位就从两种选法变成四种，代价只要乘 4。于是得到 6 × 4 = **24**。再做一次，这时乘 5 最便宜，得到恰有十六个约数的 **120**。
+
+`Offers 2` 是一个有限的 SK 表达式，给出了可以一直往下取的因子。`Prefix` 向它要一段有限清单，`Minimum` 用同一段清单算出乘积。如果每次让约数个数变成三倍，就用 `Offers 3`，并把读出的数相乘后平方。第五个读数是 8，它是前面那个 2 的立方。取五次就得到恰有 243 个约数的最小整数。逐次挑最便宜的一步为什么一定成功，取决于目标约数个数是同一个素数的幂。[换一个约数个数试试](https://tertiozhang.github.io/algebra-in-sk/#numbers/least-divisor-counts) · [交换论证](../../research/least_divisor_counts.md#when-each-increase-has-a-price)

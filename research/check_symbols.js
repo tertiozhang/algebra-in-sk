@@ -1134,6 +1134,24 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
 }
 
 {
+  const {least,candidates,prefix,minimum} = Symbolic.leastDivisorTools(SK_NUMBERS);
+  const known = [[1,[1]], [4,[6,8]], [6,[12,32]], [8,[24,30,128]], [9,[36,256]]];
+  for (const [d,all] of known) {
+    assert.deepEqual(Array.from(candidates(d)).sort((a,b) => a-b),all);
+    assert.equal(least(d),all[0]);
+  }
+  for (const [p,source] of [[2,[2,3,4,5,7,9]],[3,[2,3,5,7,8]]]) {
+    for (let k = 0; k <= source.length; k++) {
+      const list = source.slice(0,k);
+      assert.deepEqual(Array.from(prefix(p,k)),list);
+      const expected = list.reduce((a,b) => a*b,1) ** (p-1);
+      if (expected <= 120) assert.equal(minimum(p,k),expected);
+    }
+  }
+  console.log("Least divisor counts from SK candidate folds and increasing prime-power streams");
+}
+
+{
   const {inspect,factors} = Symbolic.pascalLcmTools(SK_NUMBERS);
   let row = [1];
   for (let n = 0; n <= 20; n++) {

@@ -7539,3 +7539,34 @@ The first line says the LCM needs three copies of 2. Four entries contain all th
 **How can the digits give all four odd columns?** Write 8+1 = 9 in base two: 1001. For a maximum, the leftmost digit of the column label must be smaller than the leading 1. Each remaining digit must be at least the digit directly below it in 1001. The choices are 0001, 0011, 0101 and 0111. In ordinary counting these are 1, 3, 5 and 7. You have selected every entry divisible by eight without computing a single binomial coefficient.
 
 For a second way to get the LCM, take the least common multiple of 1 through 9 and divide by 9. This gives 2,520 ÷ 9 = 280. The rule works for every row, with n+1 in place of 9. [Change the row, prime and rank](https://tertiozhang.github.io/algebra-in-sk/#numbers/pascal-lcm) · [Why the formula holds](../../research/pascal_lcm.md#recovering-the-whole-integer)
+
+## What is the smallest integer with eight divisors?
+
+A positive divisor divides a number with nothing left over. The eight divisors of 24 are **1, 2, 3, 4, 6, 8, 12 and 24**. Could a smaller positive integer also have eight? The following names abbreviate SK expressions. `Each d h z` passes candidate integers to your operation `h`, starting with `z`. `Smaller` keeps the lesser of two integers. Supply a list constructor instead and you can see every candidate that survived the ordering rule below. [Definitions of Search, Seed and TakeStep](../../research/least_divisor_counts.md#closed-sk-terms)
+
+```text
+Each := [dhz] Search Search d d 1 2 h z
+Smaller := [xy] Le x y x y
+Least := [d] Each d Smaller ((P d) 2)
+Offers := Seed Seed
+Use := [pnhz] n (TakeStep h) (K z) (Offers p)
+Prefix := [pn] Use p n Cons Nil
+Minimum := [pn] (P p) (Use p n B 1)
+```
+
+Take the number 24 apart: 2 × 2 × 2 × 3. To make a divisor, choose **zero, one, two or three** copies of 2, and **zero or one** copy of 3. Four choices times two choices give eight divisors. To run this arithmetic backwards, split eight choices into groups. Apart from order, the only products are 2 × 2 × 2, 4 × 2, and 8 alone. For the smallest number, use the first primes and put the largest exponent on the smallest prime. The three products then give 2 × 3 × 5 = 30, 2³ × 3 = 24, and 2⁷ = 128.
+
+```text
+Each 8 Cons Nil  ⇓ [30, 24, 128]
+Least 8          ⇓ 24
+Least 6          ⇓ 12
+Prefix 2 0       ⇓ []
+Prefix 2 3       ⇓ [2, 3, 4]
+Minimum 2 3      ⇓ 24
+Minimum 2 4      ⇓ 120
+Prefix 3 5       ⇓ [2, 3, 5, 7, 8]
+```
+
+Why does `Prefix 2 3` return a **4** between two primes? Starting with 6 = 2 × 3, you have four divisors. To double their number, you could introduce 5, at a cost of multiplying by 5. Or you could increase the exponent of 2 from one to three, giving four choices for that exponent instead of two. It costs only a factor of 4. This gives 6 × 4 = **24**. Repeating the process chooses 5 next and gives **120**, with sixteen divisors.
+
+`Offers 2` is a finite expression describing an endless list of such factors. `Prefix` asks it for a finite list; `Minimum` asks it for the product. With three choices at each stage, use `Offers 3` and square the product of the labels. Its fifth entry is 8, the first cube of an earlier prime. Buying five levels gives 243 divisors. The proof explains why taking the cheapest levels works when the required count is a power of one prime. [Try another divisor count](https://tertiozhang.github.io/algebra-in-sk/#numbers/least-divisor-counts) · [The exchange argument](../../research/least_divisor_counts.md#when-each-increase-has-a-price)

@@ -8,10 +8,10 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
   <link rel="stylesheet" href="lesson.css?v=rowlcm1">
-  <script defer src="actions.js?v=rowlcm1"></script>
-  <script defer src="symbols.js?v=rowlcm1"></script>
-  <script defer src="numbers.js?v=rowlcm1"></script>
-  <script defer src="atlas.js?v=rowlcm1"></script>
+  <script defer src="actions.js?v=leastcount1"></script>
+  <script defer src="symbols.js?v=leastcount1"></script>
+  <script defer src="numbers.js?v=leastcount1"></script>
+  <script defer src="atlas.js?v=leastcount1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -952,6 +952,17 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/path_parity.md">Proof and classification of the rules ↗</a>
             <details><summary>Expanded SK terms</summary><div class="skline" id="gpCode"></div></details>
           </details>
+        </section>
+        <section class="logicLab" id="least-divisor-counts" aria-labelledby="leastDivisorHeading">
+          <h2 id="leastDivisorHeading">What is the smallest integer with this many divisors?</h2>
+          <p>Both 24 and 30 have eight positive divisors. Which prime exponents make the number as small as possible?</p>
+          <label>Number of positive divisors <select id="leastDivisorCount"><option>1</option><option>4</option><option>6</option><option selected>8</option><option>9</option><option>16</option><option>32</option><option>64</option><option>243</option></select></label>
+          <div aria-live="polite">
+            <p id="leastDivisorResult"></p>
+            <p id="leastDivisorPlans"></p>
+            <p id="leastDivisorOffers"></p>
+          </div>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/least_divisor_counts.md">Why choosing the smallest factors works for prime-power counts ↗</a>
         </section>
         <section class="logicLab" id="pascal-lcm" aria-label="Least common multiple of a Pascal row">
           <h2>Which entries supply the prime powers in a Pascal row?</h2>

@@ -188,6 +188,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [Where do the prime factors of a Pascal row come from?](book/en/natural-numbers.md#where-do-the-prime-factors-of-a-pascal-row-come-from) Read the row LCM as a function on primes and select every column that supplies a maximal exponent. [Choose a prime and a rank](https://tertiozhang.github.io/algebra-in-sk/#numbers/pascal-lcm)
 
+[What is the smallest integer with eight divisors?](book/en/natural-numbers.md#what-is-the-smallest-integer-with-eight-divisors) Fold the possible exponent lists in SK. When the divisor count is a prime power, one infinite stream gives successive minima. [Choose a divisor count](https://tertiozhang.github.io/algebra-in-sk/#numbers/least-divisor-counts)
+
 [Why does allowing four add three assignments?](book/en/natural-numbers.md#why-does-allowing-four-add-three-assignments) Count slot assignments by finite differences. When eligibility depends on the gcd, allowing exactly the squares gives an odd count at every size. [Change the rule](https://tertiozhang.github.io/algebra-in-sk/#numbers/gcd-assignments)
 
 [Can everyone choose a different slot?](book/en/natural-numbers.md#can-everyone-choose-a-different-slot) Move two seated people to make room for a third. If that fails, SK names the smallest group with too few choices. [Change a slot](https://tertiozhang.github.io/algebra-in-sk/#numbers/representatives)

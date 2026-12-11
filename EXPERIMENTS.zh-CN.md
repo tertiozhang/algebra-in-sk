@@ -182,6 +182,8 @@
 
 [帕斯卡行最小公倍数与全部极值列](research/pascal_lcm.py) 从 n+1 的素数进制展开读指数，按序号选列，并将同一指数函数转为因子清单或一个自然数。[证明](research/pascal_lcm.md) · [研究日志](研究日志.md#L9220)
 
+[给定约数个数的最小正整数](research/least_divisor_counts.py) 枚举乘法分拆，按同一素数的幂逐层选最小代价，再用可复查的一次交换定位失败。[证明与 SK 定义](research/least_divisor_counts.md) · [本轮记录](研究日志.md#least-divisor-counts)
+
 [差分计数与最大公因数许可](research/gcd_assignments.py) 用同一差分算子逐个要求位置必须被使用。对算术许可表，从约数反演和无限平方数流读取奇偶与首个永久偶数的规模。[证明](research/gcd_assignments.md) · [研究日志](研究日志.md#L9206)
 
 [不同代表元与首个短缺组](research/distinct_representatives.py) 用 SK 沿占用关系改派，返回分配或最小短缺组，判定去掉谁能恢复首个失败前缀。[证明](research/distinct_representatives.md) · [研究日志](研究日志.md#L9192)
