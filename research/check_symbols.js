@@ -1134,6 +1134,34 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
 }
 
 {
+  const {inspect,factors} = Symbolic.pascalLcmTools(SK_NUMBERS);
+  let row = [1];
+  for (let n = 0; n <= 20; n++) {
+    if ([0,5,7,8,11,14,17,20].includes(n)) {
+      const gcd = (a,b) => b ? gcd(b,a%b) : a;
+      const common = row.reduce((a,b) => (a/gcd(a,b))*b, 1);
+      assert.equal(factors(n).reduce((a,b) => a*b,1),common);
+      for (const p of [2,3,5,7]) {
+        const powers = row.map(c => {
+          let e = 0;
+          while (c%p === 0) { c /= p; e++; }
+          return e;
+        });
+        const highest = Math.max(...powers);
+        const winners = powers.flatMap((v,k) => v === highest ? [k] : []);
+        const {count,exponent,pick} = inspect(n,p);
+        assert.equal(exponent,highest);
+        assert.equal(count,winners.length);
+        assert.deepEqual(Array.from({length:count}, (_,i) => pick(i)),winners);
+        assert.equal(pick(count),null);
+      }
+    }
+    row = [1,...row.slice(1).map((v,i) => v+row[i]),1];
+  }
+  console.log("SK prime profiles, rank selection and integer factors for every interactive Pascal row");
+}
+
+{
   const inspect = Symbolic.gcdAssignmentTools(SK_NUMBERS);
   for (let n = 0; n <= 6; n++) {
     for (let mask = 0; mask < 2**n; mask++) {

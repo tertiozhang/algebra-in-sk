@@ -7502,3 +7502,40 @@ The second line counts assignments on the four-person board. People 2 and 4 need
 **Why squares?** The divisors of 6 pair as 1 with 6 and 2 with 3. The divisors of 9 pair as 1 with 9, leaving 3 paired with itself. Exactly the squares have an odd number of divisors. A factorization of the gcd table shows that the assignment count is odd precisely when every gcd permission through the current size agrees with this divisor parity. This explains why changing permission 4 changed the answer from even to odd. [Read the factorization](../../research/gcd_assignments.md#why-only-the-squares-work)
 
 In the last line, `Dark Dark` keeps producing forbidden entries forever. The calculation still finishes at 4. No matter what permissions follow the first four, **keeping 4 forbidden after allowing only 1 through position 3 makes the count even at every size from four onward**. If you allow exactly 1, 4 and 9 on a nine-person board, there are 8,687 assignments. Their parity follows from the nine permissions alone. [Change the gcd permissions](https://tertiozhang.github.io/algebra-in-sk/#numbers/gcd-assignments)
+
+## Where do the prime factors of a Pascal row come from?
+
+Eight objects are on a table. There are eight ways to pick one, 28 ways to pick two, and 56 ways to pick three. Counting every possible group size, starting with the empty group, gives Pascal's row 8:
+
+**1, 8, 28, 56, 70, 56, 28, 8, 1.**
+
+What is the smallest positive number that every entry divides exactly? This number is the **least common multiple** (LCM). The middle entry, 70, leaves a remainder when divided by 8. To find the LCM, ask how many copies of each prime the most demanding entry needs.
+
+```text
+Box := [pn] Walk Walk p (N n)
+Row := [np] Box p n (K (K 0)) Advance 0
+Count := [pn] Box p n 1 (Width p)
+Pick := [pn] Box p n Top (Low p)
+At := [pnj] Pick p n j ([u] Cons u Nil) Nil
+Factors := [n] FoldPrimes n (Row n) Cons Nil
+Value := [n] FoldPrimes n (Row n) Scale 1
+```
+
+`Row n` represents the answer as a function. Supply a prime and it tells you how many copies are needed. `Box` reads the digits of n+1 in that prime's base. `Row`, `Count` and `Pick` use the same digits to find the largest exponent, count its columns and select a column by rank. Rank zero gives the first such column from the left. `At` wraps a successful answer in a one-item list. An empty list means the requested rank has run past the end. [Expand the helpers into SK](../../research/pascal_lcm.md#closed-sk-terms)
+
+```text
+Row 8 2 ↝ 3
+Row 8 3 ↝ 0
+Count 2 8 ↝ 4
+At 2 8 2 ↝ [5]
+At 2 8 4 ↝ []
+At 3 8 0 ↝ [0]
+Factors 8 ↝ [2,2,2,5,7]
+Value 8 ↝ 280
+```
+
+The first line says the LCM needs three copies of 2. Four entries contain all three copies: the 8s and the 56s, at columns 1, 3, 5 and 7. Rank two gives the third of these, column 5. No entry contains a factor of 3. The maximum exponent of 3 is therefore zero, every column attains it, and its first column really is column 0. Finally, the same function supplies factors for a list or for a multiplication: 2 × 2 × 2 × 5 × 7 = **280**.
+
+**How can the digits give all four odd columns?** Write 8+1 = 9 in base two: 1001. For a maximum, the leftmost digit of the column label must be smaller than the leading 1. Each remaining digit must be at least the digit directly below it in 1001. The choices are 0001, 0011, 0101 and 0111. In ordinary counting these are 1, 3, 5 and 7. You have selected every entry divisible by eight without computing a single binomial coefficient.
+
+For a second way to get the LCM, take the least common multiple of 1 through 9 and divide by 9. This gives 2,520 ÷ 9 = 280. The rule works for every row, with n+1 in place of 9. [Change the row, prime and rank](https://tertiozhang.github.io/algebra-in-sk/#numbers/pascal-lcm) · [Why the formula holds](../../research/pascal_lcm.md#recovering-the-whole-integer)

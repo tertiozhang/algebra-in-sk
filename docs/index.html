@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=gcdcount1">
-  <script defer src="actions.js?v=gcdcount1"></script>
-  <script defer src="symbols.js?v=gcdcount1"></script>
-  <script defer src="numbers.js?v=gcdcount1"></script>
-  <script defer src="atlas.js?v=gcdcount1"></script>
+  <link rel="stylesheet" href="lesson.css?v=rowlcm1">
+  <script defer src="actions.js?v=rowlcm1"></script>
+  <script defer src="symbols.js?v=rowlcm1"></script>
+  <script defer src="numbers.js?v=rowlcm1"></script>
+  <script defer src="atlas.js?v=rowlcm1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -952,6 +952,20 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/path_parity.md">Proof and classification of the rules ↗</a>
             <details><summary>Expanded SK terms</summary><div class="skline" id="gpCode"></div></details>
           </details>
+        </section>
+        <section class="logicLab" id="pascal-lcm" aria-label="Least common multiple of a Pascal row">
+          <h2>Which entries supply the prime powers in a Pascal row?</h2>
+          <p>Each entry counts ways to choose k objects from n. The least common multiple must contain the largest power of each prime found anywhere in the row.</p>
+          <div class="logicInputs">
+            <label>Row n <select id="lcmRow"><option>0</option><option>5</option><option>7</option><option selected>8</option><option>11</option><option>14</option><option>17</option><option>20</option></select></label>
+            <label>Prime <select id="lcmPrime"><option>2</option><option>3</option><option>5</option><option>7</option></select></label>
+          </div>
+          <p id="lcmFactors"></p>
+          <p id="lcmPeak"></p>
+          <div id="lcmEntries" aria-label="Column indices and coefficients"></div>
+          <label>Rank among highlighted entries, starting at 0 <select id="lcmRank"></select></label>
+          <p id="lcmReading" aria-live="polite"></p>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/pascal_lcm.md">How the digits locate every maximum ↗</a>
         </section>
         <section class="logicLab" id="kummer" aria-label="Kummer’s carry theorem">
           <h2>What can two carry counts tell us?</h2>

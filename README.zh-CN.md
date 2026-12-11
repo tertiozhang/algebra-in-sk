@@ -184,6 +184,8 @@
 
 [只看亮着的灯能找回按过的按钮吗？](book/zh/natural-numbers.md#只看亮着的灯能找回按过的按钮吗) 交换两个 SK 操作的次序就能撤销点灯。总盏数固定后，最左边的亮灯就能决定整排的首次复原时间。[试试灯阵](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-lamps)
 
+[帕斯卡三角一行所需的素因子从哪几项来？](book/zh/natural-numbers.md#帕斯卡三角一行所需的素因子从哪几项来) 把整行的最小公倍数写成可查询的函数，用借位直接选出某个素数的最高幂所在的列。[选素数和序号](https://tertiozhang.github.io/algebra-in-sk/#numbers/pascal-lcm)
+
 [为什么多允许一个四就多出三种分法？](book/zh/natural-numbers.md#为什么多允许一个四就多出三种分法) 用差分算出所有分配的数量。只按最大公因数配对时，恰好允许平方数就能让每个规模的方案数都是奇数。[改变许可](https://tertiozhang.github.io/algebra-in-sk/#numbers/gcd-assignments)
 
 [每个人都能选到不同的位置吗？](book/zh/natural-numbers.md#每个人都能选到不同的位置吗) 连续换两次座，让第三个人坐下。如果换座失败，SK 会列出哪几个人合起来少一个位置。[改一项选择](https://tertiozhang.github.io/algebra-in-sk/#numbers/representatives)

@@ -180,6 +180,8 @@
 
 [倍数灯阵正演和反演](research/divisor_lamps.py) 以操作顺序控制同一 SK 扫描，比较约数和与平方自由商的逆公式。证明最左亮灯决定最小周期，在全部 2047 个不超过十盏的灯阵上核对轨道。[中文推导](研究日志.md#L8738) · [英文证明](research/divisor_lamps.md)
 
+[帕斯卡行最小公倍数与全部极值列](research/pascal_lcm.py) 从 n+1 的素数进制展开读指数，按序号选列，并将同一指数函数转为因子清单或一个自然数。[证明](research/pascal_lcm.md) · [研究日志](研究日志.md#L9220)
+
 [差分计数与最大公因数许可](research/gcd_assignments.py) 用同一差分算子逐个要求位置必须被使用。对算术许可表，从约数反演和无限平方数流读取奇偶与首个永久偶数的规模。[证明](research/gcd_assignments.md) · [研究日志](研究日志.md#L9206)
 
 [不同代表元与首个短缺组](research/distinct_representatives.py) 用 SK 沿占用关系改派，返回分配或最小短缺组，判定去掉谁能恢复首个失败前缀。[证明](research/distinct_representatives.md) · [研究日志](研究日志.md#L9192)

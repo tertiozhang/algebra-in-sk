@@ -1604,6 +1604,46 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const rowLcm = Symbolic.pascalLcmTools(SK_NUMBERS);
+  const lcmRow = el("lcmRow"), lcmPrime = el("lcmPrime"), lcmRank = el("lcmRank");
+  function drawRowLcm() {
+    const n = Number(lcmRow.value), p = Number(lcmPrime.value);
+    const {count,exponent,pick} = rowLcm.inspect(n,p);
+    const factors = rowLcm.factors(n);
+    const total = factors.reduce((x,factor) => x * factor, 1);
+    el("lcmFactors").textContent = "Row LCM = " + total.toLocaleString("en-US") +
+      (factors.length > 1 ? " = " + factors.join(" × ") : "") + ".";
+    const columns = Array.from({length:count}, (_,j) => pick(j));
+    const largestPower = p**exponent;
+    el("lcmPeak").textContent = "The largest power of " + p + " dividing an entry is " +
+      p + "^" + exponent + " = " + largestPower + ". " + count +
+      (count === 1 ? " entry attains it." : " entries attain it.");
+    const coefficients = [1];
+    for (let k = 0; k < n; k++) coefficients.push(coefficients[k] * (n-k) / (k+1));
+    const cells = coefficients.map((coefficient,k) => {
+      const cell = document.createElement("span"), index = document.createElement("small");
+      index.textContent = "k=" + k;
+      const maximal = columns.includes(k);
+      if (maximal) cell.className = "lcmMax";
+      cell.setAttribute("role","group");
+      cell.setAttribute("aria-label","Column " + k + ", coefficient " + coefficient +
+        (maximal ? ", maximal exponent of " + p : ""));
+      cell.append(index, String(coefficient));
+      return cell;
+    });
+    el("lcmEntries").replaceChildren(...cells);
+    lcmRank.replaceChildren(...Array.from({length:count+1}, (_,j) => new Option(String(j),String(j))));
+    function readRank() {
+      const j = Number(lcmRank.value), k = j === count ? pick(j) : columns[j];
+      el("lcmReading").textContent = k === null ? "No column at rank " + j + ". The list is exhausted." :
+        "Rank " + j + " gives column k = " + k + ", with coefficient " + coefficients[k] + ".";
+    }
+    lcmRank.onchange = readRank;
+    readRank();
+  }
+  lcmRow.onchange = lcmPrime.onchange = drawRowLcm;
+  drawRowLcm();
+
   const inspectGcdAssignment = Symbolic.gcdAssignmentTools(SK_NUMBERS);
   const gcdBoardSize = el("gcdBoardSize"), gcdPermissions = el("gcdPermissions");
   const gcdAllowed = Array.from({length:9}, (_,i) => {
