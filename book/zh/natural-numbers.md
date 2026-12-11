@@ -5670,4 +5670,69 @@ Table AtSeven 1 0 ↝ 1
 
 [切换六个位置并查看对应多项式](https://tertiozhang.github.io/algebra-in-sk/#numbers/root-lifts) · [重放演算](../../research/root_lifts.py)
 
+## 哪一堆筹码能代替这个游戏
+
+两个人轮流行动。每次任选一堆，从中拿走至少一颗筹码；轮到谁时已经无子可拿，谁就输。两堆各有两颗，先手拿多少，后手就从另一堆拿同样多。这样后手能拿走最后一颗。更强的一件事是，在桌上另放任意其他这样的游戏，这对相同的堆仍然可以直接撤掉，双方谁能赢都不变。
+
+先给局面一个 SK 名字。一个局面的内容是走一步后可以到达的局面清单。`End` 是空清单，`Pre x t` 把选择 x 放在清单 t 的开头。把清单交给 c 和 z，就用 c 一项一项合起来，以 z 收尾。`[x]` 沿用前面把变量消去成 S、K 的记法，`I = S K K`，`N = S B` 是加一，`B = S (K S) K`。
+
+```text
+End := K I
+Pre := [xtcz] c x (t c z)
+Grow := [g] Pre g g
+Heap := [n] n Grow End
+Path := Pre (Pre End End) End
+```
+
+`Heap 0` 展开得到 `End`。`Heap 1` 展开得到 `Pre End End`，只有拿空这一种走法。`Heap 2` 再用一次 `Grow`，把整座一颗堆加入它原有的走法清单，所以可以留下 1 或 0。`Path` 则是只能走两步的一条路：第一步只有一个选择，下一步也只有一个选择。
+
+`Join g h` 把两局并排，每回合只在其中一边走一步。`Lose g` 问轮到行动的人是否必输。终点答真；只要有一个选择会让对手必输，就答假。`Probe g n` 把一堆 n 放在 g 旁边，问这个局面是否必输。`Rank` 从零开始问，返回第一个答真的 n。
+
+```text
+Joint := [rghcz] g ([ut] c (r r u h) t) (h ([vt] c (r r g v) t) z)
+Join := Joint Joint
+Outcome := [rg] g ([ut] r r u End t) K
+Lose := Outcome Outcome
+Probe := [gn] Lose (Join g (Heap n))
+Seek := [rgn] Probe g n n (r r g (N n))
+Rank := [g] Seek Seek g 0
+Moves := [g] g (K N) 0
+```
+
+`Joint` 依次列出两类选择：左边走而右边保留，以及右边走而左边保留。式中的 `r r` 让同一套规则继续处理走过一步的局面。`Moves` 则只数眼前有几种走法。
+
+```text
+Moves End ↝ 0
+Moves Path ↝ 1
+Rank End ↝ 0
+Rank Path ↝ 0
+Rank (Join (Heap 2) (Heap 2)) ↝ 0
+Rank (Join (Heap 1) (Heap 2)) ↝ 3
+Rank (Join (Heap 1) (Heap 3)) ↝ 2
+```
+
+空局面和两步路的第一步选择数不同。只看“与别的游戏并排时谁能赢”，两者却都可以用空堆代替。再看一堆 1 配一堆 2：走一步可以到达的局面分别等价于堆 2、堆 1、空堆。按 0、1、2、3 往上找，**第一种缺少的大小是 3**。这条“取最小缺数”的规律也适用于其他有限局面，只要双方走法相同、每局必定结束、无步可走者输。
+
+现在给自己多一种提问方式。第一步必须从清单中挑一堆放到原局面旁，然后让对方行动。只要清单包含恰好能抵消原局面的那堆，我们就能把必输局面交给对方。
+
+```text
+Menu := [lgcz] l ([nt] c (Join g (Heap n)) t) z
+Hit := [lg] Lose (Menu l g) End K
+High := Pre 2 (Pre 3 End)
+Odd := Pre 1 (Pre 3 End)
+```
+
+假设只有 0、1、2、3 四种可能。第一次问“能从 2、3 中选到吗”，第二次问“能从 1、3 中选到吗”。把真读为 1，假读为 0。
+
+```text
+Hit High (Heap 2) 1 0 ↝ 1
+Hit Odd (Heap 2) 1 0 ↝ 0
+Hit High (Join (Heap 1) (Heap 2)) 1 0 ↝ 1
+Hit Odd (Join (Heap 1) (Heap 2)) 1 0 ↝ 1
+```
+
+“真、假”指认 2，“真、真”指认 3。只允许并排添一个固定游戏，每次最多检出一种大小，最坏要问三次。允许先挑一堆，两次就够。这里数的是需要读几次胜负，每次内部仍要执行相应的 SK 演算。
+
+[选择局面和开局可用的堆](https://tertiozhang.github.io/algebra-in-sk/#numbers/heap-probes) · [一般证明和提问下界](../../research/heap_probes.md) · [重放演算](../../research/heap_probes.py)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。

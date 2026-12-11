@@ -969,6 +969,18 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
   console.log("6 local lifts and 64 distinct polynomial continuations modulo 16");
 }
 
+{
+  const game = Symbolic.heapProbeTools(SK_NUMBERS);
+  for (let i=0; i<4; i++) {
+    assert.equal(game.rank(i),i);
+    for (let mask=0; mask<16; mask++) {
+      const offered = [0,1,2,3].filter(n => mask >> n & 1);
+      assert.equal(game.hit(i,offered),offered.includes(i));
+    }
+  }
+  console.log("4 contextual game values and 64 opening menus");
+}
+
 const meetClocks = Symbolic.clockTools(SK_NUMBERS);
 const smallClocks = [null];
 for (let m = 1; m <= 4; m++) for (let a = 0; a < m; a++) smallClocks.push([a, m]);

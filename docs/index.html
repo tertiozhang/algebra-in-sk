@@ -8,10 +8,10 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
   <link rel="stylesheet" href="lesson.css?v=lift1">
-  <script defer src="actions.js?v=lift1"></script>
-  <script defer src="symbols.js?v=lift1"></script>
-  <script defer src="numbers.js?v=lift1"></script>
-  <script defer src="atlas.js?v=lift1"></script>
+  <script defer src="actions.js?v=nim1"></script>
+  <script defer src="symbols.js?v=nim1"></script>
+  <script defer src="numbers.js?v=nim1"></script>
+  <script defer src="atlas.js?v=nim1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1219,6 +1219,37 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <p>(x)ⱼ is the product of j consecutive integers starting at x and counting down. The empty product is 1.</p>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/root_lifts.md">Why six choices are possible and sufficient ↗</a>
+        </section>
+        <section class="logicLab" id="heap-probes" aria-label="Measuring games with heaps">
+          <h2>Which heap plays like this game?</h2>
+          <p>On a turn, choose one heap and remove one or more counters. Whoever has no move loses. Two games play alike if swapping them beside any other finite impartial game preserves who can win.</p>
+          <div class="logicInputs"><label>Starting game <select id="heapGame">
+            <option value="0">A forced path of two moves</option><option value="1">One heap of 1</option>
+            <option value="2">One heap of 2</option><option value="3" selected>Two heaps of 1 and 2</option>
+          </select></label></div>
+          <p id="heapRank"></p>
+          <details><summary>Build a heap in S and K</summary>
+            <div class="skline">I := S K K
+End := K I
+Pre := [x t c z] c x (t c z)
+Grow := [g] Pre g g
+Heap := [n] n Grow End</div>
+            <p>Brackets bind the inputs and expand by bracket abstraction. Grow adds the old heap to its own list of legal moves. Applying Grow twice to End gives a heap that can move to either 1 or 0.</p>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/book/en/natural-numbers.md#which-heap-plays-like-this-game">Expand Join, Lose and Rank ↗</a>
+          </details>
+          <fieldset id="heapMenu"><legend>Heaps offered on the opening move</legend>
+            <label><input type="checkbox" value="0"> 0</label>
+            <label><input type="checkbox" value="1" checked> 1</label>
+            <label><input type="checkbox" value="2"> 2</label>
+            <label><input type="checkbox" value="3" checked> 3</label>
+          </fieldset>
+          <p>Choose one offered heap to add to the starting game, then hand the turn to your opponent. With no offer you have no move.</p>
+          <p id="heapOutcome" aria-live="polite"></p>
+          <details><summary>How two yes-or-no questions identify four values</summary>
+            <p id="heapQuestions"></p>
+            <p>The first menu splits the four values in half. The second distinguishes the two values left by either answer. Each answer comes from playing the corresponding game in SK.</p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/heap_probes.md">Why a single heap tests equality and a menu tests membership ↗</a>
         </section>
         <section class="logicLab" id="clocks" aria-label="Intersecting clocks">
           <h2>When do the clocks ring together?</h2>

@@ -5670,4 +5670,69 @@ As H ranges over integer-coefficient polynomials, the first six entries can be c
 
 [Toggle six positions and see the corresponding polynomial](https://tertiozhang.github.io/algebra-in-sk/#numbers/root-lifts) · [Replay the reductions](../../research/root_lifts.py)
 
+## Which heap plays like this game?
+
+Two players take turns. Choose one heap and remove at least one counter. Whoever has no move loses. Start with two heaps of two. Whatever the first player takes, the second can take the same amount from the other heap and eventually take the last counter. Something stronger is true. Even with another game on the table, removing the matching pair preserves who can win.
+
+Give each position an SK name. Its contents are the list of positions reachable in one move. `End` is the empty list and `Pre x t` adds a choice x to the front of a list t. Applying a list to c and z combines its entries using c, with z at the end. As before, `[x]` eliminates a variable in favor of S and K, `I = S K K`, and the successor is `N = S B` with `B = S (K S) K`.
+
+```text
+End := K I
+Pre := [xtcz] c x (t c z)
+Grow := [g] Pre g g
+Heap := [n] n Grow End
+Path := Pre (Pre End End) End
+```
+
+`Heap 0` expands to `End`. `Heap 1` expands to `Pre End End`, with just one move to the empty heap. To build `Heap 2`, `Grow` adds the entire one-counter game to its existing list of moves. You can now leave 1 or 0. `Path` gives a forced path of two moves, with exactly one choice at each step.
+
+`Join g h` puts two games side by side. Each turn changes just one of them. `Lose g` asks whether the player to move must lose against perfect play. It returns true at the end. A single move that leaves the opponent a losing game makes it return false. `Probe g n` places a heap of n beside g and asks whether the combined position is losing. `Rank` tries these questions from zero upwards and returns the first n that answers true.
+
+```text
+Joint := [rghcz] g ([ut] c (r r u h) t) (h ([vt] c (r r g v) t) z)
+Join := Joint Joint
+Outcome := [rg] g ([ut] r r u End t) K
+Lose := Outcome Outcome
+Probe := [gn] Lose (Join g (Heap n))
+Seek := [rgn] Probe g n n (r r g (N n))
+Rank := [g] Seek Seek g 0
+Moves := [g] g (K N) 0
+```
+
+`Joint` lists the moves on the left while keeping the right, followed by the moves on the right while keeping the left. The expression `r r` applies the same rule again after a move. `Moves` simply counts the immediate choices.
+
+```text
+Moves End ↝ 0
+Moves Path ↝ 1
+Rank End ↝ 0
+Rank Path ↝ 0
+Rank (Join (Heap 2) (Heap 2)) ↝ 0
+Rank (Join (Heap 1) (Heap 2)) ↝ 3
+Rank (Join (Heap 1) (Heap 3)) ↝ 2
+```
+
+The empty game and the two-move path offer different numbers of moves. Both can replace an empty heap beside any other game without changing who can win. Now put heaps of 1 and 2 together. A move can leave a position equivalent to heap 2, heap 1 or the empty heap. Count upwards from zero. **The first missing size is 3.** This rule also works for other finite games in which the two players have the same moves, play must end, and a player with no move loses.
+
+Try a different question. On the first move, select one offered heap to put beside the starting game, then hand the turn to the other player. You can pass them a losing position exactly when the matching heap is on offer.
+
+```text
+Menu := [lgcz] l ([nt] c (Join g (Heap n)) t) z
+Hit := [lg] Lose (Menu l g) End K
+High := Pre 2 (Pre 3 End)
+Odd := Pre 1 (Pre 3 End)
+```
+
+Suppose the possibilities are 0, 1, 2 and 3. First offer heaps 2 and 3. Then, in a separate game, offer heaps 1 and 3. Read true as 1 and false as 0.
+
+```text
+Hit High (Heap 2) 1 0 ↝ 1
+Hit Odd (Heap 2) 1 0 ↝ 0
+Hit High (Join (Heap 1) (Heap 2)) 1 0 ↝ 1
+Hit Odd (Join (Heap 1) (Heap 2)) 1 0 ↝ 1
+```
+
+“Yes, no” identifies 2. “Yes, yes” identifies 3. Adding one fixed game can single out just one value per question and needs three questions in the worst case. An opening choice needs only two. This counts win-or-lose observations. Each observation has its own SK computation cost.
+
+[Choose a game and its opening offers](https://tertiozhang.github.io/algebra-in-sk/#numbers/heap-probes) · [General proof and query bounds](../../research/heap_probes.md) · [Replay the reductions](../../research/heap_probes.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

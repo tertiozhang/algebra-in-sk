@@ -879,6 +879,31 @@ const Symbolic = (() => {
     return {trees,name,inspect,diagonals,flip};
   }
 
+  function heapProbeTools(data) {
+    const {numeral} = numbers(data), {observe, value} = partitionTools(data);
+    const terms = Object.fromEntries(Object.entries(data.heapProbes).map(([k,s]) => [k,parse(s)]));
+    const nil = numeral(0);
+    const options = (...items) => items.reduceRight((tail,x) => apply(terms.pre,x,tail),nil);
+    const heap = n => [terms.heap,numeral(n)];
+    const games = [options(options(nil)), heap(1), heap(2), apply(terms.join,heap(1),heap(2))];
+    const reports = new Map(), ranks = new Map();
+    function rank(index) {
+      if (!ranks.has(index)) ranks.set(index,value([terms.rank,games[index]]));
+      return ranks.get(index);
+    }
+    function hit(index, offered) {
+      const key = index + "/" + offered.join(",");
+      if (!reports.has(key)) {
+        const menu = options(...offered.map(n => numeral(n)));
+        const result = observe(apply(terms.hit,menu,games[index],"yes","no"));
+        if (result !== "yes" && result !== "no") throw Error("Malformed game outcome");
+        reports.set(key,result === "yes");
+      }
+      return reports.get(key);
+    }
+    return {rank,hit};
+  }
+
   function rootLiftTools(data) {
     const {numeral,I,N} = numbers(data), {value} = partitionTools(data);
     const terms=Object.fromEntries(Object.entries(data.rootLifts.terms).map(([k,s])=>[k,parse(s)]));
@@ -2383,5 +2408,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, harmonicTools, integerMeanTools, primitiveRootTools, rootLiftTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, harmonicTools, integerMeanTools, primitiveRootTools, rootLiftTools, heapProbeTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

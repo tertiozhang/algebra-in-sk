@@ -1550,6 +1550,25 @@
     rdObserver.observe(el("repetends"));
   } else rdShow();
 
+  const gameReader = Symbolic.heapProbeTools(SK_NUMBERS), gameInput = el("heapGame");
+  const heapChoices = Array.from(el("heapMenu").querySelectorAll("input"));
+  function showHeapMenu() {
+    const index = Number(gameInput.value);
+    const offered = heapChoices.filter(input => input.checked).map(input => Number(input.value));
+    const rank = gameReader.rank(index), wins = gameReader.hit(index,offered);
+    const yesNo = choices => gameReader.hit(index,choices) ? "yes" : "no";
+    el("heapRank").textContent = "The matching single heap has size " + rank +
+      ". Adding that heap leaves the next player without a winning strategy.";
+    el("heapOutcome").textContent = !offered.length ? "No opening move. The first player loses." :
+      wins ? "First player wins: choose heap " + rank + " and pass the losing position to the opponent." :
+      "First player loses: every offered heap gives the opponent a winning position.";
+    el("heapQuestions").textContent = "Offer {2, 3}: " + yesNo([2,3]) + ". Offer {1, 3}: " +
+      yesNo([1,3]) + ". Together the answers identify " + rank + ".";
+  }
+  gameInput.onchange = showHeapMenu;
+  for (const input of heapChoices) input.onchange = showHeapMenu;
+  showHeapMenu();
+
   const liftRun=Symbolic.rootLiftTools(SK_NUMBERS), liftCase=el("liftCase");
   const liftInput=[0,0,0,0,0,1];
   const liftTiles=Array.from({length:8},(_,j)=>{

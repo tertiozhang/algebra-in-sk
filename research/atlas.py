@@ -87,6 +87,7 @@ from harmonic import build as harmonic_terms
 from integer_mean import build as integer_mean_terms
 from primitive_roots import build as primitive_root_terms
 from root_lifts import build as root_lift_terms
+from heap_probes import build as heap_probe_terms
 from clock_meet import build as clock_meet_terms
 from rational_paths import build as rational_terms
 from root_two import build as root_two_terms
@@ -350,6 +351,7 @@ if __name__ == "__main__":
     numbers["integerMean"] = integer_mean_terms()
     numbers["primitiveRoots"] = primitive_root_terms()
     numbers["rootLifts"] = root_lift_terms()
+    numbers["heapProbes"] = heap_probe_terms()
     numbers["clockMeet"] = clock_meet_terms()
     numbers["rationals"] = rational_terms()
     numbers["rootTwo"] = root_two_terms()
