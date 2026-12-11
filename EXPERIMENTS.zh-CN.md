@@ -180,6 +180,8 @@
 
 [倍数灯阵正演和反演](research/divisor_lamps.py) 以操作顺序控制同一 SK 扫描，比较约数和与平方自由商的逆公式。证明最左亮灯决定最小周期，在全部 2047 个不超过十盏的灯阵上核对轨道。[中文推导](研究日志.md#L8738) · [英文证明](research/divisor_lamps.md)
 
+[丢失砝码后的覆盖条件与放法](research/balance_weights.py) 用前缀和判断能否称满，用 SK 搜索交出可执行的放法，再独立枚举带符号的放置核对。[研究记录](研究日志.md#L8858) · [一般证明](research/balance_weights.md)
+
 [约瑟夫删号次序与所有可能的圈大小](research/circle_order.py) 用翻倍和取奇数部分互查标号、次序，再按后来还有几个标号求全部圈大小。通过独立队列核对排列和反向问题。[研究记录](研究日志.md#L8830) · [英文证明](research/circle_order.md)
 
 [标号树的 Prüfer 编码](research/prufer_trees.py) 用闭 SK 项从号码串恢复边，并从无序边集读回号码。按边收缩计数，复核每个度数家族中含指定边的树数。[中文推导](研究日志.md#L8804) · [英文证明](research/prufer_trees.md)

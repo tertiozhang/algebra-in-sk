@@ -6317,4 +6317,55 @@ Fold A 0 (Clip 3 (Sizes 2 5)) ↝ 41
 
 [改动圆圈，或反问有多大的圈符合条件](https://tertiozhang.github.io/algebra-in-sk/#numbers/circle-order) · [适用于所有圈大小的推导](../../research/circle_order.md)
 
+## 丢了一枚砝码还能称多重？
+
+把重 5 的物体放在左盘，旁边添上 3 和 1，右盘放 9。因为 5 + 3 + 1 = 9，天平正好平衡。每枚砝码有三种选择：放左盘（`Left`）、不用（`Off`）、放右盘（`Right`）。我们把一整份放法写成程序。给它三种选择各自的处理办法，再给一个起始值，它就能算出答案。
+
+```text
+Left := [abc] a
+Off := [abc] b
+Right := [abc] c
+Empty := [abcz] z
+Put := [dwtabcz] d a b c w (t a b c z)
+LeftMass := [p] p A 0 0 0
+RightMass := [p] p 0 0 A 0
+Five := Put Right 9 (Put Left 3 (Put Left 1 Empty))
+LeftMass Five ↝ 4
+RightMass Five ↝ 9
+```
+
+`A` 把这枚砝码加进总数。Church 数 `0` 接受两个参数时会留下第二个，所以用它做处理办法就能跳过这枚砝码。最后一个零是起始总重。把同一份放法读两次，一次只数左盘，得 4；一次只数右盘，得 9。两盘相差的 5 就是物体的重量。
+
+假设手里已有的砝码总重为 2，从 −2 到 2 的每个轻重差都能凑出。再给一枚 5，放左盘可以得到 −7 到 −3，不用它得到 −2 到 2，放右盘得到 3 到 7。三段刚好接上。如果给的是 6，就会漏掉 −3 和 3。一般地，已有砝码总重为 `s` 且全部差值都能称出时，下一枚最大可取 `2s + 1`。每次都取这个上限，就从三种放法推得 1、3、9、27……，每个差值恰有一种放法。
+
+现在允许丢一枚。把砝码从轻到重排好，考虑手中仍有的某一枚。对它最不利的情形，是前面那堆中最重的一枚丢了。允许丢 `r` 枚时，先扣去前面最重的 `r` 枚，不足就全部扣掉，再对余下总重使用同一个上限。下面的 `Le` 判断小于等于，`N` 加一，`Double` 翻倍。清单把重砝码写在前，右折叠从轻的那头开始算。数对保存目前的判断和历次总重，最近的总重排在最前面。沿清单退 `r` 格，就回到了扣完砝码的那次总重。
+
+```text
+Head := [l] l K 0
+Tail := [l] l 0 Nil
+Past := [rh] Head (r Tail h)
+Check := [rwp] p ([vh] Pair (v (Le w (N (Double (Past r h)))) 0)
+    (Cons (A w (Head h)) h))
+Full := [rl] Fold (Check r) (Pair K Nil) l K
+Kit := Cons 3 (Cons 2 (Cons 1 Nil))
+Spare := Cons 3 (Cons 1 (Cons 1 Nil))
+Full 0 Kit 1 0 ↝ 1
+Full 1 Kit 1 0 ↝ 0
+Full 1 Spare 1 0 ↝ 1
+```
+
+选 1、1、3，任意丢一枚，余下两枚都能从零一直称到它们的总重。可要是丢了 3，就只能称到 2。改选 1、2、3，任意丢一枚，都能称出 1、2、3。哪怕丢了 1，把 2 和物体放一边、3 放另一边，仍能称出 1。此时还能称 5，却称不出 4。若目标是让任意丢一枚后**从零起仍能连续称出的共同范围**尽可能大，三枚砝码的唯一最优选择就是 1、2、3。列出能同时称出这三个小数的砝码对，就可以证明这一点。
+
+现在让 `Ask` 真正搜索只剩 2、3 时的放法。它把找到的第一份放法交给你指定的操作，最后一个参数是无解时的返回值。把操作换成 `K 1`，只要有放法就得到 1。
+
+```text
+TwoWeights := Cons 3 (Cons 2 Nil)
+Ask TwoWeights 1 LeftMass 0 ↝ 2
+Ask TwoWeights 1 RightMass 0 ↝ 3
+Ask TwoWeights 4 (K 1) 0 ↝ 0
+Ask TwoWeights 5 (K 1) 0 ↝ 1
+```
+
+[取走一枚砝码，试着称一个数](https://tertiozhang.github.io/algebra-in-sk/#numbers/balance-weights) · [一般证明与 SK 放法搜索](../../research/balance_weights.md)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。

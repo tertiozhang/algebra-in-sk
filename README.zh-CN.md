@@ -184,6 +184,8 @@
 
 [只看亮着的灯能找回按过的按钮吗？](book/zh/natural-numbers.md#只看亮着的灯能找回按过的按钮吗) 交换两个 SK 操作的次序就能撤销点灯。总盏数固定后，最左边的亮灯就能决定整排的首次复原时间。[试试灯阵](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-lamps)
 
+[丢了一枚砝码还能称多重？](book/zh/natural-numbers.md#丢了一枚砝码还能称多重) 从天平的三种放法推得三的幂。任意丢一枚后，要求各自称满和要求共同称得最远，会选出不同的砝码。[试着称一个数](https://tertiozhang.github.io/algebra-in-sk/#numbers/balance-weights)
+
 [第几次会划掉哪个号码？](book/zh/natural-numbers.md#第几次会划掉哪个号码) 圆周上隔一个划一个，同一个奇数给出次序和标号。若圈大小未知，纯 SK 程序交出空清单、唯一解或无限解列。[正反试算](https://tertiozhang.github.io/algebra-in-sk/#numbers/circle-order)
 
 [三个号码能写下一整棵树吗？](book/zh/natural-numbers.md#三个号码能写下一整棵树吗) 用 SK 从号码串还原标号树，再从打乱的边读回原串。只数两个号码出现几次，就能算出有多少棵同度数的树含指定边。[试着改写三个号码](https://tertiozhang.github.io/algebra-in-sk/#numbers/prufer-trees)

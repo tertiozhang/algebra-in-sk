@@ -1134,6 +1134,30 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
 }
 
 {
+  const tools = Symbolic.balanceWeightTools(SK_NUMBERS);
+  for (const kit of [[1,2,3], [1,1,3], [1,3,9], [1,1,3,5]]) {
+    let robust = true;
+    for (let lost = -1; lost < kit.length; lost++) {
+      const weights = kit.filter((_, i) => i !== lost);
+      let reachable = new Set([0]);
+      for (const w of weights) reachable = new Set([...reachable].flatMap(x => [x-w, x, x+w]));
+      const total = weights.reduce((a, b) => a+b, 0);
+      const full = reachable.size === 2*total+1;
+      assert.equal(tools.complete(weights, 0), full);
+      robust = robust && full;
+      for (let x = 0; x <= total+1; x++) {
+        const plan = tools.placement(weights, x);
+        assert.equal(plan !== null, reachable.has(x));
+        if (plan === null) continue;
+        assert.equal(String(plan.map(([, w]) => w)), String(weights.slice().reverse()));
+        assert.equal(plan.reduce((s, [side,w]) => s + {left:-w,off:0,right:w}[side], 0), x);
+      }
+    }
+    assert.equal(tools.complete(kit, 1), robust);
+  }
+  console.log("Two-pan assignments and coverage after a lost weight");
+}
+{
   const circle=Symbolic.circleOrderTools(SK_NUMBERS);
   for (let n=1;n<=8;n++) {
     const queue=Array.from({length:n},(_,i)=>i+1);

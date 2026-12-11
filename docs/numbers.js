@@ -1604,6 +1604,45 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const balance = Symbolic.balanceWeightTools(SK_NUMBERS);
+  const bwKit = el("bwKit"), bwLoss = el("bwLoss"), bwTarget = el("bwTarget");
+  const selectedWeights = () => bwKit.value.split(",").map(Number);
+  const availableWeights = () => selectedWeights().filter((_, i) => i !== Number(bwLoss.value));
+  function showPlacement() {
+    const x = Number(bwTarget.value), plan = balance.placement(availableWeights(), x);
+    if (plan === null) {
+      el("bwPlan").textContent = "No placement balances an object of weight " + x + ".";
+      return;
+    }
+    const pan = sign => plan.filter(([side]) => side === sign).map(([, w]) => w).join(" + ") || "0";
+    el("bwPlan").textContent = "Left: object (" + x + ") + " + pan("left") +
+      ". Right: " + pan("right") + ". Unused weights: " + (pan("off") === "0" ? "none" : pan("off")) + ".";
+  }
+  function showAvailable() {
+    const weights = availableWeights(), sum = weights.reduce((a, b) => a + b, 0);
+    const current = bwTarget.value === "" ? 2 : Number(bwTarget.value);
+    bwTarget.replaceChildren();
+    for (let i = 0; i <= sum + 1; i++) bwTarget.add(new Option(i, i));
+    bwTarget.value = String(Math.min(current, sum + 1));
+    const here = balance.complete(weights, 0), robust = balance.complete(selectedWeights(), 1);
+    el("bwCoverage").textContent = (here ? "Available pieces cover every integer from 0 to " + sum :
+      "Available pieces skip at least one integer between 0 and " + sum) +
+      ". " + (robust ? "Every single loss leaves full coverage through the surviving total." :
+        "Some single loss leaves a gap below the surviving total.");
+    showPlacement();
+  }
+  function changeWeightKit() {
+    const weights = selectedWeights();
+    bwLoss.replaceChildren(new Option("None", -1));
+    weights.forEach((w, i) => bwLoss.add(new Option("Piece " + (i + 1) + " · weight " + w, i)));
+    bwLoss.value = "0";
+    showAvailable();
+  }
+  bwKit.onchange = changeWeightKit;
+  bwLoss.onchange = showAvailable;
+  bwTarget.onchange = showPlacement;
+  changeWeightKit();
+
   const jc=Symbolic.circleOrderTools(SK_NUMBERS);
   const jcSize=el("jcSize"), jcMode=el("jcMode"), jcInput=el("jcInput");
   const jcTarget=el("jcTarget"), jcAfter=el("jcAfter");

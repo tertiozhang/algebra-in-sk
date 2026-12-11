@@ -879,6 +879,34 @@ const Symbolic = (() => {
     return {trees,name,inspect,diagonals,flip};
   }
 
+  function balanceWeightTools(data) {
+    const {ask, full, mark, view} = Object.fromEntries(
+      Object.entries(data.balanceWeights).map(([key, term]) => [key, parse(term)]));
+    const {numeral} = numbers(data), {observe, read} = partitionTools(data);
+    const cons = parse(data.partitions.cons), nil = parse(data.partitions.nil);
+    const packed = weights => weights.reduce((rest, w) => apply(cons, numeral(w), rest), nil);
+    const signs = ["left", "off", "right"];
+    const reader = apply(view, ...signs.map(sign => apply(mark, sign, "f", "x")), "end");
+    function complete(weights, losses) {
+      const result = observe(apply(full, numeral(losses), packed(weights), "yes", "no"));
+      if (result !== "yes" && result !== "no") throw Error("Invalid coverage decision");
+      return result === "yes";
+    }
+    function placement(weights, target) {
+      let result = observe(apply(ask, packed(weights), numeral(target), reader, "none"));
+      if (result === "none") return null;
+      const plan = [];
+      while (result !== "end") {
+        const [[sign, weight], rest] = result;
+        if (!signs.includes(sign)) throw Error("Invalid pan assignment");
+        plan.push([sign, read(weight)]);
+        result = rest;
+      }
+      return plan;
+    }
+    return {complete, placement};
+  }
+
   function circleOrderTools(data) {
     const ops=Object.fromEntries(Object.entries(data.circleOrder).map(([k,t])=>[k,parse(t)]));
     const {numeral}=numbers(data), {value,values}=partitionTools(data);
@@ -2750,5 +2778,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, harmonicTools, integerMeanTools, primitiveRootTools, rootLiftTools, heapProbeTools, rulerTools, semigroupTools, coreHookTools, tripleProductTools, prefixPathTools, fairDrawTools, divisorLampTools, circleOrderTools, pruferTreeTools, hilbertFactorTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, harmonicTools, integerMeanTools, primitiveRootTools, rootLiftTools, heapProbeTools, rulerTools, semigroupTools, coreHookTools, tripleProductTools, prefixPathTools, fairDrawTools, divisorLampTools, balanceWeightTools, circleOrderTools, pruferTreeTools, hilbertFactorTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

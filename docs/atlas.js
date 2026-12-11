@@ -127,6 +127,7 @@ function select() {
     if (view === "prefix-paths") $("prefix-paths").scrollIntoView({block:"start"});
     if (view === "fair-draws") $("fair-draws").scrollIntoView({block:"start"});
     if (view === "divisor-lamps") $("divisor-lamps").scrollIntoView({block:"start"});
+    if (view === "balance-weights") $("balance-weights").scrollIntoView({block:"start"});
     if (view === "circle-order") $("circle-order").scrollIntoView({block:"start"});
     if (view === "prufer-trees") $("prufer-trees").scrollIntoView({block:"start"});
     if (view === "hilbert-factors") $("hilbert-factors").scrollIntoView({block:"start"});

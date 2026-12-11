@@ -6317,4 +6317,55 @@ Fold A 0 (Clip 3 (Sizes 2 5)) ↝ 41
 
 [Change the circle or ask for compatible sizes](https://tertiozhang.github.io/algebra-in-sk/#numbers/circle-order) · [The correspondence and its proof for every circle size](../../research/circle_order.md)
 
+## What can a balance weigh after losing a weight?
+
+Place an object of weight 5 on the left. Add weights 3 and 1 beside it and put 9 on the right. The pans balance because 5 + 3 + 1 = 9. Write the three choices for a weight as `Left`, `Off` and `Right`. A placement is itself a program. Tell it how to handle each choice and what to return at the end.
+
+```text
+Left := [abc] a
+Off := [abc] b
+Right := [abc] c
+Empty := [abcz] z
+Put := [dwtabcz] d a b c w (t a b c z)
+LeftMass := [p] p A 0 0 0
+RightMass := [p] p 0 0 A 0
+Five := Put Right 9 (Put Left 3 (Put Left 1 Empty))
+LeftMass Five ↝ 4
+RightMass Five ↝ 9
+```
+
+Here `A` adds a weight to a running total. The Church numeral `0` can also take two arguments and keep the second, so it skips a weight when used as a handler. The last zero starts the total. We just read the *same* placement twice. The object fills the difference between the two readings.
+
+If the pieces already weigh every difference from −2 to 2, adding a weight of 5 gives three intervals. Put the 5 on the left for −7 to −3, leave it off for −2 to 2, or put it on the right for 3 to 7. Every integer is covered. A weight of 6 would leave holes at −3 and 3. In general, if the earlier pieces sum to `s` and cover their full range, the next weight can be at most `2s + 1` to keep full coverage. Taking the largest allowed piece at every step gives 1, 3, 9, 27, … and exactly one placement for every difference.
+
+Now let one piece go missing. For each weight still present, its worst case is losing the largest earlier weight. For `r` missing pieces, drop the largest `r` earlier pieces (or all of them if there are fewer). The same bound applies to what is left. In the code, `Le` compares two numbers, `N` adds one, and `Double` doubles a number. Write the kit largest first. The right fold processes the small pieces first. Its pair holds the verdict so far and the earlier totals, newest first. Moving back `r` totals gives exactly the sum we need.
+
+```text
+Head := [l] l K 0
+Tail := [l] l 0 Nil
+Past := [rh] Head (r Tail h)
+Check := [rwp] p ([vh] Pair (v (Le w (N (Double (Past r h)))) 0)
+    (Cons (A w (Head h)) h))
+Full := [rl] Fold (Check r) (Pair K Nil) l K
+Kit := Cons 3 (Cons 2 (Cons 1 Nil))
+Spare := Cons 3 (Cons 1 (Cons 1 Nil))
+Full 0 Kit 1 0 ↝ 1
+Full 1 Kit 1 0 ↝ 0
+Full 1 Spare 1 0 ↝ 1
+```
+
+With 1, 1, 3, each surviving pair covers its whole range. Lose the 3 and that range ends at 2. With 1, 2, 3, every surviving pair reaches 1, 2 and 3. Lose the 1 and you can still weigh 1 by placing 2 beside the object and 3 opposite it. You can also weigh 5, yet 4 is impossible. If you want the longest interval starting at zero that survives *any* one loss, 1, 2, 3 is the unique best three-piece kit. The proof lists the pairs that can make all three small targets.
+
+Try the search itself on the two pieces 2 and 3. `Ask` passes the first successful placement to the handler you give it. Its last argument is the value for an impossible target. With `K 1` as the handler, any successful placement gives 1.
+
+```text
+TwoWeights := Cons 3 (Cons 2 Nil)
+Ask TwoWeights 1 LeftMass 0 ↝ 2
+Ask TwoWeights 1 RightMass 0 ↝ 3
+Ask TwoWeights 4 (K 1) 0 ↝ 0
+Ask TwoWeights 5 (K 1) 0 ↝ 1
+```
+
+[Try removing a piece and ask for a placement](https://tertiozhang.github.io/algebra-in-sk/#numbers/balance-weights) · [General proof and SK search](../../research/balance_weights.md)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

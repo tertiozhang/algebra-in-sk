@@ -186,6 +186,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [Can the lamps tell you which buttons were pressed?](book/en/natural-numbers.md#can-the-lamps-tell-you-which-buttons-were-pressed) Reverse a divisibility pass by switching the order of two SK actions. The first lit position determines when the whole board returns. [Try the switchboard](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-lamps)
 
+[What can a balance weigh after losing a weight?](book/en/natural-numbers.md#what-can-a-balance-weigh-after-losing-a-weight) Three pan choices give powers of three. After a loss, covering each remaining kit’s full range and maximizing a common interval lead to different kits. [Find a placement](https://tertiozhang.github.io/algebra-in-sk/#numbers/balance-weights)
+
 [Which label goes out on a given turn?](book/en/natural-numbers.md#which-label-goes-out-on-a-given-turn) Remove every second dot from a circle. One odd number identifies the turn and the label. With the circle size hidden, the SK solver returns no sizes, one size or an infinite list. [Ask in either direction](https://tertiozhang.github.io/algebra-in-sk/#numbers/circle-order)
 
 [Can three labels describe a whole tree?](book/en/natural-numbers.md#can-three-labels-describe-a-whole-tree) Decode a labelled tree from a Prüfer word and run its edges back through the SK encoder. Two letter counts determine how many trees with these degrees contain a chosen edge. [Try all three entries](https://tertiozhang.github.io/algebra-in-sk/#numbers/prufer-trees)
