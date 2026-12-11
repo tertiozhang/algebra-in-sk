@@ -1604,6 +1604,30 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const readCyclotomic = Symbolic.cyclotomicTools(SK_NUMBERS);
+  const cyclotomicChoice = el("cyclotomicChoice");
+  for (const [index, example] of SK_NUMBERS.cyclotomic.examples.entries()) {
+    const option = document.createElement("option");
+    option.value = String(index);
+    option.textContent = "n = " + example.n.toLocaleString("en-US") + ", degree " + example.k;
+    option.selected = example.n === 105 && example.k === 7;
+    cyclotomicChoice.appendChild(option);
+  }
+  function drawCyclotomic() {
+    const example = SK_NUMBERS.cyclotomic.examples[Number(cyclotomicChoice.value)];
+    const [positive, negative] = readCyclotomic(example);
+    const factor = d => "(1 − t" + (d === 1 ? "" : "^" + d) + ")";
+    const product = sign => example.plan.filter(([, s]) => s === sign)
+      .map(([d]) => factor(d)).join(" ") || "1";
+    const sign = example.n === 1 ? "−" : "";
+    el("cyclotomicFactors").textContent = "Through degree " + example.k + ", use " + sign +
+      product(1) + " / [" + product(-1) + "].";
+    el("cyclotomicCount").textContent = "At degree " + example.k + ", the two SK streams give " +
+      positive + " − " + negative + " = " + (positive - negative) + ".";
+  }
+  cyclotomicChoice.onchange = drawCyclotomic;
+  drawCyclotomic();
+
   const markov = Symbolic.markovTools(SK_NUMBERS), markovRoute = el("markovRoute");
   function drawMarkov() {
     const choice = markovRoute.value;

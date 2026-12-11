@@ -1134,6 +1134,18 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
 }
 
 {
+  const read = Symbolic.cyclotomicTools(SK_NUMBERS);
+  const expected = [-1, 1, 1, -1, -1, -2, -1, 2, -4, 4];
+  assert.equal(SK_NUMBERS.cyclotomic.examples.length, expected.length);
+  for (const [i, example] of SK_NUMBERS.cyclotomic.examples.entries()) {
+    const [a, b] = read(example);
+    assert.equal(a - b, expected[i]);
+    if (example.n === 105 && example.k === 7) assert.deepEqual([a, b], [1, 3]);
+  }
+  console.log("Ten cyclotomic coefficients from prime-power SK descriptions");
+}
+
+{
   const tool = Symbolic.markovTools(SK_NUMBERS);
   for (const path of ["R", "LX", "L\n"]) assert.throws(() => tool.run(path), /Markov route/);
   for (const [path, wanted] of [["",[1,1,2]],["L",[1,2,5]],["LL",[1,5,13]],

@@ -8,10 +8,10 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
   <link rel="stylesheet" href="lesson.css?v=window1">
-  <script defer src="actions.js?v=markov1"></script>
-  <script defer src="symbols.js?v=markov1"></script>
-  <script defer src="numbers.js?v=markov1"></script>
-  <script defer src="atlas.js?v=markov1"></script>
+  <script defer src="actions.js?v=cyclo1"></script>
+  <script defer src="symbols.js?v=cyclo1"></script>
+  <script defer src="numbers.js?v=cyclo1"></script>
+  <script defer src="atlas.js?v=cyclo1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1404,6 +1404,13 @@ End reading = Ends d (L−d) R</div>
             <p>A label appears once for each incident edge beyond its last. Reordering the word preserves those degrees. Among all different reorderings, the share of trees containing a given edge is the number of occurrences of either endpoint divided by the word length.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prufer_trees.md">The reversible code and the edge-count proof ↗</a>
           </details>
+        </section>
+        <section class="logicLab" id="cyclotomic" aria-label="Cyclotomic coefficients">
+          <h2>When does a coefficient first reach −2?</h2>
+          <p>The cyclotomic factors of tⁿ − 1 are indexed by the divisors of n. Select one cyclotomic factor and a degree. The SK expression builds the factor from its prime powers and reads one coefficient as a difference of two counts.</p>
+          <label>Factor and degree <select id="cyclotomicChoice"></select></label>
+          <p id="cyclotomicFactors"></p><p id="cyclotomicCount" aria-live="polite"></p>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/cyclotomic_streams.md">Why 105 is first, and how every integer occurs ↗</a>
         </section>
         <section class="logicLab" id="markov-routes" aria-label="Markov triples">
           <h2>Can a route generate every Markov triple?</h2>

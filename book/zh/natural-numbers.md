@@ -7087,4 +7087,47 @@ Decode (Route (Triple 2 5 29) 0 Seed Keep Swap 99) ([xyz] z) ↝ 29
 
 向外走时，数值写法要算乘积和差，函数写法每一步只做选择和合成。两种写法在树上每个节点都读出相同的三个数。实际规约步数还取决于怎样读出结果。[比较两种写法](https://tertiozhang.github.io/algebra-in-sk/#numbers/markov-routes) · [为什么迹遵守同一条代换](../../research/markov_routes.md#lifting-the-route-to-column-actions)
 
+## 第一个绝对值大于一的系数从哪里来？
+
+在 $1-t+t^2$ 里，乘在 $t$ 前面的数是 $-1$，叫作这一项的**系数**。把 $t^n-1$ 拆成因子，因子里能出现多大的系数？给 $n$ 的每个约数各分配一个因子。序号 1 分到 $t-1$。以后每到一个序号 $n$，就从 $t^n-1$ 中除去它的较小约数已经分到的因子。例如 $t^3-1=(t-1)(1+t+t^2)$，所以序号 3 分到 $1+t+t^2$。序号 $n$ 分到的因子叫作**分圆多项式**，记为 $\Phi_n$。
+
+只想知道其中一个系数时，可以沿用[只能前进时数走法的那串数](#如果只能前进)。`Unit` 在第零位放 1，其余位置放 0；`Zeros Zeros` 每位都是 0。`At` 读一位，`Pad` 在开头插一个 0，`Zip Zip` 将对应位置相加。`Allow d` 把原来那串数分别右移 $0,d,2d,\ldots$ 位，再逐位相加。下列符号都能展开为 S、K 和应用。
+
+```text
+ZeroRow := Zeros Zeros
+Seed := Pair Unit ZeroRow
+Sum := Zip Zip
+Cross := [dab] Pair (Sum a (d Pad b)) (Sum b (d Pad a))
+Cut := [dt] t (Cross d)
+Spread := [dab] Pair (Allow d a) (Allow d b)
+Fill := [dt] t (Spread d)
+Read := [jt] t ([ab] Pair (At j a) (At j b))
+```
+
+`K` 取一对数中的第一项，`Right` 取第二项。用一对数串记录加了多少次、减了多少次。两边同一位置的数相减，就是那一项的系数。`Cut d` 表示乘以 $1-t^d$。它把两串数各复制一份，右移 $d$ 位，放到对面，所以这份复制的贡献会反号。`Fill d` 用 `Allow` 逐串除以同一个因子。加和减可以同时落在同一位置。
+
+```text
+Base := [dab] a d
+Fresh := [pgdab] B (g (B p d) a b) (g d b a)
+Lift := [pgd] g (B p d)
+Phi9 := (Lift 3 (Fresh 3 Base)) 1 Cut Fill Seed
+Phi105 := (Fresh 7 (Fresh 5 (Fresh 3 Base))) 1 Cut Fill Seed
+Read 3 Phi9 K ↝ 1
+Read 7 Phi105 K ↝ 1
+Read 7 Phi105 Right ↝ 3
+Read 8 Phi105 K ↝ 2
+Read 8 Phi105 Right ↝ 3
+Trim := [p] p ([ab] Pair (b P a) (a P b))
+Trim (Read 7 Phi105) K ↝ 0
+Trim (Read 7 Phi105) Right ↝ 2
+```
+
+序号怎样进入演算？从表示 $1-t$ 的 `Base` 出发。每遇到一个新的素数 $p$，把原式中的 $t$ 换成 $t^p$，再除以原式。`Fresh` 把 `a,b` 对调，原来的乘就变成除，除就变成乘。再遇到相同的素数，`Lift` 只须把 $t$ 换成 $t^p$。所以 $9=3\times3$ 要各用一次，$105=3\times5\times7$ 要用三次 `Fresh`。这个起始约定在序号 1 得到 $1-t$，在这里交换两串数便得到 $\Phi_1=t-1$。
+
+最后两个读数使用前驱算子 `P`，它减一、到零即停。`Trim` 在 SK 中抵消同样多的正负贡献，把 $(1,3)$ 变成 $(0,2)$，也就是有符号数 $-2$ 的表示。
+
+**为什么第七次项恰好是 $-2$？** 只读到第七次项时，序号 105 的因子等效于 $(1-t^3)(1-t^5)(1-t^7)/(1-t)$。先除以 $1-t$，每个位置都得到 1。右移 3、5、7 位的三份各在第七位扣去 1。最小的两步加起来已经是 8，还没有哪两步能共同贡献。因此两次 SK 读数给出 $1-3=-2$。到了第八位，右移 3 和右移 5 首次能一起选，减两次就补回一份，得到 $2-3=-1$。
+
+序号小于 105 时，所有系数的绝对值都不超过 1。同一种计数还能让**任何指定的整数**成为某个系数。例如选 11、13、17、19、23 五个素数，在第 23 位它们各扣一份，任意两步都放不下。这五个素数之积对应的系数就是 $1-5=-4$。把这个奇数序号翻倍，奇数次项全部变号，第 23 位便读出 $+4$。[试着换一个系数](https://tertiozhang.github.io/algebra-in-sk/#numbers/cyclotomic) · [为什么 105 最早，为什么还能继续](../../research/cyclotomic_streams.md)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。

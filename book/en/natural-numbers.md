@@ -7087,4 +7087,47 @@ Decode (Route (Triple 2 5 29) 0 Seed Keep Swap 99) ([xyz] z) ↝ 29
 
 One realization grows by multiplication and subtraction. The other grows by selecting and composing functions. Both decode to the same three numbers at every node. Reduction cost depends on how the result is observed. [Compare the two realizations](https://tertiozhang.github.io/algebra-in-sk/#numbers/markov-routes) · [Why traces follow the same swaps](../../research/markov_routes.md#lifting-the-route-to-column-actions)
 
+## Where does the first large coefficient come from?
+
+In $1-t+t^2$, the number multiplying $t$ is $-1$. We call it a **coefficient**. How large can these numbers be in a factor of $t^n-1$? Give each divisor of $n$ its own factor. At index 1 take $t-1$. At each later index divide $t^n-1$ by the factors already assigned to its smaller divisors. For instance, $t^3-1=(t-1)(1+t+t^2)$, so the factor at index 3 is $1+t+t^2$. The factor assigned to index $n$ is called the **cyclotomic polynomial** $\Phi_n$.
+
+We can ask for one coefficient without writing the whole polynomial. Use the [coefficient streams from the forward-step lesson](#what-if-we-can-only-move-forwards). `Unit` has one at position zero and zeros thereafter, `Zeros Zeros` contains only zeros, and `At` reads one position. `Pad` puts a zero at the front, `Zip Zip` adds matching positions, and `Allow d` adds copies shifted by $0,d,2d,\ldots$. Every symbol expands to S, K and application.
+
+```text
+ZeroRow := Zeros Zeros
+Seed := Pair Unit ZeroRow
+Sum := Zip Zip
+Cross := [dab] Pair (Sum a (d Pad b)) (Sum b (d Pad a))
+Cut := [dt] t (Cross d)
+Spread := [dab] Pair (Allow d a) (Allow d b)
+Fill := [dt] t (Spread d)
+Read := [jt] t ([ab] Pair (At j a) (At j b))
+```
+
+In the next two blocks, K selects the first entry of a pair and Right selects the second. A pair of streams stores two counts at each position. Their difference is the coefficient. `Cut d` multiplies by $1-t^d$. It copies each stream to the other side, shifted by $d$, so that the shifted copy is subtracted. `Fill d` divides by the same factor, using the shifted copies from `Allow`. A positive and a negative contribution may arrive at the same position.
+
+```text
+Base := [dab] a d
+Fresh := [pgdab] B (g (B p d) a b) (g d b a)
+Lift := [pgd] g (B p d)
+Phi9 := (Lift 3 (Fresh 3 Base)) 1 Cut Fill Seed
+Phi105 := (Fresh 7 (Fresh 5 (Fresh 3 Base))) 1 Cut Fill Seed
+Read 3 Phi9 K ↝ 1
+Read 7 Phi105 K ↝ 1
+Read 7 Phi105 Right ↝ 3
+Read 8 Phi105 K ↝ 2
+Read 8 Phi105 Right ↝ 3
+Trim := [p] p ([ab] Pair (b P a) (a P b))
+Trim (Read 7 Phi105) K ↝ 0
+Trim (Read 7 Phi105) Right ↝ 2
+```
+
+How does the index enter the calculation? Start with `Base`, the instruction for $1-t$. On introducing a fresh prime $p$, take the old expression with $t$ replaced by $t^p$ and divide it by the old expression. In `Fresh`, swapping the inputs `a,b` exchanges multiplication and division. If the prime already occurs, `Lift` only replaces $t$ by $t^p$. Thus $9=3\times3$ uses one of each instruction, whereas $105=3\times5\times7$ uses three fresh primes. The initial sign convention gives $1-t$ at index 1; switching the two streams there returns $\Phi_1=t-1$.
+
+The last two readings use the predecessor `P`, which subtracts one down to a minimum of zero. `Trim` cancels equal numbers of positive and negative contributions inside SK. It turns the two counts $(1,3)$ into $(0,2)$, the signed representation of $-2$.
+
+**Why does degree seven give $-2$?** Through degree seven the factor at 105 acts like $(1-t^3)(1-t^5)(1-t^7)/(1-t)$. Dividing by $1-t$ puts a 1 in every position. Each of the three shifts, by 3, 5 and 7, now subtracts one at position seven. No two shifts fit together there. The SK readings give $1-3=-2$. At degree eight the shifts by 3 and 5 fit together for the first time. A double subtraction contributes one positive copy, so the readings give $2-3=-1$.
+
+Before index 105 every coefficient has magnitude at most one. The same counting idea also constructs a coefficient equal to **any chosen integer** at a suitable index. For instance, at degree 23 the five primes 11, 13, 17, 19 and 23 each contribute one subtraction and no two fit together. Their product has coefficient $1-5=-4$ there. Doubling this odd index flips the sign at every odd degree and gives $+4$. [Try these coefficients](https://tertiozhang.github.io/algebra-in-sk/#numbers/cyclotomic) · [Why 105 is first and why the construction continues](../../research/cyclotomic_streams.md)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

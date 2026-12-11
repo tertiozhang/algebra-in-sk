@@ -186,6 +186,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [Can the lamps tell you which buttons were pressed?](book/en/natural-numbers.md#can-the-lamps-tell-you-which-buttons-were-pressed) Reverse a divisibility pass by switching the order of two SK actions. The first lit position determines when the whole board returns. [Try the switchboard](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-lamps)
 
+[Where does the first large coefficient come from?](book/en/natural-numbers.md#where-does-the-first-large-coefficient-come-from) Build a cyclotomic factor from its primes and read a signed coefficient. Three shifts explain the first −2, and clusters of primes give every integer. [Select a coefficient](https://tertiozhang.github.io/algebra-in-sk/#numbers/cyclotomic)
+
 [How can a route describe an integer solution?](book/en/natural-numbers.md#how-can-a-route-describe-an-integer-solution) Read a Markov triple as a route, then run it by replacing coordinates or composing functions on columns. [Compare the realizations](https://tertiozhang.github.io/algebra-in-sk/#numbers/markov-routes)
 
 [Can squaring skip a power?](book/en/natural-numbers.md#can-squaring-skip-a-power) Recover the unique idempotent among all positive powers and decide whether repeated squaring hits it. Only moduli 8 and 24 need a common exponent larger than that of the unit group. [Compare the orbits](https://tertiozhang.github.io/algebra-in-sk/#numbers/power-arrivals)
