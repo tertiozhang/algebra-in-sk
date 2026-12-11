@@ -6791,4 +6791,71 @@ Order Ranks ↝ [2,4,5,3,1]
 
 两个极值之间也可能有空缺。换成堆号 **1、1、2、3、3**，每条最长选法都要经过同一张 2 号堆的牌。它必能接到最后两张中的任何一张，前面则有一张或两张牌能接到它。总数只能是 2 或 4，恰好 3 种永远造不出来。[更换牌面，试出两个极值](https://tertiozhang.github.io/algebra-in-sk/#numbers/patience-ranks) · [对任意有限牌列的证明](../../research/patience_ranks.md)
 
+## 阶乘的末尾能恰好有五个零吗？
+
+$4!=1\times2\times3\times4=24$。这里的感叹号表示把从 1 到这个数的所有整数乘起来，叫作阶乘。约定 $0!=1$。十进制末尾的每一个零都要用掉一个因子 10，也就是把一个 2 和一个 5 配成对。到 $24!$ 为止，5、10、15、20 各提供一个 5，因子 2 足够与这四个 5 配对。下一步乘上 25，一次添了**两个** 5，末尾零从四个跳到了六个。以前的阶乘至多四个，以后的至少六个，五个就这样被跳过了。
+
+`Val p n` 数 $n!$ 含有几个素因子 $p$。把 $n$ 除以 $p$ 取整数商 $q$，说明一共有 $q$ 个倍数先各贡献了一个 $p$。这些倍数各除去一个 $p$ 后，剩下的刚好是 1 到 $q$，可以用同一条规则数还剩几个。`Supply p a` 把这个数量按每 $a$ 个一组来数。`DivMod` 把商和余数交给最后一个参数，`Quot` 只取商，`A` 做加法，`Le` 判断“小于或等于”。`Zeros` 接受这样的算子清单，从上界 $n$ 出发，让每种因子的供应量把结果收紧到最小值。
+
+```text
+ValueStep := [gpn] DivMod n p ([qr] q (K (A q (g g p q))) 0)
+Val := ValueStep ValueStep
+Supply := [pan] Quot (Val p n) a
+Min := [xy] Le x y x y
+Point := [hfgt] h (f t) (g t)
+Zeros := Fold (Point Min) I
+Decimal := Zeros (Cons (Supply 2 1) (Cons (Supply 5 1) Nil))
+Decimal 24 ↝ 4
+Decimal 25 ↝ 6
+```
+
+**把问题倒过来。** 想收集至少 $t$ 个因子 5，最早要乘到几？从 1 到 5 有一个因子 5，从 1 到 25 有六个，从 1 到 125 有三十一个。由此得到一串位权 1、6、31、……，每项都是前一项乘五再加一。用不超过目标的位权从大到小做除法，记下各次的商，把余数交给下一位。把这些商按五进制的位值读成一个数，再乘五，就是第一个达到目标的阶乘下标。
+
+目标六得到两位 1、0。目标五只能用位权 1，得到一个特殊数字 5。仍按五个个位来读，得到的下标同样是 25。这个特殊数字说明素因子数跳过了目标。目标七得到下标 30，所以恰好六个末尾零的阶乘是 $25!$ 到 $29!$。`Read` 的参数也可以是算子，交给 `Cons` 就保留商的清单，交给 `Horner` 就把商按位读成数。这里 `B` 作用在 Church 数上做乘法，`N` 表示加一。
+
+```text
+Climb := [gptwl] Le w t (g g p t (N (B p w)) (Cons w l)) l
+Places := [pt] Climb Climb p t 1 Nil
+Step := [hwfr] DivMod r w ([qd] h q (f d))
+Read := [pthe] Fold (Step h) (K e) (Places p t) t
+Digits := [pt] Read p t Cons Nil
+Horner := [pdfm] f (A (B p m) d)
+Block := [pt] Read p t (Horner p) I 0
+First := [pt] B p (Block p t)
+Digits 5 5 ↝ [5]
+Digits 5 6 ↝ [1,0]
+First 5 5 ↝ 25
+First 5 6 ↝ 25
+First 5 7 ↝ 30
+```
+
+**换一种进制。** 十二进制的一个零需要两个 2 和一个 3。每种素数幂给出一个最早能凑足的下标，取其中最晚的一个，才是所有材料都到齐的时刻。`Band` 接受这个合成出来的算子，给出两个端点，分别是最早达到指定零数和最早超过它的下标。`K`、`Right` 分别读数对的第一项和第二项。
+
+```text
+Axis := [pat] First p (B a t)
+Max := [xy] Le x y y x
+Merge := Point Max
+Base := Fold Merge (K 0)
+Band := [ft] Pair (f t) (f (N t))
+Ten := Base (Cons (Axis 2 1) (Cons (Axis 5 1) Nil))
+Twelve := Base (Cons (Axis 2 2) (Cons (Axis 3 1) Nil))
+Band Ten 5 K ↝ 25
+Band Ten 5 Right ↝ 25
+Band Twelve 3 K ↝ 9
+Band Twelve 3 Right ↝ 10
+```
+
+从 25 开始，到 25 就要停，区间里什么也没有。从 9 开始，到 10 之前停，只有一个下标，所以十二进制下只有 $9!$ 的末尾恰好是三个零。
+
+**为什么 5、10 和 120 进制能一直相同？** 它们都在 $5!$ 第一次出现末尾零。如果第一次出现的位置 $p$ 是素数，那么这种进制在**所有阶乘**上的零数都与 $p$ 进制相同。对于 $p=5$，满足条件的进制恰好是 5 乘以 24 的任意一个正因数。120 进制每个零要用掉一整份 $5!$。[分组计数的证明](../../research/factorial_zeros.md#a-two-factorial-test-for-agreement-everywhere)说明，阶乘里每数出一个因子 5，其他因子的总量就足够多配一整份。第一次在 $5!$ 出现的进制，既能从一整份里得到，又至少需要一个 5，所以恰好数出同样多的零。
+
+```text
+Match := [pf] Eq (f 1) p
+Large := Base (Cons (Axis 2 3) (Cons (Axis 3 1) (Cons (Axis 5 1) Nil)))
+Match 5 Large 1 0 ↝ 1
+Match 5 Twelve 1 0 ↝ 0
+```
+
+`Match` 把一个素数和一个求下标的算子作为输入，检查首次至少有一个零的下标是不是该素数。上面的两个分支用 1 表示是，0 表示否。如果首次出现的位置是合数，这个判断就不能照搬。例如 4 和 8 进制都在 $4!$ 第一次有零，到了 $6!$ 就给出不同的数目。输入的范围也很重要。把整数 5 本身写成五进制是 10，有一个末尾零；写成 120 进制只有一个非零数字。两种进制在全部阶乘上一致，加上这个输入就能分开。[更换进制和目标数](https://tertiozhang.github.io/algebra-in-sk/#numbers/factorial-zeros) · [端点和缺口的一般证明](../../research/factorial_zeros.md)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。

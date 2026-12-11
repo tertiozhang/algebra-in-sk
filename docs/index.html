@@ -8,10 +8,10 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
   <link rel="stylesheet" href="lesson.css?v=window1">
-  <script defer src="actions.js?v=patience1"></script>
-  <script defer src="symbols.js?v=patience1"></script>
-  <script defer src="numbers.js?v=patience1"></script>
-  <script defer src="atlas.js?v=patience1"></script>
+  <script defer src="actions.js?v=zeros1"></script>
+  <script defer src="symbols.js?v=zeros1"></script>
+  <script defer src="numbers.js?v=zeros1"></script>
+  <script defer src="atlas.js?v=zeros1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1404,6 +1404,22 @@ End reading = Ends d (L−d) R</div>
             <p>A label appears once for each incident edge beyond its last. Reordering the word preserves those degrees. Among all different reorderings, the share of trees containing a given edge is the number of occurrences of either endpoint divided by the word length.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prufer_trees.md">The reversible code and the edge-count proof ↗</a>
           </details>
+        </section>
+        <section class="logicLab" id="factorial-zeros" aria-label="Factorial trailing zeros">
+          <h2>Which factorials end with exactly this many zeros?</h2>
+          <p>A trailing zero in base 10 uses one factor of 10. In another base it uses one factor of that base. Count all consecutive zeros at the right end.</p>
+          <div class="logicInputs">
+            <label>Base <select id="zerosBase"></select></label>
+            <label>Trailing zeros wanted <select id="zerosTarget"></select></label>
+          </div>
+          <p id="zerosAnswer" aria-live="polite"></p><p id="zerosJump"></p>
+          <details><summary>Prime thresholds and greedy digits</summary>
+            <p>For each prime power in the base, read the first index meeting its requirement for the target and for one more zero. The largest index in each column gives an endpoint.</p>
+            <ul id="zerosFactors"></ul>
+          </details>
+          <h3>Does this base count like a prime?</h3>
+          <p id="zerosClass"></p>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/factorial_zeros.md">Why the first zero can identify the entire sequence ↗</a>
         </section>
         <section class="logicLab" id="patience-ranks" aria-label="Increasing subsequences">
           <h2>Which cards form a longest increasing subsequence?</h2>

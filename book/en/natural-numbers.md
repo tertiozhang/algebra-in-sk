@@ -6791,4 +6791,71 @@ So the smallest card goes at position 2, the next at 4, and so on. This gives ou
 
 Counts between the extremes can be missing. With pile numbers **1, 1, 2, 3, 3**, every longest selection must pass through the single card in pile 2. Either endpoint can follow it. One or two starts can precede it, so the count can only be two or four. Three is impossible. [Change the deck and compare both extremes](https://tertiozhang.github.io/algebra-in-sk/#numbers/patience-ranks) · [Proof for arbitrary finite decks](../../research/patience_ranks.md)
 
+## Can a factorial end in exactly five zeros?
+
+Write $4!=1\times2\times3\times4=24$. The exclamation mark says to multiply all the counting numbers up to that point. For convenience $0!=1$. In decimal, each trailing zero uses a factor of ten, one 2 paired with one 5. In $24!$, the multiples 5, 10, 15 and 20 supply four 5s. There are enough 2s to pair with all four. Multiplying once more by 25 supplies *two* new 5s. The zero count jumps from four to six. Earlier factorials have at most four, later ones at least six, so exactly five never occurs.
+
+`Val p n` counts copies of the prime $p$ in $n!$. Divide $n$ by $p$ and call the whole quotient $q$. There are $q$ multiples of $p$; dividing those by $p$ leaves the numbers from 1 to $q$, where we can count the extra copies by the same rule. `Supply p a` groups the count into packets of $a$ copies. `DivMod` passes the quotient and remainder to its last argument, `Quot` reads the quotient, `A` adds and `Le` tests “at most.” `Zeros` takes a list of these operations. It returns the smallest supply on an input, starting from $n$ as an upper bound.
+
+```text
+ValueStep := [gpn] DivMod n p ([qr] q (K (A q (g g p q))) 0)
+Val := ValueStep ValueStep
+Supply := [pan] Quot (Val p n) a
+Min := [xy] Le x y x y
+Point := [hfgt] h (f t) (g t)
+Zeros := Fold (Point Min) I
+Decimal := Zeros (Cons (Supply 2 1) (Cons (Supply 5 1) Nil))
+Decimal 24 ↝ 4
+Decimal 25 ↝ 6
+```
+
+**Run the question backwards.** How far do we have to go to collect at least $t$ copies of 5? Five consecutive numbers contain one multiple of 5. A block of 25 starting at 1 contains six factors of 5; a block of 125 starting at 1 contains 31. Use place weights 1, 6, 31, …, each five times its predecessor plus one. Divide the demand successively by the weights that fit, largest first, always passing the remainder to the next place. Read the resulting digits in base 5 and multiply by 5 to get the first factorial index.
+
+For demand 6 the digits are 1, 0. For demand 5 the only weight is 1, giving the unusual digit 5. Reading it as five units gives the same index 25. This exceptional digit signals a skipped demand for the prime. Demand 7 gives index 30, so exactly six zeros occur from $25!$ through $29!$. `Read` accepts another SK operator: `Cons` keeps the digits, while `Horner` turns them into a number. Here `B` multiplies Church numerals and `N` adds one.
+
+```text
+Climb := [gptwl] Le w t (g g p t (N (B p w)) (Cons w l)) l
+Places := [pt] Climb Climb p t 1 Nil
+Step := [hwfr] DivMod r w ([qd] h q (f d))
+Read := [pthe] Fold (Step h) (K e) (Places p t) t
+Digits := [pt] Read p t Cons Nil
+Horner := [pdfm] f (A (B p m) d)
+Block := [pt] Read p t (Horner p) I 0
+First := [pt] B p (Block p t)
+Digits 5 5 ↝ [5]
+Digits 5 6 ↝ [1,0]
+First 5 5 ↝ 25
+First 5 6 ↝ 25
+First 5 7 ↝ 30
+```
+
+**Change the base.** In base 12, a zero needs two 2s and one 3. Each prime power gives a first possible index. Take the later index since all supplies have to be ready. `Band` takes this combined operator and returns two endpoints, the first index with at least the requested count and the first with more. As before, `K` and `Right` pick the two entries of a pair.
+
+```text
+Axis := [pat] First p (B a t)
+Max := [xy] Le x y y x
+Merge := Point Max
+Base := Fold Merge (K 0)
+Band := [ft] Pair (f t) (f (N t))
+Ten := Base (Cons (Axis 2 1) (Cons (Axis 5 1) Nil))
+Twelve := Base (Cons (Axis 2 2) (Cons (Axis 3 1) Nil))
+Band Ten 5 K ↝ 25
+Band Ten 5 Right ↝ 25
+Band Twelve 3 K ↝ 9
+Band Twelve 3 Right ↝ 10
+```
+
+The interval from 25 up to but excluding 25 is empty. The interval from 9 up to but excluding 10 contains one index: only $9!$ has three trailing zeros in base 12.
+
+**Why do bases 5, 10 and 120 agree forever?** They first show a zero at $5!$. There is a special rule when this first index is prime. If base $b$ first gives a zero at $p!$, with $p$ prime, then its zeros agree with base $p$ on *every* factorial. For $p=5$ the possible bases are exactly 5 times a divisor of 24. Base 120 asks for the whole packet $5!$. The [group-counting proof](../../research/factorial_zeros.md#a-two-factorial-test-for-agreement-everywhere) shows that every factor of 5 counted in a factorial comes with enough other factors to complete one such packet. A base that first appears at $5!$ divides that packet and also needs a 5 of its own. It gets exactly as many zeros as the number of packets.
+
+```text
+Match := [pf] Eq (f 1) p
+Large := Base (Cons (Axis 2 3) (Cons (Axis 3 1) (Cons (Axis 5 1) Nil)))
+Match 5 Large 1 0 ↝ 1
+Match 5 Twelve 1 0 ↝ 0
+```
+
+`Match` takes a prime and a threshold operator. It tests whether the first index giving one or more zeros equals that prime. Its two branches above return 1 for yes and 0 for no. Bases 4 and 8 illustrate why the first index must be prime. Both first show a zero at $4!$, then give different counts at $6!$. The choice of inputs matters too. The integer 5 itself has one trailing zero in base 5 and none in base 120. Those bases agree on the entire factorial sequence. [Try the bases and targets](https://tertiozhang.github.io/algebra-in-sk/#numbers/factorial-zeros) · [All endpoint and gap proofs](../../research/factorial_zeros.md)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

@@ -1604,6 +1604,34 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const zeroTool = Symbolic.factorialZeroTools(SK_NUMBERS);
+  const zerosBase = el("zerosBase"), zerosTarget = el("zerosTarget");
+  for (const b of [2,3,4,5,6,8,10,12,15,20,30,40,60,120]) zerosBase.add(new Option(b,b));
+  for (let t=0; t<=8; t++) zerosTarget.add(new Option(t,t));
+  zerosBase.value = "10";
+  zerosTarget.value = "5";
+  function drawZeros() {
+    const base = Number(zerosBase.value), target = Number(zerosTarget.value);
+    const {lo,hi,before,at,rows,prime,first} = zeroTool.inspect(base,target);
+    el("zerosAnswer").textContent = lo===hi ? "No factorial has exactly " + target + " trailing zeros in this base." :
+      lo+1===hi ? "Only " + lo + "! has the requested count." :
+      "Every factorial from " + lo + "! through " + (hi-1) + "! has the requested count.";
+    const reading = (n,z) => n + "! has " + z + " trailing " + (z===1 ? "zero" : "zeros");
+    el("zerosJump").textContent = (lo ? reading(lo-1,before) + ". " : "") + reading(lo,at) + ".";
+    el("zerosFactors").replaceChildren(...rows.map(row=>{
+      const li = document.createElement("li");
+      li.textContent = "Prime power " + row.p + "^" + row.a + ": first indices " + row.lo + " and " + row.hi +
+        ". Greedy digits for " + (row.a*target) + " factors of " + row.p + ": [" + row.digits.join(", ") + "].";
+      return li;
+    }));
+    el("zerosClass").textContent = prime ?
+      "The first trailing zero appears at " + first + "!, with prime index " + prime +
+      ". This base gives exactly the same count as base " + prime + " on every factorial." :
+      "The first trailing zero appears at " + first + "!, whose index is composite. No prime base has this same sequence of counts.";
+  }
+  zerosBase.onchange = zerosTarget.onchange = drawZeros;
+  drawZeros();
+
   const patience = Symbolic.patienceTools(SK_NUMBERS);
   const patienceExample = el("patienceExample");
   function showPatience(deck) {

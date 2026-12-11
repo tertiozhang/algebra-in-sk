@@ -1134,6 +1134,31 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
 }
 
 {
+  const tool = Symbolic.factorialZeroTools(SK_NUMBERS);
+  for (const base of [2,3,4,5,6,8,10,12,15,20,30,40,60,120]) {
+    const readings = [];
+    let factorial = 1n;
+    for (let n=0; !readings.length || readings.at(-1)<9; n++) {
+      if (n) factorial *= BigInt(n);
+      let v = factorial, z=0;
+      while (v%BigInt(base)===0n) { v/=BigInt(base); z++; }
+      readings.push(z);
+    }
+    for (let target=0; target<=8; target++) {
+      const answer = tool.inspect(base,target);
+      assert.equal(answer.lo,readings.findIndex(v=>v>=target));
+      assert.equal(answer.hi,readings.findIndex(v=>v>target));
+      assert.equal(answer.before,answer.lo ? readings[answer.lo-1] : null);
+      assert.equal(answer.at,readings[answer.lo]);
+      const first = readings.findIndex(v=>v>0);
+      const prime = Array.from({length:first-2},(_,i)=>i+2).every(d=>first%d!==0);
+      assert.equal(answer.prime,prime ? first : null);
+    }
+  }
+  console.log("All 126 public factorial fibers agree with direct factorials");
+}
+
+{
   const patience = Symbolic.patienceTools(SK_NUMBERS);
   function best(deck) {
     let length = -1, ways = 0;
