@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=lift1">
-  <script defer src="actions.js?v=nim1"></script>
-  <script defer src="symbols.js?v=nim1"></script>
-  <script defer src="numbers.js?v=nim1"></script>
-  <script defer src="atlas.js?v=nim1"></script>
+  <link rel="stylesheet" href="lesson.css?v=ruler1">
+  <script defer src="actions.js?v=ruler1"></script>
+  <script defer src="symbols.js?v=ruler1"></script>
+  <script defer src="numbers.js?v=ruler1"></script>
+  <script defer src="atlas.js?v=ruler1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1250,6 +1250,24 @@ Heap := [n] n Grow End</div>
             <p>The first menu splits the four values in half. The second distinguishes the two values left by either answer. Each answer comes from playing the corresponding game in SK.</p>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/heap_probes.md">Why a single heap tests equality and a menu tests membership ↗</a>
+        </section>
+        <section class="logicLab" id="rulers" aria-label="Recovering marks from distances">
+          <h2>Can the distances identify the ruler?</h2>
+          <p>Every distance occurs equally often on these two rulers. Turning one ruler around still leaves different marks.</p>
+          <div class="logicInputs">
+            <label>Rulers <select id="rulerSet"><option value="0">Width 11 · repeated distances</option><option value="1">Width 17 · every distance unique</option></select></label>
+            <label>Measure <select id="rulerMode"><option value="pair">Pairs at distance d</option><option value="triple">Three marks in steps of d</option><option value="ends" selected>Marks d from either end</option></select></label>
+            <label>Distance d <select id="rulerD"></select></label>
+          </div>
+          <div id="rulerTracks"></div>
+          <p id="rulerResult" aria-live="polite"></p>
+          <details><summary>Read the same ruler with another SK operator</summary>
+            <div class="skline">Pairs at d = Count (L+1) (Overlap d R)
+Triples at d = Count (L+1) (Overlap d (Overlap d R))
+End reading = Ends d (L−d) R</div>
+            <p>L is the width. Overlap keeps each start with a mark d places ahead. Counting twice-aligned starts detects three equally spaced marks. The end reading counts marks at two mirror positions. Together with the distance table, all end readings recover any finite integer ruler up to reversal.</p>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/ruler_distances.md">How to reconstruct a ruler and why six marks can be ambiguous ↗</a>
+          </details>
         </section>
         <section class="logicLab" id="clocks" aria-label="Intersecting clocks">
           <h2>When do the clocks ring together?</h2>

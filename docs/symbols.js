@@ -879,6 +879,42 @@ const Symbolic = (() => {
     return {trees,name,inspect,diagonals,flip};
   }
 
+  function rulerTools(data) {
+    const {numeral} = numbers(data), {value} = partitionTools(data);
+    const {terms,examples} = data.rulers;
+    const t = Object.fromEntries(Object.entries(terms).map(([k,s]) => [k,parse(s)]));
+    const zero = numeral(0);
+    const streams = examples.map(pair => pair.map(marks => {
+      let r = t.blank;
+      for (let i=marks.at(-1); i>=0; i--) r=apply(t.pair,marks.includes(i) ? "K" : zero,r);
+      return r;
+    }));
+    const cache = new Map();
+    function measure(index, mode, d) {
+      const key = [index,mode,d].join("/");
+      if (cache.has(key)) return cache.get(key);
+      const result = examples[index].map((marks,side) => {
+        const width = marks.at(-1), r = streams[index][side], shift = numeral(d);
+        let term, hits;
+        if (mode === "ends") {
+          term=apply(t.ends,shift,numeral(width-d),r);
+          hits=[d,width-d].filter(x => marks.includes(x));
+        } else {
+          const pairs=apply(t.overlap,shift,r);
+          const word=mode === "triple" ? apply(t.overlap,shift,pairs) : pairs;
+          term=apply(t.count,numeral(width+1),word);
+          hits=marks.filter(x => marks.includes(x+d) && (mode!=="triple" || marks.includes(x+2*d)));
+        }
+        const count=value(term);
+        if (count!==hits.length) throw Error("Ruler observation disagrees with direct placement");
+        return {marks,hits,count};
+      });
+      cache.set(key,result);
+      return result;
+    }
+    return {examples,measure};
+  }
+
   function heapProbeTools(data) {
     const {numeral} = numbers(data), {observe, value} = partitionTools(data);
     const terms = Object.fromEntries(Object.entries(data.heapProbes).map(([k,s]) => [k,parse(s)]));
@@ -2408,5 +2444,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, harmonicTools, integerMeanTools, primitiveRootTools, rootLiftTools, heapProbeTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, harmonicTools, integerMeanTools, primitiveRootTools, rootLiftTools, heapProbeTools, rulerTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

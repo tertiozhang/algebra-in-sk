@@ -5735,4 +5735,64 @@ Hit Odd (Join (Heap 1) (Heap 2)) 1 0 ↝ 1
 
 [选择局面和开局可用的堆](https://tertiozhang.github.io/algebra-in-sk/#numbers/heap-probes) · [一般证明和提问下界](../../research/heap_probes.md) · [重放演算](../../research/heap_probes.py)
 
+## 只看距离能找回尺上的刻度吗
+
+在一条纸上画六道刻度，把每两道刻度之间的距离写下来，重复几次就写几次。现在擦掉刻度。把纸条平移或者翻转，距离清单都不会变。有没有两把真正不同的尺子，也留下完全一样的清单？
+
+看下面两把尺子。两端都是 0 和 11。
+
+| 尺子甲 | 尺子乙 |
+| --- | --- |
+| 0、1、2、6、8、11 | 0、1、6、7、9、11 |
+
+把尺子交给 SK 算子时，让它能回答两种请求。`K` 取出“当前位置有刻度吗”的答案，`Right` 取出后面的尺子。`Pair` 把当前答案和后续部分放在一起。末端接一条空带，往后问多远都回答假。这里 `0 = K I` 也能表示假，`I = S K K`，`[x]` 沿用前面消去输入变量的括号记法。自然数可以迭代一个动作，所以 `3 Gap` 表示添三个空位。
+
+```text
+Pair := [abh] h a b
+Right := S K
+Tail := [t] t Right
+At := [nt] n Tail t K
+BlankStep := [gh] h 0 (g g)
+Blank := BlankStep BlankStep
+Ink := Pair K
+Gap := Pair 0
+RulerA := Ink (Ink (Ink (3 Gap (Ink (Gap (Ink (2 Gap (Ink Blank))))))))
+RulerB := Ink (Ink (4 Gap (Ink (Ink (Gap (Ink (Gap (Ink Blank))))))))
+```
+
+想找相距 d 的两道刻度，就让尺子和向前错开 d 格的副本对齐，只保留两边都有刻度的位置。`Overlap` 返回一把新尺子，刻度标出每一对的起点。`Count n` 扫过前 n 格，每遇到一道刻度就用一次后继 `N`。
+
+```text
+Zip := [gruh] h (r K (u K) 0) (g g (Tail r) (Tail u))
+Meet := Zip Zip
+Overlap := [dr] Meet r (d Tail r)
+Step := [fr] r K N I (f (Tail r))
+Count := [n] n Step (K 0)
+```
+
+在甲上，相距 1 的两对分别从 0 和 1 开始；在乙上，两对分别从 0 和 6 开始。只数有几对，这个区别就消失了。现在把返回的尺子再交给 `Overlap 1` 一次。两个起点也彼此相邻，就意味着原来有三道连续刻度。
+
+```text
+Count 12 RulerA ↝ 6
+Count 12 (Overlap 1 RulerA) ↝ 2
+Count 12 (Overlap 1 RulerB) ↝ 2
+Count 12 (Overlap 1 (Overlap 1 RulerA)) ↝ 1
+Count 12 (Overlap 1 (Overlap 1 RulerB)) ↝ 0
+```
+
+两把尺子的十五个距离从小到大都是 `1、1、2、2、3、4、5、5、6、6、7、8、9、10、11`。再做一次对齐，甲有一组三道连续刻度，乙一组也没有。整把尺子翻过来仍然会保留三道连续刻度，所以这两把尺子确实不同。
+
+还有一种读法，配合距离清单，对**任意有限整数尺**都够用。从两端向内走同样的格数，合起来数这两个位置有几道刻度。宽 11 时，从两端各走 3 格，就看位置 3 和 8。`Bit` 把有无刻度读成数字一或零；`Ends` 定义里的 `A` 是普通加法。
+
+```text
+Bit := [nr] At n r I 0
+Ends := [ijr] A (Bit i r) (Bit j r)
+Ends 3 8 RulerA ↝ 1
+Ends 3 8 RulerB ↝ 0
+```
+
+只有甲在这两个位置中留有刻度。宽度为偶数时，正中间同一个位置算两次。逐一取得这些两端读数，配合原来的距离表，就能恢复整把尺子，只差一次翻转。对于指定的两把候选尺，有时只需其中一个读数。
+
+[比较刻度、距离和两端读数](https://tertiozhang.github.io/algebra-in-sk/#numbers/rulers) · [一般证明与还原方法](../../research/ruler_distances.md) · [重放 SK 算子](../../research/ruler_distances.py)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。

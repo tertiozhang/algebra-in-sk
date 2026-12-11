@@ -5735,4 +5735,64 @@ Hit Odd (Join (Heap 1) (Heap 2)) 1 0 ↝ 1
 
 [Choose a game and its opening offers](https://tertiozhang.github.io/algebra-in-sk/#numbers/heap-probes) · [General proof and query bounds](../../research/heap_probes.md) · [Replay the reductions](../../research/heap_probes.py)
 
+## Can the distances identify the ruler?
+
+Draw six marks on a strip of paper. Write down the distance between each pair, including repeated values. Then erase the marks. You can slide the strip or turn it around without changing your list. Could two genuinely different strips also have the same list?
+
+Here are two sets of mark positions. Both start at 0 and end at 11.
+
+| Ruler A | Ruler B |
+| --- | --- |
+| 0, 1, 2, 6, 8, 11 | 0, 1, 6, 7, 9, 11 |
+
+To give a ruler to an SK operation, let it answer two requests. `K` selects whether the current position is marked. `Right` selects the rest of the ruler. Each cell holds its current answer and its tail in a `Pair`. The blank end keeps returning false however far you look. Here `0 = K I` doubles as false, `I = S K K`, and `[x]` binds an input using the bracket rules from earlier. A number iterates a function, so `3 Gap` adds three empty positions.
+
+```text
+Pair := [abh] h a b
+Right := S K
+Tail := [t] t Right
+At := [nt] n Tail t K
+BlankStep := [gh] h 0 (g g)
+Blank := BlankStep BlankStep
+Ink := Pair K
+Gap := Pair 0
+RulerA := Ink (Ink (Ink (3 Gap (Ink (Gap (Ink (2 Gap (Ink Blank))))))))
+RulerB := Ink (Ink (4 Gap (Ink (Ink (Gap (Ink (Gap (Ink Blank))))))))
+```
+
+To measure a distance d, line up the ruler with a copy shifted by d. Keep each position marked on both. `Overlap` returns those starts as a new ruler. `Count n` scans the first n positions, using the successor `N` once for each mark.
+
+```text
+Zip := [gruh] h (r K (u K) 0) (g g (Tail r) (Tail u))
+Meet := Zip Zip
+Overlap := [dr] Meet r (d Tail r)
+Step := [fr] r K N I (f (Tail r))
+Count := [n] n Step (K 0)
+```
+
+On A the pairs one unit apart start at 0 and 1. On B they start at 0 and 6. Counting hides that difference. Apply `Overlap 1` a second time before counting. Two adjacent starts mean that three consecutive positions were marked on the original ruler.
+
+```text
+Count 12 RulerA ↝ 6
+Count 12 (Overlap 1 RulerA) ↝ 2
+Count 12 (Overlap 1 RulerB) ↝ 2
+Count 12 (Overlap 1 (Overlap 1 RulerA)) ↝ 1
+Count 12 (Overlap 1 (Overlap 1 RulerB)) ↝ 0
+```
+
+All fifteen distances, sorted, read `1, 1, 2, 2, 3, 4, 5, 5, 6, 6, 7, 8, 9, 10, 11` on either ruler. The extra observation finds three consecutive marks on A and none on B. Turning a ruler around preserves the existence of three consecutive marks, so the two shapes genuinely differ.
+
+There is another observation that works with the distance list for **every finite integer ruler**. At each offset from one end, inspect the two mirror positions together. At offset 3 on a ruler of width 11 these are positions 3 and 8. `Bit` reads a mark as the number zero or one. `A` in the definition of `Ends` is ordinary addition.
+
+```text
+Bit := [nr] At n r I 0
+Ends := [ijr] A (Bit i r) (Bit j r)
+Ends 3 8 RulerA ↝ 1
+Ends 3 8 RulerB ↝ 0
+```
+
+Only ruler A has a mark at one of these two positions. For an even width, the middle position is read twice. The complete collection of such sums, together with the distance list, determines every mark up to reversal. The proof shows how to reconstruct them. A particular pair may need only one of the extra observations.
+
+[Compare the marks, pairs and end readings](https://tertiozhang.github.io/algebra-in-sk/#numbers/rulers) · [Proof and reconstruction](../../research/ruler_distances.md) · [Replay the SK operators](../../research/ruler_distances.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

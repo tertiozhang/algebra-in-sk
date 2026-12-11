@@ -1550,6 +1550,44 @@
     rdObserver.observe(el("repetends"));
   } else rdShow();
 
+  const rulerReader = Symbolic.rulerTools(SK_NUMBERS);
+  const rulerSet = el("rulerSet"), rulerMode = el("rulerMode"), rulerD = el("rulerD");
+  function drawRulers() {
+    const mode = rulerMode.value, d = Number(rulerD.value);
+    const rows = rulerReader.measure(Number(rulerSet.value),mode,d);
+    el("rulerTracks").replaceChildren(...rows.map(({marks,hits,count},side) => {
+      const row = document.createElement("div"), title = document.createElement("p");
+      title.textContent = "Ruler " + (side ? "B" : "A") + " · " + marks.join(", ") +
+        " · count " + count;
+      const track = document.createElement("div");
+      track.className="rulerTrack";
+      track.setAttribute("aria-hidden","true");
+      track.style.gridTemplateColumns="repeat("+(marks.at(-1)+1)+", minmax(0, 1fr))";
+      for (let i=0; i<=marks.at(-1); i++) {
+        const tick=document.createElement("span");
+        tick.textContent=String(i);
+        if (marks.includes(i)) tick.className=hits.includes(i) ? "hit" : "marked";
+        track.append(tick);
+      }
+      row.append(title,track);
+      return row;
+    }));
+    const what = mode==="ends" ? "occupied end positions" : mode==="pair" ? "pair starts" : "triple starts";
+    el("rulerResult").textContent="Highlighted "+what+" at d = "+d+". The counts "+
+      (rows[0].count === rows[1].count ? "agree." : "distinguish these rulers.");
+  }
+  function rulerChoices() {
+    const width = rulerReader.examples[Number(rulerSet.value)][0].at(-1);
+    const limit = rulerMode.value==="pair" ? width : Math.floor(width/2);
+    const d = Math.min(Number(rulerD.value)||3,limit);
+    rulerD.replaceChildren(...Array.from({length:limit},(_,i)=>new Option(i+1,i+1)));
+    rulerD.value=String(d);
+    drawRulers();
+  }
+  rulerSet.onchange = rulerMode.onchange = rulerChoices;
+  rulerD.onchange = drawRulers;
+  rulerChoices();
+
   const gameReader = Symbolic.heapProbeTools(SK_NUMBERS), gameInput = el("heapGame");
   const heapChoices = Array.from(el("heapMenu").querySelectorAll("input"));
   function showHeapMenu() {

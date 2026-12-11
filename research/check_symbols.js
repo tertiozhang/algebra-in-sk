@@ -981,6 +981,22 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
   console.log("4 contextual game values and 64 opening menus");
 }
 
+{
+  const rulers=Symbolic.rulerTools(SK_NUMBERS);
+  for (let i=0; i<rulers.examples.length; i++) {
+    const width=rulers.examples[i][0].at(-1);
+    for (let d=1; d<=width; d++) {
+      const [a,b]=rulers.measure(i,"pair",d);
+      assert.equal(a.count,b.count);
+      if (d<=width/2) for (const mode of ["ends","triple"]) rulers.measure(i,mode,d);
+    }
+  }
+  assert.equal(rulers.measure(0,"ends",3).map(row=>row.count).join(),"1,0");
+  assert.equal(rulers.measure(0,"triple",1).map(row=>row.count).join(),"1,0");
+  assert.equal(rulers.measure(1,"ends",5).map(row=>row.count).join(),"1,0");
+  console.log("every pair, triple and end reading on four rulers");
+}
+
 const meetClocks = Symbolic.clockTools(SK_NUMBERS);
 const smallClocks = [null];
 for (let m = 1; m <= 4; m++) for (let a = 0; a < m; a++) smallClocks.push([a, m]);
