@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=ruler1">
-  <script defer src="actions.js?v=ruler1"></script>
-  <script defer src="symbols.js?v=ruler1"></script>
-  <script defer src="numbers.js?v=ruler1"></script>
-  <script defer src="atlas.js?v=ruler1"></script>
+  <link rel="stylesheet" href="lesson.css?v=carry1">
+  <script defer src="actions.js?v=carry1"></script>
+  <script defer src="symbols.js?v=carry1"></script>
+  <script defer src="numbers.js?v=carry1"></script>
+  <script defer src="atlas.js?v=carry1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1267,6 +1267,26 @@ Triples at d = Count (L+1) (Overlap d (Overlap d R))
 End reading = Ends d (L−d) R</div>
             <p>L is the width. Overlap keeps each start with a mark d places ahead. Counting twice-aligned starts detects three equally spaced marks. The end reading counts marks at two mirror positions. Together with the distance table, all end readings recover any finite integer ruler up to reversal.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/ruler_distances.md">How to reconstruct a ruler and why six marks can be ambiguous ↗</a>
+          </details>
+        </section>
+        <section class="logicLab" id="semigroup-carries" aria-label="Addition from a row of carries">
+          <h2>Which totals can these steps reach?</h2>
+          <p>Use any step as many times as you like. Zero takes no steps. Within each remainder class, all totals from its first reachable value onward are reachable in steps of m.</p>
+          <div class="logicInputs">
+            <label>Allowed steps <select id="carrySteps"><option value="0">4, 9, 10, 15</option><option value="1">4, 6, 9</option><option value="2">3, 4, 5</option></select></label>
+            <label>Total <select id="carryTarget"></select></label>
+          </div>
+          <p id="carryThresholds"></p>
+          <div id="carryStrip" aria-label="Totals up to the last gap"></div>
+          <p id="carryDecision" aria-live="polite"></p>
+          <p id="carryReflection"></p>
+          <h3>Add the first reachable values of two rows</h3>
+          <div class="logicInputs"><label>First remainder <select id="carryFirst"></select></label>
+            <label>Second remainder <select id="carrySecond"></select></label></div>
+          <p id="carryWord"></p><p id="carrySum" aria-live="polite"></p>
+          <details><summary>Why one row of carries suffices</summary>
+            <p>Record the carries when adding the first value in remainder class 1 to each row in order. For a sum starting in rows i and j, take i entries from position j around this circular word. Subtract the sum of its first i entries. Associativity forces that difference to be the carry.</p>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/semigroup_carries.md">Derivation, mirror gaps and the search for addition laws ↗</a>
           </details>
         </section>
         <section class="logicLab" id="clocks" aria-label="Intersecting clocks">

@@ -5795,4 +5795,86 @@ Ends 3 8 RulerB ↝ 0
 
 [比较刻度、距离和两端读数](https://tertiozhang.github.io/algebra-in-sk/#numbers/rulers) · [一般证明与还原方法](../../research/ruler_distances.md) · [重放 SK 算子](../../research/ruler_distances.py)
 
+## 一行进位能写出哪些加法
+
+给你 4、9、10、15 四种步长。从零开始，每一步任选一种，可以重复使用。想知道 6 能不能走到，可以逐个试。要回答任意大的数，只需记住四个数。
+
+| 除以 4 的余数 | 第一个能走到的数 | 同一行的后续数 |
+| --- | ---: | --- |
+| 0 | 0 | 4、8、12…… |
+| 1 | 9 | 13、17、21…… |
+| 2 | 10 | 14、18、22…… |
+| 3 | 15 | 19、23、27…… |
+
+比如 6 除以 4 余 2，却在这一行的起点 10 之前，所以走不到。19 落在余 3 的一行，比起点 15 多一个 4。把它写成一对数 `(3,1)`：前者选行，后者数从起点向前走了几个 4。
+
+现在暂且遮住四个起点，只看**相加的规则**。每次把余 1 行的起点 9 加到一行的起点上。结果落到下一行，超过新起点几个 4，就记作进位几。从第 0 行开始，进位依次是 `0、2、1、6`。例如 `9+9=10+2×4`，最后一次 `9+15=0+6×4`。
+
+把这行进位写成可以循环读取的 SK 项。`I=S K K`，`B=S (K S) K`，`0=K I`。沿用前面的加法 `A`、前驱 `P` 和余数 `Rem`。`Pair` 把一个值和后续部分交给读取者。`[x]` 表示按前面的括号规则消去变量。
+
+```text
+Pair := [abh] h a b
+Tail := [t] t (S K)
+Loop := [xg] g (x x g)
+Cycle := Loop Loop
+Ring := Cycle ([t] Pair 0 (Pair 2 (Pair 1 (Pair 6 t))))
+Step := [gr] A (r K) (g (Tail r))
+Prefix := [nr] n Step (K 0) r
+Window := [ijr] Prefix i (j Tail r)
+Sub := [ab] b P a
+Carry := [ijr] Sub (Window i j r) (Prefix i r)
+```
+
+`Prefix` 从当前位置开始求和，`Window i j` 先走过 j 项，再求 i 项的和。环上的读数可以一直继续，每次提问只需要有限项。
+
+```text
+Prefix 4 Ring ↝ 9
+Window 2 2 Ring ↝ 7
+Carry 2 2 Ring ↝ 5
+Carry 1 2 Ring ↝ 1
+```
+
+为什么两段和的差就是进位？连续加两次 9，从余 0 开始，两次进位合计 `0+2`；从余 2 开始，则是 `1+6`。两条路线都加了同样的 18，后者多出的五个整轮正是两个余 2 起点相加的进位。确实有 `10+10=0+5×4`。对任意两行都可以这样比较。
+
+走完整个环，出现了九个整轮，余 1 行的起点就是 9。走前 i 步，一共加了 i 个 9；从中减去已经进位的整轮，留下第 i 行的起点。`Base` 做这件事。`Join` 相加两个位置，返回一个还能继续参与相加的位置。`Value` 最后才把位置读成普通自然数。
+
+```text
+Base := [mir] Sub (B i (Prefix m r)) (B m (Prefix i r))
+Join := [mrxyh] x ([iq] y ([jt] h (Rem (A i j) m) (A q (A t (Carry i j r)))))
+Value := [mrx] x ([iq] A (Base m i r) (B m q))
+Base 4 2 Ring ↝ 10
+Join 4 Ring (Pair 1 0) (Pair 2 0) K ↝ 3
+Join 4 Ring (Pair 1 0) (Pair 2 0) 0 ↝ 1
+Value 4 Ring (Join 4 Ring (Pair 1 0) (Pair 2 0)) ↝ 19
+```
+
+这里 `Join` 交出的两个数是 3 和 1，表示 `15+1×4=19`。另一组步长 4、6、9 仍然有四行，但进位变为 `0、3、0、6`。把新环交给同一套算子。
+
+```text
+Other := Cycle ([t] Pair 0 (Pair 3 (Pair 0 (Pair 6 t))))
+Base 4 2 Other ↝ 6
+Carry 1 2 Other ↝ 0
+Value 4 Other (Join 4 Other (Pair 1 0) (Pair 2 0)) ↝ 15
+```
+
+两组步长的最大缺口都是 11。把 0 到 11 首尾配对，得到 (0,11)、(1,10)、(2,9)、(3,8)、(4,7)、(5,6)。每一对至多有一个数能走到，否则相加就会走到 11。在第一组里，5 和 6 都走不到，所以十二个数里只有五个可达。换成第二组，6 可达，每一对都恰好有一个可达，总共六个。
+
+**要判断是否恰有一半可达，还可以倒着读进位环。** 第二组的 [0,3,0,6] 倒过来是 [6,0,3,0]，换到下一格开始读，又得到 [0,3,0,6]。第一组的 [0,2,1,6] 倒过来，无论从哪里开始，都和原来不同。这个判据适用于所有缺口有限且至少有一个缺口的步长集合。`Eq` 是前面比较两个数是否相等的算子。`Back` 倒读一圈，`Match` 比较 m 项，`Scan` 轮流试每个起点。
+
+```text
+BackStep := [gua] g (Tail u) (Pair (u K) a)
+Back := [mu] m BackStep 0 u I
+SameStep := [gxy] Eq (x K) (y K) (g (Tail x) (Tail y)) 0
+Match := [m] m SameStep (K (K K))
+ScanStep := [fgu] f u K (g (Tail u))
+Scan := [mfu] m (ScanStep f) (K 0) u
+Sym := [mr] Scan m (Match m (Back m r)) r
+Sym 4 Ring 1 0 ↝ 0
+Sym 4 Other 1 0 ↝ 1
+```
+
+[为什么倒读进位环能检出所有未配对的缺口](../../research/semigroup_carries.md)
+
+[换步长，试算可达性与进位](https://tertiozhang.github.io/algebra-in-sk/#numbers/semigroup-carries) · [重放 SK 演算](../../research/semigroup_carries.py)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。

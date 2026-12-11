@@ -36,6 +36,11 @@
 .rulerTrack span::before{content:"";display:block;height:5px;border-left:1px solid #c8cdd7;margin-left:50%}
 .rulerTrack .marked,.rulerTrack .hit{font-weight:bold;color:#222e46}
 .rulerTrack .marked::before,.rulerTrack .hit::before{height:17px;border-width:3px;border-color:#334365}
+#carryStrip{display:flex;flex-wrap:wrap;gap:4px}
+#carryStrip span{padding:4px 7px;border:2px solid transparent;border-radius:5px;font:0.85rem var(--mono)}
+#carryStrip .reachable{background:#ddf1e9;color:#174e40}
+#carryStrip .gap{background:#f3eae2;color:#6c3a12;text-decoration:line-through}
+#carryStrip .selected{border-color:#463a80}
 .rulerTrack .hit{color:#6b3100;background:#ffead6}
 .rulerTrack .hit::before{border-color:#a24c00}
 .rule{color:#4430ad;margin:-4px 0 10px 14px}

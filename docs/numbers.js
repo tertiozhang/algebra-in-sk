@@ -1550,6 +1550,60 @@
     rdObserver.observe(el("repetends"));
   } else rdShow();
 
+  const carryModel = Symbolic.semigroupTools(SK_NUMBERS), carrySteps=el("carrySteps");
+  const carryTarget=el("carryTarget"), carryFirst=el("carryFirst"), carrySecond=el("carrySecond");
+  function carryOptions(select,last,fallback) {
+    const preferred=select.value==="" ? fallback : Number(select.value);
+    select.replaceChildren(...Array.from({length:last+1},(_,i)=>new Option(i,i)));
+    select.value=String(Math.min(preferred,last));
+  }
+  function drawCarrySum() {
+    const {word,starts,add,m}=carryModel(Number(carrySteps.value));
+    const i=Number(carryFirst.value), j=Number(carrySecond.value), {r,carry,total}=add(i,j);
+    const window=Array.from({length:i},(_,k)=>word[(j+k)%m]);
+    const sumText=a=>a.length?a.join(" + "):"0";
+    el("carryWord").textContent="Carry row: ["+word.join(", ")+"]. Window ("+sumText(window)+
+      ") minus prefix ("+sumText(word.slice(0,i))+") gives "+carry+".";
+    el("carrySum").textContent=starts[i]+" + "+starts[j]+" = "+total+" = "+starts[r]+
+      " + "+carry+" × "+m+". The result is in row "+r+".";
+  }
+  function drawCarryTarget() {
+    const {m,starts,last,member}=carryModel(Number(carrySteps.value)), n=Number(carryTarget.value);
+    const mirror=last-n, ok=member(n);
+    const strip=Array.from({length:last+1},(_,i)=>{
+      const cell=document.createElement("span"), hit=member(i);
+      cell.textContent=String(i);
+      cell.className=hit?"reachable":"gap";
+      cell.title=i+(hit?" is reachable":" is a gap");
+      if (i===n || i===mirror) cell.classList.add("selected");
+      return cell;
+    });
+    el("carryStrip").replaceChildren(...strip);
+    let text=n+(ok?" is reachable":" is a gap")+". Row "+(n%m)+" starts at "+starts[n%m]+".";
+    if (mirror>=0) text+=" Its mirror partner, "+last+" − "+n+", is "+mirror+
+      (member(mirror)?", which is reachable.":", which is a gap.");
+    el("carryDecision").textContent=text;
+  }
+  function drawCarrySet() {
+    const {starts,m,last,limit,member,word,symmetric,rotation}=carryModel(Number(carrySteps.value));
+    carryOptions(carryTarget,limit,6);
+    carryOptions(carryFirst,m-1,1);
+    carryOptions(carrySecond,m-1,2);
+    const gaps=Array.from({length:last+1},(_,i)=>i).filter(i=>!member(i));
+    el("carryThresholds").textContent="m = "+m+". Row starts in remainder order: "+starts.join(", ")+
+      ". Last gap: "+last+". Reachable totals from 0 through "+last+": "+(last+1-gaps.length)+" of "+(last+1)+".";
+    const reversed=word.slice().reverse().join(", ");
+    el("carryReflection").textContent="Read the carry row backwards: ["+reversed+"]. "+
+      (symmetric ? "Rotate it left by "+rotation+" to match the original. Exactly half of the totals are reachable." :
+        "No rotation matches the original. Fewer than half of the totals through the last gap are reachable.");
+    drawCarryTarget();
+    drawCarrySum();
+  }
+  carrySteps.onchange=drawCarrySet;
+  carryTarget.onchange=drawCarryTarget;
+  carryFirst.onchange=carrySecond.onchange=drawCarrySum;
+  drawCarrySet();
+
   const rulerReader = Symbolic.rulerTools(SK_NUMBERS);
   const rulerSet = el("rulerSet"), rulerMode = el("rulerMode"), rulerD = el("rulerD");
   function drawRulers() {

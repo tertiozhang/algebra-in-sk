@@ -879,6 +879,54 @@ const Symbolic = (() => {
     return {trees,name,inspect,diagonals,flip};
   }
 
+  function semigroupTools(data) {
+    const {numeral,I,B} = numbers(data), {value} = partitionTools(data);
+    const {terms,cases} = data.semigroupCarries;
+    const t=Object.fromEntries(Object.entries(terms).map(([k,s])=>[k,parse(s)]));
+    const zero=numeral(0), models=new Map();
+    function model(index) {
+      if (models.has(index)) return models.get(index);
+      const {coins,word}=cases[index], m=word.length;
+      const wrap=word.reduceRight((tail,d)=>apply(B,[t.pair,numeral(d)],tail),I);
+      const ring=[t.cycle,wrap];
+      const starts=word.map((_,i)=>value(apply(t.base,numeral(m),numeral(i),ring)));
+      const last=Math.max(...starts)-m, limit=last+2*m;
+      const direct=[true];
+      for (let n=1;n<=limit;n++) direct.push(coins.some(a=>a<=n && direct[n-a]));
+      if (starts.some((w,i)=>w!==direct.findIndex((ok,n)=>ok && n%m===i)))
+        throw Error("Carry word disagrees with coin addition");
+      const status=new Map(), sums=new Map();
+      function member(n) {
+        if (!status.has(n)) {
+          const result=value(apply(t.member,numeral(m),numeral(n),ring,I,zero));
+          if (result!==Number(direct[n])) throw Error("Membership disagrees with coin addition");
+          status.set(n,Boolean(result));
+        }
+        return status.get(n);
+      }
+      function add(i,j) {
+        const key=i*m+j;
+        if (!sums.has(key)) {
+          const x=apply(t.pair,numeral(i),zero), y=apply(t.pair,numeral(j),zero);
+          const joined=apply(t.join,numeral(m),ring,x,y);
+          const r=value([joined,"K"]), carry=value([joined,zero]);
+          const total=starts[i]+starts[j];
+          if (r!==(i+j)%m || starts[r]+m*carry!==total) throw Error("Invalid coordinate sum");
+          sums.set(key,{r,carry,total});
+        }
+        return sums.get(key);
+      }
+      const symmetric=value(apply(t.symmetric,numeral(m),ring,I,zero))===1;
+      const reverse=word.slice().reverse();
+      const rotation=word.findIndex((_,k)=>word.every((digit,i)=>digit===reverse[(k+i)%m]));
+      if ((rotation>=0)!==symmetric) throw Error("The SK reflection test disagrees with the word");
+      const result={coins,word,m,starts,last,limit,member,add,symmetric,rotation};
+      models.set(index,result);
+      return result;
+    }
+    return model;
+  }
+
   function rulerTools(data) {
     const {numeral} = numbers(data), {value} = partitionTools(data);
     const {terms,examples} = data.rulers;
@@ -2444,5 +2492,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, harmonicTools, integerMeanTools, primitiveRootTools, rootLiftTools, heapProbeTools, rulerTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, harmonicTools, integerMeanTools, primitiveRootTools, rootLiftTools, heapProbeTools, rulerTools, semigroupTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

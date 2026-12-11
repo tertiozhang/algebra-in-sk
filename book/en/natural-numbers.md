@@ -5795,4 +5795,86 @@ Only ruler A has a mark at one of these two positions. For an even width, the mi
 
 [Compare the marks, pairs and end readings](https://tertiozhang.github.io/algebra-in-sk/#numbers/rulers) · [Proof and reconstruction](../../research/ruler_distances.md) · [Replay the SK operators](../../research/ruler_distances.py)
 
+## Which additions fit in one row of carries?
+
+You may take steps of 4, 9, 10 or 15, as often as you like, starting at zero. To decide whether you can reach 6, you could try smaller sums. To answer the question for arbitrarily large numbers, four starting values suffice.
+
+| Remainder after division by 4 | First reachable number | Later numbers in the row |
+| --- | ---: | --- |
+| 0 | 0 | 4, 8, 12, … |
+| 1 | 9 | 13, 17, 21, … |
+| 2 | 10 | 14, 18, 22, … |
+| 3 | 15 | 19, 23, 27, … |
+
+For example, 6 has remainder 2 and falls below that row’s start, 10. It is a gap. The number 19 belongs to row 3, one step of 4 beyond its start, 15. Write it as the pair `(3,1)`. The first number chooses a row and the second counts steps of 4 beyond its start.
+
+Cover up the four starts and look at **the rule for adding**. Add the start of row 1, namely 9, to each row’s start. The result lands in the next row. Record how many whole steps of 4 it goes beyond the new start. These carries, starting at row 0, are `0, 2, 1, 6`. For example, `9+9=10+2×4`, and the last addition is `9+15=0+6×4`.
+
+Turn the carry row into an SK term that you can read cyclically. We use `I=S K K`, `B=S (K S) K`, `0=K I`, and the earlier addition `A`, predecessor `P` and remainder `Rem`. `Pair` passes one value and its tail to a reader. Brackets bind inputs using the earlier SK abstraction rules.
+
+```text
+Pair := [abh] h a b
+Tail := [t] t (S K)
+Loop := [xg] g (x x g)
+Cycle := Loop Loop
+Ring := Cycle ([t] Pair 0 (Pair 2 (Pair 1 (Pair 6 t))))
+Step := [gr] A (r K) (g (Tail r))
+Prefix := [nr] n Step (K 0) r
+Window := [ijr] Prefix i (j Tail r)
+Sub := [ab] b P a
+Carry := [ijr] Sub (Window i j r) (Prefix i r)
+```
+
+`Prefix` sums entries from the current position. `Window i j` walks past j entries and sums the next i. The ring can supply entries indefinitely. Each question here reads only finitely many.
+
+```text
+Prefix 4 Ring ↝ 9
+Window 2 2 Ring ↝ 7
+Carry 2 2 Ring ↝ 5
+Carry 1 2 Ring ↝ 1
+```
+
+Why does the difference between two sums give a carry? Add 9 twice. From row 0 the two carries total `0+2`. From row 2 they total `1+6`. Both journeys add the same 18. The five extra whole turns on the second journey give the carry when adding the two row-2 starts. Indeed `10+10=0+5×4`. The same comparison works for any two rows.
+
+One trip around the ring produces nine whole turns, so the row-1 start is 9. During the first i steps you add i copies of 9. Subtract the whole turns already counted to recover the start of row i. `Base` does this calculation. `Join` adds two positions and returns another position that can itself be added. `Value` reads the final position as an ordinary number.
+
+```text
+Base := [mir] Sub (B i (Prefix m r)) (B m (Prefix i r))
+Join := [mrxyh] x ([iq] y ([jt] h (Rem (A i j) m) (A q (A t (Carry i j r)))))
+Value := [mrx] x ([iq] A (Base m i r) (B m q))
+Base 4 2 Ring ↝ 10
+Join 4 Ring (Pair 1 0) (Pair 2 0) K ↝ 3
+Join 4 Ring (Pair 1 0) (Pair 2 0) 0 ↝ 1
+Value 4 Ring (Join 4 Ring (Pair 1 0) (Pair 2 0)) ↝ 19
+```
+
+Here `Join` returns 3 and 1, meaning `15+1×4=19`. The step sizes 4, 6 and 9 also give four rows, with carries `0, 3, 0, 6`. Give this new ring to the same operators.
+
+```text
+Other := Cycle ([t] Pair 0 (Pair 3 (Pair 0 (Pair 6 t))))
+Base 4 2 Other ↝ 6
+Carry 1 2 Other ↝ 0
+Value 4 Other (Join 4 Other (Pair 1 0) (Pair 2 0)) ↝ 15
+```
+
+Both step sets have last gap 11. Pair the numbers from 0 through 11 from the ends inward: (0,11), (1,10), (2,9), (3,8), (4,7), (5,6). At most one number in each pair is reachable, since their sum would otherwise reach 11. For the first step set, both 5 and 6 are gaps, so five of the twelve numbers are reachable. For the second, 6 is reachable, giving one reachable number per pair and six overall.
+
+**You can test the half-count by reading the carry ring backwards.** For the second set, reversing [0,3,0,6] gives [6,0,3,0]. Starting one place later gives back [0,3,0,6]. No starting place brings the reversed [0,2,1,6] back to its original order. This works for every step set with finitely many gaps and at least one gap. `Eq` is the earlier equality test on two numbers. `Back` reverses one period, `Match` compares m entries, and `Scan` tries each starting place.
+
+```text
+BackStep := [gua] g (Tail u) (Pair (u K) a)
+Back := [mu] m BackStep 0 u I
+SameStep := [gxy] Eq (x K) (y K) (g (Tail x) (Tail y)) 0
+Match := [m] m SameStep (K (K K))
+ScanStep := [fgu] f u K (g (Tail u))
+Scan := [mfu] m (ScanStep f) (K 0) u
+Sym := [mr] Scan m (Match m (Back m r)) r
+Sym 4 Ring 1 0 ↝ 0
+Sym 4 Other 1 0 ↝ 1
+```
+
+[Why reflection of the carry ring detects every missing mirror partner](../../research/semigroup_carries.md)
+
+[Change the steps and try the carry rule](https://tertiozhang.github.io/algebra-in-sk/#numbers/semigroup-carries) · [Replay the SK operators](../../research/semigroup_carries.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

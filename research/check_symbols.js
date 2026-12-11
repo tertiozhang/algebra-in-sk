@@ -997,6 +997,23 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
   console.log("every pair, triple and end reading on four rulers");
 }
 
+{
+  const model=Symbolic.semigroupTools(SK_NUMBERS);
+  for (let i=0;i<3;i++) {
+    const {m,add,starts,member,limit}=model(i);
+    for (let n=0;n<=limit;n++) assert.equal(member(n),n>=starts[n%m]);
+    for (let a=0;a<m;a++) for (let b=0;b<m;b++) {
+      const {r,carry}=add(a,b);
+      assert.equal(starts[a]+starts[b],starts[r]+m*carry);
+    }
+  }
+  assert.equal(model(0).member(6),false);
+  assert.equal(model(1).member(6),true);
+  assert.equal(model(0).last,model(1).last);
+  assert.deepEqual([0,1,2].map(i=>model(i).symmetric),[false,true,false]);
+  console.log("three semigroups, every carry and every displayed membership query");
+}
+
 const meetClocks = Symbolic.clockTools(SK_NUMBERS);
 const smallClocks = [null];
 for (let m = 1; m <= 4; m++) for (let a = 0; a < m; a++) smallClocks.push([a, m]);

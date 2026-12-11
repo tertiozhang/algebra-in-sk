@@ -168,6 +168,8 @@
 
 [整数刻度的距离与还原](research/ruler_distances.py) 对 3999 张距离表比对全部反向解，找出宽度 11 的六点歧义和宽度 17 的无重距反例。两套 SK 规约器复算 94 次观察。[中文证明](研究日志.md#L8535) · [英文证明](research/ruler_distances.md)
 
+[数值半群的一行进位](research/semigroup_carries.py) 用结合律把四行进位表的 19683 个候选缩为 27 行，核对两种搜索的全部解。1968 组步长检验倒读进位与缺口对称性的等价，两个 SK 规约器复算 116 项。[中文推导](研究日志.md#L8575) · [英文证明](research/semigroup_carries.md)
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。
