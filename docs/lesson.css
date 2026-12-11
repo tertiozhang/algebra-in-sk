@@ -358,6 +358,12 @@
 #wiToggle:hover{background:#3d319d}
 #fsOrder{padding:9px 14px;border-radius:8px;background:#5045cb;color:white;font-weight:600;cursor:pointer}
 #fsOrder:hover{background:#3e34a5}
+#harmSumSum{font:1.22rem/1.6 Georgia,serif;overflow-wrap:anywhere}
+#harmSumStrip{display:flex;gap:5px;margin:14px 0 10px;flex-wrap:wrap}
+#harmSumStrip span{font-weight:600;padding:6px 13px;border-radius:6px;background:#e0e6ff;color:#363b92}
+#harmSumStrip span.mid{background:#d8f5ed;color:#116054}
+#harmSumStrip span.den{background:#ffeadc;color:#8b390d}
+#harmonic #harmSumResult{font-weight:600;color:var(--ink);margin:0;overflow-wrap:anywhere}
 #fsAreas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#f6f7fb;border-radius:12px;padding:16px 6px}
 #fsAreas>div{display:grid;justify-items:center;align-items:end;gap:8px;grid-template-rows:84px auto;font-variant-numeric:tabular-nums}
 #fsAreas span{display:block;background:#6658d6;border-radius:3px;aspect-ratio:1;max-width:100%}

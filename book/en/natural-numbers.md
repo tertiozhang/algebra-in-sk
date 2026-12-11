@@ -5363,4 +5363,84 @@ For each prime we can descend from a multiple to the prime itself. Then `Mul` co
 
 [Swap the rows or try a descent](https://tertiozhang.github.io/algebra-in-sk/#numbers/four-squares) · [Replay the reductions](../../research/four_squares.py)
 
+## Can we count twos before adding fractions?
+
+How many times can you halve a number without leaving a remainder? Starting at 12, you reach 6, then 3. Write this count as `V 12`. For a fraction, cancel common factors first. In 12/5 the two factors of 2 are on top. In 5/12 they are on the bottom.
+
+### An operator that counts twos
+
+Here `A` adds, `B` multiplies, `N` adds one and `P` steps back. [DivMod](#how-many-full-bags) passes the quotient `q` and remainder `r` to the next step. `0 = K I` picks the second input and `K` picks the first. Letters in brackets mark inputs. Each name expands into S, K and application by the earlier rules.
+
+```text
+Half  := [x] DivMod x 2 K
+Rem   := [x] DivMod x 2 0
+Count := [gqr] r (K 0) (N (g g q))
+Step  := [gx] DivMod x 2 (Count g)
+V     := Step Step
+```
+
+```text
+V 7  ↝ 0
+V 12 ↝ 2
+V 16 ↝ 4
+```
+
+`V 12` passes 6 and 0 to `Count Step`. Remainder 0 leaves `N (V 6)`. Repeat to get `N (N (V 3))`. Now the remainder is 1, so `1 (K 0) (...)` returns 0. The two outer steps give 2. Give `V` only positive integers. We could keep halving zero forever.
+
+### One denominator goes further
+
+Consider `1/1 + 1/2 + 1/3 + 1/4`. Only 4 can be halved twice. Multiply the sum by 4 to get `4 + 2 + 4/3 + 1`. Over a common odd denominator the first three numerators are even and the last is odd. Neither factor of 2 can cancel when we divide back by 4. Check the original sum. It is 25/12.
+
+`Peak a h n` takes `n` numbers starting at `a` with step `2h−1`. Keep the even ones, halve them and count one round. With one number left, `V` finishes the job.
+
+```text
+Keep := [ghnqr] N (g g (A q (B r h)) h (Half (r (K n) (N n))))
+Loop := [gahn] (P n) (K (DivMod a 2 (Keep g h n))) (V a)
+Peak := Loop Loop
+```
+
+```text
+Peak 1 1 4 ↝ 2
+Peak 3 2 4 ↝ 2
+Peak 5 1 4 ↝ 3
+```
+
+The second line starts with 3, 6, 9, 12. Keep 6 and 12, then halve them to get 3 and 6. Keep 6 and halve it to get 3. We used two rounds and `V 3` adds zero. An odd step makes the numbers alternate between odd and even. After halving the even entries the step is the same again. Each round drops at least one entry, leaving a unique winner. **The reciprocals of two or more consecutive positive integers never add up to an integer.** At least one denominator is even. The winner leaves a factor of 2 in the denominator.
+
+### When all the numbers are odd, look at the midpoint
+
+Take the reciprocals of 1, 3, 5 and 7. No denominator can be halved. Pair the ends and work inward.
+
+`(1/1 + 1/7) + (1/3 + 1/5) = 8/7 + 8/15 = 8 × 22/105`.
+
+Both eights are twice the midpoint, 4. Adding the fractions brings one more factor of 2, making four in all. Now `Row a h n e` uses `n` numbers starting at an odd `a` with step **2h**. Raise each to a positive integer power `e` and take its reciprocal.
+
+```text
+Center := [ahn] A a (B (P n) h)
+Row    := [ahne] A (V n) (B (Rem e) (V (Center a h n)))
+```
+
+```text
+Center 1 1 4 ↝ 4
+Row 1 1 4 1  ↝ 4
+Row 1 1 4 2  ↝ 2
+Row 1 1 4 3  ↝ 4
+Row 5 1 4 1  ↝ 5
+Row 13 1 4 1 ↝ 6
+```
+
+`Row 1 1 4 3` expands to `A (V 4) (B (Rem 3) (V 4))`, giving `2 + 1 × 2`. Switch to squares and `Rem 2` returns 0. The midpoint drops out.
+
+| Four numbers | Midpoint | Sum of reciprocals | Twos in the reduced numerator |
+| --- | --- | --- | --- |
+| 1, 3, 5, 7 | 4 | 176/105 | 4 |
+| 5, 7, 9, 11 | 8 | 1888/3465 | 5 |
+| 13, 15, 17, 19 | 16 | 16064/62985 | 6 |
+
+**For even powers, count the twos in the length. For odd powers, add the twos in the midpoint.** The same rule works for ordinary powers of these odd numbers. Try adding the first row directly. You get 16. Add the reciprocals and you get 176/105. The answers are far apart, yet both numerators have exactly four factors of 2.
+
+Why can't pairing introduce an unexpected extra factor? The [proof](../../research/harmonic.md) compares the two halves of a sum. SK predicts the count. The page checks it independently by reducing the fraction. Even when the numerator is even, other primes may remain in the denominator.
+
+[Try a different row](https://tertiozhang.github.io/algebra-in-sk/#numbers/harmonic) · [Replay the reductions](../../research/harmonic.py)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

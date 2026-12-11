@@ -879,6 +879,39 @@ const Symbolic = (() => {
     return {trees,name,inspect,diagonals,flip};
   }
 
+  function harmonicTools(data) {
+    const {numeral} = numbers(data), {observe,read} = partitionTools(data);
+    const terms = Object.fromEntries(Object.entries(data.harmonic).map(([k,s])=>[k,parse(s)]));
+    const run = (op,...args) => read(observe(apply(op,...args.map(numeral),"f","x")));
+    const rows = [[1,2],[5,2],[13,2],[1,4],[1,1],[3,3]];
+    function score(i,e) {
+      const [a,d] = rows[i], xs = [a,a+d,a+2*d,a+3*d];
+      const odd = d%2===0, c = a+3*d/2;
+      const h = Math.ceil(d/2);
+      const count = odd ? run(terms.row,a,h,4,e) : run(terms.peak,a,h,4);
+      const value = odd ? count : -e*count;
+      // The exact fraction is an independent check, never an input to SK.
+      let p = 0n, q = 1n;
+      for (const x of xs) {
+        const b = BigInt(x)**BigInt(e);
+        p = p*b+q;
+        q *= b;
+      }
+      let u=p, v=q;
+      while (v) [u,v] = [v,u%v];
+      p /= u;
+      q /= u;
+      let rest = value<0 ? q : p;
+      for (let j=0;j<Math.abs(value);j++) {
+        if (rest%2n) throw Error("Missing factor of two");
+        rest /= 2n;
+      }
+      if (rest%2n===0n || (value<0 ? p:q)%2n===0n) throw Error("Unexpected factor of two");
+      return {xs,e,odd,c,value,p,q,count,h,rest};
+    }
+    return {score,rows};
+  }
+
   function fourSquareTools(data) {
     const {numeral} = numbers(data), {observe,read} = partitionTools(data);
     const t = Object.fromEntries(Object.entries(data.fourSquares).map(([key,s])=>[key,parse(s)]));
@@ -2223,5 +2256,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, harmonicTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

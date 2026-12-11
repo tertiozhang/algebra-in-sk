@@ -156,6 +156,8 @@
 
 [四平方乘法与下降](research/four_squares.py) 从平方和恒等式求符号表，核对十六维的九条矛盾条件，构造 0 至 10000 的四平方表示。两个规约器默认核对 54 个乘积，加 `--large` 核对 60 个。[中文证明](研究日志.md#L8193) · [英文证明](research/four_squares.md) · [交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers/four-squares)
 
+[倒数和与因子 2](research/harmonic.py) 对照 18432 个最简分数，核对奇数列上普通幂与倒数幂的共同计数规则。两个规约器重放 328 次读数。[中文证明](研究日志.md#L8272) · [英文证明](research/harmonic.md)
+
 2018 年的 [monadic C++ 源码快照](code/project/monadic/) 取自原仓库提交 `63af2cf`。保留重放需要的轨迹和两份 Scheme 算术示例。新实验在 [research](research/) 中。
 
 [研究日志](研究日志.md) 按轮记录问题、尝试、反例、证明和下一步。首轮从 K 和 S K 共同满足的恒等式出发，找到了最小的四元素拼接模型，并给出了任意规模的分类和纯 SK 实现。

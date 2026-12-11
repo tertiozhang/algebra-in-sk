@@ -1550,6 +1550,31 @@
     rdObserver.observe(el("repetends"));
   } else rdShow();
 
+  const harmSum = Symbolic.harmonicTools(SK_NUMBERS), harmSumCase = el("harmSumCase"), harmSumPower = el("harmSumPower");
+  el("harmSumCode").textContent = Object.entries(SK_NUMBERS.harmonic).map(([k,s]) =>
+    k[0].toUpperCase()+k.slice(1)+" = "+s).join("\n\n");
+  function harmSumDraw() {
+    const {xs,e,odd,c,value,p,q,count,rest} = harmSum.score(+harmSumCase.value,+harmSumPower.value);
+    const exponent = ["","","²","³"][e], n = Math.abs(value);
+    el("harmSumSum").textContent = xs.map(x=>"1/"+x+exponent).join(" + ")+" = "+p+"/"+q;
+    el("harmSumStrip").replaceChildren(...Array.from({length:n},(_,j)=>{
+      const tile = document.createElement("span");
+      tile.textContent = "2";
+      tile.className = odd ? (j<2 ? "" : "mid") : "den";
+      return tile;
+    }));
+    el("harmSumResult").textContent = (odd ? "Numerator " : "Denominator ")+(odd ? p : q)+
+      " = "+Array(n).fill("2").join(" × ")+" × "+rest+".";
+    el("harmSumReason").textContent = odd
+      ? "The four terms contribute two factors of 2. "+(e%2
+          ? "The odd exponent adds the factors of 2 in the midpoint "+c+", giving "+n+" in all."
+          : "The exponent is even, so the midpoint "+c+" contributes nothing.")
+      : "Only "+xs.find(x=>x%2**count===0)+" contains "+count+" factors of 2. "+
+        "Raising it to power "+e+" leaves "+count+" × "+e+" = "+n+" factors of 2 below the fraction bar.";
+  }
+  harmSumCase.onchange = harmSumPower.onchange = harmSumDraw;
+  harmSumDraw();
+
   const fsRun = Symbolic.fourSquareTools(SK_NUMBERS), fsCase = el("fsCase"), fsOrder = el("fsOrder");
   const fsVec = x => "("+x.join(", ")+")";
   const fsTerm = a => (a<0 ? "("+a+")" : a)+"²";

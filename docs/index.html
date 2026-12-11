@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=four1">
-  <script defer src="actions.js?v=four1"></script>
-  <script defer src="symbols.js?v=four1"></script>
-  <script defer src="numbers.js?v=four1"></script>
-  <script defer src="atlas.js?v=four1"></script>
+  <link rel="stylesheet" href="lesson.css?v=harmonic1">
+  <script defer src="actions.js?v=harmonic1"></script>
+  <script defer src="symbols.js?v=harmonic1"></script>
+  <script defer src="numbers.js?v=harmonic1"></script>
+  <script defer src="atlas.js?v=harmonic1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1129,6 +1129,29 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <p>For a prime, the browser also finds a starting multiple, chooses the nearest residues, changes the last three signs and divides the SK product by the old multiplier. Every step checks that the new multiplier is a smaller positive integer.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/four_squares.md">Why four squares suffice and nine sign equations rule out sixteen ↗</a>
             <details><summary>Expanded SK terms</summary><div class="skline" id="fsCode"></div></details>
+          </details>
+        </section>
+        <section class="logicLab" id="harmonic" aria-label="Reciprocal power sums">
+          <h2>Where do the twos go when we add fractions?</h2>
+          <p class="guide">Pick four equally spaced numbers. Try moving the midpoint from 4 to 8 to 16, then switch from cubes to squares. Can you predict which factors of two will survive?</p>
+          <div class="logicInputs">
+            <label>Numbers <select id="harmSumCase">
+              <optgroup label="All odd"><option value="0">1, 3, 5, 7</option><option value="1">5, 7, 9, 11</option><option value="2">13, 15, 17, 19</option><option value="3">1, 5, 9, 13</option></optgroup>
+              <optgroup label="Odd step"><option value="4">1, 2, 3, 4</option><option value="5">3, 6, 9, 12</option></optgroup>
+            </select></label>
+            <label>Summand <select id="harmSumPower"><option value="1">1/x</option><option value="2">1/x²</option><option value="3">1/x³</option></select></label>
+          </div>
+          <div aria-live="polite">
+            <div id="harmSumSum"></div>
+            <div id="harmSumStrip" aria-hidden="true"></div>
+            <p id="harmSumResult"></p>
+            <p id="harmSumReason"></p>
+          </div>
+          <details><summary>What runs in SK?</summary>
+            <p>V counts how many times a positive integer can be halved exactly. For an odd row, Row uses the length, the midpoint and the parity of the exponent. For an odd step, Peak keeps the even entries and halves them until one entry remains, then counts its remaining twos.</p>
+            <p>The browser chooses the rule, scales the peak by the exponent and checks the prediction by adding exact fractions independently.</p>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/harmonic.md">Why the same count also works for ordinary powers on odd rows ↗</a>
+            <details><summary>Expanded SK terms</summary><div class="skline" id="harmSumCode"></div></details>
           </details>
         </section>
         <section class="logicLab" id="clocks" aria-label="Intersecting clocks">

@@ -31,6 +31,7 @@ EXPERIMENTS = (
     "carmichael",
     "wilson",
     "four_squares",
+    "harmonic",
     "count_separation", "parallel_counts", "carry_groups",
     "first_last", "square", "program_group", "cube_certificate", "partial_extensions",
     "observable_states", "row_factor", "hidden_groups", "color_capacity",

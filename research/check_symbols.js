@@ -906,6 +906,18 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
   assert.equal(String(run.descend(79,true).out),"1,7,2,5");
   console.log("Four squares: 38 SK products and 10 descent steps");
 }
+{
+  const run = Symbolic.harmonicTools(SK_NUMBERS);
+  const expected = [[4,2,4],[5,2,5],[6,2,6],[2,2,2],[-2,-4,-6],[-2,-4,-6]];
+  assert.equal(run.rows.length,expected.length);
+  expected.forEach((line,i)=>line.forEach((want,j)=>{
+    const {value,p,q} = run.score(i,j+1);
+    assert.equal(value,want);
+    if (!i && !j) assert.equal(p+"/"+q,"176/105");
+  }));
+  console.log("18 reciprocal sums verified against reduced fractions");
+}
+
 const meetClocks = Symbolic.clockTools(SK_NUMBERS);
 const smallClocks = [null];
 for (let m = 1; m <= 4; m++) for (let a = 0; a < m; a++) smallClocks.push([a, m]);
