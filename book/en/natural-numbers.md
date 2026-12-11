@@ -7430,3 +7430,34 @@ The third line emits **BBBABAAA**. Rotate the same ring to start at AAA and it r
 With three symbols the last line uses nine positions to cover all two-letter words. With two symbols and words of length three there are exactly two rings up to rotation. The other one starts **AAABABBB**. [Change the four preferences](https://tertiozhang.github.io/algebra-in-sk/#numbers/word-rings) · [Count all the rings](../../research/word_rings.md#counting-the-rings)
 
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.
+
+## Can everyone choose a different slot?
+
+Three people each need a slot. Person 1 can take A or B, person 2 can take B or C, and person 3 can take only A. Imagine 1 taking A and 2 taking B. How can 3 get in?
+
+Write 0, 1, 2 for A, B, C. Each row lists one person's choices. `Offer` is the three rows above. `Blocked` removes C from the second row. `Report` tries to seat everyone and then reads the requested slots in order.
+
+```text
+OneSlot := [a] Cons a Nil
+TwoSlots := [ab] Cons a (OneSlot b)
+ThreeRows := [abc] Cons a (Cons b (Cons c Nil))
+Slots := Cons 0 (TwoSlots 1 2)
+Offer := ThreeRows (TwoSlots 0 1) (TwoSlots 1 2) (OneSlot 0)
+Blocked := ThreeRows (TwoSlots 0 1) (OneSlot 1) (OneSlot 0)
+Report := [la] Match l ([m] Cons 1 (Map ([j] m j ([c] c K) 0) a)) (Cons 0)
+```
+
+`[a]` means “give this expression the name a for its input”. `Cons` puts one item at the front of a list and `Nil` ends it. `Match` processes one person at a time. Its two arguments after l say what to do with a completed assignment or a group competing for too few slots. The first applies the assignment m to each requested slot using `Map`. The second puts 0 in front of the group of people. [Expand Match into S and K](../../research/distinct_representatives.md#the-closed-sk-term)
+
+```text
+Report Offer Slots ↝ [1,3,1,2]
+Report Blocked Slots ↝ [0,2,1,3]
+Report (Cons Nil Nil) Slots ↝ [0,1]
+Report Nil Slots ↝ [1,0,0,0]
+```
+
+Read the first line as “success, with people 3, 1 and 2 in slots A, B and C”. The moves work backwards from the empty slot. Move 2 from B to C, move 1 from A to B, then give A to 3. Refusing to change an earlier choice would have lost this solution.
+
+The second line begins with 0. The people named after it can use only A and B between them. Three people cannot share two slots under our rule. Cross out **any one** of the three and the others can be seated. The third line shows how a single person with no choices gives a one-person shortage. In the last line nobody applied, so the assignment succeeds and all three slots are empty.
+
+For any group, count the different slots on all its rows together. Everyone can be seated exactly when each group has at least as many slots as people. This is **Hall's marriage theorem**. At the first failed arrival the SK search finds the smallest group responsible. Within the prefix processed so far, removing exactly one person repairs the assignment precisely when that person belongs to the reported group. [Change the allowed slots](https://tertiozhang.github.io/algebra-in-sk/#numbers/representatives) · [Why the group is unique](../../research/distinct_representatives.md#why-failure-identifies-the-least-deficient-group)

@@ -184,6 +184,8 @@
 
 [只看亮着的灯能找回按过的按钮吗？](book/zh/natural-numbers.md#只看亮着的灯能找回按过的按钮吗) 交换两个 SK 操作的次序就能撤销点灯。总盏数固定后，最左边的亮灯就能决定整排的首次复原时间。[试试灯阵](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-lamps)
 
+[每个人都能选到不同的位置吗？](book/zh/natural-numbers.md#每个人都能选到不同的位置吗) 连续换两次座，让第三个人坐下。如果换座失败，SK 会列出哪几个人合起来少一个位置。[改一项选择](https://tertiozhang.github.io/algebra-in-sk/#numbers/representatives)
+
 [八个字母能装下所有三字母词吗？](book/zh/natural-numbers.md#八个字母能装下所有三字母词吗) 用一个 SK 项构造最短的环，改变每处最后一次选择，看它为什么会走完或提前停止。[试走一圈](https://tertiozhang.github.io/algebra-in-sk/#numbers/word-rings)
 
 [每个人都能交到指定数量的朋友吗？](book/zh/natural-numbers.md#每个人都能交到指定数量的朋友吗) 从一串自然数构造带编号的关系图，再用两条边把两个三人圈连成一个六人环。[尝试换边](https://tertiozhang.github.io/algebra-in-sk/#numbers/degree-lists)

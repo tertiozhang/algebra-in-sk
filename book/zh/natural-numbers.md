@@ -7430,3 +7430,34 @@ Ring 3 2 ↝ [2,2,1,2,0,1,1,0,0]
 这些字母也可以换成三种。最后一行让九个位置恰好覆盖所有两字母词。对于两种字母和三字母词，只把旋转视作同一个环时，一共恰有两个答案，另一个是 **AAABABBB**。[试试改变四处的出发顺序](https://tertiozhang.github.io/algebra-in-sk/#numbers/word-rings) · [怎样数清所有环](../../research/word_rings.md#counting-the-rings)
 
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。
+
+## 每个人都能选到不同的位置吗？
+
+三个人各需要一个位置。1 号可以坐 A 或 B，2 号可以坐 B 或 C，3 号只能坐 A。如果 1 号先坐了 A，2 号坐了 B，3 号该怎么办？
+
+用自然数 0、1、2 表示 A、B、C。每个人写一张可选位置清单。`Offer` 把刚才三人的清单排在一起。`Blocked` 把 2 号的选项 C 划掉。`Report` 尝试安排所有人，再按指定顺序读出各位置的占用情况。
+
+```text
+OneSlot := [a] Cons a Nil
+TwoSlots := [ab] Cons a (OneSlot b)
+ThreeRows := [abc] Cons a (Cons b (Cons c Nil))
+Slots := Cons 0 (TwoSlots 1 2)
+Offer := ThreeRows (TwoSlots 0 1) (TwoSlots 1 2) (OneSlot 0)
+Blocked := ThreeRows (TwoSlots 0 1) (OneSlot 1) (OneSlot 0)
+Report := [la] Match l ([m] Cons 1 (Map ([j] m j ([c] c K) 0) a)) (Cons 0)
+```
+
+`[a]` 表示把输入临时叫作 a。`Cons` 往清单开头放一个东西，`Nil` 表示清单结束。`Match` 逐人安排。它在清单 l 后还接收两个动作。成功时，第一个动作得到分配表 m，`Map` 用它逐个查询想看的位置。失败时，第二个动作接收一组争用位置的人，在他们的编号前放一个 0。[展开 Match 的 SK 定义](../../research/distinct_representatives.md#the-closed-sk-term)
+
+```text
+Report Offer Slots ↝ [1,3,1,2]
+Report Blocked Slots ↝ [0,2,1,3]
+Report (Cons Nil Nil) Slots ↝ [0,1]
+Report Nil Slots ↝ [1,0,0,0]
+```
+
+第一行开头的 1 表示成功，后面的 3、1、2 是 A、B、C 上坐的人。从空位往回看就能读懂这次调整。2 号从 B 移到 C，1 号从 A 移到 B，3 号就能坐 A。假如先坐下的人再也不能换位置，就会错过这个解。
+
+第二行开头的 0 表示出现短缺。后面列出的三个人加起来只能坐 A 和 B，根本没有第三个位置。划掉三人中的**任意一人**，剩下两人都能坐下。第三行只有一个人申请，而他的清单是空的，他一个人就构成短缺。最后一行没有人申请，分配成功，三个位置全空。
+
+任取一群人，把他们清单里的位置合起来，重复的位置只数一次。每群人的可选位置数都至少等于人数，就一定能给所有人分配不同的位置。这就是**霍尔婚配定理**。第一次安排失败时，SK 搜索能找出造成短缺的最小人群。在已经处理的人里，单独移走谁能恢复分配，这份名单恰好全部列出。[改变一个人的选项](https://tertiozhang.github.io/algebra-in-sk/#numbers/representatives) · [为什么这个人群唯一](../../research/distinct_representatives.md#why-failure-identifies-the-least-deficient-group)

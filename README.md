@@ -186,6 +186,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [Can the lamps tell you which buttons were pressed?](book/en/natural-numbers.md#can-the-lamps-tell-you-which-buttons-were-pressed) Reverse a divisibility pass by switching the order of two SK actions. The first lit position determines when the whole board returns. [Try the switchboard](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-lamps)
 
+[Can everyone choose a different slot?](book/en/natural-numbers.md#can-everyone-choose-a-different-slot) Move two seated people to make room for a third. If that fails, SK names the smallest group with too few choices. [Change a slot](https://tertiozhang.github.io/algebra-in-sk/#numbers/representatives)
+
 [Can eight letters contain every three-letter word?](book/en/natural-numbers.md#can-eight-letters-contain-every-three-letter-word) Build a shortest universal ring in SK and test which local orders finish the tour. [Choose the exits](https://tertiozhang.github.io/algebra-in-sk/#numbers/word-rings)
 
 [Can everyone have the requested number of friends?](book/en/natural-numbers.md#can-everyone-have-the-requested-number-of-friends) Construct a labelled graph in SK, then switch two edges to see what degrees can hide. [Try a degree list](https://tertiozhang.github.io/algebra-in-sk/#numbers/degree-lists)

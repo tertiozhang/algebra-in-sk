@@ -1604,6 +1604,42 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const readMatching = Symbolic.representativeTools(SK_NUMBERS);
+  const slotNames = ["A","B","C"];
+  const slotInputs = [[0,1],[1,2],[0]].map((allowed, i) => {
+    const row = document.createElement("tr");
+    const header = document.createElement("th");
+    header.scope = "row"; header.textContent = String(i+1); row.append(header);
+    const inputs = slotNames.map((name, j) => {
+      const input = document.createElement("input"), label = document.createElement("label");
+      input.type = "checkbox"; input.checked = allowed.includes(j);
+      input.setAttribute("aria-label", "Person " + (i+1) + " may take " + name);
+      label.append(input); row.insertCell().append(label);
+      input.onchange = drawMatching;
+      return input;
+    });
+    el("slotChoices").append(row);
+    return inputs;
+  });
+  function drawMatching() {
+    const rows = slotInputs.map(row => row.flatMap((input, j) => input.checked ? [j] : []));
+    const [success, ...answer] = readMatching(rows, [0,1,2]);
+    if (success) {
+      el("slotAnswer").textContent = "Assignment: " + answer.map((person, j) =>
+        slotNames[j] + " → person " + person).join(", ") + ".";
+      return;
+    }
+    const people = answer.sort((a,b) => a-b);
+    const names = Array.from(new Set(people.flatMap(i => rows[i-1]))).sort().map(j => slotNames[j]);
+    const group = people.length === 1 ? "Person " : "People ";
+    el("slotAnswer").textContent = group + people.join(", ") + " can use " +
+      (names.length ? "only " + names.join(", ") : "no slots") + ". " + people.length +
+      (people.length === 1 ? " person needs " : " people need ") + people.length +
+      (people.length === 1 ? " slot" : " distinct slots") + ". Through person " +
+      people.at(-1) + ", removing any one of the listed people restores a complete assignment.";
+  }
+  drawMatching();
+
   const readWordRing = Symbolic.wordRingTools(SK_NUMBERS);
   const spell = (value, width) => value.toString(2).padStart(width, "0").replaceAll("0","A").replaceAll("1","B");
   const wordChoices = Array.from({length:4}, (_,i) => {

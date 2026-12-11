@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=ring1">
-  <script defer src="actions.js?v=ring1"></script>
-  <script defer src="symbols.js?v=ring1"></script>
-  <script defer src="numbers.js?v=ring1"></script>
-  <script defer src="atlas.js?v=ring1"></script>
+  <link rel="stylesheet" href="lesson.css?v=slots1">
+  <script defer src="actions.js?v=slots1"></script>
+  <script defer src="symbols.js?v=slots1"></script>
+  <script defer src="numbers.js?v=slots1"></script>
+  <script defer src="atlas.js?v=slots1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1404,6 +1404,16 @@ End reading = Ends d (L−d) R</div>
             <p>A label appears once for each incident edge beyond its last. Reordering the word preserves those degrees. Among all different reorderings, the share of trees containing a given edge is the number of occurrences of either endpoint divided by the word length.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prufer_trees.md">The reversible code and the edge-count proof ↗</a>
           </details>
+        </section>
+        <section class="logicLab" id="representatives" aria-label="Distinct representatives">
+          <h2>Can everyone choose a different slot?</h2>
+          <p>Tick the slots each person may take. Each slot has room for one person. Try removing person 2’s option C.</p>
+          <table class="slotChoices" aria-label="Allowed slots by person">
+            <thead><tr><th scope="col">Person</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead>
+            <tbody id="slotChoices"></tbody>
+          </table>
+          <p id="slotAnswer" aria-live="polite"></p>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/distinct_representatives.md">Why the failed search singles out these people ↗</a>
         </section>
         <section class="logicLab" id="word-rings" aria-label="Universal word rings">
           <h2>Can eight letters contain every three-letter word?</h2>

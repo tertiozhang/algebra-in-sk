@@ -180,6 +180,8 @@
 
 [倍数灯阵正演和反演](research/divisor_lamps.py) 以操作顺序控制同一 SK 扫描，比较约数和与平方自由商的逆公式。证明最左亮灯决定最小周期，在全部 2047 个不超过十盏的灯阵上核对轨道。[中文推导](研究日志.md#L8738) · [英文证明](research/divisor_lamps.md)
 
+[不同代表元与首个短缺组](research/distinct_representatives.py) 用 SK 沿占用关系改派，返回分配或最小短缺组，判定去掉谁能恢复首个失败前缀。[证明](research/distinct_representatives.md) · [研究日志](研究日志.md#L9192)
+
 [包含所有定长词的最短环](research/word_rings.py) 用 SK 从字母数和词长生成环，由最后出口判断遍历是否完整并计算旋转等价类数。[证明](research/word_rings.md) · [研究日志](研究日志.md#L9176)
 
 [从度数构造关系图](research/degree_lists.py) 由最大的剩余度数逐轮构造边，用换边证明所有带相同编号度数的实现彼此可达。[证明](research/degree_lists.md) · [研究日志](研究日志.md#L9162)

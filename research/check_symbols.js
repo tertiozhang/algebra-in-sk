@@ -1134,6 +1134,30 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
 }
 
 {
+  const inspect = Symbolic.representativeTools(SK_NUMBERS);
+  const slots = [0,1,2];
+  let successes = 0;
+  for (let mask = 0; mask < 512; mask++) {
+    const rows = slots.map(i => slots.filter(j => mask & (1 << (3*i+j))));
+    const [success, ...payload] = inspect(rows, slots);
+    const hasAssignment = rows[0].some(a => rows[1].some(b =>
+      a !== b && rows[2].some(c => c !== a && c !== b)));
+    assert.equal(Boolean(success), hasAssignment);
+    if (success) {
+      assert.equal(new Set(payload).size, 3);
+      payload.forEach((person,j) => assert.ok(rows[person-1].includes(j)));
+      successes++;
+    } else {
+      assert.equal(new Set(payload).size, payload.length);
+      const neighbors = new Set(payload.flatMap(i => rows[i-1]));
+      assert.equal(neighbors.size, payload.length-1);
+    }
+  }
+  assert.equal(successes,247);
+  console.log("All 512 three-person choice tables give a matching or a shortage certificate");
+}
+
+{
   const inspect = Symbolic.wordRingTools(SK_NUMBERS);
   const classes = new Set();
   let complete = 0;
