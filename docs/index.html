@@ -8,10 +8,10 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
   <link rel="stylesheet" href="lesson.css?v=window1">
-  <script defer src="actions.js?v=colex1"></script>
-  <script defer src="symbols.js?v=colex1"></script>
-  <script defer src="numbers.js?v=colex1"></script>
-  <script defer src="atlas.js?v=colex1"></script>
+  <script defer src="actions.js?v=parking1"></script>
+  <script defer src="symbols.js?v=parking1"></script>
+  <script defer src="numbers.js?v=parking1"></script>
+  <script defer src="atlas.js?v=parking1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1404,6 +1404,21 @@ End reading = Ends d (L−d) R</div>
             <p>A label appears once for each incident edge beyond its last. Reordering the word preserves those degrees. Among all different reorderings, the share of trees containing a given edge is the number of occurrences of either endpoint divided by the word length.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prufer_trees.md">The reversible code and the edge-count proof ↗</a>
           </details>
+        </section>
+        <section class="logicLab" id="parking-flow" aria-label="Parking preferences and circular codes">
+          <h2>Which parking preferences work?</h2>
+          <p>Three cars share spaces 1, 2 and 3. Each starts at its chosen space, then moves right until it finds room or leaves the street.</p>
+          <div class="logicInputs">
+            <label>First car <select id="parkFirst"></select></label><label>Second car <select id="parkSecond"></select></label><label>Third car <select id="parkThird"></select></label>
+          </div>
+          <p id="parkLosses" aria-live="polite"></p>
+          <h3>Build a list that always works</h3>
+          <p>Add space 0 to form a circle. Choose how far clockwise the second and third preferences lie from the first. The SK decoder rotates the empty space to 0.</p>
+          <div class="logicInputs">
+            <label>Second offset <select id="parkOffsetTwo"></select></label><label>Third offset <select id="parkOffsetThree"></select></label>
+          </div>
+          <p id="parkDecoded" aria-live="polite"></p>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/parking_flow.md">Why every code works exactly once ↗</a>
         </section>
         <section class="logicLab" id="colex-faces" aria-label="Triples and their smaller subsets">
           <h2>How few different pairs can these triples contain?</h2>

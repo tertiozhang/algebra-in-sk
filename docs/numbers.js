@@ -1604,6 +1604,34 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const parking = Symbolic.parkingTools(SK_NUMBERS);
+  function parkingInputs(ids, lo, hi, initial, draw) {
+    const inputs = ids.map(el);
+    inputs.forEach((input,i) => {
+      for (let x=lo; x<=hi; x++) input.add(new Option(x,x));
+      input.value = initial[i];
+      input.onchange = render;
+    });
+    function render() { draw(inputs.map(input=>Number(input.value))); }
+    render();
+  }
+  parkingInputs(["parkFirst","parkSecond","parkThird"],1,3,[2,2,2],prefs => {
+    const lost = parking.losses(prefs);
+    if (!lost) {
+      el("parkLosses").textContent = "All three cars park.";
+      return;
+    }
+    const first = [1,2,3].find(j => prefs.filter(x=>x>=j).length-(4-j)===lost);
+    const cars = prefs.filter(x=>x>=first).length;
+    el("parkLosses").textContent = "Cars left without a space: " + lost + ". From space " + first +
+      " to the end, " + cars + " cars compete for " + (4-first) + ((4-first)===1 ? " space." : " spaces.");
+  });
+  parkingInputs(["parkOffsetTwo","parkOffsetThree"],0,3,[3,3],digits => {
+    const prefs = parking.decode(digits), check = parking.code(prefs);
+    el("parkDecoded").textContent = "Successful preferences: [" + prefs.join(", ") +
+      "]. Reading their offsets back gives [" + check.join(", ") + "].";
+  });
+
   const colex = Symbolic.colexTools(SK_NUMBERS);
   const colexLayer = el("colexLayer"), colexBudget = el("colexBudget");
   const colexTriples = Array.from({length:10},(_,i) => colex.decode(5,3,i));

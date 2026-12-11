@@ -1134,6 +1134,27 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
 }
 
 {
+  const parking = Symbolic.parkingTools(SK_NUMBERS);
+  const valid = new Set();
+  for (let a=1; a<=3; a++) for (let b=1; b<=3; b++) for (let c=1; c<=3; c++) {
+    const prefs = [a,b,c], occupied = new Set();
+    for (let j of prefs) {
+      while (occupied.has(j)) j++;
+      if (j<=3) occupied.add(j);
+    }
+    assert.equal(parking.losses(prefs),3-occupied.size);
+    if (occupied.size===3) valid.add(prefs.join(","));
+  }
+  for (let x=0; x<=3; x++) for (let y=0; y<=3; y++) {
+    const prefs = parking.decode([x,y]);
+    assert.ok(valid.delete(prefs.join(",")));
+    assert.deepEqual(Array.from(parking.code(prefs)),[x,y]);
+  }
+  assert.equal(valid.size,0);
+  console.log("Parking transfer and all 16 circular codes on three cars");
+}
+
+{
   const colex = Symbolic.colexTools(SK_NUMBERS);
   const triples = [];
   for (let c=2;c<=5;c++) for (let b=1;b<c;b++) for (let a=0;a<b;a++) triples.push([a,b,c]);

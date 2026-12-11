@@ -6665,4 +6665,68 @@ Gain 2 NextTriple ↝ 1
 
 [Choose the cards or change the pair budget](https://tertiozhang.github.io/algebra-in-sk/#numbers/colex-faces) · [Proof of the minimum, inverse and jump rule](../../research/colex_faces.md)
 
+## How many cars can park?
+
+Three cars arrive at a street with spaces 1, 2 and 3. Each starts at its chosen space and moves right until it finds a vacancy. If all three ask for space 2, the first parks at 2, the second at 3, and the third leaves. Even if we switch their order, the last two spaces cannot hold three cars.
+
+Give each space the same small job. Add the number `h` of cars that asked for it to the number `q` arriving from the left. Keep one car if possible and pass the rest to the next space. Here `A` adds, `P` subtracts one down to zero, and `I = S K K` passes its input through. `Cons` puts an entry at the front of a list, `Nil` ends it and `Fold` uses one handler for each entry. The street below has **two** spaces with zero and two local requests respectively. The three readings vary the number of additional cars entering from the left.
+
+```text
+Gate := [hq] P (A h q)
+Pass := [hfq] f (Gate h q)
+Flow := Fold Pass I
+Street := Cons 0 (Cons 2 Nil)
+Flow Street 0 ↝ 1
+Flow Street 1 ↝ 1
+Flow Street 2 ↝ 2
+```
+
+A whole street now acts like a single operator. Passing one extra car through this street makes no difference at its exit. That car takes the empty first space. With as many requests as spaces, everyone parks precisely when the sorted requests satisfy “first at most 1, second at most 2, third at most 3,” and so on. A request above its bound points to too many cars competing for the remaining spaces.
+
+We can hand the operator for the whole street to a second operator. Given the street length and the action, `Record` reads how many spaces stay empty and how many local cars leave. `K` picks the first number of the pair and `Right` picks the second. For our two-space street both readings are one. Here `Sub` means subtraction stopping at zero.
+
+```text
+Pair := [abh] h a b
+Right := S K
+Record := [nf] Pair (Sub (A n (f 0)) (f n)) (f 0)
+Record 2 (Flow Street) K ↝ 1
+Record 2 (Flow Street) Right ↝ 1
+```
+
+**Can we write down only the lists that work?** Add a temporary space 0 and bend the street into a circle. To choose a successful list for three cars, pick any two digits from 0 to 3. Each digit tells how far clockwise a later car's request lies from the first request. Start the first request at 0. With digits 3 and 3 the requests are 0, 3, 3. Cars park at 0, 3, 1, leaving 2 empty. Turn the labels so the empty space reads 0. The requests now read **2, 1, 1**. Open the circle at 0 and all three cars still park.
+
+Reading the clockwise differences from 2 gives back 3 and 3. Every successful list has exactly one such code: turning all the labels leaves the differences unchanged, and exactly one turn puts the lone vacancy at 0. So there are $4\times4=16$ successful lists. For $n$ cars there are $n-1$ independent digits with $n+1$ choices each.
+
+**Replay the rotation in SK.** `N` adds one, `Sub` subtracts down to zero, `Le` chooses a branch by testing “at most,” `Count j p` counts entries equal to `j`, and `Vacant n` produces the list 1 through `n`. `Hist` counts the requests at each space. `Hole` scans them, remembering the most recent vacancy. When cars spill off the end and wrap around, they fill every earlier vacancy before the last one. `Diff` subtracts modulo the circle size, and `Shift` applies that subtraction to each request. Each definition below abbreviates an SK expression.
+
+```text
+Avail := [fjtu] f (N j) (u (K t) j) (P u)
+Track := [hfjtq] Avail f j t (A q h)
+Finish := [jtq] t
+Hole := [v] Fold Track Finish v 0 0 0
+Map := [fv] Fold ([xt] Cons (f x) t) Nil v
+Hist := [pv] Map ([j] Count j p) v
+Diff := [mxy] Le y x (Sub x y) (A x (Sub m y))
+Shift := [my] Map ([x] Diff m x y)
+Code := [mp] p ([xt] Shift m x t) Nil
+Sites := [n] Cons 0 (Vacant n)
+Restore := [nvp] Shift (N n) (Hole (Hist p v)) p
+Decode := [nu] Restore n (Sites n) (Cons 0 u)
+Digits := Cons 3 (Cons 3 Nil)
+Base := Cons 0 Digits
+Hist Base (Sites 3) ↝ [1,0,0,2]
+Hole (Hist Base (Sites 3)) ↝ 2
+Decode 3 Digits ↝ [2,1,1]
+Code 4 (Decode 3 Digits) ↝ [3,3]
+```
+
+A [tree reader from an earlier section](#can-three-labels-describe-a-whole-tree) counts the appearances of a label in a code, then adds one. Apply it to label 0 of the parking code. Every zero stands for a later car choosing the same space as the first, and adding one counts that first car. In our list only the first car chose space 2.
+
+```text
+Degree := [vw] N (Count v w)
+Degree 0 (Code 4 (Decode 3 Digits)) ↝ 1
+```
+
+[Change the preferences or enter a code](https://tertiozhang.github.io/algebra-in-sk/#numbers/parking-flow) · [Proofs and the connection to labelled trees](../../research/parking_flow.md)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

@@ -6665,4 +6665,68 @@ Gain 2 NextTriple ↝ 1
 
 [选择卡片或更改对子预算](https://tertiozhang.github.io/algebra-in-sk/#numbers/colex-faces) · [最小值、反算和新增数目的证明](../../research/colex_faces.md)
 
+## 几辆车能停下来？
+
+一条街上有 1、2、3 三个车位。每辆车先去自己选的位置，遇到已停的车就向右找。如果三辆车都选 2 号，第一辆停在 2 号，第二辆停在 3 号，第三辆开出街口。调换到达次序，最后两个车位照样装不下三辆车。
+
+给每个车位一道相同的算术题。把选它的车数 `h` 加上左边来的车数 `q`。有车就留一辆，把余下的交给下一个车位。`A` 做加法，`P` 减一、减到零就停，`I = S K K` 原样传递输入。`Cons` 把一项放到清单开头，`Nil` 表示清单结束，`Fold` 把同一条处理规则用于每一项。下面换一条只有**两个**车位的街，第一个有零辆车选，第二个有两辆车选。三次演算改变从街口额外开进来的车数。
+
+```text
+Gate := [hq] P (A h q)
+Pass := [hfq] f (Gate h q)
+Flow := Fold Pass I
+Street := Cons 0 (Cons 2 Nil)
+Flow Street 0 ↝ 1
+Flow Street 1 ↝ 1
+Flow Street 2 ↝ 2
+```
+
+整条街现在也成了一个算子。街口多开进来一辆，街尾出去的车数仍是 1，因为这辆车填了前面的空位。如果车和车位一样多，把各车选的位置从小到大排好，第一项最多是 1，第二项最多是 2，第三项最多是 3，依此类推。每项都合格，大家就都有地方停。哪一项超了，就能指出后面哪一段路的车位不够。
+
+还可以把整条街的算子交给另一个算子。`Record` 接受街长和街的算子，读出空位数和开出街口的车数。`K` 从数对里取第一个数，`Right` 取第二个。上面那条两车位的街恰好空一格、出去一辆。这里 `Sub` 表示减到零为止的减法。
+
+```text
+Pair := [abh] h a b
+Right := S K
+Record := [nf] Pair (Sub (A n (f 0)) (f n)) (f 0)
+Record 2 (Flow Street) K ↝ 1
+Record 2 (Flow Street) Right ↝ 1
+```
+
+**能不能只写出一定成功的偏好表？** 临时加一个 0 号车位，把路弯成圆圈。三辆车只需任选两个 0 到 3 之间的数。第二辆和第三辆车各用一个数，表示从第一辆所选的位置顺时针数几格，就能到达自己选的位置。先让第一辆选 0。例如选了 3 和 3，三辆车就分别从 0、3、3 开始，实际停在 0、3、1，剩下 2 号空着。把空位改标为 0，顺着圆圈重新编号。三辆车所选的位置就成了 **2、1、1**。在 0 号处把圈剪开，三辆车照样都能停下。
+
+反过来，从 2 顺时针走到 1 都要走 3 格，于是读回 3 和 3。每份成功偏好表恰好有一个编码，因为转动编号会保留距离，而恰好只有一种转法使唯一的空位成为 0。三辆车有 $4\times4=16$ 份成功偏好表。换成 $n$ 辆车，就有 $n-1$ 个可以独立选择的数，每个有 $n+1$ 种选法。
+
+**用 SK 重放这次旋转。** `N` 加一，`Sub` 做减到零为止的减法，`Le` 按“小于或等于”选择分支，`Count j p` 数清单里有几项等于 `j`，`Vacant n` 给出从 1 到 `n` 的清单。`Hist` 数每个车位有几辆车选。`Hole` 顺着车位扫描，记住最近一次看到的空位。从末端绕回来的车会填满前面各个空位，最后一个空位正好留下。`Diff` 沿圆圈做减法，`Shift` 把同一个数从各车的选择里减去。下面每个定义都代表一条 SK 表达式。
+
+```text
+Avail := [fjtu] f (N j) (u (K t) j) (P u)
+Track := [hfjtq] Avail f j t (A q h)
+Finish := [jtq] t
+Hole := [v] Fold Track Finish v 0 0 0
+Map := [fv] Fold ([xt] Cons (f x) t) Nil v
+Hist := [pv] Map ([j] Count j p) v
+Diff := [mxy] Le y x (Sub x y) (A x (Sub m y))
+Shift := [my] Map ([x] Diff m x y)
+Code := [mp] p ([xt] Shift m x t) Nil
+Sites := [n] Cons 0 (Vacant n)
+Restore := [nvp] Shift (N n) (Hole (Hist p v)) p
+Decode := [nu] Restore n (Sites n) (Cons 0 u)
+Digits := Cons 3 (Cons 3 Nil)
+Base := Cons 0 Digits
+Hist Base (Sites 3) ↝ [1,0,0,2]
+Hole (Hist Base (Sites 3)) ↝ 2
+Decode 3 Digits ↝ [2,1,1]
+Code 4 (Decode 3 Digits) ↝ [3,3]
+```
+
+还记得[读一棵树的算子](#三个号码能写下一整棵树吗)吗？它数某个标签在编码中出现几次，再加一。拿同一个算子读停车编码里的 0，每个 0 都表示一辆后来的车与第一辆选了同一位置，加一正好把第一辆也算上。刚才的偏好表里只有第一辆选了 2 号位。
+
+```text
+Degree := [vw] N (Count v w)
+Degree 0 (Code 4 (Decode 3 Digits)) ↝ 1
+```
+
+[更改偏好或输入编码](https://tertiozhang.github.io/algebra-in-sk/#numbers/parking-flow) · [证明及它与带标号树的联系](../../research/parking_flow.md)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。
