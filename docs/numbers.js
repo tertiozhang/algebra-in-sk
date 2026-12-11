@@ -1604,6 +1604,35 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const hilbert=Symbolic.hilbertFactorTools(SK_NUMBERS);
+  const hfCase=el("hfCase"), hfA=el("hfA"), hfB=el("hfB");
+  const hfExamples=[[4,3,7,2],[5,2,3,4],[7,2,11,3]];
+  hfExamples.forEach(([m,p,q],i)=>hfCase.add(new Option("1 mod "+m+" · primes "+p+", "+q,i)));
+  for (const input of [hfA,hfB]) for (let i=0;i<=8;i++) input.add(new Option(i,i));
+  function drawHilbertFactors() {
+    const [m,p,q]=hfExamples[Number(hfCase.value)], a=Number(hfA.value), b=Number(hfB.value);
+    const {period,rows}=hilbert.inspect(m,p,a,b), atoms=[p**period,q**period,p*q];
+    const n=p**a*q**b;
+    el("hfSummary").textContent=p+"^"+a+" × "+q+"^"+b+" = "+n.toLocaleString("en-US")+
+      ". "+p+" has order "+period+" modulo "+m+". "+(rows.length?
+      "The possible atom types on these two primes are "+atoms.join(", ")+".":
+      "This number leaves remainder "+(n%m)+" and is outside the selected system.");
+    el("hfBody").replaceChildren(...rows.map(row=>{
+      const tr=document.createElement("tr");
+      const product=row.length?row.map(i=>atoms[i]).join(" × "):"1 (empty product)";
+      for (const text of [product,row.length]) {
+        const td=document.createElement("td"); td.textContent=text; tr.append(td);
+      }
+      return tr;
+    }));
+  }
+  hfCase.onchange=()=>{
+    hfA.value=hfB.value=String(hfExamples[Number(hfCase.value)][3]);
+    drawHilbertFactors();
+  };
+  hfA.onchange=hfB.onchange=drawHilbertFactors;
+  hfCase.onchange();
+
   const lampTools=Symbolic.divisorLampTools(SK_NUMBERS);
   const lampBoard=el("lampBoard"), lampExample=Array.from({length:16},(_,i)=>[2,3,4].includes(i+1));
   let lamps=lampExample.slice();

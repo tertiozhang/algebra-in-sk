@@ -52,6 +52,7 @@
 #lampBoard{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;max-width:32rem;margin:12px 0}
 #lampBoard button{min-width:0;padding:6px 0;font-variant-numeric:tabular-nums}
 #lampBoard button[aria-pressed="true"]{background:#4537a7;color:white;border-color:#4537a7;font-weight:bold}
+#hilbert-factors td:first-child{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .rulerTrack .hit{color:#6b3100;background:#ffead6}
 .rulerTrack .hit::before{border-color:#a24c00}
 .rule{color:#4430ad;margin:-4px 0 10px 14px}

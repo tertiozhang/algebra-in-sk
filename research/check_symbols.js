@@ -1133,6 +1133,21 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
   console.log("Divisibility switchboard inversion and individual first returns");
 }
 
+{
+  const {inspect}=Symbolic.hilbertFactorTools(SK_NUMBERS);
+  for (const [m,p,h] of [[4,3,2],[5,2,4],[7,2,3]]) {
+    for (const a of [0,1,h,h+1,8]) for (const b of [0,1,h,h+1,8]) {
+      const result=inspect(m,p,a,b), expected=[];
+      for (let z=0;z<=Math.min(a,b);z++) if ((a-z)%h===0 && (b-z)%h===0) {
+        expected.push([...Array((a-z)/h).fill(0),...Array((b-z)/h).fill(1),...Array(z).fill(2)]);
+      }
+      assert.equal(result.period,h);
+      assert.deepEqual(Array.from(result.rows,row=>Array.from(row)),expected);
+    }
+  }
+  console.log("Restricted prime products, all factorizations and three order parameters");
+}
+
 const meetClocks = Symbolic.clockTools(SK_NUMBERS);
 const smallClocks = [null];
 for (let m = 1; m <= 4; m++) for (let a = 0; a < m; a++) smallClocks.push([a, m]);

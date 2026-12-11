@@ -6155,4 +6155,51 @@ At 8 (Clip 8 (8 Light Endless)) 1 0 ↝ 0
 
 [Toggle a board and run it in either direction](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-lamps) · [The exact return time and the squarefree inverse](../../research/divisor_lamps.md)
 
+## Can two factorizations have different lengths?
+
+Keep the numbers 1, 5, 9, 13, …, each of which leaves remainder 1 when divided by 4. Multiplying two allowed numbers always gives another allowed number. Call an allowed number greater than 1 an **atom** if it cannot be split into two smaller allowed factors. For example 9 is an atom here. Its only ordinary split into smaller factors greater than 1 is 3 × 3, and 3 is outside the list.
+
+Now try **441 = 9 × 49 = 21 × 21**. All three numbers 9, 49 and 21 are atoms here. To see why the lengths agree, look inside 441 at its ordinary primes: 3, 3, 7, 7. Each leaves remainder 3. Two together leave remainder 1. You can pair them as (3,3) and (7,7), or as (3,7) and (3,7). Both ways use two pairs. This argument works for every allowed number. Each ordinary prime of remainder 1 must stand alone, and all remaining primes pair up. Every factorization uses the same number of atoms.
+
+Change the divisor from 4 to 5. Now **1296 = 16 × 81 = 6 × 6 × 6 × 6**. The ordinary primes inside are four 2's and four 3's. A 2 paired with a 3 already gives remainder 1. On their own, 2 and 3 each need four copies to return to remainder 1. This gives factorizations into two and four atoms.
+
+**Write a factorization as something we can run.** Take two distinct ordinary primes p and q whose product leaves remainder 1. Let h be the first positive exponent at which p returns to remainder 1, with h at least 2. The three possible atoms made from these primes are pʰ, qʰ and pq. `Pack x y z` records how many copies of each occur. Give it three actions and an initial value u. It runs the third action z times, the second y times, and the first x times. `N` adds one and `I` leaves its input alone.
+
+```text
+Pack := [xyzabcu] x a (y b (z c u))
+Size := [v] v N N N 0
+LeftExp := [hv] v (h N) I N 0
+RightExp := [hv] v I (h N) N 0
+Pure := Pack 1 1 0
+Mixed := [h] Pack 0 0 h
+Size Pure ↝ 2
+Size (Mixed 2) ↝ 2
+Size (Mixed 4) ↝ 4
+LeftExp 4 Pure ↝ 4
+LeftExp 4 (Mixed 4) ↝ 4
+RightExp 4 Pure ↝ 4
+RightExp 4 (Mixed 4) ↝ 4
+```
+
+`Size` counts every atom once. `LeftExp` asks how many copies of p occur in the product: count h for the first kind, zero for the second, and one for the third. `RightExp` counts q. The last four readings verify that both factorizations at h = 4 have product 2⁴·3⁴ even though their lengths differ.
+
+**How do we get every answer?** Suppose the input is pᵃqᵇ. Divide a and b by h. If the remainders differ, the number is outside this system. Otherwise pair those leftover primes first. For example, with h = 4 and a = b = 8, start with two pure powers of each kind. Exchange one of each for four mixed pairs. Do that once more. All possible lengths are **4, 6 and 8**. Every mixed-pair count must leave both exponents divisible by four, so the list is complete.
+
+In the expression below `DivMod` passes its quotient and remainder to the next action, `Eq` selects equal or unequal, and `P` takes one step back. An empty list of solutions and a list containing the empty product give different counts. The two last readings show this distinction.
+
+```text
+Walk := [ghxyz] Cons (Pack x y z)
+    (x (K (y (K (g g h (P x) (P y) (h N z))) Nil)) Nil)
+Rows := Walk Walk
+Ways := [hab] DivMod a h ([xr] DivMod b h ([yv] Eq r v (Rows h x y r) Nil))
+Solve := [mp] Ways (Order m p)
+Count := [l] Fold ([vt] N t) 0 l
+Count (Solve 4 3 2 2) ↝ 2
+Count (Solve 5 2 8 8) ↝ 3
+Count (Ways 4 2 1) ↝ 0
+Count (Ways 4 0 0) ↝ 1
+```
+
+[Change the system and the exponents](https://tertiozhang.github.io/algebra-in-sk/#numbers/hilbert-factors) · [Why 441 and 1296 are the first examples of their kinds](../../research/hilbert_factors.md)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

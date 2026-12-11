@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=lamp1">
-  <script defer src="actions.js?v=lamp1"></script>
-  <script defer src="symbols.js?v=lamp1"></script>
-  <script defer src="numbers.js?v=lamp1"></script>
-  <script defer src="atlas.js?v=lamp1"></script>
+  <link rel="stylesheet" href="lesson.css?v=hilb1">
+  <script defer src="actions.js?v=hilb1"></script>
+  <script defer src="symbols.js?v=hilb1"></script>
+  <script defer src="numbers.js?v=hilb1"></script>
+  <script defer src="atlas.js?v=hilb1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1367,6 +1367,24 @@ End reading = Ends d (L−d) R</div>
           <details><summary>Why does the first lit lamp determine the period?</summary>
             <p>Two passes keep only square multiples. Four passes keep fourth-power multiples. After q passes, for q a power of two, the first possible change is at the first lit position times 2 to the power q. Once this lies beyond the board, the whole row returns.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/divisor_lamps.md">Inversion and the exact period of each row ↗</a>
+          </details>
+        </section>
+        <section class="logicLab" id="hilbert-factors" aria-label="Restricted factorizations">
+          <h2>Can two factorizations have different lengths?</h2>
+          <p>Keep only the positive integers that leave remainder 1 modulo the chosen number. An atom is an allowed number greater than 1 that cannot split into two smaller allowed factors. Change the exponents to see all unordered factorizations on the two selected primes.</p>
+          <div class="logicInputs">
+            <label>System <select id="hfCase"></select></label>
+            <label>First prime exponent <select id="hfA"></select></label>
+            <label>Second prime exponent <select id="hfB"></select></label>
+          </div>
+          <p id="hfSummary" aria-live="polite"></p>
+          <table class="pfTable" aria-label="All unordered atom factorizations">
+            <thead><tr><th>Factorization</th><th>Number of atoms</th></tr></thead>
+            <tbody id="hfBody"></tbody>
+          </table>
+          <details><summary>What does the order control?</summary>
+            <p>The order is the first positive exponent h that returns the first prime to remainder 1. The two primes have inverse residues. One pure power of each prime can be exchanged for h mixed pairs. At h = 2 this preserves the number of atoms. At h = 4 it changes the count by two.</p>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/hilbert_factors.md">Classification, first examples and SK enumeration ↗</a>
           </details>
         </section>
         <section class="logicLab" id="clocks" aria-label="Intersecting clocks">
