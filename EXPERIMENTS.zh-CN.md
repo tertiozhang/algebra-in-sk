@@ -180,6 +180,8 @@
 
 [倍数灯阵正演和反演](research/divisor_lamps.py) 以操作顺序控制同一 SK 扫描，比较约数和与平方自由商的逆公式。证明最左亮灯决定最小周期，在全部 2047 个不超过十盏的灯阵上核对轨道。[中文推导](研究日志.md#L8738) · [英文证明](research/divisor_lamps.md)
 
+[偶完全数及其真因数的等和代换](research/perfect_divisors.py) 双向读写梅森素数与偶完全数，从一次带余除法得到全部凑法，抵消共有因数后给出每条必要的固定代换及其使用次数。[研究日志](研究日志.md#L9010) · [证明和边界](research/perfect_divisors.md)
+
 [阶乘末尾零的逆像与等效进制](research/factorial_zeros.py) 用素数位权解码阈值，用算子的逐点最大值合成进制；以等大分组证明首次出现零的素数下标决定全部读数。[研究日志](研究日志.md#L8994) · [证明与出处](research/factorial_zeros.md)
 
 [只保留堆号的最长递增子序列](research/patience_ranks.py) 由牌堆给出上下界证书，构造同时实现全部必然选法和全部可能选法的两副牌，找出单张中间牌造成的计数缺口。[研究日志](研究日志.md#L8978) · [一般证明](research/patience_ranks.md)

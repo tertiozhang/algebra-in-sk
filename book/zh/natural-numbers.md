@@ -6858,4 +6858,69 @@ Match 5 Twelve 1 0 ↝ 0
 
 `Match` 把一个素数和一个求下标的算子作为输入，检查首次至少有一个零的下标是不是该素数。上面的两个分支用 1 表示是，0 表示否。如果首次出现的位置是合数，这个判断就不能照搬。例如 4 和 8 进制都在 $4!$ 第一次有零，到了 $6!$ 就给出不同的数目。输入的范围也很重要。把整数 5 本身写成五进制是 10，有一个末尾零；写成 120 进制只有一个非零数字。两种进制在全部阶乘上一致，加上这个输入就能分开。[更换进制和目标数](https://tertiozhang.github.io/algebra-in-sk/#numbers/factorial-zeros) · [端点和缺口的一般证明](../../research/factorial_zeros.md)
 
+## 哪些因数之和有两种凑法？
+
+能整除 28、又小于 28 的正整数是 **1、2、4、7、14**，叫作它的真因数。全加起来，$1+2+4+7+14=28$。有这种性质的数叫作**完全数**。把五个因数写成五张牌，每张最多用一次，怎样凑出 21？可以选 $7+14$，也可以选 $1+2+4+14$。两边共有的 14 抵消之后，只剩下一条等式 $7=1+2+4$。
+
+**这个 7 从哪里来？** 从 28 里取出全部因子 2，得到 $28=4\times7$。小的一排 1、2、4，和正好是 7。反过来，从素数 7 开始，加一得到 8，再用 7 乘以 8 的一半，就回到了 28。
+
+对任何偶完全数，都可以把它写成 $h\times m$，其中 $h$ 是 2 的幂，$m$ 是奇数。把 $m$ 的每个正因数分别乘上 $1,2,4,\ldots,h$，就把原数的所有因数恰好列一遍。这排 2 的幂加起来是 $2h-1$。用 $s$ 表示 $m$ 的真因数之和。完全数的**全部**因数之和等于自身的两倍，于是 $(2h-1)(m+s)=2hm$，整理得 $m=(2h-1)s$。这说明 $s$ 本身也是 $m$ 的正真因数，得算进总数 $s$ 里！如果 $s>1$，还要另加因数 1，总数早就超了。所以 $s=1$，$m=2h-1$ 必为素数。[欧几里得的构造](https://mathcs.clarku.edu/~djoyce/elements/bookIX/propIX36.html)
+
+`Open` 反复除以二，遇到奇数便把取出的 2 的幂和剩下的奇数交给另一个 SK 算子。`Gate` 检查 $h\ge2$、$q=2h-1$，再用[已有的 SK 素数检验](../../research/factorial_marks.py)判断 $q$ 是否为素数。`DivMod` 把商、余数交给最后一个参数，`N` 加一，`P` 减一、减到零就停。`Some` 交出结果，`None` 选备用分支。下面用 `I` 读出结果，用 0 标出被淘汰的候选。15 被淘汰，因为它等于 $3\times5$。
+
+```text
+Double := B 2
+Half := [x] DivMod x 2 K
+Some := [uab] a u
+None := [ab] b
+Split := [gnhc] DivMod n 2 ([vr] r (K (c h n)) (g g v (Double h) c))
+Open := [ncz] n (K (Split Split n 1 c)) z
+Mate := [h] P (Double h)
+Gate := [hqv] Le 2 h (Eq q (Mate h) (Prime q (Some v) None) None) None
+Back := [n] Open n ([hq] Gate h q q) None
+FromScale := [qh] Gate h q (B h q)
+Build := [q] Open (N q) ([hu] FromScale q (Half h)) None
+Build 7 I 0 ↝ 28
+Back 28 I 0 ↝ 7
+Build 7 Back None I 0 ↝ 7
+Build 15 I 0 ↝ 0
+```
+
+**哪些目标有两种凑法？** 在偶完全数 $hq$ 里，小的一排 $1,2,4,\ldots,h$ 能把 0 到 $q$ 各凑一次，因为每多加一张 2 的幂，新的一段和恰好从原来那段的下一格接上。另一排从 $q$ 开始，一路翻倍到 $hq/2$，它能把 $q$ 的 0 倍到 $h-1$ 倍各凑一次。对 28，两排分别是 [1,2,4] 和 [7,14]。固定第二排的和，就有四段范围：**0–7、7–14、14–21、21–28**。只有接头上的 7、14、21 出现两次。
+
+把目标除以 $q$。`Ask` 算出每种凑法的小排之和，以及第二排选了 $q$ 的几倍，把这两个数交给指定算子。目标是 21 时，两种凑法的坐标是 $(0,3)$ 和 $(7,2)$，因为 $0+7\times3=7+7\times2$。把接收坐标的算子换成 `Tick`，同一份演算就能数有几种答案。
+
+```text
+Extra := [qfzbr] r (K z) (b (K (f q (P b) z)) z)
+Choose := [hfbrz] Le (N b) h (f r b z) z
+Ask := [hqxfz] DivMod x q ([br] Le b h (Choose h f b r (Extra q f z b r)) z)
+Tick := [abt] N t
+Ways := [hqx] Ask h q x Tick 0
+Low := [abt] Cons a t
+High := [abt] Cons b t
+Ways 4 7 20 ↝ 1
+Ways 4 7 21 ↝ 2
+Ways 4 7 28 ↝ 1
+Ask 4 7 21 Low Nil ↝ [0,7]
+Ask 4 7 21 High Nil ↝ [3,2]
+```
+
+**把坐标变回牌，再找出等式。** `Mask` 依次看数值为 $x,2x,4x,\ldots$ 的牌，用除二所得余数决定本张是否入选，余一收下，余零跳过。`Cards` 对两排各做一次。`Rule` 接受从零开始的编号，返回一张牌和能够代换它的一组较小的牌。用 `K` 读取单张，用 `Right` 读取清单。对 28，抵消共有的牌以后，下面两条就涵盖了全部等式。
+
+```text
+MaskStep := [gmxz] m (K (DivMod m 2 ([ur] r (Cons x) (g g u (Double x) z)))) z
+Mask := MaskStep MaskStep
+Cards := [qab] Mask a 1 (Mask b q Nil)
+Exchange := [quc] c (B q u) (Cards q q (P u))
+Rule := [qt] Exchange q (t Double 1)
+Cards 7 0 3 ↝ [7,14]
+Cards 7 7 2 ↝ [1,2,4,14]
+Rule 7 0 K ↝ 7
+Rule 7 0 Right ↝ [1,2,4]
+Rule 7 1 K ↝ 14
+Rule 7 1 Right ↝ [1,2,4,7]
+```
+
+换成 496，奇因子是 31，有两种凑法的目标恰好十五个，就是从 31 到 465 的所有 31 的倍数。抵消之后，这十五对凑法只用到**四条**等式，它们分别把 31、62、124、248 一张牌换成若干张较小的牌。[更改目标看看](https://tertiozhang.github.io/algebra-in-sk/#numbers/perfect-divisors) · [为什么每条固定代换都需要](../../research/perfect_divisors.md)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。

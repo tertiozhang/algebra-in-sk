@@ -99,6 +99,7 @@ from prufer_trees import build as prufer_tree_terms
 from parking_flow import build as parking_flow_terms
 from patience_ranks import build as patience_rank_terms
 from factorial_zeros import build as factorial_zero_terms
+from perfect_divisors import build as perfect_divisor_terms
 from colex_faces import build as colex_face_terms
 from chip_path import build as chip_path_terms
 from power_twins import build as power_twin_terms
@@ -382,6 +383,7 @@ if __name__ == "__main__":
     numbers["parkingFlow"] = parking_flow_terms()
     numbers["patienceRanks"] = patience_rank_terms()
     numbers["factorialZeros"] = factorial_zero_terms()
+    numbers["perfectDivisors"] = perfect_divisor_terms()
     numbers["colexFaces"] = colex_face_terms()
     numbers["chipPath"] = chip_path_terms()
     numbers["powerTwins"] = power_twin_terms()

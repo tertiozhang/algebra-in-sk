@@ -8,10 +8,10 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
   <link rel="stylesheet" href="lesson.css?v=window1">
-  <script defer src="actions.js?v=zeros1"></script>
-  <script defer src="symbols.js?v=zeros1"></script>
-  <script defer src="numbers.js?v=zeros1"></script>
-  <script defer src="atlas.js?v=zeros1"></script>
+  <script defer src="actions.js?v=perfect1"></script>
+  <script defer src="symbols.js?v=perfect1"></script>
+  <script defer src="numbers.js?v=perfect1"></script>
+  <script defer src="atlas.js?v=perfect1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1404,6 +1404,20 @@ End reading = Ends d (L−d) R</div>
             <p>A label appears once for each incident edge beyond its last. Reordering the word preserves those degrees. Among all different reorderings, the share of trees containing a given edge is the number of occurrences of either endpoint divided by the word length.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prufer_trees.md">The reversible code and the edge-count proof ↗</a>
           </details>
+        </section>
+        <section class="logicLab" id="perfect-divisors" aria-label="Even perfect numbers">
+          <h2>Which sums of proper divisors have two answers?</h2>
+          <p>A positive integer is perfect if all its smaller positive divisors add up to it. Build an even perfect number, then try using each of its proper divisors at most once.</p>
+          <label>Candidate odd factor <select id="perfectFactor">
+            <option>3</option><option selected>7</option><option>11</option><option>15</option><option>31</option>
+          </select></label>
+          <p id="perfectNumber" aria-live="polite"></p>
+          <div id="perfectSums">
+            <label>Target sum <input id="perfectTarget" type="number" min="0" step="1" value="14"></label>
+            <button id="perfectNext">Next sum with two answers</button>
+            <p id="perfectSelections" aria-live="polite"></p><p id="perfectExchange"></p>
+          </div>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/perfect_divisors.md">Why these are all the equal sums ↗</a>
         </section>
         <section class="logicLab" id="factorial-zeros" aria-label="Factorial trailing zeros">
           <h2>Which factorials end with exactly this many zeros?</h2>

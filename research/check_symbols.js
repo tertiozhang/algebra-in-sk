@@ -1134,6 +1134,40 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
 }
 
 {
+  const perfect = Symbolic.perfectTools(SK_NUMBERS);
+  for (const [q,n] of [[3,6],[7,28],[11,0],[15,0],[31,496]]) {
+    assert.equal(perfect.build(q),n);
+    if (!n) continue;
+    assert.equal(perfect.back(n),q);
+    const deck = Array.from({length:n-1},(_,i)=>i+1).filter(d=>n%d===0);
+    const bySum = new Map();
+    for (let mask=0; mask<2**deck.length; mask++) {
+      const cards = deck.filter((_,i)=>mask & (1<<i)), x = cards.reduce((a,b)=>a+b,0);
+      if (!bySum.has(x)) bySum.set(x,[]);
+      bySum.get(x).push(cards.join(","));
+    }
+    const h=n/q;
+    const targets = n<100 ? Array.from({length:n+2},(_,i)=>i) :
+      [0,1,...Array.from({length:h},(_,i)=>[(i+1)*q-1,(i+1)*q,(i+1)*q+1]).flat()];
+    for (const x of targets) {
+      const actual = Array.from(perfect.selections(h,q,x),row=>row.join(",")).sort();
+      assert.deepEqual(actual,(bySum.get(x)||[]).sort());
+      if (actual.length===2) {
+        const [left,right] = actual.map(row=>row.split(",").map(Number));
+        const diff = [left.filter(d=>!right.includes(d)),right.filter(d=>!left.includes(d))]
+          .sort((a,b)=>a.length-b.length);
+        let j=x/q,t=0;
+        while (j%2===0) { j/=2; t++; }
+        const rule = perfect.exchange(q,t);
+        assert.deepEqual([rule.single],diff[0]);
+        assert.deepEqual(Array.from(rule.cards),diff[1]);
+      }
+    }
+  }
+  console.log("Even perfect numbers and all small divisor selections; both sides of every 496 boundary");
+}
+
+{
   const tool = Symbolic.factorialZeroTools(SK_NUMBERS);
   for (const base of [2,3,4,5,6,8,10,12,15,20,30,40,60,120]) {
     const readings = [];

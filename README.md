@@ -186,6 +186,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [Can the lamps tell you which buttons were pressed?](book/en/natural-numbers.md#can-the-lamps-tell-you-which-buttons-were-pressed) Reverse a divisibility pass by switching the order of two SK actions. The first lit position determines when the whole board returns. [Try the switchboard](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-lamps)
 
+[Which divisors can we add in two different ways?](book/en/natural-numbers.md#which-divisors-can-we-add-in-two-different-ways) Build 28 from 7, recover 7 from 28, and account for every equal pair of divisor sums with two exchanges. [Choose a target](https://tertiozhang.github.io/algebra-in-sk/#numbers/perfect-divisors)
+
 [Can a factorial end in exactly five zeros?](book/en/natural-numbers.md#can-a-factorial-end-in-exactly-five-zeros) Two integer endpoints give every answer. Bases 5, 10 and 120 count the same zeros on every factorial, and the first nonzero reading explains why. [Change the base](https://tertiozhang.github.io/algebra-in-sk/#numbers/factorial-zeros)
 
 [Which cards can you keep in increasing order?](book/en/natural-numbers.md#which-cards-can-you-keep-in-increasing-order) Pile numbers give a longest selection and prove its length. Keep the pile numbers fixed and construct decks with the fewest or most longest selections. [Deal the cards](https://tertiozhang.github.io/algebra-in-sk/#numbers/patience-ranks)

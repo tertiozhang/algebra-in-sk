@@ -184,6 +184,8 @@
 
 [只看亮着的灯能找回按过的按钮吗？](book/zh/natural-numbers.md#只看亮着的灯能找回按过的按钮吗) 交换两个 SK 操作的次序就能撤销点灯。总盏数固定后，最左边的亮灯就能决定整排的首次复原时间。[试试灯阵](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-lamps)
 
+[哪些因数之和有两种凑法？](book/zh/natural-numbers.md#哪些因数之和有两种凑法) 从 7 造出完全数 28，再从 28 读回 7。它的真因数之间只有两条消去共有项后的代换等式。[试着凑数](https://tertiozhang.github.io/algebra-in-sk/#numbers/perfect-divisors)
+
 [阶乘的末尾能恰好有五个零吗？](book/zh/natural-numbers.md#阶乘的末尾能恰好有五个零吗) 两个端点给出全部答案。5、10 和 120 进制在每个阶乘上数出的零都一样，判断它们只需找第一次出现零的位置。[更换进制](https://tertiozhang.github.io/algebra-in-sk/#numbers/factorial-zeros)
 
 [哪些牌可以按递增顺序留下？](book/zh/natural-numbers.md#哪些牌可以按递增顺序留下) 每张牌只记一个堆号，就能找回一条最长选法，并证明它已经最长。同样的堆号，有时允许两种或四种选法，恰好三种却不可能。[发牌试试](https://tertiozhang.github.io/algebra-in-sk/#numbers/patience-ranks)

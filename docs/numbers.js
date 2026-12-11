@@ -1604,6 +1604,53 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const perfect = Symbolic.perfectTools(SK_NUMBERS);
+  const perfectFactor = el("perfectFactor"), perfectTarget = el("perfectTarget");
+  function choosePerfect() {
+    const q = Number(perfectFactor.value), n = perfect.build(q);
+    el("perfectSums").hidden = !n;
+    if (!n) {
+      el("perfectNumber").textContent = q===15 ? "Rejected: 15 is divisible by 3." :
+        "Rejected: 11 + 1 is 12, which is not a power of two.";
+      return;
+    }
+    const h = n/q, recovered = perfect.back(n);
+    el("perfectNumber").textContent = "Build(" + q + ") gives " + h + " × " + q + " = " + n +
+      ". Reading the odd factor back from " + n + " gives " + recovered + ".";
+    perfectTarget.max = n+1;
+    perfectTarget.value = h===2 ? q : 2*q;
+    const sum = xs => xs.length ? xs.join(" + ") : "0 (empty selection)";
+    function draw() {
+      const x = perfectTarget.valueAsNumber;
+      if (!Number.isInteger(x) || x<0 || x>n+1) {
+        el("perfectSelections").textContent = "Choose a whole number from 0 through " + (n+1) + ".";
+        el("perfectExchange").textContent = "";
+        return;
+      }
+      const sets = perfect.selections(h,q,x);
+      el("perfectSelections").textContent = sets.length ? "Ways to make " + x + ": " + sets.map(sum).join(" or ") + "." :
+        "No selection reaches " + x + ". The entire deck adds up to " + n + ".";
+      if (sets.length===2) {
+        let j = x/q, t = 0;
+        while (j%2===0) { j/=2; t++; }
+        const rule = perfect.exchange(q,t);
+        el("perfectExchange").textContent = "After cancelling shared divisors: " +
+          rule.single + " = " + sum(rule.cards) + ".";
+      } else {
+        el("perfectExchange").textContent = sets.length ? "This selection is unique." : "";
+      }
+    }
+    perfectTarget.oninput = draw;
+    el("perfectNext").onclick = () => {
+      const next = Math.floor((perfectTarget.valueAsNumber || 0)/q)+1;
+      perfectTarget.value = (next>=1 && next<h ? next : 1)*q;
+      draw();
+    };
+    draw();
+  }
+  perfectFactor.onchange = choosePerfect;
+  choosePerfect();
+
   const zeroTool = Symbolic.factorialZeroTools(SK_NUMBERS);
   const zerosBase = el("zerosBase"), zerosTarget = el("zerosTarget");
   for (const b of [2,3,4,5,6,8,10,12,15,20,30,40,60,120]) zerosBase.add(new Option(b,b));

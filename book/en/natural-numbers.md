@@ -6858,4 +6858,69 @@ Match 5 Twelve 1 0 ↝ 0
 
 `Match` takes a prime and a threshold operator. It tests whether the first index giving one or more zeros equals that prime. Its two branches above return 1 for yes and 0 for no. Bases 4 and 8 illustrate why the first index must be prime. Both first show a zero at $4!$, then give different counts at $6!$. The choice of inputs matters too. The integer 5 itself has one trailing zero in base 5 and none in base 120. Those bases agree on the entire factorial sequence. [Try the bases and targets](https://tertiozhang.github.io/algebra-in-sk/#numbers/factorial-zeros) · [All endpoint and gap proofs](../../research/factorial_zeros.md)
 
+## Which divisors can we add in two different ways?
+
+The smaller positive numbers that divide 28 evenly are **1, 2, 4, 7, 14**. Add them all: $1+2+4+7+14=28$. A number with this property is called **perfect**. Now make 21 using each card at most once. Both $7+14$ and $1+2+4+14$ work. Cross out the common 14 and the two ways reduce to the equality $7=1+2+4$.
+
+**Where did the 7 come from?** Split 28 into $4\times7$ by taking out all its factors of two. The small row 1, 2, 4 sums to 7. Start instead from the prime 7: adding one gives 8, and multiplying 7 by half of 8 gives back 28.
+
+For an arbitrary even perfect number, write it as $h\times m$, where $h$ is a power of two and $m$ is odd. Every divisor of $m$ can be multiplied by each of $1,2,4,\ldots,h$ to obtain the full divisor list without repetition. This row of powers sums to $2h-1$. Let $s$ be the sum of the proper divisors of $m$. The sum of *all* divisors of a perfect number must be twice the number. Thus $(2h-1)(m+s)=2hm$, giving $m=(2h-1)s$. So $s$ is a positive proper divisor of $m$ and it occurs in the sum $s$. If it exceeded one, that sum would also contain 1 and would already be too large! Consequently $s=1$, and $m=2h-1$ is prime. [Euclid's construction](https://mathcs.clarku.edu/~djoyce/elements/bookIX/propIX36.html)
+
+`Open` divides by two until an odd part remains, then sends both factors to another SK operator. `Gate` checks $h\ge2$, the equation $q=2h-1$, and primality using the [earlier SK prime test](../../research/factorial_marks.py). `DivMod` sends the quotient and remainder to its last argument, `N` adds one, and `P` subtracts one down to zero. `Some` supplies an answer and `None` selects the alternative. In these readings `I` keeps the answer, and 0 records rejection. The rejected candidate 15 equals $3\times5$.
+
+```text
+Double := B 2
+Half := [x] DivMod x 2 K
+Some := [uab] a u
+None := [ab] b
+Split := [gnhc] DivMod n 2 ([vr] r (K (c h n)) (g g v (Double h) c))
+Open := [ncz] n (K (Split Split n 1 c)) z
+Mate := [h] P (Double h)
+Gate := [hqv] Le 2 h (Eq q (Mate h) (Prime q (Some v) None) None) None
+Back := [n] Open n ([hq] Gate h q q) None
+FromScale := [qh] Gate h q (B h q)
+Build := [q] Open (N q) ([hu] FromScale q (Half h)) None
+Build 7 I 0 ↝ 28
+Back 28 I 0 ↝ 7
+Build 7 Back None I 0 ↝ 7
+Build 15 I 0 ↝ 0
+```
+
+**Which targets have two answers?** In the perfect number $h q$ the small row $1,2,4,\ldots,h$ makes each total from 0 to $q$ once. Each new power of two starts exactly where the preceding sums run out. The other row starts at $q$ and doubles up to $hq/2$; it makes $q$ times any whole number from 0 through $h-1$, once each. On the 28 deck these rows are [1,2,4] and [7,14]. Fixing the second-row sum gives four intervals, **0–7, 7–14, 14–21, 21–28**. Overlapping endpoints explain all three targets with two answers.
+
+Divide the target by $q$. `Ask` sends each solution's small-row sum and second-row multiplier to the operator you give it. For target 21, reading both coordinates gives the pairs $(0,3)$ and $(7,2)$, since $0+7\times3=7+7\times2$. Changing just the reader to `Tick` counts the solutions.
+
+```text
+Extra := [qfzbr] r (K z) (b (K (f q (P b) z)) z)
+Choose := [hfbrz] Le (N b) h (f r b z) z
+Ask := [hqxfz] DivMod x q ([br] Le b h (Choose h f b r (Extra q f z b r)) z)
+Tick := [abt] N t
+Ways := [hqx] Ask h q x Tick 0
+Low := [abt] Cons a t
+High := [abt] Cons b t
+Ways 4 7 20 ↝ 1
+Ways 4 7 21 ↝ 2
+Ways 4 7 28 ↝ 1
+Ask 4 7 21 Low Nil ↝ [0,7]
+Ask 4 7 21 High Nil ↝ [3,2]
+```
+
+**Recover the cards and their exchanges.** `Mask` chooses successive cards with values $x,2x,4x,\ldots$. An odd remainder keeps the current card and an even remainder skips it. `Cards` does this for both rows. `Rule` takes an index starting at zero and gives a single card together with all the smaller cards that replace it. Read the number with `K` and the list with `Right`. For 28 the following are all the exchanges left after cancelling common cards.
+
+```text
+MaskStep := [gmxz] m (K (DivMod m 2 ([ur] r (Cons x) (g g u (Double x) z)))) z
+Mask := MaskStep MaskStep
+Cards := [qab] Mask a 1 (Mask b q Nil)
+Exchange := [quc] c (B q u) (Cards q q (P u))
+Rule := [qt] Exchange q (t Double 1)
+Cards 7 0 3 ↝ [7,14]
+Cards 7 7 2 ↝ [1,2,4,14]
+Rule 7 0 K ↝ 7
+Rule 7 0 Right ↝ [1,2,4]
+Rule 7 1 K ↝ 14
+Rule 7 1 Right ↝ [1,2,4,7]
+```
+
+For 496 the odd factor is 31. Exactly fifteen totals have two selections: the positive multiples of 31 below 496. After cancellation, those fifteen pairs use just **four** exchanges, one for each single card 31, 62, 124 and 248. [Try other sums](https://tertiozhang.github.io/algebra-in-sk/#numbers/perfect-divisors) · [Proof that every fixed exchange is needed](../../research/perfect_divisors.md)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.
