@@ -7130,4 +7130,55 @@ The last two readings use the predecessor `P`, which subtracts one down to a min
 
 Before index 105 every coefficient has magnitude at most one. The same counting idea also constructs a coefficient equal to **any chosen integer** at a suitable index. For instance, at degree 23 the five primes 11, 13, 17, 19 and 23 each contribute one subtraction and no two fit together. Their product has coefficient $1-5=-4$ there. Doubling this odd index flips the sign at every odd degree and gives $+4$. [Try these coefficients](https://tertiozhang.github.io/algebra-in-sk/#numbers/cyclotomic) · [Why 105 is first and why the construction continues](../../research/cyclotomic_streams.md)
 
+## How many positions certify an infinite cover?
+
+Put a mark on every even number. On a second line, mark 1, 4, 7 and every third number after that. Read the two lines together starting at zero. The counts are **1, 1, 1, 0**. Three positions looked perfect, but 3 has no mark. A row $(a,m)$ marks $a,a+m,a+2m,\ldots$ for $0\le a<m$. An **exact cover** gives every nonnegative integer exactly one mark.
+
+Use the [streams for forward steps](#what-if-we-can-only-move-forwards). `Unit` has a single 1 at the start. `Allow m Unit` puts a 1 at each multiple of $m$. Applying `Pad` another $a$ times shifts all those marks to the right. `Sum = Zip Zip` adds corresponding counts. A package holds two things: a safe number of positions to check, selected by `K`, and the counts, selected by `Right = S K`. `P` subtracts one down to zero.
+
+```text
+Row := [am] a Pad (Allow m Unit)
+Start := Pair 1 (Zeros Zeros)
+Put := [amdt] Pair (Plus d (P m)) (Sum (Row a m) t)
+Insert := [amu] u (Put a m)
+Bad := Insert 1 3 (Insert 0 2 Start)
+Good := Insert 3 4 (Insert 1 4 (Insert 0 2 Start))
+At 2 (Bad Right) ↝ 1
+At 3 (Bad Right) ↝ 0
+Good K ↝ 8
+```
+
+Why does a finite test work? For each period $m$, write the fractions $0/m,1/m,\ldots,(m-1)/m$ and cross out duplicates across all the rows. Include zero even for an empty list. Call the number left $W$. If the first $W$ counts are one, every later count is one too. The reason is that the difference from the all-ones stream is a fraction of polynomials with numerator of degree less than $W$. If its first $W$ coefficients vanish, that numerator must be zero. For periods 2 and 3, the distinct fractions are $0,1/2,1/3,2/3$. The gap at position 3 shows why the fourth check matters. [The prefix proof](../../research/exact_covers.md#why-a-finite-prefix-suffices)
+
+The SK package computes its own safe bound. All the rows share zero, so inserting period $m$ can add at most $m-1$ fractions. Start at 1 and add $m-1$ per row. `Test` compares this many entries with ones. At a mismatch it passes the position and both counts to the receiver. In these examples 99 signals success. `Eq` selects its first branch when two numerals are equal, `N` adds one, and `Tail` drops the first entry.
+
+```text
+OnesStep := [gh] h 1 (g g)
+Ones := OnesStep OnesStep
+Stop := [uviyf] y
+Walk := [guviyf] ([ab] Eq a b (g (Tail u) (Tail v) (N i) y f) (f i a b)) (u K) (v K)
+Same := [duv] d Walk Stop u v 0
+Test := [u] u ([dt] Same d t Ones)
+Test Bad 99 ([iab] i) ↝ 3
+Test Bad 99 ([iab] a) ↝ 0
+Test Good 99 ([iab] i) ↝ 99
+```
+
+**Why must the largest period repeat?** Group the positions in one common period into a polynomial. A row contributes one power of $t$ for each mark, and exact coverage gives $1+t+\cdots+t^{L-1}$. The cyclotomic factor from the previous lesson cancels the contributions of every smaller period when we evaluate at a primitive root of the largest period $m>1$. The remaining marks from period $m$ must cancel each other. A single mark contributes a nonzero power, so there must be at least two. [Why these terms cancel](../../research/exact_covers.md#why-a-maximal-modulus-repeats)
+
+For a power of a prime the marks must come in complete groups. For example, at largest period 8, a row starting at 3 forces one starting at 7. They merge into the numbers starting at 3 with period 4. Read the code in the opposite direction: `Split a m p` replaces one row by $p$ rows of period $mp$, starting at $a,a+m,\ldots,a+(p-1)m$. It inserts these rows into the supplied package. The last calculation proves that the two count streams in the example agree forever, since eight positions suffice for periods 4 and 8.
+
+```text
+Grow := [mdbu] Pair (Plus b m) (Insert b d u)
+Advance := [mdv] v (Grow m d)
+Split := [ampu] p (Advance m (B m p)) (Pair a u) Right
+Fine := Split 3 4 2 Start
+Coarse := Insert 3 4 Start
+Same 8 (Fine Right) (Coarse Right) 1 ([iab] 0) ↝ 1
+```
+
+There is a shortcut when the only other row covers the even numbers. The rows with period 8 must then cover all the odd numbers. The four rows starting at 1, 3, 5 and 7 combine directly into one row of period 2. In general the combined marks at one period must also repeat with the common period of the other rows.
+
+For two allowed periods $m,n$, the sufficient number is exactly $m+n-\gcd(m,n)$ in the worst case. For 101 and 103 this gives 203 positions out of a common period of 10,403. There are choices of rows that match at the first 202 positions and fail at the next. [Inspect the counts](https://tertiozhang.github.io/algebra-in-sk/#numbers/exact-covers) · [Construct the last possible gap or overlap](../../research/exact_covers.md#two-periods-attain-the-bound)
+
 [Continue to Lesson 8](08-counting.md) to give one number to another. That lesson builds a different addition term by bracket abstraction. Both terms give `m f (n f x)`.

@@ -8,10 +8,10 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
   <link rel="stylesheet" href="lesson.css?v=window1">
-  <script defer src="actions.js?v=cyclo1"></script>
-  <script defer src="symbols.js?v=cyclo1"></script>
-  <script defer src="numbers.js?v=cyclo1"></script>
-  <script defer src="atlas.js?v=cyclo1"></script>
+  <script defer src="actions.js?v=cover1"></script>
+  <script defer src="symbols.js?v=cover1"></script>
+  <script defer src="numbers.js?v=cover1"></script>
+  <script defer src="atlas.js?v=cover1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1404,6 +1404,13 @@ End reading = Ends d (L−d) R</div>
             <p>A label appears once for each incident edge beyond its last. Reordering the word preserves those degrees. Among all different reorderings, the share of trees containing a given edge is the number of occurrences of either endpoint divided by the word length.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prufer_trees.md">The reversible code and the edge-count proof ↗</a>
           </details>
+        </section>
+        <section class="logicLab" id="exact-covers" aria-label="Exact covers">
+          <h2>How many positions certify an infinite cover?</h2>
+          <p>A class 1 mod 4 contains 1, 5, 9 and every fourth number after that. An exact cover includes each position once.</p>
+          <label>Classes to test <select id="coverSelect"></select></label>
+          <p id="coverRows"></p><p id="coverCounts"></p><p id="coverVerdict" aria-live="polite"></p><p id="coverWidth"></p><p id="coverMerges" hidden></p>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/exact_covers.md">The finite test and the repeated largest modulus ↗</a>
         </section>
         <section class="logicLab" id="cyclotomic" aria-label="Cyclotomic coefficients">
           <h2>When does a coefficient first reach −2?</h2>

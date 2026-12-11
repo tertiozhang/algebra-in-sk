@@ -186,6 +186,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [Can the lamps tell you which buttons were pressed?](book/en/natural-numbers.md#can-the-lamps-tell-you-which-buttons-were-pressed) Reverse a divisibility pass by switching the order of two SK actions. The first lit position determines when the whole board returns. [Try the switchboard](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-lamps)
 
+[How many positions certify an infinite cover?](book/en/natural-numbers.md#how-many-positions-certify-an-infinite-cover) Test equality of counting streams, construct a last-position counterexample, and merge the forced rows at a maximal prime-power period. [Inspect a cover](https://tertiozhang.github.io/algebra-in-sk/#numbers/exact-covers)
+
 [Where does the first large coefficient come from?](book/en/natural-numbers.md#where-does-the-first-large-coefficient-come-from) Build a cyclotomic factor from its primes and read a signed coefficient. Three shifts explain the first −2, and clusters of primes give every integer. [Select a coefficient](https://tertiozhang.github.io/algebra-in-sk/#numbers/cyclotomic)
 
 [How can a route describe an integer solution?](book/en/natural-numbers.md#how-can-a-route-describe-an-integer-solution) Read a Markov triple as a route, then run it by replacing coordinates or composing functions on columns. [Compare the realizations](https://tertiozhang.github.io/algebra-in-sk/#numbers/markov-routes)

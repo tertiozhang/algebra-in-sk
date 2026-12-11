@@ -7130,4 +7130,55 @@ Trim (Read 7 Phi105) Right ↝ 2
 
 序号小于 105 时，所有系数的绝对值都不超过 1。同一种计数还能让**任何指定的整数**成为某个系数。例如选 11、13、17、19、23 五个素数，在第 23 位它们各扣一份，任意两步都放不下。这五个素数之积对应的系数就是 $1-5=-4$。把这个奇数序号翻倍，奇数次项全部变号，第 23 位便读出 $+4$。[试着换一个系数](https://tertiozhang.github.io/algebra-in-sk/#numbers/cyclotomic) · [为什么 105 最早，为什么还能继续](../../research/cyclotomic_streams.md)
 
+## 查多少个位置能断定每个数都恰好出现一次？
+
+先在每个偶数上画一个点。另起一行，从 1 出发，每隔 3 个数画一个点，也就是在 1、4、7 等处画点。从 0 开始数两行的点，前四个位置得到 **1、1、1、0**。前三个位置都很完美，到了 3 却一个点都没有。把从 $a$ 出发、步长为 $m$ 的一行记为 $(a,m)$，规定 $0\le a<m$。如果每个非负整数上都恰好有一个点，这几行就构成一个**精确覆盖**。
+
+沿用[只能前进时的计数串](#如果只能前进)。`Unit` 只在开头放一个 1，`Allow m Unit` 在 $m$ 的每个倍数处放一个 1。再做 $a$ 次 `Pad`，把标记整体右移 $a$ 位。`Sum = Zip Zip` 把两串数逐位相加。每份记录存两样东西：用 `K` 取出足以判断覆盖的位置数，用 `Right = S K` 取出计数串。`P` 减一，到零即停。
+
+```text
+Row := [am] a Pad (Allow m Unit)
+Start := Pair 1 (Zeros Zeros)
+Put := [amdt] Pair (Plus d (P m)) (Sum (Row a m) t)
+Insert := [amu] u (Put a m)
+Bad := Insert 1 3 (Insert 0 2 Start)
+Good := Insert 3 4 (Insert 1 4 (Insert 0 2 Start))
+At 2 (Bad Right) ↝ 1
+At 3 (Bad Right) ↝ 0
+Good K ↝ 8
+```
+
+为什么有限次就够？对每个步长 $m$，写出 $0/m,1/m,\ldots,(m-1)/m$。把各行中相等的分数只算一次，剩下的个数记为 $W$；没有行时也保留零。只要前 $W$ 个位置都是 1，往后就一定全是 1。理由是，计数串与全 1 串的差可以写成两个多项式相除，分子的次数小于 $W$。前 $W$ 项全为零，就足以使这个分子为零。对步长 2 和 3，不同的分数是 $0,1/2,1/3,2/3$。前面的例子恰好在第四次检查时才露出空缺。[有限判据的推导](../../research/exact_covers.md#why-a-finite-prefix-suffices)
+
+SK 记录也能自己算出一个足够的界。因为各行都有分数零，每加入一个步长 $m$，至多多出 $m-1$ 个分数。所以从 1 开始，每行加上 $m-1$ 即可。`Test` 把这么多个位置与全 1 串比较。遇到差异，它就把位置、实际个数和预期个数都交给接收者。下面约定 99 表示成功。`Eq` 在两个数相等时选第一个分支，`N` 加一，`Tail` 去掉数串的第一项。
+
+```text
+OnesStep := [gh] h 1 (g g)
+Ones := OnesStep OnesStep
+Stop := [uviyf] y
+Walk := [guviyf] ([ab] Eq a b (g (Tail u) (Tail v) (N i) y f) (f i a b)) (u K) (v K)
+Same := [duv] d Walk Stop u v 0
+Test := [u] u ([dt] Same d t Ones)
+Test Bad 99 ([iab] i) ↝ 3
+Test Bad 99 ([iab] a) ↝ 0
+Test Good 99 ([iab] i) ↝ 99
+```
+
+**为什么最大的步长必须重复？** 取一个共同周期 $L$，把位置 $j$ 的点写成 $t^j$。恰好覆盖一次时，所有行相加得到 $1+t+\cdots+t^{L-1}$。设最大步长为 $m>1$。利用上节的分圆因子，在一个本原 $m$ 次单位根处取值，右边等于零，所有较小步长那几行也各自等于零。剩下的步长 $m$ 的几行必须互相抵消。一行单独留下只贡献一个非零的幂，所以这种步长至少有两行。[为什么可以消去这些行](../../research/exact_covers.md#why-a-maximal-modulus-repeats)
+
+如果这个步长是素数的幂，还能确定哪些行必须一起出现。例如最大步长为 8 时，从 3 开始的行必然伴随从 7 开始的行。合起来，它们就是从 3 开始、步长为 4 的一行。反方向的算子 `Split a m p` 把一行拆成 $p$ 行，新步长都是 $mp$，起点分别是 $a,a+m,\ldots,a+(p-1)m$，并将它们加入给定记录。末行演算核对了合并前后的两条无限计数串：步长 4 和 8 查前八位就够了。
+
+```text
+Grow := [mdbu] Pair (Plus b m) (Insert b d u)
+Advance := [mdv] v (Grow m d)
+Split := [ampu] p (Advance m (B m p)) (Pair a u) Right
+Fine := Split 3 4 2 Start
+Coarse := Insert 3 4 Start
+Same 8 (Fine Right) (Coarse Right) 1 ([iab] 0) ↝ 1
+```
+
+有时可以直接合并好几行。如果其余行只有一行偶数，那么步长为 8 的各行合起来必定就是所有奇数。起点为 1、3、5、7 的四行便能一步合为一行奇数。道理是，某个步长的各行合起来填的正是其余行留下的空位，所以也必须按其余行的共同周期重复。
+
+只允许两种步长 $m,n$ 时，最坏情况恰好要查 $m+n-\gcd(m,n)$ 位。步长 101 与 103 的共同周期是 10,403，而查 203 位就够。也确实有选择各行起点的办法，让前 202 位都正确，下一位才露出空缺或重叠。[切换覆盖和反例](https://tertiozhang.github.io/algebra-in-sk/#numbers/exact-covers) · [构造最后一位才出错的例子](../../research/exact_covers.md#two-periods-attain-the-bound)
+
 [接着读第八课](08-counting.md)，把一个数交给另一个数。那一课用括号抽象写出另一种加法，两种写法都能得到 `m f (n f x)`。

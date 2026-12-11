@@ -1134,6 +1134,32 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
 }
 
 {
+  const inspect = Symbolic.exactCoverTools(SK_NUMBERS);
+  for (const example of SK_NUMBERS.exactCovers.examples) {
+    const {rows, width} = example;
+    const {counts, bound, difference} = inspect(example);
+    const direct = t => rows.filter(([a, m]) => t % m === a).length;
+    let period = 1;
+    for (const [,m] of rows) {
+      let multiple = period;
+      while (multiple % m !== 0) multiple += period;
+      period = multiple;
+    }
+    const all = Array.from({length:period}, (_, t) => direct(t));
+    const i = all.findIndex(n => n !== 1);
+    assert.deepEqual(Array.from(counts), Array.from({length:width}, (_, t) => direct(t)));
+    assert.deepEqual(difference && Array.from(difference), i < 0 ? null : [i, all[i], 1]);
+    assert.equal(bound, rows.reduce((v,[,m]) => v + m - 1, 1));
+    if (i >= 0) assert.equal(example.merges.length, 0);
+    for (const {m, h, phases, bases} of example.merges) {
+      assert.ok(h < m && m % h === 0);
+      for (let t = 0; t < m; t++) assert.equal(phases.includes(t), bases.includes(t % h));
+    }
+  }
+  console.log("Exact covers and first counterexamples over complete periods");
+}
+
+{
   const read = Symbolic.cyclotomicTools(SK_NUMBERS);
   const expected = [-1, 1, 1, -1, -1, -2, -1, 2, -4, 4];
   assert.equal(SK_NUMBERS.cyclotomic.examples.length, expected.length);

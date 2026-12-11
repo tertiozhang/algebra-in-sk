@@ -1604,6 +1604,38 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const inspectCover = Symbolic.exactCoverTools(SK_NUMBERS);
+  const coverSelect = el("coverSelect");
+  for (const [i, example] of SK_NUMBERS.exactCovers.examples.entries()) {
+    const option = document.createElement("option");
+    option.value = String(i);
+    option.textContent = example.name;
+    option.selected = i === 1;
+    coverSelect.appendChild(option);
+  }
+  function drawCover() {
+    const example = SK_NUMBERS.exactCovers.examples[Number(coverSelect.value)];
+    const {counts, bound, difference} = inspectCover(example);
+    el("coverRows").textContent = "Classes: " + example.rows.map(([a,m]) => a + " mod " + m).join("; ") + ".";
+    el("coverCounts").textContent = "Counts from position 0: " + counts.join(", ") + ".";
+    let verdict = "Exact cover. Every nonnegative integer belongs to exactly one class.";
+    if (difference) {
+      const [position, count] = difference;
+      verdict = count === 0 ? "First gap at position " + position + ". No class contains it."
+        : "First overlap at position " + position + ". It belongs to " + count + " classes.";
+    }
+    el("coverVerdict").textContent = verdict;
+    el("coverWidth").textContent = "The periods give a sufficient test of " + example.width +
+      " positions. The SK construction also computes a bound of " + bound + " directly from the rows.";
+    const merges = el("coverMerges");
+    merges.hidden = example.merges.length === 0;
+    merges.textContent = example.merges.map(({m, h, phases, bases}) =>
+      phases.map(a => a + " mod " + m).join(" and ") + " together give " +
+      bases.map(a => a + " mod " + h).join(" and ") + ".").join(" ");
+  }
+  coverSelect.onchange = drawCover;
+  drawCover();
+
   const readCyclotomic = Symbolic.cyclotomicTools(SK_NUMBERS);
   const cyclotomicChoice = el("cyclotomicChoice");
   for (const [index, example] of SK_NUMBERS.cyclotomic.examples.entries()) {
