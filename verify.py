@@ -41,6 +41,7 @@ EXPERIMENTS = (
     "fibonacci_entry", "pair_sums", "sum_boxes", "distinct_squares", "product_windows",
     "forest_inverse",
     "triangular_pairs",
+    "full_products",
     "coprime_gaps",
     "count_separation", "parallel_counts", "carry_groups",
     "first_last", "square", "program_group", "cube_certificate", "partial_extensions",

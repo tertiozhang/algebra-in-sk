@@ -11,6 +11,22 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const {run,direct} = Symbolic.fullProductTools(SK_NUMBERS);
+  let count = 0;
+  for (let k=2;k<=5;k++) for (let i=0;i<k;i++) for (let j=0;j<k;j++) {
+    const {shared,keys,answer} = run(k,i,j);
+    assert.equal(keys.length,[0,0,1,3,5,9][k]);
+    keys.forEach((s,t)=>assert.equal(shared[t],s.includes(i) && s.includes(j) ? 2 : 1));
+    const r = (i+j)%k;
+    assert.deepEqual(Array.from(answer),Array.from({length:k},(_,s)=>
+      s===0 ? 2**(Math.floor((2*k+i+j)/k)-Number(r!==0)) : s===r ? 2 : 1));
+    count++;
+  }
+  assert.deepEqual(Array.from(direct(3,2,1,6)),[24,3]);
+  console.log(count,"k-full products plus a direct square-cube multiplication");
+}
+
+{
   const {times,parts} = Symbolic.triangularPairTools(SK_NUMBERS);
   const inputs = [[0,0],[1,0],[1,1],[2,0],[2,1],[3,0],[2,2],[3,1]];
   const tri = i=>i*(i+1)/2;

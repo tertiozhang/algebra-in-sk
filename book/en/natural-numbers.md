@@ -8318,3 +8318,147 @@ We keep every row of the table. The first prime to check is 5 and it occurs just
 Try to make a row of the table from two kept objects, neither of them the identity (0, 0). By unique prime factorization, the single A must belong to one side. That leaves just copies of E on the other side. We discarded exactly that object.
 
 Every row therefore requires its own starting point. We can use as many copies of E as we like, so we need infinitely many starting points. [This remains true for every choice of representatives](../../research/triangular_pairs.md#the-cost-of-a-closed-choice) provided we keep one member of each flip class and products of kept objects under the original ⋄ are still kept.
+
+## Can we multiply a square and a cube without factoring again?
+
+Write a positive integer as a product of primes. If each prime present occurs at least twice, we can write the number as a square times a cube. For instance, 72 = 2 × 2 × 2 × 3 × 3 = 3² × 2³.
+
+Read `Pair a b` as a² × b³. Require each prime in b to occur at most once. Reuse [DivMod for quotient and remainder](#how-many-full-bags) and [Euclid for the greatest common divisor](#which-totals-can-we-reach). `B` multiplies two natural numbers. `K` selects the first entry and `0` the second.
+
+```text
+B      := S (K S) K
+Pair   := [a b h] h a b
+First  := [d u v] d
+Gcd    := [m n] Euclid m n First First
+Put    := [a b c d g] Pair (B a (B c (B g (B g g))))
+                          (B (DivMod b g K) (DivMod d g K))
+Times  := [p q] p ([a b] q ([c d] Put a b c d (Gcd b d)))
+X      := Pair 3 2
+Y      := Pair 1 6
+
+Gcd 2 6         ⇓ 2
+DivMod 6 2 K    ⇓ 3
+Times X Y K     ⇓ 24
+Times X Y 0     ⇓ 3
+```
+
+`X` represents 72 and `Y` represents 216 = 1² × 6³. The two answers 24 and 3 stand for 24² × 3³ = 15,552.
+
+### Why not multiply matching entries?
+
+That would give (3, 12). The value is right, but 12 = 2 × 2 × 3. The second entry contains two copies of 2, breaking our rule.
+
+Expand `Times X Y` to see how the program moves those two copies.
+
+```text
+Times (Pair 3 2) (Pair 1 6)
+→* Put 3 2 1 6 (Gcd 2 6)
+```
+
+The bases of the cubes, 2 and 6, each contain a 2. Together the cubes supply six copies of 2. Split these into two groups of three and we have the square of 8. Multiply the first entry by this extra 8. In the second entry, remove a 2 from each side.
+
+```text
+3 × 1 × 2 × 2 × 2 = 24
+(2 ÷ 2) × (6 ÷ 2) = 3
+```
+
+In general let g be the part shared by b and d, their greatest common divisor. `Put` uses the identity g³ × g³ = (g³)². Even when g contains several different primes we can move them all at once.
+
+```text
+Z := Pair 1 2
+
+Times Z Z K    ⇓ 8
+Times Z Z 0    ⇓ 1
+```
+
+`Z` represents 8. Multiplying two copies gives (8, 1). All of 64 goes into the square. Without our rule, (1, 4) could also stand for 64.
+
+### Why is there just one allowed pair?
+
+Look at one prime. An even number of copies can go entirely into the square in groups of two. An odd number of copies must be at least three, since we started with at least two. Set aside three for the cube and pair up the rest.
+
+In reverse, a prime can occur in the base of the cube once or not at all. It contributes either 3 or 0 copies. Whether the original count was odd or even determines which. The amount left for the square is then fixed.
+
+The two entries may share primes. For instance, 32 = 2² × 2³. Requiring coprime entries would lose this number.
+
+### What if the minimum is four?
+
+Suppose each prime present occurs at least four times. Start making groups of four. The possible remainders are 0, 1, 2 and 3. With two left over, borrow one complete group of four and put six together.
+
+| Copies left | Where they go |
+| --- | --- |
+| 0 | Everything goes into slot 0 in groups of four |
+| 1 | Set aside five for slot 1 and group the rest in fours |
+| 2 | Set aside six for slot 2 and group the rest in fours |
+| 3 | Set aside seven for slot 3 and group the rest in fours |
+
+Now (a, b, c, d) stands for a⁴ × b⁵ × c⁶ × d⁷. Across slots 1, 2 and 3, each prime may occur at most once. Slot 0 is unrestricted.
+
+Pairing each of the three extra slots on the left with each of the three on the right would take nine greatest common divisor tests. Can one test answer several questions at once?
+
+Write `{1,2}` for a test that multiplies slots 1 and 2 on each side and takes the greatest common divisor of the two products. The program found five tests.
+
+```text
+{1}   {3}   {1,2}   {1,3}   {2,3}
+```
+
+There is no separate test of slot 2. Take (1, 1, 2, 1) for both inputs. Each stands for 2⁶. The five answers in order are 1, 1, 2, 1 and 2. The two groups that see the prime are {1,2} and {2,3}. Their only common slot is 2. Each side contributes six copies of 2, giving twelve copies in all. These make three groups of four. Put 2³ = 8 in slot 0 and 1 everywhere else.
+
+```text
+(1, 1, 2, 1) × (1, 1, 2, 1) → (8, 1, 1, 1)
+2⁶ × 2⁶ = 8⁴ = 4,096
+```
+
+The same five answers can handle many primes at once, using only multiplication and exact division without factoring again. Fix each test's subsets in advance and allow only multiplication and exact division afterwards. Under these rules four questions cannot suffice.
+
+| Minimum copies per prime | Individual tests | Fewest grouped tests |
+| --- | --- | --- |
+| 2 | 1 | 1 |
+| 3 | 4 | 3 |
+| 4 | 9 | 5 |
+| 5 | 16 | 9 |
+
+We are counting distinct questions. If an answer is needed several times, reducing the fully expanded SK expression may compute it several times. [Try the five tests](https://tertiozhang.github.io/algebra-in-sk/#numbers/full-products) · [Formulas and lower bounds](../../research/full_products.md)
+
+### Using all five answers together
+
+Let the two inputs be (1, 2, 3, 5) and (1, 2, 5, 3). Ask the same five questions.
+
+| Name | Slots | Numbers compared | Greatest common divisor |
+| --- | --- | --- | --- |
+| P | 1 | 2 and 2 | 2 |
+| Q | 3 | 5 and 3 | 1 |
+| R | 1, 2 | 6 and 10 | 2 |
+| V | 1, 3 | 10 and 6 | 2 |
+| U | 2, 3 | 15 and 15 | 15 |
+
+These letters are local names for the five answers. First multiply matching entries, giving 1, 4, 15 and 15. These are the starting numbers on the four lines below.
+
+```text
+Slot 0    1 × R × V³ × U² ÷ (P³ × Q³) = 450
+Slot 1    4 × U ÷ (R × V)              = 15
+Slot 2   15 × P² × Q² ÷ (R × U)       = 2
+Slot 3   15 × R ÷ (V × U)              = 1
+```
+
+For example, slot 1 gives 4 × 15 ÷ (2 × 2) = 15. The result is (450, 15, 2, 1). These formulas work for any two valid four-slot inputs. Change the starting number on each line to the corresponding product of matching entries.
+
+### Why does grouping save a question?
+
+Use three slots to see the trick. Set aside slot 0. Call the remaining two entries u and v on the left, x and y on the right. Testing all pairs takes four greatest common divisors. Start with just three.
+
+```text
+P = Gcd u x
+Q = Gcd v y
+R = Gcd (B u v) (B x y)
+```
+
+R contains every shared prime. Because the two entries on each side are coprime, each shared prime belongs to just one of the four pairings. Divide P and Q out of R. What remains comes from the two cross pairings. Either way a group of four meets a group of five. All nine copies go to the same place, so it is enough to know the cross pairings together.
+
+Compare a familiar calculation.
+
+```text
+(u + v) × (x + y) − ux − vy = uy + vx
+```
+
+Combine first and remove the two known pieces to recover the two cross terms at once. For groups of primes we combine by multiplying and remove by exact division. This idea extends to more slots. [Three questions translated into a multiplication formula](../../research/full_products.md#a-complete-translation-with-three-slots)

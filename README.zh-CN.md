@@ -192,6 +192,8 @@
 
 [最多要等多久才能碰到一个互素的数？](book/zh/natural-numbers.md#最多要等多久才能碰到一个互素的数) 合并相邻间距，算出最长区段的端点，并解释更长的区段为何不可能。[切换素数](https://tertiozhang.github.io/algebra-in-sk/#numbers/coprime-gaps)
 
+[平方乘立方，怎样直接相乘？](book/zh/natural-numbers.md#平方乘立方怎样直接相乘) 两份表示相乘，不必重新分解素因子。每种素因子至少出现五次时，逐格配对要查 16 次最大公因数。只许预先分组选格、再用乘法和整除，恰好 9 次就够。[操作分组](https://tertiozhang.github.io/algebra-in-sk/#numbers/full-products) · [为什么能转成多项式乘法](research/full_products.md)
+
 [两堆三角形的点怎样相乘？](book/zh/natural-numbers.md#两堆三角形的点怎样相乘) 翻转一个输入，16 就从 1 + 15 变成 6 + 10。按大小整理会破坏结合律。每对翻面只保留一个代表并要求乘法封闭，即使只用素数 5 和 13，也需要无穷多个起点。[翻转点阵](https://tertiozhang.github.io/algebra-in-sk/#numbers/triangular-pairs) · [证明与边界](research/triangular_pairs.md)
 
 [一次能撤销几层？](book/zh/natural-numbers.md#一次能撤销几层) 只允许按固定的非负整数份数扣掉前面的输出，三叉树算子最多能一次撤销五层。改到六层，头三个数就排除了所有这样的方案。分叉规则取 1、2、2 时，拆开重组可把七层的撤销从四次降到三次。[试算五层和六层](https://tertiozhang.github.io/algebra-in-sk/#numbers/forest-inverse) · [构造与最少次数](research/forest_inverse.md)
@@ -411,7 +413,7 @@ python3 -B verify.py
 
 第一条命令会找到 K 和 S K，并打印规约过程。第二条同时寻找一种打包方式和两个解包算子。[求解器](research/synthesize.py)默认搜索至多三个叶子的函数体，每侧至多规约 64 步。找到公共规约结果可以作为证明，预算耗尽时结论仍然是未知。
 
-`verify.py` 依次运行 181 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 依次运行 182 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

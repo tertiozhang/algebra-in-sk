@@ -1604,6 +1604,65 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const fullTools = Symbolic.fullProductTools(SK_NUMBERS);
+  const fullK = el("fullK"), fullLeft = el("fullLeft"), fullRight = el("fullRight");
+  const fullPower = e=>"²³⁴⁵⁶⁷⁸⁹"[e-2];
+  function drawFullProduct() {
+    const k = Number(fullK.value), i = Number(fullLeft.value), j = Number(fullRight.value);
+    const {keys,shared,answer} = fullTools.run(k,i,j);
+    const table = el("fullTable");
+    table.replaceChildren();
+    function row(label,values,heading=false) {
+      const tr = table.insertRow();
+      for (const [pos,v] of [label,...values].entries()) {
+        const cell = document.createElement(heading || !pos ? "th" : "td");
+        if (heading || !pos) cell.scope = !pos ? "row" : "col";
+        cell.textContent = v;
+        if (!heading && label!=="Power" && pos && v!==1) cell.className = "fullActive";
+        tr.append(cell);
+      }
+    }
+    const range = Array.from({length:k},(_,t)=>t);
+    row("Slot",range,true);
+    row("Power",range.map(t=>k+t));
+    row("Left",range.map(t=>t===i ? 2 : 1));
+    row("Right",range.map(t=>t===j ? 2 : 1));
+    row("Product",answer);
+    el("fullCount").textContent = (k-1)**2+" individual "+((k-1)**2===1 ? "test" : "tests")+" · "+keys.length+
+      (keys.length===1 ? " grouped test" : " grouped tests")+" at minimum";
+    const groups = el("fullGroups");
+    groups.replaceChildren();
+    keys.forEach((s,t)=>{
+      const b = document.createElement("span");
+      b.textContent = "{"+s.join(", ")+"} → "+shared[t];
+      if (shared[t]!==1) b.className="fullHit";
+      groups.append(b);
+    });
+    const e = 2*k+i+j, r = e%k;
+    el("fullExplain").textContent = r ?
+      "The exponents add to "+e+". Put one 2 in slot "+r+" for power "+(k+r)+
+      ". The remaining exponent "+(e-k-r)+" is a multiple of "+k+" and goes into slot 0." :
+      "The exponents add to "+e+", a multiple of "+k+". Slot 0 holds 2 cubed. The other slots are empty.";
+    const formula = answer.flatMap((x,t)=>x===1 ? [] : [x+fullPower(k+t)]).join(" × ");
+    el("fullEquation").textContent = "2"+fullPower(k+i)+" × 2"+fullPower(k+j)+" = "+formula+
+      " = "+(2**(2*k+i+j)).toLocaleString("en-US");
+  }
+  function initFullSlots() {
+    const k = Number(fullK.value);
+    for (const select of [fullLeft,fullRight]) {
+      select.replaceChildren();
+      for (let t=1;t<k;t++) select.add(new Option(t+" (power "+(k+t)+")",t));
+      select.value = String(Math.min(2,k-1));
+    }
+    drawFullProduct();
+  }
+  fullK.onchange = initFullSlots;
+  fullLeft.onchange = fullRight.onchange = drawFullProduct;
+  initFullSlots();
+  const fullPair = fullTools.direct(3,2,1,6);
+  el("fullDirect").textContent = "72 × 216 = (3² × 2³) × (1² × 6³)\n"+
+    "gcd(2, 6) = 2\nProduct = "+fullPair[0]+"² × "+fullPair[1]+"³ = 15,552";
+
   const triPairs = Symbolic.triangularPairTools(SK_NUMBERS);
   const triChoices = [[0,0],[1,0],[1,1],[2,0],[2,1],[3,0],[2,2],[3,1]];
   const triLeft = el("triLeft"), triRight = el("triRight");

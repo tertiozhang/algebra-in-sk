@@ -194,6 +194,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [How long can the wait for a coprime integer be?](book/en/natural-numbers.md#how-long-can-the-wait-for-a-coprime-integer-be) Join neighboring gaps and find the endpoints of a longest run. [Change the new prime](https://tertiozhang.github.io/algebra-in-sk/#numbers/coprime-gaps)
 
+[Can we multiply a square and a cube without factoring again?](book/en/natural-numbers.md#can-we-multiply-a-square-and-a-cube-without-factoring-again) Multiply two factored forms directly. For 5-full numbers, testing every pair would take 16 gcds. With fixed subsets followed by multiplication and exact division, the minimum is 9. [Try the tests](https://tertiozhang.github.io/algebra-in-sk/#numbers/full-products) · [Why polynomial multiplication appears](research/full_products.md)
+
 [How do you multiply two pairs of triangles?](book/en/natural-numbers.md#how-do-you-multiply-two-pairs-of-triangles) One flip turns 1 + 15 into 6 + 10. Sorting by size breaks associativity. Keeping one representative per flip class and requiring closure forces infinitely many generators even with just 5 and 13. [Flip the dots](https://tertiozhang.github.io/algebra-in-sk/#numbers/triangular-pairs) · [Proof and scope](research/triangular_pairs.md)
 
 [How many layers can we undo at once?](book/en/natural-numbers.md#how-many-layers-can-we-undo-at-once) Subtract a fixed sum of earlier outputs with nonnegative integer weights. One subtraction can undo five ternary tree layers. The first three entries rule out six. With branching rules 1, 2 and 2, splitting the layers gives a three-stage inverse where grouping whole layers needs four. [Try both depths](https://tertiozhang.github.io/algebra-in-sk/#numbers/forest-inverse) · [Construction and lower bound](research/forest_inverse.md)
@@ -409,7 +411,7 @@ python3 -B verify.py
 
 The first query returns `K` and `S K`. The second searches for a constructor and two projections together. A common reduct is evidence for an equation under arbitrary substitution. Exhausting the search budget leaves the question open. The [solver](research/synthesize.py) defaults to bodies with at most three leaves and 64 reduction steps per side.
 
-`verify.py` runs 181 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 182 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=triangles1">
-  <script defer src="actions.js?v=triangles1"></script>
-  <script defer src="symbols.js?v=triangles1"></script>
-  <script defer src="numbers.js?v=triangles1"></script>
-  <script defer src="atlas.js?v=triangles1"></script>
+  <link rel="stylesheet" href="lesson.css?v=fullprod1">
+  <script defer src="actions.js?v=fullprod1"></script>
+  <script defer src="symbols.js?v=fullprod1"></script>
+  <script defer src="numbers.js?v=fullprod1"></script>
+  <script defer src="atlas.js?v=fullprod1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -952,6 +952,31 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/path_parity.md">Proof and classification of the rules ↗</a>
             <details><summary>Expanded SK terms</summary><div class="skline" id="gpCode"></div></details>
           </details>
+        </section>
+        <section class="logicLab" id="full-products" aria-labelledby="fullTitle">
+          <h2 id="fullTitle">How many gcds does this product need?</h2>
+          <p>A positive integer is k-full if each of its primes occurs at least k times. Write it as a product of k powers. Slot 0 holds any positive integer. Across all other slots each prime can occur at most once.</p>
+          <p>Follow the prime 2. Pick its slot in each input. The table shows the factors before taking powers. Each group below tests for a shared factor in the listed slots.</p>
+          <div class="logicInputs">
+            <label>k <select id="fullK"><option>2</option><option>3</option><option selected>4</option><option>5</option></select></label>
+            <label>Left slot <select id="fullLeft"></select></label>
+            <label>Right slot <select id="fullRight"></select></label>
+          </div>
+          <div aria-live="polite">
+            <table id="fullTable" aria-label="Input and output factors by power"></table>
+            <p id="fullCount"></p>
+            <div id="fullGroups"></div>
+            <p id="fullEquation"></p>
+            <p id="fullExplain"></p>
+          </div>
+          <details>
+            <summary>What does a group test do?</summary>
+            <p>Multiply the selected extra slots on the left. Do the same on the right. Take the greatest common divisor (gcd) of the two products. A green result means the group contains the prime on both sides.</p>
+            <p>The groups are fixed before seeing the inputs. Only multiplication and exact division are allowed afterwards. The minimum holds even if a test uses different groups on its two sides. It counts tests across all primes at once. It does not measure SK reductions.</p>
+            <p>SK computes the gcds, then the browser repacks their readings as Church numbers for the SK output formula. Here is a separate, direct SK product with several primes at k = 2.</p>
+            <div class="skline" id="fullDirect"></div>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/full_products.md">From grouped gcds to polynomial multiplication ↗</a>
         </section>
         <section class="logicLab" id="triangular-pairs" aria-labelledby="triHeading">
           <h2 id="triHeading">Can the order of two triangles change a product?</h2>
