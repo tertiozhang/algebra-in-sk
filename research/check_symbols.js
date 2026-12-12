@@ -11,6 +11,47 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const {rows,read,report} = Symbolic.inverseTotientTools(SK_NUMBERS);
+  const gcd = (x,y)=>y ? gcd(y,x%y) : x;
+  const phi = x=>Array.from({length:x},(_,i)=>gcd(i+1,x)===1).filter(Boolean).length;
+  const full = Array.from({length:2*24*24},(_,i)=>i+1).map(x=>[x,phi(x)]);
+  let requests = 0;
+  for (const row of rows) {
+    for (let mask=0;mask<2**row.ps.length;mask++) {
+      const allowed = new Set(row.ps.filter((_,i)=>mask>>i & 1));
+      const expected = full.filter(([x,y])=>y===row.t && row.ps.every(p=>allowed.has(p) || x%p!==0));
+      assert.deepEqual(Array.from(read(row,allowed).values), expected.map(([x])=>x));
+      requests++;
+    }
+    for (const d of row.ds) {
+      const result = read(row,new Set(row.ps),d);
+      assert.deepEqual(Array.from(result.values),full.filter(([,y])=>y===d).map(([x])=>x));
+    }
+  }
+  for (let b=1;b<=5;b++) for (let a=0;a<=58;a++) {
+    const {target,divisor,first,answers,factors,available} = report(b,a);
+    assert.equal(first,[null,undefined,12,46,40,58][b]);
+    assert.deepEqual(Array.from(available),[[],[],[12,44],[46],[40,56],[58]][b]);
+    if (b===1 || b===5) {
+      assert.ok(divisor>1 && BigInt(divisor)<target+1n);
+      assert.equal((target+1n)%BigInt(divisor),0n);
+    }
+    assert.equal(answers.length,a===first ? 2 : a>first ? 1 : 0);
+    for (const answer of answers) {
+      let x = answer, value = 1n;
+      for (const q of factors) {
+        assert.equal(x%q,0n);
+        x/=q;
+        value*=q-1n;
+      }
+      assert.equal(x & (x-1n),0n);
+      assert.equal(value*(x===1n ? 1n : x/2n),target);
+    }
+  }
+  console.log(requests+" inverse totient requests and 295 large targets");
+}
+
+{
   const {rows,nextRound,run,selection,counts} = Symbolic.primitiveMoveTools(SK_NUMBERS);
   for (let n=1n;n<=1000n;n++) {
     let p = 1n, d = 1, total = n;

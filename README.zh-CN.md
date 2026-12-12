@@ -192,6 +192,8 @@
 
 [最多要等多久才能碰到一个互素的数？](book/zh/natural-numbers.md#最多要等多久才能碰到一个互素的数) 合并相邻间距，算出最长区段的端点，并解释更长的区段为何不可能。[切换素数](https://tertiozhang.github.io/algebra-in-sk/#numbers/coprime-gaps)
 
+[哪些数恰好有八个数和它互素？](book/zh/natural-numbers.md#哪些数恰好有八个数和它互素) 同一张 SK 表能列出五个答案，也能直接计数和求和。再看为什么某些互素计数用一个素数永远做不到，两个素数相乘却能做到。[试试逆向搜索](https://tertiozhang.github.io/algebra-in-sk/#numbers/inverse-totients) · [研究日志](研究日志.md#inverse-totients)
+
 [怎样选出最多的数又不让一个整除另一个？](book/zh/natural-numbers.md#怎样选出最多的数又不让一个整除另一个) 每次把一张卡换成它的一半，就能从上半区走到每种最大选法。26 张卡最坏要三轮，28 张却只要两轮。让三进制数字直接算出轮数。[试着换卡](https://tertiozhang.github.io/algebra-in-sk/#numbers/primitive-moves) · [研究日志](研究日志.md#primitive-moves)
 
 [哪些选法能乘出平方数？](book/zh/natural-numbers.md#哪些选法能乘出平方数) 三个开关给出六张卡片的全部七种非空选法。只改读卡顺序，判断同一个问题要记住的东西就会不同。[试着选卡](https://tertiozhang.github.io/algebra-in-sk/#numbers/square-subsets) · [推导与边界](研究日志.md#square-subsets)

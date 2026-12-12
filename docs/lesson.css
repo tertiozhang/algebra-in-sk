@@ -752,3 +752,17 @@
 #pmCalc input{font:inherit;min-width:0;width:min(100%,265px);border:1px solid #c5cbe0;border-radius:7px;background:white;color:var(--ink);padding:7px 9px;margin-left:4px}
 #pmCalc output{display:block;white-space:pre-line;overflow-wrap:anywhere;margin-top:10px;line-height:1.6;font-variant-numeric:tabular-nums;color:#36367d}
 @media(max-width:520px){#pmActions{grid-template-columns:1fr 1fr}#pmCards span{min-width:29px}#pmActions button{padding:6px 3px}}
+
+#ivPrimes,#ivValues{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#ivPrimes label{display:flex;align-items:center;gap:4px;padding:4px;cursor:pointer}
+#ivPrimes input,#ivA{accent-color:var(--accent);margin:0;vertical-align:middle}
+#ivExponent{display:inline-block;min-width:2ch;font-variant-numeric:tabular-nums}
+#ivSmall,#ivLarge{border-radius:12px;background:#f5f6fa;padding:16px}
+#ivValues button{font:inherit;color:#423898;background:white;border:1px solid #b4afd9;border-radius:8px;min-width:46px;padding:6px 10px;cursor:pointer}
+#ivValues button[aria-pressed=true]{background:#5142cd;border-color:#5142cd;color:white}
+#ivSmall p,#ivLarge p{margin:8px 0 0}
+#ivValues:empty + #ivTotal{margin:0}
+#ivTotal,#ivLarge strong{color:#225e51;font-weight:650}
+#ivWitness{overflow-wrap:anywhere;font-size:.9rem;font-variant-numeric:tabular-nums;margin-top:10px}
+#ivWitness div + div{margin-top:4px}
+@media(max-width:520px){#inverse-totients .logicInputs label:first-child{flex-basis:auto}#ivPrimes{gap:4px}}

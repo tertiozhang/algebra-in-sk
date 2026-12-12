@@ -8960,3 +8960,107 @@ Read (Run (Span (D₁ (D₁ End))) All) First ⇓ 2
 Each digit receives three items l, t and r. The length so far is l. The flag t says whether the first digit after skipping all leading ones is a two. If there is no such digit the flag says no. The last item r holds the round count. When we put a one on the left, `t l (N l)` chooses the old length or the new length. Use `Span` to read the last item once the word is complete, with no leading zeros.
 
 In the last line, the round count calculated from “11” goes straight into the eight-card `Run`. One operation returns the number that runs another. [Swap the cards or try a larger n](https://tertiozhang.github.io/algebra-in-sk/#numbers/primitive-moves)
+
+## Which numbers have exactly eight coprime partners?
+
+Write the numbers from 1 to 15. Cross out multiples of 3, then multiples of 5. What remains?
+
+```text
+1  2  4  7  8  11  13  14
+```
+
+Each of these numbers has only one positive factor in common with 15, namely 1. Two such numbers are **coprime**. Write φ(n) for the number of partners coprime to n among 1 through n. This is Euler’s totient. We just found φ(15) = 8. Given only 8, how can we recover 15 and every other answer?
+
+### Give the symbols a job
+
+Prepare four cells for answers with counts 1, 2, 4 and 8. Start with the number 1. It is coprime to itself, so it belongs in the first cell. Process the primes 2, 3 and 5 in turn. Each row reads only the previous row.
+
+Use 0 = K I, 1 = I, 2 = N 1 and so on. Here `N` takes one more step, `Add` adds and `B` multiplies two iteration counts. Brackets name the inputs in order. Each definition expands to S and K.
+
+```text
+I   := S K K
+B   := S (K S) K
+N   := S B
+Add := B S (B B)
+
+Two := [a m x f h] f ([b c d e] h
+           (a b (m x b))
+           (a (a c (m x c)) (m (m x x) b))
+           (a (a (a d (m x d)) (m (m x x) c))
+              (m (m x (m x x)) b))
+           (a (a (a (a e (m x e)) (m (m x x) d))
+                 (m (m x (m x x)) c))
+              (m (m x (m x (m x x))) b)))
+Three := [a m x f h] f ([b c d e] h
+           b (a c (m x b)) (a d (m x c)) (a e (m x d)))
+Five  := [a m x f h] f ([b c d e] h
+           b c (a d (m x b)) (a e (m x c)))
+
+Grid := [a m z u x y w]
+           Five a m w (Three a m y (Two a m x ([h] h u z z z)))
+Last := [b c d e] e
+```
+
+Start with the shortest update, `Five`. The letters b, c, d and e stand for the four old cells. The last cell becomes `a e (m x c)`. Keep e and also combine the contents of the second cell c with the label x for 5. Use a to merge alternatives and m to combine labels. Why the second cell? Since φ(5) = 4, the earlier number must contribute 8 ÷ 4 = 2.
+
+### Fill the cells by hand
+
+For a prime q, only q itself is crossed out among 1 through q. That leaves q−1. Up to q² we cross out one in every q, leaving q(q−1). Each extra factor of q multiplies that count by q.
+
+When two coprime numbers multiply, their counts multiply too. For 3 and 5, put each number from 1 through 15 in a grid. Its remainder on division by 3 gives the row, and its remainder on division by 5 gives the column. Two distinct numbers in one cell would differ by a multiple of both 3 and 5, at least 15. So every cell gets exactly one number. Cross out the row and column for remainder zero. This leaves 2 × 4 cells. The same reasoning works for any coprime pair.
+
+Every prime factor q contributes a factor q−1 to the count, so q−1 must divide 8. Add 1 to each of 1, 2, 4 and 8. We get 2, 3, 5 and 9. Only the first three are prime.
+
+| Primes allowed so far | φ = 1 | φ = 2 | φ = 4 | φ = 8 |
+| --- | --- | --- | --- | --- |
+| None | 1 | — | — | — |
+| 2 | 1, 2 | 4 | 8 | 16 |
+| 2, 3 | 1, 2 | 3, 4, 6 | 8, 12 | 16, 24 |
+| 2, 3, 5 | 1, 2 | 3, 4, 6 | 5, 8, 10, 12 | 15, 16, 20, 24, 30 |
+
+Look at the first cell. Since 2 contributes a factor of 1, keep both 1 and 2. At the last step, multiply 3, 4 and 6 from the second cell of the previous row by 5. We gain 15, 20 and 30. Together with 16 and 24, these give all the answers.
+
+### Change the labels to change the question
+
+The first four inputs to `Grid` say how to merge alternatives, how to combine labels, what goes in an empty cell and what starts the first cell. The next three label 2, 3 and 5 in order. The final input `Last` reads just the last cell.
+
+```text
+Grid Add B 0 1  1 1 1  Last ⇓ 5
+Grid Add B 0 1  2 3 5  Last ⇓ 105
+
+Grid Add B 0 1  1 1 0  Last ⇓ 2
+Grid Add B 0 1  2 3 0  Last ⇓ 40
+```
+
+With every prime labelled 1, each answer contributes 1, giving a count of 5. With each prime labelled by itself, the answers add up to 105. Change the label for 5 to zero and every multiple of 5 contributes zero. This leaves 16 and 24, with sum 40.
+
+Replace `Last` with three other readers. Can you check each sum against the first three cells of the final row?
+
+```text
+Grid Add B 0 1  2 3 5  ([b c d e] b) ⇓ 3
+Grid Add B 0 1  2 3 5  ([b c d e] c) ⇓ 13
+Grid Add B 0 1  2 3 5  ([b c d e] d) ⇓ 35
+```
+
+### Hand over the answers one at a time
+
+Wrap each number in a list of one item. `Union` joins two lists. `Cross B` takes one item from each side and hands the reader the product for every possible pair.
+
+```text
+Empty  := [h z] z
+Single := [x h z] h x z
+Union  := [u v h z] u h (v h z)
+Cross  := [m u v h z] u ([x r] v ([y w] h (m x y) w) r) z
+
+All := Grid Union (Cross B) Empty (Single 1)
+            (Single 2) (Single 3) (Single 5) Last
+
+All ([v r] N r)     0 ⇓ 5
+All ([v r] Add v r) 0 ⇓ 105
+```
+
+The list `All` can itself take part in a calculation. It supplies an item v and the result r of processing the rest. The first reader adds one to r. The second adds v to r. Again we get 5 and 105. This time both readers receive the entire list.
+
+**Try it.** Change the target to 14. To supply a factor of 7, could a prime q have q−1 equal to 7 or 14? Could a second copy of 7 help? That would also bring in 7−1 = 6, which does not divide 14. Ruling out both sources proves that the empty list is complete.
+
+[Choose the allowed primes](https://tertiozhang.github.io/algebra-in-sk/#numbers/inverse-totients) · [Generate the terms](../../research/inverse_totients.py) · [A larger example](../../research/inverse_totients.md)

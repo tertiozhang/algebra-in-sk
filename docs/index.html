@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=pm1">
-  <script defer src="actions.js?v=pm1"></script>
-  <script defer src="symbols.js?v=pm1"></script>
-  <script defer src="numbers.js?v=pm1"></script>
-  <script defer src="atlas.js?v=pm1"></script>
+  <link rel="stylesheet" href="lesson.css?v=phi1">
+  <script defer src="actions.js?v=phi1"></script>
+  <script defer src="symbols.js?v=phi1"></script>
+  <script defer src="numbers.js?v=phi1"></script>
+  <script defer src="atlas.js?v=phi1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -952,6 +952,32 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/path_parity.md">Proof and classification of the rules ↗</a>
             <details><summary>Expanded SK terms</summary><div class="skline" id="gpCode"></div></details>
           </details>
+        </section>
+        <section class="logicLab" id="inverse-totients" aria-labelledby="ivTitle">
+          <h2 id="ivTitle">Which numbers have eight coprime partners?</h2>
+          <p>Count the numbers from 1 to <i>n</i> that share no factor greater than 1 with <i>n</i>. This count is φ(<i>n</i>). Work backwards from a count and select an answer to check its partners. Uncheck a prime to exclude its multiples.</p>
+          <div class="logicInputs">
+            <label>Find φ(n) = <select id="ivTarget"></select></label>
+            <div id="ivPrimes" role="group" aria-label="Allowed prime factors"></div>
+          </div>
+          <div id="ivSmall" aria-live="polite">
+            <div id="ivValues" role="group" aria-label="Select a number"></div>
+            <p id="ivTotal"></p>
+            <p id="ivPartners"></p>
+          </div>
+          <h3>Can a product succeed when a single prime cannot?</h3>
+          <p>Set <i>p</i> = 271129. Try to make φ(n) = 2<sup>a</sup> × <i>p</i><sup>b</sup>. For a prime <i>n</i>, the count is <i>n</i> − 1. For two different primes, their counts multiply. At <i>b</i> = 5, compare 57 and 58. Then switch to <i>b</i> = 1.</p>
+          <div class="logicInputs">
+            <label>Power <i>b</i> <select id="ivB"></select></label>
+            <label>Power <i>a</i> <input id="ivA" type="range" min="0" max="58" value="58"> <output id="ivExponent" for="ivA"></output></label>
+          </div>
+          <div id="ivLarge" aria-live="polite">
+            <strong id="ivFirst"></strong>
+            <p id="ivReason"></p>
+            <div id="ivWitness"></div>
+          </div>
+          <p>Python certifies the primes. Closed SK terms combine the choices and read a repeating list of divisors. The browser multiplies the large factors and checks small partners directly.</p>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/inverse_totients.md">Why 58 is the first possible exponent</a>
         </section>
         <section class="logicLab" id="primitive-moves" aria-labelledby="pmTitle">
           <h2 id="pmTitle">How many cards can we keep without one dividing another?</h2>

@@ -1604,6 +1604,90 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const ivTools = Symbolic.inverseTotientTools(SK_NUMBERS);
+  const ivTarget = el("ivTarget"), ivA = el("ivA"), ivB = el("ivB");
+  for (const {t} of ivTools.rows) ivTarget.add(new Option(t,t));
+  for (let b = 1; b <= 5; b++) ivB.add(new Option(b,b));
+  ivB.value = "5";
+  function ivChoose() {
+    const row = ivTools.rows[ivTarget.selectedIndex];
+    const allowed = new Set(row.ps);
+    el("ivPrimes").replaceChildren("Allow");
+    for (const p of row.ps) {
+      const label = document.createElement("label"), input = document.createElement("input");
+      input.type = "checkbox";
+      input.checked = true;
+      input.onchange = () => {
+        if (input.checked) allowed.add(p);
+        else allowed.delete(p);
+        render();
+      };
+      label.append(input,String(p));
+      el("ivPrimes").append(label);
+    }
+    function render() {
+      const {values,count,sum} = ivTools.read(row,allowed);
+      const buttons = el("ivValues");
+      buttons.replaceChildren();
+      el("ivTotal").textContent = count+" solution"+(count===1 ? "" : "s")+" · Sum "+sum;
+      const partners = el("ivPartners");
+      if (!count) {
+        partners.textContent = row.t===14 || row.t===7 ?
+          "Neither 8 nor 15 is prime. A repeated 7 would need a factor of 6 in the target. No prime power can supply the 7." :
+          "No solution with these prime factors. Allow more primes to try again.";
+        return;
+      }
+      function gcd(x,y) { return y ? gcd(y,x%y) : x; }
+      function select(n) {
+        const xs = Array.from({length:n},(_,i)=>i+1).filter(x=>gcd(x,n)===1);
+        partners.textContent = "φ("+n+") = "+xs.length+"   ·   "+xs.join(", ");
+        for (const button of buttons.children)
+          button.setAttribute("aria-pressed",String(+button.textContent===n));
+      }
+      for (const n of values) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = n;
+        button.onclick = () => select(n);
+        buttons.append(button);
+      }
+      select(values[0]);
+    }
+    render();
+  }
+  function ivLarge() {
+    const a = +ivA.value, b = +ivB.value;
+    const {first,target,divisor,answers,factors} = ivTools.report(b,a);
+    el("ivExponent").textContent = a;
+    el("ivFirst").textContent = first===undefined ? "No solution for any exponent a" :
+      (answers.length ? "Possible" : "No solution")+" · First possible at a = "+first;
+    const explanation = [
+      "", "One prime would have to supply p on its own. The repeating divisors rule out every candidate.",
+      "One prime can supply both copies of p. It needs at least 12 factors of 2.",
+      "All three copies of p must come from one prime. Its lowest cost is 46.",
+      "Using the same prime twice would introduce an unwanted factor. A single prime needs 40 factors of 2. Two distinct primes need at least 56.",
+      "Split five copies of p into two and three. The cheapest primes need 12 + 46 = 58 factors of 2."
+    ];
+    el("ivReason").textContent = (divisor ? "The target plus 1 is divisible by "+divisor+". " : "")+explanation[b];
+    const results = el("ivWitness");
+    results.replaceChildren();
+    function line(text) {
+      const part = document.createElement("div");
+      part.textContent = text;
+      results.append(part);
+    }
+    line("Target = "+target);
+    if (answers.length) {
+      if (factors.length>1) line("Prime pair = "+factors.join(" × "));
+      line(answers.length===2 ? "Both solutions" : "One example");
+      for (const n of answers) line("n = "+n);
+    }
+  }
+  ivTarget.onchange = ivChoose;
+  ivA.oninput = ivB.onchange = ivLarge;
+  ivChoose();
+  ivLarge();
+
   const pmTools = Symbolic.primitiveMoveTools(SK_NUMBERS);
   const pmSize = el("pmSize"), pmNext = el("pmNext"), pmReset = el("pmReset");
   pmTools.rows.forEach((r,i)=>pmSize.add(new Option("1 to "+2*r.n,i)));

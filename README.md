@@ -194,6 +194,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [How long can the wait for a coprime integer be?](book/en/natural-numbers.md#how-long-can-the-wait-for-a-coprime-integer-be) Join neighboring gaps and find the endpoints of a longest run. [Change the new prime](https://tertiozhang.github.io/algebra-in-sk/#numbers/coprime-gaps)
 
+[Which numbers have exactly eight coprime partners?](book/en/natural-numbers.md#which-numbers-have-exactly-eight-coprime-partners) Read five answers, their count or their sum from one SK table. Then see how two primes together can reach a totient that a single prime can never reach. [Try the inverse search](https://tertiozhang.github.io/algebra-in-sk/#numbers/inverse-totients) · [Proof and scope](research/inverse_totients.md)
+
 [How many cards can we keep without one dividing another?](book/en/natural-numbers.md#how-many-cards-can-we-keep-without-one-dividing-another) Reach every maximum selection by halving cards. The worst case takes three independent rounds for 26 cards and two for 28. Base-three digits act as SK operators to compute the bound. [Swap cards](https://tertiozhang.github.io/algebra-in-sk/#numbers/primitive-moves) · [Proof and scope](research/primitive_moves.md)
 
 [Which selections multiply to a square?](book/en/natural-numbers.md#which-selections-multiply-to-a-square) Three switches give all seven nonempty selections from six cards. Read the cards in a different order and the same question can take more memory. [Flip the cards](https://tertiozhang.github.io/algebra-in-sk/#numbers/square-subsets) · [Proof and scope](research/square_subsets.md)
