@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=qs1">
-  <script defer src="actions.js?v=qs1"></script>
-  <script defer src="symbols.js?v=qs1"></script>
-  <script defer src="numbers.js?v=qs1"></script>
-  <script defer src="atlas.js?v=qs1"></script>
+  <link rel="stylesheet" href="lesson.css?v=pm1">
+  <script defer src="actions.js?v=pm1"></script>
+  <script defer src="symbols.js?v=pm1"></script>
+  <script defer src="numbers.js?v=pm1"></script>
+  <script defer src="atlas.js?v=pm1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -951,6 +951,34 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <p>On four steps, try EENN with each rule. Swapping positions 2 and 4 before and after the same SK operation changes which paths stay fixed.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/path_parity.md">Proof and classification of the rules ↗</a>
             <details><summary>Expanded SK terms</summary><div class="skline" id="gpCode"></div></details>
+          </details>
+        </section>
+        <section class="logicLab" id="primitive-moves" aria-labelledby="pmTitle">
+          <h2 id="pmTitle">How many cards can we keep without one dividing another?</h2>
+          <p>Start with the upper half. Pick a move to halve one card, or take all ready moves together. A move must be safe on its own before the round starts.</p>
+          <div class="logicInputs">
+            <label>Cards <select id="pmSize"></select></label>
+            <button id="pmNext" type="button">Next round</button>
+            <button id="pmReset" type="button">Start over</button>
+          </div>
+          <div id="pmState" aria-live="polite">
+            <div id="pmCards"></div>
+            <p id="pmNote"></p>
+          </div>
+          <div id="pmActions" role="group" aria-label="Individual halvings"></div>
+          <p id="pmCount"></p>
+          <h3>How many rounds for a larger deck?</h3>
+          <p>Enter half the deck size. The calculator reads its base-three digits with SK and predicts the worst case without building the deck.</p>
+          <div id="pmCalc">
+            <label>Half size <i>n</i> <input id="pmN" inputmode="numeric" maxlength="26" value="1000000000000" autocomplete="off"></label>
+            <output id="pmResult" for="pmN"></output>
+          </div>
+          <details>
+            <summary>Why can’t we keep one more?</summary>
+            <p>Keep doubling each odd card to form a chain. We can take at most one card per chain. The upper half takes one from each and already reaches the maximum. Every other maximum selection is reachable by the moves above.</p>
+            <p>Try 1 to 26, then 1 to 28. The second deck has more cards but needs one fewer round. To see which choices disappear, follow the chain starting at 1.</p>
+            <div id="pmPath" class="skline"></div>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/primitive_moves.md">Proof of the exact round count ↗</a>
           </details>
         </section>
         <section class="logicLab" id="square-subsets" aria-labelledby="qsTitle">

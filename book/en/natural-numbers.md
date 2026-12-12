@@ -8853,3 +8853,110 @@ Deal the cards in two groups, **6, 10, 15 ｜ 77, 91, 143**. Each group must be 
 If taking nothing is allowed, taking the whole first group and skipping it both allow the same two endings. We need only one state. Now require at least one card. If we skipped the first group, we must take the second. If we took the first, either ending works. We now need two states.
 
 **We can forget the difference between two histories when every possible ending gets the same answer from both.** In the [interactive example](https://tertiozhang.github.io/algebra-in-sk/#numbers/square-subsets), try the second list, click the bar after the third card and toggle the empty selection. The [general argument](../../research/square_subsets.md) explains how changing the reading order can make a much bigger difference.
+
+## How many cards can we keep without one dividing another?
+
+Write 1 through 8 on eight cards. Can we take both 3 and 6? No, because 6 = 3 × 2. Whenever the larger number is a whole multiple of the smaller one, we cannot take both cards. How many can we take?
+
+Start with each odd number and keep doubling. This puts every card in one of four chains.
+
+| First chain | Second chain | Third chain | Fourth chain |
+| --- | --- | --- | --- |
+| 1 → 2 → 4 → 8 | 3 → 6 | 5 | 7 |
+
+We can take at most one card from each chain. Take the last card of each and we have 8, 6, 5 and 7. They are all greater than 4, so doubling even the smallest takes us past 8. All four can stay. With cards 1 through 2n we have n odd numbers and the same argument gives a maximum of n cards.
+
+### Three moves we can request
+
+Now try to find all the ways to take four cards. Moving one place to the left along a chain halves the number. Give the moves three fixed slots.
+
+| Slot | Swap | What has to happen first? |
+| --- | --- | --- |
+| a | 8 to 4 | Ready at the start |
+| b | 6 to 3 | Ready at the start |
+| c | 4 to 2 | Both a and b must be done |
+
+We must do a before we have a 4 to give up. Why do we need b as well? While 6 is still there, 2 cannot come in. We can never swap 2 for 1 because 1 divides every other card.
+
+Use `K` for yes and `0 = K (S K K)` for no. `Start` records that none of the moves is done yet. `All` requests all three and `Only` requests just the last one. Removing the brackets by the earlier rules leaves only S, K and application.
+
+```text
+Start := [h] h 0 0 0
+All   := [h] h K K K
+Only  := [h] h 0 0 K
+
+Step := [q p h] p ([a b c] q ([x y z]
+         h (a K x) (b K y) (c K (b (a z 0) 0))))
+Run  := [r q] r (Step q) Start
+Read := [p h] p ([a b c] h (c 2 (a 4 8)) (b 3 6) 5 7)
+```
+
+`Step q p` takes a request q and an old record p and returns a new record. The old flags are a, b, c and the requests are x, y, z. Look at `a K x`. If a is already done, keep K. Otherwise follow x. In the last slot, `b (a z 0) 0` listens to z only if both earlier moves were done **before the round started**. No move has to rely on another move in the same round.
+
+In `Run r q` the number r decides how many times to apply `Step q`. Then `Read` hands one card per chain to a reader h.
+
+```text
+First  := [a b c d] a
+Second := [a b c d] b
+Third  := [a b c d] c
+Fourth := [a b c d] d
+
+Read (Run 0 All) First  ⇓ 8
+Read (Run 0 All) Second ⇓ 6
+Read (Run 1 All) First  ⇓ 4
+Read (Run 1 All) Second ⇓ 3
+Read (Run 2 All) First  ⇓ 2
+Read (Run 2 All) Second ⇓ 3
+Read (Run 2 All) Third  ⇓ 5
+Read (Run 2 All) Fourth ⇓ 7
+Read (Run 2 Only) First ⇓ 8
+```
+
+We can swap two cards in the first round. Only in the second round can we take 2. The last line asks just for the swap from 4 to 2. After two rounds we still hold 8. Including all the places where we can stop, we have exactly five selections.
+
+| Completed moves | Cards in chain order |
+| --- | --- |
+| None | 8, 6, 5, 7 |
+| a | 4, 6, 5, 7 |
+| b | 8, 3, 5, 7 |
+| a and b | 4, 3, 5, 7 |
+| a, b and c | 2, 3, 5, 7 |
+
+### Why can two extra cards save a round?
+
+Add 9 and 10. The fifth chain contains only 9, so we must take it. That rules out 3, forcing us to take 6. In turn 6 rules out 2. The two remaining moves, 8 to 4 and 10 to 5, can happen in one round.
+
+For a larger deck, how many rounds will the hardest selection need? Write the number of cards we can keep, n, in base three. Every three units make one in the next place. Moving left from the last digit, the places count ones, threes, nines and so on.
+
+| Deck size | Cards kept, n | n in base three | Worst case in rounds |
+| ---: | ---: | ---: | ---: |
+| 8 | 4 | 11 | 2 |
+| 10 | 5 | 12 | 1 |
+| 26 | 13 | 111 | 3 |
+| 28 | 14 | 112 | 2 |
+| 36 | 18 | 200 | 3 |
+
+Count the digits. Subtract one if the word starts with one or more ones immediately followed by a two. Otherwise keep the count. The [general proof](../../research/primitive_moves.md#the-exact-round-count) follows the moves that have to happen in sequence.
+
+Let the digits themselves act as operations. Each of `D₀`, `D₁` and `D₂` puts its own digit on the left of a word. `End` is the empty word and N adds one.
+
+```text
+N    := S (S (K S) K)
+End  := [h] h 0 0 0
+D₀   := [p h] p ([l t r] h (N l) 0 (N l))
+D₁   := [p h] p ([l t r] h (N l) t (t l (N l)))
+D₂   := [p h] p ([l t r] h (N l) K (N l))
+Span := [p] p ([l t r] r)
+
+Span (D₁ (D₁ End))      ⇓ 2
+Span (D₁ (D₂ End))      ⇓ 1
+Span (D₁ (D₁ (D₁ End))) ⇓ 3
+Span (D₁ (D₁ (D₂ End))) ⇓ 2
+Span (D₂ (D₀ (D₀ End))) ⇓ 3
+
+Read (Run (Span (D₁ (D₁ End))) All) First ⇓ 2
+```
+
+Each digit receives three items l, t and r. The length so far is l. The flag t says whether the first digit after skipping all leading ones is a two. If there is no such digit the flag says no. The last item r holds the round count. When we put a one on the left, `t l (N l)` chooses the old length or the new length. Use `Span` to read the last item once the word is complete, with no leading zeros.
+
+In the last line, the round count calculated from “11” goes straight into the eight-card `Run`. One operation returns the number that runs another. [Swap the cards or try a larger n](https://tertiozhang.github.io/algebra-in-sk/#numbers/primitive-moves)

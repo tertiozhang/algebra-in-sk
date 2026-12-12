@@ -1604,6 +1604,82 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const pmTools = Symbolic.primitiveMoveTools(SK_NUMBERS);
+  const pmSize = el("pmSize"), pmNext = el("pmNext"), pmReset = el("pmReset");
+  pmTools.rows.forEach((r,i)=>pmSize.add(new Option("1 to "+2*r.n,i)));
+  function initPrimitiveMoves() {
+    const row = pmTools.rows[Number(pmSize.value)], all = new Set(row.tasks);
+    let done = new Set(), rounds = 0;
+    const controls = el("pmActions");
+    controls.replaceChildren();
+    function take(request) {
+      done = pmTools.nextRound(row,done,request);
+      rounds++;
+      drawMoves();
+    }
+    const buttons = row.tasks.map(x=>{
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.onclick = ()=>take(new Set([x]));
+      controls.append(btn);
+      return btn;
+    });
+    function drawMoves() {
+      const cards = pmTools.selection(row,done), ready = pmTools.nextRound(row,done,all);
+      const selected = new Set(cards), panel = el("pmCards");
+      panel.replaceChildren();
+      for (let i=1;i<=2*row.n;i++) {
+        const slot = document.createElement("span");
+        slot.textContent = i;
+        if (selected.has(i)) slot.className = "pmChosen";
+        slot.title = selected.has(i) ? "Selected" : "Outside the selection";
+        panel.append(slot);
+      }
+      panel.setAttribute("aria-label","Selected cards: "+[...cards].sort((a,b)=>a-b).join(", "));
+      el("pmNote").textContent = "Round "+rounds+" · "+row.n+" cards selected · "+
+        (done.size===all.size ? "All halvings complete" : (ready.size-done.size)+" ready");
+      row.tasks.forEach((x,i)=>{
+        const btn = buttons[i], used = done.has(x), available = ready.has(x);
+        const state = document.createElement("small");
+        const blockers = row.needs[i].filter(y=>!done.has(y)).map(y=>2*y+" → "+y);
+        state.textContent = used ? "Done" : available ? "Ready" : "After "+blockers.join(", ");
+        btn.textContent = 2*x+" → "+x;
+        btn.append(state);
+        btn.disabled = used || !available;
+        btn.className = used ? "pmUsed" : "";
+      });
+      pmNext.disabled = done.size===all.size;
+      pmReset.disabled = !done.size;
+    }
+    pmNext.onclick = ()=>take(all);
+    pmReset.onclick = ()=>{ done = new Set(); rounds = 0; drawMoves(); };
+    el("pmCount").textContent = row.ways+" maximum selections. From the initial set, "+
+      "all "+row.tasks.length+" moves take "+row.depth+(row.depth===1 ? " round" : " rounds")+
+      " if we always take every ready move.";
+    const path = [];
+    for (let i=0;i<=row.depth;i++) {
+      const state = pmTools.run(row,i,all);
+      path.push(pmTools.selection(row,state)[0]);
+    }
+    el("pmPath").textContent = "Card on the first chain by round\n"+path.join(" → ");
+    drawMoves();
+  }
+  pmSize.onchange = initPrimitiveMoves;
+  initPrimitiveMoves();
+  function showPrimitiveCounts() {
+    const value = el("pmN").value.trim(), result = el("pmResult");
+    if (!/^[1-9][0-9]{0,25}$/.test(value)) {
+      result.textContent = "Use a positive integer of up to 26 digits, with no leading zeros.";
+      return;
+    }
+    const n = BigInt(value), {rounds,moves} = pmTools.counts(n);
+    const plural = (m,s)=>m.toLocaleString("en-US")+" "+s+(m===1 || m===1n ? "" : "s");
+    result.textContent = plural(n+n,"card")+" · "+plural(moves,"halving")+" · "+plural(rounds,"parallel round")+
+      "\nn in base three: "+n.toString(3);
+  }
+  el("pmN").oninput = showPrimitiveCounts;
+  showPrimitiveCounts();
+
   const qsTools = Symbolic.squareSubsetTools(SK_NUMBERS), qsCuts = [];
   const qsExample = el("qsExample"), qsEmpty = el("qsEmpty");
   const qsDecimal = n=>n.toLocaleString("en-US");

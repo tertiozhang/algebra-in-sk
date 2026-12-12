@@ -188,6 +188,8 @@
 
 [互素整数之间的最长间距](research/coprime_gaps.py) 由旧周期计算加上一个素因子后的间距分布和极值见证，给出所有素数 p 对应的 J(70p)。[证明与 SK 定义](research/coprime_gaps.md) · [研究日志](研究日志.md#coprime-gaps)
 
+[最大整除反链的换卡规则](research/primitive_moves.py) 按奇数部分分组，生成全部最大选法。证明独立并行替换的确切轮数和逐次减半的次数。对照 250,952 个候选、两种换卡方式的最短路和 3,480 次双规约器读数。[证明](research/primitive_moves.md) · [研究日志](研究日志.md#primitive-moves)
+
 [选出乘积为平方的数](research/square_subsets.py) 用最大公因数拆出互素块，消元得到无重复的选法。证明去掉空集怎样改变最少状态数，对比判断和求根。核对 105,601 个子集、2,904 种顺序与条件组合、989 次双规约器读数。[一般证明](research/square_subsets.md) · [研究日志](研究日志.md#square-subsets)
 
 [相邻的光滑数](research/smooth_pairs.py) 用整数根的距离和次数上界合成唯一的新乘积拼法。对最多三个素数证明有限搜索范围。核对 66,351 对公式、232 个素数集合和 268 次双规约器观测，八种开关组合都由同一条 SK 表达式输出清单。[证明与范围](research/smooth_pairs.md)

@@ -732,3 +732,23 @@
 .qsBars b{display:flex;align-items:center;justify-content:center;background:#e2e1ff;color:#33288f;border-radius:6px 6px 0 0;margin-bottom:4px}
 #qsCharts .qsBars:nth-child(2) b{background:#d8f3ec;color:#0c544b}
 @media(max-width:570px){#qsMoves{gap:5px}#qsMoves button{font-size:.95rem;padding:8px}#qsCharts .qsBars{gap:3px}#qsPicked{gap:4px}#square-subsets #qsEquation{font-size:1.16rem}}
+
+#primitive-moves button{font:inherit;padding:8px 13px;border:1px solid #c9cede;border-radius:8px;background:white;color:#4338bb;cursor:pointer}
+#primitive-moves button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#primitive-moves button:disabled{color:#687388;cursor:default;background:#f5f6f9;border-color:#e3e6ed}
+#primitive-moves #pmNext:enabled{background:#5142cd;border-color:#5142cd;color:white}
+#pmCards{display:flex;gap:5px;flex-wrap:wrap}
+#pmCards span{min-width:34px;text-align:center;padding:8px 2px;border-radius:7px;color:#657087;background:#f4f5f9;font:1.1rem var(--math)}
+#pmCards .pmChosen{background:#e5e2ff;color:#3323a0;font-weight:700;box-shadow:inset 0 -3px #8979ef}
+#pmState #pmNote{margin:10px 0;color:#47536a;font-size:.94rem}
+#pmActions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:8px}
+#pmActions button{background:#f5f3ff;border-color:#a49ae8;font:1.14rem var(--math)}
+#pmActions button:enabled:hover{background:#e6e2ff}
+#pmActions button.pmUsed{background:#e1f6ed;color:#08634c;border-color:#bae4d4}
+#pmActions small{display:block;font:500 .83rem/1.4 system-ui;margin-top:4px}
+#pmPath{white-space:pre-line}
+#pmCalc{padding:14px 16px;border-radius:10px;background:#f5f6fa}
+#pmCalc label{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:.96rem;color:#45506e}
+#pmCalc input{font:inherit;min-width:0;width:min(100%,265px);border:1px solid #c5cbe0;border-radius:7px;background:white;color:var(--ink);padding:7px 9px;margin-left:4px}
+#pmCalc output{display:block;white-space:pre-line;overflow-wrap:anywhere;margin-top:10px;line-height:1.6;font-variant-numeric:tabular-nums;color:#36367d}
+@media(max-width:520px){#pmActions{grid-template-columns:1fr 1fr}#pmCards span{min-width:29px}#pmActions button{padding:6px 3px}}

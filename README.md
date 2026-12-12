@@ -194,6 +194,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [How long can the wait for a coprime integer be?](book/en/natural-numbers.md#how-long-can-the-wait-for-a-coprime-integer-be) Join neighboring gaps and find the endpoints of a longest run. [Change the new prime](https://tertiozhang.github.io/algebra-in-sk/#numbers/coprime-gaps)
 
+[How many cards can we keep without one dividing another?](book/en/natural-numbers.md#how-many-cards-can-we-keep-without-one-dividing-another) Reach every maximum selection by halving cards. The worst case takes three independent rounds for 26 cards and two for 28. Base-three digits act as SK operators to compute the bound. [Swap cards](https://tertiozhang.github.io/algebra-in-sk/#numbers/primitive-moves) · [Proof and scope](research/primitive_moves.md)
+
 [Which selections multiply to a square?](book/en/natural-numbers.md#which-selections-multiply-to-a-square) Three switches give all seven nonempty selections from six cards. Read the cards in a different order and the same question can take more memory. [Flip the cards](https://tertiozhang.github.io/algebra-in-sk/#numbers/square-subsets) · [Proof and scope](research/square_subsets.md)
 
 [Which neighbors can we build from three primes?](book/en/natural-numbers.md#which-neighbors-can-we-build-from-three-primes) Join (8, 9) and (9, 10) to get (80, 81). Fixed products of consecutive inputs give just one new rule that works for every start. [Switch primes](https://tertiozhang.github.io/algebra-in-sk/#numbers/smooth-pairs) · [Proof and scope](research/smooth_pairs.md)

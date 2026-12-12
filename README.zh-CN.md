@@ -192,6 +192,8 @@
 
 [最多要等多久才能碰到一个互素的数？](book/zh/natural-numbers.md#最多要等多久才能碰到一个互素的数) 合并相邻间距，算出最长区段的端点，并解释更长的区段为何不可能。[切换素数](https://tertiozhang.github.io/algebra-in-sk/#numbers/coprime-gaps)
 
+[怎样选出最多的数又不让一个整除另一个？](book/zh/natural-numbers.md#怎样选出最多的数又不让一个整除另一个) 每次把一张卡换成它的一半，就能从上半区走到每种最大选法。26 张卡最坏要三轮，28 张却只要两轮。让三进制数字直接算出轮数。[试着换卡](https://tertiozhang.github.io/algebra-in-sk/#numbers/primitive-moves) · [研究日志](研究日志.md#primitive-moves)
+
 [哪些选法能乘出平方数？](book/zh/natural-numbers.md#哪些选法能乘出平方数) 三个开关给出六张卡片的全部七种非空选法。只改读卡顺序，判断同一个问题要记住的东西就会不同。[试着选卡](https://tertiozhang.github.io/algebra-in-sk/#numbers/square-subsets) · [推导与边界](研究日志.md#square-subsets)
 
 [只用 2、3、5 能拼出哪些相邻的数？](book/zh/natural-numbers.md#只用-235-能拼出哪些相邻的数) 从 (8, 9) 和 (9, 10) 拼出 (80, 81)。固定取数的位置、只许相乘时，所有对任意起点都成立的新拼法都归结为这一种。[切换允许的素数](https://tertiozhang.github.io/algebra-in-sk/#numbers/smooth-pairs) · [搜索与证明](研究日志.md#smooth-pairs)

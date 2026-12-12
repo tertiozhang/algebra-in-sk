@@ -45,6 +45,7 @@ EXPERIMENTS = (
     "full_multiples",
     "smooth_pairs",
     "square_subsets",
+    "primitive_moves",
     "coprime_gaps",
     "count_separation", "parallel_counts", "carry_groups",
     "first_last", "square", "program_group", "cube_certificate", "partial_extensions",

@@ -11,6 +11,61 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const {rows,nextRound,run,selection,counts} = Symbolic.primitiveMoveTools(SK_NUMBERS);
+  for (let n=1n;n<=1000n;n++) {
+    let p = 1n, d = 1, total = n;
+    const size = n+n;
+    while (3n*p<=n) { p*=3n; d++; }
+    if (3n*p<=size && n<2n*p) d--;
+    for (let k=3n;k<=size;k*=3n) total-=(size/k+1n)/2n;
+    assert.equal(counts(n).rounds,d);
+    assert.equal(counts(n).moves,total);
+  }
+  assert.equal(counts(10n**12n).rounds,26);
+  assert.equal(counts(10n**12n).moves,500000000002n);
+  let states = 0, requests = 0;
+  for (const row of rows) {
+    const {tasks,depth,n} = row, all = new Set(tasks), found = new Set();
+    let current = new Set();
+    for (let i=0;i<=depth;i++) {
+      assert.deepEqual([...run(row,i,all)],[...current]);
+      assert.equal(current.size===tasks.length,i===depth);
+      current = nextRound(row,current,all);
+    }
+    for (let i=0;i<2**tasks.length;i++) {
+      const wanted = new Set(tasks.filter((x,j)=>i & (1<<j)));
+      const expected = Array.from({length:n},(_,i)=>n+1+i);
+      let possible = true;
+      for (const x of wanted) {
+        const j = expected.indexOf(2*x);
+        if (j<0) { possible=false; break; }
+        expected[j]=x;
+      }
+      const valid = possible && expected.every((x,j)=>expected.every((y,k)=>j===k || y%x!==0));
+      const end = run(row,depth,wanted);
+      requests++;
+      assert.ok([...end].every(x=>wanted.has(x)));
+      assert.equal(end.size===wanted.size,valid);
+      if (!valid) continue;
+      const cards = Array.from(selection(row,end));
+      assert.ok(cards.every((x,j)=>x% (2*j+1)===0));
+      cards.sort((a,b)=>a-b);
+      assert.deepEqual(cards,expected.sort((a,b)=>a-b));
+      found.add(cards.join(","));
+      // Compare a single SK round with literal one-card legality.
+      const ready = nextRound(row,end,all);
+      for (const x of tasks) if (!end.has(x)) {
+        const others = cards.filter(y=>y!==2*x);
+        assert.equal(ready.has(x),others.length<n && others.every(y=>x%y!==0 && y%x!==0));
+      }
+      states++;
+    }
+    assert.equal(found.size,row.ways);
+  }
+  console.log(requests+" SK requests and "+states+" maximum primitive sets");
+}
+
+{
   const {rows,accepts,generate,finish} = Symbolic.squareSubsetTools(SK_NUMBERS);
   const flags = (mask,n)=>Array.from({length:n},(_,i)=>Boolean(mask & (1<<i)));
   let checks = 0, generated = 0;
