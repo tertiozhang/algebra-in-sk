@@ -7812,3 +7812,41 @@ Seek Green Gold 20  ⇓ 20
 The same 6 splits as 4 + 2 and as 1 + 5. Take the blue part 1 first. Its red part is still 1. Take the red part 4 first. Its blue part is still 4. So `Probe` returns [1,4]. The first total that tells the two orders apart is 6.
 
 For green and gold the two orders both give 0 at 6. One example cannot establish agreement everywhere. The final 20 says every input from 0 through 19 has been checked. These two operators **commute**. There are four ways to pair a color from the first rule with one from the second. If any two pairs commute, the other two must commute too. [Change the rules](https://tertiozhang.github.io/algebra-in-sk/#numbers/sum-boxes) · [General proof](../../research/sum_boxes.md#why-two-commuting-pairs-force-all-four)
+
+## Does every way of splitting end with the same number of boxes?
+
+Last time the sums filled an interval. Now leave out 2, 12 and 13 from the numbers 0 through 14. Each remaining total must still occur exactly once. There are two ways to finish the job.
+
+**First, name the programs.** In this lesson `B` stands for one box. `Head` takes the first item of a list. `Tail` drops it. `Pick` uses the remainder from `Div` to decide how many times to apply `Tail`, then reads the first item left. Getting the first item of the original list takes zero steps.
+
+```text
+Right  := S K
+Head   := [l] l K 0
+Tail   := [l] l Right Nil
+Pick   := [d l x] Head (Div x d Right Tail l)
+A      := Pick 4 [0,1,6,3]
+B      := [x] Sub x (A x)
+C      := Pick 3 [0,1,5]
+D      := Pick 6 [0,0,3,3,3,0]
+Low    := Pick 6 [0,1,8,3,4,5]
+E      := [x] Sub x (Low x)
+Read   := [x] [A x,B x,C x,D x,E x]
+```
+
+```text
+Read 4    ⇓ [0,4,1,3,0]
+Read 8    ⇓ [0,8,5,3,0]
+Read 14   ⇓ [6,8,5,3,6]
+```
+
+Each line splits the same number twice. Add the first two outputs, or add the last three, and you get the input back. For example, 14 divided by 4 leaves 2. Move two places along [0,1,6,3] to find 6. The other box gives 14 − 6 = 8. The second rule gives 5 + 3 + 6. Trying all twelve totals reveals the contents of every box.
+
+| Two boxes | Three boxes |
+| --- | --- |
+| A holds 0, 1, 3, 6 | C holds 0, 1, 5 |
+| B holds 0, 4, 8 | D holds 0, 3 |
+| | E holds 0, 6 |
+
+**Can we split the first pair into three boxes too?** Ignore boxes holding only 0. The number of ways to choose one card from each of two boxes is the product of their sizes. A box with two or three cards cannot split. The only possible split of A has two cards in each box. Both boxes must contain 0, so the two other cards must add to the largest total. Yet 1 + 3 ≠ 6. Even A cannot split.
+
+Both procedures have finished, with different numbers of boxes. [Why at least twelve totals are needed](../../research/box_lengths.md#why-no-smaller-set-works)
