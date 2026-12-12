@@ -8574,3 +8574,164 @@ Pairing 4 with 8 first leaves only 32. The first common multiple of 32 and 16 is
 [Try base 6](https://tertiozhang.github.io/algebra-in-sk/#numbers/full-multiples). The primes 2 and 3 now have separate rows. Each can take exponent 6 or 7. Which four numbers do you get? Two appear by changing the parentheses. Which two combinations supply the other answers?
 
 [General proof and program](../../research/full_multiples.md) · [中文](../zh/natural-numbers.md#只保留最小的公倍数会怎样)
+
+## Which neighbors can we build from three primes?
+
+Use 2, 3 and 5 as often as you like. You can also leave any of them out. If you use none, the product is 1. We can make 8 = 2 × 2 × 2 and 9 = 3 × 3, so (8, 9) works. Can we build larger pairs out of pairs we already have? How will we know we found the last one?
+
+### Write a pair as a computation
+
+Let `Pₙ` be a recipe for (n, n + 1). The subscript helps us find it. Each recipe takes five inputs. The operation `m` combines ingredients, `u` gives the result for no ingredients, and `x y z` stand for the three primes. Here are the five starting pairs the program found.
+
+```text
+B     := S (K S) K
+Add   := B S (B B)
+Pair  := [a b h] h a b
+Value := [p] p B 1 2 3 5
+
+P₁ := [m u x y z] Pair u x
+P₂ := [m u x y z] Pair x y
+P₄ := [m u x y z] Pair (m x x) z
+P₅ := [m u x y z] Pair z (m x y)
+P₉ := [m u x y z] Pair (m y y) (m x z)
+
+Value P₉ K ⇓ 9
+Value P₉ 0 ⇓ 10
+```
+
+`B` multiplies Church numbers and `Add` adds them. In `Value P₉`, replace m with B and x, y, z with 2, 3, 5. We get `Pair (B 3 3) (B 2 5)`. Pass `K` to the pair to get the left result and `0` to get the right one. The mark `⇓` means we count the actions to read the number.
+
+### Use two answers as the next inputs
+
+Only join pairs that meet in the middle. Multiply the outer numbers for the left result and the two middle numbers for the right result. `Bridge` works on pairs. `Fuse` takes two recipes and returns a new recipe.
+
+```text
+Bridge := [m p q] p ([a b] q ([c d] Pair (m a d) (m b c)))
+Fuse   := [p q m u x y z] Bridge m (p m u x y z) (q m u x y z)
+
+P₃  := Fuse P₁ P₂
+P₈  := Fuse P₂ P₃
+P₁₅ := Fuse P₃ P₄
+P₂₄ := Fuse P₄ P₅
+P₈₀ := Fuse P₈ P₉
+
+Value P₃ K  ⇓ 3
+Value P₃ 0  ⇓ 4
+Value P₈ K  ⇓ 8
+Value P₈ 0  ⇓ 9
+Value P₈₀ K ⇓ 80
+Value P₈₀ 0 ⇓ 81
+```
+
+In the last join we take 8 and 10 once each on the left, and 9 twice on the right.
+
+```text
+Value P₈₀
+→* Bridge B (P₈ B 1 2 3 5) (P₉ B 1 2 3 5)
+
+8 × 10 = 80
+9 ×  9 = 81
+```
+
+Why do the products always differ by one? Make a square with nine rows of nine beans. Remove the last row. Add one of its beans to each of the eight remaining rows. Exactly one bean is left over. The same argument works with any side length t.
+
+$$
+(t-1)(t+1)=t^2-1.
+$$
+
+Before joining two pairs, check that the two middle numbers match. Use the [comparison from earlier](#a-comparison-can-choose-a-computation). The final `1 0` reads a match as 1 and a mismatch as 0. The second attempt below must be rejected.
+
+```text
+T     := S (K (S 1)) K
+D     := K 0
+V     := S (S S) (K (S K))
+Eq    := [x y] x T (S V (K (K (K 0)))) (y T D) (K K) 0
+Check := [p q] Eq (Value p 0) (Value q K)
+
+Check P₈ P₉ 1 0 ⇓ 1
+Check P₈ P₅ 1 0 ⇓ 0
+```
+
+### Three questions for the same expression
+
+We already answered the first question. The two numbers are 80 and 81. Now ask how many copies of each prime they contain. To count twos, record a 1 for each 2 and a 0 for every other prime. When two products combine, their counts add. Each pair of lines counts one prime. The last `K` or `0` selects the side to read.
+
+```text
+P₈₀ Add 0 1 0 0 K ⇓ 4
+P₈₀ Add 0 1 0 0 0 ⇓ 0
+P₈₀ Add 0 0 1 0 K ⇓ 0
+P₈₀ Add 0 0 1 0 0 ⇓ 4
+P₈₀ Add 0 0 0 1 K ⇓ 1
+P₈₀ Add 0 0 0 1 0 ⇓ 0
+```
+
+So 80 = 2⁴ × 5 and 81 = 3⁴. We never had to divide 80 or 81.
+
+For the third question, remove a prime. Does the recipe still work? Let `K` mean allowed and `0` mean forbidden. The operation `And` requires both inputs to be allowed. Replace x, y and z with three switches.
+
+```text
+And   := [a b] a b 0
+Allow := [p x y z] p And K x y z And
+
+Allow P₈₀ K K K 1 0 ⇓ 1
+Allow P₈₀ K K 0 1 0 ⇓ 0
+Allow P₈  K K 0 1 0 ⇓ 1
+```
+
+Switch off 5 and (80, 81) disappears while (8, 9) remains. We changed the operation and ingredients supplied to `P₈₀`. Its definition stayed exactly the same.
+
+### Let the program count the answers
+
+For each allowed pair, `Emit` hands its two numbers and the rest of the result to f. `Then` combines two reports. `Empty` returns the initial result r. Here f is `Count`, which adds one per pair.
+
+```text
+N      := S B
+Count  := [a b r] N r
+Empty  := [x y z f r] r
+Emit   := [p x y z f r] Allow p x y z (Value p f r) r
+Then   := [p q x y z f r] p x y z f (q x y z f r)
+Report := Then (Emit P₁)  (Then (Emit P₂)  (Then (Emit P₃)
+         (Then (Emit P₄)  (Then (Emit P₅)  (Then (Emit P₈)
+         (Then (Emit P₉)  (Then (Emit P₁₅) (Then (Emit P₂₄)
+         (Then (Emit P₈₀) Empty)))))))))
+
+Report K K K Count 0 ⇓ 10
+Report K K 0 Count 0 ⇓ 4
+Report K 0 K Count 0 ⇓ 2
+Report 0 K K Count 0 ⇓ 0
+```
+
+[Try the three switches](https://tertiozhang.github.io/algebra-in-sk/#numbers/smooth-pairs). The page supplies a different action for f to list the pairs.
+
+### Why exactly five starting pairs?
+
+We can reverse the join whenever the larger number is a square. Take (80, 81). Since 81 = 9², all the primes in 9 are allowed. Both 8 and 10 divide 80. So (8, 9) and (9, 10) work too. Each step gives smaller pairs. Stop when the larger number is no longer a square. We need every such starting pair because the right side of a join is always a square.
+
+How can we find all starting pairs? Neighbors cannot share a prime factor. It would have to divide their difference, 1. With just three primes available, at least one side uses a single prime repeated one or more times. For (1, 2) use the 2 on the right.
+
+The [proof of the exponent bounds](../../research/smooth_pairs.md#why-there-are-only-eight-seed-tests) reduces infinitely many possibilities to eight tests. The table lists the possible values on the side made from a single prime. Supply the neighbor, remove duplicates and set aside pairs with a square on the right.
+
+| Prime | Possible value on the right | Possible value on the left |
+| --- | --- | --- |
+| 2 | 2 | 2, 4 |
+| 3 | 3 | 3, 9 |
+| 5 | 5 | 5 |
+
+The five starting pairs remain. Making all possible joins gives ten pairs in total, ending at (80, 81). Allow 7 as well and (14, 15) becomes a new starting pair. Here 14 = 2 × 7 and 15 = 3 × 5. Each side needs two primes, so the reasoning behind this table has reached its limit.
+
+### Could a different join work?
+
+Take a row of consecutive integers. Choose fixed positions for two products, with repetitions allowed. The product on the right must exceed the one on the left by one for every positive starting value. Could a longer row or more factors give a new rule?
+
+Slide the entire row until a position used on the left becomes 0. The left product is now 0, so the right product must be 1. Every integer factor on the right has to be 1 or −1. **Every position on the right must sit next to the position we just turned into zero.** Sliding a position on the right to 0 gives a product of −1 on the left and the same distance rule.
+
+Why can we slide past zero? Subtract the left product and then 1 from the right product. This gives a polynomial in the starting value that vanishes on the positive integers. Take differences between consecutive values. Each round cancels the highest power until only a constant remains. That constant is zero. Going back one level at a time, the values agree with their neighbors and are zero at positive inputs, so they are zero at every integer.
+
+Draw a few dots in a row. The distance rule allows at most three positions in all. With three, one side must use the center t and the other must use both t−1 and t+1. The two products have to contain the same number of factors. Otherwise the highest power cannot cancel when we expand them.
+
+- With two positions, slide them to 1 and 2. Using each just once is the only way to get a difference of one.
+- With three positions, set the center to 1. This makes the center product the larger one. Set it to −1 to see that the center must occur an even number of times. Now compare centers 2 and −2. The center products agree. The two ends swap which one has absolute value 3, so they must occur equally often. If each occurs h times, the equation at center 2 becomes 4ʰ − 3ʰ = 1. Only h = 1 works. Each subsequent difference is four times the previous one plus 3ʰ.
+
+This leaves exactly one new rule besides copying an adjacent pair. The argument assumes fixed positions. Changing them in response to the input would be a different problem.
+
+[How the program rules out long products before searching](../../research/smooth_pairs.md#the-only-new-universal-product-rule) · [中文](../zh/natural-numbers.md#只用-235-能拼出哪些相邻的数)

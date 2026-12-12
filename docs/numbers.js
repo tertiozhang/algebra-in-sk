@@ -1604,6 +1604,70 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const spTools = Symbolic.smoothPairTools(SK_NUMBERS);
+  const spPrimes = [...el("spPrimes").querySelectorAll("input")];
+  function spFactor(exponents) {
+    return exponents.flatMap((e,i)=>e ? [String([2,3,5][i])+(e===1 ? "" : "⁰¹²³⁴"[e])] : []).join(" × ") || "1";
+  }
+  function spExpression(a) {
+    const {parents} = spTools.graph.get(a);
+    return parents.length ? "(Fuse "+parents.map(spExpression).join(" ")+")" : "P"+"₀₁₂₃₄₅₆₇₈₉"[a];
+  }
+  function drawSmoothPairs() {
+    const primes = spPrimes.filter(input=>input.checked).map(input=>Number(input.value));
+    const rows = spTools.report(primes);
+    const roots = el("spRoots"), joins = el("spJoins");
+    roots.replaceChildren();
+    joins.replaceChildren();
+    el("spRows").hidden = el("spWork").hidden = el("spTerm").hidden = !rows.length;
+    el("spSummary").textContent = rows.length ?
+      rows.length+(rows.length===1 ? " pair. " : " pairs. ")+
+      "Select a pair to see its factors and how it was built." :
+      "No pairs. One of any two neighbors is even, so we need 2.";
+    if (!rows.length) return;
+    const buttons = new Map();
+    const pairName = a=>"("+a+", "+(a+1)+")";
+    function show(r) {
+      const {a,b,parents} = r;
+      for (const [n,btn] of buttons) btn.setAttribute("aria-pressed",String(n===a));
+      const [left,right] = parents;
+      el("spOrigin").textContent = parents.length ?
+        "Join "+pairName(left)+" and "+pairName(right)+" at "+right : "Starting pair "+pairName(a);
+      const powers = spTools.factors(a);
+      const eq = [a,b].map((n,i)=>{
+        const lhs = !parents.length ? "" : i ? right+" × "+right+" = " : left+" × "+(right+1)+" = ";
+        const factors = spFactor(powers.map(p=>p[i]));
+        if (n===1) return "1  (empty product)";
+        return lhs+n+(factors===String(n) ? "  (prime)" : " = "+factors);
+      });
+      el("spProducts").textContent = eq.join("\n");
+      el("spReason").textContent = parents.length ?
+        "Multiply the outer numbers. Square the shared number. The products differ by one." :
+        b+" is not a square, so this pair cannot come from a join.";
+      el("spTerm").textContent = "Pₙ denotes the starting pair (n, n + 1).\n"+
+        "Value "+spExpression(a)+"  ⇒  "+pairName(a);
+    }
+    for (const r of rows) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = pairName(r.a);
+      btn.onclick = ()=>show(r);
+      buttons.set(r.a,btn);
+      (r.parents.length ? joins : roots).append(btn);
+    }
+    for (const [box,title] of [[roots,"Starting"],[joins,"Joined"]]) {
+      box.hidden = !box.childElementCount;
+      if (!box.hidden) {
+        const label = document.createElement("span");
+        label.textContent = title;
+        box.prepend(label);
+      }
+    }
+    show(rows[rows.length-1]);
+  }
+  for (const input of spPrimes) input.onchange = drawSmoothPairs;
+  drawSmoothPairs();
+
   const cmTools = Symbolic.fullMultipleTools(SK_NUMBERS);
   const cmK = el("cmK"), cmBase = el("cmBase"), cmThird = el("cmThird");
   const cmDecimal = x=>x.toLocaleString("en-US");

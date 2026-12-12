@@ -11,6 +11,31 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const {graph,join,factors,allowed,report} = Symbolic.smoothPairTools(SK_NUMBERS);
+  const rows = [1,2,3,4,5,8,9,15,24,80];
+  assert.deepEqual([...graph.keys()].sort((a,b)=>a-b),rows);
+  for (const {a,b,proof,parents} of graph.values()) {
+    const m = Math.sqrt(b);
+    assert.deepEqual(Array.from(parents),Number.isInteger(m) ? [m-1,m] : []);
+    const exps = factors(a);
+    for (let i=0;i<2;i++)
+      assert.equal([2,3,5].reduce((n,p,j)=>n*p**exps[j][i],1),a+i);
+    for (const q of graph.values()) assert.equal(Boolean(join(proof,q.proof)),b===q.a);
+  }
+  for (let mask=0;mask<8;mask++) {
+    const primes = [2,3,5].filter((p,i)=>mask & (1<<i));
+    const ok = a=>{
+      let n = a*(a+1);
+      for (const p of primes) while (n%p===0) n/=p;
+      return n===1;
+    };
+    assert.deepEqual(Array.from(report(primes),r=>r.a),rows.filter(ok));
+    for (const a of rows) assert.equal(allowed(a,primes),ok(a));
+  }
+  console.log("100 smooth-pair joins, both factorizations and 8 SK reports");
+}
+
+{
   const {run} = Symbolic.fullMultipleTools(SK_NUMBERS);
   let cases = 0;
   for (let k=2;k<=5;k++) for (const z of [k+2,2*k+1,2*k+2]) {

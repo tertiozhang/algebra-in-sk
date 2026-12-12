@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=mult1">
-  <script defer src="actions.js?v=mult1"></script>
-  <script defer src="symbols.js?v=mult1"></script>
-  <script defer src="numbers.js?v=mult1"></script>
-  <script defer src="atlas.js?v=mult1"></script>
+  <link rel="stylesheet" href="lesson.css?v=smooth1">
+  <script defer src="actions.js?v=smooth1"></script>
+  <script defer src="symbols.js?v=smooth1"></script>
+  <script defer src="numbers.js?v=smooth1"></script>
+  <script defer src="atlas.js?v=smooth1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -952,6 +952,34 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/path_parity.md">Proof and classification of the rules ↗</a>
             <details><summary>Expanded SK terms</summary><div class="skline" id="gpCode"></div></details>
           </details>
+        </section>
+        <section class="logicLab" id="smooth-pairs" aria-labelledby="spTitle">
+          <h2 id="spTitle">Which neighbors can we build from three primes?</h2>
+          <p>Use any selected prime as often as you like. The empty product is 1. Can you make two numbers that differ by exactly one?</p>
+          <fieldset id="spPrimes">
+            <legend>Allowed primes</legend>
+            <label><input type="checkbox" value="2" checked>2</label>
+            <label><input type="checkbox" value="3" checked>3</label>
+            <label><input type="checkbox" value="5" checked>5</label>
+          </fieldset>
+          <p id="spSummary" aria-live="polite"></p>
+          <div id="spRows">
+            <div id="spRoots" role="group" aria-label="Starting pairs"></div>
+            <div id="spJoins" role="group" aria-label="Joined pairs"></div>
+          </div>
+          <div id="spWork" aria-live="polite">
+            <div id="spOrigin"></div>
+            <div id="spProducts"></div>
+            <p id="spReason"></p>
+          </div>
+          <details>
+            <summary>How do we know when to stop?</summary>
+            <p>If the larger number is a square, take its square root. Each of the two neighbors of this root divides the smaller number. So both smaller pairs must also work. Repeating this step leads to starting pairs whose larger number is not a square.</p>
+            <p>With at most three primes, the two numbers cannot both need two different primes each. At least one is a prime power. The proof below leaves just eight cases to test for starting pairs with 2, 3 and 5.</p>
+            <p>The same SK expression produces the numbers by multiplication, counts copies of each prime by addition and tests the selected primes by logical AND.</p>
+            <div class="skline" id="spTerm"></div>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/smooth_pairs.md">Why eight tests suffice ↗</a>
         </section>
         <section class="logicLab" id="full-multiples" aria-labelledby="cmTitle">
           <h2 id="cmTitle">Can we keep just the smallest multiple?</h2>

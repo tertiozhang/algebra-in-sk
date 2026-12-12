@@ -192,6 +192,8 @@
 
 [最多要等多久才能碰到一个互素的数？](book/zh/natural-numbers.md#最多要等多久才能碰到一个互素的数) 合并相邻间距，算出最长区段的端点，并解释更长的区段为何不可能。[切换素数](https://tertiozhang.github.io/algebra-in-sk/#numbers/coprime-gaps)
 
+[只用 2、3、5 能拼出哪些相邻的数？](book/zh/natural-numbers.md#只用-235-能拼出哪些相邻的数) 从 (8, 9) 和 (9, 10) 拼出 (80, 81)。固定取数的位置、只许相乘时，所有对任意起点都成立的新拼法都归结为这一种。[切换允许的素数](https://tertiozhang.github.io/algebra-in-sk/#numbers/smooth-pairs) · [搜索与证明](研究日志.md#smooth-pairs)
+
 [只保留最小的公倍数会怎样？](book/zh/natural-numbers.md#只保留最小的公倍数会怎样) 要求商也符合素因子重数限制。4、8、16 每次只留数值最小的一项，换个括号，128 就变成 64。用 SK 合并允许的指数，所有极小公倍数都能保留。[试算两种括号](https://tertiozhang.github.io/algebra-in-sk/#numbers/full-multiples) · [为什么以后还会用到这些信息](研究日志.md#full-multiples)
 
 [平方乘立方，怎样直接相乘？](book/zh/natural-numbers.md#平方乘立方怎样直接相乘) 两份表示相乘，不必重新分解素因子。每种素因子至少出现五次时，逐格配对要查 16 次最大公因数。只许预先分组选格、再用乘法和整除，恰好 9 次就够。[操作分组](https://tertiozhang.github.io/algebra-in-sk/#numbers/full-products) · [为什么能转成多项式乘法](research/full_products.md)

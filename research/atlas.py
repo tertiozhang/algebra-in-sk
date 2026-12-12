@@ -124,6 +124,7 @@ from forest_inverse import build as forest_inverse_terms
 from triangular_pairs import build as triangular_pair_terms
 from full_products import build as full_product_terms
 from full_multiples import build as full_multiple_terms
+from smooth_pairs import build as smooth_pair_terms
 from coprime_gaps import build as coprime_gap_terms, word as coprime_word
 from partition_alphabets import build as partition_alphabet_terms
 from colex_faces import build as colex_face_terms
@@ -432,6 +433,7 @@ if __name__ == "__main__":
     numbers["triangularPairs"] = triangular_pair_terms()
     numbers["fullProducts"] = full_product_terms()
     numbers["fullMultiples"] = full_multiple_terms()
+    numbers["smoothPairs"] = smooth_pair_terms()
     numbers["pairSums"] = pair_sum_terms()
     numbers["fibonacciEntry"] = fibonacci_entry_terms()
     numbers["coprimeGaps"] = coprime_gap_terms()
