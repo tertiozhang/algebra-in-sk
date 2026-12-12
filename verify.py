@@ -39,6 +39,7 @@ EXPERIMENTS = (
     "circle_order",
     "balance_weights", "domino_strips", "window_fibers", "power_twins", "chip_path", "colex_faces", "parking_flow", "patience_ranks", "factorial_zeros", "perfect_divisors", "idempotent_splits", "power_arrivals", "markov_routes", "cyclotomic_streams", "exact_covers", "fixed_divisors", "permutation_lifts", "visible_patches", "lattice_area", "degree_lists", "word_rings", "distinct_representatives", "gcd_assignments", "pascal_lcm", "least_divisor_counts", "partition_alphabets",
     "fibonacci_entry", "pair_sums", "sum_boxes", "distinct_squares", "product_windows",
+    "forest_inverse",
     "coprime_gaps",
     "count_separation", "parallel_counts", "carry_groups",
     "first_last", "square", "program_group", "cube_certificate", "partial_extensions",

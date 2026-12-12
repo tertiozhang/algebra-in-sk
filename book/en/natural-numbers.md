@@ -8053,3 +8053,79 @@ Keep the target N. Divide by N in the first test, N² in the second and N³ in t
 Take the middle row. Multiply the six numbers from 41,312 through 41,317. Divide by 11,520² and the remainder is exactly 11,520. Divide by 11,520³ instead and no product of six consecutive positive integers can give that remainder.
 
 We can arrange for the first rejection to come on the tenth test, the hundredth, or as late as we like. So no fixed number of successful tests can tell us that all later ones will work. [Why six factors allow any delay](../../research/product_windows.md#six-factors-can-postpone-rejection-for-arbitrarily-long)
+
+## How many layers can we undo at once?
+
+Give `Unit` to the previous lesson’s `Tree`. The opening numbers 1, 0, 0 become 1, 1, 3. If someone hands us just the output, how can we recover the input?
+
+First name a few operations. `Pair` holds two streams together. `K` picks the first and `U` picks the second. At each position read the first number minus the second. `Empty` gives an endless stream of zeros.
+
+```text
+Pair  := [a b h] h a b
+Empty := Zeros Zeros
+Cut   := [t] Pad (2 Tree t)
+Lift  := [h a b] Pair (Add a (h b)) (Add b (h a))
+Back  := [h p] p (Lift h)
+Undo  := Back Cut
+```
+
+Call the output `Tree f` by the short name `g`. In the defining equation for `Tree`, the three nested calls on the right become two calls on `g`.
+
+```text
+g = Add f (Pad (Tree (Tree g)))
+  = Add f (Cut g)
+```
+
+To get `f` back, subtract `Cut g` from `g`. Try it on 1, 1, 3. Two more applications of `Tree` give 1, 3, 12 at the start. `Pad` puts a zero in front, giving 0, 1, 3. Subtract these entries and we are back at 1, 0, 0.
+
+### Why keep both numbers?
+
+Represent 2 minus 5 by the pair (2, 5). The pair (3, 6) gives the same difference. We can check this using only addition. Cross over and compare 2 + 6 with 3 + 5. For two streams, do that at each position.
+
+`Back` takes a rule `h` for how much to subtract. Given two streams `a` and `b`, we want
+
+```text
+(a − b) − (h a − h b) = (a + h b) − (b + h a)
+```
+
+That explains the crossed additions inside `Lift`. The rule must let us handle a sum by handling the two parts separately and adding the results. `Cut` has this property. We can feed the new pair of natural number streams straight back to `Undo`.
+
+```text
+Seed  := Pair (5 Tree Unit) Empty
+Slow  := 5 Undo Seed
+
+At 1 (5 Tree Unit)  ⇓ 5
+At 2 (5 Tree Unit)  ⇓ 25
+At 2 (Slow K)       ⇓ 35
+At 2 (Slow U)       ⇓ 35
+```
+
+`Seed` pairs the output of five layers with zeros. `Slow` undoes one layer five times. At position 2, counting from 0, the two readings mean 35 − 35 = 0.
+
+### Combining five steps
+
+Now allow just one subtraction per position. The amount must come from **earlier entries of the output**. Take some copies of the number one place back, some copies of the number two places back, and so on. Fix a nonnegative whole number of copies for each distance and use it everywhere.
+
+Five layers give 1, 5, 25 at the start. To clear the 5, we need five copies of the entry one place back. When we reach 25, five copies of 5 are enough. Take zero copies of the entry two places back. How can we be sure this will keep working forever?
+
+`Hfive` gives the whole rule. In `Make Tree Pad`, read `t` as `Tree` and `y` as `Pad`. The first part takes five copies of the input shifted one place. The other three parts apply four, five and six layers of `Tree` respectively. Shift each result three places and add one, three and one copies of them. These parts first contribute at position 3.
+
+```text
+Make := [t y f] Add
+          (Add (Add (5 (Add (y f)) Empty) (3 y (4 t f)))
+               (3 (Add (3 y (5 t f))) Empty))
+          (3 y (6 t f))
+Hfive := Make Tree Pad
+Once  := Back Hfive Seed
+
+At 2 (Once K)       ⇓ 25
+At 2 (Once U)       ⇓ 25
+At 1 (6 Tree Unit)  ⇓ 6
+At 2 (6 Tree Unit)  ⇓ 33
+```
+
+Position 2 now reads 25 − 25. That is the same number as 35 − 35. We have counted subtraction stages. How many S and K reductions each route takes is a separate question.
+
+Try six layers. The output starts with 1, 6, 33. The first weight has to be 6. At the next position we have already taken 6 × 6 = 36, overshooting 33 by 3. We would need **−3 copies** of the entry two places back. No choice of later weights can fix that. We can still undo five layers, then one.
+
+[Switch between five and six layers](https://tertiozhang.github.io/algebra-in-sk/#numbers/forest-inverse) · [Why the five-layer formula works at every position](../../research/forest_inverse.md)

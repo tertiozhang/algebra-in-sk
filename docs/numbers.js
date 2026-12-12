@@ -1604,6 +1604,40 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const forestInverse = Symbolic.forestInverseTools(SK_NUMBERS);
+  const forestLayers = el("forestLayers"), forestSwitch = el("forestSwitch");
+  function drawForestInverse() {
+    const d = Number(forestLayers.value);
+    const {forward,separate,grouped,first,second,stages} = forestInverse(d);
+    const rows = el("forestRows");
+    rows.replaceChildren();
+    function row(label, values) {
+      const tr = rows.insertRow();
+      const th = document.createElement("th");
+      th.scope = "row";
+      th.textContent = label;
+      tr.append(th);
+      for (const value of values) tr.insertCell().textContent = value;
+    }
+    const diff = pair=>pair.join(" − ");
+    row("Output",forward);
+    row("Undo one by one",separate.map(diff));
+    row("Undo "+stages.join(" then "),grouped.map(diff));
+    forestSwitch.textContent = d===6 ? "Try 5 layers" : "Try 6 layers";
+    el("forestWeights").textContent = "To clear entry 1, the first weight must be "+first+
+      ". At entry 2 we already subtract "+first+" × "+first+
+      ". The next weight is "+[forward[2],"−",first*first,"=",String(second).replace("-","−")].join("\u00a0")+".";
+    el("forestLimit").textContent = second<0 ?
+      "A negative weight rules out a single subtraction. Undo five layers, then one more." :
+      "One subtraction works. All later weights can also be chosen nonnegative.";
+  }
+  forestLayers.onchange = drawForestInverse;
+  forestSwitch.onclick = ()=>{
+    forestLayers.value = forestLayers.value==="6" ? "5" : "6";
+    drawForestInverse();
+  };
+  drawForestInverse();
+
   const productWindows = Symbolic.productWindowTools(SK_NUMBERS);
   const windowTarget = el("windowTarget"), windowPower = el("windowPower");
   function drawProductWindows() {

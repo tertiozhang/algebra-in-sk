@@ -11,6 +11,23 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const forest = Symbolic.forestInverseTools(SK_NUMBERS);
+  for (let d=1; d<=6; d++) {
+    const {forward,separate,grouped,first,second,stages} = forest(d);
+    assert.deepEqual(Array.from(forward),[1,d,3*d+d*(d-1)/2]);
+    assert.equal(first,d);
+    assert.equal(second,d*(5-d)/2);
+    assert.deepEqual(Array.from(stages),d===6 ? [5,1] : [d]);
+    for (const results of [separate,grouped]) {
+      assert.deepEqual(Array.from(results,([a,b])=>a-b),[1,0,0]);
+    }
+    assert.equal(separate[2][0],d*(d+2));
+    assert.equal(grouped[2][0],d===6 ? 38 : forward[2]);
+  }
+  console.log("Six depths of the ternary tree operator with both SK inverses");
+}
+
+{
   const {test,direct} = Symbolic.productWindowTools(SK_NUMBERS);
   const counts = [1,1,3,12,55,273];
   for (const n of [6,12,18,24,30,60]) {

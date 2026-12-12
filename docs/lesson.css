@@ -652,3 +652,11 @@
 #windowTests p{margin:6px 0 0;font-variant-numeric:tabular-nums}
 #product-windows #windowExact{font-weight:550;color:var(--ink)}
 @media(max-width:560px){#windowTests{grid-template-columns:1fr}#product-windows .logicInputs label:first-child{flex-basis:auto}}
+
+#forestSwitch{padding:8px 12px;background:var(--tint);color:var(--accent);border-radius:8px;font-weight:600}
+#forestReadings{width:100%;table-layout:fixed;border-spacing:3px;font-variant-numeric:tabular-nums}
+#forestReadings th,#forestReadings td{background:#f3f5fa;text-align:center;font-size:.93rem;line-height:1.4;border:0;border-radius:6px;padding:8px 2px}
+#forestReadings th:first-child{width:30%;text-align:left;padding-left:10px}
+#forestReadings tbody tr:last-child>*{background:#dff6ef;color:#075640}
+#forest-inverse #forestLimit{font-weight:550;color:var(--ink)}
+@media(max-width:560px){#forest-inverse .logicInputs label:first-child{flex-basis:auto}#forestReadings th,#forestReadings td{font-size:.8rem}#forestReadings th:first-child{padding-left:6px}}

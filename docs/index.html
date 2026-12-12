@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=windows1">
-  <script defer src="actions.js?v=windows1"></script>
-  <script defer src="symbols.js?v=windows1"></script>
-  <script defer src="numbers.js?v=windows1"></script>
-  <script defer src="atlas.js?v=windows1"></script>
+  <link rel="stylesheet" href="lesson.css?v=forest1">
+  <script defer src="actions.js?v=forest1"></script>
+  <script defer src="symbols.js?v=forest1"></script>
+  <script defer src="numbers.js?v=forest1"></script>
+  <script defer src="atlas.js?v=forest1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -952,6 +952,32 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/path_parity.md">Proof and classification of the rules ↗</a>
             <details><summary>Expanded SK terms</summary><div class="skline" id="gpCode"></div></details>
           </details>
+        </section>
+        <section class="logicLab" id="forest-inverse" aria-labelledby="forestHeading">
+          <h2 id="forestHeading">How many tree layers can one subtraction undo?</h2>
+          <p>Start with a 1 followed by zeros. After one layer of Tree the first three entries are 1, 1 and 3. They count ordered trees with zero, one or two branch points, each with three children.</p>
+          <p>To undo several layers at once, subtract a weighted sum of earlier output entries from each entry. Use the same nonnegative whole number for each distance back. Try five layers, then six.</p>
+          <div class="logicInputs">
+            <label>Layers of Tree <select id="forestLayers">
+              <option>1</option><option>2</option><option>3</option><option>4</option>
+              <option selected>5</option><option>6</option>
+            </select></label>
+            <button type="button" id="forestSwitch">Try 6 layers</button>
+          </div>
+          <div aria-live="polite">
+            <table id="forestReadings" aria-label="First three entries from SK reduction">
+              <thead><tr><th scope="col">Entry</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th></tr></thead>
+              <tbody id="forestRows"></tbody>
+            </table>
+            <p id="forestWeights"></p>
+            <p id="forestLimit"></p>
+          </div>
+          <details>
+            <summary>Why are there two numbers in each answer?</summary>
+            <p>SK keeps a pair of natural numbers. Read the first minus the second. Subtracting 35 from 35 and subtracting 25 from 25 both give zero. The last two rows recover 1, 0, 0 by different routes.</p>
+            <p>The page runs SK for three entries, then computes the two required weights from the output. The proof covers every entry of every input and shows that one such subtraction can undo at most five ternary layers.</p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/forest_inverse.md">Proof for trees with any mix of branching rules ↗</a>
         </section>
         <section class="logicLab" id="product-windows" aria-labelledby="windowHeading">
           <h2 id="windowHeading">Can three consecutive numbers make this product?</h2>
