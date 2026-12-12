@@ -7952,3 +7952,104 @@ Take 81 and 16. Together they make 97. Can you check that the other seven cards 
 In the first row 7 and 107 must have different labels. Otherwise the program would see exactly the same pair of labels but have to choose different answers. The last two rows tell us that 188 needs a label different from both. If all the program sees is one label from each side, three is exactly enough.
 
 [Change the cards](https://tertiozhang.github.io/algebra-in-sk/#numbers/distinct-squares) · [Proof for every row length](../../research/distinct_squares.md#the-rule)
+
+## Can three consecutive numbers multiply to 12?
+
+Start with 1 × 2 × 3 = 6. Shift one place to the right and we get 2 × 3 × 4 = 24. Every later product is larger. No three consecutive positive integers multiply to 12. Could a program tell from remainders alone?
+
+Call the middle number c. The product is (c − 1)c(c + 1) = c³ − c. Try dividing by 5. We need only five cases because replacing the factors by their remainders leaves the final remainder unchanged.
+
+| Remainder of c | 0 | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- | --- |
+| Remainder of the product | 0 | 0 | 1 | 4 | 0 |
+
+The target 12 leaves 2, which never occurs. That one table rules out every possible center. Yet if we divide by 12, 12², 12³ and so on, **every power admits a matching remainder**. We can write one SK expression that keeps supplying such matches.
+
+### Make a stream
+
+Use `S K K` for `1` and `K 1` for `0`. `B` composes two actions. Applied to two Church numbers it also multiplies them. A stream hands its first number and the rest of the stream to a selector. `K` takes the first number and `U` takes the rest.
+
+```text
+B      := S (K S) K
+Plus   := B S (B B)
+U      := S K
+Tail   := [t] t U
+At     := [n t] n Tail t K
+Zeros  := [g h] h 0 (g g)
+Unit   := [h] h 1 (Zeros Zeros)
+Pad    := [t h] h 0 t
+Zip    := [g a b h] h (Plus (a K) (b K)) (g g (a U) (b U))
+Add    := Zip Zip
+```
+
+`Unit` gives 1, 0, 0, … . `Pad` puts a zero in front. `Add` adds entries in matching positions. `At` counts positions from 0. Now add three lines.
+
+```text
+Grow   := [g f] Add f (Pad (3 (g g) f))
+Tree   := Grow Grow
+Coeff  := [d n] At n (d Tree Unit)
+```
+
+Give `Grow` to itself. Substituting into the definition gives
+
+```text
+Tree f  →*  Add f (Pad (Tree (Tree (Tree f))))
+```
+
+How can a calculation finish when `Tree` reappears three times? `Pad` supplies a zero first. To read the first entry we need only the first entry of f. To read the second, each of the three nested calls on the right needs to supply only its first entry. Every layer takes the question one position closer to the beginning.
+
+```text
+Coeff 1 0   ⇓ 1
+Coeff 1 1   ⇓ 1
+Coeff 1 2   ⇓ 3
+Coeff 1 3   ⇓ 12
+Coeff 1 4   ⇓ 55
+Coeff 1 5   ⇓ 273
+Coeff 3 2   ⇓ 12
+```
+
+These numbers count trees. Draw one point. Stop there or draw three branches from it, ordered left, middle and right. Make the same choice at each new point. `Coeff 1 2` counts trees with two branching points. The first must be at the root. The second can be on the left, in the middle or on the right. That gives three trees.
+
+`Coeff 3 2` asks for three trees in a row with two branching points altogether. If both are in the same tree, there are three choices of tree and three choices of shape, giving 9. If they are in separate trees, choose the tree with no branches, giving 3. The total is 12. Join these three trees under a new root to get one tree with three branching points. This explains why `Coeff 1 3` also gives 12.
+
+### Use the stream to find a matching remainder
+
+`Eval m r` reads just the first r entries. Working back from the end, multiply the result so far by m and add the current entry. `Wit n r` sets m to n² and multiplies the final result by n.
+
+```text
+Horner := [m h t] Plus (t K) (B (h (t U)) m)
+Eval   := [m r] r (Horner m) (K 0)
+Wit    := [n r] B (Eval (B n n) r (Tree Unit)) n
+
+Wit 6 2    ⇓ 222
+Wit 12 1   ⇓ 12
+Wit 12 2   ⇓ 1740
+```
+
+The first two entries are both 1. So `Wit 12 2` gives 12 × (1 + 12²) = 1,740. Call this number W. Subtract W from 12⁵ to get the center 247,092. Why does that work?
+
+For remainders modulo 12⁵ we can use −W as the center. The product becomes W − W³. Substitute W = 12 + 12³.
+
+```text
+W − W³ = 12 − 3 × 12⁵ − 3 × 12⁷ − 12⁹
+```
+
+The last three terms are multiples of 12⁵, leaving 12. To make the next test work modulo 12⁷, add 3 × 12⁵ to W to cancel the first unwanted term. That 3 is precisely the number of tree shapes we counted.
+
+Reading r entries suffices for division by 12 raised to the power 2r + 1. Every requested precision takes only finitely many steps. The center may change with the question. There is still no single triple of consecutive positive integers with product 12.
+
+[Try 30 in place of 12](https://tertiozhang.github.io/algebra-in-sk/#numbers/product-windows) · [Proof and other lengths](../../research/product_windows.md)
+
+### How many successful tests are enough?
+
+Keep the target N. Divide by N in the first test, N² in the second and N³ in the third. Each time we ask whether some product gives the same remainder as N. For three consecutive factors we found a match for every test. What changes if we use six consecutive positive factors?
+
+| Target | Test 1 | Test 2 | Test 3 | Test 4 |
+| --- | --- | --- | --- | --- |
+| 1,440 | Match | Ruled out | Ruled out | Ruled out |
+| 11,520 | Match | Match | Ruled out | Ruled out |
+| 50,400 | Match | Match | Match | Ruled out |
+
+Take the middle row. Multiply the six numbers from 41,312 through 41,317. Divide by 11,520² and the remainder is exactly 11,520. Divide by 11,520³ instead and no product of six consecutive positive integers can give that remainder.
+
+We can arrange for the first rejection to come on the tenth test, the hundredth, or as late as we like. So no fixed number of successful tests can tell us that all later ones will work. [Why six factors allow any delay](../../research/product_windows.md#six-factors-can-postpone-rejection-for-arbitrarily-long)

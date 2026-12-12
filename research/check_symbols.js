@@ -11,6 +11,25 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const {test,direct} = Symbolic.productWindowTools(SK_NUMBERS);
+  const counts = [1,1,3,12,55,273];
+  for (const n of [6,12,18,24,30,60]) {
+    let a = 0n;
+    for (let r=1; r<=6; r++) {
+      const {prefix,w,m,center,residues,possible} = test(n,r);
+      a = (BigInt(n)+a**3n)%m;
+      assert.deepEqual(Array.from(prefix),counts.slice(0,r));
+      assert.equal(w%m,a);
+      assert.equal((center-1n)*center*(center+1n)%m,BigInt(n));
+      assert.deepEqual(Array.from(residues),[0,0,1,4,0]);
+      assert.equal(possible,n!==12 && n!==18);
+      if (r<=2 && n<=12) assert.equal(BigInt(direct(n,r)),w);
+    }
+  }
+  console.log("36 triple products, six SK coefficients and four direct SK readings");
+}
+
+{
   const {split,total} = Symbolic.distinctSquareTools(SK_NUMBERS);
   let reach = new Set([0]), checks = 0;
   for (let k=0; k<=12; k++) {

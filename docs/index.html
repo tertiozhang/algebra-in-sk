@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=distinct1">
-  <script defer src="actions.js?v=distinct1"></script>
-  <script defer src="symbols.js?v=distinct1"></script>
-  <script defer src="numbers.js?v=distinct1"></script>
-  <script defer src="atlas.js?v=distinct1"></script>
+  <link rel="stylesheet" href="lesson.css?v=windows1">
+  <script defer src="actions.js?v=windows1"></script>
+  <script defer src="symbols.js?v=windows1"></script>
+  <script defer src="numbers.js?v=windows1"></script>
+  <script defer src="atlas.js?v=windows1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -952,6 +952,36 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/path_parity.md">Proof and classification of the rules ↗</a>
             <details><summary>Expanded SK terms</summary><div class="skline" id="gpCode"></div></details>
           </details>
+        </section>
+        <section class="logicLab" id="product-windows" aria-labelledby="windowHeading">
+          <h2 id="windowHeading">Can three consecutive numbers make this product?</h2>
+          <p>Call the middle number c. The product is (c − 1)c(c + 1) = c³ − c. Compare two ways of testing a target N before looking for the actual factors.</p>
+          <div class="logicInputs">
+            <label>Target N <select id="windowTarget">
+              <option>6</option><option selected>12</option><option>18</option>
+              <option>24</option><option>30</option><option>60</option>
+            </select></label>
+            <label>Power to test <select id="windowPower">
+              <option value="1">N³</option><option value="2">N⁵</option><option value="3">N⁷</option>
+              <option value="4">N⁹</option><option value="5">N¹¹</option><option value="6">N¹³</option>
+            </select></label>
+          </div>
+          <div aria-live="polite">
+            <div id="windowTests">
+              <div><h3>Power of N</h3><strong>Possible</strong>
+                <p id="windowLocal"></p></div>
+              <div><h3>Remainder modulo 5</h3><strong id="windowPass"></strong>
+                <p id="windowOther"></p></div>
+            </div>
+            <p id="windowExact"></p>
+          </div>
+          <details>
+            <summary>How does SK find a matching remainder?</summary>
+            <p>One finite SK term supplies the coefficients below. They also count ordered trees in which every branching node has three children. Raise the power to ask for more terms.</p>
+            <div class="skline" id="windowFormula"></div>
+            <p>The page combines the coefficients using exact integer arithmetic. Set c to the remainder of −W. Then c³ − c has the required remainder at every chosen precision. An exact product still needs a separate check.</p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/product_windows.md">Why every power of N admits a match ↗</a>
         </section>
         <section class="logicLab" id="distinct-squares" aria-labelledby="dsHeading">
           <h2 id="dsHeading">Can you make the target without repeating a square?</h2>

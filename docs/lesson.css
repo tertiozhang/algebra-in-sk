@@ -643,3 +643,12 @@
 #dsResult{font:1.22rem/1.45 var(--math)}
 #dsOutput #dsWhy{margin:5px 0 10px}
 @media(max-width:520px){#distinct-squares .logicInputs label:first-child{flex-basis:auto}#dsParts div{padding:8px}#dsParts b{font-size:.92rem}}
+
+#windowTests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#windowTests div{background:#f5f6fb;padding:13px 16px;border-radius:10px;overflow-wrap:anywhere}
+#windowTests h3{margin:0 0 6px;font-size:.87rem;color:var(--sub);font-weight:550}
+#windowTests strong{color:#075640;font-size:1.08rem}
+#windowTests .ruledOut{color:#9b3b18}
+#windowTests p{margin:6px 0 0;font-variant-numeric:tabular-nums}
+#product-windows #windowExact{font-weight:550;color:var(--ink)}
+@media(max-width:560px){#windowTests{grid-template-columns:1fr}#product-windows .logicInputs label:first-child{flex-basis:auto}}

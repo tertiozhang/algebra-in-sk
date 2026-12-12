@@ -1604,6 +1604,32 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const productWindows = Symbolic.productWindowTools(SK_NUMBERS);
+  const windowTarget = el("windowTarget"), windowPower = el("windowPower");
+  function drawProductWindows() {
+    const n = Number(windowTarget.value), r = Number(windowPower.value);
+    const {prefix,m,w,center,residues,possible} = productWindows.test(n,r);
+    el("windowLocal").textContent = "With c = "+center+", the product leaves "+n+
+      " when divided by "+m+".";
+    el("windowPass").textContent = possible ? "Possible" : "Ruled out";
+    el("windowPass").classList.toggle("ruledOut",!possible);
+    el("windowOther").textContent = "For c from 0 to 4, the remainders are "+residues.join(", ")+
+      ". The target leaves "+(n%5)+".";
+    let c = 2;
+    const value = z=>z**3-z;
+    while (value(c)<n) c++;
+    el("windowExact").textContent = value(c)===n ?
+      "Exact product found. "+(c-1)+" × "+c+" × "+(c+1)+" = "+n+"." :
+      "No exact product. "+n+" lies between "+value(c-1)+" and "+value(c)+
+      ", the products for consecutive centers "+(c-1)+" and "+c+".";
+    const powers = ["","³","⁵","⁷","⁹","¹¹"];
+    const terms = prefix.map((a,i)=>(a===1 ? "" : a+"·")+n+powers[i]);
+    el("windowFormula").textContent = "SK coefficients  "+prefix.join(", ")+"\nW = "+
+      terms.join(" + ")+(r===1 ? "" : " = "+w)+"\nc = −W mod "+m+" = "+center;
+  }
+  windowTarget.onchange = windowPower.onchange = drawProductWindows;
+  drawProductWindows();
+
   const ds = Symbolic.distinctSquareTools(SK_NUMBERS);
   const dsK = el("dsK"), dsX = el("dsX"), dsAgain = el("dsAgain");
   for (let j=1; j<=12; j++) dsK.add(new Option(j+"²", j));

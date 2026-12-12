@@ -188,6 +188,8 @@
 
 [互素整数之间的最长间距](research/coprime_gaps.py) 由旧周期计算加上一个素因子后的间距分布和极值见证，给出所有素数 p 对应的 J(70p)。[证明与 SK 定义](research/coprime_gaps.md) · [研究日志](研究日志.md#coprime-gaps)
 
+[连续乘积与三叉树](research/product_windows.py) 用阶乘和素数幂筛选长度，区分余数有解和正整数有解。两个 SK 规约器直接读出森林计数和有限截断。浏览器核对全部 36 组展示输入。[符号、证明与边界](research/product_windows.md) · [研究日志](研究日志.md#product-windows)
+
 [互异平方和与三个可执行的标记](research/distinct_squares.py) 求出永久缺口与唯一例外数对，搜索区分三种标记所需的反例，再按九格选择规则联合搜索 SK 项。浏览器核对前 12 个平方数以内每种上限和目标。[证明与复现](research/distinct_squares.md) · [研究日志](研究日志.md#distinct-squares)
 
 [交替投影的稳定结果](research/alternating_rounds.md) 在 `research/` 中运行两段校验，区分整项规约与逐轮重新编码。[研究日志](研究日志.md#alternating-rounds)
