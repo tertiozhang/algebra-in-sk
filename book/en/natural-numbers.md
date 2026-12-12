@@ -7850,3 +7850,29 @@ Each line splits the same number twice. Add the first two outputs, or add the la
 **Can we split the first pair into three boxes too?** Ignore boxes holding only 0. The number of ways to choose one card from each of two boxes is the product of their sizes. A box with two or three cards cannot split. The only possible split of A has two cards in each box. Both boxes must contain 0, so the two other cards must add to the largest total. Yet 1 + 3 ≠ 6. Even A cannot split.
 
 Both procedures have finished, with different numbers of boxes. [Why at least twelve totals are needed](../../research/box_lengths.md#why-no-smaller-set-works)
+
+## Where does alternating rounding stop?
+
+`Down d x` divides x by d, drops the remainder and multiplies the quotient by d. `Rem` keeps just the remainder. Here `B` again names composition. `Round` rounds down to a multiple of 4 and then to a multiple of 3. `Reverse` switches the order.
+
+```text
+B       := S (K S) K
+Times   := B
+Right   := S K
+Down    := [d x] Times d (Div x d K)
+Rem     := [d x] Div x d Right
+Round   := B (Down 3) (Down 4)
+Reverse := B (Down 4) (Down 3)
+
+Round 11    ⇓ 6
+Round 6     ⇓ 3
+Round 3     ⇓ 0
+Reverse 11  ⇓ 8
+Reverse 8   ⇓ 4
+Reverse 4   ⇓ 0
+Down 12 11  ⇓ 0
+```
+
+Starting at 11, one route visits 6 and 3. The other visits 8 and 4. Why do both end at 0? Each move can only keep or lower the number. A number left alone by both rules must be a multiple of both 3 and 4. The only one up to 11 is 0. Starting at 23, neither rule can go below 12 because 12 already works for both. The process stops at 12.
+
+Keep remainders instead and start at 3. Dividing by 3 first leaves 0, while dividing by 2 first leaves 1. Both results stay fixed. [Why rounding down needs at most three rounds here](../../research/alternating_rounds.md#the-exact-number-of-rounds)

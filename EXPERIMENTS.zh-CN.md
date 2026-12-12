@@ -188,6 +188,8 @@
 
 [互素整数之间的最长间距](research/coprime_gaps.py) 由旧周期计算加上一个素因子后的间距分布和极值见证，给出所有素数 p 对应的 J(70p)。[证明与 SK 定义](research/coprime_gaps.md) · [研究日志](研究日志.md#coprime-gaps)
 
+[交替投影的稳定结果](research/alternating_rounds.md) 在 `research/` 中运行两段校验，区分整项规约与逐轮重新编码。[研究日志](研究日志.md#alternating-rounds)
+
 [不可再分的盒子数与相容算子族](research/box_lengths.md) 在 `research/` 下依次运行文中两段 Python，检查最小例子的全部分解与五个 SK 投影。另证多份组合时所有极大族的大小。[研究日志](研究日志.md#box-lengths)
 
 [两盒唯一和与可交换的拆分算子](research/sum_boxes.py) 从整除搜索生成全部拆法。在区间上用前缀乘积判断能否共同细分，在有缺口的集合上用四个交集复核。[证明与符号定义](research/sum_boxes.md) · [研究日志](研究日志.md#sum-boxes)

@@ -192,6 +192,8 @@
 
 [最多要等多久才能碰到一个互素的数？](book/zh/natural-numbers.md#最多要等多久才能碰到一个互素的数) 合并相邻间距，算出最长区段的端点，并解释更长的区段为何不可能。[切换素数](https://tertiozhang.github.io/algebra-in-sk/#numbers/coprime-gaps)
 
+[交替取整会停在哪里？](book/zh/natural-numbers.md#交替取整会停在哪里) 把反复取倍数压缩成一次取最小公倍数的倍数。[最坏轮数](research/alternating_rounds.md)
+
 [拆到底都剩一样多的盒子吗？](book/zh/natural-numbers.md#拆到底都剩一样多的盒子吗) 去掉三个和，同一集合能彻底拆成两盒或三盒。[从十二个输入到任意大的差距](research/box_lengths.md)
 
 [哪两盒数能让每个和恰好出现一次？](book/zh/natural-numbers.md#哪两盒数能让每个和恰好出现一次) 把两套拆分算子交给另一个算子，找出第一个顺序有影响的数。四对中为什么只能有零对、一对或四对可交换？[换一组拆法](https://tertiozhang.github.io/algebra-in-sk/#numbers/sum-boxes)

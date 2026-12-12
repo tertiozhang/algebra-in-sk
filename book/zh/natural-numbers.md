@@ -7850,3 +7850,29 @@ Read 14   ⇓ [6,8,5,3,6]
 **第一套能继续拆成三盒吗？** 我们不算只放一个 0 的盒子。两盒各拿一张，拿法数等于两盒张数相乘，所以装两张或三张的盒子都拆不开。装四张的 A 只能试两张配两张。每盒都得有 0，剩下两张上的数加起来，就该等于最大的那个数。可是 1 + 3 ≠ 6，A 也拆不开。
 
 两种拆法都已经拆到底，剩下的盒子数却不同。[为什么至少需要十二个和](../../research/box_lengths.md#why-no-smaller-set-works)
+
+## 交替取整会停在哪里？
+
+`Down d x` 把 x 除以 d，丢掉余数，把商乘回 d。`Rem` 则只留余数。这里 `B` 恢复为组合两个程序的名字。`Round` 先取 4 的倍数，再取 3 的倍数。`Reverse` 把顺序倒过来。
+
+```text
+B       := S (K S) K
+Times   := B
+Right   := S K
+Down    := [d x] Times d (Div x d K)
+Rem     := [d x] Div x d Right
+Round   := B (Down 3) (Down 4)
+Reverse := B (Down 4) (Down 3)
+
+Round 11    ⇓ 6
+Round 6     ⇓ 3
+Round 3     ⇓ 0
+Reverse 11  ⇓ 8
+Reverse 8   ⇓ 4
+Reverse 4   ⇓ 0
+Down 12 11  ⇓ 0
+```
+
+从 11 出发，一条路经过 6 和 3，另一条经过 8 和 4。为什么两条路都停在 0？每次只会保持或减小。最后能让两条规则都保持原样的数，必须既是 3 的倍数又是 4 的倍数。11 以内只有 0。若从 23 开始，12 已经是两者的倍数，哪一步都不会越过它往下走。因此会停在 12。
+
+若改为只留余数，从 3 出发先除以 3 会留下 0，先除以 2 却会留下 1。两者之后都不会再变。[为什么向下取倍数最多需要三轮](../../research/alternating_rounds.md#the-exact-number-of-rounds)

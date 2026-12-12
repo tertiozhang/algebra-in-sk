@@ -194,6 +194,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [How long can the wait for a coprime integer be?](book/en/natural-numbers.md#how-long-can-the-wait-for-a-coprime-integer-be) Join neighboring gaps and find the endpoints of a longest run. [Change the new prime](https://tertiozhang.github.io/algebra-in-sk/#numbers/coprime-gaps)
 
+[Where does alternating rounding stop?](book/en/natural-numbers.md#where-does-alternating-rounding-stop) Replace a sequence of rounds with one application of the least common multiple rule. [Exact bound](research/alternating_rounds.md)
+
 [Does every way of splitting end with the same number of boxes?](book/en/natural-numbers.md#does-every-way-of-splitting-end-with-the-same-number-of-boxes) Removing three totals from 0 through 14 allows two incompatible final counts. [From twelve inputs to arbitrarily large differences](research/box_lengths.md)
 
 [Which two boxes make every sum once?](book/en/natural-numbers.md#which-two-boxes-make-every-sum-once) Generate the boxes from ordered factors, then feed two splitting programs to a third program. Why do precisely zero, one or four pairs commute? [Compare two rules](https://tertiozhang.github.io/algebra-in-sk/#numbers/sum-boxes)
