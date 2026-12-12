@@ -188,6 +188,8 @@
 
 [互素整数之间的最长间距](research/coprime_gaps.py) 由旧周期计算加上一个素因子后的间距分布和极值见证，给出所有素数 p 对应的 J(70p)。[证明与 SK 定义](research/coprime_gaps.md) · [研究日志](研究日志.md#coprime-gaps)
 
+[斐波那契首次整除位置和反向搜索](research/fibonacci_entry.py) 逐个去除多余的素因子，按整除关系剪枝，并用第 105 项的素因子实现集合覆盖。[证明与 SK 定义](research/fibonacci_entry.md) · [研究日志](研究日志.md#fibonacci-entry)
+
 [差分计数与最大公因数许可](research/gcd_assignments.py) 用同一差分算子逐个要求位置必须被使用。对算术许可表，从约数反演和无限平方数流读取奇偶与首个永久偶数的规模。[证明](research/gcd_assignments.md) · [研究日志](研究日志.md#L9206)
 
 [不同代表元与首个短缺组](research/distinct_representatives.py) 用 SK 沿占用关系改派，返回分配或最小短缺组，判定去掉谁能恢复首个失败前缀。[证明](research/distinct_representatives.md) · [研究日志](研究日志.md#L9192)

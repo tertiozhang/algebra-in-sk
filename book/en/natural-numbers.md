@@ -7630,3 +7630,52 @@ Freq 5 W 6    ⇓ 2
 Crossing out multiples of 5 removes the 5 between 1 and 7. The two old distances join to give 4+2=6. Inside that gap sit **five** consecutive integers, 2, 3, 4, 5, 6, each sharing a factor with 30. Could a longer run occur farther on? Two successive old survivors are 4 or 2 apart. Two multiples of 5 cannot be either distance apart. So each new deletion joins just two neighboring gaps, and their sum is always 6. This proves the upper bound. The second gap of length 6 in the same period runs from 23 to 29.
 
 Now take 70 and add the factor 3. Among the old survivors 1, 3, 9, 11, the middle two disappear together. Three distances join to give 2+6+2=10. Here **nine** consecutive integers share a factor with 210. The old distances are 2, 4 and 6. Only the 6s can connect two multiples of 3, and each 6 has a 2 on both sides. This also rules out a longer gap. Change the new prime to 11, and every deletion is isolated again. [Try both primes](https://tertiozhang.github.io/algebra-in-sk/#numbers/coprime-gaps) · [Read the proof for every prime](../../research/coprime_gaps.md#all-primes-for-the-starting-number-70)
+
+## Which Fibonacci number is the first multiple of six?
+
+Start with 0 and 1. Add the last two numbers to get the next one. Give the initial 0 position zero, and the two ones positions 1 and 2. We want the first **positive position** where the number is a multiple of six.
+
+The names below expand into S and K. Given a pair x, y, `Step` passes y and x+y to the next step. At the end `Fib` uses K to read the left number. `Advance` keeps just the remainder after dividing the sum by m. `Hit m n` asks whether the remainder at position n is zero. Supply `1 0` to read yes as 1 and no as 0. [Expand the helper symbols](../../research/fibonacci_entry.md#closed-sk-terms)
+
+```text
+Step     := [h x y] h y (Plus x y)
+Fib      := [n] n Step K 0 1
+Advance  := [m h x y] Div (Plus x y) m ([q r] h y r)
+Hit      := [m n] IsZero (n (Advance m) K 0 (Equal m 1 0 1))
+First    := [m n] Exact (Hit m) n (Probes n)
+Rank     := [m n] Shrink (Hit m) n (Factors n)
+Basis    := [w] w Start (Cons 1 Nil)
+Together := [n v l] Exact (Sync l) n v
+```
+
+```text
+Position  0  1  2  3  4  5  6   7   8   9  10  11   12
+Value     0  1  1  2  3  5  8  13  21  34  55  89  144
+```
+
+```text
+Fib 12                   ⇓ 144
+Probes 12                ⇓ [6,4]
+Hit 6 12 1 0             ⇓ 1
+Hit 6 6 1 0              ⇓ 0
+Hit 6 4 1 0              ⇓ 0
+First 6 12 1 0           ⇓ 1
+First 4 12 1 0           ⇓ 0
+Rank 4 12                ⇓ 6
+Basis [[16,3],[2,9]]     ⇓ [9,6,16]
+```
+
+**Why do three checks suffice?** First, 144 is 6 × 24. If an earlier multiple of six occurred, its first positive position would divide 12. The smaller divisors of 12 are 1, 2, 3, 4 and 6. Every one divides 6 or 4. It suffices to check positions 6 and 4. Their values are 8 and 3, and neither is divisible by six. So position 12 really is the first. Now try the divisor 4. The 8 at position 6 already rules out 12 as the first hit. Starting at a known hit, `Rank 4 12` finds the first one, 6.
+
+**Why are all hit positions multiples of the first?** Start with the remainder pair (0,1). When the left entry first returns to 0, call the right entry u. Each subsequent addition reproduces the original calculation multiplied by u, taking remainders as we go. Consecutive Fibonacci numbers are coprime, since the step from x,y to y,x+y can be reversed by subtraction without changing common divisors. Thus u is coprime to the divisor, and multiplying by u preserves exactly the zero positions. For six the next hits are at 24, 36, 48 and so on.
+
+**Find the divisors instead.** Which divisors of 144 appear for the first time at position 12? To avoid dividing the earlier 8, a divisor of 144 must contain 16 or 3 as a factor. To avoid dividing the earlier 3, it must contain 2 or 9. Pick one number from each row and take their least common multiple. The choices give 16, 144, 6 and 9. We can drop 144 from this list since it is already a multiple of 16. This leaves **6, 9 and 16**. Take all their multiples among the divisors of 144 and you recover all ten answers. The order in which `Basis` returns the three numbers is immaterial.
+
+**Replace a large divisor by its first position.** The first multiple of 61 occurs at position 15. The first multiple of 421 occurs at position 21. For both of these distinct primes to divide the same term, the position must be a multiple of both 15 and 21. The earliest is 105. Both positions need the factor 3, and one copy suffices. Change the two positions to 3 and 5 and the first joint hit moves up to 15.
+
+```text
+Together 105 (Probes 105) [15,21] 1 0  ⇓ 1
+Together 105 (Probes 105) [3,5] 1 0    ⇓ 0
+```
+
+`Together` turns each first position into a divisibility test and combines those tests. You can answer the question about 61 × 421 without writing down the 105th Fibonacci number. [Choose the primes yourself](https://tertiozhang.github.io/algebra-in-sk/#numbers/fibonacci-entry) · [From seven choices to arbitrary set covers](../../research/fibonacci_entry.md#a-covering-problem-inside-a-fibonacci-number)

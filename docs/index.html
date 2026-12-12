@@ -8,10 +8,10 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
   <link rel="stylesheet" href="lesson.css?v=rowlcm1">
-  <script defer src="actions.js?v=coprimegap1"></script>
-  <script defer src="symbols.js?v=coprimegap1"></script>
-  <script defer src="numbers.js?v=coprimegap1"></script>
-  <script defer src="atlas.js?v=coprimegap1"></script>
+  <script defer src="actions.js?v=fibentry1"></script>
+  <script defer src="symbols.js?v=fibentry1"></script>
+  <script defer src="numbers.js?v=fibentry1"></script>
+  <script defer src="atlas.js?v=fibentry1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -952,6 +952,20 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/path_parity.md">Proof and classification of the rules ↗</a>
             <details><summary>Expanded SK terms</summary><div class="skline" id="gpCode"></div></details>
           </details>
+        </section>
+        <section class="logicLab" id="fibonacci-entry" aria-labelledby="entryHeading">
+          <h2 id="entryHeading">Which Fibonacci term is the first multiple?</h2>
+          <p>Start at F₁ = 1, F₂ = 1. Add the last two numbers to get the next. Pick a position and a divisor to check.</p>
+          <div class="logicInputs">
+            <label>Position <select id="entryIndex"><option>6</option><option>8</option><option>10</option><option selected>12</option><option>15</option></select></label>
+            <label>Divisor <select id="entryModulus"></select></label>
+          </div>
+          <div aria-live="polite"><p id="entryCheck"></p><p id="entryBasis"></p></div>
+          <h3>Build a divisor that first appears at 105</h3>
+          <p>Each prime below comes with its first position. Multiply selected primes by checking their boxes. The positions must cover the factors 3, 5 and 7 of 105.</p>
+          <div id="entryChoices" class="logicInputs" role="group" aria-label="Prime and first position"></div>
+          <p id="entryCover" aria-live="polite"></p>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/fibonacci_entry.md">Why eight minimal choices generate all 109 answers ↗</a>
         </section>
         <section class="logicLab" id="coprime-gaps" aria-labelledby="coprimeGapHeading">
           <h2 id="coprimeGapHeading">How long can the wait for a coprime integer be?</h2>

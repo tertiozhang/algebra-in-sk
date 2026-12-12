@@ -1604,6 +1604,55 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const entry = Symbolic.fibonacciEntryTools(SK_NUMBERS);
+  const entryIndex = el("entryIndex"), entryModulus = el("entryModulus");
+  function drawEntry() {
+    const n = Number(entryIndex.value), m = Number(entryModulus.value);
+    const {first,rank,basis,indices} = entry.inspect(n,m);
+    const term = i => "F(" + i + ") = " + entry.fibonacci(i);
+    let verdict = m + " does not divide this term.";
+    if (first) verdict = "This is the first multiple of " + m + ".";
+    else if (rank) verdict = "The first multiple of " + m + " occurs earlier, at position " + rank + ".";
+    const proof = rank ? " Earlier checks: " + indices.map(term).join(", ") + "." : "";
+    el("entryCheck").textContent = term(n) + ". " + verdict + proof;
+    el("entryBasis").textContent = "Among the divisors of F(" + n +
+      "), the ones first appearing here are the multiples of at least one of these numbers: " + basis.join(", ") + ".";
+  }
+  function changeEntry() {
+    const examples = {6:[4,2,3,8],8:[7,3,5,21],10:[11,5,6,55],12:[6,4,9,11,16],15:[10,2,5,61]};
+    entryModulus.replaceChildren(...examples[entryIndex.value].map(m => new Option(m,m)));
+    drawEntry();
+  }
+  entryIndex.onchange = changeEntry;
+  entryModulus.onchange = drawEntry;
+  changeEntry();
+
+  const entryBoxes = entry.labels.map(([p,d]) => {
+    const label = document.createElement("label"), box = document.createElement("input");
+    box.type = "checkbox";
+    box.checked = d === 15 || d === 21;
+    box.onchange = drawEntryCover;
+    label.append(box," " + p.toLocaleString("en-US") + " (position " + d + ")");
+    el("entryChoices").append(label);
+    return box;
+  });
+  function drawEntryCover() {
+    const chosen = entry.labels.filter((_,i) => entryBoxes[i].checked);
+    const product = chosen.reduce((x,[p]) => x * BigInt(p),1n);
+    const ranks = chosen.map(([,d]) => d);
+    let result;
+    if (entry.together(ranks)) {
+      const extra = chosen.findIndex((_,i) => entry.together(ranks.filter((_,j) => j !== i)));
+      result = extra < 0 ? "First appears at 105. Each selected prime is necessary." :
+        "First appears at 105. You can remove " + chosen[extra][0].toLocaleString("en-US") + " and still get 105.";
+    } else {
+      const missing = [3,5,7].filter(q => !ranks.some(d => d % q === 0));
+      result = "Appears earlier. Missing from the positions: " + missing.join(", ") + ".";
+    }
+    el("entryCover").textContent = "Product: " + product.toLocaleString("en-US") + ". " + result;
+  }
+  drawEntryCover();
+
   const gapReader = Symbolic.coprimeGapTools(SK_NUMBERS);
   const gapCase = el("coprimeGapCase");
   function drawCoprimeGap() {

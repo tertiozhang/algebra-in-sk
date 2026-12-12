@@ -10,6 +10,41 @@ const source = ["actions", "symbols"].map(name =>
 const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
+{
+  const entry = Symbolic.fibonacciEntryTools(SK_NUMBERS);
+  const expected = {6:[4],8:[7],10:[11],12:[6,9,16],15:[10,61]};
+  for (const [n,items] of [[6,[4,2,3,8]],[8,[7,3,5,21]],[10,[11,5,6,55]],[12,[6,4,9,11,16]],[15,[10,2,5,61]]]) {
+    for (const m of items) {
+      let a=0, b=1, rank=0;
+      for (let i=1; i<=n; i++) {
+        [a,b]=[b,a+b];
+        if (a % m === 0 && !rank) rank=i;
+      }
+      const result = entry.inspect(n,m);
+      assert.equal(entry.fibonacci(n),a);
+      assert.equal(result.rank,a % m === 0 ? rank : 0);
+      assert.equal(result.first,rank === n);
+      assert.deepEqual(Array.from(result.basis),expected[n]);
+      assert.deepEqual(Array.from(result.indices),{6:[3,2],8:[4],10:[5,2],12:[6,4],15:[5,3]}[n]);
+    }
+  }
+  let hits=0;
+  for (let mask=0; mask<128; mask++) {
+    const selection = entry.labels.filter((_,i) => mask & (1 << i));
+    const product = selection.reduce((v,[p]) => v * BigInt(p),1n);
+    let a=0n, b=1n, rank=0;
+    do {
+      [a,b]=[b,(a+b)%product];
+      rank++;
+    } while (a % product !== 0n && rank <= 105);
+    const ok = entry.together(selection.map(([,d]) => d));
+    assert.equal(ok,rank === 105);
+    if (ok) hits++;
+  }
+  assert.equal(hits,109);
+  console.log("21 Fibonacci entry examples and all 128 products at index 105");
+}
+
 const gapReader = Symbolic.coprimeGapTools(SK_NUMBERS);
 for (const [m,q,width,copies,left,right] of [[6,5,6,2,1,7],[70,3,10,2,1,11],[70,11,8,6,141,149]]) {
   const result = gapReader.inspect(m,q,m === 70 ? SK_NUMBERS.coprimeGapsBase70 : undefined);
