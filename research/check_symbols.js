@@ -11,6 +11,51 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const boxes = Symbolic.sumBoxTools(SK_NUMBERS);
+  function factorizations(n) {
+    if (n === 1) return [[]];
+    const result = [];
+    for (let d=2; d<=n; d++) {
+      if (n % d === 0) for (const tail of factorizations(n/d)) result.push([d,...tail]);
+    }
+    return result;
+  }
+  function actions(row,n) {
+    const [a,b] = boxes.make(row).boxes;
+    const left = [], right = [];
+    assert.equal(a.length*b.length,n);
+    for (const i of a) for (const j of b) {
+      assert.ok(i+j<n && left[i+j] === undefined);
+      left[i+j] = i;
+      right[i+j] = j;
+    }
+    return [left,right];
+  }
+  let comparisons = 0;
+  for (const n of [6,12,20,24]) {
+    const paths = factorizations(n);
+    assert.deepEqual(Array.from(boxes.paths(n),p=>Array.from(p)),paths);
+    const inputs = Array.from({length:n},(_,i) => i);
+    const splits = paths.map(row=>actions(row,n));
+    for (let i=0; i<paths.length; i++) for (let j=i; j<paths.length; j++) {
+      const model = boxes.compare(n,paths[i],paths[j]);
+      const [a,b] = splits[i], [c,d] = splits[j];
+      const pairs = [[a,c],[a,d],[b,c],[b,d]];
+      const first = pairs.map(([p,q])=>inputs.find(x=>p[q[x]] !== q[p[x]]) ?? n);
+      assert.deepEqual(Array.from(model.first),first);
+      assert.ok([0,1,4].includes(first.filter(x=>x===n).length));
+      for (const x of new Set([0,n-1,...first.filter(x=>x<n)])) {
+        const {parts,orders} = model.at(x);
+        assert.deepEqual(Array.from(parts),[a[x],b[x],c[x],d[x]]);
+        assert.deepEqual(Array.from(orders,t=>Array.from(t)),pairs.map(([p,q])=>[p[q[x]],q[p[x]]]));
+      }
+      comparisons++;
+    }
+  }
+  console.log(comparisons,"pairs of box rules with SK commutation witnesses");
+}
+
+{
   const pairs = Symbolic.pairSumTools(SK_NUMBERS);
   const expected = [
     [[0,5,6,7,9,10,11,16],[1,4,5,6,10,11,12,15],[2,3,4,7,9,12,13,14]],

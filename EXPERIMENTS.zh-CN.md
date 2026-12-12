@@ -188,6 +188,8 @@
 
 [互素整数之间的最长间距](research/coprime_gaps.py) 由旧周期计算加上一个素因子后的间距分布和极值见证，给出所有素数 p 对应的 J(70p)。[证明与 SK 定义](research/coprime_gaps.md) · [研究日志](研究日志.md#coprime-gaps)
 
+[两盒唯一和与可交换的拆分算子](research/sum_boxes.py) 从整除搜索生成全部拆法。在区间上用前缀乘积判断能否共同细分，在有缺口的集合上用四个交集复核。[证明与符号定义](research/sum_boxes.md) · [研究日志](研究日志.md#sum-boxes)
+
 [两两相加的和表能还原哪些数？](research/pair_sums.py) 用三个间距找齐对称八元集合，给出三解的最小跨度和计数。任意八个互异自然数的和表，判断原集合是否唯一最坏需要六个读数。[六次读取与可运行的下界证明](research/pair_sums.md#exactly-six-readings-decide-uniqueness-without-a-symmetry-promise) · [研究日志](研究日志.md#pair-sums)
 
 [斐波那契首次整除位置和反向搜索](research/fibonacci_entry.py) 逐个去除多余的素因子，按整除关系剪枝，并用第 105 项的素因子实现集合覆盖。[证明与 SK 定义](research/fibonacci_entry.md) · [研究日志](研究日志.md#fibonacci-entry)

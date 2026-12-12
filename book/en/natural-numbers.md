@@ -7739,3 +7739,76 @@ Apply `Deck` to each row and sort each output. All three give
 The five readings recover every sum, yet even all the sums together cannot tell us which row was on the cards. We used the symmetry clue for eight cards.
 
 **What if your friend gives no symmetry clue?** Compare sums 13 and 16. If they match, all four sums in those places and between them must match. Two pairs with the same sum cannot share a card, since that would force their other cards to carry the same number. Four pairs therefore use all eight cards. That gives us the symmetry clue. If the two readings differ, one can prove there is just one possible original set. [Why the worst case takes exactly six readings](../../research/pair_sums.md#exactly-six-readings-decide-uniqueness-without-a-symmetry-promise) · [Try different readings](https://tertiozhang.github.io/algebra-in-sk/#numbers/pair-sums) · [Why there is no fourth row](../../research/pair_sums.md#five-readings-and-three-gaps)
+
+## Which two boxes make every sum once?
+
+Take one card from each of two boxes and add the numbers. The possible sums must be 0, 1, 2, 3, 4 and 5, each exactly once. No other sum is allowed. What can go in the boxes?
+
+**First name the programs for filling and reading boxes.** `Pair` gives two results to a reader. `K` takes the left one, `Right` the right one. `[a b]` introduces two inputs, while commas in `[2,3]` indicate a list. `Cons` adds an item at the front, `Nil` is the empty list and `Fold` works through a list from right to left. `N` adds one and `Div` passes the quotient and remainder to the next program. These names all expand into S and K.
+
+```text
+Empty   := [x h] h 0 0
+Step    := [d f x h] Div x d ([q r] f q
+              ([a b] h (Plus r (Times d b)) (Times d a)))
+Split   := Fold Step Empty
+Project := [l c x] Split l x c
+Run     := [d v t] d ([f x] Cons x (f (N x))) (K t) v
+Grow    := [d p] p ([a b] Pair
+              (Fold ([x t] Run d (Times d x) t) Nil b)
+              (Fold ([x t] Cons (Times d x) t) Nil a))
+Single  := Cons 0 Nil
+Boxes   := Fold Grow (Pair Single Single)
+Right   := S K
+```
+
+Put 1 on the left to avoid counting a swap of the boxes twice. [The SK program Codes](../../research/sum_boxes.md#closed-sk-programs) generates all the rules, separating them with zeros.
+
+```text
+Codes 6              ⇓ [2,3,0,3,2,0,6,0]
+Boxes [2,3] K        ⇓ [0,1]
+Boxes [2,3] Right    ⇓ [0,2,4]
+Boxes [2,3,2] K      ⇓ [0,1,6,7]
+Boxes [2,3,2] Right  ⇓ [0,2,4]
+Project [2,3,2] K 9      ⇓ 7
+Project [2,3,2] Right 9  ⇓ 2
+```
+
+Read the first line as three choices, 2 × 3, 3 × 2 and 6 on its own. Take the first. Put 0 and 1 on the left and 0, 2 and 4 on the right. Use a different right card in each row. Each row gives two consecutive sums.
+
+```text
+0 + 0 = 0      1 + 0 = 1
+0 + 2 = 2      1 + 2 = 3
+0 + 4 = 4      1 + 4 = 5
+```
+
+**Why is 3 × 2 another rule?** Now 0, 1 and 2 go on the left, and 0 and 3 on the right. We still get all the sums from 0 to 5, this time three per row. The single factor 6 puts all six numbers on the left and only 0 on the right.
+
+Extend 2 × 3 by another factor of 2. We now need 0 through 11. Add 6 to the original left cards 0 and 1, then put the new cards 6 and 7 in the left box alongside them. This makes a second copy of all six sums shifted up by six.
+
+**Split 9 without opening either box.** In the first step of `Split`, divide 9 by 2 to get quotient 4 and remainder 1. The remaining rule 3 × 2 splits 4 as 1 + 3. Swap these parts, multiply each by 2 and put the original remainder back on the left. The left part is 1 + 2 × 3 = 7. The right part is 2 × 1 = 2.
+
+**Give the programs themselves to another program.** Here are two rules for totals from 0 to 19. `Red` and `Green` take the left and right parts under the first rule. `Blue` and `Gold` do the same under the second. `B = S (K S) K` gives `B p q x →* p (q x)`. `Probe` tries both orders and returns both results. `Seek` compares with `Equal` starting at zero. It returns the first disagreement, or the upper limit if it finds none.
+
+```text
+Probe   := [p q x] [B p q x, B q p x]
+Seek    := [p q n] n ([f x] Equal (B p q x) (B q p x) (f (N x)) x) (K n) 0
+Red     := Project [2,2,5] K
+Blue    := Project [5,2,2] K
+Green   := Project [2,2,5] Right
+Gold    := Project [5,2,2] Right
+```
+
+```text
+Red 6               ⇓ 4
+Green 6             ⇓ 2
+Blue 6              ⇓ 1
+Gold 6              ⇓ 5
+Probe Red Blue 6    ⇓ [1,4]
+Seek Red Blue 20    ⇓ 6
+Probe Green Gold 6  ⇓ [0,0]
+Seek Green Gold 20  ⇓ 20
+```
+
+The same 6 splits as 4 + 2 and as 1 + 5. Take the blue part 1 first. Its red part is still 1. Take the red part 4 first. Its blue part is still 4. So `Probe` returns [1,4]. The first total that tells the two orders apart is 6.
+
+For green and gold the two orders both give 0 at 6. One example cannot establish agreement everywhere. The final 20 says every input from 0 through 19 has been checked. These two operators **commute**. There are four ways to pair a color from the first rule with one from the second. If any two pairs commute, the other two must commute too. [Change the rules](https://tertiozhang.github.io/algebra-in-sk/#numbers/sum-boxes) · [General proof](../../research/sum_boxes.md#why-two-commuting-pairs-force-all-four)

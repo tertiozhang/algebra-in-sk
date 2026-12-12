@@ -117,6 +117,7 @@ from pascal_lcm import build as pascal_lcm_terms
 from least_divisor_counts import build as least_divisor_terms
 from fibonacci_entry import build as fibonacci_entry_terms
 from pair_sums import build as pair_sum_terms
+from sum_boxes import build as sum_box_terms
 from coprime_gaps import build as coprime_gap_terms, word as coprime_word
 from partition_alphabets import build as partition_alphabet_terms
 from colex_faces import build as colex_face_terms
@@ -418,6 +419,7 @@ if __name__ == "__main__":
     numbers["gcdAssignments"] = gcd_assignment_terms()
     numbers["pascalLcm"] = pascal_lcm_terms()
     numbers["leastDivisorCounts"] = least_divisor_terms()
+    numbers["sumBoxes"] = sum_box_terms()
     numbers["pairSums"] = pair_sum_terms()
     numbers["fibonacciEntry"] = fibonacci_entry_terms()
     numbers["coprimeGaps"] = coprime_gap_terms()

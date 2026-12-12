@@ -7739,3 +7739,76 @@ Third    16 5 6 7 9  ⇓ [0,5,6,7,9,10,11,16]
 五个读数足以恢复整张和表，却无法告诉我们原来写的是哪一行。这个结论用到了八张纸的对称条件。
 
 **如果朋友没给对称提示呢？** 先比较第 13 和第 16 个和。若相等，中间这四个位置就都相等。两对如果共用一张纸，又有相同的和，剩下两张纸就得写同一个数，违反题意。所以四对恰好用完八张纸，对称提示就有了。若不相等，可以证明原来的数只有一种可能。[为什么最坏恰好要读六次](../../research/pair_sums.md#exactly-six-readings-decide-uniqueness-without-a-symmetry-promise) · [换一组读数试试](https://tertiozhang.github.io/algebra-in-sk/#numbers/pair-sums) · [为什么没有第四行](../../research/pair_sums.md#five-readings-and-three-gaps)
+
+## 哪两盒数能让每个和恰好出现一次？
+
+从两只盒子各拿一张纸，把纸上的数加起来。要求所有拿法恰好给出 0、1、2、3、4、5，每个数一次，不能多出别的和。盒子里可以放什么？
+
+**先把装盒和取数写成符号。** `Pair` 把两个结果交给一个读者，`K` 取左边，`Right` 取右边。`[a b]` 引入两个输入，`[2,3]` 这种带逗号的写法装着一列数。`Cons` 在开头添一项，`Nil` 表示空列，`Fold` 从右往左用同一步骤处理每项。`N` 加一，`Div` 把商和余数交给后面的算子。下面这些符号都能展开为 S 和 K。
+
+```text
+Empty   := [x h] h 0 0
+Step    := [d f x h] Div x d ([q r] f q
+              ([a b] h (Plus r (Times d b)) (Times d a)))
+Split   := Fold Step Empty
+Project := [l c x] Split l x c
+Run     := [d v t] d ([f x] Cons x (f (N x))) (K t) v
+Grow    := [d p] p ([a b] Pair
+              (Fold ([x t] Run d (Times d x) t) Nil b)
+              (Fold ([x t] Cons (Times d x) t) Nil a))
+Single  := Cons 0 Nil
+Boxes   := Fold Grow (Pair Single Single)
+Right   := S K
+```
+
+把 1 放在左盒，先排除把两个盒子对调产生的重复。`Codes` 是[生成全部规则的 SK 算子](../../research/sum_boxes.md#closed-sk-programs)。它用 0 隔开不同规则。
+
+```text
+Codes 6              ⇓ [2,3,0,3,2,0,6,0]
+Boxes [2,3] K        ⇓ [0,1]
+Boxes [2,3] Right    ⇓ [0,2,4]
+Boxes [2,3,2] K      ⇓ [0,1,6,7]
+Boxes [2,3,2] Right  ⇓ [0,2,4]
+Project [2,3,2] K 9      ⇓ 7
+Project [2,3,2] Right 9  ⇓ 2
+```
+
+第一行读成三种写法，2 × 3、3 × 2 和单独的 6。看第一种。把 0、1 放左边，再把 0、2、4 放右边。按右边取出的数来排，每一行恰好给出两个相邻的和。
+
+```text
+0 + 0 = 0      1 + 0 = 1
+0 + 2 = 2      1 + 2 = 3
+0 + 4 = 4      1 + 4 = 5
+```
+
+**为什么 3 × 2 是另一种规则？** 它让左边装 0、1、2，右边装 0、3。相加还是从 0 到 5，却变成每行三个数。单独的 6 则把 0 到 5 全放在左边，右边只放 0。
+
+给 2 × 3 再接上一个 2。现在需要 0 到 11。把原来左边的 0、1 各加 6，再把得到的 6、7 也放进左盒。这样可以把之前六个和各自再往后挪六格。
+
+**不打开盒子也能拆出 9。** 用 `Split` 的第一步，把 9 除以 2，商 4、余 1。剩下的规则是 3 × 2，按它把 4 拆成 1 + 3。把这两部分交换，各乘 2，再把最初的余数 1 放回左边。左边得到 1 + 2 × 3 = 7，右边得到 2 × 1 = 2。
+
+**把拆法本身交给另一个算子。** 下面用两套规则处理 0 到 19 的数。`Red` 和 `Green` 分别取第一套的左、右部分。`Blue` 和 `Gold` 取另一套的左、右部分。`B = S (K S) K` 满足 `B p q x →* p (q x)`。`Probe` 把顺序换一次，两种结果都交出来。`Seek` 从 0 开始用 `Equal` 比较，第一次不一样就停，查完仍相同才返回上限。
+
+```text
+Probe   := [p q x] [B p q x, B q p x]
+Seek    := [p q n] n ([f x] Equal (B p q x) (B q p x) (f (N x)) x) (K n) 0
+Red     := Project [2,2,5] K
+Blue    := Project [5,2,2] K
+Green   := Project [2,2,5] Right
+Gold    := Project [5,2,2] Right
+```
+
+```text
+Red 6               ⇓ 4
+Green 6             ⇓ 2
+Blue 6              ⇓ 1
+Gold 6              ⇓ 5
+Probe Red Blue 6    ⇓ [1,4]
+Seek Red Blue 20    ⇓ 6
+Probe Green Gold 6  ⇓ [0,0]
+Seek Green Gold 20  ⇓ 20
+```
+
+同一个 6，可以拆成 4 + 2，也可以拆成 1 + 5。先取蓝色的 1，再取红色部分，还是 1。先取红色的 4，再取蓝色部分，还是 4。所以 `Probe` 读出 [1,4]。`Seek` 告诉我们 6 是第一个能看出差别的数。
+
+绿色和金色在 6 上都给出合成结果 0。只试一次还不能断言总是相同。最后一行返回 20，表示从 0 到 19 全试过，两个顺序始终相同。这叫作两个算子**可交换**。两套规则交叉比较，一共四对。如果其中任意两对都可交换，另外两对也一定可交换。[换一组拆法](https://tertiozhang.github.io/algebra-in-sk/#numbers/sum-boxes) · [一般证明](../../research/sum_boxes.md#why-two-commuting-pairs-force-all-four)

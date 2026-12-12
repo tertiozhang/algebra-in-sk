@@ -1604,6 +1604,61 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const sumBoxes = Symbolic.sumBoxTools(SK_NUMBERS);
+  const sbSize = el("sbSize"), sbAB = el("sbAB"), sbCD = el("sbCD"), sbInput = el("sbInput");
+  let sbPaths, sbModel;
+  function drawBoxInput() {
+    const x = Number(sbInput.value), n = Number(sbSize.value);
+    const {parts,orders} = sbModel.at(x);
+    el("sbSplit").textContent = x + " = " + parts[0] + " + " + parts[1] +
+      " = " + parts[2] + " + " + parts[3];
+    el("sbRows").replaceChildren(...orders.map(([forward,reverse],i) => {
+      const tr = document.createElement("tr"), [a,b] = ["AC","AD","BC","BD"][i];
+      const show = (p,q,y) => p + "(" + q + "(" + x + ")) = " + y;
+      const first = sbModel.first[i];
+      const cells = [show(a,b,forward),show(b,a,reverse),first===n ? "None" : "x = " + first];
+      for (const label of cells) {
+        const td = document.createElement("td");
+        td.textContent = label;
+        tr.append(td);
+      }
+      if (first === n) tr.classList.add("sbAlways");
+      return tr;
+    }));
+  }
+  function drawBoxRules() {
+    const n = Number(sbSize.value);
+    sbModel = sumBoxes.compare(n,sbPaths[+sbAB.value],sbPaths[+sbCD.value]);
+    el("sbSets").replaceChildren(...sbModel.boxes.map((box,i) => {
+      const div = document.createElement("div"), title = document.createElement("strong");
+      title.textContent = "ABCD"[i];
+      div.append(title,"  {" + box.join(", ") + "}");
+      return div;
+    }));
+    const count = sbModel.first.filter(i => i === n).length;
+    const verdict = count===4 ? "All four pairs commute." : count===1 ?
+      "Only one pair commutes." : "No pair commutes.";
+    el("sbVerdict").textContent = verdict + " A pair commutes when both orders agree for every total. " +
+      "If any two pairs commute, all four must commute.";
+    sbInput.value = String(Math.min(n-1,...sbModel.first));
+    drawBoxInput();
+  }
+  function changeBoxSize() {
+    const n = Number(sbSize.value);
+    sbPaths = sumBoxes.paths(n);
+    const examples = {6:[[2,3],[3,2]],12:[[2,3,2],[6,2]],20:[[2,2,5],[5,2,2]],24:[[2,3,4],[3,2,4]]};
+    [sbAB,sbCD].forEach((select,i) => {
+      select.replaceChildren(...sbPaths.map((path,j)=>new Option(path.join(" × "),j)));
+      select.selectedIndex = sbPaths.findIndex(path=>path.join()===examples[n][i].join());
+    });
+    sbInput.replaceChildren(...Array.from({length:n},(_,i)=>new Option(i,i)));
+    drawBoxRules();
+  }
+  sbSize.onchange = changeBoxSize;
+  sbAB.onchange = sbCD.onchange = drawBoxRules;
+  sbInput.onchange = drawBoxInput;
+  changeBoxSize();
+
   const pairSums = Symbolic.pairSumTools(SK_NUMBERS), pairReadings = el("pairReadings");
   pairSums.examples.forEach(([m,...low],i) => pairReadings.add(new Option(low.join(", ") + " · " + m,i)));
   function drawPairs() {

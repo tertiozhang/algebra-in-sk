@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=rowlcm1">
-  <script defer src="actions.js?v=pairsum1"></script>
-  <script defer src="symbols.js?v=pairsum1"></script>
-  <script defer src="numbers.js?v=pairsum1"></script>
-  <script defer src="atlas.js?v=pairsum1"></script>
+  <link rel="stylesheet" href="lesson.css?v=sumbox1">
+  <script defer src="actions.js?v=sumbox1"></script>
+  <script defer src="symbols.js?v=sumbox1"></script>
+  <script defer src="numbers.js?v=sumbox1"></script>
+  <script defer src="atlas.js?v=sumbox1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -952,6 +952,29 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/path_parity.md">Proof and classification of the rules ↗</a>
             <details><summary>Expanded SK terms</summary><div class="skline" id="gpCode"></div></details>
           </details>
+        </section>
+        <section class="logicLab" id="sum-boxes" aria-labelledby="sbHeading">
+          <h2 id="sbHeading">When can you swap two ways of splitting a sum?</h2>
+          <p>Pick one number from each of two boxes. Every total from 0 to N − 1 must occur exactly once, with no other sums. An ordered factorization of N tells the SK program how to fill the boxes. The first box always gets 1.</p>
+          <div class="logicInputs">
+            <label>N <select id="sbSize"><option>6</option><option>12</option><option selected>20</option><option>24</option></select></label>
+            <label>Rule for A and B <select id="sbAB"></select></label>
+            <label>Rule for C and D <select id="sbCD"></select></label>
+          </div>
+          <div id="sbSets"></div>
+          <p>Write A(x) for the part of x from box A. Try taking a part twice, first in one order and then in reverse.</p>
+          <div class="logicInputs">
+            <label>Total x <select id="sbInput"></select></label>
+            <strong id="sbSplit"></strong>
+          </div>
+          <div aria-live="polite">
+            <table id="sbOrders" aria-label="The four pairs of projections">
+              <thead><tr><th scope="col">One order</th><th scope="col">Reverse</th><th scope="col">First difference</th></tr></thead>
+              <tbody id="sbRows"></tbody>
+            </table>
+            <p id="sbVerdict"></p>
+          </div>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/sum_boxes.md">Why two commuting pairs force all four ↗</a>
         </section>
         <section class="logicLab" id="pair-sums" aria-labelledby="pairSumHeading">
           <h2 id="pairSumHeading">Can you recover eight numbers from their pair sums?</h2>
