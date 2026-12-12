@@ -1604,6 +1604,22 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const gapReader = Symbolic.coprimeGapTools(SK_NUMBERS);
+  const gapCase = el("coprimeGapCase");
+  function drawCoprimeGap() {
+    const [m,q] = gapCase.value.split(",").map(Number);
+    // For 70, display the old cyclic word generated in the verified dataset.
+    const gaps = m === 70 ? SK_NUMBERS.coprimeGapsBase70 : undefined;
+    const {width,copies,left,right} = gapReader.inspect(m,q,gaps);
+    el("coprimeGapRun").textContent = "From " + (left+1) + " through " + (right-1) +
+      ", all " + (width-1) + " integers share a factor with " + m*q + ". Both endpoints " +
+      left + " and " + right + " are coprime to " + m*q + ".";
+    el("coprimeGapBound").textContent = "The greatest distance between consecutive survivors is " +
+      width + ". It occurs " + copies + " times per period of " + m*q + ".";
+  }
+  gapCase.onchange = drawCoprimeGap;
+  drawCoprimeGap();
+
   const alphabet = Symbolic.partitionAlphabetTools(SK_NUMBERS);
   const alphabetSource = el("alphabetSource"), alphabetLimit = el("alphabetLimit"), alphabetEnd = el("alphabetEnd");
   function drawAlphabet() {

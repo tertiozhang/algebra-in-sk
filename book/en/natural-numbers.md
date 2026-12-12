@@ -7606,3 +7606,27 @@ Reach 2 A 5 1 0       ⇓ 0
 **At most one copy.** The counts at totals 1 and 2 are both one. You need a 1 and, since you cannot reuse it, a 2. They already make 3 in one way, as 1+2. The second way forces size 3 in. At total 4 only 1+3 works so far, so the second way forces size 4 in. Continuing gives the two disjoint lists 1, 2, 4, 8, … and 3, 6, 12, 24, …. Any pile of ones or threes can be grouped using powers of two. Every total keeps exactly its original number of partitions. A finite expression, `Reach 2 A`, now represents the entire infinite set of sizes. Ask about 12 and it answers yes, because 12 = 3 × 2 × 2. Ask about 5 and it answers no.
 
 **At most two copies.** You still need 1. Now 1+1 already accounts for the only way to make 2, so size 2 must be absent. At total 3 the smaller sizes give zero ways. Adding size 3 gives one, but the count list asks for two. No choice beyond 3 can fix this. Notice how the earlier read through total 2 succeeded. It told us exactly which sizes were possible *up to that point*. [Change the limit or the last total read](https://tertiozhang.github.io/algebra-in-sk/#numbers/partition-alphabets)
+
+## How long can the wait for a coprime integer be?
+
+Write the counting numbers from 1 to 7. Cross out every multiple of 2 or 3. You keep 1, 5 and 7. The distance from 1 to 5 is four steps, and from 5 to 7 it is two. The pattern then repeats, since adding 6 preserves divisibility by 2 and 3. The survivors are **coprime to 6**, meaning that their only common positive divisor with 6 is 1.
+
+Use `Wheel m` to write down the surviving distances over one period, starting from 1. `Locate m q w` takes the old distance list w and finds the endpoints of a longest gap after you cross out multiples of a new prime q. `Freq q w n` counts the gaps of length n in the enlarged period. The square brackets on the right of a definition bind inputs. The full expansions use S and K. [Definitions of the helper symbols](../../research/coprime_gaps.md#closed-sk-terms)
+
+```text
+Wheel  := [m] m (Scan m) (K (K Nil)) 2 1
+Locate := [m q w] Cert q w (Place m q)
+Freq   := [q w n] Events q w ([d c a] Equal d n (Plus c a) a)
+                            ([x d v a] Equal v n (N a) a) 0
+W      := Wheel 6
+```
+
+```text
+W             ⇓ [4,2]
+Locate 6 5 W  ⇓ [1,7]
+Freq 5 W 6    ⇓ 2
+```
+
+Crossing out multiples of 5 removes the 5 between 1 and 7. The two old distances join to give 4+2=6. Inside that gap sit **five** consecutive integers, 2, 3, 4, 5, 6, each sharing a factor with 30. Could a longer run occur farther on? Two successive old survivors are 4 or 2 apart. Two multiples of 5 cannot be either distance apart. So each new deletion joins just two neighboring gaps, and their sum is always 6. This proves the upper bound. The second gap of length 6 in the same period runs from 23 to 29.
+
+Now take 70 and add the factor 3. Among the old survivors 1, 3, 9, 11, the middle two disappear together. Three distances join to give 2+6+2=10. Here **nine** consecutive integers share a factor with 210. The old distances are 2, 4 and 6. Only the 6s can connect two multiples of 3, and each 6 has a 2 on both sides. This also rules out a longer gap. Change the new prime to 11, and every deletion is isolated again. [Try both primes](https://tertiozhang.github.io/algebra-in-sk/#numbers/coprime-gaps) · [Read the proof for every prime](../../research/coprime_gaps.md#all-primes-for-the-starting-number-70)

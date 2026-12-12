@@ -10,6 +10,12 @@ const source = ["actions", "symbols"].map(name =>
 const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
+const gapReader = Symbolic.coprimeGapTools(SK_NUMBERS);
+for (const [m,q,width,copies,left,right] of [[6,5,6,2,1,7],[70,3,10,2,1,11],[70,11,8,6,141,149]]) {
+  const result = gapReader.inspect(m,q,m === 70 ? SK_NUMBERS.coprimeGapsBase70 : undefined);
+  assert.deepEqual({...result},{width,copies,left,right});
+}
+
 let count = 0, steps = 0;
 for (const data of Object.values(SK_DATA)) {
   const n = data.elements?.length ?? data.models?.[0].elements.length ?? data.n ** 2;

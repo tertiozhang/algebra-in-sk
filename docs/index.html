@@ -8,10 +8,10 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
   <link rel="stylesheet" href="lesson.css?v=rowlcm1">
-  <script defer src="actions.js?v=partalpha1"></script>
-  <script defer src="symbols.js?v=partalpha1"></script>
-  <script defer src="numbers.js?v=partalpha1"></script>
-  <script defer src="atlas.js?v=partalpha1"></script>
+  <script defer src="actions.js?v=coprimegap1"></script>
+  <script defer src="symbols.js?v=coprimegap1"></script>
+  <script defer src="numbers.js?v=coprimegap1"></script>
+  <script defer src="atlas.js?v=coprimegap1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -952,6 +952,13 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/path_parity.md">Proof and classification of the rules ↗</a>
             <details><summary>Expanded SK terms</summary><div class="skline" id="gpCode"></div></details>
           </details>
+        </section>
+        <section class="logicLab" id="coprime-gaps" aria-labelledby="coprimeGapHeading">
+          <h2 id="coprimeGapHeading">How long can the wait for a coprime integer be?</h2>
+          <p>Keep the numbers sharing no prime factor with the starting number. Add a prime factor and cross out its multiples among the survivors.</p>
+          <label>Starting number × new prime <select id="coprimeGapCase"><option value="6,5">6 × 5</option><option value="70,3">70 × 3</option><option value="70,11">70 × 11</option></select></label>
+          <div aria-live="polite"><p id="coprimeGapRun"></p><p id="coprimeGapBound"></p></div>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/coprime_gaps.md">Why a longer run is impossible ↗</a>
         </section>
         <section class="logicLab" id="partition-alphabets" aria-labelledby="alphabetHeading">
           <h2 id="alphabetHeading">Can the same counts come from different part sizes?</h2>
