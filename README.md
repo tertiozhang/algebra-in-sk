@@ -194,6 +194,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [How long can the wait for a coprime integer be?](book/en/natural-numbers.md#how-long-can-the-wait-for-a-coprime-integer-be) Join neighboring gaps and find the endpoints of a longest run. [Change the new prime](https://tertiozhang.github.io/algebra-in-sk/#numbers/coprime-gaps)
 
+[Why does 97 need another square?](book/en/natural-numbers.md#why-does-97-need-another-square) Give the target and the remainder separate labels. Three labels suffice for every prefix of the squares, and two cannot work. [Try the cards](https://tertiozhang.github.io/algebra-in-sk/#numbers/distinct-squares) · [Proof and SK search](research/distinct_squares.md)
+
 [Where does alternating rounding stop?](book/en/natural-numbers.md#where-does-alternating-rounding-stop) Replace a sequence of rounds with one application of the least common multiple rule. [Exact bound](research/alternating_rounds.md)
 
 [Does every way of splitting end with the same number of boxes?](book/en/natural-numbers.md#does-every-way-of-splitting-end-with-the-same-number-of-boxes) Removing three totals from 0 through 14 allows two incompatible final counts. [From twelve inputs to arbitrarily large differences](research/box_lengths.md)
@@ -401,7 +403,7 @@ python3 -B verify.py
 
 The first query returns `K` and `S K`. The second searches for a constructor and two projections together. A common reduct is evidence for an equation under arbitrary substitution. Exhausting the search budget leaves the question open. The [solver](research/synthesize.py) defaults to bodies with at most three leaves and 64 reduction steps per side.
 
-`verify.py` runs 177 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 178 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

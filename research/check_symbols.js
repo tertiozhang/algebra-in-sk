@@ -11,6 +11,31 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const {split,total} = Symbolic.distinctSquareTools(SK_NUMBERS);
+  let reach = new Set([0]), checks = 0;
+  for (let k=0; k<=12; k++) {
+    if (k) reach = new Set([...reach, ...Array.from(reach,x=>x+k*k)]);
+    assert.equal(total(k),Math.max(...reach));
+    for (let x=0; x<=total(k); x++) {
+      const {roots,d} = split(k,x);
+      assert.equal(x+d,total(k));
+      assert.equal(roots !== null,reach.has(x));
+      if (roots) {
+        assert.equal(new Set(roots).size,roots.length);
+        assert.ok(roots.every(r=>r>=1 && r<=k));
+        assert.equal(roots.reduce((s,r)=>s+r*r,0),x);
+      }
+      checks++;
+    }
+  }
+  assert.deepEqual(Array.from(split(8,97).labels),["Twin","Twin"]);
+  assert.deepEqual(Array.from(split(9,97).roots),[9,4]);
+  assert.deepEqual(Array.from(split(9,128).labels),["Gap","Plain"]);
+  assert.throws(()=>split(8,205),/target/);
+  console.log("Distinct square splits",checks);
+}
+
+{
   const boxes = Symbolic.sumBoxTools(SK_NUMBERS);
   function factorizations(n) {
     if (n === 1) return [[]];

@@ -192,6 +192,8 @@
 
 [最多要等多久才能碰到一个互素的数？](book/zh/natural-numbers.md#最多要等多久才能碰到一个互素的数) 合并相邻间距，算出最长区段的端点，并解释更长的区段为何不可能。[切换素数](https://tertiozhang.github.io/algebra-in-sk/#numbers/coprime-gaps)
 
+[为什么凑出 97 需要再加一张牌？](book/zh/natural-numbers.md#为什么凑出-97-需要再加一张牌) 把要拿的数和留下的数分别交给一个 SK 程序。仅凭各自交出的标记判定能否凑出，三种标记恰好够用。[试算平方牌](https://tertiozhang.github.io/algebra-in-sk/#numbers/distinct-squares) · [证明与搜索](research/distinct_squares.md)
+
 [交替取整会停在哪里？](book/zh/natural-numbers.md#交替取整会停在哪里) 把反复取倍数压缩成一次取最小公倍数的倍数。[最坏轮数](research/alternating_rounds.md)
 
 [拆到底都剩一样多的盒子吗？](book/zh/natural-numbers.md#拆到底都剩一样多的盒子吗) 去掉三个和，同一集合能彻底拆成两盒或三盒。[从十二个输入到任意大的差距](research/box_lengths.md)
@@ -403,7 +405,7 @@ python3 -B verify.py
 
 第一条命令会找到 K 和 S K，并打印规约过程。第二条同时寻找一种打包方式和两个解包算子。[求解器](research/synthesize.py)默认搜索至多三个叶子的函数体，每侧至多规约 64 步。找到公共规约结果可以作为证明，预算耗尽时结论仍然是未知。
 
-`verify.py` 依次运行 177 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 依次运行 178 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

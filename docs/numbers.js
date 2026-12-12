@@ -1604,6 +1604,53 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const ds = Symbolic.distinctSquareTools(SK_NUMBERS);
+  const dsK = el("dsK"), dsX = el("dsX"), dsAgain = el("dsAgain");
+  for (let j=1; j<=12; j++) dsK.add(new Option(j+"²", j));
+  dsK.value = "8";
+  function drawDistinctSquares() {
+    const k = Number(dsK.value), x = dsX.valueAsNumber;
+    const valid = Number.isInteger(x) && x >= 0 && x <= ds.total(k);
+    dsAgain.textContent = k === 9 && x === 97 ? "Try 97 with 8²" : "Try 97 with 9²";
+    dsX.setAttribute("aria-invalid",String(!valid));
+    el("dsOutput").hidden = !valid;
+    el("dsError").hidden = valid;
+    if (!valid) {
+      el("dsError").textContent = "Enter a whole number from 0 to "+ds.total(k)+".";
+      return;
+    }
+    const {labels,d,roots} = ds.split(k,x);
+    el("dsTiles").replaceChildren(...Array.from({length:k},(_,i) => {
+      const tile = document.createElement("span");
+      tile.textContent = (i+1)**2;
+      if (roots && roots.includes(i+1)) tile.className = "dsPicked";
+      return tile;
+    }));
+    el("dsTarget").textContent = x+" → "+labels[0];
+    el("dsRest").textContent = d+" → "+labels[1];
+    el("dsResult").textContent = roots === null ? "No split of "+ds.total(k)+" into "+x+" and "+d :
+      x === 0 ? "Yes. Take no squares." : x+" = "+roots.map(j=>j+"²").join(" + ");
+    const why = el("dsWhy");
+    if (roots) why.textContent = "The squares left over add up to "+ds.total(k)+" − "+x+" = "+d+".";
+    else if (labels[0] === "Gap") why.textContent = "No set of distinct squares adds up to "+x+", even with a larger last square.";
+    else if (labels[1] === "Gap") why.textContent = "The leftover squares would have to make "+d+", which is impossible. Changing the last square changes this remainder.";
+    else why.textContent = "Both need 9² or a larger square. With only 1² through 8², neither can be made.";
+    el("dsRun").textContent = labels.join(" ")+" (S K) yes no →* "+(roots ? "yes" : "no");
+  }
+  function changeLastSquare() {
+    dsX.max = ds.total(Number(dsK.value));
+    if (dsX.valueAsNumber > Number(dsX.max)) dsX.value = dsX.max;
+    drawDistinctSquares();
+  }
+  dsK.onchange = changeLastSquare;
+  dsX.oninput = drawDistinctSquares;
+  dsAgain.onclick = () => {
+    dsK.value = dsK.value === "9" && dsX.valueAsNumber === 97 ? "8" : "9";
+    dsX.value = "97";
+    changeLastSquare();
+  };
+  changeLastSquare();
+
   const sumBoxes = Symbolic.sumBoxTools(SK_NUMBERS);
   const sbSize = el("sbSize"), sbAB = el("sbAB"), sbCD = el("sbCD"), sbInput = el("sbInput");
   let sbPaths, sbModel;

@@ -629,3 +629,17 @@
 #sbOrders td{font-variant-numeric:tabular-nums}
 #sbOrders .sbAlways td:last-child{color:#075640;background:#daf4eb}
 @media(max-width:580px){#sbSets{grid-template-columns:1fr}#sbOrders th,#sbOrders td{font-size:.8rem}#sum-boxes .logicInputs label:first-child{flex-basis:auto}}
+
+#dsX{width:5em;color:var(--ink);padding:6px 9px;background:white;border:1px solid #c9cede;border-radius:8px;font:inherit}
+#dsX[aria-invalid=true]{border-color:#ac4923}
+#dsAgain{padding:8px 12px;background:var(--tint);color:var(--accent);border-radius:8px;font-weight:600}
+#dsTiles{display:flex;flex-wrap:wrap;gap:5px;margin:16px 0 10px}
+#dsTiles span{padding:9px 0;min-width:2.7em;text-align:center;color:#4d5872;background:#f0f2f8;border-radius:7px;font-variant-numeric:tabular-nums}
+#dsTiles .dsPicked{background:var(--accent);color:white;font-weight:650}
+#dsParts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
+#dsParts div{background:#f5f6fb;color:var(--sub);padding:10px 12px;border-radius:9px;font-size:.88rem}
+#dsParts b{display:block;color:#303c66;font-size:1.02rem;line-height:1.55}
+#dsRun{font:.91rem/1.6 var(--mono);color:#423897;overflow-wrap:anywhere}
+#dsResult{font:1.22rem/1.45 var(--math)}
+#dsOutput #dsWhy{margin:5px 0 10px}
+@media(max-width:520px){#distinct-squares .logicInputs label:first-child{flex-basis:auto}#dsParts div{padding:8px}#dsParts b{font-size:.92rem}}

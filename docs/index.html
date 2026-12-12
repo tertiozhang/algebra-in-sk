@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=sumbox1">
-  <script defer src="actions.js?v=sumbox1"></script>
-  <script defer src="symbols.js?v=sumbox1"></script>
-  <script defer src="numbers.js?v=sumbox1"></script>
-  <script defer src="atlas.js?v=sumbox1"></script>
+  <link rel="stylesheet" href="lesson.css?v=distinct1">
+  <script defer src="actions.js?v=distinct1"></script>
+  <script defer src="symbols.js?v=distinct1"></script>
+  <script defer src="numbers.js?v=distinct1"></script>
+  <script defer src="atlas.js?v=distinct1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -952,6 +952,36 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/path_parity.md">Proof and classification of the rules ↗</a>
             <details><summary>Expanded SK terms</summary><div class="skline" id="gpCode"></div></details>
           </details>
+        </section>
+        <section class="logicLab" id="distinct-squares" aria-labelledby="dsHeading">
+          <h2 id="dsHeading">Can you make the target without repeating a square?</h2>
+          <p>Take any of the squares starting at 1², each at most once. The ones you leave behind must add up to the rest. Try making 97 with eight squares available, then allow 9².</p>
+          <div class="logicInputs">
+            <label>Last square <select id="dsK"></select></label>
+            <label>Target <input id="dsX" type="number" min="0" value="97" step="1"></label>
+            <button id="dsAgain" type="button">Try 97 with 9²</button>
+          </div>
+          <p id="dsError" role="alert" hidden></p>
+          <div id="dsOutput" aria-live="polite">
+            <div id="dsTiles" aria-hidden="true"></div>
+            <div id="dsParts">
+              <div>Target <b id="dsTarget"></b></div>
+              <div>Rest <b id="dsRest"></b></div>
+            </div>
+            <strong id="dsResult"></strong>
+            <p id="dsWhy"></p>
+            <div id="dsRun"></div>
+          </div>
+          <details>
+            <summary>How do the three labels work?</summary>
+            <p>Tag reads one label for each number. Gap marks the 31 totals that are always impossible. Twin marks 97 and 107. Every other number gets Plain. A Gap blocks the split. Two Twins together also block it.</p>
+            <pre class="skline">Plain := S S (K (K K))
+Twin  := S S (S K)
+Gap   := K (K (S K))
+Meet  := [p q] p q (S K)</pre>
+            <p>The two labels are SK programs. Applying one to the other and then to S K selects yes or no. To show a solution, the page asks the same question again with the largest square removed. It takes that square only if the smaller ones cannot make the target.</p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/distinct_squares.md">Why three labels suffice and two cannot work ↗</a>
         </section>
         <section class="logicLab" id="sum-boxes" aria-labelledby="sbHeading">
           <h2 id="sbHeading">When can you swap two ways of splitting a sum?</h2>

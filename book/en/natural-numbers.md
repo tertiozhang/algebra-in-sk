@@ -7876,3 +7876,79 @@ Down 12 11  ⇓ 0
 Starting at 11, one route visits 6 and 3. The other visits 8 and 4. Why do both end at 0? Each move can only keep or lower the number. A number left alone by both rules must be a multiple of both 3 and 4. The only one up to 11 is 0. Starting at 23, neither rule can go below 12 because 12 already works for both. The process stops at 12.
 
 Keep remainders instead and start at 3. Dividing by 3 first leaves 0, while dividing by 2 first leaves 1. Both results stay fixed. [Why rounding down needs at most three rounds here](../../research/alternating_rounds.md#the-exact-number-of-rounds)
+
+## Why does 97 need another square?
+
+Lay out eight cards marked 1, 4, 9, 16, 25, 36, 49 and 64. Each number is a square. For example, 4 times 4 is written 4². You may take each card at most once. Can you make 97?
+
+First try 197. The cards add up to 204. To take 197, you would have to leave 7. The only cards smaller than 7 are 1 and 4. Together they make just 5, so 197 is impossible. **Sometimes it helps to look at what you leave behind.**
+
+### Labels that do the calculation
+
+The names in this lesson are local. Use any two answers in place of `yes` and `no`. `K` chooses the first and `U` the second.
+
+```text
+U      := S K
+Plain  := S S (K (K K))
+Twin   := S S U
+Gap    := K (K U)
+Meet   := [p q] p q U
+```
+
+- Give `Gap` to a number that remains impossible however many larger square cards we add. Examples include 7 and 128.
+- Give `Twin` to 97 and 107. Each is possible with enough cards, yet we cannot split the first eight cards into these two totals.
+- Give `Plain` to everything else, including 0. Taking no cards makes 0.
+
+`Meet` applies the first label directly to the second. A `Gap` on either side selects `no`. Two `Twin` labels also select `no`. Every other pair selects `yes`. This rule assumes that the two numbers add up to the value of the whole row of cards, starting at 1² and skipping none.
+
+### A number picks its own label
+
+Here is how to get the list of gaps. Start with just 0. For each new card keep all the old totals and add a copy of each total increased by the value of the card. After 11², look for missing totals from 0 to 128. The next square, 12², is already larger than 128, so none of these gaps can ever be filled.
+
+```text
+2, 3, 6, 7, 8, 11, 12, 15, 18, 19, 22, 23, 24, 27, 28, 31, 32, 33,
+43, 44, 47, 48, 60, 67, 72, 76, 92, 96, 108, 112, 128
+```
+
+Call the sequence of labels from 0 through 128 followed by copies of `Plain` the stream `Marks`. Start with `Loop Loop`, which supplies `Plain` forever. Count down from 128 to 0, using `Pair` to put the current label in front of the stream each time. `Tail` drops one label. In `Tag n` the number n itself repeats this action n times. Then `K` reads the first remaining label.
+
+```text
+Pair   := [a b h] h a b
+Tail   := [t] t U
+Loop   := [g h] h Plain (g g)
+Tag    := [n] n Tail Marks K
+Fits   := [x d] Meet (Tag x) (Tag d)
+
+Fits 97 107 yes no   →* no
+Fits 97 188 yes no   →* yes
+```
+
+With eight cards, taking 97 means leaving 204 − 97 = 107. Let the two labels interact. The S and K rules give the second answer.
+
+```text
+Twin Twin U yes no   →* Twin U U yes no   →* U yes no   →* no
+```
+
+**Can we check that by hand?** Divide the numbers on the cards by 4. Every even card divides exactly. Each of the odd cards 1, 9, 25 and 49 leaves a remainder of 1. So does 97. With only four odd cards we must take exactly one. Depending on which one we take, we still need 96, 88, 72 or 48.
+
+Group the even cards into two pairs. With 4 and 16 we can make 0, 4, 16 or 20. With 36 and 64 we can make 0, 36, 64 or 100. Adding one number from each list never gives any of the four amounts we need. Making 107 would leave 97, so that is impossible too.
+
+Add the 9² card, worth 81. The total is now 285, so taking 97 means leaving 188. The left label stays the same. The right one becomes `Plain`.
+
+```text
+Twin Plain U yes no  →* Plain U U yes no  →* K yes no   →* yes
+```
+
+Take 81 and 16. Together they make 97. Can you check that the other seven cards total 188?
+
+**Could we use just two labels?** Hold the target fixed in each row and vary the amount to leave behind.
+
+| Target | Impossible if we leave | Possible if we leave |
+| --- | --- | --- |
+| 278 | 7 | 107 |
+| 197 | 7 | 188 |
+| 97 | 107 | 188 |
+
+In the first row 7 and 107 must have different labels. Otherwise the program would see exactly the same pair of labels but have to choose different answers. The last two rows tell us that 188 needs a label different from both. If all the program sees is one label from each side, three is exactly enough.
+
+[Change the cards](https://tertiozhang.github.io/algebra-in-sk/#numbers/distinct-squares) · [Proof for every row length](../../research/distinct_squares.md#the-rule)
