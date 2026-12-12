@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=smooth1">
-  <script defer src="actions.js?v=smooth1"></script>
-  <script defer src="symbols.js?v=smooth1"></script>
-  <script defer src="numbers.js?v=smooth1"></script>
-  <script defer src="atlas.js?v=smooth1"></script>
+  <link rel="stylesheet" href="lesson.css?v=qs1">
+  <script defer src="actions.js?v=qs1"></script>
+  <script defer src="symbols.js?v=qs1"></script>
+  <script defer src="numbers.js?v=qs1"></script>
+  <script defer src="atlas.js?v=qs1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -952,6 +952,31 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/path_parity.md">Proof and classification of the rules ↗</a>
             <details><summary>Expanded SK terms</summary><div class="skline" id="gpCode"></div></details>
           </details>
+        </section>
+        <section class="logicLab" id="square-subsets" aria-labelledby="qsTitle">
+          <h2 id="qsTitle">Which selections multiply to a square?</h2>
+          <p>Choose each number at most once. Every switch below flips a whole group. A number flipped twice drops out.</p>
+          <div class="logicInputs">
+            <label>Numbers <select id="qsExample"></select></label>
+            <label><input id="qsEmpty" type="checkbox"> Include the empty selection</label>
+          </div>
+          <div id="qsMoves" role="group" aria-label="Flip groups"></div>
+          <div aria-live="polite">
+            <div id="qsPicked"></div>
+            <p id="qsEquation"></p>
+            <p id="qsStatus"></p>
+          </div>
+          <details>
+            <summary>How can we avoid factoring into primes?</summary>
+            <p>Split shared factors with gcd and set aside perfect squares. The remaining blocks are pairwise coprime. Each block has to occur an even number of times.</p>
+            <div class="skline" id="qsBlocks"></div>
+            <p>The switches generate every square selection exactly once, including the empty one. An SK test can exclude it at the end.</p>
+          </details>
+          <h3>How much must we remember?</h3>
+          <p>Read the choices in the order shown. Two partial selections share a state if exactly the same future choices work. Drop states with no way to finish. Each bar counts live states after the number below it. Pick a bar to see how your current choices up to that point can finish. ∅ means no numbers.</p>
+          <div id="qsCharts"></div>
+          <p id="qsPeak"></p>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/square_subsets.md">From common factors to a minimum state count ↗</a>
         </section>
         <section class="logicLab" id="smooth-pairs" aria-labelledby="spTitle">
           <h2 id="spTitle">Which neighbors can we build from three primes?</h2>

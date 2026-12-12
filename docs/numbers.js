@@ -1604,6 +1604,98 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const qsTools = Symbolic.squareSubsetTools(SK_NUMBERS), qsCuts = [];
+  const qsExample = el("qsExample"), qsEmpty = el("qsEmpty");
+  const qsDecimal = n=>n.toLocaleString("en-US");
+  const qsSet = (row,m)=>row.values.filter((_,i)=>m & (1<<i));
+  qsTools.rows.forEach((row,i)=>qsExample.add(new Option(row.values.join(", "),i)));
+  function drawSquareSelections() {
+    const row = qsTools.rows[Number(qsExample.value)];
+    const flags = [...el("qsMoves").children].map(btn=>btn.getAttribute("aria-pressed")==="true");
+    const {mode,take,accepted,root} = qsTools.generate(row,flags,qsEmpty.checked);
+    const chosen = row.values.filter((_,i)=>take[i]);
+    const items = el("qsPicked");
+    items.replaceChildren();
+    row.values.forEach((n,i)=>{
+      const span = document.createElement("span");
+      span.textContent = n;
+      const touched = row.moves.some((m,j)=>flags[j] && (m & (1<<i)));
+      span.className = take[i] ? "qsIn" : touched ? "qsOut" : "";
+      span.title = take[i] ? "Selected" : touched ? "Canceled" : "Unused";
+      items.append(span);
+    });
+    const count = 2**flags.length-Number(mode.nonempty);
+    el("qsEquation").textContent = chosen.length ?
+      chosen.join(" × ")+" = "+qsDecimal(root**2)+" = "+qsDecimal(root)+"²" : "Empty product = 1 = 1²";
+    el("qsStatus").textContent = (accepted ? "Included" : "Empty selection excluded")+
+      " · "+count+" valid "+(count===1 ? "selection" : "selections")+" in total";
+    el("qsBlocks").textContent = row.values.map((n,i)=>{
+      const parts = row.blocks.filter(([,m])=>m & (1<<i)).map(([d])=>d);
+      if (row.roots[i]>1) parts.unshift(row.roots[i]+"²");
+      return n+" = "+(parts.join(" × ") || "1");
+    }).join("\n");
+    const charts = el("qsCharts");
+    charts.replaceChildren();
+    const peaks = mode.options.map(opt=>Math.max(...opt.graph.map(layer=>layer.length)));
+    mode.options.forEach((plan,j)=>{
+      const {seq,graph} = plan;
+      const label = document.createElement("div");
+      label.textContent = (j===0 ? "Best order" : "Mixed order")+" · Peak "+peaks[j];
+      const bars = document.createElement("div");
+      bars.className = "qsBars";
+      const explain = document.createElement("p");
+      explain.className = "qsFinish";
+      function focusCut(cut) {
+        qsCuts[j] = cut;
+        [...bars.children].forEach((btn,i)=>btn.setAttribute("aria-pressed",String(i===cut)));
+        const prefix = seq.slice(0,cut).filter(i=>take[i]).map(i=>row.values[i]);
+        const tails = qsTools.finish(plan,take,cut);
+        const ways = tails.map(xs=>xs.length ? "{"+xs.map(i=>row.values[i]).join(", ")+"}" : "∅");
+        explain.textContent = "Kept so far "+(prefix.length ? "{"+prefix.join(", ")+"}" : "∅")+
+          ". Possible additions "+(ways.length ? ways.join(" or ") : "none")+".";
+      }
+      graph.forEach((layer,i)=>{
+        const col = document.createElement("button"), num = document.createElement("b");
+        const caption = document.createElement("span");
+        col.type = "button";
+        const h = layer.length;
+        num.textContent = h;
+        num.style.height = (16*h)+"px";
+        caption.textContent = i ? row.values[seq[i-1]] : "Start";
+        col.setAttribute("aria-label",(i ? "After "+caption.textContent : "At start")+
+          ", "+h+" live "+(h===1 ? "state" : "states"));
+        col.onclick = ()=>focusCut(i);
+        col.append(num,caption);
+        bars.append(col);
+      });
+      charts.append(label,bars,explain);
+      focusCut(qsCuts[j] ?? Math.floor(seq.length/2));
+    });
+    el("qsPeak").textContent = peaks.length>1 ?
+      "The same selections work in both orders. Changing the order reduces the peak from "+peaks[1]+" to "+peaks[0]+" live states." :
+      "Try switching the empty selection on or off. This changes which partial selections can still finish.";
+  }
+  function initSquareSelections() {
+    qsCuts.length = 0;
+    const row = qsTools.rows[Number(qsExample.value)], moves = el("qsMoves");
+    moves.replaceChildren();
+    row.moves.forEach((m,i)=>{
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = qsSet(row,m).join(" · ");
+      btn.setAttribute("aria-pressed",String(i<2));
+      btn.onclick = ()=>{
+        btn.setAttribute("aria-pressed",String(btn.getAttribute("aria-pressed")!=="true"));
+        drawSquareSelections();
+      };
+      moves.append(btn);
+    });
+    drawSquareSelections();
+  }
+  qsExample.onchange = initSquareSelections;
+  qsEmpty.onchange = drawSquareSelections;
+  initSquareSelections();
+
   const spTools = Symbolic.smoothPairTools(SK_NUMBERS);
   const spPrimes = [...el("spPrimes").querySelectorAll("input")];
   function spFactor(exponents) {

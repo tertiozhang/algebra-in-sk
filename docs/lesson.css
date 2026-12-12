@@ -708,3 +708,27 @@
 #spProducts{white-space:pre-wrap;font:1.32rem/1.5 var(--math);margin-top:8px;color:#075640}
 #spWork #spReason{margin:6px 0 0;color:#345956;font-size:.9rem}
 @media(max-width:610px){#spRows>div:not([hidden]){grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}#spRows span{grid-column:1/-1}#spRows button{font-size:clamp(.8rem,3.8vw,1.04rem)}#spWork{padding:12px}#spProducts{font-size:1.15rem}#spPrimes legend{float:none}}
+
+#qsExample{max-width:100%}
+#qsEmpty{accent-color:var(--accent)}
+#qsMoves,#qsPicked{display:flex;flex-wrap:wrap;gap:7px}
+#qsMoves button{padding:8px 12px;border:1px solid #c9cede;border-radius:8px;background:white;color:#414b67;font:1.05rem var(--math);cursor:pointer}
+#qsMoves button:before{content:"○";margin-right:6px}
+#qsMoves button[aria-pressed=true]{background:#e9e7ff;border-color:#8373e3;color:#372d96}
+#qsMoves button[aria-pressed=true]:before{content:"●"}
+#qsMoves button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#qsPicked{margin:16px 0 6px}
+#qsPicked span{flex:1;text-align:center;color:#616b82;background:#f4f5f9;border-radius:7px;padding:7px 1px;font-weight:550;font-size:1.05rem}
+#qsPicked .qsIn{background:#daf6ed;color:#075640}
+#qsPicked .qsOut{text-decoration:line-through;text-decoration-thickness:2px;color:#9e4918;background:#fff0e6}
+#square-subsets #qsEquation{font:1.3rem/1.45 var(--math);color:var(--ink);margin:10px 0 0}
+#square-subsets #qsStatus{margin:3px 0 12px;font-size:.9rem}
+#square-subsets h3{font-size:1.07rem;margin:18px 0 0}
+#qsCharts{font-size:.89rem;color:#3f4962;font-weight:550}
+#qsCharts .qsBars{display:flex;align-items:flex-end;gap:5px;margin:10px 0 7px}
+.qsBars button{flex:1;min-width:0;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;text-align:center;font:inherit;font-variant-numeric:tabular-nums;color:inherit;background:transparent;border:0;padding:0;cursor:pointer}
+.qsBars button[aria-pressed=true] b,.qsBars button:focus-visible b{outline:2px solid currentColor;outline-offset:-2px}
+#square-subsets .qsFinish{font-weight:400;font-size:.92rem;margin:0 0 18px;line-height:1.5}
+.qsBars b{display:flex;align-items:center;justify-content:center;background:#e2e1ff;color:#33288f;border-radius:6px 6px 0 0;margin-bottom:4px}
+#qsCharts .qsBars:nth-child(2) b{background:#d8f3ec;color:#0c544b}
+@media(max-width:570px){#qsMoves{gap:5px}#qsMoves button{font-size:.95rem;padding:8px}#qsCharts .qsBars{gap:3px}#qsPicked{gap:4px}#square-subsets #qsEquation{font-size:1.16rem}}

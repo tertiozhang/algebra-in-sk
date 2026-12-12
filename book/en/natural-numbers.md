@@ -8735,3 +8735,121 @@ Draw a few dots in a row. The distance rule allows at most three positions in al
 This leaves exactly one new rule besides copying an adjacent pair. The argument assumes fixed positions. Changing them in response to the input would be a different problem.
 
 [How the program rules out long products before searching](../../research/smooth_pairs.md#the-only-new-universal-product-rule) · [中文](../zh/natural-numbers.md#只用-235-能拼出哪些相邻的数)
+
+## Which selections multiply to a square?
+
+Write 6, 10, 14, 15, 21 and 35 on six cards. Take at least one card, using each at most once. How can we make the product of the numbers we take equal to some whole number times itself?
+
+First make a switch. Recall `I = S K K`, `0 = K I` and `1 = I`. Use K for “take” and 0 for “skip”. Give the switch 1 and 0 to read its answer. As before, the brackets tell us how to remove the variables and leave a term made entirely of S and K.
+
+```text
+Xor := [a b] a (b 0 K) b
+
+Xor 0 0 1 0  ⇓ 0
+Xor 0 K 1 0  ⇓ 1
+Xor K 0 1 0  ⇓ 1
+Xor K K 1 0  ⇓ 0
+```
+
+K selects the first option and 0 the second. So `Xor K b` reverses the choice b, while `Xor 0 b` leaves it alone. Flip twice and we are back where we started.
+
+### Decide on just three cards
+
+Call the choices for 15, 21 and 35 x, y and z. Make hands all six choices to a reader h. We can plug in First, then Second, and so on.
+
+```text
+Make   := [x y z h] h (Xor x y) (Xor x z) (Xor y z) x y z
+First  := [a b c d e f] a
+Second := [a b c d e f] b
+Third  := [a b c d e f] c
+Fourth := [a b c d e f] d
+Fifth  := [a b c d e f] e
+Sixth  := [a b c d e f] f
+```
+
+Why should two later cards decide the first one? Only 6, 15 and 21 contain a factor of 3, once each. In a square the threes must come in pairs. If we take just one of 15 and 21, we must take 6. If we take both or neither, we must skip 6. That is exactly `Xor x y`.
+
+Likewise, 5 decides whether we take 10, and 7 decides whether we take 14. What about 2? Each of x, y and z occurs twice among the first three switches. Each change flips two of those cards, so the number of even cards taken stays even. The twos pair up as well.
+
+Take 15 and 21 but skip 35.
+
+```text
+Make K K 0 First  1 0  ⇓ 0
+Make K K 0 Second 1 0  ⇓ 1
+Make K K 0 Third  1 0  ⇓ 1
+Make K K 0 Fourth 1 0  ⇓ 1
+Make K K 0 Fifth  1 0  ⇓ 1
+Make K K 0 Sixth  1 0  ⇓ 0
+```
+
+The readers pick out 10, 14, 15 and 21. Bring matching factors together and we get
+
+**10 × 14 × 15 × 21 = (2 × 3 × 5 × 7)² = 210².**
+
+Each of the last three cards gives us two choices. The first three are then forced. We can tell any two different selections apart just by looking at the last three cards. Of the eight possibilities, discard the one that takes nothing. That leaves exactly seven.
+
+### What operation remains after one choice?
+
+Try three larger numbers. Look for factors shared by two cards at a time.
+
+| Card | Factors |
+| --- | --- |
+| 210 | 6 × 35 |
+| 858 | 6 × 143 |
+| 5005 | 35 × 143 |
+
+No two of 6, 35 and 143 have a common factor greater than 1. None is a square. If any of these blocks occurs just once, it has an unpaired prime factor that no other block can supply. Taking any card forces us to take the other two. Together they give (6 × 35 × 143)², or 30030².
+
+This time give Three our choices one at a time and ask whether they work. Fork lets x choose which operation, u or v, will handle the remaining choices.
+
+```text
+Fork  := [u v x] x v u
+Last  := Fork 0 K
+Both  := Fork (K 0) Last
+Three := Fork (K (K 0)) Both
+
+Three K K K 1 0  ⇓ 1
+Three 0 K K 1 0  ⇓ 0
+Three K 0 K 1 0  ⇓ 0
+Three K K 0 1 0  ⇓ 0
+```
+
+Give it only the first choice. What do we get back?
+
+```text
+Three K  →*  K Both (K (K 0))  →*  Both
+Three 0  →*  0 Both (K (K 0))  →*  K (K 0)
+```
+
+Take 210 and the result is another question, Both. Will we take both remaining cards? Skip 210 and the result is `K (K 0)`. It waits for two more choices before returning 0. A bare 0 would treat those two choices as the alternatives it should choose between.
+
+### Use the pairs to find the square root
+
+Every two copies of 6 put one copy of 6 into the square root. Let completing a pair trigger an operation f.
+
+```text
+B     := S (K S) K
+N     := S B
+Pair  := [a b h] h a b
+Step  := [f p] p ([b x] Pair (b 0 K) (b (f x) x))
+Push  := [f b] b (Step f) (S K K)
+Twice := [f x] Push f K (Push f K (Pair 0 x))
+
+Twice N 0 K 1 0    ⇓ 0
+Twice N 0 0        ⇓ 1
+Twice (B 6) 1 0    ⇓ 6
+Twice (B 35) 1 0   ⇓ 35
+Twice (B 143) 1 0  ⇓ 143
+```
+
+`Pair b x` stores a flag b for an unmatched factor and a running result x. Push does nothing for a skipped card and runs Step for a chosen card. The first step changes 0 to K. The second changes K back to 0 and replaces x by `f x`.
+
+Twice simulates two successive appearances of one factor. Read the first slot with K to see that nothing is left unpaired. Read the second with 0. If we supplied the successor N, we count one pair. If we supplied multiplication by 6, written `B 6`, we get 6 starting from 1. Use the corresponding multiplications for the other two blocks. Multiplying the three results gives 30030.
+
+### How can one fewer answer require more memory?
+
+Deal the cards in two groups, **6, 10, 15 ｜ 77, 91, 143**. Each group must be taken in full or skipped in full. The groups share no prime factors. At the divider we can drop any start that took just one or two cards.
+
+If taking nothing is allowed, taking the whole first group and skipping it both allow the same two endings. We need only one state. Now require at least one card. If we skipped the first group, we must take the second. If we took the first, either ending works. We now need two states.
+
+**We can forget the difference between two histories when every possible ending gets the same answer from both.** In the [interactive example](https://tertiozhang.github.io/algebra-in-sk/#numbers/square-subsets), try the second list, click the bar after the third card and toggle the empty selection. The [general argument](../../research/square_subsets.md) explains how changing the reading order can make a much bigger difference.

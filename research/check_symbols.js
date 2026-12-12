@@ -11,6 +11,52 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const {rows,accepts,generate,finish} = Symbolic.squareSubsetTools(SK_NUMBERS);
+  const flags = (mask,n)=>Array.from({length:n},(_,i)=>Boolean(mask & (1<<i)));
+  let checks = 0, generated = 0;
+  for (const row of rows) for (const mode of row.ways) {
+    const n = row.values.length;
+    const target = new Set();
+    for (let i=0;i<2**n;i++) {
+      const take = flags(i,n);
+      const value = row.values.reduce((s,v,j)=>take[j] ? s*v : s,1);
+      const ok = Number.isInteger(Math.sqrt(value)) && (!mode.nonempty || i!==0);
+      if (ok) target.add(i);
+      for (const plan of mode.options) {
+        assert.equal(accepts(plan,take),ok);
+        let state = 0;
+        for (const [j,index] of plan.seq.entries()) {
+          if (state>=0) state = plan.graph[j][state][Number(take[index])];
+        }
+        assert.equal(state>=0,ok);
+        for (let cut=0;cut<=n;cut++) {
+          const tails = finish(plan,take,cut);
+          const prefix = plan.seq.slice(0,cut).filter(j=>take[j]);
+          const legal = Array.from(tails,tail=>[...prefix,...tail].reduce((s,j)=>s+(1<<j),0));
+          assert.equal(legal.includes(i),ok);
+          for (const m of legal) {
+            const candidate = row.values.reduce((s,v,j)=>m & (1<<j) ? s*v : s,1);
+            assert.ok(Number.isInteger(Math.sqrt(candidate)) && (m!==0 || !mode.nonempty));
+          }
+        }
+        checks++;
+      }
+    }
+    const seen = new Set();
+    for (let i=0;i<2**row.moves.length;i++) {
+      const {take,accepted,root} = generate(row,flags(i,row.moves.length),!mode.nonempty);
+      const mask = take.reduce((s,v,j)=>s+(v ? 2**j : 0),0);
+      assert.equal(root**2,row.values.reduce((s,v,j)=>take[j] ? s*v : s,1));
+      assert.equal(accepted,target.has(mask));
+      if (accepted) seen.add(mask);
+      generated++;
+    }
+    assert.deepEqual(seen,target);
+  }
+  console.log(checks,"SK square-subset tests and",generated,"generated selections");
+}
+
+{
   const {graph,join,factors,allowed,report} = Symbolic.smoothPairTools(SK_NUMBERS);
   const rows = [1,2,3,4,5,8,9,15,24,80];
   assert.deepEqual([...graph.keys()].sort((a,b)=>a-b),rows);

@@ -194,6 +194,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [How long can the wait for a coprime integer be?](book/en/natural-numbers.md#how-long-can-the-wait-for-a-coprime-integer-be) Join neighboring gaps and find the endpoints of a longest run. [Change the new prime](https://tertiozhang.github.io/algebra-in-sk/#numbers/coprime-gaps)
 
+[Which selections multiply to a square?](book/en/natural-numbers.md#which-selections-multiply-to-a-square) Three switches give all seven nonempty selections from six cards. Read the cards in a different order and the same question can take more memory. [Flip the cards](https://tertiozhang.github.io/algebra-in-sk/#numbers/square-subsets) · [Proof and scope](research/square_subsets.md)
+
 [Which neighbors can we build from three primes?](book/en/natural-numbers.md#which-neighbors-can-we-build-from-three-primes) Join (8, 9) and (9, 10) to get (80, 81). Fixed products of consecutive inputs give just one new rule that works for every start. [Switch primes](https://tertiozhang.github.io/algebra-in-sk/#numbers/smooth-pairs) · [Proof and scope](research/smooth_pairs.md)
 
 [Can we keep just the smallest multiple?](book/en/natural-numbers.md#can-we-keep-just-the-smallest-multiple) Require the quotient to be k-full too. Keeping one answer can break associativity. Intersecting exponent sets preserves all choices, even when there are 2⁶⁴ minimal answers. [Try both orders](https://tertiozhang.github.io/algebra-in-sk/#numbers/full-multiples) · [What must a future computation remember?](research/full_multiples.md#what-information-must-a-computation-retain)

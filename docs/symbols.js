@@ -908,6 +908,61 @@ const Symbolic = (() => {
     return normal(term);
   }
 
+  function squareSubsetTools(data) {
+    const {numeral} = numbers(data), no = numeral(0);
+    const terms = new Map();
+    function term(s) {
+      if (!terms.has(s)) terms.set(s,parse(s));
+      return terms.get(s);
+    }
+    const bit = b=>b ? "K" : no;
+    function observe(u) {
+      const result = normalizeList(apply(u,"yes","no"));
+      if (result!=="yes" && result!=="no") throw Error("Expected a Boolean");
+      return result==="yes";
+    }
+    function accepts(plan,take) {
+      return observe(apply(term(plan.term),...plan.seq.map(i=>bit(take[i]))));
+    }
+    function generate(row,flags,includeEmpty) {
+      const mode = row.ways.find(r=>r.nonempty!==includeEmpty);
+      let t = normalizeList(apply(term(row.make),...flags.map(bit),"collect"));
+      const take = [];
+      while (Array.isArray(t)) {
+        take.unshift(observe(t[1]));
+        t = t[0];
+      }
+      if (t!=="collect" || take.length!==row.values.length) throw Error("Bad selection");
+      const accepted = accepts(mode.options[0],take);
+      let root = row.roots.reduce((s,n,i)=>take[i] ? s*n : s,1);
+      for (const [d,mask] of row.blocks) {
+        const hits = take.filter((v,i)=>v && (mask & (1<<i))).length;
+        if (hits%2) throw Error("Unpaired factor in a generated product");
+        root *= d**(hits/2);
+      }
+      return {mode,take,accepted,root};
+    }
+    function finish(plan,take,cut) {
+      const {seq,graph} = plan;
+      let state = 0;
+      for (let i=0;i<cut && state>=0;i++) state = graph[i][state][Number(take[seq[i]])];
+      const tails = [];
+      function extend(i,s,selected) {
+        if (s<0) return;
+        if (i===seq.length) {
+          tails.push(selected);
+          return;
+        }
+        const [skip,pick] = graph[i][s];
+        extend(i+1,skip,selected);
+        extend(i+1,pick,[...selected,seq[i]]);
+      }
+      extend(cut,state,[]);
+      return tails;
+    }
+    return {rows:data.squareSubsets,accepts,generate,finish};
+  }
+
   function smoothPairTools(data) {
     const {numeral} = numbers(data), {read} = partitionTools(data,normalizeList);
     const {ops,roots} = data.smoothPairs;
@@ -3750,5 +3805,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, harmonicTools, integerMeanTools, primitiveRootTools, rootLiftTools, heapProbeTools, rulerTools, semigroupTools, coreHookTools, tripleProductTools, prefixPathTools, fairDrawTools, divisorLampTools, smoothPairTools, fullMultipleTools, fullProductTools, triangularPairTools, forestInverseTools, productWindowTools, distinctSquareTools, sumBoxTools, pairSumTools, fibonacciEntryTools, coprimeGapTools, partitionAlphabetTools, leastDivisorTools, pascalLcmTools, gcdAssignmentTools, representativeTools, wordRingTools, degreeListTools, latticeAreaTools, visiblePatchTools, permutationLiftTools, fixedDivisorTools, exactCoverTools, cyclotomicTools, markovTools, powerArrivalTools, idempotentTools, perfectTools, factorialZeroTools, patienceTools, parkingTools, colexTools, chipPathTools, powerTwinTools, windowFiberTools, dominoStripTools, balanceWeightTools, circleOrderTools, pruferTreeTools, hilbertFactorTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, harmonicTools, integerMeanTools, primitiveRootTools, rootLiftTools, heapProbeTools, rulerTools, semigroupTools, coreHookTools, tripleProductTools, prefixPathTools, fairDrawTools, divisorLampTools, squareSubsetTools, smoothPairTools, fullMultipleTools, fullProductTools, triangularPairTools, forestInverseTools, productWindowTools, distinctSquareTools, sumBoxTools, pairSumTools, fibonacciEntryTools, coprimeGapTools, partitionAlphabetTools, leastDivisorTools, pascalLcmTools, gcdAssignmentTools, representativeTools, wordRingTools, degreeListTools, latticeAreaTools, visiblePatchTools, permutationLiftTools, fixedDivisorTools, exactCoverTools, cyclotomicTools, markovTools, powerArrivalTools, idempotentTools, perfectTools, factorialZeroTools, patienceTools, parkingTools, colexTools, chipPathTools, powerTwinTools, windowFiberTools, dominoStripTools, balanceWeightTools, circleOrderTools, pruferTreeTools, hilbertFactorTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();
