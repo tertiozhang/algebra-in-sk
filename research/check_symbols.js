@@ -11,6 +11,26 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const pairs = Symbolic.pairSumTools(SK_NUMBERS);
+  const expected = [
+    [[0,5,6,7,9,10,11,16],[1,4,5,6,10,11,12,15],[2,3,4,7,9,12,13,14]],
+    [[0,3,4,5,6,7,8,11],[1,2,3,5,6,8,9,10]],
+    [[0,1,2,3,4,5,6,7]]
+  ];
+  assert.equal(pairs.examples.length,expected.length);
+  expected.forEach((answers,index) => {
+    const {rows,sums,gaps} = pairs.inspect(index);
+    assert.deepEqual(Array.from(gaps),[[1,3,5],[1,2,3],[1,1,2]][index]);
+    assert.deepEqual(Array.from(rows,row => Array.from(row)),answers);
+    assert.deepEqual([sums[13],...sums.slice(0,4)],Array.from(pairs.examples[index]));
+    for (const row of answers) {
+      const direct = row.flatMap((x,i) => row.slice(i+1).map(y => x+y));
+      assert.deepEqual(Array.from(sums),direct.sort((a,b) => a-b));
+    }
+  });
+}
+
+{
   const entry = Symbolic.fibonacciEntryTools(SK_NUMBERS);
   const expected = {6:[4],8:[7],10:[11],12:[6,9,16],15:[10,61]};
   for (const [n,items] of [[6,[4,2,3,8]],[8,[7,3,5,21]],[10,[11,5,6,55]],[12,[6,4,9,11,16]],[15,[10,2,5,61]]]) {

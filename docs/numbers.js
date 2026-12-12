@@ -1604,6 +1604,23 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const pairSums = Symbolic.pairSumTools(SK_NUMBERS), pairReadings = el("pairReadings");
+  pairSums.examples.forEach(([m,...low],i) => pairReadings.add(new Option(low.join(", ") + " · " + m,i)));
+  function drawPairs() {
+    const index = Number(pairReadings.value), [,p] = pairSums.examples[index];
+    const {gaps,rows,sums} = pairSums.inspect(index);
+    el("pairGapRule").textContent = "The three gaps are " + gaps.join(", ") +
+      ". Try each as the first gap. The smallest number must be (" + p +
+      " − first gap) ÷ 2, a nonnegative integer. The other two gaps must differ.";
+    el("pairCount").textContent = rows.length === 1 ? "One possible original set" :
+      rows.length + " different sets give exactly the same sums";
+    el("pairOriginals").textContent = rows.map(row => "Gap " + (row[1]-row[0]) +
+      "  →  " + row.join(", ")).join("\n");
+    el("pairTable").textContent = sums.join(", ");
+  }
+  pairReadings.onchange = drawPairs;
+  drawPairs();
+
   const entry = Symbolic.fibonacciEntryTools(SK_NUMBERS);
   const entryIndex = el("entryIndex"), entryModulus = el("entryModulus");
   function drawEntry() {

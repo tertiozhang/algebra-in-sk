@@ -8,10 +8,10 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
   <link rel="stylesheet" href="lesson.css?v=rowlcm1">
-  <script defer src="actions.js?v=fibentry1"></script>
-  <script defer src="symbols.js?v=fibentry1"></script>
-  <script defer src="numbers.js?v=fibentry1"></script>
-  <script defer src="atlas.js?v=fibentry1"></script>
+  <script defer src="actions.js?v=pairsum1"></script>
+  <script defer src="symbols.js?v=pairsum1"></script>
+  <script defer src="numbers.js?v=pairsum1"></script>
+  <script defer src="atlas.js?v=pairsum1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -952,6 +952,23 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/path_parity.md">Proof and classification of the rules ↗</a>
             <details><summary>Expanded SK terms</summary><div class="skline" id="gpCode"></div></details>
           </details>
+        </section>
+        <section class="logicLab" id="pair-sums" aria-labelledby="pairSumHeading">
+          <h2 id="pairSumHeading">Can you recover eight numbers from their pair sums?</h2>
+          <p>Start with eight distinct nonnegative integers. The smallest and the largest add up to the same number as each of the other three opposite pairs. Now add every pair of different numbers once. Sort the 28 sums, keeping repeats.</p>
+          <div class="logicInputs">
+            <label>First four sums · middle sum <select id="pairReadings"></select></label>
+          </div>
+          <p>Measure three gaps in the original row, from the first number to the second, from the third to the fourth, and from the third to the fifth. The readings give their sizes in sorted order.</p>
+          <div aria-live="polite">
+            <p id="pairGapRule"></p>
+            <h3 id="pairCount"></h3>
+            <pre id="pairOriginals" class="skline"></pre>
+            <h3>All 28 sums</h3>
+            <p id="pairTable" class="skline"></p>
+          </div>
+          <p>Expand builds the full table from five readings. Deck recomputes every pair sum from each recovered set. The two SK calculations must agree, including all four copies of the middle sum.</p>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/pair_sums.md">Why five readings suffice and four cannot always work ↗</a>
         </section>
         <section class="logicLab" id="fibonacci-entry" aria-labelledby="entryHeading">
           <h2 id="entryHeading">Which Fibonacci term is the first multiple?</h2>

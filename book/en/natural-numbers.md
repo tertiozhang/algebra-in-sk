@@ -7679,3 +7679,63 @@ Together 105 (Probes 105) [3,5] 1 0    ⇓ 0
 ```
 
 `Together` turns each first position into a divisibility test and combines those tests. You can answer the question about 61 × 421 without writing down the 105th Fibonacci number. [Choose the primes yourself](https://tertiozhang.github.io/algebra-in-sk/#numbers/fibonacci-entry) · [From seven choices to arbitrary set covers](../../research/fibonacci_entry.md#a-covering-problem-inside-a-fibonacci-number)
+
+## Can five numbers tell us all 28 sums?
+
+Write a different number on each of four cards. Pick two cards at a time and record their sum. Use each pair once. Hide the cards and give a friend the sorted sums. Can your friend tell which numbers were on the cards?
+
+Here is a symbol for the job. `[x l]` introduces two inputs. Commas, as in `[0,3,4,5]`, mark a list. `Cons` puts an item at the front, `Nil` is the empty list and `Fold` uses the same instruction on each item. All these names expand into S and K.
+
+```text
+Scan := [g w] w ([x l] Fold ([y u] Cons (Plus x y) u) (g g l) l) Nil
+Deck := Scan Scan
+
+Deck [0,3,4,5]  ⇓ [3,4,5,7,8,9]
+Deck [1,2,3,6]  ⇓ [3,4,7,5,8,9]
+```
+
+In the first calculation 0 pairs with the next three numbers, giving 3, 4 and 5. Then 3 pairs with 4 and 5, giving 7 and 8. Finally 4 and 5 give 9. In the second result, swap 7 and 5 to get exactly the first result. Your friend cannot even tell whether one card carried a zero.
+
+**Now use eight cards.** Give your friend one clue. Order the cards from smallest to largest. The first and last numbers add to the same total as the second and next to last, and so on for all four opposite pairs. Call this sum m. This arrangement is called **central symmetry**. Subtract the first four numbers from m and reverse their order to get the last four.
+
+There are 7 + 6 + 5 + 4 + 3 + 2 + 1 = 28 pairs. Sort all 28 sums and read the 14th to get m. Call the first four p, q, r and t. A repeated value takes up a place each time it occurs.
+
+`Gaps` calculates three distances. `ReadGaps` lists them. `First`, `Second` and `Third` try each as the distance between the first two cards. `Pick` checks the sizes with `Le` and halves a difference with `Div`. A nonzero remainder gives the empty list. `Mirror` completes a row by reflection. `N` adds one. `Sub` subtracts, stopping at zero.
+
+```text
+Gaps := [m p q r t f] f (Sub r q) (Sub t q) (Sub (Plus m p) (Plus r t))
+ReadGaps := [m p q r t] Gaps m p q r t ([i j z] [i,j,z])
+Mirror := [m p q u a] [a, Sub p a, Sub q a, Sub (Plus q u) a,
+  Sub m (Sub (Plus q u) a), Sub m (Sub q a), Sub m (Sub p a), Sub m a]
+Pick := [m p q b u v] Le (N u) v
+  (Le b p (Div (Sub p b) 2 ([a h] h (K Nil) (Mirror m p q u a))) Nil) Nil
+First  := [m p q r t] Gaps m p q r t ([i j z] Pick m p q i j z)
+Second := [m p q r t] Gaps m p q r t ([i j z] Pick m p q j i z)
+Third  := [m p q r t] Gaps m p q r t ([i j z] Pick m p q z i j)
+```
+
+Give the five readings 16, 5, 6, 7 and 9 to these symbols.
+
+```text
+ReadGaps 16 5 6 7 9  ⇓ [1,3,5]
+First    16 5 6 7 9  ⇓ [2,3,4,7,9,12,13,14]
+Second   16 5 6 7 9  ⇓ [1,4,5,6,10,11,12,15]
+Third    16 5 6 7 9  ⇓ [0,5,6,7,9,10,11,16]
+```
+
+**Why does the first gap fix the start?** Two numbers add to 5. If the gap is 3, taking 3 away from the larger number makes them equal and leaves a total of 2. So the numbers were 1 and 4. The second sum 6 must come from the first and third cards, giving 5 on the third. The remaining distances 1 and 5 run from the third card to the fourth and fifth. These cards carry 6 and 10. Subtract 5, 4 and 1 from 16 to complete the row with 11, 12 and 15. That gives the `Second` result.
+
+**Where do the three distances come from?** The second sum 6 uses cards one and three. Replace card one with card two, or replace card three with card four or five. Each change adds one gap. Every other unused pair beats at least two of these three sums. A pair starting with card one must go past card five. Any other pair must reach at least cards two and four.
+
+The two smaller new sums are therefore 7 and 9, giving distances 7 − 6 = 1 and 9 − 6 = 3. Together the three new sums use card one twice and cards two through five once each. Their total is 5 + 6 + 16 = 27. The third new sum is 27 − 7 − 9 = 11, so the last distance is 11 − 6 = 5.
+
+Apply `Deck` to each row and sort each output. All three give
+
+```text
+5, 6, 7, 9, 10, 11, 11, 12, 13, 14, 15, 15, 16, 16,
+16, 16, 17, 17, 18, 19, 20, 21, 21, 22, 23, 25, 26, 27
+```
+
+The five readings recover every sum, yet even all the sums together cannot tell us which row was on the cards. We used the symmetry clue for eight cards.
+
+**What if your friend gives no symmetry clue?** Compare sums 13 and 16. If they match, all four sums in those places and between them must match. Two pairs with the same sum cannot share a card, since that would force their other cards to carry the same number. Four pairs therefore use all eight cards. That gives us the symmetry clue. If the two readings differ, one can prove there is just one possible original set. [Why the worst case takes exactly six readings](../../research/pair_sums.md#exactly-six-readings-decide-uniqueness-without-a-symmetry-promise) · [Try different readings](https://tertiozhang.github.io/algebra-in-sk/#numbers/pair-sums) · [Why there is no fourth row](../../research/pair_sums.md#five-readings-and-three-gaps)

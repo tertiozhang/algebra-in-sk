@@ -127,6 +127,7 @@ function select() {
     if (view === "prefix-paths") $("prefix-paths").scrollIntoView({block:"start"});
     if (view === "fair-draws") $("fair-draws").scrollIntoView({block:"start"});
     if (view === "divisor-lamps") $("divisor-lamps").scrollIntoView({block:"start"});
+    if (view === "pair-sums") $("pair-sums").scrollIntoView({block:"start"});
     if (view === "fibonacci-entry") $("fibonacci-entry").scrollIntoView({block:"start"});
     if (view === "coprime-gaps") $("coprime-gaps").scrollIntoView({block:"start"});
     if (view === "partition-alphabets") $("partition-alphabets").scrollIntoView({block:"start"});

@@ -192,6 +192,8 @@
 
 [最多要等多久才能碰到一个互素的数？](book/zh/natural-numbers.md#最多要等多久才能碰到一个互素的数) 合并相邻间距，算出最长区段的端点，并解释更长的区段为何不可能。[切换素数](https://tertiozhang.github.io/algebra-in-sk/#numbers/coprime-gaps)
 
+[五个数能告诉我们全部 28 个和吗？](book/zh/natural-numbers.md#五个数能告诉我们全部-28-个和吗) 八个数对称时，从五个读数恢复整张和表。没有对称提示时，最坏要读六处才能判断原数是否唯一。[试着还原三组数](https://tertiozhang.github.io/algebra-in-sk/#numbers/pair-sums)
+
 [第几个斐波那契数才是 6 的倍数？](book/zh/natural-numbers.md#第几个斐波那契数才是-6-的倍数) 用两处较早的位置证明第 12 项最早，再反推所有首次出现在这里的除数。[组合出第 105 项的除数](https://tertiozhang.github.io/algebra-in-sk/#numbers/fibonacci-entry)
 
 [为什么多允许一个四就多出三种分法？](book/zh/natural-numbers.md#为什么多允许一个四就多出三种分法) 用差分算出所有分配的数量。只按最大公因数配对时，恰好允许平方数就能让每个规模的方案数都是奇数。[改变许可](https://tertiozhang.github.io/algebra-in-sk/#numbers/gcd-assignments)
@@ -395,7 +397,7 @@ python3 -B verify.py
 
 第一条命令会找到 K 和 S K，并打印规约过程。第二条同时寻找一种打包方式和两个解包算子。[求解器](research/synthesize.py)默认搜索至多三个叶子的函数体，每侧至多规约 64 步。找到公共规约结果可以作为证明，预算耗尽时结论仍然是未知。
 
-`verify.py` 依次运行 175 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 依次运行 176 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 
