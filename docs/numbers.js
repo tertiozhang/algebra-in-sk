@@ -1604,6 +1604,69 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const triPairs = Symbolic.triangularPairTools(SK_NUMBERS);
+  const triChoices = [[0,0],[1,0],[1,1],[2,0],[2,1],[3,0],[2,2],[3,1]];
+  const triLeft = el("triLeft"), triRight = el("triRight");
+  for (const select of [triLeft,triRight]) {
+    triChoices.forEach((p,i)=>select.add(new Option(triPairs.parts(p).join(" + "),i)));
+  }
+  function drawTriDots(id,p,scale) {
+    const svg = el(id);
+    svg.setAttribute("viewBox","0 0 280 108");
+    svg.replaceChildren();
+    const gap = 20, width = (p[0]+p[1])*scale + gap;
+    let x = (280-width)/2;
+    p.forEach((n,j)=>{
+      for (let row=0; row<n; row++) for (let i=0; i<=row; i++) {
+        const dot = document.createElementNS("http://www.w3.org/2000/svg","circle");
+        dot.setAttribute("cx",x+(n-row+2*i)*scale/2);
+        dot.setAttribute("cy",100-(n-row-0.5)*scale);
+        dot.setAttribute("r",scale*0.365);
+        dot.setAttribute("fill",j ? "#087a69" : "#5748cc");
+        svg.append(dot);
+      }
+      x += n*scale+gap;
+    });
+  }
+  function drawTriPairs() {
+    const p = triChoices[Number(triLeft.value)], q = triChoices[Number(triRight.value)];
+    const a = triPairs.times(p,q), b = triPairs.times(p,q,true);
+    const scale = 96/Math.max(5,...a.indices,...b.indices);
+    const pair = t=>"("+t.join(", ")+")";
+    const combine = t=>"Rows "+pair(p)+" ⋄ "+pair(t);
+    const sum = t=>t.parts.join(" + ")+" = "+t.total;
+    const rows = t=>"Rows "+pair(t.indices);
+    el("triBefore").textContent = combine(q);
+    el("triAfter").textContent = combine([...q].reverse());
+    drawTriDots("triDotsA",a.indices,scale);
+    drawTriDots("triDotsB",b.indices,scale);
+    el("triFirst").textContent = sum(a);
+    el("triSecond").textContent = sum(b);
+    el("triRowsA").textContent = rows(a);
+    el("triRowsB").textContent = rows(b);
+    const same = b.parts.includes(a.parts[0]);
+    el("triConclusion").textContent = same ?
+      "Same split up to order. At least one input has equal parts." :
+      "Two different splits of "+a.total+". Neither input has equal parts.";
+    const m = triPairs.parts(p).reduce((x,y)=>x+y), n = triPairs.parts(q).reduce((x,y)=>x+y);
+    el("triTrace").textContent = m+" + "+n+" + 4 × "+m+" × "+n+" = "+a.total;
+    el("triExample").textContent = same ? "Try two splits" : "Try equal parts";
+  }
+  function setTriPairs(left,right) {
+    triLeft.value = String(left);
+    triRight.value = String(right);
+    drawTriPairs();
+  }
+  triLeft.onchange = triRight.onchange = drawTriPairs;
+  el("triExample").onclick = ()=>{
+    const same = [triLeft,triRight].some(s=>{
+      const [a,b] = triChoices[Number(s.value)];
+      return a===b;
+    });
+    setTriPairs(same ? 1 : 2,3);
+  };
+  setTriPairs(1,3);
+
   const forestInverse = Symbolic.forestInverseTools(SK_NUMBERS);
   const forestLayers = el("forestLayers"), forestSwitch = el("forestSwitch");
   function drawForestInverse() {

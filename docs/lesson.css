@@ -660,3 +660,14 @@
 #forestReadings tbody tr:last-child>*{background:#dff6ef;color:#075640}
 #forest-inverse #forestLimit{font-weight:550;color:var(--ink)}
 @media(max-width:560px){#forest-inverse .logicInputs label:first-child{flex-basis:auto}#forestReadings th,#forestReadings td{font-size:.8rem}#forestReadings th:first-child{padding-left:6px}}
+
+#triExample{padding:8px 12px;background:var(--tint);color:var(--accent);border-radius:8px;font-weight:600}
+#triPanels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#triPanels>div{text-align:center;padding:16px 10px 12px;background:#f5f6fb;border-radius:12px}
+#triPanels>div:last-child{background:#edf7f5}
+#triPanels h3{margin:0;color:#323e5c;font-size:.92rem}
+#triPanels svg{display:block;width:100%;max-width:290px;margin:0 auto 8px}
+#triPanels p{font-size:.88rem;line-height:1.45;margin:4px 0;font-variant-numeric:tabular-nums}
+#triPanels strong{font:600 1.4rem/1.35 var(--math);color:#222c47}
+#triangular-pairs #triConclusion{font-weight:550;color:var(--ink)}
+@media(max-width:560px){#triangular-pairs .logicInputs label:first-child{flex-basis:auto}#triPanels{gap:6px}#triPanels>div{padding:12px 3px 8px}#triPanels h3,#triPanels p{font-size:.8rem}#triPanels strong{font-size:clamp(.93rem,4.45vw,1.16rem)}}

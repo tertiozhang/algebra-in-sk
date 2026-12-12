@@ -121,6 +121,7 @@ from sum_boxes import build as sum_box_terms
 from distinct_squares import build as distinct_square_terms
 from product_windows import build as product_window_terms
 from forest_inverse import build as forest_inverse_terms
+from triangular_pairs import build as triangular_pair_terms
 from coprime_gaps import build as coprime_gap_terms, word as coprime_word
 from partition_alphabets import build as partition_alphabet_terms
 from colex_faces import build as colex_face_terms
@@ -426,6 +427,7 @@ if __name__ == "__main__":
     numbers["distinctSquares"] = distinct_square_terms()
     numbers["productWindows"] = product_window_terms()
     numbers["forestInverse"] = forest_inverse_terms()
+    numbers["triangularPairs"] = triangular_pair_terms()
     numbers["pairSums"] = pair_sum_terms()
     numbers["fibonacciEntry"] = fibonacci_entry_terms()
     numbers["coprimeGaps"] = coprime_gap_terms()

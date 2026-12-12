@@ -188,6 +188,8 @@
 
 [互素整数之间的最长间距](research/coprime_gaps.py) 由旧周期计算加上一个素因子后的间距分布和极值见证，给出所有素数 p 对应的 J(70p)。[证明与 SK 定义](research/coprime_gaps.md) · [研究日志](研究日志.md#coprime-gaps)
 
+[三角数对的乘法](research/triangular_pairs.py) 从素因子生成 0 到 10,000 的全部 15,704 个有序表示，核对最少项数。找出按大小排序的结合律反例，检验两种按素数选择代表的方法。两个 SK 规约器核对 883 次读数，网页测试 128 次乘法。[生成元为什么会从有限变成无限](research/triangular_pairs.md#the-cost-of-a-closed-choice) · [研究日志](研究日志.md#triangular-pairs)
+
 [树算子的逆](research/forest_inverse.py) 由二次项剪掉不可能的非负扣除规则，用平衡分叉数和幂配对构造其余规则。检查 329 组分叉数、240 个分段复原样例、七层的三步分解及 176 次双规约器读数。浏览器核对一到六层的两种撤销过程。[一般证明](research/forest_inverse.md) · [研究日志](研究日志.md#forest-inverse)
 
 [连续乘积与三叉树](research/product_windows.py) 用阶乘和素数幂筛选长度，区分余数有解和正整数有解。两个 SK 规约器直接读出森林计数和有限截断。浏览器核对全部 36 组展示输入。[符号、证明与边界](research/product_windows.md) · [研究日志](研究日志.md#product-windows)

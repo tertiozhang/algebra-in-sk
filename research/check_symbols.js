@@ -11,6 +11,32 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const {times,parts} = Symbolic.triangularPairTools(SK_NUMBERS);
+  const inputs = [[0,0],[1,0],[1,1],[2,0],[2,1],[3,0],[2,2],[3,1]];
+  const tri = i=>i*(i+1)/2;
+  for (const p of inputs) for (const q of inputs) {
+    assert.deepEqual(Array.from(parts(p)),p.map(tri));
+    const [a,b] = p, m = tri(a)+tri(b), n = tri(q[0])+tri(q[1]);
+    const splits = new Set();
+    for (const flip of [false,true]) {
+      const [c,d] = flip ? [...q].reverse() : q;
+      const [x,y,u,v] = [a+b+1,a-b,c+d+1,c-d];
+      let r = x*u-y*v, s = x*v+y*u;
+      for (let k=0; k<3 && r<=Math.abs(s); k++) [r,s]=[-s,r];
+      const expected = [(r+s-1)/2,(r-s-1)/2];
+      const result = times(p,q,flip);
+      assert.deepEqual(Array.from(result.indices),expected);
+      assert.deepEqual(Array.from(result.parts),expected.map(tri));
+      assert.equal(result.total,m+n+4*m*n);
+      splits.add(expected.sort((i,j)=>i-j).join(","));
+    }
+    assert.equal(splits.size,a===b || q[0]===q[1] ? 1 : 2);
+  }
+  console.log("128 triangular products with both orders checked by SK");
+}
+
+
+{
   const forest = Symbolic.forestInverseTools(SK_NUMBERS);
   for (let d=1; d<=6; d++) {
     const {forward,separate,grouped,first,second,stages} = forest(d);

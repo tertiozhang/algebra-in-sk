@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=forest1">
-  <script defer src="actions.js?v=forest1"></script>
-  <script defer src="symbols.js?v=forest1"></script>
-  <script defer src="numbers.js?v=forest1"></script>
-  <script defer src="atlas.js?v=forest1"></script>
+  <link rel="stylesheet" href="lesson.css?v=triangles1">
+  <script defer src="actions.js?v=triangles1"></script>
+  <script defer src="symbols.js?v=triangles1"></script>
+  <script defer src="numbers.js?v=triangles1"></script>
+  <script defer src="atlas.js?v=triangles1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -952,6 +952,36 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/path_parity.md">Proof and classification of the rules ↗</a>
             <details><summary>Expanded SK terms</summary><div class="skline" id="gpCode"></div></details>
           </details>
+        </section>
+        <section class="logicLab" id="triangular-pairs" aria-labelledby="triHeading">
+          <h2 id="triHeading">Can the order of two triangles change a product?</h2>
+          <p>A triangle with two rows has 1 + 2 = 3 dots. Three rows give 6 dots. Choose two sums of dots below. The operation ⋄ multiplies the pairs of row counts. Watch what happens when the right pair trades places.</p>
+          <div class="logicInputs">
+            <label>Left sum <select id="triLeft"></select></label>
+            <label>Right sum <select id="triRight"></select></label>
+            <button type="button" id="triExample">Try equal parts</button>
+          </div>
+          <div aria-live="polite">
+            <div id="triPanels">
+              <div><h3>Original order</h3><p id="triBefore"></p>
+                <svg id="triDotsA" aria-hidden="true"></svg>
+                <strong id="triFirst"></strong><p id="triRowsA"></p>
+              </div>
+              <div><h3>Flip the right pair</h3><p id="triAfter"></p>
+                <svg id="triDotsB" aria-hidden="true"></svg>
+                <strong id="triSecond"></strong><p id="triRowsB"></p>
+              </div>
+            </div>
+            <p id="triConclusion"></p>
+          </div>
+          <details>
+            <summary>How does this multiplication work?</summary>
+            <p>A pair (a, b) describes triangles with a and b rows. Write x = a + b + 1 and y = a − b. If the two triangles have m dots in total, then x² + y² = 4m + 1.</p>
+            <p>For the second pair call these coordinates u and v. Form (xu − yv, xv + yu). Turn this point by quarter turns until the first coordinate is larger than the absolute value of the second, then read off the two new row counts. The SK program does the same work with natural numbers.</p>
+            <p>The total is m + n + 4mn for inputs with totals m and n. The browser runs the SK terms for both products and reads their row counts and dot counts. Reversing the right pair gives two genuinely different splits exactly when neither input has equal parts.</p>
+            <div class="skline" id="triTrace"></div>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/triangular_pairs.md">Why the product works and how to find every split ↗</a>
         </section>
         <section class="logicLab" id="forest-inverse" aria-labelledby="forestHeading">
           <h2 id="forestHeading">How many tree layers can one subtraction undo?</h2>

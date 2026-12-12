@@ -8129,3 +8129,192 @@ Position 2 now reads 25 − 25. That is the same number as 35 − 35. We have co
 Try six layers. The output starts with 1, 6, 33. The first weight has to be 6. At the next position we have already taken 6 × 6 = 36, overshooting 33 by 3. We would need **−3 copies** of the entry two places back. No choice of later weights can fix that. We can still undo five layers, then one.
 
 [Switch between five and six layers](https://tertiozhang.github.io/algebra-in-sk/#numbers/forest-inverse) · [Why the five-layer formula works at every position](../../research/forest_inverse.md)
+
+## How do you multiply two pairs of triangles?
+
+Build a triangle from dots. Put one dot in the first row, two in the second and three in the third. Three rows hold six dots. The **triangular numbers** begin with 0, 1, 3, 6, 10, 15, 21 and 28. Zero rows give the empty triangle.
+
+`Pair a b` holds two numbers. Pass it `K` to read the first or `0` to read the second. Here `0 = K I` and `1 = I`. We will use pairs twice. First keep the row count and the running dot count together. Later keep the row counts of two different triangles together.
+
+```text
+I     := S K K
+B     := S (K S) K
+Next  := S B
+Plus  := B S (B B)
+Pair  := [a b h] h a b
+Swap  := [p] p ([a b] Pair b a)
+Step  := [p] p ([a b] Pair (Next a) (Plus (Plus a I) b))
+Tri   := [n] n Step (Pair 0 0) 0
+Total := [p] p ([a b] Plus (Tri a) (Tri b))
+
+Tri 0            ⇓ 0
+Tri 3            ⇓ 6
+Tri 5            ⇓ 15
+Total (Pair 1 5) ⇓ 16
+Total (Pair 3 4) ⇓ 16
+```
+
+`Step` increases the row count by one and adds the new row to the dots. `Tri 3` takes three steps and reads the second number.
+
+```text
+(0, 0) → (1, 1) → (2, 3) → (3, 6)
+```
+
+For `Total` both numbers in the input are row counts. `Pair 1 5` gives 1 + 15 dots. `Pair 3 4` gives 6 + 10. Both make 16. Can one operation produce both arrangements?
+
+### Take one from each stack
+
+We need to compare two numbers. `K` is an empty stack and `Push` adds one item. Give `Push p` two choices and it hands the remaining stack `p` to the second choice. `Read` counts the stack.
+
+```text
+Push   := [p z c] c p
+Count  := [g p] p 0 (B Next (g g))
+Read   := Count Count
+Cancel := [g x y h l] y (h (Read x))
+            ([q] x (l (Read q)) ([p] g g p q h l))
+Gap    := [m n] Cancel Cancel (m Push K) (n Push K)
+
+Gap 5 3 I (K 9) ⇓ 2
+Gap 3 5 (K 9) I ⇓ 1
+```
+
+`Gap m n h l` takes one item from each stack at a time. If the right stack empties first, or they empty together, give the count left on the left to `h`. If the left stack empties first, take one extra item from the right and give its remaining count to `l`. For a difference of two, one direction gives 2 and the other gives 1. In each test the unused choice would return 9.
+
+Why take the extra item? We will work with odd numbers. Encode 2 as 2 × 2 + 1 = 5. Encode −2 as 2 × (−2) + 1 = −3. Turn −3 into 3 and decode it. The result is 1.
+
+### Two ways to make 16 with the same rule
+
+Write p ⋄ q for `Times p q`. In this section ⋄ is a multiplication of pairs of row counts. `B a b` still multiplies ordinary natural numbers.
+
+```text
+Fit   := [r t u v] Gap r u
+           ([i] Gap t v (Pair i) ([j] Pair j i))
+           ([j] Gap t v ([i] Pair i j) I)
+Place := [a b c d w e f] Fit (Plus (Plus (Plus a c) e) w)
+                              (Plus (Plus (Plus b d) f) w) f e
+Join  := [a b c d] Place a b c d (Plus (B a d) (B b c)) (B a c) (B b d)
+Times := [p q] p ([a b] q (Join a b))
+A     := Pair 1 0
+D     := Pair 2 0
+
+Times A D K           ⇓ 1
+Times A D 0           ⇓ 5
+Times A (Swap D) K    ⇓ 3
+Times A (Swap D) 0    ⇓ 4
+Total (Times A D)     ⇓ 16
+Total (Times A (Swap D)) ⇓ 16
+```
+
+Try it by hand. Call the left pair (a, b) and the right pair (c, d). `Join` computes w = ad + bc, e = ac and f = bd. `Place` and `Fit` together form two differences.
+
+```text
+r = a + c + e + w − f
+t = b + d + f + w − e
+```
+
+Keep (r, t) if both entries are at least zero. If t is negative, return (−t−1, r). If r is negative, return (t, −r−1). They add up to a + b + c + d + 2w, so they cannot both be negative.
+
+| Left | Right | Differences | Output rows | Dots |
+| --- | --- | --- | --- | --- |
+| (1, 0) | (2, 0) | (5, −2) | (1, 5) | 1 + 15 |
+| (1, 0) | (0, 2) | (3, 4) | (3, 4) | 6 + 10 |
+
+Switching the right side from 3 + 0 to 0 + 3 changed the sizes of both piles. Why did their total stay the same?
+
+Call the two input totals m and n. Multiply each by 4 and add 1. Multiply these two new numbers together. Finally subtract 1 and divide by 4. This gives the output total for every pair of inputs.
+
+```text
+1 → 5     3 → 13
+5 × 13 = 65
+(65 − 1) ÷ 4 = 16
+```
+
+If all we want is the total, we can forget the order from the start. Predicting the split takes more information. Flipping the right pair preserves the split up to order exactly when at least one input has two equal parts.
+
+### Why do eight choices give just four results?
+
+One dot has two ordered arrangements, `A` and `Swap A`. Multiply three copies, flipping each independently. This suggests 2 × 2 × 2 = 8 choices. But we can reorder and regroup the factors without changing their product. All that matters is how many copies we took of each. `Pick p j l` multiplies by `p` j times and by `Swap p` another l times. It starts at (0, 0), which leaves every pair unchanged under ⋄.
+
+```text
+Pick := [p j l] j (Times p) (l (Times (Swap p)) (Pair 0 0))
+
+Pick A 0 3 K ⇓ 6
+Pick A 0 3 0 ⇓ 4
+Pick A 1 2 K ⇓ 2
+Pick A 1 2 0 ⇓ 7
+Pick A 2 1 K ⇓ 7
+Pick A 2 1 0 ⇓ 2
+Pick A 3 0 K ⇓ 4
+Pick A 3 0 0 ⇓ 6
+```
+
+The total is (5 × 5 × 5 − 1) ÷ 4 = 31. The four pairs give 21 + 10, 3 + 28, 28 + 3 and 10 + 21. [Why these are all the ordered splits](../../research/triangular_pairs.md#generating-all-ordered-pairs)
+
+### How many triangles do we need?
+
+When counting the triangles needed for a positive number, ignore empty ones. First check whether the number itself is triangular. If it is not, factor 4n + 1 into primes. Look at each prime that leaves remainder 3 on division by 4. Two triangles suffice exactly when each such prime occurs an even number of times. If even one occurs an odd number of times, we need three triangles. A classical theorem says that three always suffice.
+
+- For 16 we get 65 = 5 × 13. Both primes leave remainder 1. We already saw two ways to split the dots.
+- For 12 we get 49 = 7 × 7. The prime 7 leaves remainder 3 but occurs twice. We get 12 = 6 + 6.
+- For 5 we get 21 = 3 × 7. Count each prime separately. Each occurs once. We need three triangles, as in 5 = 3 + 1 + 1.
+
+[Flip the right pair and watch the dots](https://tertiozhang.github.io/algebra-in-sk/#numbers/triangular-pairs) · [Proof and implementation](../../research/triangular_pairs.md)
+
+### Can we always put the larger pile first?
+
+If we only want to remember the two sizes, it is tempting to put the larger pile first after each product. `Sort` does this. More rows mean more dots, so comparing row counts is enough.
+
+```text
+Sort   := [p] p ([a b] Gap a b (K (Pair a b)) (K (Pair b a)))
+BySize := [p q] Sort (Times p q)
+
+BySize (BySize A A) D K ⇓ 11
+BySize (BySize A A) D 0 ⇓ 5
+BySize A (BySize A D) K ⇓ 12
+BySize A (BySize A D) 0 ⇓ 2
+Times (Times A A) D K   ⇓ 8
+Times (Times A A) D 0   ⇓ 9
+Times A (Times A D) K   ⇓ 8
+Times A (Times A D) 0   ⇓ 9
+```
+
+Multiply A, A and D. When we sort each time, doing the first two first gives rows (11, 5). Doing the last two first gives (12, 2). In dots these are 66 + 15 and 78 + 3. The total is 81 both ways, but the split changes. This operation fails the associative law.
+
+Keep the original order and both groupings give (8, 9), or 36 + 45. Sorting discarded information needed by the next multiplication.
+
+### Another way to choose an order
+
+We can use the history of the product. A belongs to the prime 5 and D to the prime 13. Call A and D the front sides and `Swap A` and `Swap D` the backs. For each prime count how often each side occurs. Start at the smallest prime and stop at the first unequal counts. More fronts mean keep the pair. More backs mean flip the entire pair. We could also start at the largest prime, as long as we always use the same convention.
+
+```text
+Decide := [j l v] Gap j l ([u] u (K I) v) (K Swap)
+First  := Decide 1 0 (Decide 0 1 I)
+Last   := Decide 0 1 (Decide 1 0 I)
+W      := Times A (Swap D)
+
+Times A (First W) K ⇓ 11
+Times A (First W) 0 ⇓ 5
+Times A (Last W) K  ⇓ 12
+Times A (Last W) 0  ⇓ 2
+```
+
+`W` uses one front A and one back D. `First` checks 5 first and returns the action `I`. `Last` checks 13 first and returns `Swap`. When the counts agree, `Decide` hands the decision to the next action. Here we supplied the counts directly. The program can also collect them from a record of the factors.
+
+Either convention makes the grouping irrelevant. When we join two multiplication records, the counts add. Later differences cannot reverse the first imbalance. Here we multiplied A by W, which already contains a flipped D. The two consistent conventions give different splits of 81. [Why this restores associativity and what it costs](../../research/triangular_pairs.md#choosing-an-order-that-survives-multiplication)
+
+### How can keeping less require more starting points?
+
+Use just four starting points, A, D and their flips. Now check prime 5 before 13 and keep the chosen member of each pair of flips. Write E for `Swap D`. Form the following objects with the original ⋄.
+
+| Product | Rows | Dots |
+| --- | --- | --- |
+| A | (1, 0) | 1 |
+| A ⋄ E | (3, 4) | 16 |
+| A ⋄ E ⋄ E | (1, 20) | 211 |
+| A ⋄ E ⋄ E ⋄ E | (64, 36) | 2,746 |
+
+We keep every row of the table. The first prime to check is 5 and it occurs just once, front side up. But we keep no nonempty product made entirely of copies of E. With no 5 to consider, we reach 13 and all its copies show the back.
+
+Try to make a row of the table from two kept objects, neither of them the identity (0, 0). By unique prime factorization, the single A must belong to one side. That leaves just copies of E on the other side. We discarded exactly that object.
+
+Every row therefore requires its own starting point. We can use as many copies of E as we like, so we need infinitely many starting points. [This remains true for every choice of representatives](../../research/triangular_pairs.md#the-cost-of-a-closed-choice) provided we keep one member of each flip class and products of kept objects under the original ⋄ are still kept.
