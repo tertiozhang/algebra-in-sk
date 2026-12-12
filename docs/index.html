@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=fullprod1">
-  <script defer src="actions.js?v=fullprod1"></script>
-  <script defer src="symbols.js?v=fullprod1"></script>
-  <script defer src="numbers.js?v=fullprod1"></script>
-  <script defer src="atlas.js?v=fullprod1"></script>
+  <link rel="stylesheet" href="lesson.css?v=mult1">
+  <script defer src="actions.js?v=mult1"></script>
+  <script defer src="symbols.js?v=mult1"></script>
+  <script defer src="numbers.js?v=mult1"></script>
+  <script defer src="atlas.js?v=mult1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -952,6 +952,34 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/path_parity.md">Proof and classification of the rules ↗</a>
             <details><summary>Expanded SK terms</summary><div class="skline" id="gpCode"></div></details>
           </details>
+        </section>
+        <section class="logicLab" id="full-multiples" aria-labelledby="cmTitle">
+          <h2 id="cmTitle">Can we keep just the smallest multiple?</h2>
+          <p>Every prime that occurs must appear at least k times. The rule applies to the quotient too. At k = 2, dividing 8 by 4 leaves a single 2, so 8 no longer counts as a multiple of 4. The number 1 is always allowed.</p>
+          <div class="logicInputs">
+            <label>k <select id="cmK"><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+            <label>Base <select id="cmBase"><option>2</option><option>6</option></select></label>
+            <label>Third input <select id="cmThird"></select></label>
+          </div>
+          <p>The first two inputs are the base raised to k and to k + 1. Let ⋄ keep the smallest common multiple by size. Try both orders of pairing.</p>
+          <div id="cmOrders">
+            <div><span id="cmLeft"></span><strong id="cmLeftResult"></strong></div>
+            <div><span id="cmRight"></span><strong id="cmRightResult"></strong></div>
+          </div>
+          <div aria-live="polite">
+            <p id="cmReason"></p>
+            <h3 id="cmCount"></h3>
+            <p>Each answer below is minimal. No other common multiple can divide it under this rule. <span id="cmGuide"></span></p>
+            <div id="cmAnswers" role="group" aria-label="Minimal common multiples"></div>
+            <div id="cmCertificate"></div>
+          </div>
+          <details>
+            <summary>How does SK keep all the answers?</summary>
+            <p>For each prime, a pair (a, b) accepts the exponent a and every exponent from b onward. Meet intersects two such sets. The two orders give the same pair.</p>
+            <div class="skline" id="cmTrace"></div>
+            <p>SK computes both orders on exponents. The page passes the resulting pair back to SK to read the minimal exponents. It combines independent choices across primes and displays the arithmetic in decimal.</p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/book/en/natural-numbers.md#can-we-keep-just-the-smallest-multiple">Follow the SK calculation ↗</a>
         </section>
         <section class="logicLab" id="full-products" aria-labelledby="fullTitle">
           <h2 id="fullTitle">How many gcds does this product need?</h2>

@@ -192,6 +192,8 @@
 
 [最多要等多久才能碰到一个互素的数？](book/zh/natural-numbers.md#最多要等多久才能碰到一个互素的数) 合并相邻间距，算出最长区段的端点，并解释更长的区段为何不可能。[切换素数](https://tertiozhang.github.io/algebra-in-sk/#numbers/coprime-gaps)
 
+[只保留最小的公倍数会怎样？](book/zh/natural-numbers.md#只保留最小的公倍数会怎样) 要求商也符合素因子重数限制。4、8、16 每次只留数值最小的一项，换个括号，128 就变成 64。用 SK 合并允许的指数，所有极小公倍数都能保留。[试算两种括号](https://tertiozhang.github.io/algebra-in-sk/#numbers/full-multiples) · [为什么以后还会用到这些信息](研究日志.md#full-multiples)
+
 [平方乘立方，怎样直接相乘？](book/zh/natural-numbers.md#平方乘立方怎样直接相乘) 两份表示相乘，不必重新分解素因子。每种素因子至少出现五次时，逐格配对要查 16 次最大公因数。只许预先分组选格、再用乘法和整除，恰好 9 次就够。[操作分组](https://tertiozhang.github.io/algebra-in-sk/#numbers/full-products) · [为什么能转成多项式乘法](research/full_products.md)
 
 [两堆三角形的点怎样相乘？](book/zh/natural-numbers.md#两堆三角形的点怎样相乘) 翻转一个输入，16 就从 1 + 15 变成 6 + 10。按大小整理会破坏结合律。每对翻面只保留一个代表并要求乘法封闭，即使只用素数 5 和 13，也需要无穷多个起点。[翻转点阵](https://tertiozhang.github.io/algebra-in-sk/#numbers/triangular-pairs) · [证明与边界](research/triangular_pairs.md)

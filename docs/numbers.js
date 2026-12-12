@@ -1604,6 +1604,67 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const cmTools = Symbolic.fullMultipleTools(SK_NUMBERS);
+  const cmK = el("cmK"), cmBase = el("cmBase"), cmThird = el("cmThird");
+  const cmDecimal = x=>x.toLocaleString("en-US");
+  function drawMultiples() {
+    const k = Number(cmK.value), base = Number(cmBase.value), z = Number(cmThird.value);
+    const {first,last,early,left,right,choices} = cmTools.run(k,z);
+    const power = e=>cmDecimal(base**e);
+    const [a,b,c] = [k,k+1,z].map(power);
+    el("cmLeft").textContent = "("+a+" ⋄ "+b+") ⋄ "+c;
+    el("cmRight").textContent = a+" ⋄ ("+b+" ⋄ "+c+")";
+    el("cmLeftResult").textContent = power(first[0])+" ⋄ "+c+" = "+power(early[0]);
+    el("cmRightResult").textContent = a+" ⋄ "+power(last[0])+" = "+power(early[1]);
+    el("cmReason").textContent = early[0]===early[1] ?
+      "Here both orders agree. The third input is already a common multiple of the first two." :
+      "Both "+power(first[0])+" and "+power(first[0]+1)+" work for "+a+" and "+b+
+      ". Keeping only "+power(first[0])+" loses "+power(first[0]+1)+
+      " because their quotient is "+base+".";
+    const answers = base===2 ? choices.map(e=>[e]) : choices.flatMap(e=>choices.map(f=>[e,f]));
+    const powerText = n=>String(n).replace(/\d/g,d=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[d]);
+    const factors = es=>es.flatMap((e,i)=>e ? [String([2,3][i])+powerText(e)] : []).join(" · ") || "1";
+    const value = ([e,f=0])=>2**e * 3**f;
+    el("cmCount").textContent = answers.length===1 ? "One least common multiple" :
+      answers.length+" minimal common multiples, no least one";
+    el("cmGuide").textContent = base===6 && choices.length>1 ?
+      "Each row fixes the exponent of 2. Each column fixes the exponent of 3. Select a product to check its three quotients." :
+      "Select an answer to check all three quotients.";
+    const list = el("cmAnswers");
+    list.replaceChildren();
+    list.style.gridTemplateColumns = "repeat("+choices.length+",minmax(0,1fr))";
+    function check(target,es) {
+      for (const btn of list.children) btn.setAttribute("aria-pressed",String(btn===target));
+      const n = value(es);
+      el("cmCertificate").textContent = [k,k+1,z].map(e=>
+        cmDecimal(n)+" ÷ "+power(e)+" = "+cmDecimal(n/base**e)+
+        (n===base**e ? "" : " = "+factors(es.map(t=>t-e)))).join("\n");
+    }
+    for (const es of answers) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = base===2 ? cmDecimal(value(es)) : factors(es);
+      btn.onclick = ()=>check(btn,es);
+      list.append(btn);
+    }
+    check(list.firstChild,answers[0]);
+    el("cmTrace").textContent = "Start "+k+" on exponents "+[k,k+1,z].join(", ")+"\n"+
+      "Meet (Meet A B) C  ⇒  ("+left.join(", ")+")\n"+
+      "Meet A (Meet B C)  ⇒  ("+right.join(", ")+")\n"+
+      "Pick per prime     ⇒  "+choices.join(", ");
+  }
+  function initMultiples() {
+    const k = Number(cmK.value), base = Number(cmBase.value);
+    const index = Math.max(0,cmThird.selectedIndex);
+    cmThird.replaceChildren();
+    for (const e of [k+2,2*k+1,2*k+2]) cmThird.add(new Option(cmDecimal(base**e),e));
+    cmThird.selectedIndex = index;
+    drawMultiples();
+  }
+  cmK.onchange = cmBase.onchange = initMultiples;
+  cmThird.onchange = drawMultiples;
+  initMultiples();
+
   const fullTools = Symbolic.fullProductTools(SK_NUMBERS);
   const fullK = el("fullK"), fullLeft = el("fullLeft"), fullRight = el("fullRight");
   const fullPower = e=>"²³⁴⁵⁶⁷⁸⁹"[e-2];

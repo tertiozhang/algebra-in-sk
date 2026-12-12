@@ -188,6 +188,8 @@
 
 [互素整数之间的最长间距](research/coprime_gaps.py) 由旧周期计算加上一个素因子后的间距分布和极值见证，给出所有素数 p 对应的 J(70p)。[证明与 SK 定义](research/coprime_gaps.md) · [研究日志](研究日志.md#coprime-gaps)
 
+[限定商的公倍数](research/full_multiples.py) 按素数合并允许的指数，给出所有极小公倍数，构造等效的两个新输入。核对 43,643 组指数、49,600 次结合律、920 对整数、850 次双规约器读取和网页中的 12 组指数。[一般证明与信息下界](research/full_multiples.md)
+
 [按素数最低重数分组相乘](research/full_products.py) 合成固定子集的最大公因数查询和整数重组公式。用多项式乘法证明 k 从 2 到 5 的最少查询数为 1、3、5、9。核对 37,707 对输入、584 次双规约器读取及图谱中的 54 种位置组合和一次直接乘法。[模型和证明](research/full_products.md) · [研究日志](研究日志.md#full-products)
 
 [三角数对的乘法](research/triangular_pairs.py) 从素因子生成 0 到 10,000 的全部 15,704 个有序表示，核对最少项数。找出按大小排序的结合律反例，检验两种按素数选择代表的方法。两个 SK 规约器核对 883 次读数，网页测试 128 次乘法。[生成元为什么会从有限变成无限](research/triangular_pairs.md#the-cost-of-a-closed-choice) · [研究日志](研究日志.md#triangular-pairs)

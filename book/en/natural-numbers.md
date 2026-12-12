@@ -8462,3 +8462,115 @@ Compare a familiar calculation.
 ```
 
 Combine first and remove the two known pieces to recover the two cross terms at once. For groups of primes we combine by multiplying and remove by exact division. This idea extends to more slots. [Three questions translated into a multiplication formula](../../research/full_products.md#a-complete-translation-with-three-slots)
+
+## Can we keep just the smallest multiple?
+
+Keep the rule from the previous lesson. Each prime that occurs must occur at least twice. The number 1 qualifies because it has no prime factors. Now insist that **the quotient must follow the same rule**. Dividing 8 by 4 leaves a single 2. Under this rule 8 no longer counts as a multiple of 4.
+
+Start with powers of 2. Write 4, 8 and 16 as 2², 2³ and 2⁴. The small raised number is the **exponent**. It counts the copies of 2. Dividing by 4 takes away two copies. We can have none left, or at least two. Exactly one is forbidden. So a multiple of 4 can have exponent 2 or any exponent from 4 onward.
+
+### Two numbers for an entire row
+
+Read `Pair a b` as “allow a and every number from b onward.” With `Start t e` we take away e copies and require either zero or at least t copies to remain. X, Y and Z record the requirements imposed by 4, 8 and 16. We feed the program their exponents.
+
+```text
+B     := S (K S) K
+Add   := B S (B B)
+Pair  := [a b h] h a b
+Start := [t e] Pair e (Add e t)
+X     := Start 2 2
+Y     := Start 2 3
+Z     := Start 2 4
+
+X K ⇓ 2
+X 0 ⇓ 4
+Y K ⇓ 3
+Y 0 ⇓ 5
+```
+
+Why do `K` and `0` read the two entries? Give each of them in turn to the pair.
+
+```text
+Pair a b K →* K a b → a
+Pair a b 0 →* 0 a b = K 1 a b → 1 b →* b
+```
+
+Here `1 = I = S K K`. The symbol `⇓` means that we count the actions using the number reader from this chapter. A tick marks an allowed exponent.
+
+| Requirement | 2 | 3 | 4 | 5 | 6 | 7 | 8 onward |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| X, divisible by 4 | ✓ | | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Y, divisible by 8 | | ✓ | | ✓ | ✓ | ✓ | ✓ |
+| Both | | | | ✓ | ✓ | ✓ | ✓ |
+
+Use the [comparison that can choose a computation](#a-comparison-can-choose-a-computation). The last three arguments of `Cmp` stand for less, equal and greater. To test whether a row contains x, `Has a b x` chooses its first argument for yes and its second for no.
+
+```text
+T    := S (K (S 1)) K
+D    := K 0
+V    := S (S S) (K (S K))
+Cmp  := [x y l e g] x T (S V (K (K (K l)))) (y T D) (K e) g
+Max  := [x y] Cmp x y y x x
+Has  := [a b x] Cmp x a 0 K (Cmp x b 0 K K)
+
+X Has 3 1 0 ⇓ 0
+X Has 5 1 0 ⇓ 1
+Y Has 5 1 0 ⇓ 1
+```
+
+### Combining two rows
+
+Call the larger of the two first entries m. Call the larger starting point of the two continuous runs n. Anything below m fails at least one test. Anything above m has passed both isolated starting points and must belong to both runs, so it has to reach n. **Only one question remains. Can we keep m itself?**
+
+```text
+Keep := [a b c d m n] Pair (Has a b m (Has c d m m n) n) n
+Meet := [p q] p ([a b] q ([c d] Keep a b c d (Max a c) (Max b d)))
+Pick := [p i] p ([a b] Cmp a b a (Add a i) a)
+
+Meet X Y K      ⇓ 5
+Meet X Y 0      ⇓ 5
+Pick (Meet X Y) 0 ⇓ 5
+Pick (Meet X Y) 1 ⇓ 6
+```
+
+Here m = 3 and n = 5. Since `Has 2 4 3` chooses its second argument, `Keep` replaces 3 with 5. Both entries now read 5, so every exponent from 5 onward works. Return to the original numbers. We have 2⁵ = 32 and 2⁶ = 64.
+
+| Common multiple | Divided by 4 | Divided by 8 |
+| --- | --- | --- |
+| 32 | 8 | 4 |
+| 64 | 16 | 8 |
+
+32 is smaller than 64, but 64 ÷ 32 = 2 breaks the rule. Neither number has a smaller common multiple that divides it under our rule. This is what **minimal** means. Every power from 2⁷ onward is divisible by 32. Any extra prime factors can be removed without changing the requirements on the copies of 2. So there are exactly two minimal common multiples. A **least common multiple** would have to divide every common multiple. Here there is none.
+
+`Pick` reads a minimal exponent by position, starting at 0. If the entries agree, take the first t consecutive exponents. They differ by at most t−1, so no two distinct powers in that list divide one another. The first power divides all later powers beyond the list. If the entries differ, use only position 0.
+
+### Why can the parentheses change the answer?
+
+Now require divisibility by 16 too. Pass the previous result directly to `Meet`.
+
+```text
+L := Meet (Meet X Y) Z
+R := Meet X (Meet Y Z)
+
+L K ⇓ 6
+L 0 ⇓ 6
+R K ⇓ 6
+R 0 ⇓ 6
+Pick L 0 ⇓ 6
+Pick R 1 ⇓ 7
+```
+
+Both orders keep the entire row starting at 6. The minimal common multiples are 64 and 128. Now try keeping just the numerically smallest answer at each step and using it as the next input.
+
+```text
+Tiny := [p q] Start 2 (Meet p q K)
+
+Tiny (Tiny X Y) Z K ⇓ 7
+Tiny X (Tiny Y Z) K ⇓ 6
+```
+
+Pairing 4 with 8 first leaves only 32. The first common multiple of 32 and 16 is 128. Pairing 8 with 16 first gives 64, which is already divisible by 4. **Keeping a single number can discard an answer we will need later.** With the entire row, regrouping the inputs to `Meet` gives the same result. This is the associative law.
+
+[Try base 6](https://tertiozhang.github.io/algebra-in-sk/#numbers/full-multiples). The primes 2 and 3 now have separate rows. Each can take exponent 6 or 7. Which four numbers do you get? Two appear by changing the parentheses. Which two combinations supply the other answers?
+
+[General proof and program](../../research/full_multiples.md) · [中文](../zh/natural-numbers.md#只保留最小的公倍数会怎样)

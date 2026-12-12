@@ -127,6 +127,7 @@ function select() {
     if (view === "prefix-paths") $("prefix-paths").scrollIntoView({block:"start"});
     if (view === "fair-draws") $("fair-draws").scrollIntoView({block:"start"});
     if (view === "divisor-lamps") $("divisor-lamps").scrollIntoView({block:"start"});
+    if (view === "full-multiples") $("full-multiples").scrollIntoView({block:"start"});
     if (view === "full-products") $("full-products").scrollIntoView({block:"start"});
     if (view === "triangular-pairs") $("triangular-pairs").scrollIntoView({block:"start"});
     if (view === "forest-inverse") $("forest-inverse").scrollIntoView({block:"start"});

@@ -11,6 +11,27 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const {run} = Symbolic.fullMultipleTools(SK_NUMBERS);
+  let cases = 0;
+  for (let k=2;k<=5;k++) for (const z of [k+2,2*k+1,2*k+2]) {
+    const {first,last,early,left,right,choices} = run(k,z);
+    function allowed(...xs) {
+      return Array.from({length:5*k+3},(_,e)=>e).filter(e=>xs.every(x=>e===x || e-x>=k));
+    }
+    const ab = allowed(k,k+1)[0], bc = allowed(k+1,z)[0];
+    const hits = allowed(k,k+1,z);
+    assert.equal(first[0],ab);
+    assert.equal(last[0],bc);
+    assert.deepEqual(Array.from(early),[allowed(ab,z)[0],allowed(k,bc)[0]]);
+    assert.deepEqual(left,right);
+    assert.deepEqual(Array.from(left),[hits[0],hits[1]===hits[0]+1 ? hits[0] : hits[1]]);
+    assert.deepEqual(Array.from(choices),hits.filter(e=>!hits.some(d=>e-d>=k)));
+    cases++;
+  }
+  console.log(cases,"internal common multiple examples with both bracketings");
+}
+
+{
   const {run,direct} = Symbolic.fullProductTools(SK_NUMBERS);
   let count = 0;
   for (let k=2;k<=5;k++) for (let i=0;i<k;i++) for (let j=0;j<k;j++) {
