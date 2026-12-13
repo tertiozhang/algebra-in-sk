@@ -26,10 +26,12 @@ def replay(names, laws):
 
 
 def nf(t):
-    for _ in range(100):
+    for used in range(101):
         u = step(t)
         if u is None:
             return t
+        if used == 100:
+            break
         t = u
     raise AssertionError("did not reach normal form")
 

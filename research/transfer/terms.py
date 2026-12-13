@@ -34,7 +34,7 @@ def observe(t, a, b, fuel):
             stack.append(arg)
         if t in ("L", "R"):
             return "-" if stack else ("1" if t == "L" else "0")
-        if len(stack) < (3 if t == S else 2):
+        if t not in (S, K) or len(stack) < (3 if t == S else 2):
             return "-"
         if not fuel:
             return "?"

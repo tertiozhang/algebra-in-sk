@@ -346,6 +346,8 @@
 
 建议用 Python 3.11 或更新版本，只用标准库。保留默认的断言检查，不要使用 `-O`。
 
+需要加速时，可在仓库根目录运行 `make -C native`，让共用 `reduce_both` 的实验自动使用 [C11 双规约器](native/README.md)。用 `SK_ENGINE=python` 可切回原 Python 双规约。独立实验可以用 `python3 -B verify.py -j 6` 并行复核。Python 的 `boolean_tables`、`boolean_grid` 和命令行 `build/sk-search` 会自动选择 CPU 或 Metal。运行 `make -C native check-metal` 可在 Mac 上执行含 GPU 的完整测试。无 Metal 设备时用 `make -C native check`。
+
 ```sh
 git clone https://github.com/tertiozhang/algebra-in-sk.git
 cd algebra-in-sk

@@ -1,4 +1,6 @@
 """Run independent, assertion-enabled experiments from any working directory."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
 import os
 from pathlib import Path
 import subprocess
@@ -68,12 +70,38 @@ EXPERIMENTS = (
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("-j", "--jobs", type=int, default=1,
+                        help="independent experiment processes (default: 1)")
+    jobs = parser.parse_args().jobs
+    if jobs < 1:
+        parser.error("jobs must be positive")
     env = os.environ.copy()
     env.pop("PYTHONOPTIMIZE", None)
-    for name in EXPERIMENTS:
+
+    def run(name):
         path = ROOT / "research" / (name + ".py")
-        print(f"\n--- {name} ---", flush=True)
-        subprocess.run([sys.executable, "-B", str(path)], cwd=ROOT, env=env, check=True)
+        return subprocess.run([sys.executable, "-B", str(path)], cwd=ROOT, env=env,
+                              stdout=subprocess.PIPE if jobs > 1 else None)
+
+    if jobs == 1:
+        for name in EXPERIMENTS:
+            print(f"\n--- {name} ---", flush=True)
+            run(name).check_returncode()
+    else:
+        # Isolated processes, ordered stdout. Cancel queued work on failure.
+        with ThreadPoolExecutor(max_workers=jobs) as executor:
+            tasks = [executor.submit(run, name) for name in EXPERIMENTS]
+            try:
+                for name, task in zip(EXPERIMENTS,tasks):
+                    result = task.result()
+                    print(f"\n--- {name} ---", flush=True)
+                    sys.stdout.buffer.write(result.stdout)
+                    sys.stdout.buffer.flush()
+                    result.check_returncode()
+            finally:
+                for task in tasks:
+                    task.cancel()
     print(f"\nPassed {len(EXPERIMENTS)} experiments.")
 
 

@@ -46,10 +46,12 @@ def reduce_one(term):
 
 
 def normal(term):
-    for _ in range(500):
+    for used in range(501):
         nxt = reduce_one(term)
         if nxt is None:
             return term
+        if used == 500:
+            break
         term = nxt
     raise AssertionError("Expected a terminating command")
 

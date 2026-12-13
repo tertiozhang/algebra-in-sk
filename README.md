@@ -344,6 +344,8 @@ This repository explores how mathematics grows by abstracting from examples. We 
 
 Use Python 3.11 or newer and the standard library. No installation or network access is needed after cloning. Leave Python assertions enabled.
 
+For the optional [C11 reducers and Metal search](native/README.md), run `make -C native`. The shared `reduce_both` entry point will then use two C traversals. Set `SK_ENGINE=python` to compare with the Python pair. Run `python3 -B verify.py -j 6` to check independent experiments in parallel. The Python batch functions `boolean_tables` and `boolean_grid` and the `build/sk-search` command select CPU or Metal automatically. Run `make -C native check-metal` for the full suite on a Mac with a Metal device, or `make -C native check` for portable checks.
+
 ```sh
 git clone https://github.com/tertiozhang/algebra-in-sk.git
 cd algebra-in-sk

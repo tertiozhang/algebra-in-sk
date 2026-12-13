@@ -1,12 +1,11 @@
 """Integer partitions. Count with a stream, merge equal parts and split even parts."""
-from analyze import fmt, next_sk
-from check_synthesis import upper
+from analyze import fmt
 from clock_bit import abstract, leaves
 from forward_steps import ALLOW, AT, UNIT
 from natural_numbers import I, B, K, NEXT, PLUS, app, numeral
 from number_choice import V6, choose
 from number_division import DIV
-from transfer.terms import step
+from sk_engine import reduce_both
 
 # n determines both the observation index and a sufficient number of factors.
 MORE = abstract("gd", app(ALLOW, "d", ("g", (NEXT, "d"))))
@@ -41,18 +40,6 @@ def encode(parts):
         assert p > 0
         out = app(CONS, numeral(p), out)
     return out
-
-
-def reduce_both(t, budget=500000):
-    other = upper(t)
-    for i in range(budget+1):
-        u, v = next(next_sk(t), None), step(other)
-        if u is None:
-            assert v is None and upper(t) == other
-            return t, i
-        assert v is not None
-        t, other = u, v
-    raise RuntimeError("Unknown: partition budget exhausted")
 
 
 def number(t):
