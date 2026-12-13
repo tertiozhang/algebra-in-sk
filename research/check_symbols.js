@@ -11,6 +11,50 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const {rows,options,run}=Symbolic.heronGridTools(SK_NUMBERS);
+  function points(r) {
+    const out=[];
+    for (let x=-Math.floor(Math.sqrt(r)); x*x<=r; x++) {
+      const y=Math.sqrt(r-x*x);
+      if (Number.isInteger(y)) {
+        out.push([x,y]);
+        if (y!==0) out.push([x,-y]);
+      }
+    }
+    return out;
+  }
+  function key([a,b],[c,d]) {
+    while (!(a>0 && b>=0)) [a,b,c,d]=[-b,a,-d,c];
+    return [a,b,c,d].join();
+  }
+  let placements=0, missing=0;
+  for (const row of rows) for (const g of row.scales) {
+    const [a,b,c]=row.squares.map(r=>r*g);
+    const expected=new Set();
+    for (const [x,y] of points(a)) for (const [p,q] of points(b))
+      if (x*q>p*y && (x-p)**2+(y-q)**2===c) expected.add(key([x,y],[p,q]));
+    const ws=options(row,g);
+    const seen=[];
+    for (let i=0;i<ws.length;i++) {
+      const {u,v,squares,dot,twice}=run(row,g,i);
+      seen.push(key(u,v));
+      assert.deepEqual(Array.from(squares),[a,b,c]);
+      // Include positive zero so perpendicular products cannot sum to JS -0.
+      assert.equal(dot,0+u[0]*v[0]+u[1]*v[1]);
+      assert.equal(twice,u[0]*v[1]-u[1]*v[0]);
+      assert.equal(twice**2,a*b-dot**2);
+      placements++;
+    }
+    if (!ws.length) {
+      assert.throws(()=>run(row,g,0));
+      missing++;
+    }
+    assert.deepEqual(seen.sort(),[...expected].sort());
+  }
+  console.log(placements+" oriented grid placements and "+missing+" obstructions");
+}
+
+{
   const {limit,layer,neighbors,path,forecast,cycle} = Symbolic.trianglePathTools(SK_NUMBERS);
   function triples(n) {
     const answer = [];

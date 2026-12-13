@@ -188,6 +188,8 @@
 
 [互素整数之间的最长间距](research/coprime_gaps.py) 由旧周期计算加上一个素因子后的间距分布和极值见证，给出所有素数 p 对应的 J(70p)。[证明与 SK 定义](research/coprime_gaps.md) · [研究日志](研究日志.md#coprime-gaps)
 
+[用高斯整数恢复全部格点摆法](research/heron_grid.py) 根据平方距离表构造归一化格点，按最大公因数的平方和表示分类。核对 54,838 个带标号三角形、2,156 张四点距离表和 720 个 SK 计数。[证明](research/heron_grid.md) · [研究日志](研究日志.md#heron-grid)
+
 [整数边三角形与连续余数预测](research/triangle_paths.py) 同一 SK 迭代列出三边、计数和读出路径端点。核对 191,250 个三角形和 496 次双规约器读数。证明一般加权分拆在模 m 下预测下一项所需的最短连续窗口。[证明](research/triangle_paths.md) · [研究日志](研究日志.md#triangle-paths)
 
 [反求欧拉函数的全部原像](research/inverse_totients.py) 用因数表编译 SK 项，核对目标 1 到 400。让同一个 24 格的循环项为一族无穷序列报出真因数，证明 p = 271129 时，2ᵃp⁵ 首次成为欧拉函数值恰在 a = 58。[证明](research/inverse_totients.md) · [研究日志](研究日志.md#inverse-totients)

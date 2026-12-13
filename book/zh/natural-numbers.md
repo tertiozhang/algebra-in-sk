@@ -9194,3 +9194,153 @@ Predict 2  0 0 0 1 0 1 1 2 ⇓ 1
 这条规则适用于每个大于 1 的整数除数。为什么偏偏要八次？拼周长时用到 2、4、3 三种步长，三排一共九格。下一次读数的公式里有一个固定的 1，八次历史读数就够了。七次不够的现象也会对每个除数重现。完整的理由见[研究日志](../../研究日志.md#triangle-paths)。
 
 [沿三角形走一走](https://tertiozhang.github.io/algebra-in-sk/#numbers/triangle-paths) · [演算程序](../../research/triangle_paths.py) · [证明](../../research/triangle_paths.md)
+
+## 一条边都不能放平的三角形，能摆上方格纸吗
+
+给三根长度分别是 5、29、30 的棒。能把三个顶点都放在方格纸的交叉点上吗？每格边长为 1，交叉点叫作**格点**。这次我们先准备能在纸上走的演算，再来试摆。
+
+### 用四个自然数记一个点
+
+从原点出发，依次记下向东、北、西、南各走几格。往相反方向走的步数可以互相抵消。`Quad a b c d` 最终到达的点是 (a − c, b − d)。两个坐标分别说向右和向上移动多少，负数表示反方向。
+
+还是用 0 = K I，1 = I，2 = N 1 等短写。A 把两个次数相加，B 把它们相乘。方括号列出要依次交给式子的输入。
+
+```text
+I      := S K K
+B      := S (K S) K
+N      := S B
+A      := B S (B B)
+Quad   := [a b c d h] h a b c d
+East   := [a b c d] a
+North  := [a b c d] b
+West   := [a b c d] c
+South  := [a b c d] d
+Turn   := [u h] u ([a b c d] h d a b c)
+Mirror := [u h] u ([a b c d] h a d c b)
+Zero   := Quad 0 0 0 0
+One    := Quad 1 0 0 0
+
+Turn One North ⇓ 1
+Turn (Turn One) West ⇓ 1
+Mirror (Turn One) South ⇓ 1
+```
+
+`Turn` 把整条路线向左转四分之一圈，原来向东的一步变成向北的一步。`Mirror` 交换北和南。
+
+### 让点本身变成一个运算
+
+把两个点相加，就把两条路线接起来。怎样相乘？让第一个点告诉第二个点该怎样走。第一个点里每一步向东，就走一遍第二条路线。每一步向北，就走一遍左转后的路线。向西、向南分别相当于转两次、三次。将所有结果相加，得到下面的 `Mul`。先看第一个括号，它把所有最后朝东的走法加在一起。
+
+```text
+Plus := [u v h] u ([a b c d] v ([p q r x] h
+    (A a p) (A b q) (A c r) (A d x)))
+
+Mul := [u v h] u ([a b c d] v ([p q r x] h
+    (A (B a p) (A (B b x) (A (B c r) (B d q))))
+    (A (B a q) (A (B b p) (A (B c x) (B d r))))
+    (A (B a r) (A (B b q) (A (B c p) (B d x))))
+    (A (B a x) (A (B b r) (A (B c q) (B d p))))))
+
+Mul (Turn One) (Quad 3 4 0 0) North ⇓ 3
+Mul (Turn One) (Quad 3 4 0 0) West  ⇓ 4
+
+RoundTrip := Plus One (Turn (Turn One))
+
+RoundTrip East ⇓ 1
+RoundTrip West ⇓ 1
+Zero East      ⇓ 0
+```
+
+点 (0,1) 用在 `Mul` 的第一个位置，就成了 `Turn`。它把 (3,4) 变成 (−4,3)。一般地，(a,b) 作用在 (x,y) 上会得到 (ax − by, ay + bx)。这样的整数对配上这两种运算，叫作**高斯整数**。
+
+`RoundTrip` 先向东再向西，和 `Zero` 到达同一个点。可是问它们各走了几步东，答案不同。做几何时我们只比较最后的位置。把两条到达同一点的路线互换，按上面的坐标公式，相加、相乘的结果仍然到达同一点。
+
+### 四步找回三角形
+
+这三根棒围出的面积是 72。可以用半周长 32 验算，32 × (32 − 5) × (32 − 29) × (32 − 30) = 72²。面积等于底乘高的一半，所以三种高分别是 144 ÷ 5、144 ÷ 29、144 ÷ 30。没有一个是整数。若底边水平，格点之间的竖直距离却一定是整数。看来只能斜着摆。
+
+把一个顶点固定在原点 O。用 U、V 记另两个顶点，依次要求 OU、OV、UV 长 5、29、30。我们已经知道两条信息。
+
+- OU 的长度平方是 25。
+- 把 U 上下翻转后乘 V，所得点的第一个坐标是 (25 + 29² − 30²) ÷ 2 = −17。第二个坐标是两倍面积 144，这里选择从 U 向 V 逆时针转的小角。
+
+对 (25,0) 和 (−17,144) 做带余除法。和整数除法类似，每次把除数和余数当作下一对。商的两个坐标分别取最接近的整数。可以用「除数乘商再加余数等于被除数」逐行检查。
+
+| 被除数 | 除数 | 商 | 余数 |
+| --- | --- | --- | --- |
+| (25,0) | (−17,144) | (0,0) | (25,0) |
+| (−17,144) | (25,0) | (−1,6) | (8,−6) |
+| (25,0) | (8,−6) | (2,2) | (−3,−4) |
+| (8,−6) | (−3,−4) | (0,2) | (0,0) |
+
+现在只留商，从最后一行往回走。最后一个非零余数是公共因子。把它除掉，就可以从 `Seed` 里的 (1,0) 和 (0,0) 起步。每次 `Back` 把一对点 (u,v) 换成 (商 × u + v, u)。
+
+```text
+Pair  := [a b h] h a b
+Left  := [u v] u
+Right := [u v] v
+Seed  := Pair One Zero
+Back  := [q t h] t ([u v] h (Plus (Mul q u) v) u)
+Place := [w t h] t ([u v] h (Mul w u) (Mul w v))
+
+First  := Back (Quad 0 2 0 0) Seed
+Second := Back (Quad 2 2 0 0) First
+Third  := Back (Quad 0 6 1 0) Second
+Frame  := Back Zero Third
+
+Frame Left  East  ⇓ 1
+Frame Left  North ⇓ 4
+Frame Left  West  ⇓ 4
+Frame Left  South ⇓ 0
+Frame Right East  ⇓ 4
+Frame Right North ⇓ 8
+Frame Right West  ⇓ 25
+Frame Right South ⇓ 28
+```
+
+于是 U 走到 (1 − 4, 4 − 0) = (−3,4)，V 走到 (4 − 25, 8 − 28) = (−21,−20)。它们都在格点上。
+
+### 用第二段演算检查第一段
+
+照抄刚读出的八个数，不用提前抵消。`Square` 把上下翻转的点乘回原来的点，得到 (x² + y², 0)。`Check` 把四个结果交给读者。前三个是 OU、OV、UV 的平方，第四个是翻转的 U 乘 V。紧跟在 `Data` 后面的方向用来选择第几个结果，末尾的方向才是读里面的步数。
+
+```text
+Square := [u] Mul (Mirror u) u
+Check  := [t h] t ([u v] h
+    (Square u) (Square v)
+    (Square (Plus u (Turn (Turn v)))) (Mul (Mirror u) v))
+Data := Pair (Quad 1 4 4 0) (Quad 4 8 25 28)
+
+Check Data East  East  ⇓ 33
+Check Data East  West  ⇓ 8
+Check Data North East  ⇓ 1489
+Check Data North West  ⇓ 648
+Check Data West  East  ⇓ 1828
+Check Data West  West  ⇓ 928
+Check Data South North ⇓ 220
+Check Data South South ⇓ 76
+```
+
+| 要检查的量 | 抵消后 |
+| --- | --- |
+| OU² | 33 − 8 = 25 = 5² |
+| OV² | 1489 − 648 = 841 = 29² |
+| UV² | 1828 − 928 = 900 = 30² |
+| 两倍面积 | 220 − 76 = 144 |
+
+### 放大以后，还摆得上去吗
+
+现在把三条边的**平方**一起乘上 5。把两个点都乘以 (1,2)，就能做到，因为 1² + 2² = 5。换成 (2,1) 也行。试读新 U 的横坐标。
+
+```text
+Place (Quad 1 2 0 0) Frame Left East ⇓ 1
+Place (Quad 1 2 0 0) Frame Left West ⇓ 12
+Place (Quad 2 1 0 0) Frame Left East ⇓ 2
+Place (Quad 2 1 0 0) Frame Left West ⇓ 12
+```
+
+第一种得到 1 − 12 = −11，第二种得到 2 − 12 = −10。它们是两种不同的摆法。这里固定三个顶点的名字和朝向，整张纸转四分之一圈的整数倍算同一种。
+
+换成乘 3 呢？0 和 1 是小于 3 的全部平方数，两个加起来凑不出 3。对这个例子，这足以排除所有格点摆法。一般地，**若三条边的平方都是整数，面积是有理数，就看三个边长平方的最大公因数能否写成两个整数的平方和。** 为什么这样就找齐了所有摆法，见[研究日志](../../研究日志.md#heron-grid)。
+
+[在格纸上试摆](https://tertiozhang.github.io/algebra-in-sk/#numbers/heron-grid) · [演算程序](../../research/heron_grid.py) · [完整证明](../../research/heron_grid.md)

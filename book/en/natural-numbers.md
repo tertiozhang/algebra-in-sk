@@ -9194,3 +9194,153 @@ Try the first line by hand. Write 1 and add readings 4, 5, 5 and 6, using the fi
 This works for every integer divisor greater than 1. Why eight? Our moves of lengths 2, 4 and 3 use nine cells between them. A constant 1 in the prediction rule lets us work with just eight earlier readings. The seven-reading ambiguity also returns for every divisor. See the [proof](../../research/triangle_paths.md) for both claims.
 
 [Walk along the triangles](https://tertiozhang.github.io/algebra-in-sk/#numbers/triangle-paths) · [Run the experiment](../../research/triangle_paths.py) · [中文记录](../../研究日志.md#triangle-paths)
+
+## Can a triangle fit the grid when no side can lie flat?
+
+Take three sticks of lengths 5, 29 and 30. Can all three corners land on intersections of a square grid with unit spacing? We will first make operations that move us across the paper.
+
+### Keep four natural numbers for a point
+
+Starting at the origin, count steps east, north, west and south in that order. Opposite steps cancel. `Quad a b c d` arrives at (a − c, b − d). The coordinates say how far right and how far up we went. A negative number means the opposite direction.
+
+As before, use 0 = K I, 1 = I, 2 = N 1 and so on. A adds two counts and B multiplies them. Brackets name the inputs in order.
+
+```text
+I      := S K K
+B      := S (K S) K
+N      := S B
+A      := B S (B B)
+Quad   := [a b c d h] h a b c d
+East   := [a b c d] a
+North  := [a b c d] b
+West   := [a b c d] c
+South  := [a b c d] d
+Turn   := [u h] u ([a b c d] h d a b c)
+Mirror := [u h] u ([a b c d] h a d c b)
+Zero   := Quad 0 0 0 0
+One    := Quad 1 0 0 0
+
+Turn One North ⇓ 1
+Turn (Turn One) West ⇓ 1
+Mirror (Turn One) South ⇓ 1
+```
+
+`Turn` rotates the route a quarter turn to the left. A step east becomes a step north. `Mirror` exchanges north and south.
+
+### Let a point act on another point
+
+To add points, join their routes. For multiplication, let the first point direct the second. For every east step of the first route, travel the second route once. For every north step, travel a copy turned left. For west and south, turn the copy twice and three times respectively. Add all the results. The first line of sums inside `Mul` collects the contributions heading east.
+
+```text
+Plus := [u v h] u ([a b c d] v ([p q r x] h
+    (A a p) (A b q) (A c r) (A d x)))
+
+Mul := [u v h] u ([a b c d] v ([p q r x] h
+    (A (B a p) (A (B b x) (A (B c r) (B d q))))
+    (A (B a q) (A (B b p) (A (B c x) (B d r))))
+    (A (B a r) (A (B b q) (A (B c p) (B d x))))
+    (A (B a x) (A (B b r) (A (B c q) (B d p))))))
+
+Mul (Turn One) (Quad 3 4 0 0) North ⇓ 3
+Mul (Turn One) (Quad 3 4 0 0) West  ⇓ 4
+
+RoundTrip := Plus One (Turn (Turn One))
+
+RoundTrip East ⇓ 1
+RoundTrip West ⇓ 1
+Zero East      ⇓ 0
+```
+
+Putting the point (0,1) in the first slot of `Mul` has the effect of `Turn`. It sends (3,4) to (−4,3). In general (a,b) acts on (x,y) by producing (ax − by, ay + bx). Integer pairs with these two operations are called **Gaussian integers**.
+
+`RoundTrip` goes east and then west. It ends at the same point as `Zero`, yet the two give different east counts. In geometry we compare the endpoint. The coordinate formulas show that replacing a route by any other route to the same point preserves the endpoints of both sums and products.
+
+### Recover a triangle in four steps
+
+The three sticks enclose area 72. Check it using half the perimeter, 32. We have 32 × (32 − 5) × (32 − 29) × (32 − 30) = 72². Area is half the base times the height. The three possible heights are 144 ÷ 5, 144 ÷ 29 and 144 ÷ 30. None is an integer, but a horizontal base would require a whole number of vertical steps. We need a tilted triangle.
+
+Fix one vertex O at the origin. Call the other two U and V, with lengths OU, OV and UV equal to 5, 29 and 30. We already have two pieces of information.
+
+- The squared length OU² is 25.
+- Reflect U across the horizontal axis, then multiply by V. The first coordinate of the result is (25 + 29² − 30²) ÷ 2 = −17. The second is twice the area, 144. We take the smaller turn from U to V to be counterclockwise.
+
+Divide (25,0) by (−17,144) with remainder. As in ordinary long division, continue with the divisor and remainder. Round both coordinates of the quotient to nearby integers. Check each row by multiplying the divisor by the quotient and adding the remainder.
+
+| Dividend | Divisor | Quotient | Remainder |
+| --- | --- | --- | --- |
+| (25,0) | (−17,144) | (0,0) | (25,0) |
+| (−17,144) | (25,0) | (−1,6) | (8,−6) |
+| (25,0) | (8,−6) | (2,2) | (−3,−4) |
+| (8,−6) | (−3,−4) | (0,2) | (0,0) |
+
+Keep just the quotients and read them from the bottom up. The last nonzero remainder is a common factor. Divide it out and we can start at `Seed` with (1,0) and (0,0). Each `Back` replaces a pair of points (u,v) by (quotient × u + v, u).
+
+```text
+Pair  := [a b h] h a b
+Left  := [u v] u
+Right := [u v] v
+Seed  := Pair One Zero
+Back  := [q t h] t ([u v] h (Plus (Mul q u) v) u)
+Place := [w t h] t ([u v] h (Mul w u) (Mul w v))
+
+First  := Back (Quad 0 2 0 0) Seed
+Second := Back (Quad 2 2 0 0) First
+Third  := Back (Quad 0 6 1 0) Second
+Frame  := Back Zero Third
+
+Frame Left  East  ⇓ 1
+Frame Left  North ⇓ 4
+Frame Left  West  ⇓ 4
+Frame Left  South ⇓ 0
+Frame Right East  ⇓ 4
+Frame Right North ⇓ 8
+Frame Right West  ⇓ 25
+Frame Right South ⇓ 28
+```
+
+U lands at (1 − 4, 4 − 0) = (−3,4). V lands at (4 − 25, 8 − 28) = (−21,−20). Both are grid points.
+
+### Check the first calculation with a second one
+
+Copy the eight counts exactly as read, before cancelling anything. `Square` multiplies a reflected point by the original to obtain (x² + y², 0). `Check` hands four results to its reader. The first three are the squared lengths OU², OV² and UV². The fourth is the reflected U times V. The first direction after `Data` selects one of those results. The final direction reads a counter inside it.
+
+```text
+Square := [u] Mul (Mirror u) u
+Check  := [t h] t ([u v] h
+    (Square u) (Square v)
+    (Square (Plus u (Turn (Turn v)))) (Mul (Mirror u) v))
+Data := Pair (Quad 1 4 4 0) (Quad 4 8 25 28)
+
+Check Data East  East  ⇓ 33
+Check Data East  West  ⇓ 8
+Check Data North East  ⇓ 1489
+Check Data North West  ⇓ 648
+Check Data West  East  ⇓ 1828
+Check Data West  West  ⇓ 928
+Check Data South North ⇓ 220
+Check Data South South ⇓ 76
+```
+
+| Measurement | After cancellation |
+| --- | --- |
+| OU² | 33 − 8 = 25 = 5² |
+| OV² | 1489 − 648 = 841 = 29² |
+| UV² | 1828 − 928 = 900 = 30² |
+| Twice the area | 220 − 76 = 144 |
+
+### Does it still fit when enlarged?
+
+Multiply all three **squared lengths** by 5. Multiplying both points by (1,2) does the job because 1² + 2² = 5. Multiplication by (2,1) also works. Try reading the new horizontal coordinate of U.
+
+```text
+Place (Quad 1 2 0 0) Frame Left East ⇓ 1
+Place (Quad 1 2 0 0) Frame Left West ⇓ 12
+Place (Quad 2 1 0 0) Frame Left East ⇓ 2
+Place (Quad 2 1 0 0) Frame Left West ⇓ 12
+```
+
+The first gives 1 − 12 = −11, the second 2 − 12 = −10. These are different placements. We keep the vertex labels and the orientation fixed, counting rotations of the whole grid by multiples of a quarter turn as the same placement.
+
+What if the multiplier is 3? The only squares smaller than 3 are 0 and 1. No two of them add up to 3. Here that rules out every placement. In general, **if the three squared lengths are integers and the area is rational, a placement exists exactly when the greatest common divisor of those squared lengths is a sum of two integer squares.** The [proof](../../research/heron_grid.md) explains why this accounts for every placement.
+
+[Try the grid](https://tertiozhang.github.io/algebra-in-sk/#numbers/heron-grid) · [Run the calculation](../../research/heron_grid.py) · [中文记录](../../研究日志.md#heron-grid)

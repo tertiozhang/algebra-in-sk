@@ -1604,6 +1604,108 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const hg = Symbolic.heronGridTools(SK_NUMBERS);
+  const hgShape = el("hgShape"), hgScale = el("hgScale");
+  const hgPoint = p => "("+p.join(", ")+")";
+  const hgLength = n => Number.isInteger(Math.sqrt(n)) ? String(Math.sqrt(n)) : "√"+n;
+  for (const [i,row] of hg.rows.entries())
+    hgShape.add(new Option(row.squares.map(hgLength).join(", "),i));
+  function hgDraw(points,g) {
+    const svg = el("hgPlot");
+    svg.replaceChildren();
+    function draw(type,attrs,txt) {
+      const node = document.createElementNS("http://www.w3.org/2000/svg",type);
+      for (const [k,v] of Object.entries(attrs)) node.setAttribute(k,v);
+      if (txt) node.textContent = txt;
+      svg.append(node);
+    }
+    const ext = points || [[-2,-2],[2,2]];
+    const xs = ext.map(p=>p[0]), ys = ext.map(p=>p[1]);
+    const left = Math.min(...xs), right = Math.max(...xs);
+    const bottom = Math.min(...ys), top = Math.max(...ys);
+    const unit = Math.min(294/(right-left),246/(top-bottom),58);
+    const ox = (360-(left+right)*unit)/2, oy = (310+(bottom+top)*unit)/2;
+    const X = x=>ox+unit*x, Y = y=>oy-unit*y;
+    for (let x=Math.ceil(-ox/unit); X(x)<=360; x++)
+      draw("line",{x1:X(x),x2:X(x),y1:0,y2:310,stroke:x ? "#dfe3ef" : "#9ca6bd"});
+    for (let y=Math.ceil((oy-310)/unit); Y(y)>=0; y++)
+      draw("line",{y1:Y(y),y2:Y(y),x1:0,x2:360,stroke:y ? "#dfe3ef" : "#9ca6bd"});
+    if (!points) {
+      svg.setAttribute("aria-label","Circle of radius "+hgLength(g)+" through no grid points");
+      draw("circle",{cx:ox,cy:oy,r:unit*Math.sqrt(g),stroke:"#ad4c1a","stroke-width":2.5,fill:"none"});
+      for (let i=-2;i<=2;i++) for (let j=-2;j<=2;j++)
+        draw("circle",{cx:X(i),cy:Y(j),r:4,fill:"#45427c"});
+      return;
+    }
+    svg.setAttribute("aria-label","Triangle with vertices "+points.map(hgPoint).join(", "));
+    draw("polygon",{points:points.map(([x,y])=>[X(x),Y(y)]).join(" "),fill:"#7c74e6",
+      "fill-opacity":.21,stroke:"#5142cd","stroke-width":2.3,"stroke-linejoin":"round"});
+    const coords=points.map(([x,y])=>[X(x),Y(y)]);
+    const cx=coords.reduce((s,p)=>s+p[0],0)/3, cy=coords.reduce((s,p)=>s+p[1],0)/3;
+    coords.forEach(([x,y],i)=>{
+      const r = Math.hypot(x-cx,y-cy);
+      draw("circle",{cx:x,cy:y,r:5,fill:"#5142cd",stroke:"white","stroke-width":1.5});
+      draw("text",{x:x+17*(x-cx)/r,y:y+17*(y-cy)/r},"OUV"[i]);
+    });
+  }
+  function hgChoose() {
+    const row = hg.rows[+hgShape.value];
+    hgScale.replaceChildren(...row.scales.map(g=>new Option(g,g)));
+    hgScale.disabled = row.scales.length===1;
+    hgRefresh();
+  }
+  function hgRefresh() {
+    const row = hg.rows[+hgShape.value], g = +hgScale.value;
+    const roots = hg.options(row,g), lengths = row.squares.map(x=>x*g);
+    el("hgChallenge").textContent = "Squared lengths  "+lengths.join(", ")+"   ·   Greatest common divisor "+g;
+    el("hgVerdict").textContent = roots.length ? roots.length+" grid placement"+(roots.length===1 ? "" : "s") :
+      "No grid placement";
+    el("hgDiagram").hidden = !row.qs;
+    el("hgDetails").hidden = !roots.length;
+    const reason=el("hgReason"), buttons=el("hgFactors"), checks=el("hgChecks");
+    buttons.replaceChildren();
+    checks.replaceChildren();
+    if (!row.qs) {
+      reason.textContent = "Four times the area is √3. On a grid, twice the area must be an integer.";
+      return;
+    }
+    if (!roots.length) {
+      reason.textContent = g+" cannot be written as a sum of two integer squares.";
+      hgDraw(null,g);
+      checks.textContent = "The only squares below "+g+" are 0 and 1. No grid point lies on the circle of radius "+hgLength(g)+".";
+      return;
+    }
+    reason.textContent = "The area is rational. Each pair (x, y) with x > 0, y ≥ 0 and x² + y² = "+g+" gives one placement.";
+    function select(i) {
+      const {u,v,cols,squares,twice,dot} = hg.run(row,g,i);
+      for (const [j,node] of [...buttons.children].entries())
+        node.setAttribute("aria-pressed",String(i===j));
+      hgDraw([[0,0],u,v],g);
+      checks.replaceChildren();
+      for (const text of ["O = (0, 0)","U = "+hgPoint(u),"V = "+hgPoint(v),
+                          "OU², OV², UV² = "+squares.join(", "),"Area = "+twice+" ÷ 2 = "+twice/2]) {
+        const div = document.createElement("div");
+        div.textContent = text;
+        checks.append(div);
+      }
+      el("hgReplay").textContent = "Start with (1, 0) and (0, 0). The Gaussian quotients in reverse order are "+
+        [...row.qs].reverse().map(hgPoint).join(" → ")+". Each q sends (u, v) to (q × u + v, u). Then multiply both points by "+hgPoint(roots[i])+".";
+      el("hgQuads").textContent = "U = ["+cols[0].join(", ")+"]   V = ["+cols[1].join(", ")+"]"+
+        "   ·   Dot product "+dot+"   ·   Determinant "+twice;
+    }
+    roots.forEach(([x,y],i)=>{
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = x+"² + "+y+"²";
+      button.onclick = ()=>select(i);
+      buttons.append(button);
+    });
+    select(0);
+  }
+  hgShape.onchange = hgChoose;
+  hgScale.onchange = hgRefresh;
+  hgChoose();
+
   const itp = Symbolic.trianglePathTools(SK_NUMBERS);
   const itpMiddle = el("itpMiddle"), itpMod = el("itpMod");
   for (let n=4; n<itp.limit; n+=2) itpMiddle.add(new Option(n,n));

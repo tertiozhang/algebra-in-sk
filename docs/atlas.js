@@ -127,6 +127,7 @@ function select() {
     if (view === "prefix-paths") $("prefix-paths").scrollIntoView({block:"start"});
     if (view === "fair-draws") $("fair-draws").scrollIntoView({block:"start"});
     if (view === "divisor-lamps") $("divisor-lamps").scrollIntoView({block:"start"});
+    if (view === "heron-grid") $("heron-grid").scrollIntoView({block:"start"});
     if (view === "triangle-paths") $("triangle-paths").scrollIntoView({block:"start"});
     if (view === "inverse-totients") $("inverse-totients").scrollIntoView({block:"start"});
     if (view === "primitive-moves") $("primitive-moves").scrollIntoView({block:"start"});
