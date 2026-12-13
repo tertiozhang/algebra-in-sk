@@ -826,3 +826,26 @@
   #hgPlot{max-width:360px;justify-self:center}
   #heron-grid .logicInputs label{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-basis:100%}
 }
+
+#cpDemo{padding:8px 12px;border:1px solid #c7c1ed;background:#f4f3ff;color:#4336a2;border-radius:8px;font:inherit;cursor:pointer}
+#cpDemo:hover{background:#e9e6ff}
+#cpView{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:18px;margin:12px 0}
+#cpPlot{display:block;width:min(100%,340px);justify-self:center}
+#cpPlot text{font-family:system-ui;font-weight:650;text-anchor:middle;dominant-baseline:central}
+#cpSteps{display:grid;gap:8px}
+#cpSteps div{border-radius:10px;padding:11px 15px;background:#f3f2ff;color:#4537ac}
+#cpSteps div:nth-child(2){background:#fff4eb;color:#954507}
+#cpSteps div:last-child{background:#e1f6ed;color:#086650}
+#cpSteps span{display:block;font-weight:600;font-size:.85rem;margin-bottom:3px}
+#cpSteps strong{font-size:1.05rem}
+#cpSteps p{margin:2px 0 0;font-size:.91rem;line-height:1.32}
+#cpDetails{padding:12px 16px;border:1px solid #dfe2ee;border-radius:12px;margin-top:14px}
+#cpDetails summary{color:#403882;font-weight:600;cursor:pointer}
+#cpCalls{font:1rem/1.55 var(--mono);color:#4430ad;overflow-wrap:anywhere}
+@media(max-width:620px){
+  #cpView{grid-template-columns:minmax(0,1fr);gap:8px}
+  #cpPlot{max-width:255px}
+  #cyclic-plane .logicInputs{gap:8px 12px}
+  #cyclic-plane .logicInputs label:first-child{flex-basis:100%}
+  #cpDemo{flex-basis:100%}
+}

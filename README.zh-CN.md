@@ -192,6 +192,8 @@
 
 [最多要等多久才能碰到一个互素的数？](book/zh/natural-numbers.md#最多要等多久才能碰到一个互素的数) 合并相邻间距，算出最长区段的端点，并解释更长的区段为何不可能。[切换素数](https://tertiozhang.github.io/algebra-in-sk/#numbers/coprime-gaps)
 
+[同一个算子能画线又能找交点吗？](book/zh/natural-numbers.md#同一个算子能画线又能找交点吗) 七个刻度，三颗星，定出七条线。把两次作线的结果直接交回同一个 SK 算子，找回一个点，或者一整条线。[试试两圈刻度](https://tertiozhang.github.io/algebra-in-sk/#numbers/cyclic-plane) · [为什么有些刻度必须一起选](研究日志.md#cyclic-plane)
+
 [一条边都不能放平的三角形，能摆上方格纸吗？](book/zh/natural-numbers.md#一条边都不能放平的三角形能摆上方格纸吗) 把四个商倒过来交给 SK，找回边长 5、29、30 的三个顶点。再看满足什么条件时，只查一条边就能判断整组点能否摆上方格纸。[动手试摆](https://tertiozhang.github.io/algebra-in-sk/#numbers/heron-grid) · [研究日志](研究日志.md#heron-grid)
 
 [周长多一，三角形为什么反而变少了？](book/zh/natural-numbers.md#周长多一三角形为什么反而变少了) 交替延长最短边和最长边，就能看清哪些三角形加入，哪些退出。周长从 3 起，两个相邻的完整计数能确定起点。只保留余数，预测下一项恰好要看连续八项。[沿三角形走一走](https://tertiozhang.github.io/algebra-in-sk/#numbers/triangle-paths) · [研究日志](研究日志.md#triangle-paths)
@@ -427,7 +429,7 @@ python3 -B verify.py
 
 第一条命令会找到 K 和 S K，并打印规约过程。第二条同时寻找一种打包方式和两个解包算子。[求解器](research/synthesize.py)默认搜索至多三个叶子的函数体，每侧至多规约 64 步。找到公共规约结果可以作为证明，预算耗尽时结论仍然是未知。
 
-`verify.py` 依次运行 189 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 依次运行 190 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

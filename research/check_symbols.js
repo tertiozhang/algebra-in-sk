@@ -11,6 +11,35 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const {rows,pair,meet}=Symbolic.cyclicPlaneTools(SK_NUMBERS);
+  let pairs=0, nests=0;
+  for (const row of rows) {
+    const {v,marks}=row;
+    const labels=Array.from({length:v},(_,i)=>i);
+    const common=(x,y)=>labels.filter(i=>marks.includes((i+x)%v) && marks.includes((i+y)%v));
+    for (const x of labels) for (const y of labels) {
+      const got=Array.from(pair(row,x,y));
+      assert.deepEqual(got,common(x,y));
+      assert.equal(got.length,x===y ? marks.length : 1);
+      pairs++;
+    }
+    for (const [x,y,z] of [[2,5,6],[0,1,3],[v-1,0,1],[0,v-1,v-2]]) {
+      const {left,right,points}=meet(row,x,y,z);
+      assert.deepEqual(Array.from(left),common(x,y));
+      assert.deepEqual(Array.from(right),common(x,z));
+      assert.deepEqual(Array.from(points),common(left[0],right[0]));
+      assert.ok(points.includes(x));
+      assert.equal(points.length,left[0]===right[0] ? marks.length : 1);
+      nests++;
+    }
+    assert.throws(()=>meet(row,0,0,1),/distinct/);
+    assert.throws(()=>pair(row,1,v),/label/);
+  }
+  assert.equal(pairs,218);
+  console.log(pairs,"point or line pairs and",nests,"nested intersections");
+}
+
+{
   const {rows,options,run}=Symbolic.heronGridTools(SK_NUMBERS);
   function points(r) {
     const out=[];

@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=grid1">
-  <script defer src="actions.js?v=grid1"></script>
-  <script defer src="symbols.js?v=grid1"></script>
-  <script defer src="numbers.js?v=grid1"></script>
-  <script defer src="atlas.js?v=grid1"></script>
+  <link rel="stylesheet" href="lesson.css?v=plane1">
+  <script defer src="actions.js?v=plane1"></script>
+  <script defer src="symbols.js?v=plane1"></script>
+  <script defer src="numbers.js?v=plane1"></script>
+  <script defer src="atlas.js?v=plane1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -952,6 +952,32 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/path_parity.md">Proof and classification of the rules ↗</a>
             <details><summary>Expanded SK terms</summary><div class="skline" id="gpCode"></div></details>
           </details>
+        </section>
+        <section class="logicLab" id="cyclic-plane" aria-labelledby="cpTitle">
+          <h2 id="cpTitle">Can one rule draw a line and find an intersection?</h2>
+          <p id="cpIntro"></p>
+          <div class="logicInputs">
+            <label>Dial <select id="cpSize"></select></label>
+            <label>A <select id="cpA"></select></label>
+            <label>B <select id="cpB"></select></label>
+            <label>C <select id="cpC"></select></label>
+            <button type="button" id="cpDemo"></button>
+          </div>
+          <div id="cpView">
+            <svg id="cpPlot" viewBox="0 0 300 300" role="img" aria-label="Points on two lines"></svg>
+            <div id="cpSteps" aria-live="polite">
+              <div><span>Outer ring · A and B</span><strong id="cpFirst"></strong><p id="cpFirstSet"></p></div>
+              <div><span>Inner ring · A and C</span><strong id="cpSecond"></strong><p id="cpSecondSet"></p></div>
+              <div><span>Shared points</span><strong id="cpResult"></strong><p id="cpWhy"></p></div>
+            </div>
+          </div>
+          <details id="cpDetails">
+            <summary>Follow the same SK term through all three calls</summary>
+            <p id="cpExample"></p>
+            <p id="cpCalls"></p>
+            <p>Each input is a one-item list. Cross turns a row of marks, checks every label and returns all matches in a new list. Both inner lists go straight into the outer call. Python found the marks. The browser runs the SK terms.</p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/cyclic_plane.md">Why three marks work on seven ticks and seven cannot work on 43</a>
         </section>
         <section class="logicLab" id="heron-grid" aria-labelledby="hgTitle">
           <h2 id="hgTitle">When does a triangle fit the square grid?</h2>

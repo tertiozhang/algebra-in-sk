@@ -194,6 +194,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [How long can the wait for a coprime integer be?](book/en/natural-numbers.md#how-long-can-the-wait-for-a-coprime-integer-be) Join neighboring gaps and find the endpoints of a longest run. [Change the new prime](https://tertiozhang.github.io/algebra-in-sk/#numbers/coprime-gaps)
 
+[Can one operation draw a line and find an intersection?](book/en/natural-numbers.md#can-one-operation-draw-a-line-and-find-an-intersection) Three marks on a dial define seven lines. Feed two answers straight back into the same SK term to recover a point or an entire line. [Try the dial](https://tertiozhang.github.io/algebra-in-sk/#numbers/cyclic-plane) · [Proof and search](research/cyclic_plane.md)
+
 [Can a triangle fit the grid when no side can lie flat?](book/en/natural-numbers.md#can-a-triangle-fit-the-grid-when-no-side-can-lie-flat) Reverse four Gaussian divisions to place the triangle with sides 5, 29 and 30. Learn how a single squared distance can decide whether an entire planar set fits the grid. [Try the placements](https://tertiozhang.github.io/algebra-in-sk/#numbers/heron-grid) · [Proof and scope](research/heron_grid.md)
 
 [Why can a longer perimeter give fewer triangles?](book/en/natural-numbers.md#why-can-a-longer-perimeter-give-fewer-triangles) Follow one triangle as its shortest and longest sides take turns growing. Two exact counts locate the starting perimeter from 3 onward. Keep only remainders and eight consecutive readings are necessary and sufficient. [Walk the paths](https://tertiozhang.github.io/algebra-in-sk/#numbers/triangle-paths) · [Proof and scope](research/triangle_paths.md)
@@ -425,7 +427,7 @@ python3 -B verify.py
 
 The first query returns `K` and `S K`. The second searches for a constructor and two projections together. A common reduct is evidence for an equation under arbitrary substitution. Exhausting the search budget leaves the question open. The [solver](research/synthesize.py) defaults to bodies with at most three leaves and 64 reduction steps per side.
 
-`verify.py` runs 189 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 190 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

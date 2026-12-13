@@ -1604,6 +1604,74 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const cp = Symbolic.cyclicPlaneTools(SK_NUMBERS);
+  const cpSize = el("cpSize"), cpSelect = [el("cpA"),el("cpB"),el("cpC")];
+  for (const row of cp.rows) cpSize.add(new Option(row.v+" ticks",row.v));
+  function cpPlot(v, first, second, shared) {
+    const svg = el("cpPlot");
+    svg.replaceChildren();
+    svg.setAttribute("aria-label","Outer ring "+first.join(", ")+". Inner ring "+second.join(", ")+". Shared "+shared.join(", ")+".");
+    function draw(type,attrs,txt) {
+      const node=document.createElementNS("http://www.w3.org/2000/svg",type);
+      for (const [k,value] of Object.entries(attrs)) node.setAttribute(k,value);
+      if (txt!==undefined) node.textContent=txt;
+      svg.append(node);
+    }
+    for (const r of [104,79]) draw("circle",{cx:150,cy:150,r,fill:"none",stroke:"#d2d7e6","stroke-width":2});
+    for (let i=0;i<v;i++) {
+      const a=i*Math.PI*2/v;
+      const x=r=>150+r*Math.sin(a), y=r=>150-r*Math.cos(a);
+      if (shared.includes(i)) {
+        draw("line",{x1:x(79),y1:y(79),x2:x(130),y2:y(130),stroke:"#dbf2e9","stroke-width":23,"stroke-linecap":"round"});
+        draw("circle",{cx:x(130),cy:y(130),r:15,fill:"#086650"});
+      }
+      draw("text",{x:x(130),y:y(130),fill:shared.includes(i)?"white":"#394465"},i);
+      for (const [r,xs,color] of [[104,first,"#5142cd"],[79,second,"#a8520d"]]) {
+        const hit=xs.includes(i);
+        draw("circle",{cx:x(r),cy:y(r),r:hit?8:4,fill:hit?color:"white",stroke:hit?color:"#bec5da","stroke-width":2});
+      }
+    }
+    draw("text",{x:150,y:138,fill:"#47536a","font-size":13},"In common");
+    draw("text",{x:150,y:164,fill:"#086650","font-size":18},shared.length===1?"Point "+shared[0]:shared.length+" points");
+  }
+  function cpDraw() {
+    const row=cp.rows[cpSize.selectedIndex], {v,marks}=row;
+    const values=cpSelect.map(s=>Number(s.value));
+    for (const s of cpSelect) for (const o of s.options)
+      o.disabled=!o.selected && values.includes(Number(o.value));
+    const [a,b,c]=values;
+    const {left:[u],right:[w],points}=cp.meet(row,a,b,c);
+    const first=cp.pair(row,u,u), second=cp.pair(row,w,w);
+    const labels=xs=>xs.join(", ");
+    el("cpIntro").textContent="Choose three points. Each line is a set of points on this dial. Add the point and line numbers, wrapping around after "+(v-1)+". A sum in {"+labels(marks)+"} puts the point on the line.";
+    el("cpFirst").textContent="Points "+a+" and "+b+" → Line "+u;
+    el("cpFirstSet").textContent="Contains "+labels(first)+".";
+    el("cpSecond").textContent="Points "+a+" and "+c+" → Line "+w;
+    el("cpSecondSet").textContent="Contains "+labels(second)+".";
+    el("cpResult").textContent=u===w?"All of line "+u:"Lines "+u+" and "+w+" → Point "+points[0];
+    el("cpWhy").textContent=u===w?"Both calls give the same line. Keep all its points ("+labels(points)+").":"Only point "+points[0]+" appears on both rings.";
+    el("cpDemo").textContent=u===w?"Try two different lines":"Try three points on one line";
+    el("cpDemo").onclick=()=>cpChoose(u===w?[2,5,6]:[0,1,3]);
+    const sum=i=>i+" + "+u+" gives "+((i+u)%v);
+    el("cpExample").textContent="Check line "+u+". "+sum(a)+" and "+sum(b)+". Both sums land on marks. Swapping point and line preserves each sum.";
+    el("cpCalls").textContent="Cross (Cross ["+a+"] ["+b+"]) (Cross ["+a+"] ["+c+"]) → Cross ["+u+"] ["+w+"] → ["+labels(points)+"]";
+    cpPlot(v,first,second,points);
+  }
+  function cpChoose(values) {
+    cpSelect.forEach((s,i)=>{s.value=String(values[i]);});
+    cpDraw();
+  }
+  function cpStart() {
+    for (const s of cpSelect) {
+      s.replaceChildren();
+      for (let i=0;i<Number(cpSize.value);i++) s.add(new Option(i,i));
+      s.onchange=cpDraw;
+    }
+    cpChoose([2,5,6]);
+  }
+  cpSize.onchange=cpStart;
+  cpStart();
+
   const hg = Symbolic.heronGridTools(SK_NUMBERS);
   const hgShape = el("hgShape"), hgScale = el("hgScale");
   const hgPoint = p => "("+p.join(", ")+")";

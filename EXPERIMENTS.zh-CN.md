@@ -188,6 +188,8 @@
 
 [互素整数之间的最长间距](research/coprime_gaps.py) 由旧周期计算加上一个素因子后的间距分布和极值见证，给出所有素数 p 对应的 J(70p)。[证明与 SK 定义](research/coprime_gaps.md) · [研究日志](研究日志.md#coprime-gaps)
 
+[从有向距离构造有限射影平面](research/cyclic_plane.py)。先用乘子定理确定必须一起选取的刻度，再搜索 2 至 16 阶的循环完美差集。对 7 格和 13 格分别用一个闭合 SK 项作线和求交，核对全部 218 对输入、6 个嵌套式和 2 个淘汰样例的读数。[证明和计数](research/cyclic_plane.md) · [研究日志](研究日志.md#cyclic-plane)
+
 [用高斯整数恢复全部格点摆法](research/heron_grid.py) 根据平方距离表构造归一化格点，按最大公因数的平方和表示分类。核对 54,838 个带标号三角形、2,156 张四点距离表和 720 个 SK 计数。[证明](research/heron_grid.md) · [研究日志](研究日志.md#heron-grid)
 
 [整数边三角形与连续余数预测](research/triangle_paths.py) 同一 SK 迭代列出三边、计数和读出路径端点。核对 191,250 个三角形和 496 次双规约器读数。证明一般加权分拆在模 m 下预测下一项所需的最短连续窗口。[证明](research/triangle_paths.md) · [研究日志](研究日志.md#triangle-paths)

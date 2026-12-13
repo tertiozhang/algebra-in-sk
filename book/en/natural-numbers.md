@@ -9344,3 +9344,76 @@ The first gives 1 − 12 = −11, the second 2 − 12 = −10. These are differe
 What if the multiplier is 3? The only squares smaller than 3 are 0 and 1. No two of them add up to 3. Here that rules out every placement. In general, **if the three squared lengths are integers and the area is rational, a placement exists exactly when the greatest common divisor of those squared lengths is a sum of two integer squares.** The [proof](../../research/heron_grid.md) explains why this accounts for every placement.
 
 [Try the grid](https://tertiozhang.github.io/algebra-in-sk/#numbers/heron-grid) · [Run the calculation](../../research/heron_grid.py) · [中文记录](../../研究日志.md#heron-grid)
+
+## Can one operation draw a line and find an intersection?
+
+Draw a clock with seven ticks numbered 0 through 6. After 6 comes 0 again. Put a star at 0, 1 and 3. Those three stars will define seven lines.
+
+### Does a point lie on a line?
+
+A number takes an action and a starting value, then repeats the action that many times. As before, `[a b] ...` abbreviates a recipe for removing the letters and leaving only S and K. The operation `N` adds one.
+
+```text
+I    := S K K
+B    := S (K S) K
+N    := S B
+Yes  := K
+No   := K I
+Head := [a b c d e f g] a
+Turn := [u h] u ([a b c d e f g] h b c d e f g a)
+Mask := [h] h Yes Yes No Yes No No No
+On   := [x i] x Turn (i Turn Mask) Head
+```
+
+`Mask` hands seven entries to a reader h. A star is `Yes` and a blank is `No`. The reader `Head` takes the first entry. Each `Turn` moves the first entry to the end.
+
+| Expression | Seven entries from left to right |
+| --- | --- |
+| `Mask` | ★ ★ · ★ · · · |
+| `5 Turn Mask` | · · ★ ★ · ★ · |
+| `2 Turn (5 Turn Mask)` | ★ ★ · ★ · · · |
+
+**Is point 2 on line 5?** In `On 2 5` we turn five times, then twice more. That makes one full lap. The first entry is a star, so the answer is `Yes`. Point 5 also lies on this line. Five plus five takes us one lap and three ticks forward, to another star. Here a line is a set of points. The clock gives us their labels.
+
+### Look for a number in both rows
+
+List the lines through point 2. The rule above gives 1, 5 and 6. For point 5 it gives 2, 3 and 5. Only **5** occurs in both rows. That is the line through both points.
+
+Wrap each label so that an answer can go straight into the next calculation. The expression `Tag 2` means a list containing just 2.
+
+```text
+Tag    := [x h z] h x z
+Take   := [x y h r i] On x i (On y i (h i) I) I (r (N i))
+Common := [x y h z] 7 (Take x y h) (K z) 0
+Cross  := [a b h z] a ([x u] b ([y w] Common x y h w) u) z
+```
+
+Try every label i from 0 through 6. When both `On` tests pick the left choice, `Take` uses h to put i in front of the remaining answers. If either picks the right choice, `I` passes those answers through unchanged. The expression `r (N i)` continues at the next label. After seven tests, `K z` supplies the empty tail z. The operation `Cross` opens the two lists and gives each pair of labels to `Common`. Start with a single item in each list.
+
+Read `⇓` as “gives this list.” Each row starts from the expression on its left.
+
+```text
+Cross (Tag 2) (Tag 5) ⇓ [5]
+Cross (Tag 2) (Tag 6) ⇓ [1]
+Cross (Tag 5) (Tag 1) ⇓ [2]
+
+Cross (Cross (Tag 2) (Tag 5)) (Cross (Tag 2) (Tag 6)) ⇓ [2]
+```
+
+The first line joins points 2 and 5. The second joins 2 and 6. **Give the line numbers to the very same expression and it recovers point 2.** The reason is as simple as addition. Point plus line and line plus point land on the same tick. In the last row, the two inner calls pass their results directly to the outer one.
+
+### What if we draw the same line twice?
+
+```text
+Cross (Tag 0) (Tag 1) ⇓ [0]
+Cross (Tag 0) (Tag 3) ⇓ [0]
+Cross (Tag 0) (Tag 0) ⇓ [0, 1, 3]
+
+Cross (Cross (Tag 0) (Tag 1)) (Cross (Tag 0) (Tag 3)) ⇓ [0, 1, 3]
+```
+
+All three points, 0, 1 and 3, lie on line 0. Two copies of that line share all three points. Keeping only the first answer would hide this fact.
+
+**Why mark 0, 1 and 3?** Count only forward steps. From 0 to 1 takes one, 1 to 3 takes two and 0 to 3 takes three. Exchange the start and end of each trip and the counts become six, five and four. Every nonzero distance occurs exactly once. Given two different points, count the steps from the first to the second. Find the unique pair of stars that far apart in that direction. Slide both points forward together until they match those stars. The number of steps you slid is the unique line label.
+
+[Try it on the dial](https://tertiozhang.github.io/algebra-in-sk/#numbers/cyclic-plane) · [Run the experiment](../../research/cyclic_plane.py) · [Why seven such stars cannot fit on 43 ticks](../../research/cyclic_plane.md)
