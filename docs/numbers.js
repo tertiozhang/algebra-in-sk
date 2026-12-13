@@ -1604,6 +1604,115 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const itp = Symbolic.trianglePathTools(SK_NUMBERS);
+  const itpMiddle = el("itpMiddle"), itpMod = el("itpMod");
+  for (let n=4; n<itp.limit; n+=2) itpMiddle.add(new Option(n,n));
+  for (let m=2; m<=8; m++) itpMod.add(new Option(m,m));
+  itpMiddle.value = 10;
+  let itpSeries, itpOffset;
+  function itpShow() {
+    const {rows,index} = itpSeries;
+    const [a,b,c] = rows[index], n = a+b+c;
+    for (const button of el("itpBoard").querySelectorAll("button")) {
+      button.setAttribute("aria-pressed",String(button.dataset.sides===rows[index].join()));
+    }
+    const x = (a*a+c*c-b*b)*100/(c*c);
+    const height = Math.sqrt((200*a/c)**2-x*x), top = 108-height/2, base = top+height;
+    el("itpShape").setAttribute("points",[[22,base],[22+x,top],[222,base]].join(" "));
+    function label(id,value,left,y) {
+      const node = el("itpSide"+id);
+      node.textContent = value;
+      node.setAttribute("x",left);
+      node.setAttribute("y",y);
+    }
+    // Place each length outside its side, including nearly flat triangles.
+    const leftScale = 15*c/(200*a), rightScale = 15*c/(200*b);
+    el("itpShape").ownerSVGElement.setAttribute("viewBox",[0,top-24,244,height+57].join(" "));
+    label("A",a,22+x/2-leftScale*height,108-leftScale*x);
+    label("B",b,122+x/2+rightScale*height,108-rightScale*(200-x));
+    label("C",c,122,base+19);
+    el("itpAlt").textContent = "Triangle with sides "+[a,b,c].join(", ");
+    el("itpCurrent").textContent = a+" + "+b+" + "+c+" = "+n;
+    const action = rows.length===1 ? "All sides are equal. This path has just one triangle." :
+      index===rows.length-1 ? "The two shortest sides are equal. This path ends here." :
+      n%2 ? "Add one to the shortest side to move right." :
+            "Add one to the longest side to move right.";
+    el("itpStory").textContent = "Position "+(index+1)+" of "+rows.length+". "+action;
+    el("itpBack").disabled = index===0;
+    el("itpForward").disabled = index===rows.length-1;
+  }
+  function itpLayers() {
+    const n = +itpMiddle.value;
+    const {lines,starts,ends} = itp.neighbors(n);
+    const board = el("itpBoard");
+    board.replaceChildren();
+    const counts = [n-1,n,n+1].map(k=>itp.layer(k).length);
+    el("itpCounts").textContent = "Counts  "+counts.join("  →  ");
+    function cell(tag,title,style) {
+      const node = document.createElement(tag);
+      node.textContent = title;
+      node.className = style;
+      board.append(node);
+      return node;
+    }
+    for (const k of [n-1,n,n+1]) cell("strong","P = "+k,"itpHead");
+    function pick(row,style) {
+      const node = cell("button","("+row.join(", ")+")",style);
+      node.type = "button";
+      node.dataset.sides = row.join();
+      node.setAttribute("aria-label","Sides "+row.join(", ")+" at perimeter "+row.reduce((a,b)=>a+b));
+      node.onclick = () => {
+        itpSeries = itp.path(row);
+        itpShow();
+      };
+    }
+    for (const line of lines) for (const row of line) pick(row,"itpMatch");
+    cell("small","End here","itpEnd");
+    cell("small","","");
+    cell("small","Start here","itpStart");
+    for (let i=0; i<Math.max(ends.length,starts.length); i++) {
+      if (ends[i]) pick(ends[i],"itpEnd"); else cell("span","","");
+      cell("span","","");
+      if (starts[i]) pick(starts[i],"itpStart"); else cell("span","","");
+    }
+    el("itpChanges").textContent = "At "+(n-1)+", "+ends.length+
+      (ends.length===1 ? " path ends" : " paths end")+" with two equal short sides. At "+(n+1)+", "+starts.length+
+      (starts.length===1 ? " path begins" : " paths begin")+" with two equal long sides.";
+    itpSeries = itp.path(lines.length ? lines[0][1] : ends[0]);
+    itpShow();
+  }
+  itpMiddle.onchange = itpLayers;
+  el("itpBack").onclick = () => { itpSeries.index--; itpShow(); };
+  el("itpForward").onclick = () => { itpSeries.index++; itpShow(); };
+  itpLayers();
+
+  function itpWindows(reset) {
+    const m = +itpMod.value, p = 12*m, seq = itp.cycle(m);
+    itpOffset = reset ? p-5 : (itpOffset+1)%p;
+    el("itpPeriod").textContent = "Cycle length "+p;
+    const pair = el("itpPair");
+    pair.replaceChildren();
+    for (let n of [itpOffset,(itpOffset+1)%p]) {
+      const window = seq.slice(n,n+8);
+      const row = document.createElement("div");
+      const start = document.createElement("small");
+      start.textContent = "From "+n;
+      row.append(start);
+      for (const x of [...window,"→",itp.forecast(m,window)]) {
+        const box = document.createElement("span");
+        box.textContent = x;
+        row.append(box);
+      }
+      pair.append(row);
+    }
+    el("itpHint").textContent = itpOffset===p-5 ?
+      "Seven zeros can lead to 0 or 1. The eighth reading breaks the tie. Green shows the prediction." :
+      "Each row starts at the indicated perimeter. After "+(p-1)+", wrap back to 0.";
+  }
+  itpMod.onchange = el("itpPuzzle").onclick = () => itpWindows(true);
+  el("itpSlide").onclick = () => itpWindows(false);
+  itpWindows(true);
+
   const ivTools = Symbolic.inverseTotientTools(SK_NUMBERS);
   const ivTarget = el("ivTarget"), ivA = el("ivA"), ivB = el("ivB");
   for (const {t} of ivTools.rows) ivTarget.add(new Option(t,t));

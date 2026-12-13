@@ -11,6 +11,55 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const {limit,layer,neighbors,path,forecast,cycle} = Symbolic.trianglePathTools(SK_NUMBERS);
+  function triples(n) {
+    const answer = [];
+    for (let a=1;a<=n;a++) for (let b=a;b<=n;b++) {
+      const c=n-a-b;
+      if (b<=c && a+b>c) answer.push([a,b,c]);
+    }
+    return answer;
+  }
+  const key = rows=>Array.from(rows,t=>t.join(",")).sort();
+  let paths=0, phases=0;
+  for (let n=0;n<=limit;n++) {
+    assert.deepEqual(key(layer(n)),key(triples(n)));
+    for (const row of layer(n)) {
+      const {q,d,index,rows} = path(row);
+      assert.equal(q%2,1);
+      assert.equal(rows.length,2*d+1);
+      assert.equal(rows[index].join(),row.join());
+      assert.equal(rows[0][1],rows[0][2]);
+      assert.equal(rows.at(-1)[0],rows.at(-1)[1]);
+      rows.forEach(([a,b,c],j)=>{
+        assert.ok(0<a && a<=b && b<=c && a+b>c && a+b+c===n+j-index);
+      });
+      paths++;
+    }
+    if (n>=4 && n%2===0) {
+      const {lines,ends,starts}=neighbors(n);
+      assert.deepEqual(key([...ends,...lines.map(r=>r[0])]),key(triples(n-1)));
+      assert.deepEqual(key([...starts,...lines.map(r=>r[2])]),key(triples(n+1)));
+    }
+  }
+  for (let m=2;m<=8;m++) {
+    const xs=cycle(m), p=12*m;
+    const windows=new Set();
+    for (let n=0;n<p;n++) {
+      const w=xs.slice(n,n+8);
+      windows.add(w.join());
+      assert.equal(xs[n],triples(n).length%m);
+      assert.equal(forecast(m,w),triples(n+8).length%m);
+      phases++;
+    }
+    assert.equal(windows.size,p);
+    assert.equal(xs.slice(p-5,p+4).join(),"0,0,0,0,0,0,0,0,1");
+  }
+  assert.throws(()=>forecast(2,[0,0,0,0,0,0,0]));
+  console.log(paths+" triangle positions and "+phases+" residue windows");
+}
+
+{
   const {rows,read,report} = Symbolic.inverseTotientTools(SK_NUMBERS);
   const gcd = (x,y)=>y ? gcd(y,x%y) : x;
   const phi = x=>Array.from({length:x},(_,i)=>gcd(i+1,x)===1).filter(Boolean).length;

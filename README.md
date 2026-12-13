@@ -194,6 +194,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [How long can the wait for a coprime integer be?](book/en/natural-numbers.md#how-long-can-the-wait-for-a-coprime-integer-be) Join neighboring gaps and find the endpoints of a longest run. [Change the new prime](https://tertiozhang.github.io/algebra-in-sk/#numbers/coprime-gaps)
 
+[Why can a longer perimeter give fewer triangles?](book/en/natural-numbers.md#why-can-a-longer-perimeter-give-fewer-triangles) Follow one triangle as its shortest and longest sides take turns growing. Two exact counts locate the starting perimeter from 3 onward. Keep only remainders and eight consecutive readings are necessary and sufficient. [Walk the paths](https://tertiozhang.github.io/algebra-in-sk/#numbers/triangle-paths) · [Proof and scope](research/triangle_paths.md)
+
 [Which numbers have exactly eight coprime partners?](book/en/natural-numbers.md#which-numbers-have-exactly-eight-coprime-partners) Read five answers, their count or their sum from one SK table. Then see how two primes together can reach a totient that a single prime can never reach. [Try the inverse search](https://tertiozhang.github.io/algebra-in-sk/#numbers/inverse-totients) · [Proof and scope](research/inverse_totients.md)
 
 [How many cards can we keep without one dividing another?](book/en/natural-numbers.md#how-many-cards-can-we-keep-without-one-dividing-another) Reach every maximum selection by halving cards. The worst case takes three independent rounds for 26 cards and two for 28. Base-three digits act as SK operators to compute the bound. [Swap cards](https://tertiozhang.github.io/algebra-in-sk/#numbers/primitive-moves) · [Proof and scope](research/primitive_moves.md)
@@ -421,7 +423,7 @@ python3 -B verify.py
 
 The first query returns `K` and `S K`. The second searches for a constructor and two projections together. A common reduct is evidence for an equation under arbitrary substitution. Exhausting the search budget leaves the question open. The [solver](research/synthesize.py) defaults to bodies with at most three leaves and 64 reduction steps per side.
 
-`verify.py` runs 182 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 188 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

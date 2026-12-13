@@ -9064,3 +9064,133 @@ The list `All` can itself take part in a calculation. It supplies an item v and 
 **Try it.** Change the target to 14. To supply a factor of 7, could a prime q have q−1 equal to 7 or 14? Could a second copy of 7 help? That would also bring in 7−1 = 6, which does not divide 14. Ruling out both sources proves that the empty list is complete.
 
 [Choose the allowed primes](https://tertiozhang.github.io/algebra-in-sk/#numbers/inverse-totients) · [Generate the terms](../../research/inverse_totients.py) · [A larger example](../../research/inverse_totients.md)
+
+## Why can a longer perimeter give fewer triangles?
+
+Take three sticks of positive whole-number lengths. Their sum is the **perimeter**. Rearranging the same sticks gives the same triangle, so list the lengths from shortest to longest as (a, b, c). The two shorter lengths must add up to more than the longest. Equality would leave all three sticks on a straight line.
+
+### Three moves that replace trial and error
+
+Start all three lengths at zero. Call this `Origin`. Brackets name the inputs in order. The triple hands its three numbers to a reader h. The reader can choose one number or pass all three to the next move. Here `N` adds one, `Add` adds two numbers and `B` multiplies iteration counts. We write 0 for K I, 1 for I, 2 for N 1 and so on.
+
+```text
+I      := S K K
+B      := S (K S) K
+N      := S B
+Add    := B S (B B)
+Origin := [h] h 0 0 0
+
+R := [t h] t ([x y z] h x (N y) (N z))
+D := [t h] t ([x y z] h (N x) (N y) (N (N z)))
+E := [t h] t ([x y z] h (N x) (N y) (N z))
+
+E (D (R Origin)) ([x y z] x) ⇓ 2
+E (D (R Origin)) ([x y z] y) ⇓ 3
+E (D (R Origin)) ([x y z] z) ⇓ 4
+```
+
+Read the last three lines from the inside out. R adds one to the last two lengths. D adds 1, 1 and 2 respectively. E adds one to every length.
+
+```text
+(0, 0, 0) → R → (0, 1, 1) → D → (1, 2, 3) → E → (2, 3, 4)
+```
+
+The first two steps prepare the lengths. The last one makes a triangle. **Do R any number of times, then D any number of times, then E at least once.** Why does this generate every triangle exactly once? We can read the number of each move straight from the result.
+
+| Move | Perimeter gained | How many times? | For (2, 3, 4) |
+| --- | --- | --- | --- |
+| R | 2 | Middle minus shortest, b − a | 1 |
+| D | 4 | Longest minus middle, c − b | 1 |
+| E | 3 | How much the shorter two exceed the longest, a + b − c | 1 |
+
+Each move increases just its own count by one. The third count must be positive for the sticks to close up. Now we only have to build the perimeter out of 2s, 4s and 3s.
+
+### Let the perimeter run the calculation
+
+Set out three rows. The first admits only R, a jump of 2. The second also admits D, a jump of 4. The last requires at least one E, a jump of 3. Keep 2 + 4 + 3 = 9 cells in all.
+
+```text
+Start := [z u h] h u z z z z z z z z
+Take  := [x y b c f g i j l] i
+Step  := [a r d e t h] t ([x y b c f g i j l]
+            ([v] h y (r x) c f g v j l (e (a v i)))
+            (a x (d b)))
+Run   := [n a r d e z u] n (Step a r d e) (Start z u) Take
+Count := [n] Run n Add I I I 0 1
+Stop  := K 0
+
+Count 9  ⇓ 3
+Count 10 ⇓ 2
+Count 11 ⇓ 4
+Run 9  Add Stop I I 0 1 ⇓ 1
+Run 11 Add I Stop I 0 1 ⇓ 2
+```
+
+Read the inputs inside `Step` in three groups, `x y`, `b c f g` and `i j l`. Each step shifts each row one cell to the left and fills its right end.
+
+- Append `r x` to the first row by applying R to its old first cell.
+- Append `v = a x (d b)` to the second. Either we used no D or we just added the final D. The operation a merges the alternatives.
+- Append `e (a v i)` to the third. Give v its first E, or give i another E.
+
+The first row begins at perimeter 0. The four empty cells in the second row initially stand for perimeters −4 through −1. The third starts with three empty cells for 0, 1 and 2. After n steps, `Take` reads the answer for n from that third row. To count solutions, use I for each move. Extending each solution leaves the number of solutions unchanged. Replace one move with `Stop` and every solution using that move contributes zero.
+
+### Line up the answers for 9, 10 and 11
+
+| Perimeter 9 | Perimeter 10 | Perimeter 11 |
+| --- | --- | --- |
+| (1, 4, 4) | (2, 4, 4) | (2, 4, 5) |
+| (2, 3, 4) | (3, 3, 4) | (3, 3, 5) |
+| (3, 3, 3) ends here | | |
+| | | (1, 5, 5) starts here |
+| | | (3, 4, 4) starts here |
+
+From the middle column go left by shortening the shortest stick by one. Go right by lengthening the longest by one. Both moves decrease a + b − c by one. This quantity is the perimeter minus twice the longest side, so it starts out positive and even. We have at least two units to spare.
+
+The unmatched triangles on the left have equal shorter sides. They used no R. Those on the right have equal longer sides. They used no D. That is why the two calls with `Stop` return 1 and 2.
+
+### Ask the same table for the sides
+
+```text
+Empty  := [h z] z
+Single := [x h z] h x z
+Union  := [u v h z] u h (v h z)
+Lift   := [p f h z] f ([x r] h (p x) r) z
+
+Triangles := [n] Run n Union (Lift R) (Lift D) (Lift E)
+                     Empty (Single Origin)
+
+Triangles 9 ([v r] N r) 0 ⇓ 3
+Triangles 9 ([v r] Add (v ([x y z] x)) r) 0 ⇓ 6
+```
+
+`Empty` is an empty list. `Single` wraps one item in a list and `Union` joins two lists. `Lift R` turns a move on one triple into a move on every triple in a list. What do the last two readers do? One counts three triples. The other adds their shortest sides to get 1 + 2 + 3 = 6.
+
+### Can we predict the next count from odd and even alone?
+
+For a starting perimeter of at least 3, two consecutive exact counts tell us where we started. For example, 3 followed by 2 pins down perimeter 9. Now replace every even count by 0 and every odd count by 1.
+
+| Starting perimeter | First seven | Eighth | Ninth |
+| --- | --- | --- | --- |
+| 19 | 0 0 0 0 0 0 0 | 0 | 1 |
+| 20 | 0 0 0 0 0 0 0 | 1 | 0 |
+
+After seven readings, we still cannot tell these cases apart. With eight readings we can predict the ninth. Here `Rem` takes the remainder after division. The first input t is one less than the divisor. Supply the eight readings from oldest to newest.
+
+```text
+W    := S (S I (K K)) I
+Fill := S (S (K S) (S B (K N))) (K W)
+Rem  := [n m] m Fill (K (n (S I (K (m K I K))) (m K I K))) 0
+
+Predict := [t x y z b c d e f]
+    Rem (N (Add b (Add c (Add c (Add d (B t (Add x (Add y f)))))))) (N t)
+
+Predict 1  0 0 0 0 0 0 0 0 ⇓ 1
+Predict 1  0 0 0 0 0 0 0 1 ⇓ 0
+Predict 2  0 0 0 1 0 1 1 2 ⇓ 1
+```
+
+Try the first line by hand. Write 1 and add readings 4, 5, 5 and 6, using the fifth twice. Subtract readings 1, 2 and 8, then take the remainder. The SK term replaces subtraction with adding t copies, which changes the result by a whole multiple of the divisor. All the readings in the first line are zero, so 1 remains. In the next line the final 1 cancels it.
+
+This works for every integer divisor greater than 1. Why eight? Our moves of lengths 2, 4 and 3 use nine cells between them. A constant 1 in the prediction rule lets us work with just eight earlier readings. The seven-reading ambiguity also returns for every divisor. See the [proof](../../research/triangle_paths.md) for both claims.
+
+[Walk along the triangles](https://tertiozhang.github.io/algebra-in-sk/#numbers/triangle-paths) · [Run the experiment](../../research/triangle_paths.py) · [中文记录](../../研究日志.md#triangle-paths)

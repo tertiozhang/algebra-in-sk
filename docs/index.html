@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=phi1">
-  <script defer src="actions.js?v=phi1"></script>
-  <script defer src="symbols.js?v=phi1"></script>
-  <script defer src="numbers.js?v=phi1"></script>
-  <script defer src="atlas.js?v=phi1"></script>
+  <link rel="stylesheet" href="lesson.css?v=tri1">
+  <script defer src="actions.js?v=tri1"></script>
+  <script defer src="symbols.js?v=tri1"></script>
+  <script defer src="numbers.js?v=tri1"></script>
+  <script defer src="atlas.js?v=tri1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -952,6 +952,47 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/path_parity.md">Proof and classification of the rules ↗</a>
             <details><summary>Expanded SK terms</summary><div class="skline" id="gpCode"></div></details>
           </details>
+        </section>
+        <section class="logicLab" id="triangle-paths" aria-labelledby="itpTitle">
+          <h2 id="itpTitle">Why can a longer perimeter give fewer triangles?</h2>
+          <p>Count each set of three whole-number sides once. The two shorter sides must add up to more than the longest. Read each linked row from left to right, then select a triangle to follow its path.</p>
+          <div class="logicInputs">
+            <label>Middle perimeter <select id="itpMiddle"></select></label>
+            <span id="itpCounts" aria-live="polite"></span>
+          </div>
+          <div id="itpBoard" role="group" aria-label="Triangles at three consecutive perimeters"></div>
+          <p id="itpChanges"></p>
+          <div id="itpWalk">
+            <svg viewBox="0 0 244 228" role="img" aria-labelledby="itpAlt">
+              <title id="itpAlt">Selected triangle</title>
+              <polygon id="itpShape" fill="#dedbff" stroke="#5142cd" stroke-width="2.6" stroke-linejoin="round"></polygon>
+              <text id="itpSideA"></text><text id="itpSideB"></text><text id="itpSideC"></text>
+            </svg>
+            <div>
+              <strong id="itpCurrent" aria-live="polite"></strong>
+              <p id="itpStory"></p>
+              <div class="itpButtons">
+                <button type="button" id="itpBack">Previous</button>
+                <button type="button" id="itpForward">Next</button>
+              </div>
+            </div>
+          </div>
+          <h3>How many remainders predict the next one?</h3>
+          <p>Starting at a perimeter of 3 or more, two consecutive exact counts locate the starting perimeter. Keep only remainders and it takes eight readings to predict the next one. Try the seven-zero puzzle.</p>
+          <div class="logicInputs">
+            <label>Divide by <select id="itpMod"></select></label>
+            <span id="itpPeriod"></span>
+          </div>
+          <div id="itpWindows">
+            <div id="itpPair"></div>
+            <div class="itpButtons">
+              <button id="itpPuzzle" type="button">Seven zeros</button>
+              <button id="itpSlide" type="button">Slide one place</button>
+            </div>
+            <p id="itpHint" aria-live="polite"></p>
+          </div>
+          <p>One SK iteration builds the lists and counts them separately. Another SK term predicts the next remainder. The browser sorts the lists, matches the sides and draws the triangles.</p>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/triangle_paths.md">Why eight readings suffice for every divisor greater than one</a>
         </section>
         <section class="logicLab" id="inverse-totients" aria-labelledby="ivTitle">
           <h2 id="ivTitle">Which numbers have eight coprime partners?</h2>

@@ -766,3 +766,41 @@
 #ivWitness{overflow-wrap:anywhere;font-size:.9rem;font-variant-numeric:tabular-nums;margin-top:10px}
 #ivWitness div + div{margin-top:4px}
 @media(max-width:520px){#inverse-totients .logicInputs label:first-child{flex-basis:auto}#ivPrimes{gap:4px}}
+
+#itpBoard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center;font-variant-numeric:tabular-nums}
+#itpCounts,#itpWalk strong{color:#38337a;font-weight:650}
+#itpBoard .itpHead{font-size:.92em;color:var(--sub);padding:4px}
+#itpBoard button,.itpButtons button{font:inherit;color:#413886;border-radius:8px;background:#f2f1fd;border:1px solid transparent;padding:7px 9px;cursor:pointer}
+#itpBoard small{padding:5px 0 1px;font-weight:620}
+#itpBoard .itpEnd{color:#994013}
+#itpBoard .itpStart{color:#15634f}
+#itpBoard button.itpEnd{background:#fff0e6}
+#itpBoard button.itpStart{background:#e1f6ed}
+#itpBoard button[aria-pressed=true]{background:#5142cd;color:white}
+#itpBoard button:hover,.itpButtons button:hover:not(:disabled){border-color:#5142cd}
+#itpWalk,#itpWindows{padding:15px;background:#f5f6fa;border-radius:12px}
+#itpWalk{display:flex;gap:20px;align-items:center}
+#itpWalk svg{width:34%;max-width:204px;flex-shrink:0}
+#itpWalk text{font:600 18px system-ui;text-anchor:middle;dominant-baseline:middle;fill:#28225b}
+#itpWalk p{margin:5px 0 12px}
+.itpButtons{display:flex;flex-wrap:wrap;gap:8px}
+.itpButtons button{font-size:.92rem;background:white;border-color:#cccce4}
+.itpButtons button:disabled{opacity:.5;cursor:default}
+#itpPair>div{display:grid;grid-template-columns:5rem repeat(10,minmax(0,1fr));align-items:center;gap:5px;margin-bottom:8px}
+#itpPair small{color:var(--sub)}
+#itpPair span{text-align:center;font-variant-numeric:tabular-nums;padding:8px 0;background:white;border-radius:7px}
+#itpPair span:nth-last-child(3){color:#fff;background:#5142cd}
+#itpPair span:nth-last-child(2){background:transparent}
+#itpPair span:last-child{background:#d3f4e4;color:#09593c;font-weight:700}
+#itpWindows .itpButtons{margin-top:16px}
+#itpHint{margin:8px 0 0}
+@media(max-width:540px){
+  #itpBoard button{font-size:.9rem;padding:8px 0}
+  #itpWalk{display:block}
+  #itpWalk svg{display:block;width:178px;margin:0 auto 8px}
+  #itpPair>div{grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+  #itpPair small{grid-column:1 / -1}
+  #itpPair span{padding:6px 0}
+  #itpWindows,#itpWalk{padding:11px}
+  #triangle-paths .logicInputs label:first-child{flex-basis:auto}
+}

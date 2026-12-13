@@ -192,6 +192,8 @@
 
 [最多要等多久才能碰到一个互素的数？](book/zh/natural-numbers.md#最多要等多久才能碰到一个互素的数) 合并相邻间距，算出最长区段的端点，并解释更长的区段为何不可能。[切换素数](https://tertiozhang.github.io/algebra-in-sk/#numbers/coprime-gaps)
 
+[周长多一，三角形为什么反而变少了？](book/zh/natural-numbers.md#周长多一三角形为什么反而变少了) 交替延长最短边和最长边，就能看清哪些三角形加入，哪些退出。周长从 3 起，两个相邻的完整计数能确定起点。只保留余数，预测下一项恰好要看连续八项。[沿三角形走一走](https://tertiozhang.github.io/algebra-in-sk/#numbers/triangle-paths) · [研究日志](研究日志.md#triangle-paths)
+
 [哪些数恰好有八个数和它互素？](book/zh/natural-numbers.md#哪些数恰好有八个数和它互素) 同一张 SK 表能列出五个答案，也能直接计数和求和。再看为什么某些互素计数用一个素数永远做不到，两个素数相乘却能做到。[试试逆向搜索](https://tertiozhang.github.io/algebra-in-sk/#numbers/inverse-totients) · [研究日志](研究日志.md#inverse-totients)
 
 [怎样选出最多的数又不让一个整除另一个？](book/zh/natural-numbers.md#怎样选出最多的数又不让一个整除另一个) 每次把一张卡换成它的一半，就能从上半区走到每种最大选法。26 张卡最坏要三轮，28 张却只要两轮。让三进制数字直接算出轮数。[试着换卡](https://tertiozhang.github.io/algebra-in-sk/#numbers/primitive-moves) · [研究日志](研究日志.md#primitive-moves)
@@ -423,7 +425,7 @@ python3 -B verify.py
 
 第一条命令会找到 K 和 S K，并打印规约过程。第二条同时寻找一种打包方式和两个解包算子。[求解器](research/synthesize.py)默认搜索至多三个叶子的函数体，每侧至多规约 64 步。找到公共规约结果可以作为证明，预算耗尽时结论仍然是未知。
 
-`verify.py` 依次运行 182 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 依次运行 188 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

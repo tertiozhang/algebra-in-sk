@@ -128,6 +128,7 @@ from smooth_pairs import build as smooth_pair_terms
 from square_subsets import build as square_subset_terms
 from primitive_moves import build as primitive_move_terms
 from inverse_totients import build as inverse_totient_terms
+from triangle_paths import build as triangle_path_terms
 from coprime_gaps import build as coprime_gap_terms, word as coprime_word
 from partition_alphabets import build as partition_alphabet_terms
 from colex_faces import build as colex_face_terms
@@ -440,6 +441,7 @@ if __name__ == "__main__":
     numbers["squareSubsets"] = square_subset_terms()
     numbers["primitiveMoves"] = primitive_move_terms()
     numbers["inverseTotients"] = inverse_totient_terms()
+    numbers["trianglePaths"] = triangle_path_terms()
     numbers["pairSums"] = pair_sum_terms()
     numbers["fibonacciEntry"] = fibonacci_entry_terms()
     numbers["coprimeGaps"] = coprime_gap_terms()
