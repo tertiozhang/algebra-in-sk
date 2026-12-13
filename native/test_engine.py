@@ -10,7 +10,7 @@ from clock_bit import abstract, normal
 from cyclic_plane import READ, machine, tag
 from natural_numbers import B, I, K, S, TIMES, app, numeral
 from number_division import DIV
-from sk_engine import native, reduce_both, reference
+from sk_engine import BudgetExhausted, native, reduce_both, reference
 from transfer.terms import observe
 
 
@@ -25,9 +25,8 @@ def terms(symbols,limit):
 def outcome(f,t,budget):
     try:
         return f(t,budget)
-    except RuntimeError as e:
-        if str(e) != "Unknown: partition budget exhausted":
-            raise
+    except BudgetExhausted as e:
+        assert e.budget == budget
         return None
 
 
@@ -44,7 +43,7 @@ def down(a,b):
 
 # Rebuild one entire term per observation and take ordinary tree steps.
 # At a neutral/partial head the head observer stops without entering arguments.
-def oracle(t):
+def oracle(t, limit=64):
     from transfer.terms import BOOL, step
     from check_synthesis import upper
 
@@ -52,11 +51,11 @@ def oracle(t):
     cost = 0
     for a,b in BOOL:
         v = app(upper(t),a,b,"L","R")
-        for n in range(65):
+        for n in range(limit+1):
             if v in ("L","R"):
                 label += "1" if v=="L" else "0"
                 break
-            if n==64:
+            if n==limit:
                 return "?",cost
             head,arity = v,0
             while isinstance(head,tuple):

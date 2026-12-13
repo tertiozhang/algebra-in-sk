@@ -2,6 +2,7 @@
 #define PY_SSIZE_T_CLEAN
 #include <Python.h>
 #include "dispatch.h"
+#include <string.h>
 
 typedef struct { PyObject *obj; sk_id left; } frame;
 
@@ -111,8 +112,8 @@ static PyObject *reduce(PyObject *self, PyObject *args) {
     (void)self;
     PyObject *term;
     long long budget;
-    int checked = 1;
-    if (!PyArg_ParseTuple(args,"OL|p:reduce",&term,&budget,&checked)) return NULL;
+    int checked = 1, allow_unknown = 0;
+    if (!PyArg_ParseTuple(args,"OL|pp:reduce",&term,&budget,&checked,&allow_unknown)) return NULL;
     if (budget < 0) return PyErr_Format(PyExc_ValueError,"negative SK budget");
     sk_pool p;
     if (!sk_init(&p)) return PyErr_NoMemory();
@@ -131,7 +132,8 @@ static PyObject *reduce(PyObject *self, PyObject *args) {
             PyObject *nf = unpack(&p,r.root,atoms);
             if (nf) out = Py_BuildValue("(NK)",nf,(unsigned long long)r.steps);
         } else if (r.status == SK_TIMEOUT) {
-            PyErr_SetString(PyExc_RuntimeError,"Unknown: partition budget exhausted");
+            if (allow_unknown) out = Py_NewRef(Py_None);
+            else PyErr_SetString(PyExc_RuntimeError,"Unknown: partition budget exhausted");
         } else if (r.status == SK_MISMATCH) {
             PyErr_SetString(PyExc_AssertionError,"C reducers disagree");
         } else PyErr_SetString(PyExc_MemoryError,"Unknown: SK workspace exhausted");
@@ -166,8 +168,10 @@ static PyObject *table_row(const uint32_t *values, Py_ssize_t n) {
 static PyObject *tables(PyObject *self, PyObject *args) {
     (void)self;
     PyObject *src, *device, *choices=Py_None;
-    int workers, report=0;
-    if (!PyArg_ParseTuple(args,"OiO|Op:tables",&src,&workers,&device,&choices,&report)) return NULL;
+    int workers, report=0, cap=64;
+    if (!PyArg_ParseTuple(args,"OiO|Opi:tables",&src,&workers,&device,&choices,&report,&cap)) return NULL;
+    if (cap<64 || (unsigned)cap>SK_MAX_PROBE_STEPS)
+        return PyErr_Format(PyExc_ValueError,"expected 64 <= max_budget <= %u",SK_MAX_PROBE_STEPS);
     if (workers<0 || workers>64) return PyErr_Format(PyExc_ValueError,"invalid worker count");
     if (device!=Py_None && !PyBool_Check(device))
         return PyErr_Format(PyExc_TypeError,"expected None or a Boolean device flag");
@@ -215,10 +219,17 @@ static PyObject *tables(PyObject *self, PyObject *args) {
     Py_CLEAR(seen);
     sk_batch b={&p,sk_app(&p,SK_S,SK_K),ids,(uint32_t)n,ids+n};
     if (b.false_term==SK_NONE) { PyErr_NoMemory(); goto end; }
-    int ok;
+    int ok, extended=1;
+    sk_retry_stats extra={0};
     Py_BEGIN_ALLOW_THREADS
     ok=sk_dispatch(&session,&b,slot,variants,(unsigned)rows,mode,(unsigned)workers,&run);
+    if (ok && cap>64 && n) {
+        if (run.values!=b.out) memcpy(b.out,run.values,(size_t)rows*n*sizeof(*b.out));
+        extended=sk_retry_unknown(&b,slot,variants,(unsigned)rows,(unsigned)cap,&extra);
+        run.values=b.out;
+    }
     Py_END_ALLOW_THREADS
+    if (!extended) { PyErr_NoMemory(); goto end; }
     if (!ok) {
         PyErr_SetString(PyExc_RuntimeError,mode==SK_METAL ?
                         "Metal batch unavailable or failed" : "CPU batch failed");
@@ -235,11 +246,13 @@ static PyObject *tables(PyObject *self, PyObject *args) {
         }
     }
     if (report && result) {
-        PyObject *info=Py_BuildValue("{s:s,s:s,s:I,s:I,s:I,s:K,s:I,s:n,s:n}",
+        PyObject *info=Py_BuildValue("{s:s,s:s,s:I,s:I,s:I,s:K,s:I,s:n,s:n,s:I,s:I,s:K}",
             "backend",run.backend==SK_METAL ? "metal" : "cpu","reason",run.reason,
             "workers",run.workers,"samples",run.samples,"sample_overflows",run.overflows,
             "estimated_steps",(unsigned long long)run.estimated_steps,"retries",run.retries,
-            "rows",rows,"columns",n);
+            "rows",rows,"columns",n,
+            "budget_replays",extra.replayed,"budget_decided",extra.decided,
+            "prior_steps",(unsigned long long)extra.prior_steps);
         if (!info) { Py_CLEAR(result); goto end; }
         result=Py_BuildValue("(NN)",result,info);
     }

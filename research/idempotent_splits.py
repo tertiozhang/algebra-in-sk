@@ -108,8 +108,8 @@ def audit_sk():
     costs = []
     reader = abstract("ab", app("pair", app("a", "f", "x"), app("b", "f", "x")))
 
-    def observe(term, expected):
-        out, steps = reduce_both(app(term, reader, "miss"))
+    def observe(term, expected, *, max_budget=None):
+        out, steps = reduce_both(app(term, reader, "miss"), max_budget=max_budget)
         if expected is None:
             assert out == "miss"
         else:
@@ -128,12 +128,9 @@ def audit_sk():
         term = app(MAKE, numeral(a), numeral(b))
         composed = abstract("hz", app(term, abstract("xn", app(SPLIT, "n", "x", "h", "z")), "z"))
         if (a, b) == (3, 5):
-            try:
-                observe(composed, (a, b))
-            except RuntimeError as error:
-                if str(error) != "Unknown: partition budget exhausted":
-                    raise
-                print("Unresolved at 500000 steps: fused Make(3,5) followed by Split")
+            observe(composed, (a, b), max_budget=700000)
+            assert costs[-1] == 684485
+            print("Split(Make(3,5)) unknown at 500000, recovered (3,5) at", costs[-1])
         else:
             observe(composed, (a, b))
     for n, probes in ((1, ()), (15, (6,)), (15, (6, 6)), (30, (6, 10))):

@@ -103,6 +103,19 @@ int main(void) {
     sk_id omega=sk_app(&p,delta,delta);
     assert(sk_checked(&p,omega,20000).status==SK_TIMEOUT);
 
+    sk_id delayed=SK_K;
+    for (unsigned i=0;i<67;i++) delayed=sk_app(&p,sk_app(&p,SK_K,delayed),omega);
+    sk_id inputs[]={delayed,omega,SK_K,SK_S}, dummy=0;
+    uint32_t values[4];
+    sk_batch retry={&p,ff,inputs,4,values};
+    sk_retry_stats stats;
+    assert(sk_tables(&retry,1));
+    assert(values[0]==((64u<<8)|SK_UNKNOWN));
+    assert(!sk_retry_unknown(&retry,SK_NONE,&dummy,1,SK_MAX_PROBE_STEPS+1,&stats));
+    assert(sk_retry_unknown(&retry,SK_NONE,&dummy,1,256,&stats));
+    assert(stats.replayed==2 && stats.decided==1 && stats.prior_steps==128);
+    assert(values[0]==((278u<<8)|3) && values[1]==((256u<<8)|SK_UNKNOWN));
+    assert(values[2]==((10u<<8)|3) && values[3]==((11u<<8)|SK_STUCK));
     sk_id base[]={SK_K,ff,sk_app(&p,sk_app(&p,SK_S,SK_S),SK_K),SK_VAR,omega,deep};
     enum { N=12347 };
     sk_id *data=malloc(3*N*sizeof(*data));

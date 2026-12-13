@@ -6,7 +6,7 @@ from pathlib import Path
 from math import isclose
 
 from bench import expected, length_matched
-from lookup import LIBRARY, find, parse
+from lookup import LIBRARY, classify, find, parse
 from terms import BOOL, forms, show, size, step
 
 
@@ -58,6 +58,10 @@ def small_checks():
         except ValueError:
             continue
         raise AssertionError(bad)
+    checks = [(("K", "S"), "K", "0")]
+    for fuel,unknown in [(64,4),(256,3)]:
+        statuses = Counter(s for s,_ in classify("0101", checks, max_fuel=fuel))
+        assert statuses["match"] == 44 and statuses["unknown"] == unknown
     for bit, term in [("1", "(SK)"), ("0", "((SS)(SK))")]:
         assert next(find("0101", [(("K", "S"), "K", bit)]))["term"] == term
 

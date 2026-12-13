@@ -96,15 +96,18 @@ print(count)
 
 The integer loop checks 409,888 combinations of input and order. The SK loop checks the two short trajectories by reading a numeral and supplying a fresh encoding at each boundary. The three steps take 6,009, 4,323 and 3,093 contractions in one order and 6,532, 5,268 and 3,776 in the other. The direct application of `Down 12` takes 6,572. In contrast, the **single unbroken terms** `3 Round 11` and `3 Reverse 11` both exhaust the 500,000-contraction observation limit. Their status under that budget is unknown. The theorem determines the answer independently.
 
+[The engine regression](../native/test_engine.py) also checks the two unbroken observations with larger budgets. In the order $(3,4)$ and $(4,3)$ they reach the free symbol `x` (the reading of zero) after exactly 916,586 and 1,002,421 contractions. Both are still unresolved one step earlier. No numeral is read or re-encoded between rounds.
+
 To try those unbroken terms, append this code to the same run.
 
 ```python
+from sk_engine import BudgetExhausted
 for a,b in ((3,4),(4,3)):
     op = app(B, (down,numeral(a)), (down,numeral(b)))
     for j in (2,3):
         try:
             print(a,b,j,run_number(app(numeral(j),op,numeral(11))))
-        except RuntimeError as error:
+        except BudgetExhausted as error:
             print(a,b,j,str(error))
 ```
 

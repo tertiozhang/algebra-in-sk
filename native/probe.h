@@ -8,10 +8,12 @@ typedef uint word;
 typedef struct { uint left, right; } sk_node;
 typedef uint2 cell;
 #define SHARED device const
+#define LOCAL thread
 #else
 typedef uint32_t word;
 typedef struct { word x,y; } cell;
 #define SHARED const
+#define LOCAL
 #endif
 
 #if defined(__METAL_VERSION__) || defined(SK_SAMPLING)
@@ -21,10 +23,9 @@ typedef struct { word x,y; } cell;
 #endif
 #define NTEMP 64
 
-static inline word table64(SHARED sk_node *nodes, word base, word root, word ff,
-                           word slot, word replacement) {
+static inline word table_bounded(SHARED sk_node *nodes, word base, word root, word ff,
+                                 word slot, word replacement, word limit, LOCAL cell *tmp) {
     word args[NARGS];
-    cell tmp[NTEMP];
     word cost=0, mask=0;
     for (word probe=0; probe<4; ++probe) {
         // S=0 K=1 L=2 R=3, then application nodes. Top of stack is a.
@@ -51,15 +52,15 @@ static inline word table64(SHARED sk_node *nodes, word base, word root, word ff,
                 mask=2*mask+(t==2);
                 break;
             }
-            // Match the archived benchmark's timeout precedence on step 64.
-            if (step==64) return (cost<<8)|17;
+            // A bare result at the limit counts. Preserve archived timeout precedence.
+            if (step==limit) return (cost<<8)|17;
             if (t>1 || n<(t==1 ? 2u : 3u)) return (cost<<8)|16;
             ++cost;
             ++step;
             word x=args[--n];
             word y=args[--n];
             if (t==0) {
-                if (used==NTEMP) return (cost<<8)|18;
+                if (used==limit) return (cost<<8)|18;
                 word z=args[--n];
                 tmp[used].x=y;
                 tmp[used].y=z;
@@ -70,6 +71,12 @@ static inline word table64(SHARED sk_node *nodes, word base, word root, word ff,
         }
     }
     return (cost<<8)|mask;
+}
+
+static inline word table64(SHARED sk_node *nodes, word base, word root, word ff,
+                           word slot, word replacement) {
+    cell tmp[NTEMP];
+    return table_bounded(nodes,base,root,ff,slot,replacement,NTEMP,tmp);
 }
 
 #ifdef __METAL_VERSION__

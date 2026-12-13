@@ -48,6 +48,7 @@ $(BUILD)/sk-old-search: ../research/reuse/search.cpp | $(BUILD)
 test: all $(BUILD)/test-sk
 	$(BUILD)/test-sk
 	SK_ENGINE=native $(PYTHON) -B test_engine.py
+	SK_ENGINE=native $(PYTHON) -B ../research/reduction_peak.py
 	SK_ENGINE=native $(PYTHON) -B test_dispatch.py
 	$(BUILD)/sk-search --cpu --check > $(BUILD)/cpu-results.txt
 	cmp ../research/reuse/results.txt $(BUILD)/cpu-results.txt

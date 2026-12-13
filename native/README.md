@@ -30,6 +30,29 @@ print(info["backend"], info["reason"])             # cpu small
 PY
 ```
 
+## 超限后怎样取回结果
+
+`try_reduce` 返回结构化结果。得到正规形时为 `ok`，步数用尽时为 `unknown`，且 `value` 为 `None`。参数错误、工作空间耗尽和两套规约器不一致仍会抛出异常。严格接口 `reduce_both` 继续返回二元组，超限时抛出可单独捕获的 `BudgetExhausted`，它继承自 `RuntimeError`。
+
+```sh
+PYTHONPATH=research python3 -B - <<'PY'
+from sk_engine import try_reduce
+a = ("s", ("s", "s"))
+t = (((a, "s"), (a, "k")), "k")
+first = try_reduce(t, 64)
+assert (first.status, first.reason, first.value) == ("unknown", "budget", None)
+r = try_reduce(t, 64, max_budget=256)
+assert (r.status, r.value) == ("ok", ("k", ("k", "k")))
+assert (r.steps, r.attempts, r.total_steps) == (248, 2, 312)
+PY
+```
+
+两个接口默认保持原预算。指定更高的 `max_budget` 后，只有首次超限才从原项重算一次。上例最后一轮用了 248 步，两轮合计 64 + 248 步。计数按一条 SK 规约路径计算，未重复计入交叉核对。更高的上限仍可能得到未知。这个例子也展示了[改变规约顺序怎样影响中间表达式的大小](../research/reduction_peak.md)。
+
+* `boolean_tables` 和 `boolean_grid` 的首轮保持每对输入 64 步。可选的 `max_budget` 范围为 64 到 4,194,303。指定更高上限后，CPU 只重算标签为 `?` 的单元，保留其所在行对 M 的替换。遇到栈上限仍可能返回 `?`。标签 `-` 表示头部已停滞，无法按指定方式读出布尔值。
+* `return_info=True` 时，`budget_replays` 记录追加预算的单元数，`budget_decided` 记录其中已得到完整表或确定停滞的单元数。单元步数取最后一轮。将这些步数求和再加上 `prior_steps`，可计入被重算单元首轮的开销。GPU 栈溢出回退另记为 `retries`。命令行搜索保留历史 64 步口径。
+* [等式合成](../research/synthesize.py) 用 `check_law` 区分共同规约结果（`proved`）、不同正规形（`refuted`）和证据不足（`unknown`）。这里检验开放项的可转换性。某个受限载体上的等式需另行验证。搜索仅接纳全部目标都已证实的候选，统计按去重的等式检查计数。[算子库查询](../research/transfer/lookup.py) 也单独报告附加测试未决的候选。两个命令都能用 `--max-steps` 追加一次预算，原有语法、大小和库的范围不变。
+
 ## 两类计算
 
 **完整正规形**由 [sk.c](sk.c) 实现。[Python 入口](../research/sk_engine.py) 用小写 `s`、`k` 和嵌套二元组表示项，其他字符串包括大写 `S`、`K` 都是自由符号。两个算法从相同输入开始，分别求完整正规形，核对状态、步数和树结构。
@@ -40,7 +63,7 @@ PY
 * 预算内最后一次收缩恰好得到正规形算成功。步数用完仍可规约则返回未知。每个池或栈至多有 2²⁴ 个槽位，遍历也有计数上限。内存或工作空间不足单独报错。超限不能据以断言发散，也不能当作数学反例。
 * [CPython 适配器](python.c) 迭代读写树，纯 C 计算阶段释放 GIL。C 调用者可使用 [sk.h](sk.h) 的接口，消费结果后将池的节点数恢复到调用前的值。
 
-**批量布尔观察**只求选择结果。按 [已有 C++ 搜索](../research/reuse/search.cpp) 的次序对每个闭项测试四对输入，假为 `S K`，真为 `K`。各行最多 64 步，按 00、01、10、11 排列，遇到第一次停滞 `-` 或未知 `?` 就停。返回标签及已执行的总步数。这个接口的标签和步数不能代替完整正规形。
+**批量布尔观察**只求选择结果。按 [已有 C++ 搜索](../research/reuse/search.cpp) 的次序对每个闭项测试四对输入，假为 `S K`，真为 `K`。首轮每对输入最多 64 步，按 00、01、10、11 排列，遇到第一次停滞 `-` 或未知 `?` 就停。返回标签及已执行的总步数。这个接口的标签和步数不能代替完整正规形。
 
 ```sh
 build/sk-search                  # auto
@@ -100,7 +123,7 @@ SK_ENGINE=native python3 -B native/bench.py --metal
 
 ### 自动调度的复核记录
 
-2026-12-13 在 Apple M5 上执行 `make -C native check-metal JOBS=6`。10 项 Python 接口与调度测试、C 单元测试、CPU 内存检查、真实 Metal 测试和项目回归均通过。自动、十核 CPU、Metal 逐行和 Metal 网格四种模式都通过 14,656,006 个候选的逐项核对，236 行标准输出分别与原始存档逐字节一致。
+2026-12-13 在 Apple M5 上执行 `make -C native check-metal JOBS=6`。14 项 Python 接口与调度测试、C 单元测试、CPU 内存检查、真实 Metal 测试和项目回归均通过。自动、十核 CPU、Metal 逐行和 Metal 网格四种模式都通过 14,656,006 个候选的逐项核对，236 行标准输出分别与原始存档逐字节一致。
 
 下面是 [bench.py](bench.py) 的 `search(True, 10)` 在同一台机器上交替启动各版本的结果。先预热一次，取随后七轮的中位数。每轮验证输出，耗时包含启动、建树、抽样、设备初始化、规约和汇总，不包含额外的 `--check`。命令行基准不构造 Python 元组或结果列表。
 

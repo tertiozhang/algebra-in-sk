@@ -7,7 +7,7 @@ import sys
 import unittest
 
 from test_engine import app, I, K, S, oracle, terms
-from sk_engine import boolean_grid, boolean_tables, reduce_both
+from sk_engine import BudgetExhausted, boolean_grid, boolean_tables, reduce_both, try_reduce
 
 METAL = os.environ.get("SK_TEST_METAL") == "1"
 DELTA = app(S, I, I)
@@ -82,11 +82,85 @@ class PythonAPI(unittest.TestCase):
     def test_python_reference_without_extension(self):
         root = Path(__file__).resolve().parents[1]
         subprocess.run([sys.executable,"-B","-c",
-                        "from sk_engine import native, reduce_both\n"
+                        "from sk_engine import native, reduce_both, try_reduce\n"
+                        "t=((('s','k'),'k'),'x')\n"
+                        "assert try_reduce(t,1).status=='unknown'\n"
+                        "assert try_reduce(t,1,max_budget=2).value=='x'\n"
                         "assert native is None\n"
                         "assert reduce_both((('k','S'),'x'),1)==('S',1)\n"
                         "assert reduce_both((('K','S'),'x'),0)[1]==0"],
                        cwd=root/"research",env=dict(os.environ,SK_ENGINE="python"),check=True)
+
+
+class BudgetSemantics(unittest.TestCase):
+    def test_248_step_example(self):
+        a = S, (S, S)
+        t = app(a, S, (a, K), K)
+        expected = (K, (K, K))
+        stop = try_reduce(t, 64)
+        self.assertEqual((stop.status, stop.reason, stop.value, stop.steps),
+                         ("unknown", "budget", None, 64))
+        for cap in (247,248,256):
+            result = try_reduce(t, 64, max_budget=cap)
+            self.assertEqual(result.attempts, 2)
+            self.assertEqual(result.steps, min(cap,248))
+            self.assertEqual(result.total_steps, 64 + result.steps)
+            if cap < 248:
+                self.assertEqual(result.status, "unknown")
+                with self.assertRaises(BudgetExhausted) as exc:
+                    reduce_both(t, 64, max_budget=cap)
+                self.assertEqual(exc.exception.budget, cap)
+            else:
+                self.assertEqual((result.status, result.value), ("ok", expected))
+                self.assertEqual(reduce_both(t, 64, max_budget=cap), (expected,248))
+        self.assertEqual(try_reduce(t, 248, max_budget=256).attempts, 1)
+
+    def test_no_false_success_or_retry_on_errors(self):
+        self.assertEqual(try_reduce(K,0).value,K)
+        self.assertEqual(try_reduce((I,"x"),0,max_budget=2).value,"x")
+        self.assertEqual(try_reduce(OMEGA,1,max_budget=256).status,"unknown")
+        with self.assertRaises(ValueError):
+            try_reduce(K,2,max_budget=1)
+        with self.assertRaises(TypeError):
+            try_reduce((K,),0,max_budget=2)
+        for limit in (63, 1<<22):
+            with self.assertRaises(ValueError):
+                boolean_tables([S],max_budget=limit)
+
+    def test_retry_only_unknown_cells(self):
+        term = "M"
+        for _ in range(67):
+            term = (K,term),OMEGA
+        patterns,defs = [term, "M", S], [K, OMEGA]
+        first = boolean_grid(patterns,defs)
+        self.assertEqual(first[0][0], ("?",64))
+        self.assertEqual(first[0][2], ("-",11))
+        for mode in (["cpu","metal"] if METAL else ["cpu"]):
+            rows,info = boolean_grid(patterns,defs,backend=mode,
+                                     max_budget=256,return_info=True)
+            self.assertEqual(rows, [[oracle(substitute(t,d),256) for t in patterns]
+                                    for d in defs])
+            self.assertEqual(rows[0][0], ("0011",278))
+            self.assertEqual(rows[1][1], ("?",256))
+            self.assertEqual((info["budget_replays"],info["budget_decided"],
+                              info["prior_steps"]), (3,1,192))
+            self.assertEqual(boolean_tables([OMEGA,K],backend=mode,max_budget=129),
+                             [("?",129),("0011",10)])
+
+    def test_undecided_equations_are_not_refutations(self):
+        from synthesize import check_law, solve
+        eq = (I,"x"), "x"
+        self.assertEqual(check_law(eq,{},1),("unknown",None))
+        status,certificate = check_law(eq,{},1,max_fuel=2)
+        self.assertEqual(status, "proved")
+        self.assertEqual(certificate[0][-1], certificate[1][-1])
+        self.assertEqual(check_law((S,K),{},0),("refuted",None))
+        self.assertEqual(check_law((OMEGA,K),{},8,max_fuel=16),("unknown",None))
+        hits,stats,_ = solve("F",["F(x)=x"],bound=1,fuel=1)
+        self.assertEqual((hits,stats["unknown"]),([],1))
+        hits,stats,_ = solve("F",["F(x)=x"],bound=1,fuel=1,max_fuel=2)
+        self.assertEqual((hits,stats["unknown"]),([{"F":I}],0))
+        self.assertEqual(stats["tested"],sum(stats[k] for k in ("proved","refuted","unknown")))
 
 
 class Scheduling(unittest.TestCase):

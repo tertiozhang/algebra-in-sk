@@ -40,7 +40,8 @@ if __name__ == "__main__":
     laws = ["F(x,x)=x","F(F(x,y),z)=F(x,F(y,z))"]
     solutions = replay("F",laws)
     assert [nf(app(upper(e["F"]),"x","y")) for e in solutions] == ["x","y"]
-    assert not solve("F",laws+["F(x,y)=F(y,x)"])[0]
+    hits, stats, _ = solve("F",laws+["F(x,y)=F(y,x)"])
+    assert not hits and stats["unknown"] == 0
     a = (("S","S"),"K")
     assert nf(app(a,"x","x")) == (("x","x"),"x")
     booleans = ("K",("S","K"))

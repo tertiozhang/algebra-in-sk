@@ -1,5 +1,6 @@
 #include "table.h"
 #include <pthread.h>
+#include <stdlib.h>
 #include <stdatomic.h>
 #include <unistd.h>
 #include "probe.h"
@@ -75,5 +76,34 @@ int sk_cpu_grid(const sk_batch *b, sk_id slot, const sk_id *variants, unsigned r
         started++;
     worker(&w);
     for (unsigned i=0; i<started; i++) pthread_join(threads[i],NULL);
+    return 1;
+}
+
+/* Optional replay of only the inconclusive cells, from the original terms.
+   Preserve decided cells, row order and the cost of the last attempt. */
+int sk_retry_unknown(const sk_batch *b, sk_id slot, const sk_id *variants,
+                     unsigned rows, unsigned limit, sk_retry_stats *stats) {
+    if (!stats || limit<=64 || limit>SK_MAX_PROBE_STEPS ||
+        !sk_valid_grid(b,slot,variants,rows)) return 0;
+    *stats=(sk_retry_stats){0};
+    cell *scratch=NULL;
+    for (unsigned j=0;j<rows;j++) {
+        uint32_t *row=b->out+(size_t)j*b->count;
+        for (uint32_t i=0;i<b->count;i++) {
+            if ((row[i]&255)!=SK_UNKNOWN) continue;
+            if (!scratch) {
+                scratch=malloc((size_t)limit*sizeof(*scratch));
+                if (!scratch) return 0;
+            }
+            stats->replayed++;
+            stats->prior_steps+=row[i]>>8;
+            uint32_t result=table_bounded(b->pool->nodes,b->pool->count,b->roots[i],
+                                          b->false_term,slot,variants[j],limit,scratch);
+            if ((result&255)==SK_RETRY) result=(result&~255u)|SK_UNKNOWN;
+            if ((result&255)!=SK_UNKNOWN) stats->decided++;
+            row[i]=result;
+        }
+    }
+    free(scratch);
     return 1;
 }

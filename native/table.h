@@ -22,6 +22,13 @@ int sk_cpu_grid(const sk_batch *b, sk_id slot, const sk_id *variants, unsigned r
                 unsigned workers);
 int sk_tables(const sk_batch *b, unsigned workers);
 
+/* Four costs share the upper 24 bits of one observation. */
+#define SK_MAX_PROBE_STEPS ((UINT32_MAX >> 8) / 4)
+typedef struct { uint32_t replayed, decided; uint64_t prior_steps; } sk_retry_stats;
+/* Requires a completed CPU grid in b->out, or a copy of the Metal results. */
+int sk_retry_unknown(const sk_batch *b, sk_id slot, const sk_id *variants,
+                     unsigned rows, unsigned limit, sk_retry_stats *stats);
+
 #ifdef __APPLE__
 /* One Metal context per caller. Reuse across batches to amortize compilation.
    Retries are rerun in full on CPU before returning. */
