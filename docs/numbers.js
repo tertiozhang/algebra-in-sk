@@ -2912,6 +2912,42 @@
   }
   drawMatching();
 
+  const inspectRatios = Symbolic.ratioTools(SK_NUMBERS);
+  const gpTarget = el("gpTarget");
+  const examples = [36,32,288,800,900,8,12,72];
+  for (const n of [...examples,...Array.from({length:128},(_,i)=>i+1).filter(n=>!examples.includes(n))])
+    gpTarget.add(new Option(n,n));
+  function showRatios() {
+    const n = Number(gpTarget.value), whole = el("gpScope").value==="whole";
+    const {keep,a,b,r,count,strict,earlier,factors} = inspectRatios(n);
+    const display = factors.map(([p,e])=>p+"^"+e).join(" × ");
+    const ternary = factors.map(([,e])=>e.toString(3)).join(", ");
+    el("gpPowers").textContent = n===1 ? "1 has no prime factors." :
+      n+" = "+display+"   ·   Exponents in base three: "+ternary;
+    const rows = earlier.filter(([u,v])=>!whole || v%u===0);
+    el("gpStatus").textContent = keep ? "Keep "+n+". No earlier pair completes a progression." :
+      "Skip "+n+". "+rows.length+" earlier "+(rows.length===1 ? "pair works." : "pairs work.");
+    const gcd = (s,t)=>t ? gcd(t,s%t) : s;
+    el("gpRows").replaceChildren(...rows.map(([u,v])=>{
+      const row = document.createElement("div"), triple = document.createElement("strong");
+      const ratio = document.createElement("span"), choice = document.createElement("small");
+      const d=gcd(u,v);
+      triple.textContent = u+" → "+v+" → "+n;
+      ratio.textContent = "× "+(v/d)+(u===d ? "" : "/"+(u/d));
+      if (a===u && b===v) {
+        row.className="gpChoice";
+        choice.textContent = "SK choice";
+        ratio.textContent = "× "+r;
+      }
+      row.append(triple,ratio,choice);
+      return row;
+    }));
+    el("gpTotal").textContent = "SK count before checking order or ratio: "+count+
+      ". SK count of earlier pairs with an integer ratio: "+strict+".";
+  }
+  el("gpScope").onchange = gpTarget.onchange = showRatios;
+  showRatios();
+
   const inspectComplexity = Symbolic.complexityTools(SK_NUMBERS);
   function showComplexity() {
     const n = Number(el("icLevel").value), mode = el("icMode").value;

@@ -7665,6 +7665,90 @@ min      60  31  10   6  16  13  66  18  24  11  70
 [试着再添一个 2](https://tertiozhang.github.io/algebra-in-sk/#numbers/product-sum)。添到第六个时，最小值有五种拼法，此后这五种会一直保留。换一批起始数字，并列最优的拼法可以任意多。[一般证明](../../research/product_sum.md#arbitrarily-many-minimizers)
 <!-- product-sum-end -->
 
+<!-- greedy-ratios-start -->
+## 为什么 36 会被跳过两次？
+
+从 1 开始，依次把数写在纸上。每写一个新数，先看看能不能从已经留下的数里挑出两个，连同新数，从小到大每次乘同一个数。能就跳过它。比如 1、2、3 都留下，4 要跳过，因为 1 乘 2 得 2，再乘 2 得 4。这样的三个数叫作**等比数列**，每次乘的数叫作**公比**。
+
+能不能直接看 36，连前面那张纸都不用翻？下面给每个数换一种写法，把它存成能接收问题的 SK 项。方括号里的字母依次接收输入。先看定义，再慢慢拆开。
+
+```text
+I      := S K K
+B      := S (K S) K
+0      := K I
+1      := I
+2      := S B I
+3      := S B 2
+Add    := B S (B B)
+End    := K I
+Pack   := [p e t r] B (r p e) (t r)
+E2     := [u v w z] w z
+E5     := [u v w z] w (v z)
+T32    := Pack 2 E5 End
+T36    := Pack 2 E2 (Pack 3 E2 End)
+Grow   := [c x] B c (B x (B x x))
+First  := [p e] e (Grow 1) (Grow p) (Grow 1) 1
+Ratio  := [p e] e (Grow 1) (Grow 1) (Grow p) 1
+Keep   := [p e] e I I (K 0) 1
+Middle := [t] B (t First) (t Ratio)
+```
+
+`B` 在这里做乘法。`Pack` 收进一个素数、它出现的次数和剩下的部分。32 是五个 2 相乘，36 是两个 2 和两个 3 相乘。问 `Keep`，1 表示留下，0 表示跳过。若跳过，再问是哪两个数挡住了它，以及每次乘几。
+
+```text
+T32 Keep    ⇓ 0
+T32 First   ⇓ 8
+T32 Ratio   ⇓ 2
+Middle T32  ⇓ 16
+T36 Keep    ⇓ 0
+T36 First   ⇓ 1
+T36 Ratio   ⇓ 6
+Middle T36  ⇓ 6
+```
+
+所以 8、16、32 每次乘 2，1、6、36 每次乘 6。
+
+**为什么用 E5 代替 5？** 在三进制里，三个一捆。五个物品可以捆成一捆，余下两个，写成 12。把每一位当作一个动作，遇到 0、1、2 就分别用 u、v、w。于是 `E5` 先做 v 再做 w。它把下一步做什么交给提问的人。
+
+`Grow c x` 给出 c × x × x × x。从 1 开始，`First` 在读到 1 时多乘一个素数，`Ratio` 在读到 2 时才多乘。对 32 里的素数 2，前者先得到 2，再算 2 × 2 × 2 得 8。后者先得到 1，再得到 2。把这两个结果相乘，得到中间的 16。
+
+**还有别的答案吗？** 16、24、36 每次都乘 3/2。这一组也能挡住 36。即使只允许整数公比，第一组仍然够用。再看 32，除了 8、16、32，还有 2、8、32。所以这套读法会交出一份理由，未必交出最小的起点。
+
+可以让同一份指数去做计数。先允许三个数相等或倒过来，只要求前两个数 a、b 都能留下，且 b × b 等于 a 乘以目标。每个素数分别计数，最后相乘。
+
+```text
+Pair  := [x y f] f x y
+J0    := [t] t ([x y] Pair x x)
+J1    := [t] t ([x y] Pair x (Add x y))
+J2    := [t] t ([x y] Pair (Add x y) y)
+Count := [p e] e J0 J1 J2 (Pair 1 1) K
+
+T32 Count   ⇓ 3
+T36 Count   ⇓ 4
+```
+
+一对数的左格存当前指数的答案，右格存指数加一的答案。读 36 的一个指数 2，`J2` 把 (1, 1) 变成 (2, 1)。取左格 2，两个素数合起来得到 2 × 2 = 4。四对分别是 (1, 6)、(16, 24)、(81, 54)、(1296, 216)。只有前两对出现在 36 之前。
+
+**如果只允许整数公比，能直接数出前面的数对吗？** 可以，换成三个格子。
+
+```text
+Triple := [x y z f] f x y z
+Head   := [x y z] x
+R0     := [t] t ([x y z] Triple x y y)
+R1     := [t] t ([x y z] Triple x y (Add x z))
+R2     := [t] t ([x y z] Triple (Add x z) (Add x z) z)
+Whole  := [p e] e R0 R1 R2 (Triple 1 0 0) Head
+Strict := [t] t Keep (K 0) (t Whole)
+
+Strict T32  ⇓ 2
+Strict T36  ⇓ 1
+```
+
+只盯住一个素数。第一格数公比里这个素数的指数至少为零的选法，第二格只数它大于零的选法，第三格是把目标指数加一后再按第二格的规则数。读 32 的指数 12（三进制），先用 `R1` 把 (1, 0, 0) 变成 (1, 0, 1)，再用 `R2` 变成 (2, 2, 1)。取第一格就得到两种。对于 36，每个素数都只做一次 `R2`，第一格都是 1。把它们相乘，得到一种。若目标本来就会留下，唯一的数对是三个数相等的情形，`Strict` 直接返回零。
+
+[试试 288 和 800](https://tertiozhang.github.io/algebra-in-sk/#numbers/greedy-ratios) · [计数动作的来由和完整证明](../../research/greedy_ratios.md#one-digit-at-a-time)
+<!-- greedy-ratios-end -->
+
 <!-- integer-complexity-start -->
 ## 把每个 1 都换成 2，答案还一样吗？
 

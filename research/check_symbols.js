@@ -11,6 +11,34 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const inspect = Symbolic.ratioTools(SK_NUMBERS);
+  const kept = new Set();
+  for (let n=1;n<=900;n++) {
+    let blocked=false;
+    for (let r=2;r*r<=n;r++)
+      if (kept.has(n/r) && kept.has(n/(r*r))) blocked=true;
+    if (!blocked) kept.add(n);
+    if (n>128 && ![288,800,900].includes(n)) continue;
+    const {keep,a,r,b,count,strict,earlier,factors} = inspect(n);
+    assert.equal(strict,earlier.filter(([u,v])=>v%u===0).length);
+    assert.equal(keep,Number(!blocked));
+    assert.equal(r===1,!!keep);
+    assert.equal(a*r,b);
+    assert.equal(b*r,n);
+    assert.ok(kept.has(a) && kept.has(b));
+    const counts=[1,1,2,1,1,3,2,2,3,1];
+    assert.equal(count,factors.reduce((s,[p,e])=>s*counts[e],1));
+    for (const [u,v] of earlier) assert.ok(u<v && v<n && v*v===u*n && kept.has(u) && kept.has(v));
+  }
+  for (const [n,pairs] of [[32,[[2,8],[8,16]]],[36,[[1,6],[16,24]]],
+      [288,[[2,24],[8,48],[162,216]]],[800,[[2,40],[8,80]]],
+      [900,[[1,30],[16,120],[81,270],[625,750]]]]) {
+    assert.equal(JSON.stringify(inspect(n).earlier),JSON.stringify(pairs));
+  }
+  console.log("Greedy progression witnesses, integer ratios and unoriented counts for 131 targets");
+}
+
+{
   const inspect = Symbolic.complexityTools(SK_NUMBERS);
   let checks = 0;
   for (const n of [11,33]) {

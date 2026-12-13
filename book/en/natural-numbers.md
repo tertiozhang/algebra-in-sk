@@ -7665,6 +7665,90 @@ Every entry in the last row exceeds the allowance p−61 above it. This rules ou
 [Try adding another 2](https://tertiozhang.github.io/algebra-in-sk/#numbers/product-sum). At the sixth step there are five ways to attain the minimum, and those five persist forever. With other starting numbers we can get as many ties as we like. [General proof](../../research/product_sum.md#arbitrarily-many-minimizers)
 <!-- product-sum-end -->
 
+<!-- greedy-ratios-start -->
+## Why does 36 get skipped twice?
+
+Write down the positive integers in order, starting at 1. Before adding a number, look for two numbers you kept that would lead up to it by multiplying twice by the same factor greater than 1. If you find them, skip the new number. You keep 1, 2 and 3. You skip 4 because 1 times 2 gives 2, and 2 times 2 gives 4. The three numbers form a **geometric progression**. The factor is its **common ratio**.
+
+Can you decide about 36 without looking back at the list? Store the number as an SK term that accepts questions. The letters in square brackets receive inputs in order.
+
+```text
+I      := S K K
+B      := S (K S) K
+0      := K I
+1      := I
+2      := S B I
+3      := S B 2
+Add    := B S (B B)
+End    := K I
+Pack   := [p e t r] B (r p e) (t r)
+E2     := [u v w z] w z
+E5     := [u v w z] w (v z)
+T32    := Pack 2 E5 End
+T36    := Pack 2 E2 (Pack 3 E2 End)
+Grow   := [c x] B c (B x (B x x))
+First  := [p e] e (Grow 1) (Grow p) (Grow 1) 1
+Ratio  := [p e] e (Grow 1) (Grow 1) (Grow p) 1
+Keep   := [p e] e I I (K 0) 1
+Middle := [t] B (t First) (t Ratio)
+```
+
+Here `B` multiplies. Give `Pack` a prime, a description of how often it occurs, and the remaining factors. To make 32, use five copies of 2. For 36, use two copies each of 2 and 3. Ask `Keep` for 1 to keep or 0 to skip. If you skip a number, ask for the two earlier numbers and their ratio.
+
+```text
+T32 Keep    ⇓ 0
+T32 First   ⇓ 8
+T32 Ratio   ⇓ 2
+Middle T32  ⇓ 16
+T36 Keep    ⇓ 0
+T36 First   ⇓ 1
+T36 Ratio   ⇓ 6
+Middle T36  ⇓ 6
+```
+
+So 8, 16, 32 multiply by 2 each time. The numbers 1, 6, 36 multiply by 6.
+
+**Why E5 for five?** In base three we make bundles of three. Five objects make one bundle with two left over, written 12. Give each digit an action, u for 0, v for 1 and w for 2. Now `E5` applies v and then w. The person asking the question gets to choose the actions.
+
+`Grow c x` gives c × x × x × x. Start at 1. The reader `First` multiplies by an extra copy of the prime at digit 1. The reader `Ratio` does that at digit 2. For the prime 2 in 32, the first reader gets 2, then 2 × 2 × 2 = 8. The second gets 1, then 2. Multiply these answers to get the middle number, 16.
+
+**Could other pairs work?** The numbers 16, 24, 36 multiply by 3/2 each time. That gives a second reason to skip 36. If we allow only integer ratios, the first reason still works. For 32 we also have 2, 8, 32. Our reader gives one reason and can miss the smallest starting point.
+
+Ask the same exponent to count. For now allow ties and reverse order. Require both a and b to belong to the kept set and b × b to equal a times the target. Count separately for each prime, then multiply.
+
+```text
+Pair  := [x y f] f x y
+J0    := [t] t ([x y] Pair x x)
+J1    := [t] t ([x y] Pair x (Add x y))
+J2    := [t] t ([x y] Pair (Add x y) y)
+Count := [p e] e J0 J1 J2 (Pair 1 1) K
+
+T32 Count   ⇓ 3
+T36 Count   ⇓ 4
+```
+
+The left slot stores the count at the current exponent and the right slot stores the count at the next exponent. For each exponent 2 in 36, `J2` changes (1, 1) to (2, 1). Read 2 from the left slot, so the two primes give 2 × 2 = 4. The four pairs are (1, 6), (16, 24), (81, 54) and (1296, 216). Only the first two occur before 36.
+
+**Can we count earlier pairs with an integer ratio directly?** Three slots suffice.
+
+```text
+Triple := [x y z f] f x y z
+Head   := [x y z] x
+R0     := [t] t ([x y z] Triple x y y)
+R1     := [t] t ([x y z] Triple x y (Add x z))
+R2     := [t] t ([x y z] Triple (Add x z) (Add x z) z)
+Whole  := [p e] e R0 R1 R2 (Triple 1 0 0) Head
+Strict := [t] t Keep (K 0) (t Whole)
+
+Strict T32  ⇓ 2
+Strict T36  ⇓ 1
+```
+
+Watch a single prime. The first slot counts choices where its exponent in the ratio is at least zero. The second counts only strictly positive exponents in the ratio. The third uses the second rule with the target exponent increased by one. For 32 read the exponent 12 in base three. First `R1` takes (1, 0, 0) to (1, 0, 1). Then `R2` gives (2, 2, 1). Read two choices from the first slot. For 36 both primes apply only `R2`, so each first slot gives 1. Multiplying gives one choice. If the target is kept, the only pair gives a tie and `Strict` returns zero.
+
+[Compare 288 and 800](https://tertiozhang.github.io/algebra-in-sk/#numbers/greedy-ratios) · [Why these counting actions work](../../research/greedy_ratios.md#one-digit-at-a-time)
+<!-- greedy-ratios-end -->
+
 <!-- integer-complexity-start -->
 ## What changes when every 1 becomes a 2?
 

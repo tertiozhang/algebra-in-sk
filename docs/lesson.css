@@ -930,3 +930,10 @@
 #icRows details[open] summary small:before{content:"▾ "}
 #icRows details p{font:.9rem/1.6 var(--mono);overflow-wrap:anywhere;margin:.65rem 0 0}
 @media(max-width:540px){#icRows summary{grid-template-columns:1fr auto}#icRows summary small{grid-column:1/-1}}
+
+#gpRows{display:grid;gap:.38rem}
+#gpRows>div{display:grid;grid-template-columns:minmax(0,1fr) 5rem 6rem;align-items:center;gap:.4rem;background:#f3f5fa;border-radius:6px;padding:.55rem .8rem;font-variant-numeric:tabular-nums}
+#gpRows .gpChoice{background:#e1f5ed;color:#125844}
+#gpRows small{text-align:right;font-weight:600}
+#gpTotal,#gpPowers{font-size:.92rem}
+@media(max-width:520px){#gpRows>div{grid-template-columns:1fr auto}#gpRows small:not(:empty){text-align:left;grid-column:1/-1}#gpRows small:empty{display:none}}

@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=ones1">
-  <script defer src="actions.js?v=ones1"></script>
-  <script defer src="symbols.js?v=ones1"></script>
-  <script defer src="numbers.js?v=ones1"></script>
-  <script defer src="atlas.js?v=ones1"></script>
+  <link rel="stylesheet" href="lesson.css?v=ratio1">
+  <script defer src="actions.js?v=ratio1"></script>
+  <script defer src="symbols.js?v=ratio1"></script>
+  <script defer src="numbers.js?v=ratio1"></script>
+  <script defer src="atlas.js?v=ratio1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -2034,6 +2034,31 @@ End reading = Ends d (L−d) R</div>
             <p>Python finds the five possible rows. The SK term Open builds the available lists, and Report checks their value and length through step 4. JavaScript verifies the arithmetic and searches all smaller candidates at every displayed step.</p>
             <div class="skline">Open t j l = Top (j Pop (t Push (Cons l Nil)))</div>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/product_sum.md">Why the fifth row is the last, and how to get arbitrarily many ties ↗</a>
+          </details>
+        </section>
+        <section class="logicLab" id="greedy-ratios" aria-labelledby="gpTitle">
+          <h2 id="gpTitle">Why does 36 get skipped twice?</h2>
+          <p>Start at 1 and work upwards. Skip a number if it completes a three-term geometric progression with two earlier numbers you kept. Both jumps must multiply by the same ratio greater than 1.</p>
+          <div class="logicInputs">
+            <label>Number <select id="gpTarget"></select></label>
+            <label>Allow <select id="gpScope">
+              <option value="all">All rational ratios</option>
+              <option value="whole">Integer ratios only</option>
+            </select></label>
+          </div>
+          <div aria-live="polite">
+            <p id="gpPowers"></p>
+            <p id="gpStatus"></p>
+            <div id="gpRows"></div>
+            <p id="gpTotal"></p>
+          </div>
+          <details>
+            <summary>Which part runs in SK?</summary>
+            <p>Write each prime exponent in base three. A digit 2 forces a skip. Copy the places marked 1 into the first number and the places marked 2 into the ratio, using a 1 at each copied place. For 32 = 2⁵, the exponent 5 reads 12 in base three. It splits into 10 and 1, giving 2³ = 8 and a ratio of 2.</p>
+            <div class="skline">T Keep · T First · T Ratio · Middle T · T Count · Strict T</div>
+            <p>The browser supplies the prime factors and runs six SK readings on a single term T. Count includes every solution of b² = a × target with a and b in the greedy set, even ties and pairs above the target. Strict keeps three running counts for each prime and returns the number of earlier pairs with an integer ratio. A separate JavaScript replay lists the earlier pairs and highlights the SK choice.</p>
+            <p>Compare 288 and 800. The prime exponents match, but the numbers in the pairs change order.</p>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/greedy_ratios.md">Why both rules keep exactly the same numbers ↗</a>
           </details>
         </section>
         <section class="logicLab" id="integer-complexity" aria-labelledby="icTitle">
