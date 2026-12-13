@@ -153,6 +153,7 @@ function select() {
     if (view === "gcd-assignments") $("gcd-assignments").scrollIntoView({block:"start"});
     if (view === "representatives") $("representatives").scrollIntoView({block:"start"});
     if (view === "prime-multiplier") $("prime-multiplier").scrollIntoView({block:"start"});
+    if (view === "product-sum") $("product-sum").scrollIntoView({block:"start"});
     if (view === "word-rings") $("word-rings").scrollIntoView({block:"start"});
     if (view === "degree-lists") $("degree-lists").scrollIntoView({block:"start"});
     if (view === "lattice-area") $("lattice-area").scrollIntoView({block:"start"});

@@ -7590,6 +7590,81 @@ B 1 (B 3 (B 7 (B 1 I))) f x  ⇓  f⁽²¹⁾ x
 
 Using only primes that had never appeared would have cost 7 × 11. **Since 15 can take 5, we can reuse its factor 3 on another card.** [Replace 15 with 35](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-multiplier) · [Why descending order always gives the minimum](../../research/prime_multiplier.md#one-scan-gives-a-lower-bound-at-every-threshold)
 
+<!-- product-sum-start -->
+## How many ways can the same minimum win?
+
+Write down 61 positive integers. Repetitions are allowed. Add them all, then multiply them all. The two answers must agree and be as small as possible. Reordering the list counts as the same solution.
+
+Recall [two triples with the same sum and product](#can-three-numbers-hide-behind-the-same-sum-and-product). Both 1, 6, 6 and 2, 2, 9 add to 13 and multiply to 36. Append a 2 to each. The sum is now 15 and the product is 72. **Append 57 ones and the sum catches up with the product.** Count the four earlier numbers too and we have exactly 61. There is a third way. Take 3, 3, 8 and 58 ones!
+
+Let SK list the three solutions. To save writing out the ones, subtract one from each entry and keep only positive results. For example, 6, 6 becomes 5, 5. We can work out how many ones to include at the end.
+
+<details>
+<summary>Expand the definitions of numbers, pairs and lists</summary>
+
+```text
+I        := S K K
+0        := K I
+1        := I
+B        := S (K S) K
+N        := S B
+Add      := B S (B B)
+Pair     := [a b h] h a b
+Nil      := 0
+Cons     := [x t c h] c x t
+Act      := [g f l x t] f x (g g f l t)
+Step     := [g f l t] t (Act g f l) l
+FoldList := Step Step
+```
+
+Start at 1 and use `N` repeatedly to add one. Brackets name the inputs. `Cons` puts an item at the front of a list, and `Nil` is the empty list. `FoldList` starts with a value at the end and combines each item with the result for the rest of the list.
+
+</details>
+
+```text
+Top      := [w] w K Nil
+Pop      := [w] w 0 Nil
+Push     := [w] Cons (Cons 1 (Top w)) w
+Open     := [t j l] Top (j Pop (t Push (Cons l Nil)))
+Factors  := FoldList ([x t] Cons (N x) t) Nil
+Put      := [x w] w ([a n] Pair (Add x (B (N x) a)) (Add n (B x a)))
+State    := FoldList Put (Pair 0 1)
+Report   := [l] State l ([a n] Cons (N a) (Cons n Nil))
+```
+
+Write 72 as 9 × 2 × 2 × 2. We have three twos to spend. Let `t` count the available twos and `j` count the twos already inside the chosen numbers. The 9 uses none. Each 6 in the second list uses one. The 8 in 3, 3, 8 uses three.
+
+`Push` copies the top list, adds a 1 (the code for 2) at the front and stacks this new list above the original. `Pop` removes the top list. In `Open`, the number t performs the pushes and j performs the pops. If there are enough twos, the top list now includes exactly t−j extra twos. Otherwise we read an empty list. `Factors` adds one back to each code. On nonempty inputs, `Report` computes the common value and total length directly from the codes.
+
+```text
+Nine   := Cons 8 Nil
+Sixes  := Cons 5 (Cons 5 Nil)
+Third  := Cons 2 (Cons 2 (Cons 7 Nil))
+
+Factors (Open 2 3 Third) ⇓ []
+Factors (Open 3 0 Nine)   ⇓ [2,2,2,9]
+Factors (Open 3 2 Sixes)  ⇓ [2,6,6]
+Factors (Open 3 3 Third) ⇓ [3,3,8]
+Report  (Open 3 0 Nine)   ⇓ [72,61]
+Report  (Open 3 2 Sixes)  ⇓ [72,61]
+Report  (Open 3 3 Third) ⇓ [72,61]
+```
+
+The first line gives us only two twos, too few to make an 8. With one more, the third solution appears. Take 2, 2, 2, 9 from the second line. Their product is 72. Subtracting one from each leaves 1, 1, 1, 8, a total of 11. For the sum to reach 72 we need 72−11 = 61 entries.
+
+**Why is 72 the minimum?** The sum of 61 positive integers is at least 61. If the common value is p, subtracting one from each entry leaves a total of p−61. We need only split each number from 61 through 71 into factors greater than one and check those totals. For instance, 70 splits into 2, 5, 7. Subtracting one from each leaves 11, already more than 9. Combining factors a and b increases the total left over by (a−1)(b−1). Splitting each candidate all the way down to primes therefore gives the smallest possible total, shown in the last row.
+
+```text
+p        61  62  63  64  65  66  67  68  69  70  71
+p−61      0   1   2   3   4   5   6   7   8   9  10
+min      60  31  10   6  16  13  66  18  24  11  70
+```
+
+Every entry in the last row exceeds the allowance p−61 above it. This rules out all smaller values.
+
+[Try adding another 2](https://tertiozhang.github.io/algebra-in-sk/#numbers/product-sum). At the sixth step there are five ways to attain the minimum, and those five persist forever. With other starting numbers we can get as many ties as we like. [General proof](../../research/product_sum.md#arbitrarily-many-minimizers)
+<!-- product-sum-end -->
+
 ## Why does allowing four add three assignments?
 
 Number four people and four slots from 1 to 4. Allow a person to take a slot if their numbers have no shared divisor larger than 1. For instance, person 2 can take slot 3, but not slot 4, because 2 divides both 2 and 4. The largest shared divisor is called the **greatest common divisor**, or gcd.

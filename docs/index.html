@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=prices1">
-  <script defer src="actions.js?v=prices1"></script>
-  <script defer src="symbols.js?v=prices1"></script>
-  <script defer src="numbers.js?v=prices1"></script>
-  <script defer src="atlas.js?v=prices1"></script>
+  <link rel="stylesheet" href="lesson.css?v=sumties1">
+  <script defer src="actions.js?v=sumties1"></script>
+  <script defer src="symbols.js?v=sumties1"></script>
+  <script defer src="numbers.js?v=sumties1"></script>
+  <script defer src="atlas.js?v=sumties1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -2011,6 +2011,29 @@ End reading = Ends d (L−d) R</div>
             <p>JavaScript lists the legal slots for each prime and checks the lower bounds. The same SK term computes the assignment and the multiplier using two different ways of reading the result.</p>
             <div class="skline">Assign = Run K Cons Nil<br>Price = Run 0 B I</div>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_multiplier.md">SK definitions and proof for any list ↗</a>
+          </details>
+        </section>
+        <section class="logicLab" id="product-sum" aria-labelledby="psTitle">
+          <h2 id="psTitle">How many ways can the same minimum win?</h2>
+          <p>Use a fixed number of positive integers. Their sum and product must agree. Make that common value as small as possible.</p>
+          <p>Start with 1, 6, 6 or 2, 2, 9. Both add to 13 and multiply to 36. Add a 2 at each step, then fill the gap with ones. Watch for other ways to reach the same value.</p>
+          <div class="logicInputs">
+            <label>Twos added <select id="psLevel"></select></label>
+            <button type="button" id="psStart">Start at 36</button>
+            <button type="button" id="psNext">Add a 2</button>
+            <button type="button" id="psFive">First five-way tie</button>
+          </div>
+          <div aria-live="polite">
+            <h3 id="psHeadline"></h3>
+            <p id="psVerdict"></p>
+            <div id="psForms"></div>
+          </div>
+          <details>
+            <summary>Why do new rows appear?</summary>
+            <p>Each row needs a certain number of factors of 2 inside its larger numbers. The row 3 × 3 × 8 needs three. The row 3 × 3 × 4 × 4 × 4 × 4 needs eight. Every extra factor of 2 can stand on its own.</p>
+            <p>Python finds the five possible rows. The SK term Open builds the available lists, and Report checks their value and length through step 4. JavaScript verifies the arithmetic and searches all smaller candidates at every displayed step.</p>
+            <div class="skline">Open t j l = Top (j Pop (t Push (Cons l Nil)))</div>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/product_sum.md">Why the fifth row is the last, and how to get arbitrarily many ties ↗</a>
           </details>
         </section>
         <section class="logicLab" id="word-rings" aria-label="Universal word rings">

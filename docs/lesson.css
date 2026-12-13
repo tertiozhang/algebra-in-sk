@@ -909,3 +909,10 @@
 #pxProof strong{font:600 1.2rem/1.6 var(--mono)}
 #pxBounds p{margin:8px 0}
 @media(max-width:780px){#pxProof{grid-template-columns:repeat(2,1fr)}}
+
+#psForms{display:grid;gap:7px}
+#psForms div{padding:.65rem .85rem;background:#eff8f5;border-left:3px solid #319474;border-radius:5px}
+#psForms strong,#psForms span{display:block;font:500 .94rem/1.55 var(--mono);color:var(--ink)}
+#psForms span{font-size:.84rem;color:var(--sub)}
+#psForms small{float:right;color:#12674f;font-weight:650;margin-left:.6rem}
+@media(max-width:540px){#psForms small{float:none;display:block;margin-left:0}}

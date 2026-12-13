@@ -114,6 +114,7 @@ from degree_lists import build as degree_list_terms
 from word_rings import build as word_ring_terms
 from distinct_representatives import build as representative_terms
 from prime_multiplier import build as multiplier_terms
+from product_sum import build as product_sum_terms
 from gcd_assignments import build as gcd_assignment_terms
 from pascal_lcm import build as pascal_lcm_terms
 from least_divisor_counts import build as least_divisor_terms
@@ -435,6 +436,7 @@ if __name__ == "__main__":
     numbers["wordRings"] = word_ring_terms()
     numbers["representatives"] = representative_terms()
     numbers["primeMultiplier"] = multiplier_terms()
+    numbers["productSum"] = product_sum_terms()
     numbers["gcdAssignments"] = gcd_assignment_terms()
     numbers["pascalLcm"] = pascal_lcm_terms()
     numbers["leastDivisorCounts"] = least_divisor_terms()

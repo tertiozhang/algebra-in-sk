@@ -240,6 +240,8 @@
 
 [给每张牌一个不同的素数，最少要同乘几？](book/zh/natural-numbers.md#给每张牌一个不同的素数最少要同乘几) 把 2、4、8、15 都乘上 21 就能分配不同的素因子。只数两次，就能排除所有更小的乘数。[换一张牌](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-multiplier) · [研究日志](研究日志.md#prime-multiplier)
 
+[最小值可以有多少种拼法？](book/zh/natural-numbers.md#最小值可以有多少种拼法) 61 个数相加与相乘都得 72，恰有三种最优拼法。不断添 2 并补足 1，最优拼法最终会稳定。换一组起始数字，并列最优的拼法可以任意多。[动手试算](https://tertiozhang.github.io/algebra-in-sk/#numbers/product-sum) · [研究日志](研究日志.md#product-sum)
+
 [八个字母能装下所有三字母词吗？](book/zh/natural-numbers.md#八个字母能装下所有三字母词吗) 用一个 SK 项构造最短的环，改变每处最后一次选择，看它为什么会走完或提前停止。[试走一圈](https://tertiozhang.github.io/algebra-in-sk/#numbers/word-rings)
 
 [每个人都能交到指定数量的朋友吗？](book/zh/natural-numbers.md#每个人都能交到指定数量的朋友吗) 从一串自然数构造带编号的关系图，再用两条边把两个三人圈连成一个六人环。[尝试换边](https://tertiozhang.github.io/algebra-in-sk/#numbers/degree-lists)
@@ -439,7 +441,7 @@ python3 -B verify.py
 
 第一条命令会找到 K 和 S K，并打印规约过程。第二条同时寻找一种打包方式和两个解包算子。[求解器](research/synthesize.py)默认搜索至多三个叶子的函数体，每侧至多规约 64 步。找到公共规约结果可以作为证明，预算耗尽时结论仍然是未知。
 
-`verify.py` 依次运行 194 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 依次运行 195 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

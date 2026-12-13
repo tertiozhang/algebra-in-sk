@@ -2912,6 +2912,38 @@
   }
   drawMatching();
 
+  const productSum = Symbolic.productSumTools(SK_NUMBERS);
+  const psLevel = el("psLevel");
+  for (let i=0;i<=10;i++) psLevel.add(new Option(i,i));
+  function showProductSum(r) {
+    const {k,p,min,shown,smaller} = productSum(r);
+    psLevel.value = r;
+    el("psNext").disabled = r===10;
+    el("psHeadline").textContent = k+" numbers · minimum "+min;
+    el("psVerdict").textContent = smaller ?
+      "Both rows give "+p+". A smaller value works. Use "+smaller.join(", ")+" and "+
+        (k-smaller.length)+" ones to get "+min+"." :
+      shown.length+" different lists attain the minimum. Reordering a list does not count.";
+    el("psForms").replaceChildren(...shown.map(({xs,ones,j})=>{
+      const line = document.createElement("div"), a = document.createElement("strong");
+      const b = document.createElement("span");
+      a.textContent = xs.join(" × ")+" = "+p;
+      b.textContent = xs.join(" + ")+" + "+ones+" ones = "+p;
+      if (r && j===r+2) {
+        const badge = document.createElement("small");
+        badge.textContent = "New at this step";
+        line.append(badge);
+      }
+      line.append(a,b);
+      return line;
+    }));
+  }
+  psLevel.onchange = ()=>showProductSum(Number(psLevel.value));
+  el("psStart").onclick = ()=>showProductSum(0);
+  el("psNext").onclick = ()=>showProductSum(Number(psLevel.value)+1);
+  el("psFive").onclick = ()=>showProductSum(6);
+  showProductSum(1);
+
   const priceCards = Symbolic.primeMultiplierTools(SK_NUMBERS);
   const priceInputs = Array.from("ABCD",name=>{
     const label = document.createElement("label"), box = document.createElement("select");

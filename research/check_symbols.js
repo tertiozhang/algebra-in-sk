@@ -11,6 +11,35 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const solve = Symbolic.productSumTools(SK_NUMBERS);
+  let checked = 0;
+  for (let r=0;r<=10;r++) {
+    const {p,k,shown,min,smaller} = solve(r);
+    assert.equal(p,36*2**r);
+    assert.equal(k,p-10-r);
+    assert.equal(min,r ? p : 32);
+    if (!r) assert.deepEqual(Array.from(smaller),[2,2,2,4]);
+    else assert.equal(smaller,null);
+    // Independently enumerate all multiplicative partitions at the displayed value.
+    const expected = [];
+    function visit(q,low,d,xs) {
+      if (q===1 && d===0) expected.push(xs.join(","));
+      for (let x=low;x<=d+1 && x<=q;x++) if (q%x===0)
+        visit(q/x,x,d-x+1,[...xs,x]);
+    }
+    visit(p,2,p-k,[]);
+    assert.deepEqual(Array.from(shown,o=>o.xs.join(",")).sort(),expected.sort());
+    for (const {xs,ones} of shown) {
+      assert.equal(xs.length+ones,k);
+      assert.equal(xs.reduce((a,b)=>a+b,ones),p);
+      assert.equal(xs.reduce((a,b)=>a*b,1),p);
+      checked++;
+    }
+  }
+  console.log("Product-sum witnesses across 11 levels:",checked);
+}
+
+{
   const inspect = Symbolic.primeMultiplierTools(SK_NUMBERS);
   const domain = [1,2,3,4,5,6,7,8,10,14,15,21,30,35,42,70,105,210];
   function brute(cards, i=0, ps=[2,3,5,7]) {

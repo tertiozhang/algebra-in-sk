@@ -236,6 +236,8 @@
 
 [分配不同素因子的最小乘数](research/prime_multiplier.py) 按素数从大到小改派，用同一 SK 项给出标签和最小乘数。另用最大公因数核对下界。加 `--full` 复算所有四张牌与四个素数的关联表。[证明](research/prime_multiplier.md) · [研究日志](研究日志.md#prime-multiplier)
 
+[和与积相等时的全部最小拼法](research/product_sum.py) 按因子减一后的总数剪枝，用素因子与二次幂界排除更小值。SK 生成不同的最优清单并计算共同值和项数。证明并列最优解数无统一上界。[证明](research/product_sum.md) · [研究日志](研究日志.md#product-sum)
+
 [包含所有定长词的最短环](research/word_rings.py) 用 SK 从字母数和词长生成环，由最后出口判断遍历是否完整并计算旋转等价类数。[证明](research/word_rings.md) · [研究日志](研究日志.md#L9176)
 
 [从度数构造关系图](research/degree_lists.py) 由最大的剩余度数逐轮构造边，用换边证明所有带相同编号度数的实现彼此可达。[证明](research/degree_lists.md) · [研究日志](研究日志.md#L9162)

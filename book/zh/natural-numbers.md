@@ -7590,6 +7590,81 @@ B 1 (B 3 (B 7 (B 1 I))) f x  ⇓  f⁽²¹⁾ x
 
 要是只考虑从未出现过的素数，就会乘上 7 × 11，白白多花了力气。**15 可以用 5，所以它原有的 3 也可以拿来补别的牌。** [把 15 换成 35 再试](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-multiplier) · [为什么从大到小安排总能得到最小乘数](../../research/prime_multiplier.md#one-scan-gives-a-lower-bound-at-every-threshold)
 
+<!-- product-sum-start -->
+## 最小值可以有多少种拼法？
+
+请写出 61 个正整数，允许重复。把它们全加起来，再把它们全乘起来。两个结果要相等，而且要尽可能小。换个次序算同一种拼法。
+
+先看[有相同和与积的两组数](#三个数能藏在同一个和与积后面吗)。1、6、6 和 2、2、9 都加出 13，乘出 36。给两组各添一个 2，和变成 15，积变成 72。**再各添 57 个 1，和就追上了积。** 连原来的四个数一起数，恰好 61 个。再仔细看，3、3、8 加上 58 个 1 也行！
+
+让 SK 列出这三种拼法。为省去一长串 1，把每个数减一，只写下正的部分。比如 6、6 写成 5、5。补上多少个 1 可以等最后再算。
+
+<details>
+<summary>展开数字、配对和清单的定义</summary>
+
+```text
+I        := S K K
+0        := K I
+1        := I
+B        := S (K S) K
+N        := S B
+Add      := B S (B B)
+Pair     := [a b h] h a b
+Nil      := 0
+Cons     := [x t c h] c x t
+Act      := [g f l x t] f x (g g f l t)
+Step     := [g f l t] t (Act g f l) l
+FoldList := Step Step
+```
+
+数字从 1 开始反复用 `N` 加一。方括号给输入取名。`Cons` 在清单前加一项，`Nil` 是空清单。`FoldList` 从末端的初值出发，把每一项和后面得到的结果合起来。
+
+</details>
+
+```text
+Top      := [w] w K Nil
+Pop      := [w] w 0 Nil
+Push     := [w] Cons (Cons 1 (Top w)) w
+Open     := [t j l] Top (j Pop (t Push (Cons l Nil)))
+Factors  := FoldList ([x t] Cons (N x) t) Nil
+Put      := [x w] w ([a n] Pair (Add x (B (N x) a)) (Add n (B x a)))
+State    := FoldList Put (Pair 0 1)
+Report   := [l] State l ([a n] Cons (N a) (Cons n Nil))
+```
+
+把 72 拆成 9 × 2 × 2 × 2。共有三个 2 可以用。设 `t` 是能用的 2 的个数，`j` 是一组数内部已经用掉的个数。9 用掉零个，6、6 各用一个，3、3、8 中的 8 用掉三个。
+
+`Push` 把栈顶清单抄一份，加进一个 2 的编码 1，放回原来那份的上面。`Pop` 移走顶上一份。`Open` 让数字 t 执行压栈，再让数字 j 执行退栈。如果 2 够用，顶上就多了恰好 t−j 个 2，否则读到空清单。`Factors` 把编码加一读回原数，`Report` 从非空编码直接算出共同值和总项数。
+
+```text
+Nine   := Cons 8 Nil
+Sixes  := Cons 5 (Cons 5 Nil)
+Third  := Cons 2 (Cons 2 (Cons 7 Nil))
+
+Factors (Open 2 3 Third) ⇓ []
+Factors (Open 3 0 Nine)   ⇓ [2,2,2,9]
+Factors (Open 3 2 Sixes)  ⇓ [2,6,6]
+Factors (Open 3 3 Third) ⇓ [3,3,8]
+Report  (Open 3 0 Nine)   ⇓ [72,61]
+Report  (Open 3 2 Sixes)  ⇓ [72,61]
+Report  (Open 3 3 Third) ⇓ [72,61]
+```
+
+第一行只给两个 2，凑不出一个 8。再多给一个，第三种拼法就出现了。以第二行的 2、2、2、9 为例，积是 72。每项都减一后得到 1、1、1、8，加起来是 11。要让和达到 72，就得有 72−11 = 61 项。
+
+**为什么 72 最小？** 61 个正整数的和至少是 61。若共同值是 p，把每项减一后剩下的总数就是 p−61。因此只需把 61 到 71 逐个拆成大于 1 的因子，检查各因子减一后能不能凑够 p−61。比如 70 能拆成 2、5、7，减一后还剩 11，已经超过 9。把因子 a、b 合成一个数，剩余总数会增加 (a−1)(b−1)。因此把每个候选拆到全是素数时，剩余总数最小。下表的 min 一行列出了这个最小值。
+
+```text
+p        61  62  63  64  65  66  67  68  69  70  71
+p−61      0   1   2   3   4   5   6   7   8   9  10
+min      60  31  10   6  16  13  66  18  24  11  70
+```
+
+每一列都超过了允许的 p−61。所以没有一个更小的数能办到。
+
+[试着再添一个 2](https://tertiozhang.github.io/algebra-in-sk/#numbers/product-sum)。添到第六个时，最小值有五种拼法，此后这五种会一直保留。换一批起始数字，并列最优的拼法可以任意多。[一般证明](../../research/product_sum.md#arbitrarily-many-minimizers)
+<!-- product-sum-end -->
+
 ## 为什么多允许一个四就多出三种分法？
 
 四个人和四个位置都从 1 编到 4。约定一个人和一个位置的编号，除了 1 以外没有共同的约数，就可以配对。比如 2 号可以坐 3 号位，却不能坐 4 号位，因为 2 和 4 都能被 2 整除。两个数最大的共同约数叫**最大公因数**，英文缩写是 gcd。
