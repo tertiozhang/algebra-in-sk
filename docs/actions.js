@@ -23375,6 +23375,42 @@ const SK_NUMBERS = {
       "((S ((S (K S)) K)) (K ((S (K (S (K K)))) ((S (K (S (K K)))) ((S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) K)) (K (S ((S (K S)) K)))))) (K (K K))))) (K (S ((S (K S)) K))))))))"
     ]
   },
+  "divisorLayers": {
+    "hands": [
+      [
+        2,
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        5,
+        7
+      ],
+      [
+        8,
+        3,
+        5,
+        7
+      ],
+      [
+        8,
+        6,
+        5,
+        7
+      ]
+    ],
+    "push": "((S (K (S ((S ((S ((S K) K)) (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S ((S (K S)) ((S (K (S (K S)))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S ((S ((S K) K)) (K ((S (K (S ((S K) K)))) K)))) (K (K ((S K) K))))))) (K ((S ((S ((S K) K)) (K ((S (K (S ((S K) K)))) K)))) (K (K (K ((S K) K))))))))))) ((S (K (S (K (S (K K)))))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K ((S (K K)) (((S (K S)) K) ((S ((S (K S)) K)) ((S K) K))))))))))) ((S (K (S ((S (K S)) ((S (K (S ((S K) K)))) K))))) ((S (K K)) ((S (K K)) (((S (K S)) K) ((S ((S (K S)) K)) ((S K) K)))))))))) K))))) (K ((S (K K)) ((S (K (S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K))))))))) K))))))) (K ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K))))) (K (K ((S K) K))))))))) K)",
+    "read": "((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) K)))))) (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))"
+  },
   "inverseTotients": {
     "rows": [
       {

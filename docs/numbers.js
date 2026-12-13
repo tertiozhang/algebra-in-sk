@@ -2114,6 +2114,53 @@
   el("pmN").oninput = showPrimitiveCounts;
   showPrimitiveCounts();
 
+  const lyTools = Symbolic.divisorLayerTools(SK_NUMBERS);
+  const lySelects = ["lyFirst","lySecond","lyThird"].map(el);
+  lySelects.forEach((select,i)=>{
+    if (i===2) select.add(new Option("None",""));
+    lyTools.hands.forEach((hand,j)=>select.add(new Option(hand.join(" · "),j)));
+    select.value = ["2","3",""][i];
+    select.onchange = showDivisorLayers;
+  });
+  function showDivisorLayers() {
+    const ids = lySelects.filter(s=>s.value!=="").map(s=>Number(s.value));
+    const {size,columns,ordered,fixed} = lyTools.combine(ids);
+    el("lyColumns").replaceChildren(...columns.map((col,j)=>{
+      const box = document.createElement("div"), label = document.createElement("small");
+      label.textContent = "From "+(2*j+1);
+      const kept = document.createElement("strong");
+      kept.textContent = col.join(" · ");
+      box.append(label,ids.map(i=>lyTools.hands[i][j]).join(" · ")," ↓ ",kept);
+      return box;
+    }));
+    const kept = new Set(columns.flat());
+    el("lyCaption").textContent = "SK chose "+kept.size+" cards in purple. The "+fixed.length+
+      " cards in green fill every shorter column.";
+    el("lyCards").replaceChildren(...Array.from({length:size},(_,i)=>{
+      const v = i+1, tag = document.createElement("span");
+      tag.textContent = v;
+      const status = kept.has(v) ? "chosen" : fixed.includes(v) ? "fixed" : "omitted";
+      tag.className = status;
+      tag.setAttribute("aria-label",v+" "+status);
+      return tag;
+    }));
+    const missing = Array.from({length:size},(_,i)=>i+1).filter(v=>!kept.has(v) && !fixed.includes(v));
+    el("lyKept").textContent = "Keep "+(size-missing.length)+" of "+size+
+      ". Leave out "+missing.join(", ")+". No chain of "+(ids.length+1)+" remains.";
+    el("lyOrder").disabled = ids.every((id,i)=>ordered[i]===id);
+    el("lyOrder").onclick = ()=>{
+      ordered.forEach((id,i)=>{ lySelects[i].value = id; });
+      showDivisorLayers();
+    };
+  }
+  el("lySwap").onclick = ()=>{
+    const [a,b] = lySelects;
+    [a.value,b.value] = [b.value,a.value];
+    showDivisorLayers();
+  };
+  el("lyTerm").textContent = "Push = "+lyTools.term;
+  showDivisorLayers();
+
   const qsTools = Symbolic.squareSubsetTools(SK_NUMBERS), qsCuts = [];
   const qsExample = el("qsExample"), qsEmpty = el("qsEmpty");
   const qsDecimal = n=>n.toLocaleString("en-US");

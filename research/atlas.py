@@ -128,6 +128,7 @@ from full_multiples import build as full_multiple_terms
 from smooth_pairs import build as smooth_pair_terms
 from square_subsets import build as square_subset_terms
 from primitive_moves import build as primitive_move_terms
+from divisor_layers import build as divisor_layer_terms
 from inverse_totients import build as inverse_totient_terms
 from triangle_paths import build as triangle_path_terms
 from heron_grid import build as heron_grid_terms
@@ -445,6 +446,7 @@ if __name__ == "__main__":
     numbers["smoothPairs"] = smooth_pair_terms()
     numbers["squareSubsets"] = square_subset_terms()
     numbers["primitiveMoves"] = primitive_move_terms()
+    numbers["divisorLayers"] = divisor_layer_terms()
     numbers["inverseTotients"] = inverse_totient_terms()
     numbers["trianglePaths"] = triangle_path_terms()
     numbers["heronGrid"] = heron_grid_terms()

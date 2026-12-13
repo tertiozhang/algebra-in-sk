@@ -206,6 +206,8 @@
 
 [怎样选出最多的数又不让一个整除另一个？](book/zh/natural-numbers.md#怎样选出最多的数又不让一个整除另一个) 每次把一张卡换成它的一半，就能从上半区走到每种最大选法。26 张卡最坏要三轮，28 张却只要两轮。让三进制数字直接算出轮数。[试着换卡](https://tertiozhang.github.io/algebra-in-sk/#numbers/primitive-moves) · [研究日志](研究日志.md#primitive-moves)
 
+[两手小牌能拼成一手大牌吗？](book/zh/natural-numbers.md#两手小牌能拼成一手大牌吗) 八张牌的五种选法能拼出十六张牌里避开三张连续整除的全部 14 种最大选法。每个数给出一个插牌算子，交换插入顺序不改变结果。[交换再还原](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-layers) · [研究日志](研究日志.md#divisor-layers)
+
 [哪些选法能乘出平方数？](book/zh/natural-numbers.md#哪些选法能乘出平方数) 三个开关给出六张卡片的全部七种非空选法。只改读卡顺序，判断同一个问题要记住的东西就会不同。[试着选卡](https://tertiozhang.github.io/algebra-in-sk/#numbers/square-subsets) · [推导与边界](研究日志.md#square-subsets)
 
 [只用 2、3、5 能拼出哪些相邻的数？](book/zh/natural-numbers.md#只用-235-能拼出哪些相邻的数) 从 (8, 9) 和 (9, 10) 拼出 (80, 81)。固定取数的位置、只许相乘时，所有对任意起点都成立的新拼法都归结为这一种。[切换允许的素数](https://tertiozhang.github.io/algebra-in-sk/#numbers/smooth-pairs) · [搜索与证明](研究日志.md#smooth-pairs)
@@ -435,7 +437,7 @@ python3 -B verify.py
 
 第一条命令会找到 K 和 S K，并打印规约过程。第二条同时寻找一种打包方式和两个解包算子。[求解器](research/synthesize.py)默认搜索至多三个叶子的函数体，每侧至多规约 64 步。找到公共规约结果可以作为证明，预算耗尽时结论仍然是未知。
 
-`verify.py` 依次运行 192 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 依次运行 193 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

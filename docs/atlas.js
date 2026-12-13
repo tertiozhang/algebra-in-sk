@@ -134,6 +134,7 @@ function select() {
     if (view === "triangle-paths") $("triangle-paths").scrollIntoView({block:"start"});
     if (view === "inverse-totients") $("inverse-totients").scrollIntoView({block:"start"});
     if (view === "primitive-moves") $("primitive-moves").scrollIntoView({block:"start"});
+    if (view === "divisor-layers") $("divisor-layers").scrollIntoView({block:"start"});
     if (view === "square-subsets") $("square-subsets").scrollIntoView({block:"start"});
     if (view === "smooth-pairs") $("smooth-pairs").scrollIntoView({block:"start"});
     if (view === "full-multiples") $("full-multiples").scrollIntoView({block:"start"});

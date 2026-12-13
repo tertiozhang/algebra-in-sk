@@ -208,6 +208,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [How many cards can we keep without one dividing another?](book/en/natural-numbers.md#how-many-cards-can-we-keep-without-one-dividing-another) Reach every maximum selection by halving cards. The worst case takes three independent rounds for 26 cards and two for 28. Base-three digits act as SK operators to compute the bound. [Swap cards](https://tertiozhang.github.io/algebra-in-sk/#numbers/primitive-moves) · [Proof and scope](research/primitive_moves.md)
 
+[Can two small hands make one large hand?](book/en/natural-numbers.md#can-two-small-hands-make-one-large-hand) Combine the five hands on eight cards to make all 14 maximum selections on sixteen cards with no three in a divisibility chain. Each card defines an SK insertion, and the insertions commute. [Try swapping hands](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-layers) · [General proof](research/divisor_layers.md)
+
 [Which selections multiply to a square?](book/en/natural-numbers.md#which-selections-multiply-to-a-square) Three switches give all seven nonempty selections from six cards. Read the cards in a different order and the same question can take more memory. [Flip the cards](https://tertiozhang.github.io/algebra-in-sk/#numbers/square-subsets) · [Proof and scope](research/square_subsets.md)
 
 [Which neighbors can we build from three primes?](book/en/natural-numbers.md#which-neighbors-can-we-build-from-three-primes) Join (8, 9) and (9, 10) to get (80, 81). Fixed products of consecutive inputs give just one new rule that works for every start. [Switch primes](https://tertiozhang.github.io/algebra-in-sk/#numbers/smooth-pairs) · [Proof and scope](research/smooth_pairs.md)
@@ -433,7 +435,7 @@ python3 -B verify.py
 
 The first query returns `K` and `S K`. The second searches for a constructor and two projections together. A common reduct is evidence for an equation under arbitrary substitution. Exhausting the search budget leaves the question open. The [solver](research/synthesize.py) defaults to bodies with at most three leaves and 64 reduction steps per side.
 
-`verify.py` runs 192 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 193 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

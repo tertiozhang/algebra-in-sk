@@ -890,3 +890,13 @@
   #sharedPickTable small{font-size:.64rem}
   #sharedPickChecks{font-size:.87rem}
 }
+
+#lyColumns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#lyColumns div{padding:10px 3px;border-radius:10px;text-align:center;background:#f5f6fb;font:1rem/1.6 var(--mono)}
+#lyColumns small,#lyColumns strong{display:block}
+#lyColumns small{color:var(--sub);font:500 .82rem/1.6 system-ui}
+#lyColumns strong,#lyCards .chosen{color:#3927a3;background:#e6e2ff;border-radius:6px}
+#lyCards{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;text-align:center;font:1rem/2 var(--mono)}
+#lyCards .fixed{color:#085b45;background:#d9f5eb;border-radius:6px}
+#lyCards .omitted{text-decoration:line-through;color:#647084}
+@media(max-width:760px){#lyCards{grid-template-columns:repeat(8,1fr)}#lyColumns{grid-template-columns:repeat(2,1fr)}}

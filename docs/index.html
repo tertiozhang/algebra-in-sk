@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=pick1">
-  <script defer src="actions.js?v=pick1"></script>
-  <script defer src="symbols.js?v=pick1"></script>
-  <script defer src="numbers.js?v=pick1"></script>
-  <script defer src="atlas.js?v=pick1"></script>
+  <link rel="stylesheet" href="lesson.css?v=layers1">
+  <script defer src="actions.js?v=layers1"></script>
+  <script defer src="symbols.js?v=layers1"></script>
+  <script defer src="numbers.js?v=layers1"></script>
+  <script defer src="atlas.js?v=layers1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1143,6 +1143,34 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <p>Try 1 to 26, then 1 to 28. The second deck has more cards but needs one fewer round. To see which choices disappear, follow the chain starting at 1.</p>
             <div id="pmPath" class="skline"></div>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/primitive_moves.md">Proof of the exact round count ↗</a>
+          </details>
+        </section>
+        <section class="logicLab" id="divisor-layers" aria-labelledby="lyTitle">
+          <h2 id="lyTitle">Can two small hands make one large hand?</h2>
+          <p>Each hand takes four cards from 1 to 8. No card divides another. Combine two hands to keep as many cards as possible from 1 to 16 without a chain like 3 → 6 → 12. Add a third hand to allow three cards in a chain on 1 to 32.</p>
+          <div class="logicInputs">
+            <label>First <select id="lyFirst"></select></label>
+            <label>Second <select id="lySecond"></select></label>
+            <label>Third <select id="lyThird"></select></label>
+          </div>
+          <div class="logicInputs">
+            <button type="button" id="lySwap">Swap first two</button>
+            <button type="button" id="lyOrder">Recover ordered hands</button>
+          </div>
+          <p>Each column starts at an odd number and doubles. Push keeps the smaller card and passes twice the larger one to the next place.</p>
+          <div aria-live="polite">
+            <div id="lyColumns"></div>
+            <p id="lyCaption"></p>
+            <div id="lyCards"></div>
+            <p id="lyKept"></p>
+          </div>
+          <details>
+            <summary>Why does swapping hands give the same cards?</summary>
+            <p>In each column, sort the inputs and multiply them in turn by 1, 2, then 4 if needed. Push does this as the cards arrive. Undo those factors to recover a unique ordered set of hands. This forgets which inputs came together.</p>
+            <p>Try the first two hands in either order, then recover the ordered hands. The 25 ordered pairs give 14 different selections. With three hands, 125 inputs give just 30.</p>
+            <p>The browser reduces this closed SK term for each insertion. It fills short columns separately and displays the resulting cards in number order.</p>
+            <div id="lyTerm" class="skline"></div>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/divisor_layers.md">Proof for every deck size ↗</a>
           </details>
         </section>
         <section class="logicLab" id="square-subsets" aria-labelledby="qsTitle">

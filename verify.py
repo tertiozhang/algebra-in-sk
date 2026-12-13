@@ -47,7 +47,7 @@ EXPERIMENTS = (
     "full_multiples",
     "smooth_pairs",
     "square_subsets",
-    "primitive_moves",
+    "primitive_moves", "divisor_layers",
     "inverse_totients",
     "triangle_paths",
     "heron_grid",

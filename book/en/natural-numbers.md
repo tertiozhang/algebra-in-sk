@@ -9027,6 +9027,73 @@ Each digit receives three items l, t and r. The length so far is l. The flag t s
 
 In the last line, the round count calculated from “11” goes straight into the eight-card `Run`. One operation returns the number that runs another. [Swap the cards or try a larger n](https://tertiozhang.github.io/algebra-in-sk/#numbers/primitive-moves)
 
+## Can two small hands make one large hand?
+
+Keep the smaller card and double the larger one. On a tie, keep one copy and double the other.
+
+```text
+I      := S K K
+0      := K I
+1      := I
+B      := S (K S) K
+N      := S B
+2      := N 1
+Double := B 2
+T      := S (K (S I)) K
+Le a b := a T 0 (b T (K 0))
+Lift   := [a b h] Le a b (K (h a (Double b))) (h b (Double a))
+
+Lift 6 3 h  →* h 3 (Double 6)
+Lift 3 6 h  →* h 3 (Double 6)
+```
+
+Expand `Le a b` inside `Lift` before removing the brackets. `Le a b` asks whether a is at most b. The answer 1 makes `1 (K p) q` return p. The answer 0 makes `0 (K p) q` return q. In both examples h receives numbers that read as 3 and 12.
+
+### Turn a card into an action
+
+Write `Nil` for an empty column and `Cons x t` for x followed by column t. Expand `Cons 6 Nil g z` to get `g 6 z`. Use `Step` for g and `End` for z. The column becomes a program waiting for a card.
+
+```text
+Nil    := 0
+Cons   := [x t g z] g x (t g z)
+End    := [x] Cons x Nil
+Step   := [y g x] Lift x y ([u v] Cons u (g v))
+Push   := [x t] t Step End x
+Read   := [d f x a t] d (a f x) t
+
+Push 3 (Cons 6 Nil)
+  ≡ Step 6 End 3
+  ≡ Lift 3 6 ([u v] Cons u (End v))
+  ≡ Cons 3 (End (Double 6))
+```
+
+Here `≡` means that both expressions reduce to the same tree. A step-by-step run may leave some brackets in place until later. The last line keeps 3 in this spot and sends twice 6 into the empty column that follows. To read `t ⇓ [3,12]`, reduce `t (Read cell f x) nil` all the way. At each `cell`, count how many times f wraps around x. Stop at `nil`.
+
+```text
+Push 3 (Push 6 Nil)           ⇓ [3,12]
+Push 6 (Push 3 Nil)           ⇓ [3,12]
+Push 5 (Push 5 Nil)           ⇓ [5,10]
+Push 4 (Push 8 (Push 2 Nil))  ⇓ [2,8,32]
+```
+
+The last example first produces 2 and 16. Inserting 4 keeps 2 and passes 8 to meet 16. Keep 8 and put 32 into the empty column. In `Push 4`, a number has become part of an operation on a whole column.
+
+### Put the cards back in the deck
+
+Choose cards from 1 to 16. This time you can keep 3 and 6 together, but adding 12 makes a forbidden chain. The 3 divides 6 and the 6 divides 12. Avoid every such triple. Take any two of the five four-card hands in the previous section. Line up their cards by the odd number at the start of each doubling column.
+
+| Starting card | 1 | 3 | 5 | 7 |
+| --- | --- | --- | --- | --- |
+| First hand | 4 | 6 | 5 | 7 |
+| Second hand | 8 | 3 | 5 | 7 |
+| Two pushes in each column | 4, 16 | 3, 12 | 5, 10 | 7, 14 |
+
+Keep 9, 11, 13 and 15 as well. Each has a column of its own. That gives 12 cards, the most possible with two in each long column and one in each short one. We still need to check chains across columns. Here 3 divides 9, 12 and 15, but none of these can lead to another card. No other selected card starts a chain of three either.
+
+Halve the second card in each long column. Reading across gives two hands, now 4, 3, 5, 7 and 8, 6, 5, 7. **We remember the two inputs in each column. We forget which cards arrived together.** The 25 ordered inputs produce exactly the 14 ways to keep 12 cards.
+
+[Swap hands and recover the ordered pair](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-layers) · [Proof for arbitrary decks](../../research/divisor_layers.md)
+
 ## Which numbers have exactly eight coprime partners?
 
 Write the numbers from 1 to 15. Cross out multiples of 3, then multiples of 5. What remains?
