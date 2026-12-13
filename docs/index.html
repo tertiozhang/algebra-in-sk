@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=sumties1">
-  <script defer src="actions.js?v=sumties1"></script>
-  <script defer src="symbols.js?v=sumties1"></script>
-  <script defer src="numbers.js?v=sumties1"></script>
-  <script defer src="atlas.js?v=sumties1"></script>
+  <link rel="stylesheet" href="lesson.css?v=ones1">
+  <script defer src="actions.js?v=ones1"></script>
+  <script defer src="symbols.js?v=ones1"></script>
+  <script defer src="numbers.js?v=ones1"></script>
+  <script defer src="atlas.js?v=ones1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -2034,6 +2034,30 @@ End reading = Ends d (L−d) R</div>
             <p>Python finds the five possible rows. The SK term Open builds the available lists, and Report checks their value and length through step 4. JavaScript verifies the arithmetic and searches all smaller candidates at every displayed step.</p>
             <div class="skline">Open t j l = Top (j Pop (t Push (Cons l Nil)))</div>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/product_sum.md">Why the fifth row is the last, and how to get arbitrarily many ties ↗</a>
+          </details>
+        </section>
+        <section class="logicLab" id="integer-complexity" aria-labelledby="icTitle">
+          <h2 id="icTitle">What changes when every 1 becomes a 2?</h2>
+          <p>Write a number using as few ones as possible, with addition, multiplication and parentheses. Now replace every 1 by the same input x. Keep one row per distinct polynomial.</p>
+          <div class="logicInputs">
+            <label>Target <select id="icLevel"><option>11</option><option selected>33</option></select></label>
+            <label>Read each formula <select id="icMode">
+              <option value="one">Use x = 1</option>
+              <option value="two" selected>Use x = 2</option>
+              <option value="cost">Count the ones</option>
+            </select></label>
+          </div>
+          <div aria-live="polite">
+            <p id="icNote"></p>
+            <div id="icRows"></div>
+          </div>
+          <details>
+            <summary>Why do three extra formulas appear?</summary>
+            <p>Tripling an optimal formula for 11 costs eight ones plus three. Building 32 and adding one costs ten ones plus one. Both ways reach 33 for the same price.</p>
+            <p>Write 4 as four ones added together or as two pairs multiplied. At x = 2 those choices give 8 and 16. Within 32 = 2 × 4 × 4 they give three different results even before adding the final x.</p>
+            <p>Python keeps all optimal last steps and compares polynomial coefficients. Each displayed result runs in SK. To count leaves, feed the same formula addition in both operation slots.</p>
+            <div class="skline">Value F x = F x Add B<br>Cost F = F 1 Add Add<br>Lift F x a m = m (a x (a x x)) (F x a m)</div>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/integer_complexity.md">Why every further tripling keeps exactly these six forms ↗</a>
           </details>
         </section>
         <section class="logicLab" id="word-rings" aria-label="Universal word rings">

@@ -2912,6 +2912,38 @@
   }
   drawMatching();
 
+  const inspectComplexity = Symbolic.complexityTools(SK_NUMBERS);
+  function showComplexity() {
+    const n = Number(el("icLevel").value), mode = el("icMode").value;
+    const rows = inspectComplexity(n,mode);
+    const comment = n===11 ? "Three different polynomials use eight ones each." :
+      "Six polynomials use eleven ones each. Three come from 11 and three from 32 + 1.";
+    el("icNote").textContent = comment+" "+({
+      one:"All rows agree at x = 1.",
+      two:"At x = 2 every result is different.",
+      cost:"Replace multiplication with addition and use x = 1."
+    })[mode];
+    const cards = rows.map(({coefficients,formula,fromTriple,result})=>{
+      const item = document.createElement("details");
+      const line = document.createElement("summary"), answer = document.createElement("strong");
+      const origin = document.createElement("small"), expr = document.createElement("span");
+      const full = document.createElement("p");
+      origin.textContent = n===11 ? "From 11" : fromTriple ? "Triple 11" : "32 + 1";
+      const powers = ["","²","³","⁴","⁵"];
+      expr.textContent = coefficients.map((v,i)=>v ? (v===1 ? "" : v)+"x"+powers[i] : "")
+        .filter(Boolean).join(" + ");
+      answer.textContent = mode==="cost" ? result+" ones" : "= "+result;
+      if (n===33 && !fromTriple) item.className = "icExtra";
+      line.append(origin,expr,answer);
+      full.textContent = formula;
+      item.append(line,full);
+      return item;
+    });
+    el("icRows").replaceChildren(...cards);
+  }
+  el("icMode").onchange = el("icLevel").onchange = showComplexity;
+  showComplexity();
+
   const productSum = Symbolic.productSumTools(SK_NUMBERS);
   const psLevel = el("psLevel");
   for (let i=0;i<=10;i++) psLevel.add(new Option(i,i));

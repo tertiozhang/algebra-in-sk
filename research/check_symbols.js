@@ -11,6 +11,27 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const inspect = Symbolic.complexityTools(SK_NUMBERS);
+  let checks = 0;
+  for (const n of [11,33]) {
+    const values = n===11 ? [40,42,74] : [240,252,258,444,514,1026];
+    for (const mode of ["one","two","cost"]) {
+      const rows = inspect(n,mode);
+      assert.equal(rows.length,values.length);
+      rows.forEach(({coefficients,formula,fromTriple,result},i)=>{
+        assert.equal(result,mode==="one" ? n : mode==="two" ? values[i] : n===11 ? 8 : 11);
+        assert.equal(formula.split("x").length-1,n===11 ? 8 : 11);
+        assert.equal(fromTriple,n===33 && [240,252,444].includes(values[i]));
+        assert.equal(coefficients.reduce((s,a)=>s+a,0),n);
+        assert.equal(coefficients.reduce((s,a,j)=>s+a*2**(j+1),0),values[i]);
+        checks++;
+      });
+    }
+  }
+  console.log("Optimal formulas, counts and changed leaves:",checks);
+}
+
+{
   const solve = Symbolic.productSumTools(SK_NUMBERS);
   let checked = 0;
   for (let r=0;r<=10;r++) {

@@ -238,6 +238,8 @@
 
 [和与积相等时的全部最小拼法](research/product_sum.py) 按因子减一后的总数剪枝，用素因子与二次幂界排除更小值。SK 生成不同的最优清单并计算共同值和项数。证明并列最优解数无统一上界。[证明](research/product_sum.md) · [研究日志](研究日志.md#product-sum)
 
+[最少用多少个 1，换输入后有几种结果](research/integer_complexity.py) 用给定长度能写出的最大值剪枝，保留所有并列最优拆分，把算式编译成可换输入、可计数的 SK 算子。用三进制数位和证明连续乘 3 时整组最优多项式最终稳定地乘以 3X。[证明](research/integer_complexity.md) · [研究日志](研究日志.md#integer-complexity)
+
 [包含所有定长词的最短环](research/word_rings.py) 用 SK 从字母数和词长生成环，由最后出口判断遍历是否完整并计算旋转等价类数。[证明](research/word_rings.md) · [研究日志](研究日志.md#L9176)
 
 [从度数构造关系图](research/degree_lists.py) 由最大的剩余度数逐轮构造边，用换边证明所有带相同编号度数的实现彼此可达。[证明](research/degree_lists.md) · [研究日志](研究日志.md#L9162)

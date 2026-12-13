@@ -916,3 +916,17 @@
 #psForms span{font-size:.84rem;color:var(--sub)}
 #psForms small{float:right;color:#12674f;font-weight:650;margin-left:.6rem}
 @media(max-width:540px){#psForms small{float:none;display:block;margin-left:0}}
+
+#icRows{display:grid;gap:.38rem}
+#icRows details{margin:0;border-radius:6px;background:#eff6ff;padding:.55rem .8rem}
+#icRows .icExtra{background:#fff3e9}
+#icRows summary{display:grid;grid-template-columns:6rem 1fr auto;gap:.35rem;align-items:center;cursor:pointer;color:var(--ink)}
+#icRows summary:before,#icRows summary:after{display:none}
+#icRows summary small{font-size:.83rem;color:#295797}
+#icRows .icExtra summary small{color:#973d11}
+#icRows summary span{font:1.12rem Georgia,serif}
+#icRows summary strong{font:600 .94rem var(--mono)}
+#icRows summary small:before{content:"▸ ";display:inline}
+#icRows details[open] summary small:before{content:"▾ "}
+#icRows details p{font:.9rem/1.6 var(--mono);overflow-wrap:anywhere;margin:.65rem 0 0}
+@media(max-width:540px){#icRows summary{grid-template-columns:1fr auto}#icRows summary small{grid-column:1/-1}}

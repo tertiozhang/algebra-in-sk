@@ -7665,6 +7665,57 @@ Every entry in the last row exceeds the allowance p−61 above it. This rules ou
 [Try adding another 2](https://tertiozhang.github.io/algebra-in-sk/#numbers/product-sum). At the sixth step there are five ways to attain the minimum, and those five persist forever. With other starting numbers we can get as many ties as we like. [General proof](../../research/product_sum.md#arbitrarily-many-minimizers)
 <!-- product-sum-end -->
 
+<!-- integer-complexity-start -->
+## What changes when every 1 becomes a 2?
+
+Use only ones, addition, multiplication and parentheses. How few ones will do? For 4 we can write $1+1+1+1$ or $(1+1)\times(1+1)$. Both use four ones. Replace every 1 with 2 and the first gives 8 while the second gives 16.
+
+We can keep both expressions. Call each position occupied by a 1 the input x. Write a for addition and m for multiplication. The names in brackets receive inputs in order. Here are two slightly larger examples written this way.
+
+```text
+I      := S K K
+1      := I
+B      := S (K S) K
+Add    := B S (B B)
+2      := S B I
+F      := [x a m] a x (a x (m (a x (a x x)) (a x (a x x))))
+G      := [x a m] a x (m (a x x) (m (a x (a x (a x x))) (a x (a x (a x x)))))
+Lift   := [f x a m] m (a x (a x x)) (f x a m)
+Value  := [f x] f x Add B
+Cost   := [f] f 1 Add Add
+```
+
+`Value` passes the chosen number, addition `Add` and multiplication `B` to a formula. `Cost` puts 1 in every position and uses addition for both operations. This counts how many ones we wrote. `Lift` takes a formula and returns a new formula that multiplies the old answer by x+x+x.
+
+```text
+Value F 1          ⇓ 11
+Cost F             ⇓ 8
+Value (Lift F) 1   ⇓ 33
+Value G 1          ⇓ 33
+Cost (Lift F)      ⇓ 11
+Cost G             ⇓ 11
+Value F 2          ⇓ 40
+Value (Lift F) 2   ⇓ 240
+Value G 2          ⇓ 258
+```
+
+**Open the parentheses.** F adds two ones to the product of two groups of three ones. That gives 1+1+3×3 = 11 using eight ones. Write three more ones and multiply 11 by 3 to get 33. G first makes 32 as 2×4×4 and then adds 1. Both routes use eleven ones.
+
+Why can't ten suffice? Split the ten ones into two groups in every possible way. Find the maximum for each group. The final step can only add or multiply those two results. Using the maxima for smaller groups fills this table.
+
+| Number of ones | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Largest value | 1 | 2 | 3 | 4 | 6 | 9 | 12 | 18 | 27 | 36 |
+
+Ten ones reach 36, yet they cannot make 33. If the last operation is addition, the table gives a maximum of 1+27 = 28. Multiplying by 1 wastes a step, so the only possible final product is 3×11. The 3 uses three ones. Can seven ones make 11? Since 11 is prime, its last step must add. Two groups using seven ones can add to at most 1+9 = 10. Both routes to 33 really are shortest.
+
+**Keep the formula and change the input.** At x = 2, F gives 2+2+6×6 = 40. Then `Lift F` gives 6×40 = 240, while G gives 2+4×8×8 = 258.
+
+Count two formulas as one if they agree at every natural number x. There are exactly three shortest forms for 11 and six for 33. Three come from 11 and three from 32+1. Recall the two ways to write 4. What happens if you rewrite neither, one or both copies of 4 in 2×4×4?
+
+[Change inputs and expand the rows](https://tertiozhang.github.io/algebra-in-sk/#numbers/integer-complexity) · [Why every tripling after 33 keeps exactly six forms](../../research/integer_complexity.md#why-eleven-gives-three-and-thirty-three-gives-six)
+<!-- integer-complexity-end -->
+
 ## Why does allowing four add three assignments?
 
 Number four people and four slots from 1 to 4. Allow a person to take a slot if their numbers have no shared divisor larger than 1. For instance, person 2 can take slot 3, but not slot 4, because 2 divides both 2 and 4. The largest shared divisor is called the **greatest common divisor**, or gcd.
