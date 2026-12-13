@@ -28,11 +28,12 @@ _ATOMS = {"s": "S", "k": "K", "S": object(), "K": object()}
 def _shadow(t):
     if isinstance(t, str):
         return _ATOMS.get(t,t)
+    if not isinstance(t, tuple) or len(t) != 2:
+        raise TypeError("expected SK atoms (strings) and pairs")
     return _shadow(t[0]), _shadow(t[1])
 
 
-def reference(t, budget=500000):
-    """Original dual traversal. Kept independent of the C implementations."""
+def _recursive_reference(t, budget):
     other = _shadow(t)
     for i in range(budget+1):
         u, v = next(next_sk(t), None), step(other)
@@ -42,6 +43,119 @@ def reference(t, budget=500000):
         assert v is not None
         t, other = u, v
     raise BudgetExhausted(budget)
+
+
+def _head_normal(t, budget):
+    """Iterative left spine. A neutral head needs every argument in order."""
+    pending, values, steps = [t], [], 0
+    join = object()
+    while pending:
+        head = pending.pop()
+        if head is join:
+            right = values.pop()
+            values[-1] = values[-1], right
+            continue
+        args = []
+        while True:
+            while isinstance(head, tuple):
+                head, arg = head
+                args.append(arg)
+            if head == "k" and len(args) >= 2:
+                if steps == budget:
+                    return None
+                head = args.pop()
+                args.pop()
+            elif head == "s" and len(args) >= 3:
+                if steps == budget:
+                    return None
+                head, y, z = args.pop(), args.pop(), args.pop()
+                args.extend(((y, z), z))
+            else:
+                values.append(head)
+                for arg in args:
+                    pending.extend((join, arg))
+                break
+            steps += 1
+    assert len(values) == 1
+    return values[0], steps
+
+
+def _tree_normal(t, budget):
+    """Independent preorder walk. Each frame holds the other child."""
+    path, steps = [], 0
+    while True:
+        if isinstance(t, tuple):
+            left, z = t
+            if isinstance(left, tuple) and left[0] == "k":
+                nxt = left[1]
+            elif (isinstance(left, tuple) and isinstance(left[0], tuple)
+                  and left[0][0] == "s"):
+                nxt = (left[0][1], z), (left[1], z)
+            else:
+                path.append((True, z))
+                t = left
+                continue
+            if steps == budget:
+                return None
+            t = nxt
+            steps += 1
+            # Only the first three left ancestors can become new redexes.
+            for _ in range(3):
+                if not path or not path[-1][0]:
+                    break
+                t = t, path.pop()[1]
+            continue
+        while path:
+            on_left, sibling = path.pop()
+            if on_left:
+                path.append((False, t))
+                t = sibling
+                break
+            t = sibling, t
+        else:
+            return t, steps
+
+
+def _deep_reference(t, budget):
+    """Replay a deep input without recursing, even when comparing results."""
+    pending = [t]
+    seen = set()
+    while pending:
+        node = pending.pop()
+        if isinstance(node, str):
+            continue
+        if not isinstance(node, tuple) or len(node) != 2:
+            raise TypeError("expected SK atoms (strings) and pairs")
+        if id(node) not in seen:
+            seen.add(id(node))
+            pending.extend(node)
+    a, b = _head_normal(t, budget), _tree_normal(t, budget)
+    if a is None and b is None:
+        raise BudgetExhausted(budget)
+    if a is None or b is None or a[1] != b[1]:
+        raise AssertionError("Python reducers disagree on termination or cost")
+    pairs = [(a[0], b[0])]
+    while pairs:
+        u, v = pairs.pop()
+        if isinstance(u, tuple) and isinstance(v, tuple):
+            pairs.extend(zip(u, v))
+        elif u != v:
+            raise AssertionError("Python reducers disagree on the normal form")
+    return a
+
+
+def reference(t, budget=500000):
+    """Keep the original two oracles on ordinary terms. Replay deep terms iteratively."""
+    budget = index(budget)
+    if budget < 0:
+        raise ValueError("negative SK budget")
+    try:
+        return _recursive_reference(t, budget)
+    except RecursionError:
+        # The recursive pair may hit its limit during conversion, a rewrite,
+        # or final equality. Restart from the immutable input with the same fuel.
+        pass
+    return _deep_reference(t, budget)
 
 
 MODE = os.environ.get("SK_ENGINE","auto")

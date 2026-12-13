@@ -10,7 +10,7 @@ from clock_bit import abstract, normal
 from cyclic_plane import READ, machine, tag
 from natural_numbers import B, I, K, S, TIMES, app, numeral
 from number_division import DIV
-from sk_engine import BudgetExhausted, native, reduce_both, reference
+from sk_engine import BudgetExhausted, _deep_reference, native, reduce_both, reference
 from transfer.terms import observe
 
 
@@ -55,21 +55,21 @@ def oracle(t, limit=64):
             if v in ("L","R"):
                 label += "1" if v=="L" else "0"
                 break
-            if n==limit:
-                return "?",cost
             head,arity = v,0
             while isinstance(head,tuple):
                 head = head[0]
                 arity += 1
             if head not in ("S","K") or arity < (3 if head=="S" else 2):
                 return "-",cost
+            if n==limit:
+                return "?",cost
             v = step(v)
             cost += 1
     return label,cost
 
 def check_tables(use_metal=False):
     from sk_engine import boolean_tables
-    candidates = list(terms("sk",7))
+    candidates = list(terms("sk",8))
     # A deep spine overflows Metal's small private stack and reruns on CPU.
     large = K
     for _ in range(80):
@@ -98,6 +98,7 @@ def main():
         for t in terms(symbols,limit):
             a = outcome(reference,t,64)
             assert outcome(reduce_both,t,64) == a, t
+            assert outcome(_deep_reference,t,64) == a, t
             if a is None:
                 unknown += 1
             count += 1
@@ -111,7 +112,8 @@ def main():
             u = rng.choice(pool)
             t = (t,u) if rng.randrange(3) else (u,t)
         fuel = rng.randrange(128)
-        assert outcome(reduce_both,t,fuel) == outcome(reference,t,fuel), (t,fuel)
+        expected = outcome(reference,t,fuel)
+        assert outcome(reduce_both,t,fuel) == outcome(_deep_reference,t,fuel) == expected, (t,fuel)
 
     assert reduce_both((K,I),0) == ((K,I),0)
     assert reduce_both(app(S,K,"x","z"),2) == ("z",2)

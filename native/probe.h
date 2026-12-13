@@ -24,7 +24,8 @@ typedef struct { word x,y; } cell;
 #define NTEMP 64
 
 static inline word table_bounded(SHARED sk_node *nodes, word base, word root, word ff,
-                                 word slot, word replacement, word limit, LOCAL cell *tmp) {
+                                 word slot, word replacement, word archive,
+                                 word limit, LOCAL cell *tmp) {
     word args[NARGS];
     word cost=0, mask=0;
     for (word probe=0; probe<4; ++probe) {
@@ -52,9 +53,11 @@ static inline word table_bounded(SHARED sk_node *nodes, word base, word root, wo
                 mask=2*mask+(t==2);
                 break;
             }
-            // A bare result at the limit counts. Preserve archived timeout precedence.
+            // Inspecting the final head costs no contraction. Only the
+            // historical search counted a last-step stuck head as unknown.
+            if (t>1 || n<(t==1 ? 2u : 3u))
+                return (cost<<8)|(archive && step==limit ? 17u : 16u);
             if (step==limit) return (cost<<8)|17;
-            if (t>1 || n<(t==1 ? 2u : 3u)) return (cost<<8)|16;
             ++cost;
             ++step;
             word x=args[--n];
@@ -74,18 +77,19 @@ static inline word table_bounded(SHARED sk_node *nodes, word base, word root, wo
 }
 
 static inline word table64(SHARED sk_node *nodes, word base, word root, word ff,
-                           word slot, word replacement) {
+                           word slot, word replacement, word archive) {
     cell tmp[NTEMP];
-    return table_bounded(nodes,base,root,ff,slot,replacement,NTEMP,tmp);
+    return table_bounded(nodes,base,root,ff,slot,replacement,archive,NTEMP,tmp);
 }
 
 #ifdef __METAL_VERSION__
 kernel void tables(device const sk_node *nodes [[buffer(0)]],
                    device const uint *roots [[buffer(1)]],
                    device uint *out [[buffer(2)]],
-                   constant uint4 &config [[buffer(3)]],
+                   constant uint *config [[buffer(3)]],
                    constant uint *variants [[buffer(4)]],
                    uint2 i [[thread_position_in_grid]]) {
-    out[i.y*config.w+i.x]=table64(nodes, config.x, roots[i.x], config.y, config.z, variants[i.y]);
+    out[i.y*config[3]+i.x]=table64(nodes, config[0], roots[i.x], config[1],
+                                   config[2], variants[i.y], config[4]);
 }
 #endif

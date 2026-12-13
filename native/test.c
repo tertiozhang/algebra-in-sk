@@ -22,7 +22,7 @@ static void check_grid(void) {
     for (unsigned i=0;i<80;i++) deep=sk_app(&p,deep,SK_K);
     sk_id roots[]={slot,deep,sk_app(&p,slot,slot)};
     uint32_t out[3], retries=0;
-    sk_batch b={&p,ff,roots,3,out};
+    sk_batch b={&p,ff,roots,3,out,SK_TERMINAL_FIRST};
     sk_id choices[]={ff,kk,SK_S}, cycle=slot;
     assert(!sk_gpu_grid(gpu,&b,slot,&cycle,1,NULL));
     assert(!sk_gpu_grid(gpu,&b,ff,choices,3,NULL));
@@ -54,7 +54,7 @@ static void check_dispatch(void) {
     assert(roots && data);
     for (unsigned i=0;i<COLS;i++) roots[i]=slot;
     for (unsigned i=0;i<ROWS;i++) choices[i]=omega;
-    sk_batch b={&p,ff,roots,COLS,data};
+    sk_batch b={&p,ff,roots,COLS,data,SK_TERMINAL_FIRST};
     assert(!sk_dispatch(&session,&b,slot,&slot,1,SK_AUTO,0,&run));
     assert(!sk_dispatch(&session,&b,slot,NULL,1,SK_AUTO,0,&run));
     assert(!sk_dispatch(&session,&b,slot,choices,ROWS,SK_AUTO,65,&run));
@@ -107,7 +107,7 @@ int main(void) {
     for (unsigned i=0;i<67;i++) delayed=sk_app(&p,sk_app(&p,SK_K,delayed),omega);
     sk_id inputs[]={delayed,omega,SK_K,SK_S}, dummy=0;
     uint32_t values[4];
-    sk_batch retry={&p,ff,inputs,4,values};
+    sk_batch retry={&p,ff,inputs,4,values,SK_TERMINAL_FIRST};
     sk_retry_stats stats;
     assert(sk_tables(&retry,1));
     assert(values[0]==((64u<<8)|SK_UNKNOWN));
@@ -116,12 +116,22 @@ int main(void) {
     assert(stats.replayed==2 && stats.decided==1 && stats.prior_steps==128);
     assert(values[0]==((278u<<8)|3) && values[1]==((256u<<8)|SK_UNKNOWN));
     assert(values[2]==((10u<<8)|3) && values[3]==((11u<<8)|SK_STUCK));
+    /* The first probe gets stuck on the last permitted contraction. */
+    sk_id a=sk_app(&p,SK_S,sk_app(&p,SK_S,SK_S));
+    sk_id term=sk_app(&p,SK_S,sk_app(&p,sk_app(&p,a,SK_S),a));
+    uint32_t label;
+    sk_batch edge={&p,ff,&term,1,&label,SK_TERMINAL_FIRST};
+    assert(sk_tables(&edge,1) && label==((64u<<8)|SK_STUCK));
+    edge.boundary=SK_ARCHIVE_64;
+    assert(sk_tables(&edge,1) && label==((64u<<8)|SK_UNKNOWN));
+    assert(!sk_retry_unknown(&edge,SK_NONE,&dummy,1,65,&stats));
+
     sk_id base[]={SK_K,ff,sk_app(&p,sk_app(&p,SK_S,SK_S),SK_K),SK_VAR,omega,deep};
     enum { N=12347 };
     sk_id *data=malloc(3*N*sizeof(*data));
     assert(data);
     for (unsigned i=0;i<N;i++) data[i]=base[i%6];
-    sk_batch b={&p,ff,data,N,data+N};
+    sk_batch b={&p,ff,data,N,data+N,SK_TERMINAL_FIRST};
     assert(sk_tables(&b,1));
     assert((b.out[0]&255)==3 && (b.out[1]&255)==5 && (b.out[2]&255)==1);
     assert((b.out[3]&255)==SK_STUCK && (b.out[4]&255)==SK_UNKNOWN);

@@ -37,7 +37,7 @@ static int prefer_gpu(const sk_batch *b, sk_id slot, const sk_id *variants,
         for (unsigned k=0;k<cols;k++) {
             uint32_t i=(uint64_t)(256*k+offset)*b->count/(256*cols);
             uint32_t v=table64(b->pool->nodes,b->pool->count,b->roots[i],
-                               b->false_term,slot,variants[j]);
+                               b->false_term,slot,variants[j],b->boundary);
             r->samples++;
             if ((v&255)==SK_RETRY) r->overflows++;
             cost+=v>>8;

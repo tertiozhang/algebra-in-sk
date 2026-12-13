@@ -217,7 +217,7 @@ static PyObject *tables(PyObject *self, PyObject *args) {
         }
     }
     Py_CLEAR(seen);
-    sk_batch b={&p,sk_app(&p,SK_S,SK_K),ids,(uint32_t)n,ids+n};
+    sk_batch b={&p,sk_app(&p,SK_S,SK_K),ids,(uint32_t)n,ids+n,SK_TERMINAL_FIRST};
     if (b.false_term==SK_NONE) { PyErr_NoMemory(); goto end; }
     int ok, extended=1;
     sk_retry_stats extra={0};

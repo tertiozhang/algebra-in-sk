@@ -79,6 +79,41 @@ class PythonAPI(unittest.TestCase):
         with ThreadPoolExecutor(max_workers=4) as pool:
             list(pool.map(evaluate,range(16)))
 
+    def test_deep_python_reference(self):
+        root = Path(__file__).resolve().parents[1]
+        script = """
+import sys
+from natural_numbers import K, app, numeral
+from sk_engine import native, reduce_both, try_reduce
+assert native is None
+limit = sys.getrecursionlimit()
+depth = max(20000, limit + 10)
+assert reduce_both(app(K,K,numeral(1500)),1) == (K,1)
+assert reduce_both(app(K,K,numeral(depth)),1) == (K,1)
+t = app("s","a","b",app("s","k","k","K"))
+for _ in range(depth):
+    t = "S",t
+assert try_reduce(t,4).status == "unknown"
+r = try_reduce(t,4,max_budget=5)
+assert (r.status,r.steps,r.attempts,r.total_steps)==("ok",5,2,9)
+v = r.value
+for _ in range(depth):
+    assert v[0] == "S"
+    v = v[1]
+assert v == (("a","K"),("b","K"))
+t = "x"
+for _ in range(depth):
+    t = t,"s"
+v,steps = reduce_both(t,0)
+assert steps == 0
+for _ in range(depth):
+    assert v[1] == "s"
+    v = v[0]
+assert v == "x" and sys.getrecursionlimit() == limit
+"""
+        subprocess.run([sys.executable,"-B","-c",script], cwd=root/"research",
+                       env=dict(os.environ,SK_ENGINE="python"),check=True)
+
     def test_python_reference_without_extension(self):
         root = Path(__file__).resolve().parents[1]
         subprocess.run([sys.executable,"-B","-c",
@@ -126,6 +161,32 @@ class BudgetSemantics(unittest.TestCase):
         for limit in (63, 1<<22):
             with self.assertRaises(ValueError):
                 boolean_tables([S],max_budget=limit)
+
+    def test_final_head_before_budget(self):
+        from check_synthesis import upper
+        from transfer.terms import BOOL, observe
+
+        def delay(t, n):
+            for _ in range(n):
+                t = (K,t),K
+            return t
+
+        a = S,(S,S)
+        t = S,((a,S),a)
+        self.assertEqual([observe(upper(t),*BOOL[0],n) for n in (63,64,65)],
+                         ["?","-","-"])
+        inputs = [t,delay(t,1),delay(K,61),delay(K,62)]
+        first = [("-",64),("?",64),("0011",254),("?",64)]
+        final = [("-",64),("-",65),("0011",254),("0011",258)]
+        for mode in (["cpu","metal"] if METAL else ["cpu"]):
+            with self.subTest(backend=mode):
+                self.assertEqual(boolean_tables(inputs,backend=mode),first)
+                self.assertEqual(boolean_grid(["M"],inputs,backend=mode),[[v] for v in first])
+                results,info = boolean_tables(inputs,backend=mode,max_budget=65,
+                                              return_info=True)
+                self.assertEqual(results,final)
+                self.assertEqual((info["budget_replays"],info["budget_decided"],
+                                  info["prior_steps"]), (2,2,128))
 
     def test_retry_only_unknown_cells(self):
         term = "M"

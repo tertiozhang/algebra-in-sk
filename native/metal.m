@@ -56,7 +56,7 @@ static int replay(const sk_batch *b, uint32_t *count, sk_id slot, sk_id value) {
     if (!ids) return 0;
     uint32_t j=0;
     for (uint32_t i=0;i<b->count;i++) if ((b->out[i]&255)==SK_RETRY) ids[j++]=b->roots[i];
-    sk_batch retry={b->pool,b->false_term,ids,n,ids+n};
+    sk_batch retry={b->pool,b->false_term,ids,n,ids+n,b->boundary};
     int ok=sk_cpu_grid(&retry,slot,&value,1,0);
     j=n;
     if (ok) {
@@ -82,7 +82,7 @@ uint32_t *sk_gpu_grid(sk_gpu context, const sk_batch *b, sk_id slot,
         id<MTLCommandBuffer> cmd = [ctx.queue commandBuffer];
         id<MTLComputeCommandEncoder> enc = [cmd computeCommandEncoder];
         if (!cmd || !enc) return 0;
-        uint32_t config[4]={b->pool->count,b->false_term,slot,b->count};
+        uint32_t config[5]={b->pool->count,b->false_term,slot,b->count,b->boundary};
         [enc setComputePipelineState:ctx.pipeline];
         [enc setBuffer:ctx.nodes offset:0 atIndex:0];
         [enc setBuffer:ctx.roots offset:0 atIndex:1];

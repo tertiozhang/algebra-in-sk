@@ -129,7 +129,7 @@ int main(int argc, char **argv) {
             ff=sk_app(&p,SK_S,SK_K);
             if (ff==SK_NONE) return 2;
         }
-        sk_batch b={&p,ff,ids,COUNT,out};
+        sk_batch b={&p,ff,ids,COUNT,out,SK_ARCHIVE_64};
         if (macro<0 || macro==6 || per_row) {
             unsigned rows=macro<0 || per_row ? 1 : 16;
             const sk_id *v=macro<0 ? NULL : choices+(macro-6);
@@ -161,7 +161,7 @@ int main(int argc, char **argv) {
                 roots[MACRO]=roots[macro];
             }
             build(&q,ts,roots,macro<0?2:3,COUNT);
-            sk_batch oracle={&q,sk_app(&q,SK_S,SK_K),roots,COUNT,ref};
+            sk_batch oracle={&q,sk_app(&q,SK_S,SK_K),roots,COUNT,ref,SK_ARCHIVE_64};
             if (!sk_tables(&oracle,1)) return 2;
             sk_destroy(&q);
             free(roots);

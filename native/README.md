@@ -14,6 +14,8 @@ SK_ENGINE=python python3 -B research/partitions.py
 
 默认 `SK_ENGINE=auto`。若当前 Python 的扩展文件已生成，调用 `partitions.reduce_both` 的实验自动使用 C 双规约。未编译时沿用 Python。指定 `native` 时缺少扩展会报错。更换 Python 解释器后，用对应的 `make -C native PYTHON=python3` 重新编译。源码变化后也要重新运行 Make。导入模块不会触发编译。
 
+纯 Python 的 `reference` 先用两套原有的递归实现。若转换、规约或比较结果时触及递归上限，就用同样的预算从原项重新开始，分别用显式参数栈和树遍历核对正规形与步数。未安装扩展或指定 `SK_ENGINE=python` 时，`reduce_both` 和 `try_reduce` 也走这条路径。它不会调整进程的递归上限。切换实现可能重复一部分工作，计数只反映逻辑规约和显式追加预算的轮次。单独调用旧的单步函数仍受 Python 递归深度限制。
+
 `verify.py` 默认顺序执行。`-j 6` 让六个独立实验进程并行，按实验清单顺序输出。依赖逐步路径、峰值项大小、环检测和遍历其他规约顺序的实验仍使用原有代码。
 
 ```sh
@@ -50,8 +52,13 @@ PY
 两个接口默认保持原预算。指定更高的 `max_budget` 后，只有首次超限才从原项重算一次。上例最后一轮用了 248 步，两轮合计 64 + 248 步。计数按一条 SK 规约路径计算，未重复计入交叉核对。更高的上限仍可能得到未知。这个例子也展示了[改变规约顺序怎样影响中间表达式的大小](../research/reduction_peak.md)。
 
 * `boolean_tables` 和 `boolean_grid` 的首轮保持每对输入 64 步。可选的 `max_budget` 范围为 64 到 4,194,303。指定更高上限后，CPU 只重算标签为 `?` 的单元，保留其所在行对 M 的替换。遇到栈上限仍可能返回 `?`。标签 `-` 表示头部已停滞，无法按指定方式读出布尔值。
-* `return_info=True` 时，`budget_replays` 记录追加预算的单元数，`budget_decided` 记录其中已得到完整表或确定停滞的单元数。单元步数取最后一轮。将这些步数求和再加上 `prior_steps`，可计入被重算单元首轮的开销。GPU 栈溢出回退另记为 `retries`。命令行搜索保留历史 64 步口径。
-* [等式合成](../research/synthesize.py) 用 `check_law` 区分共同规约结果（`proved`）、不同正规形（`refuted`）和证据不足（`unknown`）。这里检验开放项的可转换性。某个受限载体上的等式需另行验证。搜索仅接纳全部目标都已证实的候选，统计按去重的等式检查计数。[算子库查询](../research/transfer/lookup.py) 也单独报告附加测试未决的候选。两个命令都能用 `--max-steps` 追加一次预算，原有语法、大小和库的范围不变。
+* `return_info=True` 时，`budget_replays` 记录追加预算的单元数，`budget_decided` 记录其中已得到完整表或确定停滞的单元数。单元步数取最后一轮。将这些步数求和再加上 `prior_steps`，可计入被重算单元首轮的开销。GPU 栈溢出回退另记为 `retries`。
+
+**第 64 步恰好停下时。** 检查头部不消耗规约步。Python 批量接口在 CPU 和 Metal 上都先识别裸选择符或已停滞的头部。只有仍需收缩或工作栈不足时才返回 `?`。例如 `a = ("s", ("s", "s"))`，`t = ("s", ((a, "s"), a))`，则 `boolean_tables([t])` 得到 `[("-", 64)]`。把上限调到 65 也不会重算它。
+
+为复现 [历史存档](../research/reuse/results.txt)，`build/sk-search` 保留旧 C++ 的判定顺序。最后一步读出裸选择符仍计成功，但最后一步才停滞会记为 `?`。直接调用 C 的程序需用新版 [table.h](table.h) 重新编译。新增的 `sk_batch.boundary` 字段设为 `SK_TERMINAL_FIRST`（零）使用通用规则，`SK_ARCHIVE_64` 仅用于固定 64 步的历史重放，不能再追加预算。
+
+[等式合成](../research/synthesize.py) 用 `check_law` 区分共同规约结果（`proved`）、不同正规形（`refuted`）和证据不足（`unknown`）。这里检验开放项的可转换性。某个受限载体上的等式需另行验证。搜索仅接纳全部目标都已证实的候选，统计按去重的等式检查计数。[算子库查询](../research/transfer/lookup.py) 也单独报告附加测试未决的候选。两个命令都能用 `--max-steps` 追加一次预算，原有语法、大小和库的范围不变。
 
 ## 两类计算
 
@@ -115,15 +122,15 @@ SK_ENGINE=native python3 -B native/bench.py --metal
 
 [统一测试入口](Makefile) 的 `check-metal` 运行硬件测试、无 GPU 编译测试、内存检查、自动调度和 `verify.py` 清单中的全部回归。无 Metal 设备时改用 `check`，并去掉测速命令的 `--metal`。快速复查可单独用 `test`、`test-metal` 或 `sanitize`。测试和测速都要开启断言。
 
-* [调用层测试](test_dispatch.py) 覆盖接口兼容性、参数边界、并发调用、调度阈值和 CPU 重试。独立 Python 改写器直接展开 471 个模板和 22 个定义，逐项核对 10,362 个网格单元。
+* [调用层测试](test_dispatch.py) 覆盖接口兼容性、参数边界、纯 Python 两万层深树、最后一步的布尔判定、并发调用、调度阈值和 CPU 重试。独立 Python 改写器直接展开 471 个模板和 22 个定义，逐项核对 10,362 个网格单元。
 
 * [C 单元测试](test.c) 覆盖 10 万层树、丢弃参数、无效索引、超限与并发结果。构建目标 `sanitize` 为 CPU 核心启用 AddressSanitizer 和 UndefinedBehaviorSanitizer。
 * [差分测试](test_engine.py) 与 Python 双实现对照全部不超过八叶的闭项和不超过六叶、允许自由符号 x 的项，共 164,449 个。64 步内有 76 个闭项未知。另有 4,000 个种子固定的随机样本、共享子树、自由头、深树和预算边界。两条三轮交替投影在 500,000 步仍未知，放宽预算后分别在 916,586 和 1,002,421 步规约到表示零的观察结果 `x`。
-* 20,135 个布尔候选另用独立的 Python 单步树改写器核对标签及步数，含强制触发 GPU 栈溢出的深项。搜索命令加 `--check` 会让单线程 C 为各行单独构建展开后的树，逐一对照 14,656,006 个标签与步数。Metal 还测试跨行替换、拒绝循环引用和深项退回 CPU 时保留本行定义。测试还要求标准输出与 [原始记录](../research/reuse/results.txt) 逐字节一致。CPU 和 GPU 的批量观察逻辑有共享代码，独立的小规模核对很重要。
+* 129,959 个布尔候选另用独立的 Python 单步树改写器核对标签及步数，包括所有不超过八叶的闭项和一个强制触发 GPU 栈溢出的深项。搜索命令加 `--check` 会让单线程 C 为各行单独构建展开后的树，逐一对照 14,656,006 个标签与步数。Metal 还测试跨行替换、拒绝循环引用和深项退回 CPU 时保留本行定义。测试还要求标准输出与 [原始记录](../research/reuse/results.txt) 逐字节一致。CPU 和 GPU 的批量观察逻辑有共享代码，独立的小规模核对很重要。
 
 ### 自动调度的复核记录
 
-2026-12-13 在 Apple M5 上执行 `make -C native check-metal JOBS=6`。14 项 Python 接口与调度测试、C 单元测试、CPU 内存检查、真实 Metal 测试和项目回归均通过。自动、十核 CPU、Metal 逐行和 Metal 网格四种模式都通过 14,656,006 个候选的逐项核对，236 行标准输出分别与原始存档逐字节一致。
+2026-12-13 在 Apple M5 上执行 `make -C native check-metal JOBS=6`。16 项 Python 接口与调度测试、C 单元测试、CPU 内存检查、真实 Metal 测试和项目回归均通过。自动、十核 CPU、Metal 逐行和 Metal 网格四种模式都通过 14,656,006 个候选的逐项核对，236 行标准输出分别与原始存档逐字节一致。
 
 下面是 [bench.py](bench.py) 的 `search(True, 10)` 在同一台机器上交替启动各版本的结果。先预热一次，取随后七轮的中位数。每轮验证输出，耗时包含启动、建树、抽样、设备初始化、规约和汇总，不包含额外的 `--check`。命令行基准不构造 Python 元组或结果列表。
 

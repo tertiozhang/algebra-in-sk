@@ -2,9 +2,10 @@
 #define ALGEBRA_SK_TABLE_H
 #include "sk.h"
 
-/* Same four probes, early exit, and 64-step budget per observation as
-   research/reuse/search.cpp. Low byte: 0..15 table, 16 stuck, 17 unknown.
-   Upper bits: total contractions actually charged in candidate order. */
+/* Four probes, 64 contractions each. A terminal head on the last step
+   is conclusive. Only sk-search reproduces the old C++ timeout precedence.
+   Low byte: 0..15 table, 16 stuck, 17 unknown. Upper bits: total cost. */
+typedef enum { SK_TERMINAL_FIRST, SK_ARCHIVE_64 } sk_boundary;
 enum { SK_STUCK = 16, SK_UNKNOWN = 17, SK_RETRY = 18 };
 typedef struct {
     const sk_pool *pool;
@@ -12,6 +13,7 @@ typedef struct {
     const sk_id *roots;
     uint32_t count;
     uint32_t *out;
+    sk_boundary boundary;          /* zero selects terminal-first semantics */
 } sk_batch;
 
 /* workers=0 selects logical CPU count. Returns 0 if the batch is invalid. */
@@ -25,7 +27,7 @@ int sk_tables(const sk_batch *b, unsigned workers);
 /* Four costs share the upper 24 bits of one observation. */
 #define SK_MAX_PROBE_STEPS ((UINT32_MAX >> 8) / 4)
 typedef struct { uint32_t replayed, decided; uint64_t prior_steps; } sk_retry_stats;
-/* Requires a completed CPU grid in b->out, or a copy of the Metal results. */
+/* Requires terminal-first results in b->out, copied from Metal if needed. */
 int sk_retry_unknown(const sk_batch *b, sk_id slot, const sk_id *variants,
                      unsigned rows, unsigned limit, sk_retry_stats *stats);
 
