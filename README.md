@@ -164,6 +164,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [Can we count twos before adding fractions?](book/en/natural-numbers.md#can-we-count-twos-before-adding-fractions) Move the midpoint of four equally spaced odd numbers from 4 to 8 to 16. The numerator of their reciprocal sum gains a factor of two at each step. Switch to reciprocal squares and the count stays at two. [Change the midpoint](https://tertiozhang.github.io/algebra-in-sk/#numbers/harmonic)
 
+[Can one program pick for two rows?](book/en/natural-numbers.md#can-one-program-pick-for-two-rows) For four picks, 80 ordered residue prefixes need the last card. Pairing them takes just 40 position selectors. [Try both rows](https://tertiozhang.github.io/algebra-in-sk/#numbers/shared-picks) · [Proof](research/shared_picks.md)
+
 [Can we choose before the last number arrives?](book/en/natural-numbers.md#can-we-choose-before-the-last-number-arrives) Fill in a seventh number. The prepared SK term returns four positions and their integer average. When picking six positions, swapping two factors can change the witness. [Choose a last number](https://tertiozhang.github.io/algebra-in-sk/#numbers/integer-mean)
 
 [How can two short cycles visit every nonzero residue?](book/en/natural-numbers.md#how-can-two-short-cycles-visit-every-nonzero-residue) Modulo 31, the actions of 6 and 15 have periods 6 and 10. Their product visits 15 residues. Use 15 twice and the resulting action visits all 30. Three power readings certify its period. [Change the action](https://tertiozhang.github.io/algebra-in-sk/#numbers/primitive-roots)
@@ -431,7 +433,7 @@ python3 -B verify.py
 
 The first query returns `K` and `S K`. The second searches for a constructor and two projections together. A common reduct is evidence for an equation under arbitrary substitution. Exhausting the search budget leaves the question open. The [solver](research/synthesize.py) defaults to bodies with at most three leaves and 64 reduction steps per side.
 
-`verify.py` runs 191 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 192 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

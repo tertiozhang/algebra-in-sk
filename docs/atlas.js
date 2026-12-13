@@ -116,6 +116,7 @@ function select() {
     if (view === "wilson") $("wilson").scrollIntoView({block:"start"});
     if (view === "four-squares") $("four-squares").scrollIntoView({block:"start"});
     if (view === "harmonic") $("harmonic").scrollIntoView({block:"start"});
+    if (view === "shared-picks") $("shared-picks").scrollIntoView({block:"start"});
     if (view === "integer-mean") $("integer-mean").scrollIntoView({block:"start"});
     if (view === "primitive-roots") $("primitive-roots").scrollIntoView({block:"start"});
     if (view === "root-lifts") $("root-lifts").scrollIntoView({block:"start"});

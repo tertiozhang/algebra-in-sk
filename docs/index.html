@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=rays1">
-  <script defer src="actions.js?v=rays1"></script>
-  <script defer src="symbols.js?v=rays1"></script>
-  <script defer src="numbers.js?v=rays1"></script>
-  <script defer src="atlas.js?v=rays1"></script>
+  <link rel="stylesheet" href="lesson.css?v=pick1">
+  <script defer src="actions.js?v=pick1"></script>
+  <script defer src="symbols.js?v=pick1"></script>
+  <script defer src="numbers.js?v=pick1"></script>
+  <script defer src="atlas.js?v=pick1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1667,6 +1667,28 @@ Meet  := [p q] p q (S K)</pre>
             <p>The browser chooses the rule, scales the peak by the exponent and checks the prediction by adding exact fractions independently.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/harmonic.md">Why the same count also works for ordinary powers on odd rows ↗</a>
             <details><summary>Expanded SK terms</summary><div class="skline" id="harmSumCode"></div></details>
+          </details>
+        </section>
+        <section class="logicLab" id="shared-picks" aria-labelledby="sharedPickTitle">
+          <h2 id="sharedPickTitle">Can one program choose for two rows?</h2>
+          <p>Both rows are waiting for the same last number. A single SK program sees only that number. Can it choose the same positions in both rows and make both averages whole?</p>
+          <div class="logicInputs">
+            <label>Pick <select id="sharedPickSize"><option value="four">4 of 7</option><option value="six">6 of 11</option></select></label>
+            <label>Last number <select id="sharedPickLast"></select></label>
+            <button type="button" id="sharedPickNext">Add one</button>
+          </div>
+          <div id="sharedPickOutput" aria-live="polite">
+            <div id="sharedPickTable"></div>
+            <p id="sharedPickPositions"></p>
+            <div id="sharedPickChecks"></div>
+          </div>
+          <p>Green columns are the positions returned by SK. The page checks the two averages separately. Add the group size to the last number. The same positions work again and both averages rise by one.</p>
+          <details>
+            <summary>Why can these rows share a selector?</summary>
+            <p id="sharedPickReason"></p>
+            <p>Neither row works without the last position. With four picks there are 80 such ordered prefixes modulo four. A selector can cover at most two. Pairing them takes just 40 selectors. For an odd number of picks, no two distinct prefixes that need the last position can share one.</p>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/shared_picks.md">How to count the smallest library of selectors</a>
+            <div class="skline" id="sharedPickCode"></div>
           </details>
         </section>
         <section class="logicLab" id="integer-mean" aria-label="Choosing an integer average">

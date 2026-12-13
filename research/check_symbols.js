@@ -11,6 +11,35 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const solve = Symbolic.sharedPickTools(SK_NUMBERS);
+  let checks = 0;
+  for (const [i,{n,prefixes}] of SK_NUMBERS.sharedPicks.entries()) {
+    const seen = new Set();
+    for (let x=0;x<3*n;x++) {
+      const {ids,rows} = solve(i,x);
+      assert.equal(rows.length,2);
+      assert.equal(ids.length,n);
+      assert.equal(new Set(ids).size,n);
+      assert.equal(ids.at(-1),2*n-1);
+      const h=n/2, k=(n-x%n)%n;
+      for (const j of [0,1]) {
+        const start=prefixes[j];
+        assert.equal(ids.slice(0,-1).filter(p=>start[p-1]===j*h+1).length,(k+j*h)%n);
+        const original=[...start,x];
+        assert.equal(ids.reduce((s,p)=>s+original[p-1],0),rows[j].mean*n);
+      }
+      assert.equal(ids.join(),solve(i,x+n).ids.join());
+      seen.add([...ids].sort((a,b)=>a-b).join());
+      checks++;
+    }
+    assert.equal(seen.size,n);
+  }
+  assert.equal(solve(0,2).ids.join(),"1,4,5,7");
+  assert.equal(solve(0,2).rows.map(r=>r.mean).join(),"1,2");
+  console.log(checks,"late inputs checked against both rows of each shared selector");
+}
+
+{
   const {lines,points,kept,matches,run}=Symbolic.lineSumTools(SK_NUMBERS);
   const sum=xs=>xs.reduce((a,b)=>a+b,0);
   const survey=xs=>Array.from(lines,row=>sum(row.map(i=>xs[i])));

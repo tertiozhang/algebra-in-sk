@@ -5513,6 +5513,72 @@ The general construction first handles prime group sizes, then treats equal-size
 
 [Fill in the last card](https://tertiozhang.github.io/algebra-in-sk/#numbers/integer-mean) · [Replay the SK program](../../research/integer_mean.py)
 
+## Can one program pick for two rows?
+
+Two people lay out six cards each. You write the same last number x on both rows. A program sees only x and gives you four positions. Take those cards in **both** rows. Can you always divide each total evenly by four?
+
+```text
+        1 2 3 4 5 6 7
+A       0 0 0 1 1 1 x
+B       2 3 3 2 2 3 x
+```
+
+Try x = 2. Take positions **1, 4, 5, 7**. In A the values 0, 1, 1, 2 add up to 4, so the average is 1. In B all four cards show 2, so the average is 2. We can share the choice even when the averages differ. How can this work for every x?
+
+### Pick one card and a pair
+
+Always take position 7. Among the earlier cards choose one of positions 1 and 6. Then choose either the pair 2, 3 or the pair 4, 5. Why these groups? Switching the single card adds 1 in both rows. Switching the pair adds 2 in A and subtracts 2 in B. Those changes differ by exactly 4, so they have the same effect on divisibility by four.
+
+Start at positions 1, 2, 3. Their totals are 0 and 8, both already divisible by four. How many extra ones do we need to balance the last card?
+
+### Write the choice in SK
+
+Use the position builders from the preceding section. With `0 = K I`, `At t 0` takes the first entry and `At t 1` the second. D holds the two single cards and W the two pairs. Brackets such as `[tj]` stand for abstraction over successive inputs t and j. Recall that [DivMod](#how-many-full-bags) passes the quotient and remainder to the next action. Passing `S K` takes just the remainder.
+
+```text
+I       := S K K
+B       := S (K S) K
+Plus    := B S (B B)
+Times   := B
+Pair    := [abf] f a b
+Table   := [ab] Pair a (Pair b I)
+Tail    := [t] t 0
+At      := [tj] j Tail t K
+Nil     := [cz] z
+Cons    := [itcz] c i t
+Put     := [iu] B (Cons i) u
+
+W       := Table (Put 2 (Put 3 I)) (Put 4 (Put 5 I))
+D       := Table (Put 1 I) (Put 6 I)
+End     := Put 7 I Nil
+Join    := [wdeqr] At d r (At w q e)
+Index   := [nuvx] DivMod (Plus u (Times v x)) n (S K)
+Twin    := [nhuvwdex] DivMod (Index n u v x) h (Join w d e)
+Pick4   := Twin 4 2 0 3 W D End
+```
+
+Why use three times x? Three copies of x plus the last card give four copies. The remainder of three times x upon division by four tells us how many extra ones we need. Divide that number by two. The quotient tells us whether to switch the pair, the remainder whether to switch the single card.
+
+```text
+Index 4 0 3 2     ⇓  2
+Pick4 2           ⇓  Join W D End 1 0
+                  ⇓  At D 0 (At W 1 End)
+                  ⇓  [1,4,5,7]
+```
+
+For instance, 3 × 2 = 6 leaves 2 on division by 4. Dividing 2 by 2 gives quotient 1 and remainder 0. Keep position 1, switch to positions 4 and 5, and append position 7.
+
+| Remainder of x upon division by 4 | Extra ones needed | Positions returned |
+|---:|---:|---|
+| 0 | 0 | 1, 2, 3, 7 |
+| 1 | 3 | 6, 4, 5, 7 |
+| 2 | 2 | 1, 4, 5, 7 |
+| 3 | 1 | 6, 2, 3, 7 |
+
+**Try it.** Change 2 to 6. Do the positions change? Both totals go up by 4. The same positions work and each average rises by 1.
+
+What if we pick three cards instead? Replace the numbers by their remainders upon division by three. Consider only rows that cannot succeed without the last card. Any two different earlier rows of this kind must use different selectors. The reason has to do with a half turn on a dial. [Proof](../../research/shared_picks.md) · [Change the last card](https://tertiozhang.github.io/algebra-in-sk/#numbers/shared-picks) · [Program](../../research/shared_picks.py)
+
 ## How can two short cycles visit every nonzero residue?
 
 Start at 1, keep multiplying by 2 and keep only the remainder on division by 7. The path is **1 → 2 → 4 → 1**. Multiplying by 6 gives **1 → 6 → 1**. The number of steps until the first return to 1 is the **order** of the multiplier. Where can these two actions take us together?

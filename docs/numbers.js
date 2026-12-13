@@ -4060,6 +4060,48 @@
     watchPrimitiveRoot.observe(el("primitive-roots"));
   } else showPrimitiveRoot();
 
+  const sharedPickRun = Symbolic.sharedPickTools(SK_NUMBERS);
+  const sharedPickSize = el("sharedPickSize"), sharedPickLast = el("sharedPickLast");
+  for (let x=0;x<=24;x++) sharedPickLast.add(new Option(String(x),String(x)));
+  sharedPickLast.value="2";
+  function drawSharedPick() {
+    const i=sharedPickSize.selectedIndex, x=Number(sharedPickLast.value);
+    const {n,term}=SK_NUMBERS.sharedPicks[i], h=n/2;
+    const {ids,rows}=sharedPickRun(i,x);
+    const table=el("sharedPickTable");
+    table.style.setProperty("--sp-cols",2*n-1);
+    table.replaceChildren();
+    const checks=[];
+    for (const [j,{xs,chosen,sum,mean}] of rows.entries()) {
+      const name=j===0 ? "A" : "B", label=document.createElement("strong");
+      label.textContent=name;
+      table.append(label);
+      xs.forEach((v,k)=>{
+        const cell=document.createElement("span"), pos=document.createElement("small");
+        const chosen=ids.includes(k+1);
+        pos.textContent=k===xs.length-1 ? "last" : "#"+(k+1);
+        if (chosen) cell.className="sharedPickChosen";
+        cell.setAttribute("aria-label","Row "+name+", position "+(k+1)+", value "+v+(chosen?", selected":""));
+        cell.append(pos,document.createTextNode(String(v)));
+        table.append(cell);
+      });
+      const check=document.createElement("div");
+      check.textContent=name+"   ("+chosen.join(" + ")+") / "+n+" = "+sum+" / "+n+" = "+mean;
+      checks.push(check);
+    }
+    el("sharedPickPositions").textContent="SK returns positions "+ids.join(", ")+".";
+    el("sharedPickChecks").replaceChildren(...checks);
+    const k=(n-x%n)%n;
+    el("sharedPickReason").textContent="To cancel "+x+" modulo "+n+", row A needs "+k+
+      " of its ones. Row B needs "+(k+h)%n+" copies of "+(h+1)+
+      ". The counts are half a turn apart. A single choice of columns achieves both.";
+    el("sharedPickCode").textContent="Pick"+n+" = "+term;
+    el("sharedPickNext").disabled=x===24;
+  }
+  sharedPickSize.onchange=sharedPickLast.onchange=drawSharedPick;
+  el("sharedPickNext").onclick=()=>{sharedPickLast.selectedIndex++; drawSharedPick();};
+  drawSharedPick();
+
   const intMean = Symbolic.integerMeanTools(SK_NUMBERS);
   const intMeanCase = el("intMeanCase"), intMeanInput = el("intMeanInput");
   intMeanInput.replaceChildren(...Array.from({length:16},(_,i)=>new Option(String(i),String(i))));

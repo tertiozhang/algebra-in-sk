@@ -158,6 +158,8 @@
 
 [倒数和与因子 2](research/harmonic.py) 对照 18432 个最简分数，核对奇数列上普通幂与倒数幂的共同计数规则。两个规约器重放 328 次读数。[中文证明](研究日志.md#L8272) · [英文证明](research/harmonic.md)
 
+[两排牌共用位置选择器](research/shared_picks.py) 对 n = 2 至 6 直接检查每对必须用最后一张的余数前缀。用等距离的位置集配对构造最小程序库，运行 `python3 -B research/shared_picks.py --full` 核对 9,868 次状态与余数组合。只计算所需状态数。[中文推导](研究日志.md#shared-picks) · [英文证明](research/shared_picks.md)
+
 [整数平均数的位置证据](research/integer_mean.py) 编译迟到一项的选数组合子。对 3601 个已排序前缀核对 20881 次输入，另以两种因子顺序核对 99 个紧前缀，两个 SK 规约器重放 96 个完整答案。[中文证明](研究日志.md#L8326) · [英文证明](research/integer_mean.md)
 
 [从两个短循环合成原根](research/primitive_roots.py) 对照 450 组阶的 12956 个指数分类和三个输入的 8262 个分类，两个 SK 规约器重放 222 次读数。[中文证明](研究日志.md#L8374) · [英文证明](research/primitive_roots.md)

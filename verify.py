@@ -34,7 +34,7 @@ EXPERIMENTS = (
     "wilson",
     "four_squares",
     "harmonic",
-    "integer_mean",
+    "integer_mean", "shared_picks",
     "primitive_roots",
     "root_lifts", "heap_probes", "ruler_distances", "semigroup_carries", "core_hooks",
     "triple_products", "prefix_paths", "fair_draws", "divisor_lamps", "hilbert_factors", "prufer_trees",

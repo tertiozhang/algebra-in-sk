@@ -85,6 +85,7 @@ from wilson import build as wilson_terms
 from four_squares import build as four_square_terms
 from harmonic import build as harmonic_terms
 from integer_mean import build as integer_mean_terms
+from shared_picks import build as shared_pick_terms
 from primitive_roots import build as primitive_root_terms
 from root_lifts import build as root_lift_terms
 from heap_probes import build as heap_probe_terms
@@ -403,6 +404,7 @@ if __name__ == "__main__":
     numbers["fourSquares"] = four_square_terms()
     numbers["harmonic"] = harmonic_terms()
     numbers["integerMean"] = integer_mean_terms()
+    numbers["sharedPicks"] = shared_pick_terms()
     numbers["primitiveRoots"] = primitive_root_terms()
     numbers["rootLifts"] = root_lift_terms()
     numbers["heapProbes"] = heap_probe_terms()
