@@ -152,6 +152,7 @@ function select() {
     if (view === "pascal-lcm") $("pascal-lcm").scrollIntoView({block:"start"});
     if (view === "gcd-assignments") $("gcd-assignments").scrollIntoView({block:"start"});
     if (view === "representatives") $("representatives").scrollIntoView({block:"start"});
+    if (view === "prime-multiplier") $("prime-multiplier").scrollIntoView({block:"start"});
     if (view === "word-rings") $("word-rings").scrollIntoView({block:"start"});
     if (view === "degree-lists") $("degree-lists").scrollIntoView({block:"start"});
     if (view === "lattice-area") $("lattice-area").scrollIntoView({block:"start"});

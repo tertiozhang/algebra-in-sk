@@ -7528,6 +7528,68 @@ Report Nil Slots ↝ [1,0,0,0]
 
 任取一群人，把他们清单里的位置合起来，重复的位置只数一次。每群人的可选位置数都至少等于人数，就一定能给所有人分配不同的位置。这就是**霍尔婚配定理**。第一次安排失败时，SK 搜索能找出造成短缺的最小人群。在已经处理的人里，单独移走谁能恢复分配，这份名单恰好全部列出。[改变一个人的选项](https://tertiozhang.github.io/algebra-in-sk/#numbers/representatives) · [为什么这个人群唯一](../../research/distinct_representatives.md#why-failure-identifies-the-least-deficient-group)
 
+## 给每张牌一个不同的素数，最少要同乘几？
+
+四张牌上写着 **2、4、8、15**。给每张牌贴一个能整除牌上数字的素数，标签不能重复。前三张都只有 2 可选。现在允许把四张牌都乘同一个正整数，最小要乘几？
+
+沿用上一节的座位。四张牌就是四个位置，这次让素数来选座。数字 1 用 `I` 写，`N` 每次加一。方括号给输入取临时名字。用 `Pair` 把素数和它能坐的位置放在一起，`Four` 把四项排成清单。
+
+```text
+I     := S K K
+0     := K I
+B     := S (K S) K
+1     := I
+N     := S B
+2     := N 1
+Pair  := [a b h] h a b
+Nil   := 0
+Cons  := [a t h z] h a t
+Four  := [a b c d] Cons a (Cons b (Cons c (Cons d Nil)))
+Slots := Four 1 2 3 4
+Rows  := Four (Pair 7 Nil)
+              (Pair 5 (Cons 4 Nil))
+              (Pair 3 (Cons 4 Nil))
+              (Pair 2 (Cons 1 (Cons 2 (Cons 3 Nil))))
+```
+
+从大到小读 `Rows`。7 哪儿都坐不了。5 坐到第 4 个位置。3 也只能坐那里，5 又无处可去。2 可以坐前三个位置中的一个。先把没坐下的素数收起来，小的放在上面。现在空着第 2、第 3 个位置，依次拿出 3 和 7 填上。只要把每张牌都乘上这两个素数，它们就都能用这两个标签了。
+
+<details>
+<summary>展开分配算子 Run 的定义</summary>
+
+```text
+Offer  := [c t m w] Seek Seek m c Nil
+            ([v] t v w)
+            ([v] t m (Cons (c K) w))
+Fill   := [z f m j g w] m j
+            ([c] f (z (c K) I) (g w))
+            (w ([p t] f p (g t)) Nil)
+Finish := [z f e a m w] FoldList (Fill z f m) (K e) a w
+Run    := [z f e a r] FoldList Offer (Finish z f e a) r (K 0) Nil
+Assign := Run K Cons Nil
+Price  := Run 0 B I
+```
+
+`Offer` 每次交给[上一节的 Seek](../../research/distinct_representatives.md#the-closed-sk-term)一个素数，允许已经坐下的素数换位置。成功就更新座位表，失败就保存这个素数。`FoldList` 逐项处理清单。`Fill` 按牌的顺序读表，在空位取出一个存下的素数。已有标签的位置把标签和 1 交给 `z` 二选一。`K` 取前者，`0 = K I` 取后者。
+
+</details>
+
+```text
+Assign Slots Rows    ⇓ [2,3,7,5]
+Run 0 Cons Nil Slots Rows  ⇓ [1,3,7,1]
+Price Slots Rows     ⇓ 21
+```
+
+第一行读标签。第二行读每张牌要补的因子，原来就能用的标签记作 1。第三行把收集清单的 `Cons` 换成乘法 `B`，把空清单换成 1。这样就能在分配时直接算出乘数。把结果作用在任意动作 `f` 和起点 `x` 上，右边表示连续做 21 次。
+
+```text
+B 1 (B 3 (B 7 (B 1 I))) f x  ⇓  f⁽²¹⁾ x
+```
+
+**为什么 21 不能再小？** 只看前三张牌，2 只能用一次，乘数必须带来两个不同的奇素数。再看四张牌，原有的素数总共只有 2、3、5，乘数里至少一个素数得达到 7。这个 7 可以同时算作前面需要的一个奇素数，另一个至少是 3。所以至少要乘 3 × 7。验算一下，42、84、168、315 确实分别能被 2、3、7、5 整除。
+
+要是只考虑从未出现过的素数，就会乘上 7 × 11，白白多花了力气。**15 可以用 5，所以它原有的 3 也可以拿来补别的牌。** [把 15 换成 35 再试](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-multiplier) · [为什么从大到小安排总能得到最小乘数](../../research/prime_multiplier.md#one-scan-gives-a-lower-bound-at-every-threshold)
+
 ## 为什么多允许一个四就多出三种分法？
 
 四个人和四个位置都从 1 编到 4。约定一个人和一个位置的编号，除了 1 以外没有共同的约数，就可以配对。比如 2 号可以坐 3 号位，却不能坐 4 号位，因为 2 和 4 都能被 2 整除。两个数最大的共同约数叫**最大公因数**，英文缩写是 gcd。

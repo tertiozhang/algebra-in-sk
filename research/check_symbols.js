@@ -11,6 +11,33 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const inspect = Symbolic.primeMultiplierTools(SK_NUMBERS);
+  const domain = [1,2,3,4,5,6,7,8,10,14,15,21,30,35,42,70,105,210];
+  function brute(cards, i=0, ps=[2,3,5,7]) {
+    if (!ps.length) return 1;
+    return Math.min(...ps.map(p=>(cards[i]%p ? p : 1)*
+      brute(cards,i+1,ps.filter(q=>q!==p))));
+  }
+  const samples = [[2,4,8,15],[2,4,8,35],[15,5,6,7],[1,1,1,1],[210,210,210,210]];
+  for (const a of domain) for (const b of domain) samples.push([2,4,a,b]);
+  for (const cards of samples) {
+    const {assigned,price,cuts} = inspect(cards);
+    assert.equal(price,brute(cards));
+    assert.equal(assigned.length,4);
+    assert.equal(new Set(assigned).size,4);
+    assigned.forEach((p,j)=>assert.equal(cards[j]*price%p,0));
+    cuts.forEach(({p,ids,need,possible},i)=>{
+      assert.equal(need,cuts.length-i);
+      assert.equal(ids.length-possible.length,need);
+      for (const q of [2,3,5,7])
+        assert.equal(possible.includes(q),q<p || ids.some(j=>cards[j]%q===0));
+    });
+  }
+  assert.deepEqual(Array.from(inspect(samples[0]).assigned),[2,3,7,5]);
+  console.log("Prime multipliers, witnesses and lower bounds:",samples.length);
+}
+
+{
   const solve = Symbolic.sharedPickTools(SK_NUMBERS);
   let checks = 0;
   for (const [i,{n,prefixes}] of SK_NUMBERS.sharedPicks.entries()) {

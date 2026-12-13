@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=layers1">
-  <script defer src="actions.js?v=layers1"></script>
-  <script defer src="symbols.js?v=layers1"></script>
-  <script defer src="numbers.js?v=layers1"></script>
-  <script defer src="atlas.js?v=layers1"></script>
+  <link rel="stylesheet" href="lesson.css?v=prices1">
+  <script defer src="actions.js?v=prices1"></script>
+  <script defer src="symbols.js?v=prices1"></script>
+  <script defer src="numbers.js?v=prices1"></script>
+  <script defer src="atlas.js?v=prices1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1988,6 +1988,30 @@ End reading = Ends d (L−d) R</div>
           </table>
           <p id="slotAnswer" aria-live="polite"></p>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/distinct_representatives.md">Why the failed search singles out these people ↗</a>
+        </section>
+        <section class="logicLab" id="prime-multiplier" aria-labelledby="pxTitle">
+          <h2 id="pxTitle">How small can the shared multiplier be?</h2>
+          <p>Give each card a different prime that divides its number. If that is impossible, multiply all four cards by the same positive integer. Find the smallest one that works.</p>
+          <div class="logicInputs" id="pxInputs"></div>
+          <div class="logicInputs">
+            <button type="button" id="pxReuse">Reuse a prime</button>
+            <button type="button" id="pxMove">Move a label</button>
+            <button type="button" id="pxClear">Four ones</button>
+          </div>
+          <div aria-live="polite">
+            <p id="pxPrice"></p>
+            <div id="pxProof"></div>
+            <h3 id="pxWhy"></h3>
+            <div id="pxBounds"></div>
+          </div>
+          <details>
+            <summary>Why start with the largest prime?</summary>
+            <p>Try 7, 5, 3 and 2 in that order. A prime can move to a different card to make room for another. Keep each prime that fits. Save the rest and use the cheapest ones to fill empty places.</p>
+            <p>In the first example, 15 can use 5. That frees 3 for another card. Changing 15 to 35 frees 5 as well. The multiplier drops from 21 to 15.</p>
+            <p>JavaScript lists the legal slots for each prime and checks the lower bounds. The same SK term computes the assignment and the multiplier using two different ways of reading the result.</p>
+            <div class="skline">Assign = Run K Cons Nil<br>Price = Run 0 B I</div>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_multiplier.md">SK definitions and proof for any list ↗</a>
+          </details>
         </section>
         <section class="logicLab" id="word-rings" aria-label="Universal word rings">
           <h2>Can eight letters contain every three-letter word?</h2>

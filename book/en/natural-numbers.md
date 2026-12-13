@@ -7528,6 +7528,68 @@ The second line begins with 0. The people named after it can use only A and B be
 
 For any group, count the different slots on all its rows together. Everyone can be seated exactly when each group has at least as many slots as people. This is **Hall's marriage theorem**. At the first failed arrival the SK search finds the smallest group responsible. Within the prefix processed so far, removing exactly one person repairs the assignment precisely when that person belongs to the reported group. [Change the allowed slots](https://tertiozhang.github.io/algebra-in-sk/#numbers/representatives) · [Why the group is unique](../../research/distinct_representatives.md#why-failure-identifies-the-least-deficient-group)
 
+## How small can the shared multiplier be?
+
+Four cards read **2, 4, 8, 15**. Label each card with a prime that divides its number. No two cards may have the same label. The first three cards can only use 2. Suppose we can multiply all four numbers by the same positive integer. How small can it be?
+
+Use the seats from the previous section. Each card is a seat, and this time the primes choose seats. We write 1 as `I` and add one with `N`. Brackets name the inputs. Use `Pair` to put a prime next to its list of possible seats and `Four` to make a list of four items.
+
+```text
+I     := S K K
+0     := K I
+B     := S (K S) K
+1     := I
+N     := S B
+2     := N 1
+Pair  := [a b h] h a b
+Nil   := 0
+Cons  := [a t h z] h a t
+Four  := [a b c d] Cons a (Cons b (Cons c (Cons d Nil)))
+Slots := Four 1 2 3 4
+Rows  := Four (Pair 7 Nil)
+              (Pair 5 (Cons 4 Nil))
+              (Pair 3 (Cons 4 Nil))
+              (Pair 2 (Cons 1 (Cons 2 (Cons 3 Nil))))
+```
+
+Read `Rows` from the largest prime down. There is no seat for 7. The prime 5 takes seat 4. The only seat for 3 is taken and 5 has nowhere else to go. The prime 2 takes the first of its three possible seats. Stack the primes that could not sit down, smallest on top. Seats 2 and 3 are empty, so take 3 and 7 off the stack in that order. Multiplying every card by both primes makes both labels available everywhere.
+
+<details>
+<summary>Expand the definition of Run</summary>
+
+```text
+Offer  := [c t m w] Seek Seek m c Nil
+            ([v] t v w)
+            ([v] t m (Cons (c K) w))
+Fill   := [z f m j g w] m j
+            ([c] f (z (c K) I) (g w))
+            (w ([p t] f p (g t)) Nil)
+Finish := [z f e a m w] FoldList (Fill z f m) (K e) a w
+Run    := [z f e a r] FoldList Offer (Finish z f e a) r (K 0) Nil
+Assign := Run K Cons Nil
+Price  := Run 0 B I
+```
+
+`Offer` passes one prime at a time to [the previous search Seek](../../research/distinct_representatives.md#the-closed-sk-term). Seated primes may move. On success we update the seat map. On failure we save the prime. `FoldList` processes a list one item at a time. `Fill` reads the seats in card order, taking a saved prime at each empty seat. An occupied seat gives `z` a choice between its label and 1. The term `K` picks the former and `0 = K I` the latter.
+
+</details>
+
+```text
+Assign Slots Rows    ⇓ [2,3,7,5]
+Run 0 Cons Nil Slots Rows  ⇓ [1,3,7,1]
+Price Slots Rows     ⇓ 21
+```
+
+The first line reads off the labels. The second gives the factor each card needs, counting a label it already had as 1. The third replaces the list builder `Cons` with multiplication `B` and the empty list with 1. This computes the multiplier during the assignment. Give the result any action `f` and starting point `x`. The right side means to perform the action 21 times.
+
+```text
+B 1 (B 3 (B 7 (B 1 I))) f x  ⇓  f⁽²¹⁾ x
+```
+
+**Why can't we do better than 21?** Look at the first three cards. Only one can use 2, so the multiplier must supply two distinct odd primes. Now look at all four. They originally have just three primes between them, 2, 3 and 5. At least one prime in the multiplier must reach 7. It can also count as one of the two odd primes. The other must be at least 3. This forces a multiplier of at least 3 × 7. Indeed 42, 84, 168 and 315 are divisible by 2, 3, 7 and 5 respectively.
+
+Using only primes that had never appeared would have cost 7 × 11. **Since 15 can take 5, we can reuse its factor 3 on another card.** [Replace 15 with 35](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-multiplier) · [Why descending order always gives the minimum](../../research/prime_multiplier.md#one-scan-gives-a-lower-bound-at-every-threshold)
+
 ## Why does allowing four add three assignments?
 
 Number four people and four slots from 1 to 4. Allow a person to take a slot if their numbers have no shared divisor larger than 1. For instance, person 2 can take slot 3, but not slot 4, because 2 divides both 2 and 4. The largest shared divisor is called the **greatest common divisor**, or gcd.

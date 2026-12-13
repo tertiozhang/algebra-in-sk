@@ -2912,6 +2912,50 @@
   }
   drawMatching();
 
+  const priceCards = Symbolic.primeMultiplierTools(SK_NUMBERS);
+  const priceInputs = Array.from("ABCD",name=>{
+    const label = document.createElement("label"), box = document.createElement("select");
+    for (const x of [1,2,3,4,5,6,7,8,10,14,15,21,30,35,42,70,105,210])
+      box.add(new Option(x,x));
+    label.append("Card "+name+" ",box);
+    el("pxInputs").append(label);
+    box.onchange = showPrice;
+    return box;
+  });
+  function showPrice() {
+    const cards = priceInputs.map(s=>Number(s.value));
+    const {price,assigned,cuts} = priceCards(cards);
+    el("pxPrice").textContent = price===1 ? "No multiplier needed. Each card already has a distinct label." :
+      "Smallest multiplier  ·  "+(cuts.length>1 ? cuts.map(c=>c.p).join(" × ")+" = " : "")+price;
+    el("pxProof").replaceChildren(...assigned.map((p,i)=>{
+      const tile = document.createElement("div"), title = document.createElement("strong");
+      const status = document.createElement("small");
+      title.textContent = "ABCD"[i]+" → "+p;
+      status.textContent = cards[i]%p ? "From multiplier" : "Already divides";
+      if (cards[i]%p) tile.className = "pxSupplied";
+      tile.append(title,cards[i]+" × "+price+" = "+(cards[i]*price),status);
+      return tile;
+    }));
+    el("pxWhy").textContent = price===1 ? "The smallest positive integer is 1." : "Why can’t we pay less?";
+    el("pxBounds").replaceChildren(...cuts.map(({p,need,ids,possible})=>{
+      const line = document.createElement("p");
+      const pool = possible.length ? possible.join(", ") : "none";
+      line.textContent = "For "+ids.map(i=>"ABCD"[i]).join(", ")+
+        ", count all original prime options plus every prime below "+p+" ("+pool+"). "+
+        ids.length+" − "+possible.length+" = "+need+". The multiplier must supply at least "+
+        need+" "+(need===1 ? "prime" : "distinct primes")+" of size "+p+" or larger.";
+      return line;
+    }));
+  }
+  function setPrice(cards) {
+    priceInputs.forEach((s,i)=>{ s.value = cards[i]; });
+    showPrice();
+  }
+  el("pxReuse").onclick = ()=>setPrice([2,4,8,15]);
+  el("pxMove").onclick = ()=>setPrice([15,5,6,7]);
+  el("pxClear").onclick = ()=>setPrice([1,1,1,1]);
+  setPrice([2,4,8,15]);
+
   const readWordRing = Symbolic.wordRingTools(SK_NUMBERS);
   const spell = (value, width) => value.toString(2).padStart(width, "0").replaceAll("0","A").replaceAll("1","B");
   const wordChoices = Array.from({length:4}, (_,i) => {

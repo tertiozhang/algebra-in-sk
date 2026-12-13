@@ -900,3 +900,12 @@
 #lyCards .fixed{color:#085b45;background:#d9f5eb;border-radius:6px}
 #lyCards .omitted{text-decoration:line-through;color:#647084}
 @media(max-width:760px){#lyCards{grid-template-columns:repeat(8,1fr)}#lyColumns{grid-template-columns:repeat(2,1fr)}}
+
+#pxPrice{font-size:1.14rem;font-weight:650;color:#35239d}
+#pxProof{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#pxProof div{padding:12px 4px;text-align:center;background:#e4f6ef;color:#085540;border-radius:10px;font:.92rem/1.65 var(--mono)}
+#pxProof .pxSupplied{background:#ebe8ff;color:#392897}
+#pxProof strong,#pxProof small{display:block;font:500 .86rem/1.6 system-ui}
+#pxProof strong{font:600 1.2rem/1.6 var(--mono)}
+#pxBounds p{margin:8px 0}
+@media(max-width:780px){#pxProof{grid-template-columns:repeat(2,1fr)}}

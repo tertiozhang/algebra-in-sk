@@ -240,6 +240,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [Can everyone choose a different slot?](book/en/natural-numbers.md#can-everyone-choose-a-different-slot) Move two seated people to make room for a third. If that fails, SK names the smallest group with too few choices. [Change a slot](https://tertiozhang.github.io/algebra-in-sk/#numbers/representatives)
 
+[How small can the shared multiplier be?](book/en/natural-numbers.md#how-small-can-the-shared-multiplier-be) Give 2, 4, 8 and 15 distinct prime labels after multiplying them all by 21. Two counts rule out every smaller multiplier. [Change a card](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-multiplier) · [General proof](research/prime_multiplier.md)
+
 [Can eight letters contain every three-letter word?](book/en/natural-numbers.md#can-eight-letters-contain-every-three-letter-word) Build a shortest universal ring in SK and test which local orders finish the tour. [Choose the exits](https://tertiozhang.github.io/algebra-in-sk/#numbers/word-rings)
 
 [Can everyone have the requested number of friends?](book/en/natural-numbers.md#can-everyone-have-the-requested-number-of-friends) Construct a labelled graph in SK, then switch two edges to see what degrees can hide. [Try a degree list](https://tertiozhang.github.io/algebra-in-sk/#numbers/degree-lists)
@@ -435,7 +437,7 @@ python3 -B verify.py
 
 The first query returns `K` and `S K`. The second searches for a constructor and two projections together. A common reduct is evidence for an equation under arbitrary substitution. Exhausting the search budget leaves the question open. The [solver](research/synthesize.py) defaults to bodies with at most three leaves and 64 reduction steps per side.
 
-`verify.py` runs 193 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 194 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 
