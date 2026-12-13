@@ -52,6 +52,7 @@ EXPERIMENTS = (
     "triangle_paths",
     "heron_grid",
     "cyclic_plane",
+    "line_sums",
     "coprime_gaps",
     "count_separation", "parallel_counts", "carry_groups",
     "first_last", "square", "program_group", "cube_certificate", "partial_extensions",

@@ -11,6 +11,62 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const {lines,points,kept,matches,run}=Symbolic.lineSumTools(SK_NUMBERS);
+  const sum=xs=>xs.reduce((a,b)=>a+b,0);
+  const survey=xs=>Array.from(lines,row=>sum(row.map(i=>xs[i])));
+  let count=0;
+  for (let m=2;m<=6;m++) {
+    // Audit the host's match generator once per report against every layout.
+    // Independently check that the selected seven mixed readings are injective.
+    const id=xs=>xs.reduce((n,x)=>n*m+x,0);
+    const groups=new Map(), seen=new Set();
+    for (let k=0;k<m**7;k++) {
+      const xs=[];
+      let u=k;
+      for (let j=0;j<7;j++) { xs.unshift(u%m); u=Math.floor(u/m); }
+      const ys=survey(xs).map(x=>x%m), key=id(ys);
+      const code=id([...points.map(i=>xs[i]),...kept.map(i=>ys[i])]);
+      assert.ok(!seen.has(code));
+      seen.add(code);
+      if (!groups.has(key)) {
+        const options=matches(xs,m).map(id);
+        const predicted=new Set(options);
+        assert.equal(predicted.size,options.length);
+        groups.set(key,predicted);
+      }
+      assert.ok(groups.get(key).delete(k));
+    }
+    for (const remaining of groups.values()) assert.equal(remaining.size,0);
+
+    const seed=[1,0,0,0,0,0,0];
+    const alternatives=matches(seed,m);
+    assert.equal(alternatives.length,[8,3,8,1,24][m-2]);
+    assert.equal(new Set(alternatives.map(xs=>xs.join())).size,alternatives.length);
+    const mixed=new Set();
+    for (const xs of alternatives) {
+      const got=run(Array.from(xs),m);
+      assert.deepEqual(Array.from(got.reduced),survey(seed).map(x=>x%m));
+      assert.deepEqual(Array.from(got.decoded),Array.from(xs));
+      mixed.add(got.mixed.join());
+      count++;
+    }
+    assert.equal(mixed.size,alternatives.length);
+    for (const xs of [Array(7).fill(0),Array(7).fill(m-1),[2,1,0,2,1,2,1].map(x=>x%m)]) {
+      const got=run(xs,m), sums=survey(xs);
+      assert.deepEqual(Array.from(got.sums),sums);
+      assert.deepEqual(Array.from(got.twice),xs.map(x=>sum(xs)+2*x));
+      assert.deepEqual(Array.from(got.original),xs);
+      assert.deepEqual(Array.from(got.reduced),sums.map(x=>x%m));
+      assert.deepEqual(Array.from(got.mixed),[...points.map(i=>xs[i]),...kept.map(i=>sums[i]%m)]);
+      assert.deepEqual(Array.from(got.decoded),xs);
+      count++;
+    }
+  }
+  assert.throws(()=>run([0],2),/residues/);
+  console.log(count,"stone layouts, exact and mixed line readings");
+}
+
+{
   const {rows,pair,meet}=Symbolic.cyclicPlaneTools(SK_NUMBERS);
   let pairs=0, nests=0;
   for (const row of rows) {

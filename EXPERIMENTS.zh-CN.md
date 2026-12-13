@@ -188,6 +188,8 @@
 
 [互素整数之间的最长间距](research/coprime_gaps.py) 由旧周期计算加上一个素因子后的间距分布和极值见证，给出所有素数 p 对应的 J(70p)。[证明与 SK 定义](research/coprime_gaps.md) · [研究日志](研究日志.md#coprime-gaps)
 
+[用线上的总数恢复每个点](research/line_sums.py)。由点线关联推导两次求和的公式，找齐 756 种对所有模数都有效的三点四线读法。独立检查 3,432 组读法、模 2 至 6 的全部摆法和 630 个 SK 数值。[证明](research/line_sums.md) · [研究日志](研究日志.md#line-sums)
+
 [从有向距离构造有限射影平面](research/cyclic_plane.py)。先用乘子定理确定必须一起选取的刻度，再搜索 2 至 16 阶的循环完美差集。对 7 格和 13 格分别用一个闭合 SK 项作线和求交，核对全部 218 对输入、6 个嵌套式和 2 个淘汰样例的读数。[证明和计数](research/cyclic_plane.md) · [研究日志](研究日志.md#cyclic-plane)
 
 [用高斯整数恢复全部格点摆法](research/heron_grid.py) 根据平方距离表构造归一化格点，按最大公因数的平方和表示分类。核对 54,838 个带标号三角形、2,156 张四点距离表和 720 个 SK 计数。[证明](research/heron_grid.md) · [研究日志](研究日志.md#heron-grid)

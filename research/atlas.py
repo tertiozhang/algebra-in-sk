@@ -131,6 +131,7 @@ from inverse_totients import build as inverse_totient_terms
 from triangle_paths import build as triangle_path_terms
 from heron_grid import build as heron_grid_terms
 from cyclic_plane import build as cyclic_plane_terms
+from line_sums import build as line_sum_terms
 from coprime_gaps import build as coprime_gap_terms, word as coprime_word
 from partition_alphabets import build as partition_alphabet_terms
 from colex_faces import build as colex_face_terms
@@ -446,6 +447,7 @@ if __name__ == "__main__":
     numbers["trianglePaths"] = triangle_path_terms()
     numbers["heronGrid"] = heron_grid_terms()
     numbers["cyclicPlane"] = cyclic_plane_terms()
+    numbers["lineSums"] = line_sum_terms()
     numbers["pairSums"] = pair_sum_terms()
     numbers["fibonacciEntry"] = fibonacci_entry_terms()
     numbers["coprimeGaps"] = coprime_gap_terms()

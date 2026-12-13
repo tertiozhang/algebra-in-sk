@@ -1604,6 +1604,77 @@
   carryFirst.onchange=carrySecond.onchange=drawCarrySum;
   drawCarrySet();
 
+  const ls = Symbolic.lineSumTools(SK_NUMBERS);
+  const lsBase = el("lsBase");
+  for (let i=2;i<=6;i++) lsBase.add(new Option(i,i));
+  const lsLabels=ls.lines.map((_,i)=>"P"+i);
+  const lsLines=ls.lines.map((_,i)=>"L"+i);
+  const lsKeys=[...ls.points.map(i=>lsLabels[i]), ...ls.kept.map(i=>lsLines[i])];
+  let lsStart,lsIndex;
+  function lsRow(id,labels,values,prior) {
+    const box=el(id);
+    box.replaceChildren();
+    values.forEach((x,i)=>{
+      const cell=document.createElement("div");
+      if (prior && x!==prior[i]) cell.className="lsChanged";
+      const label=document.createElement("span");
+      label.textContent=labels[i];
+      cell.append(label,String(x));
+      box.append(cell);
+    });
+  }
+  function lsDraw() {
+    const m=Number(lsBase.value), layouts=ls.matches(lsStart,m);
+    const chosen=layouts[lsIndex], data=ls.run(chosen,m);
+    const ref=lsIndex ? ls.run(lsStart,m) : data;
+    const count=layouts.length;
+    el("lsNext").disabled=count===1;
+    el("lsNext").onclick=()=>{lsIndex=(lsIndex+1)%count;lsDraw();};
+    el("lsWhich").textContent=count===1 ? "Only one possible layout" :
+      "Matching layout "+(lsIndex+1)+" of "+count;
+    lsRow("lsAlt",lsLabels,chosen,lsStart);
+    const changes=lsLabels.filter((_,i)=>chosen[i]!==lsStart[i]);
+    el("lsReason").textContent=changes.length ? "Changed piles · "+changes.join(", ") :
+      (count===1 ? "The seven remainders already fix every pile." : "This is the starting layout.");
+    el("lsSummary").textContent=count===1 ? "Seven line remainders" :
+      "Same seven line remainders for all "+count+" layouts";
+    lsRow("lsReport",lsLines,data.reduced);
+    lsRow("lsMixed",lsKeys,data.mixed,ref.mixed);
+    lsRow("lsDecoded",lsLabels,data.decoded,lsStart);
+    el("lsStep").textContent="Line L0 contains P0, P1 and P3. Subtract the first two readings from L0 and wrap around. P3 = "+
+      data.mixed[3]+" − "+data.mixed[0]+" − "+data.mixed[1]+" ≡ "+data.decoded[3]+" (mod "+m+").";
+    el("lsTwice").textContent="With exact counts, Sweep gives ["+data.sums.join(", ")+
+      "]. A second Sweep gives ["+data.twice.join(", ")+
+      "]. Each entry counts all the stones once and its own pile twice more.";
+    el("lsExact").textContent="Divide the sum of all seven line totals by three to get "+
+      data.sums.reduce((a,b)=>a+b,0)/3+". Subtract that from each entry of the second pass and halve. Exact returns ["+
+      data.original.join(", ")+"].";
+  }
+  function lsChange() {
+    const m=Number(lsBase.value);
+    lsIndex=m===5 ? 0 : m===3 ? 1 : 3;
+    Array.from(el("lsPiles").children).forEach((button,i)=>{
+      button.lastChild.textContent=String(lsStart[i]);
+      button.setAttribute("aria-label",lsLabels[i]+", "+lsStart[i]+". Add one modulo "+m);
+    });
+    lsDraw();
+  }
+  lsLabels.forEach((label,i)=>{
+    const b=document.createElement("button"), t=document.createElement("span");
+    b.type="button";
+    t.textContent=label;
+    b.append(t,document.createTextNode("0"));
+    b.onclick=()=>{lsStart[i]=(lsStart[i]+1)%Number(lsBase.value);lsChange();};
+    el("lsPiles").append(b);
+    const key=document.createElement("div");
+    key.textContent="L"+i+" = "+ls.lines[i].map(x=>lsLabels[x]).join(" + ");
+    el("lsKey").append(key);
+  });
+  function lsReset() { lsStart=[1,0,0,0,0,0,0];lsChange(); }
+  lsBase.onchange=()=>{lsStart=lsStart.map(x=>x%Number(lsBase.value));lsChange();};
+  el("lsReset").onclick=lsReset;
+  lsReset();
+
   const cp = Symbolic.cyclicPlaneTools(SK_NUMBERS);
   const cpSize = el("cpSize"), cpSelect = [el("cpA"),el("cpB"),el("cpC")];
   for (const row of cp.rows) cpSize.add(new Option(row.v+" ticks",row.v));

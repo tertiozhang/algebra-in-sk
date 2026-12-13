@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=plane1">
-  <script defer src="actions.js?v=plane1"></script>
-  <script defer src="symbols.js?v=plane1"></script>
-  <script defer src="numbers.js?v=plane1"></script>
-  <script defer src="atlas.js?v=plane1"></script>
+  <link rel="stylesheet" href="lesson.css?v=rays1">
+  <script defer src="actions.js?v=rays1"></script>
+  <script defer src="symbols.js?v=rays1"></script>
+  <script defer src="numbers.js?v=rays1"></script>
+  <script defer src="atlas.js?v=rays1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -952,6 +952,47 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/path_parity.md">Proof and classification of the rules ↗</a>
             <details><summary>Expanded SK terms</summary><div class="skline" id="gpCode"></div></details>
           </details>
+        </section>
+        <section class="logicLab" id="line-sums" aria-labelledby="lsTitle">
+          <h2 id="lsTitle">Can seven sums hide eight layouts?</h2>
+          <p>Put a pile of stones at each of the seven points. Each line counts three piles. Keep only the remainder of each count and see how much you can still recover.</p>
+          <div class="logicInputs">
+            <label>Remainders modulo <select id="lsBase"></select></label>
+            <button id="lsNext" type="button">Next matching layout</button>
+            <button id="lsReset" type="button">Reset</button>
+          </div>
+          <div id="lsOrigin">
+            <strong>Starting piles</strong> · Tap a pile to add one, wrapping back to zero.
+            <div id="lsPiles" class="lsCells"></div>
+          </div>
+          <div id="lsCompare" aria-live="polite">
+            <div id="lsMatch">
+              <strong id="lsWhich"></strong>
+              <div class="lsCells" id="lsAlt"></div>
+              <p id="lsReason"></p>
+            </div>
+            <div id="lsSame">
+              <strong id="lsSummary"></strong>
+              <div class="lsCells" id="lsReport"></div>
+            </div>
+          </div>
+          <h3>Keep seven readings. Change three of them.</h3>
+          <p>Read points P0, P1 and P2 directly, then read four line totals. Keep the same modulus. The new readings determine every pile in the selected layout.</p>
+          <div id="lsFixed" aria-live="polite">
+            <strong>Three points and four lines</strong>
+            <div class="lsCells" id="lsMixed"></div>
+            <strong>Recovered piles</strong>
+            <div class="lsCells" id="lsDecoded"></div>
+          </div>
+          <details id="lsDetails">
+            <summary>Check the arithmetic and the two SK inverses</summary>
+            <p id="lsStep"></p>
+            <p id="lsTwice"></p>
+            <p id="lsExact"></p>
+            <div id="lsKey"></div>
+            <p>The browser generates matching layouts using the seven complements of lines and uniform shifts when allowed. SK terms count, reduce and reconstruct. Each inverse takes the output of its measurement directly.</p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/line_sums.md">Why three changes suffice and two can never cover every modulus</a>
         </section>
         <section class="logicLab" id="cyclic-plane" aria-labelledby="cpTitle">
           <h2 id="cpTitle">Can one rule draw a line and find an intersection?</h2>

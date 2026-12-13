@@ -9417,3 +9417,115 @@ All three points, 0, 1 and 3, lie on line 0. Two copies of that line share all t
 **Why mark 0, 1 and 3?** Count only forward steps. From 0 to 1 takes one, 1 to 3 takes two and 0 to 3 takes three. Exchange the start and end of each trip and the counts become six, five and four. Every nonzero distance occurs exactly once. Given two different points, count the steps from the first to the second. Find the unique pair of stars that far apart in that direction. Slide both points forward together until they match those stars. The number of steps you slid is the unique line label.
 
 [Try it on the dial](https://tertiozhang.github.io/algebra-in-sk/#numbers/cyclic-plane) · [Run the experiment](../../research/cyclic_plane.py) · [Why seven such stars cannot fit on 43 ticks](../../research/cyclic_plane.md)
+
+## Can seven totals reveal seven piles?
+
+Use the seven points and seven lines from the last section. Put a pile of stones at each point. A pile may be empty. You cannot see the piles, but each line tells you the sum of the three piles on it. Can you put every stone back in the right place?
+
+### Do the same thing twice
+
+`A` adds two numbers, `Tri` adds three, and `Vec` hands seven numbers together to a reader h. Put the piles in order from point 0 to point 6. Line 0 passes through points 0, 1 and 3, so the first entry is `Tri a b d`.
+
+```text
+I     := S K K
+B     := S (K S) K
+A     := B S (B B)
+Tri   := [a b c] A a (A b c)
+Vec   := [a b c d e f g h] h a b c d e f g
+Sweep := [u h] u ([a b c d e f g] h
+    (Tri a b d) (Tri a c g) (Tri b f g) (Tri a e f)
+    (Tri d e g) (Tri c d f) (Tri b c e))
+
+One   := Vec 1 0 0 0 0 0 0
+Three := Vec 0 0 1 1 1 0 0
+
+Sweep One           ⇓ [1, 1, 0, 1, 0, 0, 0]
+Sweep Three         ⇓ [1, 1, 0, 1, 2, 2, 2]
+Sweep (Sweep Three) ⇓ [3, 3, 5, 5, 5, 3, 3]
+```
+
+Check the first result by hand. With a single stone at point 0, only lines 0, 1 and 3 report a stone. Now put one stone at each of points 2, 3 and 4 instead. The last three lines each report two stones.
+
+**Why apply `Sweep` again?** Look at position 2 on the second pass. It adds the readings of the three lines through point 2. Each stone at point 2 has now been counted three times. Every other point shares exactly one line with point 2, so every other stone has been counted once. This works at every point.
+
+> Each number on the second pass equals the total number of stones plus twice the size of its own pile.
+
+### How many stones are there?
+
+Add the seven readings from the first pass. Each stone lies on three lines, so we counted it three times. For `Three` the readings add up to 9, so there are 3 stones. Position 2 on the second pass gives 5. Subtract 3 to get 2, then halve it. There is one stone at point 2.
+
+Recall `P` from [stepping back](#why-remember-anything-to-step-back) and `DivMod` from [packing bags](#how-many-full-bags). The expression `b P a` takes b steps back from a. A final `K` selects the quotient. With genuine line totals, each subtraction has enough to take away and each division comes out exactly.
+
+```text
+Sum    := [u] u ([a b c d e f g] Tri (Tri a b c) (Tri d e f) g)
+Total  := [u] DivMod (Sum u) 3 K
+Half   := [a b] DivMod (b P a) 2 K
+Remove := [t u h] u ([a b c d e f g] h
+    (Half a t) (Half b t) (Half c t) (Half d t)
+    (Half e t) (Half f t) (Half g t))
+Exact  := [z] Remove (Total z) (Sweep z)
+
+Exact (Sweep Three) ⇓ [0, 0, 1, 1, 1, 0, 0]
+```
+
+### What disappears when we keep only odd and even?
+
+Replace each total by the [remainder after grouping](#eight-beans-in-groups-of-three). In groups of two, an even number gives 0 and an odd number gives 1.
+
+```text
+Mod := [m u h] u ([a b c d e f g] h
+    (Rem a m) (Rem b m) (Rem c m) (Rem d m)
+    (Rem e m) (Rem f m) (Rem g m))
+
+Mod 2 (Sweep One)   ⇓ [1, 1, 0, 1, 0, 0, 0]
+Mod 2 (Sweep Three) ⇓ [1, 1, 0, 1, 0, 0, 0]
+```
+
+**One stone and three stones give exactly the same answers.** Four positions changed between these two layouts. The unchanged points 1, 5 and 6 form a line. Nothing on that line changed. Every other line has exactly two changed positions, so its sum stays odd or stays even.
+
+### Still only seven questions
+
+Ask about points 0, 1 and 2 directly. Then ask for lines 0, 1, 6 and 5. Keep using remainders.
+
+```text
+Mix := [u h] u ([a b c d e f g] h a b c
+    (Tri a b d) (Tri a c g) (Tri b c e) (Tri c d f))
+
+Mod 2 (Mix One)   ⇓ [1, 0, 0, 1, 1, 0, 0]
+Mod 2 (Mix Three) ⇓ [0, 0, 1, 1, 1, 0, 0]
+```
+
+Recover point 3 from the second row. Line 0 reports 1. Points 0 and 1 are empty, so point 3 has one stone. Now line 5, which contains points 2, 3 and 5, has only one unknown pile left. The same order works with any group size m of at least two, provided each pile has between 0 and m−1 stones.
+
+| Read line | Known points | Recover |
+| --- | --- | --- |
+| 0 | 0 and 1 | Point 3 |
+| 1 | 0 and 2 | Point 6 |
+| 6 | 1 and 2 | Point 4 |
+| 5 | 2 and 3 | Point 5 |
+
+With remainders you may have to take 1 away from 0. For groups of three, one step back from 0 lands on 2. Going back one step is the same as going forward two. For group size m, subtracting a number has the same effect as adding it m−1 times. The operation `Diff` does the addition. At the end, `Mod` takes the remainders. Here `B` multiplies two numbers.
+
+Below, a through g receive the three point readings followed by the four line readings. Point 5 depends on point 3. Substituting the expression for point 3 gives g + a + b − c − d.
+
+```text
+Diff    := [m x y] A x (B (P m) y)
+Lift    := [m u h] u ([a b c d e f g] h a b c
+    (Diff m d (A a b))
+    (Diff m f (A b c))
+    (Diff m (Tri a b g) (A c d))
+    (Diff m e (A a c)))
+Restore := [m u] Mod m (Lift m u)
+
+Restore 2 (Mod 2 (Mix One))   ⇓ [1, 0, 0, 0, 0, 0, 0]
+Restore 2 (Mod 2 (Mix Three)) ⇓ [0, 0, 1, 1, 1, 0, 0]
+
+More := Vec 2 1 0 2 1 2 1
+
+Mod 3 (Mix More)             ⇓ [2, 1, 0, 2, 0, 2, 1]
+Restore 3 (Mod 3 (Mix More)) ⇓ [2, 1, 0, 2, 1, 2, 1]
+```
+
+**Could we get away with changing only two questions?** Draw the line through the two points you ask about. At each point off that line, switch 0 to 1 or 1 to 0. Both point readings stay the same. So does the parity of every line. Even keeping all seven line readings would leave the layouts indistinguishable. A plan that works for every group size therefore needs at least three direct point readings.
+
+[Change a pile](https://tertiozhang.github.io/algebra-in-sk/#numbers/line-sums) · [Run the experiment](../../research/line_sums.py) · [Find all the working plans](../../research/line_sums.md)
