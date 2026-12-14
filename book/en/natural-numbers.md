@@ -7623,6 +7623,47 @@ Change both within-pair gcds to 2 and keep the cross-pair gcds at 1. Take any th
 Every impossible table contains a contradiction on at most four cards. [Why four suffice](../../research/gcd_recovery.md#four-positions-suffice-to-detect-every-contradiction)
 <!-- gcd-recovery-end -->
 
+<!-- prime-pairs-start -->
+<a id="prime-pairs"></a>
+## Can four primes serve eight cards?
+
+Arrange eight cards into four pairs. Partners must be coprime, meaning that their gcd is 1. Cards from different pairs must share a prime factor. Each prime can be used many times.
+
+Reuse [Euclid's calculation](#which-totals-can-we-reach). `First` keeps only the gcd. `Equal` selects the first answer when the numbers agree.
+
+```text
+I := S K K        1 := I        0 := K I
+First := [d u v] d
+Gcd := [m n] Euclid m n First First
+T := S (K (S I)) K
+V := S (S S) (K (S K))
+Equal := [m n] m T (S V (K (K (K 0)))) (n T (K 0)) (K K) 0
+
+Equal (Gcd 6 35) 1 yes no ⇓ yes
+Equal (Gcd 6 10) 1 yes no ⇓ no
+```
+
+Try three pairs first. In each pair, give every prime from 2, 3, 5 and 7 to just one side.
+
+| Left | Right |
+|---|---|
+| 2 × 3 = 6 | 5 × 7 = 35 |
+| 2 × 5 = 10 | 3 × 7 = 21 |
+| 2 × 7 = 14 | 3 × 5 = 15 |
+
+Why can we not add a fourth pair? Each card must meet both sides of another pair. Those sides share no prime, so every card needs at least two primes. With only four primes available, each partner must get exactly two. Put the card with 2 on the left. The other prime on that card can only be 3, 5 or 7. Two left sides cannot use the same primes, or one would be coprime to the other's right side.
+
+Add a fifth prime, 11, and four pairs become possible.
+
+```text
+(6, 385)   (10, 231)   (14, 165)   (22, 105)
+```
+
+Yet if we remove any one of the eight cards before writing the numbers, four primes suffice. Use the table for the three intact pairs and give the unpaired card `2 × 3 × 5 × 7 = 210`. It shares a factor with every other card.
+
+[General rule and proof](../../research/prime_pairs.md)
+<!-- prime-pairs-end -->
+
 <!-- product-sum-start -->
 ## How many ways can the same minimum win?
 
