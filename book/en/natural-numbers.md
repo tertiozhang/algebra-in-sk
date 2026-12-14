@@ -7665,6 +7665,95 @@ Every entry in the last row exceeds the allowance p−61 above it. This rules ou
 [Try adding another 2](https://tertiozhang.github.io/algebra-in-sk/#numbers/product-sum). At the sixth step there are five ways to attain the minimum, and those five persist forever. With other starting numbers we can get as many ties as we like. [General proof](../../research/product_sum.md#arbitrarily-many-minimizers)
 <!-- product-sum-end -->
 
+<!-- amicable-start -->
+## Why do 220 and 284 lead back to each other?
+
+Take a positive integer. Add up all the positive numbers smaller than it that divide it exactly. These are its **proper divisors**. For example, the proper divisors of 6 are 1, 2 and 3. They add up to 6 again. Can a number change on the first step and come back on the second?
+
+### Apply the same term twice
+
+Call the sum of the proper divisors `Sum`. We use B for multiplication and `N` to add one. Brackets abbreviate the usual removal of parameters. We write 220 as the product of 4, 5 and 11. The program uses that product to repeat actions. It never inspects the factors used to write it.
+
+```text
+I := S K K
+B := S (K S) K
+Plus := B S (B B)
+N := S B
+0 := K I
+1 := I
+2 := N 1
+3 := N 2
+4 := B 2 2
+5 := N 4
+6 := B 2 3
+7 := N 6
+10 := B 2 5
+11 := N 10
+28 := B 4 7
+36 := B 6 6
+71 := N (B 7 10)
+220 := B 4 (B 5 11)
+284 := B 4 71
+```
+
+<details>
+<summary>Expand division, counting and comparison into SK</summary>
+
+```text
+Send := S (K (S I)) K
+Slot := [i q] i K (S (S I (K q)) (K i))
+Load := S (S (K S) (S B (K N))) (K Slot)
+DivMod := [n m] m Load (K (n (S I (K (S (S (K (m K)) (S (K Send) N)) (K K)))) (m K (S I (K 0)) K))) 0
+First := [a b c] a
+Shift := [g a b c] g b c c
+Case := [e] e Shift First
+V := S (S S) (K (S K))
+Cmp := [m n a b c] m Send (S V (K (K (K a)))) (n Send (K 0)) (K b) c
+```
+
+`DivMod n d h` gives the quotient and remainder to h. The term `Case n` selects the first, second or third option when n is zero, one or at least two. The term `Cmp d q` does the same when d is smaller than, equal to or greater than q.
+
+</details>
+
+```text
+Visit := [g n d q r] Cmp d q (r (K (g g n (N d))) (Plus (Plus d q) (g g n (N d)))) (r (K 0) d) 0
+Walk := [g n d] DivMod n d (Visit g n d)
+Sum := [n] Case n 0 0 (N (Walk Walk n 2))
+```
+
+`Sum` returns 0 for 1. We also set its value at 0 to 0 to allow another step. For larger numbers it starts with 1 and tries possible divisors from 2 upwards. The self-application `Walk Walk` lets the program continue with the next trial. In each nested expression below, the result of the inner application goes straight into the outer one.
+
+```text
+Sum 6 ⇓ 6
+Sum 28 ⇓ 28
+Sum 36 ⇓ 55
+Sum 220 ⇓ 284
+Sum 284 ⇓ 220
+Sum (Sum 220) ⇓ 220
+Sum (Sum 284) ⇓ 284
+```
+
+### How do we know when to stop?
+
+For 220, first pair 1 with 220 and keep only 1. Here are all the successful divisions before the partners cross.
+
+| Trial divisor d | Quotient q | Amount added |
+| ---: | ---: | ---: |
+| 2 | 110 | 112 |
+| 4 | 55 | 59 |
+| 5 | 44 | 49 |
+| 10 | 22 | 32 |
+| 11 | 20 | 31 |
+
+By the time we try 15, the quotient is only 14. Every later divisor has already appeared as the other member of a pair. We get 1 + 112 + 59 + 49 + 32 + 31 = 284. In the other direction the proper divisors of 284 are 1, 2, 4, 71 and 142. Their sum is 220.
+
+What if d equals the quotient? Dividing 36 by 6 leaves no remainder, and we count 6 just once. Dividing 28 by 5 also gives a quotient of 5, but the remainder is 3. We must skip 5. This is why even the middle branch of `Visit` checks the remainder.
+
+A number like 6 or 28 that returns in one step is **perfect**. Two distinct numbers like 220 and 284, each the sum of the proper divisors of the other, are **amicable**.
+
+[Choose a starting number](https://tertiozhang.github.io/algebra-in-sk/#numbers/amicable) · [How two unit fractions can lead to an amicable pair](../../research/amicable.md#working-backwards-from-a-fraction)
+<!-- amicable-end -->
+
 <!-- opposite-divisors-start -->
 ## If 3 and 5 work, does 15 work too?
 

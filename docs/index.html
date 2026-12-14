@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=opposite1">
-  <script defer src="actions.js?v=opposite1"></script>
-  <script defer src="symbols.js?v=opposite1"></script>
-  <script defer src="numbers.js?v=opposite1"></script>
-  <script defer src="atlas.js?v=opposite1"></script>
+  <link rel="stylesheet" href="lesson.css?v=amicable1">
+  <script defer src="actions.js?v=amicable1"></script>
+  <script defer src="symbols.js?v=amicable1"></script>
+  <script defer src="numbers.js?v=amicable1"></script>
+  <script defer src="atlas.js?v=amicable1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -2034,6 +2034,26 @@ End reading = Ends d (L−d) R</div>
             <p>Python finds the five possible rows. The SK term Open builds the available lists, and Report checks their value and length through step 4. JavaScript verifies the arithmetic and searches all smaller candidates at every displayed step.</p>
             <div class="skline">Open t j l = Top (j Pop (t Push (Cons l Nil)))</div>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/product_sum.md">Why the fifth row is the last, and how to get arbitrarily many ties ↗</a>
+          </details>
+        </section>
+        <section class="logicLab" id="amicable" aria-labelledby="aqTitle">
+          <h2 id="aqTitle">Why do 220 and 284 lead back to each other?</h2>
+          <p>Keep every positive divisor smaller than the number itself. Add them up, then do it again. Look for a return in exactly two steps.</p>
+          <div class="logicInputs">
+            <label>Start <select id="aqStart"></select></label>
+            <button type="button" id="aqSwap">Start at 284</button>
+          </div>
+          <div aria-live="polite">
+            <div id="aqPath"></div>
+            <p id="aqKind"></p>
+            <div id="aqRows"></div>
+          </div>
+          <details>
+            <summary>Why stop when the partners meet?</summary>
+            <p>Pair each divisor with the quotient. Keep 1 but leave out the starting number. Two different partners contribute both numbers. A square root contributes only once. Try 36 to see the single 6. At 28 the quotient from dividing by 5 is 5, but there is a remainder, so 5 contributes nothing.</p>
+            <div class="skline">Sum n · Sum (Sum n)</div>
+            <p>The browser reduces both SK expressions independently. The nested one takes the starting numeral alone. The two lists above are separate arithmetic checks. For iteration we set Sum 0 to 0.</p>
+            <a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/amicable.md">How Euler’s construction uses two unit fractions</a>
           </details>
         </section>
         <section class="logicLab" id="opposite-divisors" aria-labelledby="odTitle">

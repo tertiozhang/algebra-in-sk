@@ -238,6 +238,8 @@
 
 [和与积相等时的全部最小拼法](research/product_sum.py) 按因子减一后的总数剪枝，用素因子与二次幂界排除更小值。SK 生成不同的最优清单并计算共同值和项数。证明并列最优解数无统一上界。[证明](research/product_sum.md) · [研究日志](研究日志.md#product-sum)
 
+[亲和数与单位分数](research/amicable.py) 直接规约 0 至 300 的真因数和及其二次迭代。另在宿主端复现欧拉的构造，枚举公因子至 100,000 的指定类型，得到 22 对，解释 50 个只走通单向的反例。核对按余数压缩何时会漏解。[证明与范围](research/amicable.md)。
+
 [把最简分数拆成两个单位分数](research/opposite_divisors.py) 同一闭合 SK 项接受完整约数生成程序或压缩后的余数代表表，交出真假或一对分母。用直接消元核对 71,555 组互素输入，另做 1,222 组双读法 SK 测试。证明压缩界和逐个素数幂判断的适用条件。[证明](research/opposite_divisors.md) · [研究日志](研究日志.md#opposite-divisors)
 
 [最优素数标签要记住多少种开局](research/late_labels.py) 用逐位最大公因数判断多组开局能否共用一个程序。证明一种逐张读牌的算法能在每个阶段达到最少状态数。末牌未定时用森林计数，逐一核对两套 SK 程序的 512 种输入。[证明](research/late_labels.md) · [研究日志](研究日志.md#late-labels)

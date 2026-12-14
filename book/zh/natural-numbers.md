@@ -7665,6 +7665,95 @@ min      60  31  10   6  16  13  66  18  24  11  70
 [试着再添一个 2](https://tertiozhang.github.io/algebra-in-sk/#numbers/product-sum)。添到第六个时，最小值有五种拼法，此后这五种会一直保留。换一批起始数字，并列最优的拼法可以任意多。[一般证明](../../research/product_sum.md#arbitrarily-many-minimizers)
 <!-- product-sum-end -->
 
+<!-- amicable-start -->
+## 220 和 284 为什么能互相变回来？
+
+给你一个正整数，把能整除它而且比它小的正整数全部加起来。这些数叫作它的**真因数**。例如 6 的真因数是 1、2、3，相加又是 6。我们要写一个 SK 项，看看哪些数走一步会变，走两步却回到起点。
+
+### 一个数接着算两次
+
+用 `Sum` 表示求真因数和。下面用 B 来写乘法，`N` 给数加一，方括号照旧表示消去参数的简写。写 220 时用到 4、5、11，它们的乘积就是 220。程序只用这个乘积重复动作，不会去读它的因子。
+
+```text
+I := S K K
+B := S (K S) K
+Plus := B S (B B)
+N := S B
+0 := K I
+1 := I
+2 := N 1
+3 := N 2
+4 := B 2 2
+5 := N 4
+6 := B 2 3
+7 := N 6
+10 := B 2 5
+11 := N 10
+28 := B 4 7
+36 := B 6 6
+71 := N (B 7 10)
+220 := B 4 (B 5 11)
+284 := B 4 71
+```
+
+<details>
+<summary>展开除法、计数和比较的 SK 定义</summary>
+
+```text
+Send := S (K (S I)) K
+Slot := [i q] i K (S (S I (K q)) (K i))
+Load := S (S (K S) (S B (K N))) (K Slot)
+DivMod := [n m] m Load (K (n (S I (K (S (S (K (m K)) (S (K Send) N)) (K K)))) (m K (S I (K 0)) K))) 0
+First := [a b c] a
+Shift := [g a b c] g b c c
+Case := [e] e Shift First
+V := S (S S) (K (S K))
+Cmp := [m n a b c] m Send (S V (K (K (K a)))) (n Send (K 0)) (K b) c
+```
+
+`DivMod n d h` 把商和余数交给 h。`Case n` 在 n 为零、一、至少二时分别选第一、第二、第三项。`Cmp d q` 在 d 小于、等于、大于 q 时也依次选这三项。
+
+</details>
+
+```text
+Visit := [g n d q r] Cmp d q (r (K (g g n (N d))) (Plus (Plus d q) (g g n (N d)))) (r (K 0) d) 0
+Walk := [g n d] DivMod n d (Visit g n d)
+Sum := [n] Case n 0 0 (N (Walk Walk n 2))
+```
+
+`Sum` 给 1 返回 0。为方便继续演算，另约定输入 0 也返回 0。其余数先算上 1，再从 2 开始逐个试除。`Walk Walk` 让同一个程序能继续试下一个数。读下面的双层式子时，内层的结果直接充当外层的输入。
+
+```text
+Sum 6 ⇓ 6
+Sum 28 ⇓ 28
+Sum 36 ⇓ 55
+Sum 220 ⇓ 284
+Sum 284 ⇓ 220
+Sum (Sum 220) ⇓ 220
+Sum (Sum 284) ⇓ 284
+```
+
+### 怎样知道可以停了？
+
+试除 220 时，1 和 220 配成一对，只留下 1。然后遇到下面这些能整除的数。
+
+| 试除的数 d | 商 q | 这次加上 |
+| ---: | ---: | ---: |
+| 2 | 110 | 112 |
+| 4 | 55 | 59 |
+| 5 | 44 | 49 |
+| 10 | 22 | 32 |
+| 11 | 20 | 31 |
+
+再往下，试到 15 时商只有 14。此后即使遇到因数，也已经以另一半的身份加过了。于是得到 1 + 112 + 59 + 49 + 32 + 31 = 284。反过来，284 的真因数只有 1、2、4、71、142，和是 220。
+
+如果 d 正好等于商呢？36 除以 6 没有余数，6 只能加一次。28 除以 5 商也是 5，却余 3，不能加 5。这就是 `Visit` 在中间一项还要检查余数的原因。
+
+6 和 28 这样一步就回到自己的数叫**完全数**。220 和 284 是两个不同的数，分别等于对方的真因数和，叫作一对**亲和数**。
+
+[换一个起点](https://tertiozhang.github.io/algebra-in-sk/#numbers/amicable) · [怎样从两个单位分数倒推亲和数](../../research/amicable.md#working-backwards-from-a-fraction)
+<!-- amicable-end -->
+
 <!-- opposite-divisors-start -->
 ## 3 和 5 都能拆，15 呢？
 

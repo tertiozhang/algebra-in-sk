@@ -2912,6 +2912,44 @@
   }
   drawMatching();
 
+  const aliquot=Symbolic.amicableTools(SK_NUMBERS);
+  const aqStart=el("aqStart");
+  const aqPresets=[220,284,6,28,36,49,12,13,1];
+  for (const n of [...aqPresets,...Array.from({length:300},(_,i)=>i+1).filter(i=>!aqPresets.includes(i))])
+    aqStart.add(new Option(n,n));
+  function drawAliquot() {
+    const n=Number(aqStart.value), [a,b]=aliquot(n);
+    el("aqPath").textContent=[n,a,b].join(" → ");
+    el("aqKind").textContent=a===n ? "Perfect. One step already returns to the start." :
+      b===n ? "Amicable. Two different numbers return to each other." :
+      b===0 ? "The chain reaches 0. We keep it at 0." :
+      "No return to "+n+" in these two steps.";
+    function check(v,total) {
+      const card=document.createElement("div"), title=document.createElement("strong");
+      const expression=document.createElement("span");
+      title.textContent="Sum "+v+" = "+total;
+      const groups=[];
+      let s=0;
+      if (v>1) {groups.push("1"); s=1;}
+      for (let d=2;d*d<=v;d++) if (v%d===0) {
+        const q=v/d;
+        groups.push(q===d ? String(d) : "("+d+" + "+q+")");
+        s+=q===d ? d : d+q;
+      }
+      if (s!==total) throw Error("Divisors disagree with the SK result");
+      expression.textContent=groups.length ? groups.join(" + ") :
+        v===0 ? "0 by convention" : "No proper divisors";
+      card.append(title,expression);
+      return card;
+    }
+    el("aqRows").replaceChildren(check(n,a),check(a,b));
+    const next=n===220 ? 284 : 220;
+    el("aqSwap").textContent="Start at "+next;
+    el("aqSwap").onclick=()=>{ aqStart.value=next; drawAliquot(); };
+  }
+  aqStart.addEventListener("change",drawAliquot);
+  drawAliquot();
+
   const splitFraction = Symbolic.oppositeTools(SK_NUMBERS);
   const odNum=el("odNum"), odDenom=el("odDenom");
   for (let i=3;i<=30;i++) odNum.add(new Option(i,i));

@@ -953,3 +953,12 @@
 #odPairs .odHead{background:#f3f5fa;font-size:.87rem;font-weight:600}
 #odPairs .odHit{background:#e1f5ed;color:#125844;font-weight:600}
 #odWhy{font-size:.95rem}
+
+#aqPath{font:600 clamp(1.17rem,4vw,1.65rem)/1.4 var(--mono);color:var(--accent);margin:.85rem 0 .35rem}
+#aqRows{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+#aqRows>div{display:grid;align-content:start;gap:.4rem;background:#f3f5fa;border-radius:8px;padding:.75rem .9rem}
+#aqRows strong{font-size:.96rem}
+#aqRows span{font-variant-numeric:tabular-nums;line-height:1.6;overflow-wrap:anywhere}
+#aqSwap{border:1px solid var(--line);background:#f2f4fb;color:#3836aa;padding:.5rem .8rem;border-radius:6px;cursor:pointer;font-weight:600}
+#aqSwap:hover,#aqSwap:focus-visible{background:#e7e7ff}
+@media(max-width:540px){#aqRows{grid-template-columns:1fr}}

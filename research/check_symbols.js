@@ -11,6 +11,22 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const visit=Symbolic.amicableTools(SK_NUMBERS);
+  function sum(n) {
+    let s=0;
+    for (let d=1;d<n;d++) if (n%d===0) s+=d;
+    return s;
+  }
+  for (let n=0;n<=300;n++) {
+    const [a,b]=visit(n);
+    assert.equal(a,sum(n));
+    assert.equal(b,sum(sum(n)));
+  }
+  assert.throws(()=>visit(301));
+  console.log("Proper-divisor sums and unbroken two-step SK runs from 0 to 300");
+}
+
+{
   const split=Symbolic.oppositeTools(SK_NUMBERS);
   const gcd=(a,b)=>b ? gcd(b,a%b) : a;
   let checks=0;
