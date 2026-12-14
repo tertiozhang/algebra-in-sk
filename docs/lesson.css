@@ -1013,3 +1013,18 @@
 #dhSides:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:10px;margin-bottom:1rem}
 #dhSides>div{align-content:start;font-variant-numeric:tabular-nums}
 #dhSides span{font-size:.94rem}
+
+#cuStats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#cuStats>div{display:grid;gap:2px;padding:10px 4px;border-radius:10px;text-align:center;background:#f4f6fa;color:var(--sub);font-size:.86rem}
+#cuStats>div:nth-child(2){background:#fff0e6;color:#974617}
+#cuStats>div:last-child{background:#e3f6ef;color:#116147}
+#cuStats strong{font:600 1.4rem/1.4 var(--mono)}
+#cuCards,#cuBlocks{display:flex;flex-wrap:wrap;gap:8px}
+#cuCards button,#cuBlocks button{border-radius:9px;border:1px solid var(--line);padding:.55rem .75rem;font-weight:550;color:var(--sub)}
+#cuCards button{min-width:3.15rem;font-size:1.05rem}
+#cuCards button:hover,#cuCards button[aria-pressed=true],#cuBlocks button:hover,#cuBlocks button[aria-pressed=true]{border-color:var(--accent);background:var(--tint);color:var(--accent)}
+#cuDisplay{display:grid;gap:6px;margin-top:14px}
+#cuEquation{font:600 1.02rem/1.55 var(--mono);overflow-wrap:anywhere}
+#cuPowers{color:var(--sub);font-size:.94rem}
+#cuBlocks:empty{display:none}
+#cuBlocks:not(:empty){margin-bottom:1rem}

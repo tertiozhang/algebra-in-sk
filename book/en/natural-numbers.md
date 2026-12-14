@@ -9753,6 +9753,91 @@ If taking nothing is allowed, taking the whole first group and skipping it both 
 
 **We can forget the difference between two histories when every possible ending gets the same answer from both.** In the [interactive example](https://tertiozhang.github.io/algebra-in-sk/#numbers/square-subsets), try the second list, click the bar after the third card and toggle the empty selection. The [general argument](../../research/square_subsets.md) explains how changing the reading order can make a much bigger difference.
 
+<!-- cube-products-start -->
+<a id="cube-products"></a>
+## Why do the counts of cube products jump from eight to ten?
+
+A cube is a number multiplied by itself three times, as in `12³ = 12 × 12 × 12 = 1728`. Take each card at most once. How many selections give a cube when we multiply their numbers? Count the empty selection too. Its product is 1.
+
+```text
+2   16   54   8   27
+```
+
+### Turn a card into a move
+
+Break each number into prime factors. Pack identical factors in threes. The product is a cube when nothing is left over. For these cards we only need to watch 2 and 3. Give each a dial with three positions for zero, one or two leftovers.
+
+```text
+I := S K K         B := S (K S) K         N := S B
+0 := K I           1 := I                 Add := B S (B B)
+Home := [a b c] a
+Turn := [u a b c] u b c a
+X := [f x y] f (Turn x) y
+Y := [f x y] f x (Turn y)
+Move a b := B (a X) (b Y)
+Start := [x y] x (y 1 0 0) 0 0
+Either := [v f x y] Add (f x y) (v f x y)
+```
+
+`Home` selects the first position. `Turn` advances a dial once. Three turns take us home. `X` turns the first dial and `Y` the second. `Move a b` acts on a reader by turning the two dials a and b times. `Start` gives 1 only with both dials at home.
+
+```text
+Turn Home a b c              →* b
+Turn (Turn Home) a b c       →* c
+Turn (Turn (Turn Home)) a b c →* a
+
+U := Move 1 0        V := Move 0 0
+U Start Home Home         ⇓ 0
+U (U Start) Home Home     ⇓ 0
+U (U (U Start)) Home Home ⇓ 1
+```
+
+Why do the first three cards share `U`? The numbers 2, 16 and 54 are `2 × 1³`, `2 × 2³` and `2 × 3³`. Each leaves one factor of 2. Take all three and `2 × 16 × 54 = 12³`. Both 8 and 27 are already cubes. Their move `V` leaves the dials still.
+
+### Count with the same move
+
+`Either U` adds the counts for skipping and taking a card. `F` uses it three times. For the first three cards, only taking none or all works. Now give it two more cards.
+
+```text
+F := Either U (Either U (Either U Start))
+F Home Home                       ⇓ 2
+Either V (Either V F) Home Home   ⇓ 8
+Either V (Either U F) Home Home   ⇓ 10
+Either U (Either U F) Home Home   ⇓ 11
+```
+
+| Cards | Choices | Count |
+|---|---|---:|
+| 2, 16, 54, 8, 27 | Take all or none of the first three. Choose the last two freely. | 2 × 2 × 2 = 8 |
+| 2, 16, 54, 128, 8 | Take none or any three of the first four. Choose 8 freely. | 5 × 2 = 10 |
+| 2, 16, 54, 128, 250 | Take none or any three of the five. | 1 + 10 = 11 |
+
+Three switches generate every answer in the first row. `K` takes a card, `K I` skips it and `h` receives the five decisions. Here we take 2, 16, 54 and 27.
+
+```text
+Pick := [u v w h] h u u u v w
+Pick K (K I) K h →* h K K K (K I) K
+```
+
+### Did we miss a hand with nine choices?
+
+No hand of five cards with exactly one independent dial has nine choices. Each card stays still, steps forward once or steps back once. Two steps forward do the same as one step back.
+
+A card that stays still pairs every selection with another one, making the count even. If all cards move, reversing both directions leaves the test unchanged. So it suffices to try zero, one or two backward cards.
+
+| Backward cards available | Take none of them | Take one | Take two | Total |
+|---:|---:|---:|---:|---:|
+| 0 | 11 | 0 | 0 | 11 |
+| 1 | 5 | 5 | 0 | 10 |
+| 2 | 2 | 6 | 3 | 11 |
+
+For example, in the last row we can take one of two backward cards and one of three forward cards in six ways.
+
+With more dials there is a general rule. If we have at least twice as many cards as independent dials, subtract twice the dial count from the card count. Start at 1 and double once for each card left. This gives a lower bound. Five cards and one dial leave three doublings, giving 8. **The count either meets the lower bound or exceeds it by at least a quarter**. At the bound, the cards that ever get picked fall into disjoint groups of odd size. A single switch controls each group.
+
+[Pick cards](https://tertiozhang.github.io/algebra-in-sk/#numbers/cube-products) · [General proof and scope](../../research/cube_products.md)
+<!-- cube-products-end -->
+
 ## How many cards can we keep without one dividing another?
 
 Write 1 through 8 on eight cards. Can we take both 3 and 6? No, because 6 = 3 × 2. Whenever the larger number is a whole multiple of the smaller one, we cannot take both cards. How many can we take?

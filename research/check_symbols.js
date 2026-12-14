@@ -11,6 +11,39 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const rows=Symbolic.cubeProductTools(SK_NUMBERS);
+  const flags=(n,m)=>Array.from({length:n},(_,i)=>!!(m & (1<<i)));
+  const toMask=xs=>xs.reduce((s,x,i)=>s+(x?1<<i:0),0);
+  assert.deepEqual(Array.from(rows,r=>r.total),[8,10,11,1,2,4,4,20]);
+  for (const row of rows) {
+    const valid=new Set();
+    for (let mask=0;mask<2**row.values.length;mask++) {
+      const take=flags(row.values.length,mask);
+      const p=row.values.reduce((x,y,i)=>take[i]?x*y:x,1);
+      assert(Number.isSafeInteger(p));
+      const cube=Math.round(Math.cbrt(p))**3===p;
+      assert.equal(row.count(take),Number(cube));
+      if (cube) valid.add(mask);
+    }
+    assert.equal(valid.size,row.total);
+    if (row.blocks===null) {
+      assert.throws(()=>row.generate([]));
+      assert(4*valid.size>=5*row.low);
+    } else {
+      const generated=new Set();
+      for (let mask=0;mask<2**row.blocks.length;mask++) {
+        const bits=flags(row.blocks.length,mask);
+        const found=toMask(row.generate(bits));
+        assert.equal(found,row.blocks.reduce((x,b,i)=>bits[i]?x|b:x,0));
+        generated.add(found);
+      }
+      assert.deepEqual(generated,valid);
+    }
+  }
+  console.log("Eight cube counts, all subsets and all minimum-case switches");
+}
+
+{
   const {solve,examples}=Symbolic.halvesTools(SK_NUMBERS);
   assert.equal(examples.length,6);
   for (const {n} of examples) {

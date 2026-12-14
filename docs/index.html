@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=halves1">
-  <script defer src="actions.js?v=halves1"></script>
-  <script defer src="symbols.js?v=halves1"></script>
-  <script defer src="numbers.js?v=halves1"></script>
-  <script defer src="atlas.js?v=halves1"></script>
+  <link rel="stylesheet" href="lesson.css?v=cubes1">
+  <script defer src="actions.js?v=cubes1"></script>
+  <script defer src="symbols.js?v=cubes1"></script>
+  <script defer src="numbers.js?v=cubes1"></script>
+  <script defer src="atlas.js?v=cubes1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1197,6 +1197,33 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
           <div id="qsCharts"></div>
           <p id="qsPeak"></p>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/square_subsets.md">From common factors to a minimum state count ↗</a>
+        </section>
+        <section class="logicLab" id="cube-products" aria-labelledby="cuTitle">
+          <h2 id="cuTitle">Cube products · Why does the count skip nine?</h2>
+          <p>Pick any cards, at most once each. A cube has every prime factor in groups of three. Count the empty choice too, since its product is 1. Try the first three hands. Each has five cards and only one independent check.</p>
+          <div class="logicInputs">
+            <label>Hand <select id="cuHand"></select></label>
+          </div>
+          <div id="cuStats" aria-live="polite">
+            <div><span>Minimum</span><strong id="cuLow"></strong></div>
+            <div><span>Ruled out</span><strong id="cuGap"></strong></div>
+            <div><span>SK count</span><strong id="cuTotal"></strong></div>
+          </div>
+          <p id="cuGuide"></p>
+          <div id="cuCards" role="group" aria-label="Choose individual factors"></div>
+          <div id="cuDisplay" aria-live="polite">
+            <strong id="cuEquation"></strong>
+            <span id="cuPowers"></span>
+          </div>
+          <p id="cuHint"></p>
+          <div id="cuBlocks" role="group" aria-label="Switch whole groups together"></div>
+          <details>
+            <summary>Where does the gap come from?</summary>
+            <p>Group each prime’s exponent into threes. Keep its remainder. Here only 2 and 3 can have leftovers. Each acts on a separate three-position dial. A cube returns both to zero. SK adds the counts for skipping and taking each card.</p>
+            <div class="skline">Either v f x y = Add (f x y) (v f x y)</div>
+            <p>For n cards and r independent checks, the lower bound is 2 raised to n − 2r when n ≥ 2r. Above that bound the count must grow by at least a quarter. At the bound, every good choice comes from toggling disjoint groups of odd size. Some cards may stay out forever.</p>
+            <a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/cube_products.md">Proof, SK operators and checks</a>
+          </details>
         </section>
         <section class="logicLab" id="smooth-pairs" aria-labelledby="spTitle">
           <h2 id="spTitle">Which neighbors can we build from three primes?</h2>

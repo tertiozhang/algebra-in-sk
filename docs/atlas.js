@@ -136,6 +136,7 @@ function select() {
     if (view === "primitive-moves") $("primitive-moves").scrollIntoView({block:"start"});
     if (view === "divisor-layers") $("divisor-layers").scrollIntoView({block:"start"});
     if (view === "square-subsets") $("square-subsets").scrollIntoView({block:"start"});
+    if (view === "cube-products") $("cube-products").scrollIntoView({block:"start"});
     if (view === "smooth-pairs") $("smooth-pairs").scrollIntoView({block:"start"});
     if (view === "full-multiples") $("full-multiples").scrollIntoView({block:"start"});
     if (view === "full-products") $("full-products").scrollIntoView({block:"start"});

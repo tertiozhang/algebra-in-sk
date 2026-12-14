@@ -46,7 +46,7 @@ EXPERIMENTS = (
     "full_products",
     "full_multiples",
     "smooth_pairs",
-    "square_subsets",
+    "square_subsets", "cube_products",
     "primitive_moves", "divisor_layers",
     "inverse_totients",
     "triangle_paths",

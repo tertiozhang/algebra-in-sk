@@ -2161,6 +2161,61 @@
   el("lyTerm").textContent = "Push = "+lyTools.term;
   showDivisorLayers();
 
+  const cuRows=Symbolic.cubeProductTools(SK_NUMBERS), cuHand=el("cuHand");
+  cuRows.forEach((row,i)=>cuHand.add(new Option(row.values.join(", "),i)));
+  function loadCubes() {
+    const row=cuRows[Number(cuHand.value)], {values,blocks,rank,low,total}=row;
+    const high=Math.ceil(5*low/4)-1;
+    el("cuLow").textContent=low;
+    el("cuGap").textContent=high===low?"—":high===low+1?high:(low+1)+"–"+high;
+    el("cuTotal").textContent=total;
+    el("cuGuide").textContent=values.length+" cards, "+rank+" independent "+
+      (rank===1?"check. ":"checks. ")+(total-1)+" nonempty "+(total===2?"choice":"choices")+
+      " give"+(total===2?"s":"")+" a cube. Tap a card to change the product.";
+    const cards=el("cuCards"), groups=el("cuBlocks");
+    const inBlock=(b,i)=>Boolean(b & (1<<i));
+    let take=values.map((_,i)=>i<3);
+    if (blocks) take=row.generate(blocks.map((_,i)=>i===0));
+    const flags=()=>blocks.map(b=>take.every((x,i)=>x || !inBlock(b,i)));
+    function show() {
+      const picks=values.filter((_,i)=>take[i]), p=picks.reduce((a,b)=>a*b,1);
+      const root=Math.round(Math.cbrt(p)), ok=row.count(take)===1;
+      if (ok!==(root**3===p)) throw Error("SK and the product disagree");
+      const residues=[0,1].map(j=>row.cols.reduce((s,c,i)=>take[i]?(s+c[j])%3:s,0));
+      Array.from(cards.children).forEach((button,i)=>button.setAttribute("aria-pressed",take[i]));
+      if (blocks) flags().forEach((f,i)=>groups.children[i].setAttribute("aria-pressed",f));
+      el("cuEquation").textContent=(picks.length?picks.join(" × "):"Empty product")+
+        " = "+p+(ok?" = "+root+"³":" · not a cube");
+      el("cuPowers").textContent="Exponents modulo 3    ·    2 → "+residues[0]+"    ·    3 → "+residues[1];
+    }
+    cards.replaceChildren(...values.map((v,i)=>{
+      const b=document.createElement("button");
+      b.type="button";
+      b.textContent=v;
+      b.onclick=()=>{take[i]=!take[i];show();};
+      return b;
+    }));
+    el("cuHint").textContent=blocks===null?
+      "This hand exceeds the minimum. Try removing a card from a cube, then adding another." :
+      blocks.length===0?"Only the empty choice works. Try the next hand to see what one more card changes." :
+      "At the minimum, switches generate every cube exactly once. A switch keeps only complete groups.";
+    groups.replaceChildren(...(blocks||[]).map((mask,i)=>{
+      const b=document.createElement("button");
+      b.type="button";
+      b.textContent="Toggle "+values.filter((_,j)=>inBlock(mask,j)).join(" × ");
+      b.onclick=()=>{
+        const f=flags();
+        f[i]=!f[i];
+        take=row.generate(f);
+        show();
+      };
+      return b;
+    }));
+    show();
+  }
+  cuHand.addEventListener("change",loadCubes);
+  loadCubes();
+
   const qsTools = Symbolic.squareSubsetTools(SK_NUMBERS), qsCuts = [];
   const qsExample = el("qsExample"), qsEmpty = el("qsEmpty");
   const qsDecimal = n=>n.toLocaleString("en-US");

@@ -138,6 +138,7 @@ from full_products import build as full_product_terms
 from full_multiples import build as full_multiple_terms
 from smooth_pairs import build as smooth_pair_terms
 from square_subsets import build as square_subset_terms
+from cube_products import build as cube_product_terms
 from primitive_moves import build as primitive_move_terms
 from divisor_layers import build as divisor_layer_terms
 from inverse_totients import build as inverse_totient_terms
@@ -467,6 +468,7 @@ if __name__ == "__main__":
     numbers["fullMultiples"] = full_multiple_terms()
     numbers["smoothPairs"] = smooth_pair_terms()
     numbers["squareSubsets"] = square_subset_terms()
+    numbers["cubeProducts"] = cube_product_terms()
     numbers["primitiveMoves"] = primitive_move_terms()
     numbers["divisorLayers"] = divisor_layer_terms()
     numbers["inverseTotients"] = inverse_totient_terms()

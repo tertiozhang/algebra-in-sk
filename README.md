@@ -212,6 +212,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [Which selections multiply to a square?](book/en/natural-numbers.md#which-selections-multiply-to-a-square) Three switches give all seven nonempty selections from six cards. Read the cards in a different order and the same question can take more memory. [Flip the cards](https://tertiozhang.github.io/algebra-in-sk/#numbers/square-subsets) · [Proof and scope](research/square_subsets.md)
 
+[Which selections multiply to a cube?](book/en/natural-numbers.md#cube-products) With five cards and one independent check, the count including the empty choice can be 8, 10 or 11, but never 9. At the lower bound, disjoint SK switches generate every answer. [Try eight hands](https://tertiozhang.github.io/algebra-in-sk/#numbers/cube-products) · [Proof of the gap](research/cube_products.md#a-boolean-support-lemma)
+
 [Which neighbors can we build from three primes?](book/en/natural-numbers.md#which-neighbors-can-we-build-from-three-primes) Join (8, 9) and (9, 10) to get (80, 81). Fixed products of consecutive inputs give just one new rule that works for every start. [Switch primes](https://tertiozhang.github.io/algebra-in-sk/#numbers/smooth-pairs) · [Proof and scope](research/smooth_pairs.md)
 
 [Can we keep just the smallest multiple?](book/en/natural-numbers.md#can-we-keep-just-the-smallest-multiple) Require the quotient to be k-full too. Keeping one answer can break associativity. Intersecting exponent sets preserves all choices, even when there are 2⁶⁴ minimal answers. [Try both orders](https://tertiozhang.github.io/algebra-in-sk/#numbers/full-multiples) · [What must a future computation remember?](research/full_multiples.md#what-information-must-a-computation-retain)
@@ -463,7 +465,7 @@ In the [solver's notation](research/equation_holes.md#what-a-name-means), an **u
 
 Try `python3 -B research/synthesize.py k 'k=K' --body 1 --all`. Only `k = K` survives. Here `k` is an unknown operator and `K` is a primitive. In a query where `k` is undeclared, it is a free variable.
 
-`verify.py` runs 205 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 206 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 
