@@ -7711,6 +7711,43 @@ The second row stands out. Shift once more. Cards 2 and 7 of the other two rows 
 [General count and counterexample](../../research/gcd_windows.md)
 <!-- gcd-windows-end -->
 
+<!-- distinct-cycles-start -->
+<a id="distinct-cycles"></a>
+## Can every circle have a different size?
+
+Arrange 21 seats in circles. Everyone moves forward one seat at each step. How long can we wait before everyone returns together for the first time? A person alone in a circle stays put.
+
+Use 19 seats for circles of sizes 3, 4, 5 and 7. All four sizes must divide the return time. No two share a factor greater than one, so the first return takes 3 × 4 × 5 × 7 = 420 steps. Seating the two remaining people separately would repeat size 1.
+
+Use the SK operator from [our five sums](#look-at-the-five-sums-again) on the seats left over. `Cons` puts a number at the front of a list and `Nil` is empty. When `Insert Insert` meets an equal number, it combines the two and tries to insert their double. The arrow `⇒` shows the list read after reduction.
+
+```text
+Pack := Fold (Insert Insert) Nil
+U    := Cons 1 Nil
+V    := Cons 1 U
+W    := Cons 1 V
+
+Pack U ⇒ [1]
+Pack V ⇒ [2]
+Pack W ⇒ [1,2]
+```
+
+For `Pack V` the second 1 meets the first, so we insert 2 instead. The sizes are now **2, 3, 4, 5, 7**. Whenever the circle of four returns, the pair has already made a whole number of turns. We still wait 420 steps!
+
+The [seat budget calculation](../../research/distinct_cycles.md) gives a maximum of 420 steps for every size from 19 through 22. Now require everyone to move.
+
+| Seats | How to wait 420 steps |
+|---|---|
+| 19 | 3, 4, 5, 7 |
+| 20 | Impossible. The best is 280 steps with 5, 7, 8 |
+| 21 | 2, 3, 4, 5, 7 |
+| 22 | 4, 5, 6, 7 |
+
+With 22 seats, `Pack W` leaves a 1. Give all three spare seats to the circle of three instead. Changing 3 to 6 adds a factor of two already covered by 4.
+
+**Why can distinct sizes alone always attain the longest wait?** Factor the maximum time into primes. Multiply all copies of each prime together to get one circle per prime, as in 4, 3, 5, 7 for 420. If there is an even circle, fewer seats remain than its size. Otherwise doubling it would double the wait! Every size made by merging ones is a power of two smaller than that circle and divides its size. If all circles are odd, at most one seat remains, since adding a pair would double the wait.
+<!-- distinct-cycles-end -->
+
 <!-- product-sum-start -->
 ## How many ways can the same minimum win?
 

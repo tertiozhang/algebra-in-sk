@@ -248,6 +248,8 @@
 
 [今天的表相同，明天还会相同吗？](book/zh/natural-numbers.md#gcd-windows) 连续七张卡只有 36 种最大公因数表，预报后续却需要 60 种状态。[恢复起点与证明](研究日志.md#gcd-windows)
 
+[圈长都不同，还能等到最久吗？](book/zh/natural-numbers.md#distinct-cycles) 圈长互异总能达到最大阶。什么时候还能让每个人都动起来？
+
 [最小值可以有多少种拼法？](book/zh/natural-numbers.md#最小值可以有多少种拼法) 61 个数相加与相乘都得 72，恰有三种最优拼法。不断添 2 并补足 1，最优拼法最终会稳定。换一组起始数字，并列最优的拼法可以任意多。[动手试算](https://tertiozhang.github.io/algebra-in-sk/#numbers/product-sum) · [研究日志](研究日志.md#product-sum)
 
 [为什么 31 能写成五个 1，也能写成三个 1？](book/zh/natural-numbers.md#为什么-31-能写成五个-1也能写成三个-1) 用同一个 SK 项反复添 1，或每次只保留余数。看循环怎样帮我们找到 8191 的两种写法。[换一对进制](https://tertiozhang.github.io/algebra-in-sk/#numbers/repunits)。
@@ -473,7 +475,7 @@ python3 -B verify.py
 
 试运行 `python3 -B research/synthesize.py k 'k=K' --body 1 --all`。待求算子 `k` 和基本组合子 `K` 分属不同类型，只有 `k = K` 通过。若没有声明 `k` 待求，它就是自由变量。
 
-`verify.py` 运行 209 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 运行 210 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 
