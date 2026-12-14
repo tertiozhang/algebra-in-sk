@@ -2957,6 +2957,57 @@
   ruPair.addEventListener("change",loadRepunits);
   loadRepunits();
 
+  const sxRun=Symbolic.suffixTools(SK_NUMBERS);
+  function loadSuffixTests() {
+    const n=Number(el("sxDivisor").value);
+    const {words,members,best,full,multiple}=sxRun(n);
+    const stat=(title,value)=>{
+      const box=document.createElement("div"), label=document.createElement("span");
+      const strong=document.createElement("strong");
+      label.textContent=title;
+      strong.textContent=value;
+      box.append(label,strong);
+      return box;
+    };
+    el("sxStats").replaceChildren(stat("Least 0–1 multiple",multiple),
+      stat("States",words.length),stat("Fixed tests",words.length-1),
+      stat("Adaptive · worst case",best(full).depth));
+    function group(title,pool) {
+      const row=document.createElement("div"), label=document.createElement("b");
+      label.textContent=title;
+      row.append(label);
+      for (const w of members(pool)) {
+        const tile=document.createElement("span");
+        tile.textContent=w;
+        row.append(tile);
+      }
+      return row;
+    }
+    function show(pool,used) {
+      const {depth,yes,no,suffix}=best(pool);
+      el("sxChoice").hidden=!depth;
+      if (!depth) {
+        el("sxQuestion").textContent="State identified in "+used+(used===1?" question.":" questions.");
+        el("sxGroups").replaceChildren(group("Example",pool));
+        el("sxCount").textContent="Other prefixes in this state give the same answers for every ending.";
+        el("sxReset").focus({preventScroll:true});
+        return;
+      }
+      el("sxQuestion").textContent="Question "+(used+1)+". "+(suffix ?
+        "Append "+suffix+". Is the result divisible by "+n+"?" :
+        "Is the original number already divisible by "+n+"?");
+      el("sxGroups").replaceChildren(group("Yes",yes),group("No",no));
+      el("sxCount").textContent=members(pool).length+" states left · At most "+depth+
+        (depth===1?" question":" questions")+" including this one.";
+      el("sxYes").onclick=()=>show(yes,used+1);
+      el("sxNo").onclick=()=>show(no,used+1);
+    }
+    el("sxReset").onclick=()=>show(full,0);
+    show(full,0);
+  }
+  el("sxDivisor").addEventListener("change",loadSuffixTests);
+  loadSuffixTests();
+
   const aliquot=Symbolic.amicableTools(SK_NUMBERS);
   const aqStart=el("aqStart");
   const aqPresets=[220,284,6,28,36,49,12,13,1];

@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=repunits1">
-  <script defer src="actions.js?v=repunits1"></script>
-  <script defer src="symbols.js?v=repunits1"></script>
-  <script defer src="numbers.js?v=repunits1"></script>
-  <script defer src="atlas.js?v=repunits1"></script>
+  <link rel="stylesheet" href="lesson.css?v=suffix1">
+  <script defer src="actions.js?v=suffix1"></script>
+  <script defer src="symbols.js?v=suffix1"></script>
+  <script defer src="numbers.js?v=suffix1"></script>
+  <script defer src="atlas.js?v=suffix1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -2060,6 +2060,35 @@ End reading = Ends d (L−d) R</div>
             <div class="skline">Run (Append b) k · Run (Tick b d) k</div>
             <p>Each value and remainder comes from its own SK calculation. The browser locates the first repeated remainder. When the bases share a factor greater than one, a genuine match must use the cycle entry as its shorter length.</p>
             <a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/repunit_orbits.md">Proof and search limits</a>
+          </details>
+        </section>
+        <section class="logicLab" id="suffix-tests" aria-labelledby="sxTitle">
+          <h2 id="sxTitle">Can three questions tell seven states apart?</h2>
+          <p>Think of a positive decimal number written with just 0 and 1. Each tile shows the smallest example of a state. Two numbers share a state if every ending gives the same divisibility answer.</p>
+          <div class="logicInputs">
+            <label>Divisor <select id="sxDivisor">
+              <option selected>64</option><option>7</option><option>12</option>
+              <option>28</option><option>384</option>
+            </select></label>
+            <button type="button" id="sxReset">Start over</button>
+          </div>
+          <div id="sxStats"></div>
+          <p>Answer for the <strong>original number</strong> each time. Try 64, then 7. The next question minimizes the worst case.</p>
+          <div aria-live="polite" aria-atomic="true">
+            <p id="sxQuestion"></p>
+            <div id="sxGroups"></div>
+            <p id="sxCount"></p>
+          </div>
+          <div id="sxChoice">
+            <button type="button" id="sxYes">Yes</button>
+            <button type="button" id="sxNo">No</button>
+          </div>
+          <details>
+            <summary>Why do 64 and 7 split differently?</summary>
+            <p>For 64, six trailing zeros suffice and are necessary. Adding two zeros asks whether you already have at least four. For 7, each ending picks out just one remainder. A negative answer rules out only that one.</p>
+            <div class="skline">Probe w = B Hit (Word w)</div>
+            <p>The browser evaluates each suffix test in SK on the representative prefixes. JavaScript selects the next test from these answers. The reset between questions matters. Each ending costs one question, regardless of length.</p>
+            <a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/suffix_tests.md">State counts, optimal questions and proof</a>
           </details>
         </section>
         <section class="logicLab" id="amicable" aria-labelledby="aqTitle">

@@ -11,6 +11,38 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const run=Symbolic.suffixTools(SK_NUMBERS);
+  for (const [n,size,least,worst] of [
+    [7,7,"1001",6], [64,7,"1000000",3], [12,5,"11100",3],
+    [28,9,"100100",6], [384,10,"1110000000",4]
+  ]) {
+    const {words,tests,full,best,members,multiple}=run(n);
+    assert.equal(words.length,size);
+    assert.equal(multiple,least);
+    for (const {suffix,mask} of tests) {
+      words.forEach((prefix,i)=>{
+        assert.equal(Boolean(mask & (1<<i)),BigInt(prefix+suffix)%BigInt(n)===0n);
+      });
+    }
+    function walk(pool) {
+      const p=best(pool);
+      if (!p.depth) {
+        assert.equal(members(pool).length,1);
+        return 0;
+      }
+      assert.equal(p.yes|p.no,pool);
+      assert.equal(p.yes & p.no,0);
+      assert.equal(p.yes,tests.find(t=>t.suffix===p.suffix).mask & pool);
+      assert.equal(p.depth,1+Math.max(walk(p.yes),walk(p.no)));
+      return p.depth;
+    }
+    assert.equal(walk(full),worst);
+  }
+  assert.throws(()=>run(0));
+  console.log("Suffix probes and all paths through five optimal decision trees");
+}
+
+{
   const test=Symbolic.repunitTools(SK_NUMBERS);
   for (const [c,entry,period] of [[5,0,2],[10,3,1],[90,3,10]]) {
     const row=test(c);

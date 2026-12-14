@@ -120,6 +120,7 @@ from greedy_ratios import build as ratio_terms
 from late_labels import build as late_label_terms
 from opposite_divisors import build as opposite_terms
 from repunit_orbits import build as repunit_terms
+from suffix_tests import build as suffix_terms
 from amicable import build as amicable_term
 from gcd_assignments import build as gcd_assignment_terms
 from pascal_lcm import build as pascal_lcm_terms
@@ -448,6 +449,7 @@ if __name__ == "__main__":
     numbers["lateLabels"] = late_label_terms()
     numbers["oppositeDivisors"] = opposite_terms()
     numbers["repunit"] = repunit_terms()
+    numbers["suffix"] = suffix_terms()
     numbers["amicable"] = amicable_term()
     numbers["gcdAssignments"] = gcd_assignment_terms()
     numbers["pascalLcm"] = pascal_lcm_terms()

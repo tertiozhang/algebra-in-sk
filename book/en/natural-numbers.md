@@ -7770,6 +7770,81 @@ The difference between 127 and 111 is two groups of 8, invisible in the remainde
 [Try another pair of bases](https://tertiozhang.github.io/algebra-in-sk/#numbers/repunits) · [Why the cycle entry gives the shorter length](../../research/repunit_orbits.md#why-the-cycle-entry-gives-the-shorter-length)
 <!-- repunits-end -->
 
+<!-- suffix-tests-start -->
+<a id="suffix-tests"></a>
+## What is the smallest positive multiple of 12 written with zeros and ones?
+
+We are writing decimal numbers. `10` means ten. Start with 1 and append either 0 or 1 on the right at each step. How much of the beginning do we need to remember?
+
+### Let a number choose the next move
+
+Use five selectors for five possibilities. `Q0` takes its first input, `Q1` its second, and so on. `D0` and `D1` append one digit. `Hit` asks whether 12 divides the result. The empty string `ε` adds no digits.
+
+```text
+I := S K K                B := S (K S) K
+Yes := K                  No := S K
+Q0 := [a b c d e] a
+Q1 := [a b c d e] b
+Q2 := [a b c d e] c
+Q3 := [a b c d e] d
+Q4 := [a b c d e] e
+
+D0 := [q] q Q1 Q2 Q2 Q3 Q4
+D1 := [q] q Q3 Q3 Q3 Q4 Q0
+Hit := [q] q No No Yes No No
+
+Word(ε) := I
+Word(w0) := B D0 (Word(w))
+Word(w1) := B D1 (Word(w))
+Probe(w) := B Hit (Word(w))
+```
+
+Why five? Twelve is three times four. We need both divisibility tests to pass.
+
+- Use `Q3` and `Q4` for remainders 1 and 2 on division by three. Appending 0 multiplies by ten, keeping the remainder. Appending 1 advances it one place around the cycle.
+- For remainder zero, count trailing zeros. Use `Q0` for none, `Q1` for one and `Q2` for at least two. Removing all trailing zeros leaves an odd number ending in 1. Each zero supplies one factor of two, so we need at least two zeros.
+
+Start at `Q2`, the state of the value zero. Write `11100`. Expand the first step to see `Q2` pick the third argument.
+
+```text
+D1 Q2 →* Q2 Q3 Q3 Q3 Q4 Q0 →* Q3
+D1 Q3 →* Q4
+D1 Q4 →* Q0
+D0 Q0 →* Q1
+D0 Q1 →* Q2
+Hit Q2 →* Yes
+
+Probe(0)  Q0 →* Hit Q1 →* No
+Probe(00) Q0 →* Hit Q2 →* Yes
+```
+
+Both final questions start at `Q0`. For instance, appending one zero to `111` falls short. Two suffice. **A state is an SK term that can choose the next move.** The same selector can return a new state or a yes/no answer.
+
+### Why is this the smallest?
+
+The remainder modulo three depends only on the count of ones. We need at least three ones and two final zeros. Five digits just fit, leaving only one arrangement. Indeed `11100 = 12 × 925`.
+
+For another divisor, begin at `1`, try shorter words first and try 0 before 1 at equal length. Once two beginnings reach the same state, any common ending gives the same answer. Keep only the first arrival, recording its parent so we can reconstruct the least multiple.
+
+### Seven possibilities in three questions?
+
+Start each question from the original number. Ask only whether appending a chosen string makes the number divisible. You can also append nothing.
+
+- For 64 we need six trailing zeros. Count from zero to six, grouping all higher counts with six. Appending `00` tests whether we already have at least four. Depending on the answer, two more questions suffice to locate the count.
+- For 7 there are also seven states. Yet any fixed ending sends just one initial remainder to zero. Multiplying by ten permutes the seven remainders, as does adding a fixed digit. Each negative answer eliminates just one possibility. Six questions may be needed.
+
+To choose a question according to the previous answer, give two continuations to the same expression.
+
+```text
+Branch p L R := S (S p L) R
+Branch p L R q →* p q (L q) (R q)
+```
+
+The suffix test `p` returns `Yes` to select `L q` or `No` to select `R q`. Both receive the original q. Fix all the questions in advance and both problems need six. What matters is how the permitted questions split the possibilities.
+
+[Try the questions](https://tertiozhang.github.io/algebra-in-sk/#numbers/suffix-tests) · [General proof and checks](../../research/suffix_tests.md)
+<!-- suffix-tests-end -->
+
 <!-- amicable-start -->
 ## Why do 220 and 284 lead back to each other?
 
