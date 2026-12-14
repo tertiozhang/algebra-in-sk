@@ -122,6 +122,7 @@ from opposite_divisors import build as opposite_terms
 from repunit_orbits import build as repunit_terms
 from suffix_tests import build as suffix_terms
 from weird_numbers import build as weird_terms
+from divisor_halves import build as divisor_half_terms
 from amicable import build as amicable_term
 from gcd_assignments import build as gcd_assignment_terms
 from pascal_lcm import build as pascal_lcm_terms
@@ -452,6 +453,7 @@ if __name__ == "__main__":
     numbers["repunit"] = repunit_terms()
     numbers["suffix"] = suffix_terms()
     numbers["weird"] = weird_terms()
+    numbers["halves"] = divisor_half_terms()
     numbers["amicable"] = amicable_term()
     numbers["gcdAssignments"] = gcd_assignment_terms()
     numbers["pascalLcm"] = pascal_lcm_terms()

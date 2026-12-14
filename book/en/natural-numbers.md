@@ -7929,6 +7929,74 @@ For 7144 we need to omit 112. Each row allows 15 units and the primes are 19 and
 [Try nine examples](https://tertiozhang.github.io/algebra-in-sk/#numbers/weird-numbers)
 <!-- weird-numbers-end -->
 
+<!-- divisor-halves-start -->
+<a id="divisor-halves"></a>
+## We cannot make 70. How can we still split the divisors equally?
+
+Include 70 itself this time. Put 70 on the left and the other seven divisors on the right. The right side totals 74. Move 2 to the left. One side gains 2, the other loses 2, and the difference shrinks by 4.
+
+```text
+70 + 2 = 1 + 5 + 7 + 10 + 14 + 35 = 72
+```
+
+Keep the original number on the left so we count each split once. If the starting difference is t, we need to move half of t. A number whose positive divisors can all be shared out this way is a **Zumkeller number**.
+
+### Let the remainder flip a switch
+
+Keep the same `M, p, q` and `Test` as in the [previous section](#weird-numbers). There is an important condition on `Count`. **First check that we cannot make the whole difference t with the proper divisors.** Use the shortcut only when `Test` answers `No`.
+
+```text
+I := S K K        B := S (K S) K        N := S B
+0 := K I          1 := I                2 := N 1
+Flip := [x] x (S K) K
+Gate := [r j] r Flip K (N j) 0
+Count := [p q t] Gate (Rem t p) (DivMod t (B 2 q) K)
+```
+
+`Flip K` gives `S K` and `Flip (S K)` gives `K` again. The first switch position `K` chooses the first option. The second position `S K` chooses the second. `Rem t p` gives the remainder r. `DivMod t (B 2 q) K` gives the whole number j of times twice q fits into t. The numeral r itself flips the switch r times to select `j + 1` or `0`.
+
+```text
+Test 3 5 7 4 ⇓ No
+Count 5 7 4 ≃ Gate 4 0
+            ≃ 4 Flip K (N 0) 0
+            ≃ K (N 0) 0
+            ⇓ 1
+```
+
+Dividing 4 by 5 leaves 4. Four flips put us back where we started. Moving 2 is the only split.
+
+### Even totals can still fail
+
+73616 is `16 × 43 × 107`. The difference is 80, so we need to move 40. The divisors below 43 are 1, 2, 4, 8 and 16. They add up to just 31. The next divisor, 43, is too large.
+
+```text
+Test 31 43 107 80 ⇓ No
+Count 43 107 80 ≃ Gate 37 0
+                 ≃ (S K) (N 0) 0
+                 ⇓ 0
+```
+
+Dividing 80 by 43 leaves 37. An odd number of flips selects zero.
+
+### When there is more than one choice
+
+4486208 is `64 × 191 × 367`. The difference is 896, so we need to move 448. We can take zero or one unit of 367. Both work.
+
+```text
+Test 127 191 367 896 ⇓ No
+Count 191 367 896 ≃ Gate 132 1 ⇓ 2
+
+448 = 2 + 64 + 382
+448 = 1 + 16 + 64 + 367
+```
+
+How can one switch decide both choices? Start with the full difference of 896. Take away zero, one or two units of 367, then divide by 191. The remainders **132, 147, 162** all exceed 127. To make half the target with zero or one unit of 367, look at the original rows for zero and two units. Both 132 and 162 are even. Halving gives 66 and 81, both within 127.
+
+In this family, when the full difference is out of reach, the remainders change by the same amount at each step. Every other row has the same parity. Even remainders all work. Odd ones have to gain an extra p before halving, so all exceed M after halving. Skip the initial check and 3496 gives the wrong answer. Only four of five choices work.
+
+[Move the divisors](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-halves) · [Proof and checks](../../research/divisor_halves.md)
+<!-- divisor-halves-end -->
+
 <!-- amicable-start -->
 ## Why do 220 and 284 lead back to each other?
 

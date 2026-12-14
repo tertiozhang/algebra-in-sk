@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=weird1">
-  <script defer src="actions.js?v=weird1"></script>
-  <script defer src="symbols.js?v=weird1"></script>
-  <script defer src="numbers.js?v=weird1"></script>
-  <script defer src="atlas.js?v=weird1"></script>
+  <link rel="stylesheet" href="lesson.css?v=halves1">
+  <script defer src="actions.js?v=halves1"></script>
+  <script defer src="symbols.js?v=halves1"></script>
+  <script defer src="numbers.js?v=halves1"></script>
+  <script defer src="atlas.js?v=halves1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -2112,6 +2112,35 @@ End reading = Ends d (L−d) R</div>
             <div class="skline">Exit M p r a J</div>
             <p>SK checks whether the remainder can reach 0 through M before the q budget runs out. The tiles show each possibility separately. Try 7144 to see why checking only the first and last tiles fails.</p>
             <a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/weird_numbers.md">First exit, proof draft and checks</a>
+          </details>
+        </section>
+        <section class="logicLab" id="divisor-halves" aria-labelledby="dhTitle">
+          <h2 id="dhTitle">Can we split all the divisors into two equal sums?</h2>
+          <p>Include the number itself this time. Start with that number on the left and all its smaller divisors on the right. Moving 2 to the left shrinks the difference by 4.</p>
+          <div class="logicInputs">
+            <label>Number <select id="dhSelect"></select></label>
+            <span id="dhFactors"></span>
+          </div>
+          <p id="dhMove"></p>
+          <div id="dhResult" aria-live="polite">
+            <strong id="dhCount"></strong>
+            <span id="dhRule"></span>
+          </div>
+          <p id="dhGuide"></p>
+          <div id="dhChoices" role="group" aria-label="Units of the larger prime to move"></div>
+          <div id="dhExample" aria-live="polite">
+            <p id="dhCalculation"></p>
+            <div id="dhSides">
+              <div><strong id="dhLeft"></strong><span id="dhLeftSum"></span></div>
+              <div><strong id="dhRight"></strong><span id="dhRightSum"></span></div>
+            </div>
+          </div>
+          <details>
+            <summary>When does one remainder count every split?</summary>
+            <p>Here M is the sum of the powers of two dividing the number. The smaller prime p exceeds M. JavaScript supplies both primes and the excess t. SK first checks whether the smaller divisors can make t. If they cannot, SK uses the parity of the remainder to count the ways to make half of t.</p>
+            <div class="skline">Count p q t = Gate (Rem t p) (DivMod t (B 2 q) K)</div>
+            <p>Try 4486208 and 3963968 to see all or none. In 3496 the full excess can be made, so the shortcut does not apply. The tiles check each choice separately with ordinary arithmetic. Swapping sides counts as the same split.</p>
+            <a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/divisor_halves.md">Proof, SK definitions and checks</a>
           </details>
         </section>
         <section class="logicLab" id="amicable" aria-labelledby="aqTitle">

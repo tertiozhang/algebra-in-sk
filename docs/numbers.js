@@ -3053,6 +3053,58 @@
   wdSelect.addEventListener("change",loadWeird);
   loadWeird();
 
+  const dh=Symbolic.halvesTools(SK_NUMBERS);
+  const dhSelect=el("dhSelect");
+  for (const {n} of dh.examples) dhSelect.add(new Option(String(n),String(n)));
+  function loadHalves() {
+    const {n,k,m,p,q,t,whole,halves,splits}=dh.solve(Number(dhSelect.value));
+    const r0=whole[0].r;
+    el("dhFactors").textContent=n+" = 2^"+k+" × "+p+" × "+q+"    ·    M = "+m;
+    el("dhMove").textContent="Left starts at "+n+". Right starts at "+(n+t)+
+      ". The difference is "+t+", so move "+(t/2)+" to the left.";
+    if (splits===null) {
+      el("dhCount").textContent="The shortcut does not apply";
+      el("dhRule").textContent="SK can make the full difference of "+t+". Checking each choice separately gives "+
+        halves.filter(x=>x.r<=m).length+" splits from "+halves.length+" choices.";
+    } else {
+      el("dhCount").textContent="SK finds "+splits+" equal "+(splits===1?"split":"splits");
+      el("dhRule").textContent="The smaller divisors cannot make "+t+". Dividing "+t+" by "+p+
+        " leaves "+r0+". "+(r0%2 ? "Odd, so no choice works." : "Even, so every choice works.");
+    }
+    el("dhGuide").textContent="Choose how many units of "+q+" to move. Then take as many units of "+p+
+      " as you can. The powers of two cover any remainder up to "+m+".";
+    const parts=[];
+    for (let i=0;i<=k;i++) parts.push(2**i,2**i*p,2**i*q,2**i*p*q);
+    parts.sort((a,b)=>a-b);
+    const choices=el("dhChoices");
+    function show(index) {
+      Array.from(choices.children).forEach((btn,i)=>btn.setAttribute("aria-pressed",i===index));
+      const {j,b,r,omit}=halves[index];
+      el("dhCalculation").textContent=(t/2)+" = "+j+" × "+q+" + "+b+" × "+p+" + "+r+
+        (r>m ? ". The remainder exceeds "+m+"." : "");
+      el("dhSides").hidden=r>m;
+      if (r>m) return;
+      const left=[n,...omit], right=parts.filter(x=>!left.includes(x));
+      const side=(label,values)=>{
+        el("dh"+label).textContent=label+" = "+values.reduce((s,x)=>s+x,0);
+        el("dh"+label+"Sum").textContent=values.join(" + ");
+      };
+      side("Left",left);
+      side("Right",right);
+    }
+    choices.replaceChildren(...halves.map(({j,r})=>{
+      const btn=document.createElement("button"), units=document.createElement("strong");
+      btn.type="button";
+      units.textContent=j+" × "+q;
+      btn.append(units,r<=m?"Fits":"Too much left");
+      btn.onclick=()=>show(j);
+      return btn;
+    }));
+    show(0);
+  }
+  dhSelect.addEventListener("change",loadHalves);
+  loadHalves();
+
   const aliquot=Symbolic.amicableTools(SK_NUMBERS);
   const aqStart=el("aqStart");
   const aqPresets=[220,284,6,28,36,49,12,13,1];

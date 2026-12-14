@@ -11,6 +11,39 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const {solve,examples}=Symbolic.halvesTools(SK_NUMBERS);
+  assert.equal(examples.length,6);
+  for (const {n} of examples) {
+    const {t,m,halves,splits}=solve(n);
+    const ds=[];
+    for (let i=1;i*i<=n;i++) if (!(n%i)) {
+      ds.push(i);
+      if (i*i!==n) ds.push(n/i);
+    }
+    assert.equal(ds.reduce((a,b)=>a+b,0),2*n+t);
+    const ways=Array(t+1).fill(0);
+    ways[0]=1;
+    for (const d of ds) if (d!==n)
+      for (let i=t;i>=d;i--) ways[i]+=ways[i-d];
+    assert.equal(splits,ways[t] ? null : ways[t/2]);
+    const sides=new Set();
+    for (const {omit,r} of halves) {
+      if (r>m) { assert.equal(omit.length,0); continue; }
+      const side=new Set([n,...omit]);
+      assert.equal(side.size,1+omit.length);
+      assert(omit.every(v=>ds.includes(v)));
+      assert.equal(ds.reduce((v,d)=>v+(side.has(d)?d:-d),0),0);
+      sides.add(omit.join(","));
+    }
+    assert.equal(sides.size,ways[t/2]);
+    if (!ways[t]) assert(splits===0 || splits===halves.length);
+    else assert(n===3496 && sides.size===4 && halves.length===5);
+  }
+  assert.throws(()=>solve(1));
+  console.log("Verified six divisor examples and the gap precondition");
+}
+
+{
   const {solve,examples}=Symbolic.weirdTools(SK_NUMBERS);
   assert.equal(examples.length,9);
   for (const {n} of examples) {

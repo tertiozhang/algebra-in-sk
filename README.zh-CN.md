@@ -248,6 +248,8 @@
 
 [真因数加起来有 74，能留下恰好 70 吗？](book/zh/natural-numbers.md#weird-numbers) 用 SK 判断哪些数可以通过去掉多余的部分拼出来。把子集搜索化为余数第一次越界，还能得到一份关于 `2ᵏpq` 型奇异数的[上界证明草稿](research/weird_numbers.md#proof-draft-for-the-upper-bound)。[试算九个例子](https://tertiozhang.github.io/algebra-in-sk/#numbers/weird-numbers) · [中文推导](研究日志.md#weird-numbers)
 
+[70 的全部因数为什么恰好能平分一次？](book/zh/natural-numbers.md#divisor-halves) 把 2 从右边移到左边，差距就缩小 4。对一类奇异数，余数本身充当开关，决定每个允许的选择都能配平，还是全部失败。[六个例子](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-halves) · [计数证明和连续减半](研究日志.md#divisor-halves)
+
 [220 和 284 为什么能互相变回来？](book/zh/natural-numbers.md#220-和-284-为什么能互相变回来) 用同一个 SK 项连续求两次真因数和。再看[怎样从两个单位分数倒推亲和数](research/amicable.md#working-backwards-from-a-fraction)，以及为什么有些数只能走通一个方向。[换个起点](https://tertiozhang.github.io/algebra-in-sk/#numbers/amicable)。
 
 [3 和 5 都能拆，15 呢？](book/zh/natural-numbers.md#3-和-5-都能拆15-呢) 把分母写成给出约数的 SK 项。用同一个程序判断能不能拆成两个单位分数，读出两个分母。[试试 15/16](https://tertiozhang.github.io/algebra-in-sk/#numbers/opposite-divisors) · [什么时候能逐个素数幂判断](research/opposite_divisors.md#when-local-tests-suffice)
@@ -463,7 +465,7 @@ python3 -B verify.py
 
 试运行 `python3 -B research/synthesize.py k 'k=K' --body 1 --all`。待求算子 `k` 和基本组合子 `K` 分属不同类型，只有 `k = K` 通过。若没有声明 `k` 待求，它就是自由变量。
 
-`verify.py` 运行 204 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 运行 205 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

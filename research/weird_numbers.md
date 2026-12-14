@@ -6,7 +6,7 @@ The proper divisors of 70 sum to 74. Removing a subset of sum 4 would
 leave exactly 70. But the only available divisors below 5 are 1 and 2.
 
 This note gives a decision rule and a **proof draft for inequality (6)**
-in [D. E. Iannucci, `3](https://arxiv.org/pdf/1504.02761#page=3).
+in [D. E. Iannucci, section 3](https://arxiv.org/pdf/1504.02761#page=3).
 The argument below is mathematical reasoning. The SK terms execute the
 decision rule on individual inputs. The computations check examples and
 counts. They do not establish the universal inequality.
@@ -32,7 +32,7 @@ M<\Delta<\frac{(M+1)(M+2)}3.
 $$
 
 The complement reduction, factor identities and initial constraints
-are in [Iannucci, ``2–3](https://arxiv.org/pdf/1504.02761#page=2).
+are in [Iannucci, sections 2–3](https://arxiv.org/pdf/1504.02761#page=2).
 The observation that consecutive failing remainders form an ordinary
 arithmetic progression also appears in [Yi Yu, pp. 1–2, preprint](https://doi.org/10.5281/zenodo.24721868).
 That paper bounds $J=\lfloor\Delta/q\rfloor$ by $(J+1)(2J+3)\le M$.

@@ -1002,3 +1002,14 @@
 #wdExplain{display:grid;gap:.35rem;margin:1rem 0}
 #wdExplain strong{font:600 1rem/1.55 var(--mono)}
 #wdExplain span{color:var(--sub);font-size:.95rem}
+
+#dhFactors,#dhRule,#dhSides span{color:var(--sub)}
+#dhResult,#dhSides>div{display:grid;gap:.4rem;background:#f4f6fa;border-radius:10px;padding:12px 14px}
+#dhResult strong{color:var(--accent);font-size:1.1rem}
+#dhChoices{display:flex;flex-wrap:wrap;gap:8px}
+#dhChoices button{display:grid;gap:4px;min-width:5.6rem;padding:.5rem .62rem;border:1px solid var(--line);border-radius:9px;font-size:.9rem;text-align:center;color:var(--sub)}
+#dhChoices button:hover,#dhChoices button[aria-pressed=true]{background:var(--tint);border-color:var(--accent);color:var(--accent)}
+#dhCalculation{font:550 .96rem/1.55 var(--mono)}
+#dhSides:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:10px;margin-bottom:1rem}
+#dhSides>div{align-content:start;font-variant-numeric:tabular-nums}
+#dhSides span{font-size:.94rem}

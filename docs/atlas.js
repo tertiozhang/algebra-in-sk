@@ -155,6 +155,7 @@ function select() {
     if (view === "prime-multiplier") $("prime-multiplier").scrollIntoView({block:"start"});
     if (view === "product-sum") $("product-sum").scrollIntoView({block:"start"});
     if (view === "weird-numbers") $("weird-numbers").scrollIntoView({block:"start"});
+    if (view === "divisor-halves") $("divisor-halves").scrollIntoView({block:"start"});
     if (view === "suffix-tests") $("suffix-tests").scrollIntoView({block:"start"});
     if (view === "repunits") $("repunits").scrollIntoView({block:"start"});
     if (view === "amicable") $("amicable").scrollIntoView({block:"start"});
