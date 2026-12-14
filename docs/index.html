@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=suffix1">
-  <script defer src="actions.js?v=suffix1"></script>
-  <script defer src="symbols.js?v=suffix1"></script>
-  <script defer src="numbers.js?v=suffix1"></script>
-  <script defer src="atlas.js?v=suffix1"></script>
+  <link rel="stylesheet" href="lesson.css?v=weird1">
+  <script defer src="actions.js?v=weird1"></script>
+  <script defer src="symbols.js?v=weird1"></script>
+  <script defer src="numbers.js?v=weird1"></script>
+  <script defer src="atlas.js?v=weird1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -2089,6 +2089,29 @@ End reading = Ends d (L−d) R</div>
             <div class="skline">Probe w = B Hit (Word w)</div>
             <p>The browser evaluates each suffix test in SK on the representative prefixes. JavaScript selects the next test from these answers. The reset between questions matters. Each ending costs one question, regardless of length.</p>
             <a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/suffix_tests.md">State counts, optimal questions and proof</a>
+          </details>
+        </section>
+        <section class="logicLab" id="weird-numbers" aria-labelledby="wdTitle">
+          <h2 id="wdTitle">The proper divisors of 70 add up to 74. Can we leave out 4?</h2>
+          <p>Take the positive divisors below the number itself, using each at most once. To keep exactly the original number, leave out the excess. Try 70, then 572.</p>
+          <div class="logicInputs">
+            <label>Number <select id="wdSelect"></select></label>
+            <span id="wdFactors"></span>
+          </div>
+          <p id="wdParts"></p>
+          <div aria-live="polite">
+            <div id="wdBalance"></div>
+            <p id="wdDecision"></p>
+          </div>
+          <p id="wdGuide"></p>
+          <div id="wdTiles" role="group" aria-label="Choose how many units of the larger prime to leave out"></div>
+          <div id="wdExplain" aria-live="polite"></div>
+          <details>
+            <summary>Why can one remainder rule out a choice?</summary>
+            <p>For these examples the excess is below p × q. So the only divisors we can leave out are powers of two and those powers times p or q. Each group supplies any coefficient from 0 through M. After setting aside some units of q, take as many units of p as possible. Taking fewer would make the remainder even larger.</p>
+            <div class="skline">Exit M p r a J</div>
+            <p>SK checks whether the remainder can reach 0 through M before the q budget runs out. The tiles show each possibility separately. Try 7144 to see why checking only the first and last tiles fails.</p>
+            <a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/weird_numbers.md">First exit, proof draft and checks</a>
           </details>
         </section>
         <section class="logicLab" id="amicable" aria-labelledby="aqTitle">

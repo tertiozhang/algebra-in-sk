@@ -7845,6 +7845,90 @@ The suffix test `p` returns `Yes` to select `L q` or `No` to select `R q`. Both 
 [Try the questions](https://tertiozhang.github.io/algebra-in-sk/#numbers/suffix-tests) · [General proof and checks](../../research/suffix_tests.md)
 <!-- suffix-tests-end -->
 
+<!-- weird-numbers-start -->
+<a id="weird-numbers"></a>
+## The proper divisors add up to 74. Can we keep exactly 70?
+
+Seven positive integers smaller than 70 divide it evenly. Use each at most once.
+
+```text
+1 + 2 + 5 + 7 + 10 + 14 + 35 = 74
+```
+
+To keep 70, can we leave out 4? The two smallest entries add up to only 3, and the next entry is already 5. A **weird number** has proper divisors whose sum exceeds it, yet no subset adds up to the number itself.
+
+### Turn the question into an operator
+
+Consider `2ⁱ × p × q` with i at least 1 and distinct odd primes p and q, the smaller one first. Call the sum of `1, 2, 4, …, 2ⁱ` M. Use `Fit` when p exceeds M and the proper divisors add up to more than the original number. `Yes` means we can make the number and `No` means we cannot. On a first reading, feel free to skip to the calculations.
+
+<details>
+<summary>Expand the SK definition of Fit</summary>
+
+Reuse `Rem` from [remainders](#any-positive-group-size) and `DivMod` from [getting both numbers](#getting-both-numbers-in-one-pass). `A` adds, `B` multiplies, `Sub` subtracts down to zero and `Le a b` asks whether a is at most b. `P` steps back by one. `P (N i 2)` gives M.
+
+```text
+I := S K K       B := S (K S) K       N := S B
+0 := K I         1 := I               2 := N 1
+Yes := K         No := K I            A := B S (B B)
+T := S (K (S I)) K
+D := K 0
+H := S (K T) (T N)
+P := [n] n H D I
+Sub := [a b] b P a
+Le := [a b] a T 0 (b T D) (K K) 0
+
+Exit := [m p r a j] Le r m Yes
+          (Le (B 2 a) p
+            (Le r (A m (B j a)))
+            (Le (A p (B j a)) (A r (B j p))))
+Test := [m p q e] Exit m p (Rem e p) (Rem q p) (DivMod e q K)
+Excess := [m p q] Sub (B m (N p)) (B (Sub p m) q)
+Full := [m p q] Test m p q (Excess m p q)
+Fit := [i] Full (P (N i 2))
+```
+
+</details>
+
+We have `70 = 2 × 5 × 7` and `572 = 4 × 11 × 13`. Read `⇓` as the answer we observe. A `≃` sign replaces intermediate numerals with others of equal value.
+
+```text
+Fit 1 5 7     ⇓ No
+Fit 2 11 13   ⇓ Yes
+
+Excess 7 11 13 ⇓ 32
+Test 7 11 13 32 ≃ Exit 7 11 10 2 2
+Exit 7 11 10 2 2 ≃ Le 10 (A 7 (B 2 2)) ⇓ Yes
+```
+
+### How can we leave out 32?
+
+The proper divisors of 572 sum to 604. We need to omit 32. The smallest entry containing both prime factors is 143, already too large. That leaves three rows.
+
+| Unit | Entries available | Most units |
+|---|---|---:|
+| 1 | 1, 2, 4 | 7 |
+| 11 | 11, 22, 44 | 7 |
+| 13 | 13, 26, 52 | 7 |
+
+Each row gives any number of units from 0 to 7. For instance, 2 units and 4 units make 6. Choose how many units of 13 to omit, take as many units of 11 as possible, then check whether the first row can supply the remainder.
+
+| Units of 13 | Left to omit | Remainder after taking units of 11 |
+|---:|---:|---:|
+| 0 | 32 | 10, too large |
+| 1 | 19 | 8, too large |
+| 2 | 6 | 6, fits |
+
+Leave out `26 + 4 + 2`. The rest add up to 572. Since `13 = 11 + 2`, each extra unit of 13 moves the remainder down by two here. Starting at 10 with two steps available, can we reach 7 or less? This asks whether `10 ≤ 7 + 2 × 2`, exactly the last SK calculation above.
+
+### Can we just check the endpoints?
+
+For 7144 we need to omit 112. Each row allows 15 units and the primes are 19 and 47. Take zero, one or two units of 47, then divide what remains by 19. The remainders are **17, 8, 18**. Looking only at the endpoints misses the middle 8. Omitting `47 + 38 + 19 + 8` works.
+
+`Exit` asks whether we can afford to reach the allowed range for the **first** time. The remainder can also move upward and wrap around to zero. See the [first-exit calculation](../../research/weird_numbers.md#first-exit) for why one comparison suffices once we know the direction.
+
+[Try nine examples](https://tertiozhang.github.io/algebra-in-sk/#numbers/weird-numbers)
+<!-- weird-numbers-end -->
+
 <!-- amicable-start -->
 ## Why do 220 and 284 lead back to each other?
 

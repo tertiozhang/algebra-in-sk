@@ -248,6 +248,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [What is the smallest positive multiple of 12 written with zeros and ones?](book/en/natural-numbers.md#suffix-tests) Use SK selectors to read digits and answer questions. Divisors 7 and 64 both need seven states, yet identifying one takes six or three adaptive tests in the worst case. [Play through the questions](https://tertiozhang.github.io/algebra-in-sk/#numbers/suffix-tests) · [Proof and limits](research/suffix_tests.md)
 
+[The proper divisors add up to 74. Can we keep exactly 70?](book/en/natural-numbers.md#weird-numbers) Replace a subset search with a first-exit test on remainders. [Try the SK decision](https://tertiozhang.github.io/algebra-in-sk/#numbers/weird-numbers) · [Proof draft for Iannucci's upper bound on weird numbers of the form 2ᵏpq](research/weird_numbers.md#proof-draft-for-the-upper-bound)
+
 [Why do 220 and 284 lead back to each other?](book/en/natural-numbers.md#why-do-220-and-284-lead-back-to-each-other) Apply the same SK term twice to sum proper divisors. See [how two unit fractions can produce a pair](research/amicable.md#working-backwards-from-a-fraction) and why some candidates only work one way. [Try a starting number](https://tertiozhang.github.io/algebra-in-sk/#numbers/amicable).
 
 [If 3 and 5 work, does 15 work too?](book/en/natural-numbers.md#if-3-and-5-work-does-15-work-too) Feed the same denominator program to two readers to test a split into unit fractions and produce the two denominators. [Try 15/16](https://tertiozhang.github.io/algebra-in-sk/#numbers/opposite-divisors) · [When prime-power tests suffice](research/opposite_divisors.md#when-local-tests-suffice)
@@ -459,7 +461,7 @@ In the [solver's notation](research/equation_holes.md#what-a-name-means), an **u
 
 Try `python3 -B research/synthesize.py k 'k=K' --body 1 --all`. Only `k = K` survives. Here `k` is an unknown operator and `K` is a primitive. In a query where `k` is undeclared, it is a free variable.
 
-`verify.py` runs 203 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 204 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

@@ -11,6 +11,36 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const {solve,examples}=Symbolic.weirdTools(SK_NUMBERS);
+  assert.equal(examples.length,9);
+  for (const {n} of examples) {
+    const {m,excess,tries,first,endToEnd}=solve(n);
+    const proper=[];
+    for (let i=1;i*i<=n;i++) if (!(n%i)) {
+      proper.push(i);
+      if (i!==1 && i*i!==n) proper.push(n/i);
+    }
+    assert.equal(proper.reduce((x,y)=>x+y,0),n+excess);
+    let bits=1n;
+    for (const d of proper) if (d<=excess) bits |= bits<<BigInt(d);
+    assert.equal(first>=0,Boolean((bits>>BigInt(excess))&1n));
+    for (const {r,omit} of tries) {
+      if (r>m) assert.equal(omit.length,0);
+      else {
+        assert.equal(new Set(omit).size,omit.length);
+        assert(omit.every(x=>proper.includes(x)));
+        assert.equal(omit.reduce((x,y)=>x+y,0),excess);
+      }
+    }
+    assert.equal(endToEnd,n<=836);
+  }
+  assert.equal(solve(7144).first,1);
+  assert.equal(solve(70).first,-1);
+  assert.throws(()=>solve(1));
+  console.log("Nine divisor-sum decisions and all displayed omitted subsets");
+}
+
+{
   const run=Symbolic.suffixTools(SK_NUMBERS);
   for (const [n,size,least,worst] of [
     [7,7,"1001",6], [64,7,"1000000",3], [12,5,"11100",3],

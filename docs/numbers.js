@@ -3008,6 +3008,51 @@
   el("sxDivisor").addEventListener("change",loadSuffixTests);
   loadSuffixTests();
 
+  const wd=Symbolic.weirdTools(SK_NUMBERS);
+  const wdSelect=el("wdSelect");
+  for (const {n} of wd.examples) wdSelect.add(new Option(String(n),String(n)));
+  function loadWeird() {
+    const {n,k,p,q,m,excess,tries,first,endToEnd}=wd.solve(Number(wdSelect.value));
+    el("wdFactors").textContent=n+" = 2^"+k+" × "+p+" × "+q+"    ·    M = "+m;
+    const parts=[];
+    for (let i=0;i<=k;i++) {
+      parts.push(2**i,2**i*p,2**i*q);
+      if (i<k) parts.push(2**i*p*q);
+    }
+    el("wdParts").textContent="Proper divisors · "+parts.sort((a,b)=>a-b).join(", ");
+    el("wdBalance").textContent=(n+excess)+" − "+n+" = "+excess+" to leave out";
+    const verdict=el("wdDecision");
+    verdict.textContent=(first<0 ? "Impossible. This is a weird number. " :
+      "Possible. The first fit uses "+first+" × "+q+". ")+
+      (endToEnd ? "SK starts from the exponent and both primes." :
+        "JavaScript supplies the excess to the SK test.");
+    el("wdGuide").textContent="Each tile shows units of "+q+" above the remainder after taking as many units of "+
+      p+" as possible. A remainder from 0 to "+m+" fits. Select a tile to check it.";
+    const tiles=el("wdTiles");
+    function pick(index) {
+      const {j,b,r,omit}=tries[index];
+      Array.from(tiles.children).forEach((tile,i)=>tile.setAttribute("aria-pressed",i===index));
+      const line=document.createElement("strong"), note=document.createElement("span");
+      line.textContent=excess+" = "+j+" × "+q+" + "+b+" × "+p+" + "+r;
+      note.textContent=omit.length ? "Leave out "+omit.join(" + ")+". The remaining divisors add up to "+n+"." :
+        "The powers of two add up to "+m+". They cannot cover "+r+".";
+      el("wdExplain").replaceChildren(line,note);
+    }
+    tiles.replaceChildren(...tries.map(({j,r})=>{
+      const btn=document.createElement("button"), label=document.createElement("span");
+      const value=document.createElement("strong");
+      btn.type="button";
+      label.textContent=j+" × "+q;
+      value.textContent=r+(r<=m?" fits":" over");
+      btn.append(label,value);
+      btn.onclick=()=>pick(j);
+      return btn;
+    }));
+    pick(Math.max(first,0));
+  }
+  wdSelect.addEventListener("change",loadWeird);
+  loadWeird();
+
   const aliquot=Symbolic.amicableTools(SK_NUMBERS);
   const aqStart=el("aqStart");
   const aqPresets=[220,284,6,28,36,49,12,13,1];

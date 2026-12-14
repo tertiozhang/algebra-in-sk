@@ -991,3 +991,14 @@
 #sxChoice button{min-width:6rem}
 #sxChoice button:hover,#sxReset:hover{box-shadow:inset 0 0 0 1px var(--accent)}
 @media(max-width:680px){#sxStats{grid-template-columns:1fr 1fr}#sxStats strong{font-size:1rem}#suffix-tests .logicInputs label:first-child{flex-basis:auto}}
+
+#wdFactors{color:var(--sub);font-variant-numeric:tabular-nums}
+#wdBalance{font:600 1.05rem/1.55 var(--mono);padding:12px 14px;background:#f4f6fa;border-radius:10px}
+#wdDecision{color:var(--ink);font-weight:550}
+#wdTiles{display:flex;flex-wrap:wrap;gap:7px}
+#wdTiles button{min-width:5.25rem;padding:.48rem .62rem;display:grid;gap:4px;text-align:center;border:1px solid var(--line);border-radius:9px;color:var(--sub);font-size:.88rem}
+#wdTiles button:hover,#wdTiles button[aria-pressed=true]{background:var(--tint);border-color:var(--accent);color:var(--accent)}
+#wdTiles strong{font-size:1rem;font-variant-numeric:tabular-nums}
+#wdExplain{display:grid;gap:.35rem;margin:1rem 0}
+#wdExplain strong{font:600 1rem/1.55 var(--mono)}
+#wdExplain span{color:var(--sub);font-size:.95rem}
