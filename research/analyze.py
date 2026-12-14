@@ -93,7 +93,8 @@ def canon(seq):
 
 def next_sk(t):
     """All one-step ordinary SK rewrites, independent of the newer strategy."""
-    if isinstance(t, str):
+    # Only application nodes have children. Free symbols can be typed atoms.
+    if not isinstance(t, tuple):
         return
     a, z = t
     if isinstance(a, tuple):

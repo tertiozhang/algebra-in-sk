@@ -370,15 +370,21 @@
 
 ```sh
 python3 -B research/synthesize.py F 'F(x,x)=x' 'F(F(x,y),z)=F(x,F(y,z))' --trace
-python3 -B research/synthesize.py F,G,H 'F(G(x,y))=x' 'H(G(x,y))=y'
+python3 -B research/synthesize.py F,G,H 'F(G(x,y))=x' 'H(G(x,y))=y' --all --trace
+python3 -B research/synthesize.py k 'k=K' --body 1 --all
 python3 -B research/check_synthesis.py
+python3 -B research/check_equation_holes.py
 ```
 
 第一组给出左右投影 K 和 S K。若 F x x 可规约到自由符号 x，把两个输入分别改为 x 和 y，原路径中的每条 S 或 K 规则仍适用，因为规则从不检查两个参数是否相等。最终幸存的符号来自两个输入之一。因此在这个开放项语义下，满足幂等律的二元算子在给足两个参数后只能表现为投影。若把载体限制到 K 和 S K，S S K 就给出另一个模型，它同时满足幂等、结合、交换。抽象时需要明确哪些对象可以代入、什么算相等。
 
-第二组先确定两条式子共用的 G，随后按依赖分别检查 F 和 H。默认候选域的笛卡尔积为 16,350,750 个三元组。找到前两组不同语法解时，共检查 87,148 次局部等式。这两个计数单位不同，不能用它们的比值表示加速比。两组解均通过[另一套规约器](research/check_synthesis.py)重放。
+第二组把 [F、G、H 同时留空](研究日志.md#shared-equation-holes)。设 `F = S K □₁`，`H = S K □₂`。因为 `S K □ t → K t (□ t) → t`，两条等式分别要求 `G x y = x` 和 `G x y = y`。同一项不能规约到两个不同的自由符号。通用求解器在 `--strategy holes --all --trace` 下能据此排除 10,750 个三元组。它仍预生成各算子的闭合候选，按共同的树形分组，在联立搜索时按需展开。
 
-[共享空位的联立方程例子](研究日志.md#shared-equation-holes)用同一有序对问题检查一条候选分支。两式分别有解，合起来只需四次符号收缩就能排除整支。这是可复现的剪枝实验，通用求解器尚未启用它。
+默认的 `--strategy adaptive` 根据已观察到的排除次数和代价调整等式顺序，偶尔试探两个不同空位各向前走一步，比较能提前排除多少组合。`--strategy holes` 只按需求选空位，`--strategy enumerate` 逐个选完整算子。三者都要求所有目标等式通过。`--all` 取消默认的两解限制。`tested` 统计去重后、涉及的算子都已确定的等式检查，`symbolic_steps` 单列部分表达式的规约步数。`unresolved` 是暂时无法判定的组合数，`unvisited` 是提前停止时尚未处理的组合数。
+
+按默认表达式范围和规约预算，第二组共有 16,350,750 个三元组。两种占位符策略都留下两组解、零未决。用[独立规约和穷尽核对](research/check_equation_holes.py)确认解集。[研究日志](研究日志.md#adaptive-equation-holes)记录了各策略的计时和局限。
+
+第三组用来检查名字。解析器保留符号的原始拼写，把基本组合子、待求算子、自由输入和内部空位分成四种类型。`k=K` 只给左边的 `k` 代入。默认额外允许一个参数，函数体限一叶时，五个候选中只有 `K` 成立。
 
 ## 从运算规律推出算子
 

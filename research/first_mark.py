@@ -1,13 +1,14 @@
 """A fixed closed SK normal form that searches a cycle of unknown length."""
 from itertools import permutations, product
 
+from adjoin_zero import plug
 from analyze import fmt
 from clock_bit import I, K, S, abstract, app, leaves
 from cycle_order import run
 from marked_cycle import E, READ, states
 from observable_states import normalize, selector
 from row_factor import encode
-from synthesize import subst, trace
+from synthesize import trace
 from uniform_recovery import builder
 
 
@@ -15,8 +16,8 @@ from uniform_recovery import builder
 D = app(S, I, I)
 ENTRY = app(S, app(S, (K, D), (K, "h")), I)
 BODY = abstract("wx", app("r", "x", "x", app("w", "w", ("e", "x"))))
-H = subst(BODY, {"r": READ, "e": E})
-P = subst(ENTRY, {"h": H})
+H = plug(plug(BODY, "r", READ), "e", E)
+P = plug(ENTRY, "h", H)
 
 
 def path(t, goal):

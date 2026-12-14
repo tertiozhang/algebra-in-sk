@@ -5,7 +5,7 @@ from transfer.terms import step
 
 
 def upper(t):
-    if isinstance(t,str):
+    if not isinstance(t,tuple):
         return t.upper() if t in (S,K) else t
     return upper(t[0]),upper(t[1])
 

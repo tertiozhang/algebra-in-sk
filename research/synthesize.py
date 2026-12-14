@@ -1,41 +1,13 @@
 """Bounded synthesis of closed SK operators from equations with free symbols."""
 import argparse
-import ast
 from functools import lru_cache
 from itertools import product
 from math import prod
 
 from analyze import next_sk
 from clock_bit import abstract, leaves
+from equation_terms import Hole, Unknown, atoms, parse, show, subst
 from paradox import S, K, app
-
-
-def parse(text, names, arities):
-    def read(node):
-        if isinstance(node, ast.Name):
-            if node.id in names:
-                arities.setdefault(node.id, 0)
-                return node.id
-            return {"S": S, "K": K}.get(node.id, "$" + node.id)
-        if isinstance(node, ast.Call) and not node.keywords and node.args:
-            if isinstance(node.func, ast.Name) and node.func.id in names:
-                name = node.func.id
-                arities[name] = max(arities.get(name, 0), len(node.args))
-            return app(read(node.func), *(read(a) for a in node.args))
-        raise ValueError("Expected a symbol or application such as F(x,y)")
-    if text.count("=") != 1:
-        raise ValueError("Expected a single equality")
-    return tuple(read(ast.parse(side.strip(), mode="eval").body) for side in text.split("="))
-
-
-def atoms(t):
-    return {t} if isinstance(t, str) else atoms(t[0]) | atoms(t[1])
-
-
-def subst(t, env):
-    if isinstance(t, str):
-        return env.get(t, t)
-    return subst(t[0], env), subst(t[1], env)
 
 
 def trim(t, limit=1500):
@@ -79,6 +51,9 @@ def check_law(eq, env, fuel=64, *, max_fuel=None):
             if t in positions:
                 return "proved", (left[:i+1], right[:positions[t]+1])
         if all(next(next_sk(p[-1]), None) is None for p in (left, right)):
+            # An open head awaiting a binding is not a final SK constructor.
+            if any(isinstance(t, (Unknown, Hole)) for p in (left, right) for t in atoms(p[-1])):
+                return "unknown", None
             return "refuted", None
         if all(len(p)-1 < budget for p in (left, right)):
             break
@@ -107,61 +82,90 @@ def candidates(arity, bound, extra):
     return sorted(unique, key=leaves)
 
 
-def solve(unknown, laws, bound=3, extra=1, fuel=64, limit=2, *, max_fuel=None):
+def solve(unknown, laws, bound=3, extra=1, fuel=64, limit=2, *, max_fuel=None,
+          strategy="adaptive", on_prune=None):
+    """Return certified solutions, counts and parsed equations. None as limit
+    exhausts the domain. The strategy changes traversal, never the laws.
+    """
     if fuel < 0 or (max_fuel is not None and max_fuel < fuel):
         raise ValueError("expected 0 <= fuel <= max_fuel")
+    if bound < 1 or extra < 0 or (limit is not None and limit < 1):
+        raise ValueError("expected positive body and limit, nonnegative extra")
+    if strategy not in ("adaptive", "holes", "enumerate"):
+        raise ValueError("expected adaptive, holes or enumerate")
+    unknown = tuple(unknown)
     names = set(unknown)
-    if not names or names & {"S","K"} or not all(t.isidentifier() for t in names):
+    if (not names or len(names) != len(unknown) or names & {"S","K"}
+            or not all(t.isidentifier() for t in names)):
         raise ValueError("Use distinct operator names other than S and K")
     arities = {}
     eqs = [parse(law,names,arities) for law in laws]
     if names != set(arities):
         raise ValueError("Each unknown must occur in at least one equation")
-    deps = [(atoms(a)|atoms(b)) & names for a,b in eqs]
+    deps = [tuple(sorted(t.name for t in atoms(a) | atoms(b) if isinstance(t, Unknown)))
+            for a, b in eqs]
     domains = {n:candidates(arities[n],bound,extra) for n in names}
     order = sorted(names,key=lambda n:(-sum(n in d for d in deps),len(domains[n]),n))
-    stats = dict(product=prod(map(len,domains.values())), tested=0, order=order,
-                 proved=0, refuted=0, unknown=0)
-    solutions, env = [], {}
+    stats = dict(strategy=strategy, product=prod(map(len,domains.values())), tested=0, order=order,
+                 proved=0, refuted=0, unknown=0, excluded=0, unresolved=0)
     memo = {}
-    def visit(depth):
-        if depth == len(order):
-            solutions.append(env.copy())
-            return
-        name = order[depth]
-        for t in domains[name]:
-            env[name] = t
-            for i, d in enumerate(deps):
-                if not d <= env.keys():
-                    continue
-                key = i, tuple(env[k] for k in sorted(d))
-                if key not in memo:
-                    stats["tested"] += 1
-                    status, _ = check_law(eqs[i], env, fuel, max_fuel=max_fuel)
-                    memo[key] = status
-                    stats[status] += 1
-                if memo[key] != "proved":
+
+    def check(i, env):
+        key = i, tuple(env[k] for k in deps[i])
+        if key not in memo:
+            status, _ = check_law(eqs[i], env, fuel, max_fuel=max_fuel)
+            memo[key] = status
+            stats["tested"] += 1
+            stats[status] += 1
+        return memo[key]
+
+    if strategy != "enumerate":
+        from equation_holes import search
+
+        def residual(i, env):
+            paths = [trace(subst(side,env), fuel) for side in eqs[i]]
+            stats["symbolic_steps"] += sum(len(p)-1 for p in paths)
+            return paths[0][-1], paths[1][-1]
+
+        solutions = search(domains, order, deps, residual, check, stats, limit, on_prune,
+                           strategy == "adaptive")
+    else:
+        solutions, env = [], {}
+
+        def visit(depth):
+            if depth == len(order):
+                solutions.append(env.copy())
+                return
+            name = order[depth]
+            for t in domains[name]:
+                env[name] = t
+                for i, d in enumerate(deps):
+                    if all(k in env for k in d):
+                        status = check(i, env)
+                        if status != "proved":
+                            volume = prod(len(domains[n]) for n in order[depth+1:])
+                            stats["excluded" if status == "refuted" else "unresolved"] += volume
+                            break
+                else:
+                    visit(depth+1)
+                if limit is not None and len(solutions) >= limit:
                     break
-            else:
-                visit(depth+1)
-            if len(solutions) >= limit:
-                break
-        del env[name]
-    visit(0)
+            del env[name]
+        visit(0)
+    stats["solutions"] = len(solutions)
+    stats["unvisited"] = stats["product"] - stats["excluded"] - stats["unresolved"] - len(solutions)
     return solutions, stats, eqs
-
-
-def show(t):
-    if isinstance(t, str):
-        return t[1:] if t.startswith("$") else t.upper()
-    return "(" + show(t[0]) + " " + show(t[1]) + ")"
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("names", help="comma-separated unknowns, e.g. F,G,H")
     p.add_argument("laws", nargs="+")
-    p.add_argument("--limit", type=int, default=2)
+    stop = p.add_mutually_exclusive_group()
+    stop.add_argument("--limit", type=int, default=2)
+    stop.add_argument("--all", action="store_true", help="visit the whole bounded domain")
+    p.add_argument("--strategy", choices=("adaptive", "holes", "enumerate"), default="adaptive",
+                   help="adaptive lookahead (default), demand only, or whole operators")
     p.add_argument("--steps", type=int, default=64)
     p.add_argument("--max-steps", type=int, help="retry inconclusive comparisons up to this bound")
     p.add_argument("--body", type=int, default=3)
@@ -169,14 +173,33 @@ if __name__ == "__main__":
     args = p.parse_args()
     if min(args.limit, args.body, args.steps) < 1:
         p.error("Bounds must be positive")
+    shown = set()
+
+    def explain(reason, env, pairs, volume):
+        if reason in shown:
+            return
+        shown.add(reason)
+        print(f"Prune ({reason}), {volume} assignments")
+        print("  ".join(f"{n} = {show(t)}" for n,t in env.items()))
+        for left, right in pairs:
+            print(" ", show(left), "=", show(right))
+
     try:
-        sols, stats, eqs = solve(args.names.split(","),args.laws,bound=args.body,
-                                 fuel=args.steps,limit=args.limit,max_fuel=args.max_steps)
+        sols, stats, eqs = solve(args.names.split(","), args.laws, bound=args.body,
+                                 fuel=args.steps, limit=None if args.all else args.limit,
+                                 max_fuel=args.max_steps, strategy=args.strategy,
+                                 on_prune=explain if args.trace else None)
     except (ValueError, SyntaxError) as err:
         p.error(str(err))
+    switch = stats.pop("first_switch", None)
+    if args.trace and switch:
+        print("First change of plan (rejected assignments / estimated work)")
+        for label, (hole, gain, cost) in zip(("Initial", "Chosen"), switch):
+            print(f"  {label} {hole}: {gain} / {cost}")
     print(stats)
     if stats["unknown"]:
-        print(f'{stats["unknown"]} law checks remain inconclusive. Only verified witnesses are shown.')
+        print(f'{stats["unknown"]} inconclusive law checks left '
+              f'{stats["unresolved"]} assignments unresolved.')
     if not sols:
         print("No witness within these search and reduction bounds.")
     for env in sols:

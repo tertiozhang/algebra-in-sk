@@ -445,13 +445,17 @@ This change of domain matters. On arbitrary opaque inputs, a closed SK term redu
 
 ```sh
 python3 -B research/synthesize.py F 'F(x,x)=x' 'F(F(x,y),z)=F(x,F(y,z))' --trace
-python3 -B research/synthesize.py F,G,H 'F(G(x,y))=x' 'H(G(x,y))=y'
+python3 -B research/synthesize.py F,G,H 'F(G(x,y))=x' 'H(G(x,y))=y' --all --trace
 python3 -B verify.py
 ```
 
 The first query returns `K` and `S K`. The second searches for a constructor and two projections together. A common reduct is evidence for an equation under arbitrary substitution. Exhausting the search budget leaves the question open. The [solver](research/synthesize.py) defaults to bodies with at most three leaves and 64 reduction steps per side.
 
-`verify.py` runs 201 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+The [joint search](research/equation_holes.md) reduces equations while their operators still have holes. If both projections have the form `S K □`, both return their input. The same `G x y` would have to equal both `x` and `y`. A single contradiction rules out the whole branch. The solver can also change which equation or hole to try next. Only a proof of **every** requested equality admits a solution.
+
+The parser distinguishes the unknown `k`, the primitive `K` and a free input named `k` in a query where `k` is undeclared. Try `python3 -B research/synthesize.py k 'k=K' --body 1 --all`. Only `k = K` survives.
+
+`verify.py` runs 202 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 
