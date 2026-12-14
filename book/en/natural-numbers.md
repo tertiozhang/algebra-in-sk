@@ -7664,6 +7664,53 @@ Yet if we remove any one of the eight cards before writing the numbers, four pri
 [General rule and proof](../../research/prime_pairs.md)
 <!-- prime-pairs-end -->
 
+<!-- gcd-windows-start -->
+<a id="gcd-windows"></a>
+## If the tables agree today, will they agree tomorrow?
+
+Hide seven consecutive numbers and report only the greatest common divisor of each pair. Consider these rows.
+
+```text
+ 1   2   3   4   5   6   7
+13  14  15  16  17  18  19
+37  38  39  40  41  42  43
+```
+
+All 21 answers agree across the three rows. A common divisor also divides the difference, at most 6. We only need to know which positions share 2, 3, 4 or 5. The checks for 2 and 3 already tell us about 6.
+
+In the first row no pair shares 4. Cards 2, 4 and 6 are even. If card 2 were divisible by 4, card 6 would be too. So the only multiple of 4 must be card 4. The starting number leaves remainder 1 upon division by 4. Cards 3 and 6 share a factor of 3, so the start also leaves remainder 1 upon division by 3.
+
+Only cards 1 and 6 or cards 2 and 7 could share 5. Neither pair does. A single multiple of 5 can sit on card 3, 4 or 5, allowing remainders 3, 2 or 1 for the start.
+
+Reuse `Open` from [two clocks](#when-do-two-clocks-ring-together) and `Euclid` from [the gcd calculation](#which-totals-can-we-reach). `Clock a m` rings every m ticks starting at a. `Meet` keeps the shared ticks.
+
+```text
+Clock := [a m h z] h a m
+Meet := [x y h z] x (Open y h z) z
+First := [d u v] d
+Gcd := [m n] Euclid m n First First
+
+Meet (Clock 1 4)  (Clock 1 3) ⇓ Clock 1 12
+Meet (Clock 1 12) (Clock 1 5) ⇓ Clock 1 60
+Meet (Clock 1 12) (Clock 2 5) ⇓ Clock 37 60
+Meet (Clock 1 12) (Clock 3 5) ⇓ Clock 13 60
+```
+
+All possible starts are 1, 13 and 37, each plus any nonnegative multiple of 60.
+
+Drop the first card from each row, append the next integer and ask about the new cards 2 and 7.
+
+```text
+Gcd  3  8 ⇓ 1
+Gcd 15 20 ⇓ 5
+Gcd 39 44 ⇓ 1
+```
+
+The second row stands out. Shift once more. Cards 2 and 7 of the other two rows now read 4 and 9 versus 40 and 45. They too give different answers. **To predict tomorrow, remembering today's table is not enough.**
+
+[General count and counterexample](../../research/gcd_windows.md)
+<!-- gcd-windows-end -->
+
 <!-- product-sum-start -->
 ## How many ways can the same minimum win?
 
