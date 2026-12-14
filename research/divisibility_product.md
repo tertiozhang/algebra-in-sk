@@ -65,3 +65,37 @@ assert feasible(900, qs, 7)
 Run the snippet from `research/`. The independent unpruned recurrence `minimax(900, qs)` also returns 7. It is slower and omitted from routine verification at 900. The decision tree search is finite evidence for these targets. It does not prove that identifying x first is optimal for all m.
 
 Run `python3 -B research/divisibility_product.py`. Two reducers check 1,266 ordered pairs including m = 1, the two decisions and every product slot. They also check 280 triples at 6 and 12 and 72 products with renamed inputs. All 720 renamings of the six-point order are tested for axis extraction. The two-sided depth check covers all ten displayed targets, and unrestricted minimax checks both question sets through 144 among these targets. The browser suite `node research/check_symbols.js` checks all 1,265 displayed pairs against arithmetic. A path is a traversal of the generated decision tree, checked against the SK result. It is not a trace of primitive rewrites.
+
+<a id="prime-product-addition"></a>
+## Searching for addition with multiplication fixed
+
+[Chinese notebook](../研究日志.md#prime-product-addition)
+
+Represent a positive integer by a finite multiset of prime labels. The empty multiset is 1. Adjoin an absorbing 0 and keep multiplication as multiset union with multiplicity. Search for an addition $\oplus$ with identity 0, commutativity, associativity and distributivity of multiplication over addition. An implementation on lists must respect permutation of both inputs. A first question is whether every candidate satisfying strong enough tests is ordinary addition up to relabeling the primes.
+
+### Even all universal laws leave room
+
+Let $P$ consist of 0 and the integer polynomials with **positive leading coefficient**. Lower coefficients may have either sign. This is closed under ordinary addition and multiplication. By [unique factorization in the polynomial ring](https://stacks.math.columbia.edu/tag/0BC1), each nonzero element has a unique multiset of irreducible factors after normalizing their leading coefficients to be positive. The only remaining unit is 1. The normalized irreducibles form a countably infinite set, including the ordinary positive primes.
+
+Choose a bijection from prime labels to these irreducibles. Extend it multiplicatively to a bijection $F$ and set $F(0)=0$. Define
+
+$$
+x\oplus y=F^{-1}(F(x)+F(y)).
+$$
+
+Multiplication on the labels stays exactly as given. Both operations respect the multiset quotient. For instance, map the labels $2,3,5,7,11,13,17$ to $2,3,X,X+1,5,X+2,X-1$ respectively. Extend arbitrarily on the remaining primes. Then $2\oplus3=11$, $5\oplus1=7$ and $17\oplus1=5$. Every nonzero element even has an additive predecessor because $p-1$ belongs to $P$ for every nonzero $p\in P$. But starting from 0 and adding 1 finitely many times gives only constant polynomials. It never reaches the label for $X$. Thus no isomorphism to the usual semiring exists.
+
+Two limitations on tests follow.
+
+* For any prescribed finite set of correct ordinary sums, choose $F$ to fix all primes occurring in their inputs and outputs. The resulting nonisomorphic addition agrees with **every** prescribed sum. The choice of $F$ depends on the sample.
+* In the language $0,1,+,\times,=$ the two semirings agree on **all universal sentences**, including cancellation. For a finite tuple in $P$, substitute a sufficiently large positive integer for $X$. Every entry becomes nonnegative and every unequal pair of terms in the quantifier-free formula stays unequal, since a nonzero polynomial has finitely many roots. Equalities hold under evaluation. Any failure of a universal sentence would therefore occur already in the ordinary naturals. Conversely the constants form a copy of the naturals inside $P$.
+
+The quantifiers matter. Every ordinary natural number is either twice some number or twice some number plus 1. The coefficient of $X$ rules out both forms for $X$ in $P$. This separates the example without characterizing ordinary addition by itself.
+
+### A useful split for synthesis
+
+Put $u_0=0$ and $u_{i+1}=u_i\oplus1$. Induction using the required laws gives $u_i\oplus u_j=u_{i+j}$ and $u_i u_j=u_{ij}$. These are constraints on entire families of table entries. In particular the values at prime indices determine the values at every positive composite index by the fixed multiplication.
+
+If every label multiset and 0 occurs on this orbit, no value can repeat. A repetition would make the orbit eventually periodic and hence finite. Thus $i\mapsto u_i$ is a semiring isomorphism. Its multiplicative part can only permute the primes. Conversely every transported ordinary addition has this coverage. Coverage is a global criterion, not a conclusion from a bounded search.
+
+The counterexample can be made computable. Order normalized irreducibles by degree plus sum of absolute coefficients, breaking ties lexicographically and honoring any finite assignments first. To test reducibility, remove the integer content and handle constants by integer factorization. For a primitive polynomial of degree $d>0$, pick $d+1$ distinct integers where it does not vanish. A polynomial divisor takes signed divisor values there. Interpolate all such finite tuples and check integer coefficients, proper degree and exact divisibility. This also gives a terminating factorization by recursion. With effective labels, the chosen correspondence and its inverse are then computable. This is an external construction and a possible reference for future SK synthesis. No SK adder was synthesized here.
