@@ -14,16 +14,26 @@ class Combinator(Enum):
 
 @dataclass(frozen=True, slots=True)
 class Unknown:
+    """Operator to solve for, with one binding shared across all equations."""
+
     name: str
 
 
 @dataclass(frozen=True, slots=True)
 class Free:
+    """Arbitrary input. The equations must hold for every substitution."""
+
     name: str
 
 
 @dataclass(frozen=True, slots=True)
 class Hole:
+    """Unfilled subtree. The constraints determine how much must be specified.
+
+    Copies with the same owner and path share a filling. Leaving a hole
+    open is no evidence that every legal filling satisfies all equations.
+    """
+
     owner: str
     path: str = ""
 

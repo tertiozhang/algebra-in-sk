@@ -12,9 +12,24 @@ python3 -B research/check_equation_holes.py
 ## What a name means
 
 The [parser](equation_terms.py) reads exact source spellings, including Unicode.
-It reserves `S` and `K` for combinators. A declared name becomes an `Unknown`.
-Every other input becomes a `Free` atom. A `Hole` belongs to a particular unknown
-and a left/right path in its tree. These four roles have separate types.
+It reserves `S` and `K` for combinators. For `F(x)=x` with `F` declared,
+we seek one `F` that works for every `x`.
+
+| Role | Example | Meaning |
+|---|---|---|
+| Unknown operator (`Unknown`) | `F` | A closed SK term to find. One binding serves every equation. |
+| Free variable (`Free`) | `x` | An arbitrary input. The law must hold for every substitution. |
+| Hole (`Hole`) | `□` | An unfinished part of a candidate. The full system determines how much of it must be specified. Copies at the same operator and tree path share a filling. |
+
+For `F = S K □`, the path `F x → K x (□ x) → x` proves `F(x)=x` for
+every filling. Specifying only part of the tree suffices here.
+
+**Leaving a hole open** does not establish that **every filling works**.
+For `F = K □`, both sides of `F(x)=F(y)` reduce to the same hole.
+Add `F(x)=K` and the filling must be convertible to `K`. Filling it with
+`K` works and `S` fails. A budget cutoff leaves the question open.
+The [regression test](check_equation_holes.py) checks both laws.
+
 Only an `Unknown` looks up a binding. Literal combinators become kernel atoms
 when the equation is instantiated. A second substitution cannot capture them.
 

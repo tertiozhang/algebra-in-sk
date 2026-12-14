@@ -40,6 +40,19 @@ def names():
         assert got == [{"F": I}]
 
 
+def hole_roles():
+    # F = K □. One law permits every filling, another constrains the same hole.
+    constant = parse("F(x)=F(y)", {"F"}, {})
+    target = parse("F(x)=K", {"F"}, {})
+    hole = Hole("F", "1")
+    env = {"F": (K, hole)}
+    status, paths = check_law(constant, env)
+    assert status == "proved" and paths[0][-1] == paths[1][-1] == hole
+    assert check_law(target, env) == ("unknown", None)
+    assert check_law(target, {"F": (K, K)})[0] == "proved"
+    assert check_law(target, {"F": (K, S)})[0] == "refuted"
+
+
 def branches():
     for arity in (1, 2):
         terms = candidates(arity, 3, 1)
@@ -172,6 +185,7 @@ def integration():
 
 if __name__ == "__main__":
     names()
+    hole_roles()
     branches()
     compare()
     integration()

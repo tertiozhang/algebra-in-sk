@@ -453,7 +453,9 @@ The first query returns `K` and `S K`. The second searches for a constructor and
 
 The [joint search](research/equation_holes.md) reduces equations while their operators still have holes. If both projections have the form `S K □`, both return their input. The same `G x y` would have to equal both `x` and `y`. A single contradiction rules out the whole branch. The solver can also change which equation or hole to try next. Only a proof of **every** requested equality admits a solution.
 
-The parser distinguishes the unknown `k`, the primitive `K` and a free input named `k` in a query where `k` is undeclared. Try `python3 -B research/synthesize.py k 'k=K' --body 1 --all`. Only `k = K` survives.
+In the [solver's notation](research/equation_holes.md#what-a-name-means), an **unknown operator** is what we seek, a **free variable** is an arbitrary input, and a **hole** marks an unfinished part of a candidate. The equations determine how much of each hole must be specified.
+
+Try `python3 -B research/synthesize.py k 'k=K' --body 1 --all`. Only `k = K` survives. Here `k` is an unknown operator and `K` is a primitive. In a query where `k` is undeclared, it is a free variable.
 
 `verify.py` runs 202 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
