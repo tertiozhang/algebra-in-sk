@@ -244,6 +244,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [How small can the shared multiplier be?](book/en/natural-numbers.md#how-small-can-the-shared-multiplier-be) Give 2, 4, 8 and 15 distinct prime labels after multiplying them all by 21. Two counts rule out every smaller multiplier. [Change a card](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-multiplier) · [General proof](research/prime_multiplier.md)
 
+[Can we recover numbers from their pairwise gcds?](book/en/natural-numbers.md#gcd-recovery) Four cards suffice to witness a contradiction. To keep the labels distinct and small, the same SK seating program assigns prime factors. [Proof and experiment](research/gcd_recovery.md)
+
 [How many ways can the same minimum win?](book/en/natural-numbers.md#how-many-ways-can-the-same-minimum-win) Three lists of 61 numbers add and multiply to 72. Adding twos eventually preserves every winner. The number of ties has no universal bound. [Grow the lists](https://tertiozhang.github.io/algebra-in-sk/#numbers/product-sum) · [Proof](research/product_sum.md)
 
 [How can five ones and three ones both mean 31?](book/en/natural-numbers.md#how-can-five-ones-and-three-ones-both-mean-31) Let a numeral run either of two actions. Append a digit or keep only the remainder. See how a cycle leads to two ways to write 8191. [Try another pair of bases](https://tertiozhang.github.io/algebra-in-sk/#numbers/repunits).
@@ -465,7 +467,7 @@ In the [solver's notation](research/equation_holes.md#what-a-name-means), an **u
 
 Try `python3 -B research/synthesize.py k 'k=K' --body 1 --all`. Only `k = K` survives. Here `k` is an unknown operator and `K` is a primitive. In a query where `k` is undeclared, it is a free variable.
 
-`verify.py` runs 206 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 207 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

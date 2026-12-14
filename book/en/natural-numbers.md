@@ -7590,6 +7590,39 @@ B 1 (B 3 (B 7 (B 1 I))) f x  ⇓  f⁽²¹⁾ x
 
 Using only primes that had never appeared would have cost 7 × 11. **Since 15 can take 5, we can reuse its factor 3 on another card.** [Replace 15 with 35](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-multiplier) · [Why descending order always gives the minimum](../../research/prime_multiplier.md#one-scan-gives-a-lower-bound-at-every-threshold)
 
+<!-- gcd-recovery-start -->
+<a id="gcd-recovery"></a>
+## Can we reconstruct hidden numbers from pairwise gcds?
+
+Four cards are face down. The first pair has greatest common divisor 9 and the second pair has greatest common divisor 7. Any two from different pairs have gcd 1. Give the cards distinct positive numbers and keep the largest as small as possible.
+
+Start with 9, 9, 7, 7. Every gcd is right, but two numbers repeat. We need to increase one 9 and one 7.
+
+- Multiplying 9 by 2 gives 18. Multiplying by 3 gives 27 and still leaves a gcd of 9 with the other 9.
+- Multiplying 7 by 2 gives 14. Using 3 would create a common factor with 9. Using 4 still needs a factor of 2. The next choice avoiding 2 is to multiply by 5, giving 35.
+- Both pairs cannot use 2 because two cards from different pairs would become even.
+
+**Giving 2 to the 9 first costs 35. Saving it for the 7 costs only 27.** With a limit of 26 both requests need the prime 2, so the largest entry of 9, 27, 7, 14 is already as small as possible.
+
+### Use primes as seats
+
+Reuse the [SK seating operator](#can-everyone-choose-a-different-slot). Number the primes 2, 3 and 5 as seats 1, 2 and 3. Request 1 comes from the 9 and request 2 from the 7. The two calculations use limits of 26 and 27.
+
+```text
+Report := [la] Match l ([m] Cons 1 (Map ([j] m j ([c] c K) 0) a)) (Cons 0)
+Report [[1],   [1]] [1,2,3] ⇓ [0,1,2]
+Report [[1,2], [1]] [1,2,3] ⇓ [1,2,1,0]
+```
+
+A leading 0 means that requests 1 and 2 together have too few seats. A leading 1 signals success. The remaining entries 2, 1, 0 seat the second request first, the first request second and leave the third seat empty.
+
+### What if every three cards work?
+
+Change both within-pair gcds to 2 and keep the cross-pair gcds at 1. Take any three cards. Give the complete pair 2 and 4 and the remaining card 1. Yet all four cards together would have to be even. How could cards from different pairs have gcd 1?
+
+Every impossible table contains a contradiction on at most four cards. [Why four suffice](../../research/gcd_recovery.md#four-positions-suffice-to-detect-every-contradiction)
+<!-- gcd-recovery-end -->
+
 <!-- product-sum-start -->
 ## How many ways can the same minimum win?
 
