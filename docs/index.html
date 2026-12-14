@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=ratio1">
-  <script defer src="actions.js?v=ratio1"></script>
-  <script defer src="symbols.js?v=ratio1"></script>
-  <script defer src="numbers.js?v=ratio1"></script>
-  <script defer src="atlas.js?v=ratio1"></script>
+  <link rel="stylesheet" href="lesson.css?v=labels1">
+  <script defer src="actions.js?v=labels1"></script>
+  <script defer src="symbols.js?v=labels1"></script>
+  <script defer src="numbers.js?v=labels1"></script>
+  <script defer src="atlas.js?v=labels1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -2034,6 +2034,28 @@ End reading = Ends d (L−d) R</div>
             <p>Python finds the five possible rows. The SK term Open builds the available lists, and Report checks their value and length through step 4. JavaScript verifies the arithmetic and searches all smaller candidates at every displayed step.</p>
             <div class="skline">Open t j l = Top (j Pop (t Push (Cons l Nil)))</div>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/product_sum.md">Why the fifth row is the last, and how to get arbitrarily many ties ↗</a>
+          </details>
+        </section>
+        <section class="logicLab" id="late-labels" aria-labelledby="ltTitle">
+          <h2 id="ltTitle">Can waiting save two programs?</h2>
+          <p>Multiply three cards by the smallest positive integer that lets you label the products with three different primes. Each label must divide its product. After two cards, leave a program that can finish the job for any last card from 1 to 8.</p>
+          <div class="logicInputs">
+            <label>First card <select id="ltFirst"></select></label>
+            <label>Second card <select id="ltSecond"></select></label>
+            <label>Last card <select id="ltLast"></select></label>
+          </div>
+          <p id="ltHint">Compare your first two cards with (1, 3). In each library, a shared program number means the answers agree for all eight last cards. Numbers are local to each library.</p>
+          <div aria-live="polite">
+            <div id="ltRows"></div>
+            <p id="ltNote"></p>
+          </div>
+          <details>
+            <summary>Why 29 and 27? What runs in SK?</summary>
+            <p>Among 64 starts, only 14 different programs are needed to report the multiplier alone. Always choosing the smallest possible label at the first difference takes 29 programs. Accepting any optimal labels takes exactly 27. The original requirement on the multiplier stays the same.</p>
+            <p>For (3, 3), only one card can use the prime 3. Reserve it for the second card. Now the first card can be treated as 1, whatever comes last. Try 2 as the last card, then 5.</p>
+            <div class="skline">Machine a b →* T · T x →* [multiplier, first, second, last]</div>
+            <p>Python builds the two finite libraries. The browser assembles their SK selectors and reduces them on the three card numbers. It reads the program numbers from the library index. Each full unshared term has 105,791 S and K leaves. Sharing identical subtrees gives 644 nodes with fixed choices and 623 with flexible ones.</p>
+            <a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/late_labels.md">See the lower bound and the forest count</a>
           </details>
         </section>
         <section class="logicLab" id="greedy-ratios" aria-labelledby="gpTitle">

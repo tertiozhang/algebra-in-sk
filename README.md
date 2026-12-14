@@ -244,6 +244,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [How many ways can the same minimum win?](book/en/natural-numbers.md#how-many-ways-can-the-same-minimum-win) Three lists of 61 numbers add and multiply to 72. Adding twos eventually preserves every winner. The number of ties has no universal bound. [Grow the lists](https://tertiozhang.github.io/algebra-in-sk/#numbers/product-sum) · [Proof](research/product_sum.md)
 
+[Can waiting save two programs?](book/en/natural-numbers.md#can-waiting-save-two-programs) Two different hands can leave behind the very same SK term for the last card. Accepting any optimal prime labels takes 27 states instead of 29. [Change the cards](https://tertiozhang.github.io/algebra-in-sk/#numbers/late-labels) · [Why a forest counts the states](research/late_labels.md)
+
 [Why does 36 get skipped twice?](book/en/natural-numbers.md#why-does-36-get-skipped-twice) Give the same exponent different SK actions to find an earlier pair or count every integer-ratio witness. Why do 288 and 800 have the same exponents but different numbers of earlier pairs? [Change the ratio rule](https://tertiozhang.github.io/algebra-in-sk/#numbers/greedy-ratios) · [Proof](research/greedy_ratios.md)
 
 [What changes when every 1 becomes a 2?](book/en/natural-numbers.md#what-changes-when-every-1-becomes-a-2) Two shortest formulas for 33 turn into 240 and 258. See why tripling 11 creates new formulas and every tripling after 33 preserves exactly six polynomial readings. [Change the input](https://tertiozhang.github.io/algebra-in-sk/#numbers/integer-complexity) · [Proof](research/integer_complexity.md)
@@ -443,7 +445,7 @@ python3 -B verify.py
 
 The first query returns `K` and `S K`. The second searches for a constructor and two projections together. A common reduct is evidence for an equation under arbitrary substitution. Exhausting the search budget leaves the question open. The [solver](research/synthesize.py) defaults to bodies with at most three leaves and 64 reduction steps per side.
 
-`verify.py` runs 197 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 198 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

@@ -2912,6 +2912,43 @@
   }
   drawMatching();
 
+  const labelPrograms = Symbolic.lateLabelTools(SK_NUMBERS);
+  const ltInputs = [el("ltFirst"),el("ltSecond"),el("ltLast")];
+  function drawLateLabels() {
+    const [a,b,x] = ltInputs.map(s=>Number(s.value));
+    const rows = el("ltRows");
+    rows.replaceChildren();
+    const compare = (run,title)=>{
+      const plays = [run(a,b,x),run(1,3,x)], shared = plays[0].state===plays[1].state;
+      const heading = document.createElement("strong");
+      heading.textContent = title+" · "+plays[0].size+" programs";
+      rows.append(heading);
+      plays.forEach(({state,report},i)=>{
+        const row = document.createElement("div"), cards = document.createElement("span");
+        const program = document.createElement("b"), result = document.createElement("span");
+        const [d,...primes] = report;
+        cards.textContent = "("+(i ? [1,3,x] : [a,b,x]).join(", ")+")";
+        program.textContent = "Program "+state;
+        result.textContent = "× "+d+" → labels "+primes.join(", ");
+        if (shared) row.className = "ltShared";
+        row.append(cards,program,result);
+        rows.append(row);
+      });
+      if (shared) return "one shared program for all eight endings";
+      return plays[0].report.every((v,i)=>v===plays[1].report[i]) ?
+        "different programs that agree on this last card" : "different programs and answers";
+    };
+    const fixed = compare(labelPrograms.fixed,"Smallest labels first");
+    const delayed = compare(labelPrograms.delayed,"Any optimal labels");
+    el("ltNote").textContent = "With fixed choices, "+fixed+". With flexible choices, "+delayed+".";
+  }
+  ltInputs.forEach((select,i)=>{
+    for (let n=1;n<=8;n++) select.add(new Option(n,n));
+    select.value = [3,3,2][i];
+    select.addEventListener("change",drawLateLabels);
+  });
+  drawLateLabels();
+
   const inspectRatios = Symbolic.ratioTools(SK_NUMBERS);
   const gpTarget = el("gpTarget");
   const examples = [36,32,288,800,900,8,12,72];

@@ -937,3 +937,11 @@
 #gpRows small{text-align:right;font-weight:600}
 #gpTotal,#gpPowers{font-size:.92rem}
 @media(max-width:520px){#gpRows>div{grid-template-columns:1fr auto}#gpRows small:not(:empty){text-align:left;grid-column:1/-1}#gpRows small:empty{display:none}}
+
+#ltRows{display:grid;gap:.38rem}
+#ltRows strong{font-size:.96rem;margin-top:.5rem}
+#ltRows>div{display:grid;grid-template-columns:1fr 1.25fr 2fr;align-items:center;gap:.35rem;background:#f3f5fa;border-radius:6px;padding:.55rem .8rem;font-variant-numeric:tabular-nums}
+#ltRows .ltShared{background:#e1f5ed;color:#125844}
+#ltRows b{font-size:.94rem}
+#ltHint,#ltNote{font-size:.92rem}
+@media(max-width:540px){#ltRows>div{grid-template-columns:1fr auto}#ltRows span:last-child{grid-column:1/-1}}

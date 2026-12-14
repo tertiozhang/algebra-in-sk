@@ -154,6 +154,7 @@ function select() {
     if (view === "representatives") $("representatives").scrollIntoView({block:"start"});
     if (view === "prime-multiplier") $("prime-multiplier").scrollIntoView({block:"start"});
     if (view === "product-sum") $("product-sum").scrollIntoView({block:"start"});
+    if (view === "late-labels") $("late-labels").scrollIntoView({block:"start"});
     if (view === "greedy-ratios") $("greedy-ratios").scrollIntoView({block:"start"});
     if (view === "integer-complexity") $("integer-complexity").scrollIntoView({block:"start"});
     if (view === "word-rings") $("word-rings").scrollIntoView({block:"start"});

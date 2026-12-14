@@ -242,6 +242,8 @@
 
 [最小值可以有多少种拼法？](book/zh/natural-numbers.md#最小值可以有多少种拼法) 61 个数相加与相乘都得 72，恰有三种最优拼法。不断添 2 并补足 1，最优拼法最终会稳定。换一组起始数字，并列最优的拼法可以任意多。[动手试算](https://tertiozhang.github.io/algebra-in-sk/#numbers/product-sum) · [研究日志](研究日志.md#product-sum)
 
+[晚一点选标签，能省下几个程序？](book/zh/natural-numbers.md#晚一点选标签能省下几个程序) 两手不同的牌可以留下同一个等末牌的 SK 项。允许任选最优贴法，所需状态从 29 种减为 27 种。[换一张牌](https://tertiozhang.github.io/algebra-in-sk/#numbers/late-labels) · [为什么可以用森林计数](research/late_labels.md)
+
 [为什么 36 会被跳过两次？](book/zh/natural-numbers.md#为什么-36-会被跳过两次) 把素因子指数写成可以接收动作的 SK 项，读出等比数列的前两项，再换一组动作数出整数公比的选法。为什么 288 和 800 的指数一样，前面的数对却不同？[换公比](https://tertiozhang.github.io/algebra-in-sk/#numbers/greedy-ratios) · [证明](research/greedy_ratios.md)
 
 [把每个 1 都换成 2，答案还一样吗？](book/zh/natural-numbers.md#把每个-1-都换成-2答案还一样吗) 同样用十一个 1 写出 33，换成 2 却分别算出 240 和 258。为什么 11 乘 3 会生出新写法，从 33 起每次乘 3 都只保留六种多项式？[换个输入试试](https://tertiozhang.github.io/algebra-in-sk/#numbers/integer-complexity) · [证明](research/integer_complexity.md)
@@ -445,7 +447,7 @@ python3 -B verify.py
 
 第一条命令会找到 K 和 S K，并打印规约过程。第二条同时寻找一种打包方式和两个解包算子。[求解器](research/synthesize.py)默认搜索至多三个叶子的函数体，每侧至多规约 64 步。找到公共规约结果可以作为证明，预算耗尽时结论仍然是未知。
 
-`verify.py` 依次运行 197 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 依次运行 198 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

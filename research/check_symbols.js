@@ -11,6 +11,46 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const programs=Symbolic.lateLabelTools(SK_NUMBERS);
+  const primes=[2,3,5,7], cards=[1,2,3,4,5,6,7,8];
+  const selectors=[new Set(),new Set()], tables=[new Map(),new Map()], costs=new Set();
+  for (const a of cards) for (const b of cards) {
+    const prices=[];
+    for (const x of cards) {
+      const inputs=[a,b,x];
+      let best=Infinity, first;
+      for (const i of primes) for (const j of primes) for (const k of primes) {
+        if (new Set([i,j,k]).size!==3) continue;
+        const d=(a%i ? i : 1)*(b%j ? j : 1)*(x%k ? k : 1);
+        if (d<best) {best=d; first=[d,i,j,k];}
+      }
+      prices.push(best);
+      [programs.fixed, programs.delayed].forEach((run,id)=>{
+        const {state,size,report}=run(a,b,x);
+        assert.equal(size,id ? 27 : 29);
+        assert.equal(report[0],best);
+        const labels=report.slice(1);
+        assert.equal(labels.length,3);
+        assert.equal(new Set(labels).size,3);
+        assert.ok(labels.every((p,i)=>primes.includes(p) && inputs[i]*best%p===0));
+        if (!id) assert.equal(String(report),String(first));
+        selectors[id].add(state);
+        const key=state+"-"+x;
+        if (tables[id].has(key)) assert.equal(tables[id].get(key),String(report));
+        tables[id].set(key,String(report));
+      });
+    }
+    costs.add(String(prices));
+  }
+  assert.equal(costs.size,14);
+  assert.equal(selectors[0].size,29);
+  assert.equal(selectors[1].size,27);
+  assert.equal(programs.delayed(3,3,2).state,programs.delayed(1,3,2).state);
+  assert.notEqual(programs.fixed(3,3,2).state,programs.fixed(1,3,2).state);
+  console.log("Both late-label programs on 512 triples, yielding 29 and 27 states");
+}
+
+{
   const inspect = Symbolic.ratioTools(SK_NUMBERS);
   const kept = new Set();
   for (let n=1;n<=900;n++) {

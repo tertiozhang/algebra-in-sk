@@ -117,6 +117,7 @@ from prime_multiplier import build as multiplier_terms
 from product_sum import build as product_sum_terms
 from integer_complexity import build as complexity_terms
 from greedy_ratios import build as ratio_terms
+from late_labels import build as late_label_terms
 from gcd_assignments import build as gcd_assignment_terms
 from pascal_lcm import build as pascal_lcm_terms
 from least_divisor_counts import build as least_divisor_terms
@@ -441,6 +442,7 @@ if __name__ == "__main__":
     numbers["productSum"] = product_sum_terms()
     numbers["integerComplexity"] = complexity_terms()
     numbers["greedyRatios"] = ratio_terms()
+    numbers["lateLabels"] = late_label_terms()
     numbers["gcdAssignments"] = gcd_assignment_terms()
     numbers["pascalLcm"] = pascal_lcm_terms()
     numbers["leastDivisorCounts"] = least_divisor_terms()

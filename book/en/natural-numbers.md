@@ -7665,6 +7665,67 @@ Every entry in the last row exceeds the allowance p−61 above it. This rules ou
 [Try adding another 2](https://tertiozhang.github.io/algebra-in-sk/#numbers/product-sum). At the sixth step there are five ways to attain the minimum, and those five persist forever. With other starting numbers we can get as many ties as we like. [General proof](../../research/product_sum.md#arbitrarily-many-minimizers)
 <!-- product-sum-end -->
 
+<!-- late-labels-start -->
+## Can waiting save two programs?
+
+Turn over three cards, one at a time. Each shows a number from 1 to 8. Multiply them all by the same positive integer. Label each product with a prime that divides it. All three labels must be different. Use the smallest possible multiplier. By the time the last card arrives, the first two are face down. You can leave yourself a program waiting for the last card.
+
+### Two hands, one SK term
+
+Here is one such program. Brackets abbreviate the translation that removes the arguments and leaves only S and K. Numbers count repetitions. Each `Row` gives the multiplier followed by the three labels in card order.
+
+```text
+I := S K K
+B := S (K S) K
+0 := K I
+1 := I
+2 := S B 1
+3 := S B 2
+5 := S B (S B 3)
+7 := S B (S B 5)
+8 := S B 7
+10 := S B (S B 8)
+
+Pair := [a b h] h a b
+Tail := [t] t 0
+At := [t j] j Tail t K
+Nil := [c h] h
+Cons := [x t c h] c x t
+Row := [d a b c] Cons d (Cons a (Cons b (Cons c Nil)))
+
+A := Row 10 2 3 5
+D := Row 5 5 3 2
+E := Row 2 2 3 5
+F := Row 2 2 3 7
+T := At (Pair I (Pair A (Pair D (Pair A (Pair D (Pair E (Pair D (Pair F (Pair D I)))))))))
+```
+
+`Pair a b K` takes the left part `a`. The term `Tail (Pair a b)` takes the right part `b`. The number supplied to `At` says how many times to go right before K takes the entry there. The initial I occupies position zero. Try 2. Skip I and A to reach D. Reading the row gives four numbers.
+
+```text
+T 1 ⇓ [10, 2, 3, 5]
+T 2 ⇓ [5, 5, 3, 2]
+T 5 ⇓ [2, 2, 3, 5]
+T 7 ⇓ [2, 2, 3, 7]
+T 8 ⇓ [5, 5, 3, 2]
+```
+
+Which two hands can leave behind the very same T? Try **(3, 3)** and **(1, 3)**. With 2 as the last card, T multiplies by 5 and uses labels 5, 3, 2 in order.
+
+- (3, 3, 2) becomes (15, 15, 10). Label the first 15 with 5, the next with 3 and the 10 with 2.
+- (1, 3, 2) becomes (5, 15, 10). The same labels still work.
+
+We started with just two primes, 2 and 3. We need a third, and 5 is the smallest we can add. The first hand also admits (3, 5, 2). A rule that always prefers the smallest possible label at the first difference forces that choice. But the second hand cannot put 3 on 5. The extra rule forces us to remember which hand we saw.
+
+### What about the other seven last cards?
+
+At most one of the two 3s can use its own prime 3. Reserve that opportunity for the second card, swapping the first two labels if necessary. Now we can replace the first card with 1. Conversely, any prime dividing the multiplier also divides three times the multiplier. The two hands can share an answer for every last card.
+
+There are 64 possible starts. Reporting only the minimum multiplier takes 14 programs. Insisting on the preferred labels takes 29. Accepting any optimal labeling takes just **27**. We counted how many situations must be distinguished once the first two cards are face down. The length of an SK program is a separate question.
+
+[Change the last card](https://tertiozhang.github.io/algebra-in-sk/#numbers/late-labels) · [Why 27 is the minimum](../../research/late_labels.md#why-the-minimum-is-exact)
+<!-- late-labels-end -->
+
 <!-- greedy-ratios-start -->
 ## Why does 36 get skipped twice?
 
