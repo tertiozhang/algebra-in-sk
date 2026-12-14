@@ -154,6 +154,7 @@ function select() {
     if (view === "representatives") $("representatives").scrollIntoView({block:"start"});
     if (view === "prime-multiplier") $("prime-multiplier").scrollIntoView({block:"start"});
     if (view === "product-sum") $("product-sum").scrollIntoView({block:"start"});
+    if (view === "repunits") $("repunits").scrollIntoView({block:"start"});
     if (view === "amicable") $("amicable").scrollIntoView({block:"start"});
     if (view === "opposite-divisors") $("opposite-divisors").scrollIntoView({block:"start"});
     if (view === "late-labels") $("late-labels").scrollIntoView({block:"start"});

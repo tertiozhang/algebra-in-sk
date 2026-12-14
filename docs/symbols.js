@@ -988,6 +988,24 @@ const Symbolic = (() => {
     return {rows,pair,meet};
   }
 
+  // Consume an inert f as soon as it is exposed. Large unary outputs
+  // need no recursive traversal of the already final prefix.
+  function readCounter(t) {
+    const args = ["x","f"];
+    let n=0, steps=0;
+    for (;;) {
+      while (Array.isArray(t)) { args.push(t[1]); t=t[0]; }
+      if (t==="x" && !args.length) return n;
+      if (t==="f" && args.length===1) { n++; t=args.pop(); continue; }
+      if (++steps>500000) throw Error("Unknown: numeral observation budget exceeded");
+      if (t==="K" && args.length>=2) { t=args.pop(); args.pop(); }
+      else if (t==="S" && args.length>=3) {
+        const x=args.pop(), y=args.pop(), z=args.pop();
+        t=[[x,z],[y,z]];
+      } else throw Error("Expected a Church numeral");
+    }
+  }
+
   function heronGridTools(data) {
     const {rows,terms,slots} = data.heronGrid;
     const {numeral} = numbers(data);
@@ -997,23 +1015,7 @@ const Symbolic = (() => {
     const pack = xs=>apply(quad,...xs.map(numeral));
     const point = ([x,y])=>pack([x,y,-x,-y].map(v=>Math.max(0,v)));
     const decode = ([a,b,c,d])=>[a-c,b-d];
-    // Consume an inert f as soon as it is exposed. Large unary outputs
-    // need no recursive traversal of the already final prefix.
-    function read(t) {
-      const args = ["x","f"];
-      let n=0, steps=0;
-      for (;;) {
-        while (Array.isArray(t)) { args.push(t[1]); t=t[0]; }
-        if (t==="x" && !args.length) return n;
-        if (t==="f" && args.length===1) { n++; t=args.pop(); continue; }
-        if (++steps>500000) throw Error("Unknown: grid observation budget exceeded");
-        if (t==="K" && args.length>=2) { t=args.pop(); args.pop(); }
-        else if (t==="S" && args.length>=3) {
-          const x=args.pop(), y=args.pop(), z=args.pop();
-          t=[[x,z],[y,z]];
-        } else throw Error("Expected a grid counter");
-      }
-    }
+    const read=readCounter;
     const counters = t=>select.map(s=>read([t,s]));
     const cache = new Map();
     function options(row,g) {
@@ -1728,6 +1730,32 @@ const Symbolic = (() => {
     const list = items => items.reduceRight((tail, head) => apply(cons, head, tail), nil);
     const labels = items => list(items.map(numeral));
     return (rows, slots) => values(apply(report, list(rows.map(labels)), labels(slots)));
+  }
+
+  function repunitTools(data) {
+    const {numeral}=numbers(data);
+    const {run,append,tick}=Object.fromEntries(
+      Object.entries(data.repunit).map(([key,t])=>[key,parse(t)]));
+    const count=(h,k)=>readCounter(apply(run,h,numeral(k)));
+    const two=numeral(2);
+    const values=Array.from({length:14},(_,k)=>count([append,two],k));
+    return c=>{
+      if (![5,10,90].includes(c)) throw Error("Choose a displayed base");
+      const d=numeral(c-2), step=apply(tick,two,d);
+      const residues=values.map((_,k)=>count(step,k));
+      const other=count([append,numeral(c)],3);
+      const right=count(apply(tick,numeral(c),d),3);
+      if (right!==residues[3]) throw Error("Bases disagree modulo their difference");
+      const first=new Map();
+      for (const [k,r] of residues.entries()) {
+        if (first.has(r)) {
+          const entry=first.get(r);
+          return {values,residues,other,right,entry,period:k-entry};
+        }
+        first.set(r,k);
+      }
+      throw Error("Unknown: no repeat in the displayed range");
+    };
   }
 
   function amicableTools(data) {
@@ -4388,5 +4416,5 @@ const Symbolic = (() => {
     forward.onclick = () => { i++; draw(); };
     draw();
   }
-  return {numbers, amicableTools, oppositeTools, lateLabelTools, ratioTools, complexityTools, productSumTools, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, harmonicTools, integerMeanTools, sharedPickTools, primitiveRootTools, rootLiftTools, heapProbeTools, rulerTools, semigroupTools, coreHookTools, tripleProductTools, prefixPathTools, fairDrawTools, divisorLampTools, lineSumTools, cyclicPlaneTools, heronGridTools, trianglePathTools, inverseTotientTools, primitiveMoveTools, divisorLayerTools, squareSubsetTools, smoothPairTools, fullMultipleTools, fullProductTools, triangularPairTools, forestInverseTools, productWindowTools, distinctSquareTools, sumBoxTools, pairSumTools, fibonacciEntryTools, coprimeGapTools, partitionAlphabetTools, leastDivisorTools, pascalLcmTools, gcdAssignmentTools, representativeTools, primeMultiplierTools, wordRingTools, degreeListTools, latticeAreaTools, visiblePatchTools, permutationLiftTools, fixedDivisorTools, exactCoverTools, cyclotomicTools, markovTools, powerArrivalTools, idempotentTools, perfectTools, factorialZeroTools, patienceTools, parkingTools, colexTools, chipPathTools, powerTwinTools, windowFiberTools, dominoStripTools, balanceWeightTools, circleOrderTools, pruferTreeTools, hilbertFactorTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
+  return {numbers, repunitTools, amicableTools, oppositeTools, lateLabelTools, ratioTools, complexityTools, productSumTools, arithmetic, choose, parity, flip, remainder, division, divides, six, five, nested, prefix, squares, gridSearch, primeReading, euclid, forward, partitionTools, permutationTools, necklaceTools, pascalTools, pascalGcdTools, strongTools, lucasTriangleTools, zeroReturnTools, diagonalHookTools, franklinTools, pathParityTools, kummerTools, repetendTools, wythoffTools, differenceTools, catalanTools, carmichaelTools, wilsonTools, fourSquareTools, harmonicTools, integerMeanTools, sharedPickTools, primitiveRootTools, rootLiftTools, heapProbeTools, rulerTools, semigroupTools, coreHookTools, tripleProductTools, prefixPathTools, fairDrawTools, divisorLampTools, lineSumTools, cyclicPlaneTools, heronGridTools, trianglePathTools, inverseTotientTools, primitiveMoveTools, divisorLayerTools, squareSubsetTools, smoothPairTools, fullMultipleTools, fullProductTools, triangularPairTools, forestInverseTools, productWindowTools, distinctSquareTools, sumBoxTools, pairSumTools, fibonacciEntryTools, coprimeGapTools, partitionAlphabetTools, leastDivisorTools, pascalLcmTools, gcdAssignmentTools, representativeTools, primeMultiplierTools, wordRingTools, degreeListTools, latticeAreaTools, visiblePatchTools, permutationLiftTools, fixedDivisorTools, exactCoverTools, cyclotomicTools, markovTools, powerArrivalTools, idempotentTools, perfectTools, factorialZeroTools, patienceTools, parkingTools, colexTools, chipPathTools, powerTwinTools, windowFiberTools, dominoStripTools, balanceWeightTools, circleOrderTools, pruferTreeTools, hilbertFactorTools, clockTools, rationalTools, rootTools, quadraticTools, signedTools, boxTools, periodTools, permutationRootTools, subtractionRootTools, mixingRoot, oneLawTools, midpointTools, divisorLevelTools, orderProductTools, factorialTools, symmetricTools, residuePairTools, consecutiveTools, coinTools, fibonacciTools, chainTools, fractionTools, triangleTools, sigmaTools, practicalTools, brackets, tiedOne, reuseOne, squareWindow, descent, quarters, factored, questionKind, question, compareOrders, pellStep, starExample, rewindExample, logic, calculate, write, showSteps};
 })();

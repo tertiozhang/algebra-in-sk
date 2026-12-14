@@ -244,6 +244,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [How many ways can the same minimum win?](book/en/natural-numbers.md#how-many-ways-can-the-same-minimum-win) Three lists of 61 numbers add and multiply to 72. Adding twos eventually preserves every winner. The number of ties has no universal bound. [Grow the lists](https://tertiozhang.github.io/algebra-in-sk/#numbers/product-sum) · [Proof](research/product_sum.md)
 
+[How can five ones and three ones both mean 31?](book/en/natural-numbers.md#how-can-five-ones-and-three-ones-both-mean-31) Let a numeral run either of two actions. Append a digit or keep only the remainder. See how a cycle leads to two ways to write 8191. [Try another pair of bases](https://tertiozhang.github.io/algebra-in-sk/#numbers/repunits).
+
 [Why do 220 and 284 lead back to each other?](book/en/natural-numbers.md#why-do-220-and-284-lead-back-to-each-other) Apply the same SK term twice to sum proper divisors. See [how two unit fractions can produce a pair](research/amicable.md#working-backwards-from-a-fraction) and why some candidates only work one way. [Try a starting number](https://tertiozhang.github.io/algebra-in-sk/#numbers/amicable).
 
 [If 3 and 5 work, does 15 work too?](book/en/natural-numbers.md#if-3-and-5-work-does-15-work-too) Feed the same denominator program to two readers to test a split into unit fractions and produce the two denominators. [Try 15/16](https://tertiozhang.github.io/algebra-in-sk/#numbers/opposite-divisors) · [When prime-power tests suffice](research/opposite_divisors.md#when-local-tests-suffice)
@@ -449,7 +451,7 @@ python3 -B verify.py
 
 The first query returns `K` and `S K`. The second searches for a constructor and two projections together. A common reduct is evidence for an equation under arbitrary substitution. Exhausting the search budget leaves the question open. The [solver](research/synthesize.py) defaults to bodies with at most three leaves and 64 reduction steps per side.
 
-`verify.py` runs 200 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 201 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

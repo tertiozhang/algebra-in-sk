@@ -11,6 +11,25 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const test=Symbolic.repunitTools(SK_NUMBERS);
+  for (const [c,entry,period] of [[5,0,2],[10,3,1],[90,3,10]]) {
+    const row=test(c);
+    assert.equal(row.entry,entry);
+    assert.equal(row.period,period);
+    assert.equal(row.other,1+c+c*c);
+    assert.equal(row.right,row.other%(c-2));
+    for (let k=0;k<=13;k++) {
+      assert.equal(row.values[k],2**k-1);
+      assert.equal(row.residues[k],(2**k-1)%(c-2));
+      if (k>=4) assert.equal(row.values[k]===row.other,
+        (c===5 && k===5) || (c===90 && k===13));
+    }
+  }
+  assert.throws(()=>test(2));
+  console.log("Repunits, residues and first returns for all three base pairs");
+}
+
+{
   const visit=Symbolic.amicableTools(SK_NUMBERS);
   function sum(n) {
     let s=0;

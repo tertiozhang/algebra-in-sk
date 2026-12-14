@@ -2912,6 +2912,51 @@
   }
   drawMatching();
 
+  const ruRun=Symbolic.repunitTools(SK_NUMBERS);
+  const ruPair=el("ruPair"), ruLength=el("ruLength");
+  for (let k=4;k<=13;k++) ruLength.add(new Option(k,k));
+  function loadRepunits() {
+    const c=Number(ruPair.value), d=c-2;
+    const {values,residues,other,right,entry,period}=ruRun(c);
+    ruLength.value=String(c===90 ? 13 : c===5 ? 5 : 7);
+    el("ruRule").textContent="Start at 0. Double the remainder and add 1, then take the remainder modulo "+
+      d+" ("+c+" − 2). Each tile shows the length above its remainder.";
+    el("ruExplain").textContent="The first repeat is "+residues[entry]+" at lengths "+entry+
+      " and "+(entry+period)+". The cycle starts at length "+entry+" and repeats every "+
+      period+(period===1 ? " step." : " steps.");
+    function draw() {
+      const k=Number(ruLength.value);
+      function card(b,n,v,r) {
+        const box=document.createElement("div"), title=document.createElement("strong");
+        const value=document.createElement("span");
+        title.textContent="1".repeat(n)+" in base "+b;
+        value.textContent="Value "+v+" · Remainder "+r;
+        box.append(title,value);
+        return box;
+      }
+      el("ruValues").replaceChildren(card(2,k,values[k],residues[k]),card(c,3,other,right));
+      el("ruVerdict").textContent=values[k]===other ?
+        "Exact match. Both strings give "+other+"." : residues[k]===right ?
+        "Same remainder, different numbers. Check the full values above." :
+        "Different remainders rule out a match.";
+      el("ruOrbit").replaceChildren(...residues.map((r,i)=>{
+        const tile=document.createElement("div"), index=document.createElement("span");
+        const value=document.createElement("strong");
+        tile.setAttribute("role","listitem");
+        tile.setAttribute("aria-label","Length "+i+", remainder "+r);
+        index.textContent=i;
+        value.textContent=r;
+        if (i===3 || i===k) tile.className="ruSelected";
+        tile.append(index,value);
+        return tile;
+      }));
+    }
+    ruLength.onchange=draw;
+    draw();
+  }
+  ruPair.addEventListener("change",loadRepunits);
+  loadRepunits();
+
   const aliquot=Symbolic.amicableTools(SK_NUMBERS);
   const aqStart=el("aqStart");
   const aqPresets=[220,284,6,28,36,49,12,13,1];

@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=amicable1">
-  <script defer src="actions.js?v=amicable1"></script>
-  <script defer src="symbols.js?v=amicable1"></script>
-  <script defer src="numbers.js?v=amicable1"></script>
-  <script defer src="atlas.js?v=amicable1"></script>
+  <link rel="stylesheet" href="lesson.css?v=repunits1">
+  <script defer src="actions.js?v=repunits1"></script>
+  <script defer src="symbols.js?v=repunits1"></script>
+  <script defer src="numbers.js?v=repunits1"></script>
+  <script defer src="atlas.js?v=repunits1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -2034,6 +2034,32 @@ End reading = Ends d (L−d) R</div>
             <p>Python finds the five possible rows. The SK term Open builds the available lists, and Report checks their value and length through step 4. JavaScript verifies the arithmetic and searches all smaller candidates at every displayed step.</p>
             <div class="skline">Open t j l = Top (j Pop (t Push (Cons l Nil)))</div>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/product_sum.md">Why the fifth row is the last, and how to get arbitrarily many ties ↗</a>
+          </details>
+        </section>
+        <section class="logicLab" id="repunits" aria-labelledby="ruTitle">
+          <h2 id="ruTitle">When do two strings of ones give the same number?</h2>
+          <p>Keep three ones in the larger base. Change how many ones you write in base 2. A repeated remainder tells us which lengths to try.</p>
+          <div class="logicInputs">
+            <label>Base pair <select id="ruPair">
+              <option value="90">2 and 90</option>
+              <option value="5">2 and 5</option>
+              <option value="10">2 and 10</option>
+            </select></label>
+            <label>Ones in base 2 <select id="ruLength"></select></label>
+          </div>
+          <div aria-live="polite">
+            <div id="ruValues"></div>
+            <p id="ruVerdict"></p>
+          </div>
+          <p id="ruRule"></p>
+          <div id="ruOrbit" role="list" aria-label="Lengths and remainders"></div>
+          <p id="ruExplain"></p>
+          <details>
+            <summary>Why use the difference between the bases?</summary>
+            <p>Appending a 1 multiplies the current value by the base and adds 1. The bases have the same remainder modulo their difference, so both use the same rule on this row. Equal numbers must have equal remainders. Try bases 2 and 10 to see why the converse can fail.</p>
+            <div class="skline">Run (Append b) k · Run (Tick b d) k</div>
+            <p>Each value and remainder comes from its own SK calculation. The browser locates the first repeated remainder. When the bases share a factor greater than one, a genuine match must use the cycle entry as its shorter length.</p>
+            <a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/repunit_orbits.md">Proof and search limits</a>
           </details>
         </section>
         <section class="logicLab" id="amicable" aria-labelledby="aqTitle">

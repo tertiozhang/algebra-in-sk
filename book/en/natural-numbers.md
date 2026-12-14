@@ -7665,6 +7665,111 @@ Every entry in the last row exceeds the allowance p−61 above it. This rules ou
 [Try adding another 2](https://tertiozhang.github.io/algebra-in-sk/#numbers/product-sum). At the sixth step there are five ways to attain the minimum, and those five persist forever. With other starting numbers we can get as many ties as we like. [General proof](../../research/product_sum.md#arbitrarily-many-minimizers)
 <!-- product-sum-end -->
 
+<!-- repunits-start -->
+## How can five ones and three ones both mean 31?
+
+In base ten, write 1 and put another 1 on its right. To get eleven you multiplied by ten and added one. Change ten to five and you are writing in base five. Now `11` means six. Add another digit 1 and the result is thirty-one. Can a different string of ones give the same number in another base?
+
+### Put a 1 on the right
+
+As before, `N` adds one and `B` multiplies two numerals. Brackets name the inputs so we can see who does what. Every definition expands into S, K and application.
+
+```text
+I := S K K
+B := S (K S) K
+N := S B
+0 := K I
+1 := I
+2 := N 1
+3 := N 2
+4 := B 2 2
+5 := N 4
+7 := N (B 2 3)
+8 := B 2 4
+9 := N 8
+10 := B 2 5
+11 := N 10
+13 := N (B 3 4)
+88 := B 8 11
+90 := B 9 10
+
+Append := [b t] N (B t b)
+Run := [h n] n h 0
+```
+
+`Append b t` puts a 1 on the right of t in base b. It multiplies t by b and adds one. `Run h n` starts at zero and lets the numeral n perform the action h exactly n times. Supply the action first, then let a number run it.
+
+```text
+Append 5 0 ⇓ 1
+Append 5 1 ⇓ 6
+Append 5 (Append 5 1) ⇓ 31
+Run (Append 5) 3 ⇓ 31
+Run (Append 2) 5 ⇓ 31
+```
+
+Here are the numbers the last two lines pass through.
+
+| Ones written | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---:|---:|---:|---:|---:|---:|
+| Multiply by 5 and add 1 | 0 | 1 | 6 | **31** | 156 | 781 |
+| Multiply by 2 and add 1 | 0 | 1 | 3 | 7 | 15 | **31** |
+
+So `111` in base five and `11111` in base two name the same number. Zero is our starting value before we write any digits.
+
+### Can we keep just a remainder?
+
+Try bases 2 and 90. They differ by 88. For any whole number t, multiplying by 90 adds exactly t more groups of 88 than multiplying by 2. Adding one to both still leaves the same remainder on division by 88. We can even discard whole groups after each step. They would still be whole groups at the next step.
+
+<details>
+<summary>Expand the SK definition of remainder</summary>
+
+```text
+W := S (S I (K K)) I
+C := S (S (K S) (S B (K N))) (K W)
+Rem := [n d] d C (K (n (S I (K (d K I K))) (d K I K))) 0
+Tick := [b d t] Rem (Append b t) d
+```
+
+`Rem n d` takes the remainder on dividing n by a positive d. `Tick b d` appends a 1 and takes the remainder. Give this action to the same `Run` to pass only the remainder to the next step.
+
+</details>
+
+Starting from zero, both bases give this row of remainders.
+
+```text
+0 → 1 → 3 → 7 → 15 → 31 → 63 → 39 → 79 → 71 → 55 → 23 → 47 → 7
+```
+
+Step 3 reaches 7. Step 13 reaches 7 again. The same action on the same remainder must give the same next remainder. Starting at step 3 the row repeats every 10 steps.
+
+How many ones in base two could match three ones in base 90? Three ones in base two give only 7, so we need a longer string. The next possible lengths are 13, then 23. By step 15 the base-two value is already 32767, larger than three ones in base 90. Only length 13 remains to check.
+
+```text
+Run (Tick 2 88) 3 ⇓ 7
+Run (Tick 2 88) 13 ⇓ 7
+Run (Tick 90 88) 3 ⇓ 7
+Run (Append 2) 13 ⇓ 8191
+Run (Append 90) 3 ⇓ 8191
+```
+
+The string `111` in base 90 means 1 + 90 + 8100. It agrees with thirteen ones in base two. Both give 8191.
+
+### Is a matching remainder enough?
+
+Switch to bases 2 and 10. Their difference is 8. The row starts with 0, 1, 3 and then stays at 7. Compare steps 7 and 3.
+
+```text
+Run (Tick 2 8) 7 ⇓ 7
+Run (Tick 10 8) 3 ⇓ 7
+Run (Append 2) 7 ⇓ 127
+Run (Append 10) 3 ⇓ 111
+```
+
+The difference between 127 and 111 is two groups of 8, invisible in the remainders. **Different remainders rule out a match. Equal remainders leave a calculation to do.** There is more information in the row. When the bases share a factor greater than one and the values genuinely agree, the shorter string has exactly as many digits as the step at which the cycle begins. The proof is linked below.
+
+[Try another pair of bases](https://tertiozhang.github.io/algebra-in-sk/#numbers/repunits) · [Why the cycle entry gives the shorter length](../../research/repunit_orbits.md#why-the-cycle-entry-gives-the-shorter-length)
+<!-- repunits-end -->
+
 <!-- amicable-start -->
 ## Why do 220 and 284 lead back to each other?
 
