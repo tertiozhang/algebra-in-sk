@@ -7665,6 +7665,85 @@ Every entry in the last row exceeds the allowance p−61 above it. This rules ou
 [Try adding another 2](https://tertiozhang.github.io/algebra-in-sk/#numbers/product-sum). At the sixth step there are five ways to attain the minimum, and those five persist forever. With other starting numbers we can get as many ties as we like. [General proof](../../research/product_sum.md#arbitrarily-many-minimizers)
 <!-- product-sum-end -->
 
+<!-- opposite-divisors-start -->
+## If 3 and 5 work, does 15 work too?
+
+A unit fraction has 1 on top. Can we write a given fraction as a sum of two unit fractions? We will ask the same SK term two questions. Is a split possible? If so, what are the two denominators?
+
+### A denominator that offers its divisors
+
+Try 16. Whenever we find a divisor, keep its partner too. For example, 2 comes with 8 because their product is 16. Brackets abbreviate the translation that removes parameters and leaves S and K. A number counts repetitions, so applying `B` to two numbers multiplies them.
+
+```text
+I := S K K
+B := S (K S) K
+Plus := B S (B B)
+N := S B
+0 := K I
+1 := I
+2 := N 1
+3 := N 2
+5 := N (N 3)
+15 := B 3 5
+
+Atom := [p h z] h 1 p (h p 1 z)
+Join := [m n h] m ([u v] n ([w t] h (B u w) (B v t)))
+P := Atom 2
+Deck := Join (Join (Join P P) P) P
+```
+
+`Atom 2` offers two rows (1, 2) and (2, 1) to the action h. To see the first row, let h take the first two numbers and discard the rest. `Join` takes one row from each side and multiplies column by column. Combining (2, 1) and (1, 2) gives (2, 2). The four copies of P in `Deck` produce every divisor of 16. Some rows occur more than once.
+
+### Which two rows go together?
+
+Start with 5 on top. Take (1, 16) and (4, 4) from the same table. The first entries add to 5. Divide by the numerator 5 to get quotient 1 and remainder zero. **Multiply both second entries by the quotient** to get the denominators 4 and 16. Check it. One quarter is four sixteenths, and one more sixteenth gives 5/16.
+
+<details>
+<summary>Expand the earlier division program</summary>
+
+```text
+Send := S (K (S I)) K
+Slot := [i q] i K (S (S I (K q)) (K i))
+Load := S (S (K S) (S B (K N))) (K Slot)
+DivMod := [n m] m Load (K (n (S I (K (S (S (K (m K)) (S (K Send) N)) (K K)))) (m K (S I (K 0)) K))) 0
+```
+
+`DivMod n m h` hands the quotient and the remainder to h, in that order. Here m is positive.
+
+</details>
+
+```text
+Test := [a b d f e g z] DivMod (Plus d e) a ([q r] r (K z) (b (B q g) (B q f)))
+Run := [a n b z] n ([d f] n (Test a b d f)) z
+Yes := [x y] K
+No := K I
+Nil := [c h] h
+Cons := [x t c h] c x t
+Both := [x y] Cons x (Cons y Nil)
+```
+
+`Test` tries rows (d, f) and (e, g). When the remainder r is zero, `r (K z)` does nothing, so the reader b gets the two denominators. A positive remainder lets `K z` switch to the remaining choices z. `Run` uses the same denominator program twice to obtain the two rows.
+
+```text
+Run 3 Deck Yes No    ⇓ true
+Run 3 Deck Both Nil  ⇓ [8, 16]
+Run 5 Deck Yes No    ⇓ true
+Run 5 Deck Both Nil  ⇓ [4, 16]
+Run 15 Deck Yes No   ⇓ false
+Run 15 Deck Both Nil ⇓ []
+```
+
+`Yes` just reports success. `Both` returns the denominators. Running out of choices returns the supplied default, false or an empty list. So 3/16 is 1/8 plus 1/16, and 5/16 is 1/4 plus 1/16. Yet putting their product 15 on top gives an empty list.
+
+### How do we know we did not miss a split?
+
+If $a/n=1/x+1/y$, divide x and y by their greatest common divisor to get d and e. They are coprime, so each is also coprime to d+e. Clearing denominators shows that d and e both divide n. If we started with a fraction in lowest terms, a must also divide d+e. Thus every solution supplies two rows of the kind we tested.
+
+The only divisors of 16 are 1, 2, 4, 8 and 16. Their remainders on division by 15 are just 1, 2, 4 and 8. We would need 14, 13, 11 or 7 as a partner. None is there. Doubling once more brings the remainder back to 1. This shows at once that **no larger power of two can help**.
+
+[Change the fraction](https://tertiozhang.github.io/algebra-in-sk/#numbers/opposite-divisors) · [The proof and the exception at 12](../../research/opposite_divisors.md#when-local-tests-suffice)
+<!-- opposite-divisors-end -->
+
 <!-- late-labels-start -->
 ## Can waiting save two programs?
 

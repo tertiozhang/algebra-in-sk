@@ -11,6 +11,33 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const split=Symbolic.oppositeTools(SK_NUMBERS);
+  const gcd=(a,b)=>b ? gcd(b,a%b) : a;
+  let checks=0;
+  for (let a=3;a<=30;a++) for (let n=1;n<=64;n++) {
+    if (gcd(a,n)!==1) continue;
+    let found=false;
+    for (let x=1;x<=2*n/a;x++)
+      if (a*x>n && n*x%(a*x-n)===0) found=true;
+    for (const full of a<=16 && n<=16 ? [false,true] : [false]) {
+      const {ds,limit,pair}=split(a,n,full);
+      assert.ok(ds.length<=limit+1 && ds.every(d=>n%d===0));
+      assert.equal(new Set(ds.map(d=>d%a)).size,ds.length);
+      assert.equal(pair.length,found ? 2 : 0);
+      if (found) {
+        const [x,y]=pair;
+        assert.ok(x>0 && y>0 && a*x*y===n*(x+y));
+      }
+      checks++;
+    }
+  }
+  assert.equal(checks,1222);
+  assert.throws(()=>split(6,12));
+  assert.throws(()=>split(15,32,true));
+  console.log("Opposite divisor residues, decisions and denominators on 1222 SK inputs");
+}
+
+{
   const programs=Symbolic.lateLabelTools(SK_NUMBERS);
   const primes=[2,3,5,7], cards=[1,2,3,4,5,6,7,8];
   const selectors=[new Set(),new Set()], tables=[new Map(),new Map()], costs=new Set();

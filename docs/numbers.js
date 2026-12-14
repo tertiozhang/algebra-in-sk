@@ -2912,6 +2912,58 @@
   }
   drawMatching();
 
+  const splitFraction = Symbolic.oppositeTools(SK_NUMBERS);
+  const odNum=el("odNum"), odDenom=el("odDenom");
+  for (let i=3;i<=30;i++) odNum.add(new Option(i,i));
+  for (let i=1;i<=64;i++) odDenom.add(new Option(i,i));
+  function drawOpposite() {
+    const a=Number(odNum.value), n=Number(odDenom.value), key=a+"/"+n;
+    const status=el("odStatus"), rows=el("odPairs"), reason=el("odWhy");
+    const gcd=(x,y)=>y ? gcd(y,x%y) : x;
+    rows.replaceChildren();
+    const c=gcd(a,n);
+    if (c>1) {
+      status.textContent = "Reduce "+key+" to "+a/c+"/"+n/c+" first.";
+      reason.textContent = "This test uses coprime inputs and a numerator of at least 3. The fractions 1/m and 2/m always split into two equal parts.";
+      return;
+    }
+    const {ds,pair}=splitFraction(a,n);
+    const [x,y]=pair;
+    status.textContent = pair.length ? key+" = 1/"+x+" + 1/"+y :
+      key+" has no split into two unit fractions.";
+    function add(fields,type) {
+      const row=document.createElement("div");
+      row.className=type;
+      for (const field of fields) {
+        const val=document.createElement("span");
+        val.textContent=field;
+        row.append(val);
+      }
+      rows.append(row);
+    }
+    add(["Divisor","Partner","Remainder mod "+a],"odHead");
+    const d=ds.find(i=>ds.some(j=>(i+j)%a===0)), e=ds.find(j=>(d+j)%a===0);
+    for (const i of ds) add([i,n/i,i%a],i===d || i===e ? "odHit" : "");
+    if (pair.length) {
+      const q=(d+e)/a;
+      reason.textContent = "Use "+d+" and "+e+". Their sum divided by "+a+" is "+q+
+        ". Multiply the partners "+n/e+" and "+n/d+" by "+q+" to get "+x+" and "+y+".";
+    } else {
+      reason.textContent = "The last column contains every possible remainder among the divisors of "+n+
+        ". No two add to "+a+"."+(a===15 && (n&(n-1))===0 ?
+          " Powers of 2 cycle through 1, 2, 4 and 8 modulo 15. Even a larger power cannot help." : "");
+    }
+  }
+  function tryOpposite(label) {
+    [odNum.value,odDenom.value]=label.split("/");
+    drawOpposite();
+  }
+  for (const button of el("odExamples").querySelectorAll("button"))
+    button.addEventListener("click",()=>tryOpposite(button.textContent));
+  odNum.addEventListener("change",drawOpposite);
+  odDenom.addEventListener("change",drawOpposite);
+  tryOpposite("15/16");
+
   const labelPrograms = Symbolic.lateLabelTools(SK_NUMBERS);
   const ltInputs = [el("ltFirst"),el("ltSecond"),el("ltLast")];
   function drawLateLabels() {

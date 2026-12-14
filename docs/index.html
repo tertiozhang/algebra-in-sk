@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=labels1">
-  <script defer src="actions.js?v=labels1"></script>
-  <script defer src="symbols.js?v=labels1"></script>
-  <script defer src="numbers.js?v=labels1"></script>
-  <script defer src="atlas.js?v=labels1"></script>
+  <link rel="stylesheet" href="lesson.css?v=opposite1">
+  <script defer src="actions.js?v=opposite1"></script>
+  <script defer src="symbols.js?v=opposite1"></script>
+  <script defer src="numbers.js?v=opposite1"></script>
+  <script defer src="atlas.js?v=opposite1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -2034,6 +2034,34 @@ End reading = Ends d (L−d) R</div>
             <p>Python finds the five possible rows. The SK term Open builds the available lists, and Report checks their value and length through step 4. JavaScript verifies the arithmetic and searches all smaller candidates at every displayed step.</p>
             <div class="skline">Open t j l = Top (j Pop (t Push (Cons l Nil)))</div>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/product_sum.md">Why the fifth row is the last, and how to get arbitrarily many ties ↗</a>
+          </details>
+        </section>
+        <section class="logicLab" id="opposite-divisors" aria-labelledby="odTitle">
+          <h2 id="odTitle">If 3 and 5 work, does 15 work too?</h2>
+          <p>Can this fraction be written as a sum of two unit fractions? Try each numerator over 16. The two new denominators must be positive integers and may be equal.</p>
+          <div class="logicInputs">
+            <label>Numerator <select id="odNum"></select></label>
+            <label>Denominator <select id="odDenom"></select></label>
+          </div>
+          <div id="odExamples" class="logicInputs" aria-label="Example fractions">
+            <button type="button">3/16</button>
+            <button type="button">5/16</button>
+            <button type="button">15/16</button>
+            <button type="button">12/35</button>
+            <button type="button">11/32</button>
+          </div>
+          <div aria-live="polite">
+            <p id="odStatus"></p>
+            <div id="odPairs"></div>
+            <p id="odWhy"></p>
+          </div>
+          <details>
+            <summary>Why do these rows suffice? What runs in SK?</summary>
+            <p>For a reduced fraction a/n, find two divisors of n whose sum is a multiple of a. Divide the sum by a, then multiply that quotient by both partners in the second column. This gives the two new denominators.</p>
+            <p>The browser builds a list of divisors by multiplying by one prime at a time. It keeps one row per remainder and can stop once more than half of the possible coprime remainders appear. At that point some two must add to the numerator.</p>
+            <div class="skline">Run a rows Yes No · Run a rows Both Nil</div>
+            <p>The same SK program reads the list twice to try pairs. One reader reports success or failure. The other returns the two denominators or an empty list. The browser highlights the corresponding rows.</p>
+            <a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/opposite_divisors.md">See why 12 is exceptional</a>
           </details>
         </section>
         <section class="logicLab" id="late-labels" aria-labelledby="ltTitle">

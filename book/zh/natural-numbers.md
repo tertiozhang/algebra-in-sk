@@ -7665,6 +7665,85 @@ min      60  31  10   6  16  13  66  18  24  11  70
 [试着再添一个 2](https://tertiozhang.github.io/algebra-in-sk/#numbers/product-sum)。添到第六个时，最小值有五种拼法，此后这五种会一直保留。换一批起始数字，并列最优的拼法可以任意多。[一般证明](../../research/product_sum.md#arbitrarily-many-minimizers)
 <!-- product-sum-end -->
 
+<!-- opposite-divisors-start -->
+## 3 和 5 都能拆，15 呢？
+
+单位分数就是分子为 1 的分数。给定一个分数，能不能把它写成两个单位分数的和？我们让同一个 SK 项回答两个问题，先问能不能，再问两个分母是多少。
+
+### 把分母写成一个给出约数的程序
+
+拿 16 来试。每找到一个约数，就把和它相乘得到 16 的另一个数也带上。例如给出 2 的同时带上 8。以下方括号仍是消去参数、翻译成 S 和 K 的简写。数字表示重复次数，`B` 作用于两个数就是乘法。
+
+```text
+I := S K K
+B := S (K S) K
+Plus := B S (B B)
+N := S B
+0 := K I
+1 := I
+2 := N 1
+3 := N 2
+5 := N (N 3)
+15 := B 3 5
+
+Atom := [p h z] h 1 p (h p 1 z)
+Join := [m n h] m ([u v] n ([w t] h (B u w) (B v t)))
+P := Atom 2
+Deck := Join (Join (Join P P) P) P
+```
+
+`Atom 2` 把两行 (1, 2)、(2, 1) 交给动作 h。想看第一行，把 h 换成只取前两个数、丢掉剩余部分的动作就行。`Join` 在左右各选一行，第一列乘第一列，第二列乘第二列。把 (2, 1) 和 (1, 2) 合起来得到 (2, 2)。四个 P 合成的 `Deck` 会给出 16 的全部约数，有些行会重复。
+
+### 什么样的两行能配成一对？
+
+分子先取 5。在同一份表里拿出 (1, 16) 和 (4, 4)。第一列相加得到 5，除以分子 5，商为 1，余数为零。**用商乘第二列的两个数**，就得到了分母 4 和 16。验算一下，1/4 是 4/16，再加 1/16 正好得到 5/16。
+
+<details>
+<summary>展开前面学过的整除运算</summary>
+
+```text
+Send := S (K (S I)) K
+Slot := [i q] i K (S (S I (K q)) (K i))
+Load := S (S (K S) (S B (K N))) (K Slot)
+DivMod := [n m] m Load (K (n (S I (K (S (S (K (m K)) (S (K Send) N)) (K K)))) (m K (S I (K 0)) K))) 0
+```
+
+`DivMod n m h` 把商和余数依次交给 h。这里的 m 是正整数。
+
+</details>
+
+```text
+Test := [a b d f e g z] DivMod (Plus d e) a ([q r] r (K z) (b (B q g) (B q f)))
+Run := [a n b z] n ([d f] n (Test a b d f)) z
+Yes := [x y] K
+No := K I
+Nil := [c h] h
+Cons := [x t c h] c x t
+Both := [x y] Cons x (Cons y Nil)
+```
+
+`Test` 试两行 (d, f) 和 (e, g)。余数 r 为零时，`r (K z)` 不做任何操作，读者 b 会拿到两个分母。余数大于零时，`K z` 让它改试剩下的组合 z。`Run` 把同一个分母程序用了两遍，依次取出这两行。
+
+```text
+Run 3 Deck Yes No    ⇓ true
+Run 3 Deck Both Nil  ⇓ [8, 16]
+Run 5 Deck Yes No    ⇓ true
+Run 5 Deck Both Nil  ⇓ [4, 16]
+Run 15 Deck Yes No   ⇓ false
+Run 15 Deck Both Nil ⇓ []
+```
+
+`Yes` 只报告找到了，`Both` 给出两个分母。试完还没找到就返回最后给的默认值，分别读作假和空表。于是 3/16 等于 1/8 加 1/16，5/16 等于 1/4 加 1/16。把分子换成 3 与 5 的乘积，结果却是空表。
+
+### 怎么知道没有漏解？
+
+如果 $a/n=1/x+1/y$，把 x 和 y 同时约去最大公因数，剩下 d 和 e。它们互素，所以各自都与 d+e 互素。清掉分母就能看出 d 和 e 都整除 n。只要原分数已经约到最简，a 也一定整除 d+e。于是每个解都能给我们需要的两行。
+
+16 的约数只有 1、2、4、8、16。除以 15 的余数只有 1、2、4、8，对应缺少的另一半是 14、13、11、7。没有一对能凑成 15。再乘一个 2，余数又回到 1。这样我们一次就知道，**把分母 16 换成再大的 2 的幂也没用**。
+
+[换分子和分母](https://tertiozhang.github.io/algebra-in-sk/#numbers/opposite-divisors) · [证明与分子 12 的例外](../../research/opposite_divisors.md#when-local-tests-suffice)
+<!-- opposite-divisors-end -->
+
 <!-- late-labels-start -->
 ## 晚一点选标签，能省下几个程序？
 

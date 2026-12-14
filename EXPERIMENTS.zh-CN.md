@@ -238,6 +238,8 @@
 
 [和与积相等时的全部最小拼法](research/product_sum.py) 按因子减一后的总数剪枝，用素因子与二次幂界排除更小值。SK 生成不同的最优清单并计算共同值和项数。证明并列最优解数无统一上界。[证明](research/product_sum.md) · [研究日志](研究日志.md#product-sum)
 
+[把最简分数拆成两个单位分数](research/opposite_divisors.py) 同一闭合 SK 项接受完整约数生成程序或压缩后的余数代表表，交出真假或一对分母。用直接消元核对 71,555 组互素输入，另做 1,222 组双读法 SK 测试。证明压缩界和逐个素数幂判断的适用条件。[证明](research/opposite_divisors.md) · [研究日志](研究日志.md#opposite-divisors)
+
 [最优素数标签要记住多少种开局](research/late_labels.py) 用逐位最大公因数判断多组开局能否共用一个程序。证明一种逐张读牌的算法能在每个阶段达到最少状态数。末牌未定时用森林计数，逐一核对两套 SK 程序的 512 种输入。[证明](research/late_labels.md) · [研究日志](研究日志.md#late-labels)
 
 [贪心避开三项等比数列](research/greedy_ratios.py) 复现 Rankin 的指数判据，SK 项读出一个整数公比的见证，并用两个或三个数分别统计全部候选、整数公比下的有效数对。证明允许分数公比时换素数可以让见证数相差任意大。[推导](research/greedy_ratios.md) · [研究日志](研究日志.md#greedy-ratios)
