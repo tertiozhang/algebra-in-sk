@@ -7748,6 +7748,44 @@ With 22 seats, `Pack W` leaves a 1. Give all three spare seats to the circle of 
 **Why can distinct sizes alone always attain the longest wait?** Factor the maximum time into primes. Multiply all copies of each prime together to get one circle per prime, as in 4, 3, 5, 7 for 420. If there is an even circle, fewer seats remain than its size. Otherwise doubling it would double the wait! Every size made by merging ones is a power of two smaller than that circle and divides its size. If all circles are odd, at most one seat remains, since adding a pair would double the wait.
 <!-- distinct-cycles-end -->
 
+<!-- midy-start -->
+<a id="midy"></a>
+## When do the halves of a repetend add up to nines?
+
+Reuse `Cycle` from [long division](#how-do-we-make-a-decimal-repeat-every-twelve-places). `B 10 r` multiplies the remainder by ten. `DivMod` passes the quotient and new remainder to `Emit`. It writes the quotient with `Cons` and ends the list with `Nil` when the remainder returns to 1. The arrow `⇒` reads out the digits after SK reduction.
+
+```text
+Emit   := [gmqr] Cons q (Eq r 1 Nil (g g m r))
+Walk   := [gmr] DivMod (B 10 r) m (Emit g m)
+Cycle  := [m] Walk Walk m 1
+
+Cycle 7   ⇒ [1,4,2,8,5,7]
+Cycle 21  ⇒ [0,4,7,6,1,9]
+Cycle 77  ⇒ [0,1,2,9,8,7]
+```
+
+For 21, dividing 10 by 21 gives 0 with remainder 10. Dividing 100 by 21 gives 4 with remainder 16. Dividing 160 by 21 gives 7 with remainder 13. We are halfway around. Keep the leading zero and cut the six digits into two blocks of three.
+
+| Fraction | Add the blocks | Divide by 999 |
+|---|---|---|
+| 1/7 | 142 + 857 = 999 | 1 |
+| 1/21 | 047 + 619 = 666 | 2/3 |
+| 1/77 | 012 + 987 = 999 | 1 |
+
+Look at the middle row. Reducing 666/999 leaves a denominator of 3. Now try subtraction and change the divisor from one below 1000 to one above it.
+
+```text
+(619 + 047) / 999  = 666/999  = 2/3
+(619 − 047) / 1001 = 572/1001 = 4/7
+```
+
+**The two denominators multiply back to 21.** Why 3 and 7? The halfway remainder is 13. Subtract the starting remainder 1 and we get 12, a multiple of 3. Add 1 and we get 14, a multiple of 7. So the remainder returned to its starting position modulo 3 and reached its negative modulo 7.
+
+Take any positive proper fraction in lowest terms with denominator coprime to 10 and an even shortest period. Use one nine per digit in a half for the sum divisor. Add two to that divisor for the difference. Reduce both fractions. Their denominators always multiply back to the original denominator. **The blocks add up to all nines exactly when the sum fraction reduces to denominator 1.**
+
+[Why this works](../../research/midy.md) · [Replay](../../research/midy.py)
+<!-- midy-end -->
+
 <!-- product-sum-start -->
 ## How many ways can the same minimum win?
 
