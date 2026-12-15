@@ -7786,6 +7786,45 @@ Take any positive proper fraction in lowest terms with denominator coprime to 10
 [Why this works](../../research/midy.md) · [Replay](../../research/midy.py)
 <!-- midy-end -->
 
+<!-- sparse-digits-start -->
+<a id="sparse-digits"></a>
+## Can three ones pass three divisibility tests together?
+
+Use only decimal digits 0 and 1, with exactly three ones. Reuse the [SK digit readers](#suffix-tests). For division by 7, `Q0` through `Q6` select the first through seventh inputs respectively. `D0` and `D1` append a zero or a one.
+
+```text
+Q0 := [a b c d e f g] a
+Q1 := [a b c d e f g] b
+...
+Q6 := [a b c d e f g] g
+D0 := [q] q Q0 Q3 Q6 Q2 Q5 Q1 Q4
+D1 := [q] q Q1 Q4 Q0 Q3 Q6 Q2 Q5
+
+D1 Q0 →* Q1
+D0 Q1 →* Q3
+D0 Q3 →* Q2
+D1 Q2 →* Q0
+```
+
+These four steps read 1001. Each step multiplies the old remainder by ten, adds the new digit and takes the remainder modulo 7. Returning to `Q0` tells us that 7 divides 1001. We still need one more 1.
+
+Put three cards on the table marked 7, 29 and 43. For any two cards we can write a number with exactly three ones that both numbers divide. Count places from the right, starting at zero. The first row represents 1000000100001.
+
+| Cards | Positions of the ones |
+|---|---|
+| 7 × 29 | 0, 5, 12 |
+| 7 × 43 | 0, 14, 28 |
+| 29 × 43 | 0, 12, 33 |
+
+**No length works for all three cards together.** Drop trailing zeros since they cannot affect any of these tests. The powers 1, 10, 100, … repeat every 42 steps modulo 7 × 43. Checking one cycle shows that apart from the units digit the two positions must leave remainders 14 and 28 in some order when divided by 42.
+
+Both positions are multiples of 14. But ten to the power 14 is one short of a multiple of 29. Every jump of 14 places flips the sign modulo 29. Each of the three ones therefore contributes +1 or −1. No three such signs can add up to a multiple of 29.
+
+Allow four ones and positions 0, 19, 22, 27 work. Minimize the number itself and the answer `110100111010001` uses eight ones.
+
+[Full check and generalization](../../research/sparse_digits.md) · [Replay](../../research/sparse_digits.py)
+<!-- sparse-digits-end -->
+
 <!-- product-sum-start -->
 ## How many ways can the same minimum win?
 
