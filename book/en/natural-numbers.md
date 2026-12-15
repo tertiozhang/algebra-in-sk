@@ -8164,6 +8164,54 @@ No. The first step requires X to carry 2 and the second requires it to carry 4. 
 [Method and proof for any number of factors](../../research/coprime_cards.md) · [Program](../../research/coprime_cards.py)
 <!-- coprime-cards-end -->
 
+<!-- coprime-quotient-start -->
+<a id="coprime-quotient"></a>
+## How can adding a number leave fewer classes?
+
+This time the numbers on the cards are visible. We want to group them into classes. Cards in one class must agree on coprimality with every number in the deck. Also, when we multiply two classes, choosing any card from each must always give the same result class. All products above the limit share one extra class called overflow.
+
+### Write a number as an action
+
+Reuse `DivMod` from [How many full bags?](#how-many-full-bags). The subscript x means we put the number x into the expression. `Dₓ` takes t and counts how many full groups of x fit in t. `B` composes two actions. The arrow `⇒` shows a reading.
+
+```text
+B  := S (K S) K
+Dₓ := [t] DivMod t x K
+
+B Dₓ Dᵧ t →* Dₓ (Dᵧ t)
+B D₈₀ D₃ 299  ⇒ 1
+B D₁₀₀ D₃ 299 ⇒ 0
+B D₈₀ D₃ 300  ⇒ 1
+B D₁₀₀ D₃ 300 ⇒ 1
+```
+
+Put 299 beans into bags of 3. That gives 99 full bags. We can fill one box holding 80 bags, but no box holding 100 bags. Starting with 300 beans gives 100 full bags. Now either box size lets us fill one box.
+
+### Which cards can share a class?
+
+80 = 2 × 2 × 2 × 2 × 5 and 100 = 2 × 2 × 5 × 5. Both have just the primes 2 and 5, so no coprimality test separates them. Try multiplying by 3.
+
+- With limit 299, the product 80 × 3 = 240 fits and 100 × 3 = 300 overflows. Keep the two cards apart.
+- With limit 300, both cards can be multiplied by 1, 2 and 3. Both overflow at 4 and above. They can join the same class.
+
+In general, remember **which primes occur** and **the largest multiplier that fits**. Losing a distinction in either part can give a wrong answer. To multiply, combine the two sets of primes and compose the two packing actions. This is enough to answer coprimality questions and keep multiplying.
+
+Starting at the limit and packing repeatedly, we only reach whole quotients of the limit by positive integers. On arbitrary inputs, `D₈₀ 80` gives 1 while `D₁₀₀ 80` gives 0. But 300 divided by 3 gives 100 and divided by 4 gives 75, skipping 80. **Whether two actions are interchangeable depends on the observations we allow.**
+
+### What happens when we add 300?
+
+These are all the classes that change. Each pair of braces encloses one class.
+
+```text
+299    {80}       {100}       {120}       {150,180,240,270}
+300    {80,100}               {120,150}   {180,240,270,300}
+```
+
+The new card 300 joins an existing group. The card 150 changes groups, and 80 and 100 merge. Four groups become three. All others stay put. The number of classes inside the deck drops from 283 to 282, with overflow counted separately. This is the first drop, and there are infinitely many more.
+
+[Why two observations suffice and why the drop repeats](../../research/coprime_quotient.md) · [Replay](../../research/coprime_quotient.py)
+<!-- coprime-quotient-end -->
+
 <!-- product-sum-start -->
 ## How many ways can the same minimum win?
 
