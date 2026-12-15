@@ -7973,6 +7973,55 @@ With three colors the largest possible endpoint is 21. Insisting on every positi
 [How to rule out all full tables](../../research/schur_weights.md) · [Replay](../../research/schur_weights.py)
 <!-- schur-weights-end -->
 
+<!-- multiplication-labels-start -->
+<a id="multiplication-labels"></a>
+## Why must 42 stay empty when 43 and 44 can be used?
+
+Replace the colors in the [previous puzzle](#schur-weights) with numbers. Give each number from 2 through 21 a different positive whole-number label. Add two labels and look up their sum. If the product is in our range, we must read the product. If it exceeds 21, we must read 0, meaning no match.
+
+Keep `Cell`, `Tail` and `Fold` from the previous section. `Total` adds the points for the prime factors, `Plus` adds two labels and `At` reads the table. Each request to `Zeros Zeros` gives a zero and another copy of the same stream. This covers every position past the end.
+
+```text
+B     := S (K S) K
+Plus  := B S (B B)
+Total := Fold Plus 0
+At    := [i t] i Tail t K
+Zeros := [g h] h 0 (g g)
+```
+
+### Find the labels, then read the columns upside down
+
+The program found the points for the primes. To keep 2 × 2 = 4 true, the label for 4 has to be 11 + 11 = 22. Likewise, the label for 9 is 14 + 14 = 28. Once the primes have their points, every other label is forced.
+
+```text
+   p   2  3  5  7 11 13 17 19
+W(p)  11 14 21 26 31 34 38 41
+
+   x   2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21
+W(x)  11 14 22 21 25 26 33 28 32 31 36 34 37 35 44 38 39 41 43 40
+```
+
+Use `Cell` to build a table T from position 0 through 44, followed by `Zeros Zeros`. Read each column from the bottom up. The label tells us where to write the original number. Put zero in each unused position. For example, position 22 holds 4 and position 21 holds 5.
+
+```text
+5 × 5    At (Plus (Total [21])    (Total [21]))    T ⇒ At 42 T ⇒ 0
+4 × 5    At (Plus (Total [11,11]) (Total [21]))    T ⇒ At 43 T ⇒ 20
+4 × 4    At (Plus (Total [11,11]) (Total [11,11])) T ⇒ At 44 T ⇒ 16
+```
+
+**Put any of our numbers at position 42 and 5 × 5 will pretend to be that number.** Try 2 × 11 and 3 × 9. The sums 11 + 31 and 14 + 28 use the very same empty position.
+
+### Could we just check whether the sum passes the end?
+
+Yes, at the cost of a longer table. Call the label of 2 a. Doubling any of the eleven numbers from 11 through 21 goes out of range. For all eleven labels to go past the end when we add a, they must fit into the last a positions. So a is at least 11.
+
+Now compare 20 and 25. The label of 20 = 2 × 2 × 5 is twice a plus the label of 5. The sum for 25 = 5 × 5 must be even larger. So the label of 5 must exceed twice a, making it at least 23. The label of 20 alone needs position 11 + 11 + 23 = 45 or higher.
+
+Giving the primes `11,16,23,24,36,37,41,42` points in increasing prime order achieves 45. Allowing out-of-range products to land on unused positions brings the maximum down to 44. Checking every assignment with maximum at most 44 shows that none is shorter and **every shortest one gives 5 exactly 21 points**. This forces position 42 to stay empty. We are measuring the largest label alone. Storage and lookup costs are separate questions.
+
+[Proof and independent check](../../research/multiplication_labels.md) · [Replay all 400 input pairs](../../research/multiplication_labels.py)
+<!-- multiplication-labels-end -->
+
 <!-- product-sum-start -->
 ## How many ways can the same minimum win?
 

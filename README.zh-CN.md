@@ -260,6 +260,8 @@
 
 [把乘法变成加法，为什么得空一格？](book/zh/natural-numbers.md#schur-weights) 按素因子权重查颜色，填满表最多涂到 20，空出第 11 格可以涂到 21。[证明与搜索](research/schur_weights.md)
 
+[为什么 42 必须空着，43 和 44 却能用？](book/zh/natural-numbers.md#multiplication-labels) 给 2 到 21 贴标签，把乘法变成加法。用表尾判断越界，最大标签至少要到 45。允许落入空格，44 就够。[证明与搜索](research/multiplication_labels.md)
+
 [最小值可以有多少种拼法？](book/zh/natural-numbers.md#最小值可以有多少种拼法) 61 个数相加与相乘都得 72，恰有三种最优拼法。不断添 2 并补足 1，最优拼法最终会稳定。换一组起始数字，并列最优的拼法可以任意多。[动手试算](https://tertiozhang.github.io/algebra-in-sk/#numbers/product-sum) · [研究日志](研究日志.md#product-sum)
 
 [为什么 31 能写成五个 1，也能写成三个 1？](book/zh/natural-numbers.md#为什么-31-能写成五个-1也能写成三个-1) 用同一个 SK 项反复添 1，或每次只保留余数。看循环怎样帮我们找到 8191 的两种写法。[换一对进制](https://tertiozhang.github.io/algebra-in-sk/#numbers/repunits)。
@@ -485,7 +487,7 @@ python3 -B verify.py
 
 试运行 `python3 -B research/synthesize.py k 'k=K' --body 1 --all`。待求算子 `k` 和基本组合子 `K` 分属不同类型，只有 `k = K` 通过。若没有声明 `k` 待求，它就是自由变量。
 
-`verify.py` 运行 215 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 运行 216 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

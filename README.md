@@ -262,6 +262,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [Why leave a gap when turning multiplication into addition?](book/en/natural-numbers.md#schur-weights) With prime weights and three colors, full tables stop at 20. Leaving index 11 blank reaches 21. [Proof and search](research/schur_weights.md)
 
+[Why must 42 stay empty when 43 and 44 can be used?](book/en/natural-numbers.md#multiplication-labels) Turn products on 2 through 21 into sums of labels. A cutoff needs 45. A lookup with a gap needs 44. [Proof and search](research/multiplication_labels.md)
+
 [How many ways can the same minimum win?](book/en/natural-numbers.md#how-many-ways-can-the-same-minimum-win) Three lists of 61 numbers add and multiply to 72. Adding twos eventually preserves every winner. The number of ties has no universal bound. [Grow the lists](https://tertiozhang.github.io/algebra-in-sk/#numbers/product-sum) · [Proof](research/product_sum.md)
 
 [How can five ones and three ones both mean 31?](book/en/natural-numbers.md#how-can-five-ones-and-three-ones-both-mean-31) Let a numeral run either of two actions. Append a digit or keep only the remainder. See how a cycle leads to two ways to write 8191. [Try another pair of bases](https://tertiozhang.github.io/algebra-in-sk/#numbers/repunits).
@@ -483,7 +485,7 @@ In the [solver's notation](research/equation_holes.md#what-a-name-means), an **u
 
 Try `python3 -B research/synthesize.py k 'k=K' --body 1 --all`. Only `k = K` survives. Here `k` is an unknown operator and `K` is a primitive. In a query where `k` is undeclared, it is a free variable.
 
-`verify.py` runs 215 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 216 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 
