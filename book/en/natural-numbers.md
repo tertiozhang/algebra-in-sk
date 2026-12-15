@@ -7873,6 +7873,53 @@ Allow four ones and positions 0, 19, 22, 27 work. Minimize the number itself and
 [Full check and generalization](../../research/sparse_digits.md) · [Replay](../../research/sparse_digits.py)
 <!-- sparse-digits-end -->
 
+<!-- schur-boxes-start -->
+<a id="schur-boxes"></a>
+## Why can 7 take any color, yet 14 take none?
+
+Color the numbers starting at 1 with three colors A, B and C. Whenever two numbers add to a third in the row, the three cannot all have the same color. We can use the same number twice. Since 1 + 1 = 2, the colors at 1 and 2 must differ.
+
+```text
+ 1  2  3  4  5  6  7  8  9 10 11 12 13
+ A  B  B  A  C  C  ?  C  C  A  B  B  A
+```
+
+Which color goes at 7? All three work. We can leave that question open until the end, or even leave it open forever.
+
+### How can we check an unfinished pattern?
+
+Reuse addition on the natural numbers. For one sum and one color, mark each position `T` if that color is allowed there and `F` otherwise. `Safe` returns `F` only when all three positions allow the color.
+
+```text
+T := K                        T u v → u
+F := S K                      F u v →* v
+Safe := [x y z] x (y (z F T) T) T
+
+Safe T F T →* F (T F T) T →* T
+Safe T T T →* T (T F T) T →* F
+```
+
+For example, check A in 1 + 6 = 7. Position 1 is A, position 6 is C, and 7 allows A. That gives `T F T` in the first calculation. The middle `F` rules out three A's. If every sum passes for every color, all open cells can be filled independently. Conversely, if one color is allowed at all three positions, we can make a bad filling.
+
+### Add one more position
+
+Try coloring 14. A pair of numbers blocks each possible color.
+
+```text
+A     1 + 13 = 14
+B     2 + 12 = 14
+C     5 +  9 = 14
+```
+
+Changing 7 cannot change those three pairs. Could we rearrange everything else? The search found every valid row through 13, counting global renamings as the same answer. They all fit the pattern above. So 13 is the limit with three colors.
+
+With four colors the limit is 44, with 273 answers. Write the choices for each cell in brackets, so `[BD]` allows either B or D independently of the other cells. **Just 42 patterns describe every answer, and 41 cannot suffice.**
+
+How do we rule out 41? The program found 42 answers such that no two can share a pattern. For example, two answers both have B at 7. At 37 and 44 one has B,A and the other D,B. Merging their lists would allow B at both positions. Then 7 + 37 = 44 has three B's. The program also checked every way of renaming the colors.
+
+[Try the colors](https://tertiozhang.github.io/algebra-in-sk/#numbers/schur-boxes) · [See the 42 patterns](../../research/schur_boxes.txt) · [Proof and checks](../../research/schur_boxes.md)
+<!-- schur-boxes-end -->
+
 <!-- product-sum-start -->
 ## How many ways can the same minimum win?
 

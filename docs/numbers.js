@@ -6069,6 +6069,63 @@
   el("acEnd").onclick = () => { acStep = acPlan.rows.length-1; acDisplay(); };
   acChange();
 
+  const schur = Symbolic.schurTools(SK_NUMBERS);
+  const schurK = el("schurK"), schurPattern = el("schurPattern");
+  let schurCase, schurRow, schurAttempt;
+  function schurExplain() {
+    const {block,n} = schurCase;
+    const [a,b] = block(schurRow,schurAttempt);
+    for (const button of el("schurChoices").children)
+      button.setAttribute("aria-pressed",String(button.dataset.color === schurAttempt));
+    Array.from(el("schurGrid").children).forEach((item,i) =>
+      item.classList.toggle("schurPair",i+1 === a || i+1 === b));
+    el("schurConflict").textContent = a+" + "+b+" = "+(n+1)+". All three would have color "+schurAttempt+".";
+  }
+  function schurDraw() {
+    schurCase = schur.examine(+schurK.value,schurPattern.selectedIndex);
+    const {cells,n,colors,count,checks} = schurCase;
+    schurAttempt = colors[0];
+    schurRow = cells.map(col=>col[0]);
+    el("schurGrid").replaceChildren(...cells.map((col,i)=>{
+      const flexible = col.length > 1;
+      const cell = document.createElement(flexible ? "button" : "div");
+      const refresh = () => {
+        cell.dataset.color = schurRow[i];
+        cell.textContent = (i+1)+" "+schurRow[i];
+        if (flexible) cell.setAttribute("aria-label","Position "+(i+1)+", color "+schurRow[i]+". Cycle through "+Array.from(col).join(", "));
+      };
+      refresh();
+      if (flexible) cell.onclick = () => {
+        schurRow[i] = col[(col.indexOf(schurRow[i])+1)%col.length];
+        refresh();
+        schurExplain();
+      };
+      return cell;
+    }));
+    el("schurInfo").textContent = count === 1 ? "One fixed coloring." :
+      count+" colorings. Click any outlined number to cycle through its allowed colors.";
+    el("schurChecks").textContent = checks+" tests for this pattern, using the eight possible rows of the SK truth table.";
+    el("schurPrompt").textContent = "Try a color for "+(n+1);
+    el("schurChoices").replaceChildren(...colors.map(c=>{
+      const button = document.createElement("button");
+      button.dataset.color = c;
+      button.textContent = c;
+      button.onclick = () => {schurAttempt=c; schurExplain();};
+      return button;
+    }));
+    schurExplain();
+  }
+  function schurSetup() {
+    const boxes = SK_NUMBERS.schur.cases[schurK.value].boxes;
+    schurPattern.replaceChildren(...boxes.map((_,i)=>new Option((i+1)+" of "+boxes.length,i)));
+    schurPattern.disabled = boxes.length === 1;
+    schurDraw();
+  }
+  el("schurTerm").textContent = "Safe = "+schur.term;
+  schurK.onchange = schurSetup;
+  schurPattern.onchange = schurDraw;
+  schurSetup();
+
   const siRun = Symbolic.intervalTools(SK_NUMBERS);
   const siNumber = el("siNumber"), siLength = el("siLength");
   let siFrames, siIndex;

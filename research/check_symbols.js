@@ -3273,6 +3273,40 @@ console.log("145 pairs of schedules and 6 triples in both forms");
 }
 
 {
+  const {check,examine} = Symbolic.schurTools(SK_NUMBERS);
+  for (const a of [true,false]) for (const b of [true,false]) for (const c of [true,false])
+    assert.equal(check(a,b,c),!(a && b && c));
+  for (const [k,n,size] of [[2,4,1],[3,13,3],[4,44,273]]) {
+    const group = SK_NUMBERS.schur.cases[k], seen = new Set();
+    assert.equal(group.boxes.length,k === 4 ? 42 : 1);
+    let uses = 0;
+    for (let ix=0;ix<group.boxes.length;ix++) {
+      const x = examine(k,ix);
+      assert.equal(x.n,n);
+      uses += x.checks;
+      let rows = [""];
+      for (const col of x.cells) rows = rows.flatMap(r=>Array.from(col,c=>r+c));
+      assert.equal(rows.length,x.count);
+      for (const r of rows) {
+        assert.equal(r.length,n);
+        assert.ok(!seen.has(r));
+        seen.add(r);
+        for (let i=1;i<=n;i++) for(let j=i;i+j<=n;j++)
+          assert.ok(r[i-1] !== r[j-1] || r[j-1] !== r[i+j-1]);
+        for (const c of x.colors) {
+          const [a,b] = x.block(r,c);
+          assert.equal(a+b,n+1);
+          assert.equal(r[a-1]+r[b-1],c+c);
+        }
+      }
+    }
+    assert.equal(uses,group.checks);
+    assert.equal(seen.size,size);
+    console.log(k,"Schur colors,",size,"rows,",uses,"SK truth-table uses");
+  }
+}
+
+{
   const run = Symbolic.intervalTools(SK_NUMBERS);
   let count = 0;
   for (const [n, example] of Object.entries(SK_NUMBERS.stepIntervals.examples)) {

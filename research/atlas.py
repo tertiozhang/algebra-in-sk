@@ -178,6 +178,7 @@ from coin_frontier import build as coin_frontier_terms
 from zeckendorf import build as zeckendorf_terms
 from addition_chains import build as chain_terms
 from step_intervals import build as interval_terms
+from schur_boxes import build as schur_terms
 from unit_fractions import build as fraction_terms
 from pythagorean import build as triangle_terms
 from inverse_sigma import build as sigma_terms
@@ -512,6 +513,7 @@ if __name__ == "__main__":
     numbers["zeckendorf"] = zeckendorf_terms()
     numbers["chains"] = chain_terms()
     numbers["stepIntervals"] = interval_terms()
+    numbers["schur"] = schur_terms()
     numbers["unitFractions"] = fraction_terms()
     numbers["pythagorean"] = triangle_terms()
     numbers["sigma"] = sigma_terms()
