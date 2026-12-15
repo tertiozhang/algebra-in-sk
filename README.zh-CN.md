@@ -266,6 +266,8 @@
 
 [只知道两张卡有整除关系，谁整除谁？](book/zh/natural-numbers.md#divisor-arrows) 从八张卡起，最多只有一条线的方向无法恢复。由此给出计数序列 A356831 的公式。[证明与核对](research/divisor_arrows.md)
 
+[同一张卡拿三次，为什么比换一张更容易？](book/zh/natural-numbers.md#coprime-cards) 标出 1，保留互素关系，算一次最小乘积就能找出所有可能的结果卡。[证明与核对](research/coprime_cards.md)
+
 [最小值可以有多少种拼法？](book/zh/natural-numbers.md#最小值可以有多少种拼法) 61 个数相加与相乘都得 72，恰有三种最优拼法。不断添 2 并补足 1，最优拼法最终会稳定。换一组起始数字，并列最优的拼法可以任意多。[动手试算](https://tertiozhang.github.io/algebra-in-sk/#numbers/product-sum) · [研究日志](研究日志.md#product-sum)
 
 [为什么 31 能写成五个 1，也能写成三个 1？](book/zh/natural-numbers.md#为什么-31-能写成五个-1也能写成三个-1) 用同一个 SK 项反复添 1，或每次只保留余数。看循环怎样帮我们找到 8191 的两种写法。[换一对进制](https://tertiozhang.github.io/algebra-in-sk/#numbers/repunits)。
@@ -491,7 +493,7 @@ python3 -B verify.py
 
 试运行 `python3 -B research/synthesize.py k 'k=K' --body 1 --all`。待求算子 `k` 和基本组合子 `K` 分属不同类型，只有 `k = K` 通过。若没有声明 `k` 待求，它就是自由变量。
 
-`verify.py` 运行 218 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 运行 219 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

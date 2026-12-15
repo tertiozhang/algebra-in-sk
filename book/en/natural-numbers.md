@@ -8114,6 +8114,56 @@ In any deck of at least eight cards, take the largest power of two present and c
 [Proof and smaller decks](../../research/divisor_arrows.md) · [Replay both eight-card tables and the twelve-card table](../../research/divisor_arrows.py)
 <!-- divisor-arrows-end -->
 
+<!-- coprime-cards-start -->
+<a id="coprime-cards"></a>
+## Why can drawing the same card three times be easier?
+
+Write the numbers 1 through 8 on the backs of cards. Mark the card for 1. For the rest we can only tell whether two cards are coprime. Coprime numbers share no prime factor, like 4 and 9. Draw three times, replacing the card each time. Can the product be found in the deck?
+
+Reuse the [three-way comparison Q](#successor-clues). `B` multiplies two natural numbers. The second line below gives `yes` when m is at most n and `no` otherwise. Here the answers will be lists of candidate cards, with `[]` for an empty list.
+
+```text
+B := S (K S) K
+Q m n (K (K yes)) (K yes) no
+```
+
+### Recognize a group of cards
+
+For each card except 1, list all the cards that are not coprime to it, including itself. Here are a few lists, with the numbers temporarily visible for checking.
+
+```text
+2, 4, 8   →  {2,4,6,8}
+3         →  {3,6}
+6         →  {2,3,4,6,8}
+```
+
+The three cards on the first line give identical lists. Combining the first two lists gives the third because 6 has both 2 and 3 as prime factors. Each list that contains no smaller nonempty list from the deck corresponds to a single prime.
+
+Call the three cards on the first line X, Y and Z. They carry 2, 4 and 8 in some order. Any rearrangement preserves every coprimality fact. Each calculation must keep the same assignment throughout.
+
+### Try the smallest possible product
+
+Drawing X three times gives a minimum of 2 × 2 × 2 = 8. Drawing X twice and Y once, we cannot give 2 to both cards. Give the smallest number 2 to the more frequent card X and 4 to Y. Even this gives 16.
+
+```text
+X × X × X     m := B (B 2 2) 2
+Q m 8 (K (K [Y,Z])) (K [Y,Z]) []  ⇒ [Y,Z]
+
+X × X × Y     m := B (B 2 2) 4
+Q m 8 (K (K [Z]))   (K [Z])   []  ⇒ []
+```
+
+The first draw pattern can return Y or Z. Give X the number 2 and place 8 on whichever card you want as the result. If X carries 4 or 8 the product is outside the deck. The second pattern always goes outside. **The list contains all possible cards. Overflow is considered separately.**
+
+### Two possible steps can be impossible together
+
+Shrink the deck to 1 through 4. Now X and Y carry 2 and 4 in some order. X × X could give Y, and Y × Y could give X. Could multiplying four copies of X give X?
+
+No. The first step requires X to carry 2 and the second requires it to carry 4. Even the smallest fourth power here is 16. **When splitting a calculation into steps, keep track of which assignments make each step possible.**
+
+[Method and proof for any number of factors](../../research/coprime_cards.md) · [Program](../../research/coprime_cards.py)
+<!-- coprime-cards-end -->
+
 <!-- product-sum-start -->
 ## How many ways can the same minimum win?
 
