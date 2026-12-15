@@ -8212,6 +8212,48 @@ The new card 300 joins an existing group. The card 150 changes groups, and 80 an
 [Why two observations suffice and why the drop repeats](../../research/coprime_quotient.md) · [Replay](../../research/coprime_quotient.py)
 <!-- coprime-quotient-end -->
 
+<!-- quotient-density-start -->
+<a id="quotient-density"></a>
+## If every pair eventually separates, how can we still save about 7.2%?
+
+Take the cards 18 and 24. We have 18 = 2 × 3 × 3 and 24 = 2 × 2 × 2 × 3. Both have just the primes 2 and 3. To decide whether these cards can share a place, we only need to compare how many bags we can fill.
+
+Use the packing action `Dₓ` from the last section and the [three-way choice](#a-comparison-can-choose-a-computation) `C`. On a tie, `C` chooses the middle slot, `K`, which keeps the first answer. Either other slot gives `0`, which keeps the second.
+
+```text
+Dₓ   := [t] DivMod t x K
+Same := [ab] C a b 0 K 0
+0    := K I
+
+D₁₈ 48 ⇒ 2       D₂₄ 48 ⇒ 2
+D₁₈ 54 ⇒ 3       D₂₄ 54 ⇒ 2
+```
+
+Give the two packing expressions directly to `Same`. The words `yes` and `no` are labels to choose from.
+
+```text
+Same (D₁₈ 48) (D₂₄ 48) yes no →* K yes no → yes
+Same (D₁₈ 54) (D₂₄ 54) yes no →* 0 yes no →* no
+```
+
+Start at 24 and raise the limit. The answer changes several times.
+
+| Limit | Full bags of 18 | Full bags of 24 | Can we merge? |
+| --- | --- | --- | --- |
+| 24 to 35 | 1 | 1 | Yes |
+| 36 to 47 | 2 | 1 | No |
+| 48 to 53 | 2 | 2 | Yes |
+| 54 | 3 | 2 | No |
+
+Can they ever tie at three? Three large bags require 72 beans. By then we can fill four small bags. Every further 24 beans fill at least one more small bag. The large bags can never catch up.
+
+For any two different bag sizes, enough beans will eventually force the counts apart. But raising the limit also adds larger numbers to the deck. **Old pairs separate while new ones can merge.**
+
+Keep the largest card in each class and cross out the others. A class of three saves two places. As the limit grows, the fraction crossed out approaches a fixed number. Rounded to one decimal place as a percentage, it is **7.2%**. This counts the places saved by storing one card per class. Any particular deck can give a different percentage.
+
+[Why the fraction settles down](../../research/quotient_density.md) · [Replay the calculations](../../research/quotient_density.py)
+<!-- quotient-density-end -->
+
 <!-- product-sum-start -->
 ## How many ways can the same minimum win?
 

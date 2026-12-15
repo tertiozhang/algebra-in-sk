@@ -270,6 +270,8 @@
 
 [加进一个数，需要记的类别反而少了？](book/zh/natural-numbers.md#coprime-quotient) 保留互素测试和乘法越界信息，上限从 299 到 300，表内最少类别从 283 减到 282。这样的下降会无限次出现。[证明与核对](research/coprime_quotient.md)
 
+[每一对数最终都能分开，为什么还能省下约 7.2%？](book/zh/natural-numbers.md#quotient-density) 18 和 24 只在两段上限内可以合并。保持互素测试与乘法越界信息，最少类别数占总数的比例趋于常数。[证明与上下界](research/quotient_density.md)
+
 [最小值可以有多少种拼法？](book/zh/natural-numbers.md#最小值可以有多少种拼法) 61 个数相加与相乘都得 72，恰有三种最优拼法。不断添 2 并补足 1，最优拼法最终会稳定。换一组起始数字，并列最优的拼法可以任意多。[动手试算](https://tertiozhang.github.io/algebra-in-sk/#numbers/product-sum) · [研究日志](研究日志.md#product-sum)
 
 [为什么 31 能写成五个 1，也能写成三个 1？](book/zh/natural-numbers.md#为什么-31-能写成五个-1也能写成三个-1) 用同一个 SK 项反复添 1，或每次只保留余数。看循环怎样帮我们找到 8191 的两种写法。[换一对进制](https://tertiozhang.github.io/algebra-in-sk/#numbers/repunits)。
@@ -495,7 +497,7 @@ python3 -B verify.py
 
 试运行 `python3 -B research/synthesize.py k 'k=K' --body 1 --all`。待求算子 `k` 和基本组合子 `K` 分属不同类型，只有 `k = K` 通过。若没有声明 `k` 待求，它就是自由变量。
 
-`verify.py` 运行 220 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 运行 221 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 
