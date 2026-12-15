@@ -8022,6 +8022,56 @@ Giving the primes `11,16,23,24,36,37,41,42` points in increasing prime order ach
 [Proof and independent check](../../research/multiplication_labels.md) · [Replay all 400 input pairs](../../research/multiplication_labels.py)
 <!-- multiplication-labels-end -->
 
+<!-- successor-clues-start -->
+<a id="successor-clues"></a>
+## How many clues bring back the addition table?
+
+Write 1 through 26 on cards. Record every multiplication whose answer is also in the deck. Erase the numbers, keeping all those facts about the cards. You may see that one card times itself gives another, without yet knowing whether they are 2 and 4 or 3 and 9.
+
+We can give a few more clues. Each says that one card comes immediately after another. We write `22 → 23` to identify the two cards chosen by the teacher. The player sees only an arrow between the cards.
+
+### Try two arrows
+
+Reuse the three-way comparison `Q`. On natural numbers `B` multiplies and `N` takes the next number. `Eq m n yes no` picks `yes` for equal numbers and `no` otherwise.
+
+```text
+B := S (K S) K           N := S B
+T := S (K (S I)) K       D := K 0
+V := S (S S) (K (S K))   W u := S V (K u)
+Q m n u := m T (W u) (n T D)
+Eq m n  := Q m n (K (K 0)) (K K) 0
+```
+
+How many cards can multiply a given prime and still give an answer in the deck? Both 11 and 13 can multiply 1 and 2. The primes 17, 19 and 23 can only multiply 1. For 2, 3, 5 and 7 the counts are 13, 8, 5 and 3 respectively. These counts identify all four, so we can also recognize 20 = 2 × 2 × 5.
+
+- `19 → 20` identifies 19.
+- In `22 → 23` the left card is twice either 11 or 13. Trying 13 gives 26, which has no successor in the deck. That leaves 22, identifying both 11 and the right card 23.
+
+There is only one place left for each of 13 and 17. Could one arrow suffice? No two of 17, 19 and 23 are consecutive. One arrow can touch at most one of them. The other two can still exchange names. **Two clues are exactly enough.** Once we recover every name we can add the numbers on any two cards and find the matching card if the sum is within 26.
+
+### When two swaps hide each other
+
+Expand the deck to 82 cards. Multiplication allows us to swap 31 with 37 and also 61 with 73. When a prime moves, its multiples move with it. Consider two arrows.
+
+```text
+Eq (N 61) (B 2 31) yes no  ⇒ yes     61 + 1 = 62 = 2 × 31
+Eq (N 73) (B 2 37) yes no  ⇒ yes     73 + 1 = 74 = 2 × 37
+```
+
+Swap only 31 and 37. The first arrow now claims that 74 follows 61. Swap only 61 and 73 instead and it claims that 62 follows 73. Both fail. **Make both swaps together and the two arrows exchange places. Both are true again.**
+
+How can we tell the numberings apart? Add `72 → 73`. The card 72 is already known since its only prime factors are 2 and 3. Now the two readings disagree.
+
+```text
+Eq (N 72) 73 yes no  ⇒ yes
+Eq (N 72) 61 yes no  ⇒ no
+```
+
+Eight well-chosen arrows on this deck can rule out every individual prime swap. Yet every choice of eight arrows still allows some wrong numbering. Nine are necessary and sufficient. The proof below explains why the obstruction applies to every choice of eight.
+
+[Proof and independent check](../../research/successor_clues.md) · [Replay](../../research/successor_clues.py)
+<!-- successor-clues-end -->
+
 <!-- product-sum-start -->
 ## How many ways can the same minimum win?
 
