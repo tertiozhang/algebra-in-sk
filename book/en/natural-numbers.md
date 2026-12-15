@@ -7920,6 +7920,59 @@ How do we rule out 41? The program found 42 answers such that no two can share a
 [Try the colors](https://tertiozhang.github.io/algebra-in-sk/#numbers/schur-boxes) · [See the 42 patterns](../../research/schur_boxes.txt) · [Proof and checks](../../research/schur_boxes.md)
 <!-- schur-boxes-end -->
 
+<!-- schur-weights-start -->
+<a id="schur-weights"></a>
+## Why leave a gap when turning multiplication into addition?
+
+In the [previous puzzle](#schur-boxes) the three numbers in an addition could not all have one color. Now start at 2 and apply the same rule to multiplication too. For instance, 3, 7 and 10 cannot all have one color, and neither can 3, 7 and 21. Using a number twice is still allowed.
+
+Give each prime a positive whole number of points, its weight. Factor a number into primes and add their weights, counting every copy. Use the total to look up a color. For example, 21 = 3 × 7 scores 5 + 1 = 6, so it gets A.
+
+```text
+   p   2  3  5  7 11 13 17 19
+W(p)   2  5  1  1  3  3  1  1
+
+   i   1  2  3  4  5  6  7  8  9 10 11 12
+P[i]   B  A  C  B  A  A  B  C  C  C  –  B
+```
+
+### Read a color with SK
+
+Reuse [Fold on lists](#look-at-the-five-sums-again). `Plus` adds natural numbers, so `Total` adds up the weights. `Cell u v` offers a color u and the remaining table v to a selector. `K` takes the first and `S K` takes the second. Put a blank at position 0 of P. `At` skips the requested number of cells and takes the next color. The arrow `⇒` shows the reading.
+
+```text
+Total    := Fold Plus 0
+Cell u v := S (S I (K u)) (K v)
+Tail     := [t] t (S K)
+At       := [i t] i Tail t K
+
+Total [5,1]   ⇒ 6       At (Total [5,1])   P ⇒ A
+Total [2,5,5] ⇒ 12      At (Total [2,5,5]) P ⇒ B
+Total [3]     ⇒ 3       At (Total [3])     P ⇒ C
+```
+
+The three lines read 21, 18 and 11. **Position 11 is blank, yet the number 11 has a color.** It is a prime worth three points.
+
+### Two kinds of addition
+
+Multiplying numbers combines their prime factors, so the scores add. If no sum among the filled positions has all three colors equal, the original numbers cannot have a monochromatic product. We must still check sums of the original numbers separately. For example, 10 = 2 × 5 scores 3.
+
+```text
+3 × 7 = 21      A  B  A
+3 + 7 = 10      A  B  C
+
+A     5 + 6 = 11
+B     4 + 7 = 11
+C     3 + 8 = 11
+```
+
+The last three lines explain why we cannot fill position 11. Each possible color would create a forbidden sum. None of the numbers from 2 to 21 scores 11, so leaving it blank works. What if we give every prime one point? Then 2, 3 and 5 have the same color and 2 + 3 = 5 breaks the rule.
+
+With three colors the largest possible endpoint is 21. Insisting on every position from 1 to the end of the table being filled limits us to 20, whatever positive integer weights we choose. This table with one gap reaches 21, and 12 is the shortest possible table length for this method.
+
+[How to rule out all full tables](../../research/schur_weights.md) · [Replay](../../research/schur_weights.py)
+<!-- schur-weights-end -->
+
 <!-- product-sum-start -->
 ## How many ways can the same minimum win?
 
