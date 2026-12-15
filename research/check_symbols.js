@@ -3273,6 +3273,27 @@ console.log("145 pairs of schedules and 6 triples in both forms");
 }
 
 {
+  const run = Symbolic.intervalTools(SK_NUMBERS);
+  let count = 0;
+  for (const [n, example] of Object.entries(SK_NUMBERS.stepIntervals.examples)) {
+    const k = Math.floor(Math.log2(+n));
+    assert.equal(Object.keys(example.paths).length, 2**k - k);
+    const ends = new Set();
+    for (let length=k; length<2**k; length++) {
+      const frames = run(+n, length);
+      assert.equal(frames.length, length+1);
+      assert.equal(frames.at(-1).text, n);
+      assert.ok(frames.slice(0,-1).every(f => /\[D\(.+\)\]/.test(f.text)));
+      ends.add(frames.at(-1).term);
+      count++;
+    }
+    assert.equal(ends.size, 1);
+  }
+  assert.equal(count, 63);
+  console.log(count, "ordinary SK paths with no missing lengths");
+}
+
+{
   const run = Symbolic.chainTools(SK_NUMBERS);
   const counts = {4:[3,2,2],6:[5,3,3],8:[4,3,3],15:[6,5,5],31:[7,7,7],
                   89:[9,9,9],128:[10,7,7],255:[12,10,10],395:[13,12,11]};

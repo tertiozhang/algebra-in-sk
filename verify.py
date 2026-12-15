@@ -21,7 +21,7 @@ EXPERIMENTS = (
     "quadratic_primes", "signed_quadratics", "surjections", "period_inversion",
     "permutation_roots", "subtraction_roots", "one_law", "midpoints", "divisor_levels",
     "divisibility_product", "factorial_marks", "symmetric_card", "residue_pairs",
-    "consecutive_runs", "coin_frontier", "zeckendorf", "addition_chains", "unit_fractions",
+    "consecutive_runs", "coin_frontier", "zeckendorf", "addition_chains", "step_intervals", "unit_fractions",
     "pythagorean", "inverse_sigma", "practical_numbers", "pascal_gcd",
     "strong_divisibility", "lucas_triangle", "zero_returns", "diagonal_hooks", "franklin",
     "path_parity",

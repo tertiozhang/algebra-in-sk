@@ -120,6 +120,8 @@
 
 [最短的写法有几种](book/zh/natural-numbers.md#最短的写法有几种) 直接把两串斐波那契数的位置相加。只用两个计数就能找出有多少种最短写法，数量上限又是斐波那契数列。[试一试 116](https://tertiozhang.github.io/algebra-in-sk/#numbers/fibonacci) · [一般证明](研究日志.md#L6208)。
 
+[同一个 8，可以恰好算五步吗？](book/zh/natural-numbers.md#step-intervals) 两条完整 SK 路线之间的步数一个也不会漏。[选择步数](https://tertiozhang.github.io/algebra-in-sk/#numbers/step-intervals) · [一般证明](research/step_intervals.md)
+
 [第三格从什么时候开始有用](book/zh/natural-numbers.md#第三格从什么时候开始有用) 追踪算出 395 的每条最短加法链，看看为什么第四步后有三个数都不能擦掉。[一步步演算](https://tertiozhang.github.io/algebra-in-sk/#numbers/addition-chains) · [证明与规则边界](研究日志.md#L6330)。
 
 [多一种拆法会让分母变小吗](book/zh/natural-numbers.md#多一种拆法会让分母变小吗) 从 1/12 = 1/20 + 1/30 出发，看为什么恰好有 122 种拆法时，最小分母反而比 121 种时小得多。[选一组拆法](https://tertiozhang.github.io/algebra-in-sk/#numbers/unit-fractions) · [完整证明](研究日志.md#L6454)。
@@ -479,7 +481,7 @@ python3 -B verify.py
 
 试运行 `python3 -B research/synthesize.py k 'k=K' --body 1 --all`。待求算子 `k` 和基本组合子 `K` 分属不同类型，只有 `k = K` 通过。若没有声明 `k` 待求，它就是自由变量。
 
-`verify.py` 运行 212 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 运行 213 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

@@ -3697,6 +3697,54 @@ Four terms give at most five shortest sums. So five terms really are necessary h
 
 [Step through the live slots](https://tertiozhang.github.io/algebra-in-sk/#numbers/addition-chains) · [Proof and block formula](../../research/addition_chains.md) · [Search and replay](../../research/addition_chains.py)
 
+<!-- step-intervals-start -->
+<a id="step-intervals"></a>
+## Can the same 8 take exactly five steps?
+
+We just counted additions. Now count individual uses of the S and K rules. Give 1 a new spelling `L`, and use `D` for doubling. `J(u,v)` is shorthand for joining two trees.
+
+```text
+I := S K K                   B := S (K S) K
+N := S B                     T := S (K (S I)) K
+L := S (K T) N               D := S S K
+J(u,v) := S u (K v)
+
+D u → S u (K u) = J(u,u)
+```
+
+The last line uses the S rule just once. Look on the right. There are two copies of u. **If u still has work to do, that work has also been copied.**
+
+Write a finished tree as a number and `J` as a plus sign. For instance, `J(1,1)` is already the expanded tree for 2. Displaying it as 2 costs no extra step. Each arrow expands just one D.
+
+```text
+D(D(D(1))) → D(D(2)) → D(4) → 8
+
+D(D(D(1))) → D(D(1)) + D(D(1))
+            → D(2)    + D(D(1))
+            → 4       + D(D(1))
+            → 4       + D(2)
+            → 8
+```
+
+The first route works from the inside and takes three steps. The second makes two copies first, then spends two steps on each, for a total of five. If both copies also duplicate first, it takes seven steps. The final SK trees are identical.
+
+[Try four and six steps](https://tertiozhang.github.io/algebra-in-sk/#numbers/step-intervals). If three and seven steps can both reach normal form, every integer length in between works too. This holds for any finite SK expression. The key is that moving an inner step past an outer one leaves zero, one or two copies of the inner work. Each such exchange changes the length by at most one.
+
+### Why call this tree 8?
+
+`N` adds one. `T` applies its second input to its first. Give a tree a starting value a and an action b to receive the result.
+
+```text
+L a b      →* T (N a) b →* b (N a)
+J(u,v) a b →* u a v b
+J(L,L) a b →* L a L b   →* L (N a) b →* b (N (N a))
+```
+
+`L` adds one to the starting value. `J` lets the left tree pass its result to the right tree. Start at our usual zero `K I`, get the answer back with `I`, then supply f and x. We see eight nested applications of f. This is a separate reading. The three to seven steps above only expand the closed tree.
+
+[General proof and program size](../../research/step_intervals.md) · [Replay](../../research/step_intervals.py)
+<!-- step-intervals-end -->
+
 ## Can one more split give a smaller denominator?
 
 Cut a sheet of paper into 12 equal pieces and take one. Can you cut that piece in two so that each part is itself one of some number of equal pieces of the original sheet? A fraction like `1/12`, with 1 on top, is a **unit fraction**. The two parts may be equal. Swapping them counts as the same split.

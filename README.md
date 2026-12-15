@@ -122,6 +122,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [How many shortest sums are there?](book/en/natural-numbers.md#how-many-shortest-sums-are-there) Add Fibonacci sums by their positions. Two counters find every tie, and the maximum count follows the same Fibonacci sequence. [Try 116](https://tertiozhang.github.io/algebra-in-sk/#numbers/fibonacci) · [Proof](research/zeckendorf.md).
 
+[Can the same 8 take exactly five steps?](book/en/natural-numbers.md#step-intervals) Any two complete SK reductions admit every intermediate length. [Choose a length](https://tertiozhang.github.io/algebra-in-sk/#numbers/step-intervals) · [Proof](research/step_intervals.md)
+
 [When does a third slot save an addition?](book/en/natural-numbers.md#when-does-a-third-slot-save-an-addition) Follow the three values that every shortest program for 395 still needs after four steps. [Replay the schedules](https://tertiozhang.github.io/algebra-in-sk/#numbers/addition-chains) · [Proof and storage rules](research/addition_chains.md).
 
 [Can one more split give a smaller denominator?](book/en/natural-numbers.md#can-one-more-split-give-a-smaller-denominator) Build 1/12 from 1/20 and 1/30, then see why 122 splits need a much smaller minimum denominator than 121. [Try both counts](https://tertiozhang.github.io/algebra-in-sk/#numbers/unit-fractions) · [Proof and search](research/unit_fractions.md)
@@ -477,7 +479,7 @@ In the [solver's notation](research/equation_holes.md#what-a-name-means), an **u
 
 Try `python3 -B research/synthesize.py k 'k=K' --body 1 --all`. Only `k = K` survives. Here `k` is an unknown operator and `K` is a primitive. In a query where `k` is undeclared, it is a free variable.
 
-`verify.py` runs 212 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 213 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=cubes1">
-  <script defer src="actions.js?v=cubes1"></script>
-  <script defer src="symbols.js?v=cubes1"></script>
-  <script defer src="numbers.js?v=cubes1"></script>
-  <script defer src="atlas.js?v=cubes1"></script>
+  <link rel="stylesheet" href="lesson.css?v=intervals1">
+  <script defer src="actions.js?v=intervals1"></script>
+  <script defer src="symbols.js?v=intervals1"></script>
+  <script defer src="numbers.js?v=intervals1"></script>
+  <script defer src="atlas.js?v=intervals1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -3231,6 +3231,32 @@ Fix j t c = c (Cut j) t</p>
             <p>Each slot stores an action. Composing two actions with B = S (K S) K adds their repetition counts. The host finds the schedule. The SK term runs it on a fresh action f and a seed x. The cost here counts additions, not SK reductions or memory used by the evaluator.</p>
             <p><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/addition_chains.md">Proof, search bounds and live values</a></p>
             <details><summary>Expanded SK program for this schedule</summary><p class="mdFormula" id="acTerm"></p></details>
+          </details>
+        </section>
+        <section class="logicLab" id="step-intervals" aria-label="SK reduction lengths">
+          <h2>Can we finish in exactly five steps?</h2>
+          <p class="guide">Start with three doubles of 1. Working from the inside takes three steps. Starting on the outside can take seven. Choose any length in between and follow the highlighted double.</p>
+          <div class="logicInputs">
+            <label>Number <select id="siNumber"></select></label>
+            <label>Steps <select id="siLength"></select></label>
+          </div>
+          <div id="siPanel" aria-live="polite">
+            <div id="siProgress"></div>
+            <div id="siTree"></div>
+            <div id="siHint"></div>
+          </div>
+          <div class="logicInputs">
+            <button type="button" id="siReset">Restart</button>
+            <button type="button" id="siPrev">Previous</button>
+            <button type="button" id="siNext">Next step</button>
+          </div>
+          <p>Each D is S S K. In one S step, D u becomes S u (K u), written here as (u + u). An unfinished u leaves two copies of its remaining work. A number abbreviates an already reduced subtree.</p>
+          <details>
+            <summary>What counts as one step?</summary>
+            <p>Contract one occurrence of S or K in a tree. The two copies have independent positions. The browser replays each selected path and checks the final number by applying it to zero, I, f and x. Those reading steps are separate.</p>
+            <p>For any finite SK term, if two complete reductions take a and b steps, every integer between them is also possible. This does not say that every strategy finishes.</p>
+            <p><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/step_intervals.md">Proof and construction</a></p>
+            <details><summary>Current SK term</summary><p id="siRaw" class="mdFormula"></p></details>
           </details>
         </section>
         <section class="logicLab" id="unit-fractions" aria-label="Unit fractions">

@@ -209,6 +209,7 @@ function select() {
     if (view === "coin-frontier") $("coin-frontier").scrollIntoView({block:"start"});
     if (view === "fibonacci") $("fibonacci").scrollIntoView({block:"start"});
     if (view === "addition-chains") $("addition-chains").scrollIntoView({block:"start"});
+    if (view === "step-intervals") $("step-intervals").scrollIntoView({block:"start"});
     if (view === "unit-fractions") $("unit-fractions").scrollIntoView({block:"start"});
     if (view === "pythagorean") $("pythagorean").scrollIntoView({block:"start"});
     if (view === "divisor-sums") $("divisor-sums").scrollIntoView({block:"start"});

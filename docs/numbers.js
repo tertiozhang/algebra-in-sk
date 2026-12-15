@@ -6069,6 +6069,50 @@
   el("acEnd").onclick = () => { acStep = acPlan.rows.length-1; acDisplay(); };
   acChange();
 
+  const siRun = Symbolic.intervalTools(SK_NUMBERS);
+  const siNumber = el("siNumber"), siLength = el("siLength");
+  let siFrames, siIndex;
+  function siDraw() {
+    const {text,term} = siFrames[siIndex];
+    const last = siIndex === siFrames.length-1;
+    el("siProgress").textContent = "Step " + siIndex + " of " + siLength.value;
+    const tree = el("siTree");
+    if (last) {
+      tree.textContent = text;
+      el("siHint").textContent = "Normal form reached. The SK reader confirms " + text + ".";
+    } else {
+      const [left,focus,right] = text.split(/[\[\]]/);
+      const mark = document.createElement("mark");
+      mark.textContent = focus;
+      tree.replaceChildren(left, mark, right);
+      el("siHint").textContent = focus.slice(1).includes("D")
+        ? "This step copies unfinished work."
+        : "Both copies will already be in normal form.";
+    }
+    el("siRaw").textContent = term;
+    el("siPrev").disabled = el("siReset").disabled = siIndex === 0;
+    el("siNext").disabled = last;
+  }
+  function siStart() {
+    siFrames = siRun(+siNumber.value, +siLength.value);
+    siIndex = 0;
+    siDraw();
+  }
+  function siOptions() {
+    const keys = Object.keys(SK_NUMBERS.stepIntervals.examples[siNumber.value].paths);
+    siLength.replaceChildren(...keys.map(k => new Option(k,k)));
+    siLength.selectedIndex = Math.floor(keys.length/2);
+    siStart();
+  }
+  for (const n of Object.keys(SK_NUMBERS.stepIntervals.examples)) siNumber.add(new Option(n,n));
+  siNumber.value = "8";
+  siNumber.onchange = siOptions;
+  siLength.onchange = siStart;
+  el("siNext").onclick = () => { siIndex++; siDraw(); };
+  el("siPrev").onclick = () => { siIndex--; siDraw(); };
+  el("siReset").onclick = () => { siIndex=0; siDraw(); };
+  siOptions();
+
   const uf = SK_NUMBERS.unitFractions, ufRead = Symbolic.fractionTools(SK_NUMBERS);
   const ufN = el("ufN"), ufPair = el("ufPair"), ufTarget = el("ufTarget");
   for (const n of Object.keys(uf.samples)) ufN.add(new Option(n,n));
