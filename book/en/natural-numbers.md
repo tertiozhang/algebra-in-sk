@@ -8072,6 +8072,48 @@ Eight well-chosen arrows on this deck can rule out every individual prime swap. 
 [Proof and independent check](../../research/successor_clues.md) · [Replay](../../research/successor_clues.py)
 <!-- successor-clues-end -->
 
+<!-- divisor-arrows-start -->
+<a id="divisor-arrows"></a>
+## Which card divides the other?
+
+Write 1 through 8 on cards. Join two cards if one number divides the other. For example, join 2 and 6 because 2 × 3 = 6. Then erase the numbers and the arrowheads. Can we still tell which card to pick when we multiply two cards?
+
+### Reading multiplication from arrows
+
+Keep `Eq` from the [previous puzzle](#successor-clues). `Plus` adds natural numbers. `Eq (Plus i j) k hit miss` gives `hit` if i + j = k and `miss` otherwise.
+
+```text
+B    := S (K S) K
+Plus := B S (B B)
+Eq m n := Q m n (K (K 0)) (K K) 0
+```
+
+With the arrows in place we can see a chain 2 → 4 → 8. Each arrow points from a divisor to a multiple, so there is also an arrow 2 → 8. Count how many cards in this chain divide each number, including the card itself. We get one for 2, two for 4 and three for 8. These are the numbers of copies of the prime 2 in their factorizations.
+
+```text
+2 × 2     Eq (Plus 1 1) 2 hit miss ⇒ hit
+2 × 2     Eq (Plus 1 1) 3 hit miss ⇒ miss
+2 × 4     Eq (Plus 1 2) 3 hit miss ⇒ hit
+```
+
+Check each prime this way. Pick the card matching every count. If none matches, the product is outside the deck.
+
+### Why does the twelfth card settle it?
+
+In the eight-card deck, 4 and 8 are joined only to each other and to 1 and 2. Swap their names and every line stays in place. The lines alone cannot tell us which card to choose for 2 × 2. Adding 9, 10 and 11 still fails to distinguish them.
+
+With twelve cards, 1 is the card joined to every other card. The next most connected card is 2. This identifies the even cards too. Every line between an odd and an even card must point from odd to even. Here are two deductions, using the original names so we can follow along.
+
+1. We know 3 → 12. If 12 → 4, we would need 3 → 4. There is no such line. So 4 → 12.
+2. If 8 → 4, we would now need 8 → 12. That line is missing too. So 4 → 8.
+
+**The arrival of 12 separates 4 from 8. At 16, the cards 8 and 16 become indistinguishable.** It takes 24 = 3 × 8 to separate them.
+
+In any deck of at least eight cards, take the largest power of two present and call half of it a. If 3a is absent, the only uncertain arrow is the one between a and 2a. Once 3a is present every arrow is determined. We can then recover the entire multiplication table even if some primes still have no individual names.
+
+[Proof and smaller decks](../../research/divisor_arrows.md) · [Replay both eight-card tables and the twelve-card table](../../research/divisor_arrows.py)
+<!-- divisor-arrows-end -->
+
 <!-- product-sum-start -->
 ## How many ways can the same minimum win?
 
