@@ -11,6 +11,57 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const run = Symbolic.signedPowerTools(SK_NUMBERS), best = new Map();
+  function visit(k,value,row) {
+    if (k === 0) {
+      let a = best.get(value);
+      if (!a || row.length < a[0].length) best.set(value,a=[]);
+      if (!a.length || row.length === a[0].length) a.push(row);
+      return;
+    }
+    visit(k>>1,value,row);
+    visit(k>>1,value+k,[...row,k]);
+    visit(k>>1,value-k,[...row,-k]);
+  }
+  visit(256,0,[]);
+  for (let n=0;n<256;n++) {
+    const {sums,count,cost,sign,halvings} = run(n), rows = best.get(n);
+    assert.equal(sign,halvings%2 ? "yes" : "no");
+    if (n === 11 || n === 27) assert.equal(halvings,n === 11 ? 5 : 4);
+    assert.deepEqual(Array.from(sums,String).sort(),rows.map(String).sort());
+    assert.equal(count,rows.length);
+    assert.equal(cost,rows[0].length);
+  }
+  // For an odd target, can the last k instructions settle whether
+  // both signs occur? Examine all three possible incoming comparisons.
+  for (let k=2;k<=6;k++) {
+    const mixed=[];
+    for (let r=1;r<2**k;r+=2) {
+      const modes = new Set();
+      for (let prefix=0;prefix<4;prefix++) {
+        const sums = run(prefix*2**k+r).sums;
+        const units = new Set(sums.map(row=>row.at(-1)));
+        assert.ok(units.has(r%4 === 1 ? 1 : -1));
+        modes.add(units.size);
+      }
+      if (modes.size === 2) mixed.push(r);
+    }
+    const alternating = [0,1].map(start=>{
+      let m=0;
+      for (let i=0;i<k-1;i++) m=2*m+((start+i)%2);
+      return 2*m+1;
+    });
+    assert.deepEqual(mixed,alternating);
+  }
+  for (const [n,w,c] of [[179,5,8],[717,6,13],[2867,7,21]]) {
+    const {sums,count,cost} = run(n);
+    assert.equal(count,c);
+    assert.equal(cost,w);
+    assert.equal(new Set(sums.map(String)).size,c);
+  }
+}
+
+{
   const rows=Symbolic.cubeProductTools(SK_NUMBERS);
   const flags=(n,m)=>Array.from({length:n},(_,i)=>!!(m & (1<<i)));
   const toMask=xs=>xs.reduce((s,x,i)=>s+(x?1<<i:0),0);

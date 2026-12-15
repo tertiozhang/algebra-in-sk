@@ -6069,6 +6069,42 @@
   el("acEnd").onclick = () => { acStep = acPlan.rows.length-1; acDisplay(); };
   acChange();
 
+  const powerRead = Symbolic.signedPowerTools(SK_NUMBERS);
+  const powerTarget = el("powTarget"), powerFilter = el("powFilter");
+  for (const n of [...Array.from({length:63},(_,i)=>i+1),107,179,717,2867])
+    powerTarget.add(new Option(n,n));
+  powerTarget.value = "11";
+  function drawPowers() {
+    const n = +powerTarget.value, mode = powerFilter.value;
+    const {sums,count,cost,sign,value,halvings,term} = powerRead(n);
+    el("powRule").textContent = value === null ? "Even targets leave 1 out." :
+      "3 × "+n+(value>3*n ? " + 1" : " − 1")+" = "+value+". Halve "+halvings+
+      " times to reach "+(value/2**halvings)+". "+(sign === "yes" ?
+        "The count is odd, so both signs of 1 win." :
+        "The count is even, so only one sign of 1 wins.");
+    el("powSummary").textContent = count + (count === 1 ? " shortest sum" : " shortest sums")
+      + " · " + cost + (cost === 1 ? " term" : " terms") + (count === 1 ? "" : " each");
+    const list = el("powSums");
+    list.replaceChildren();
+    for (const row of sums) {
+      if (mode !== "all" && !row.includes(+mode)) continue;
+      const line = document.createElement("div");
+      line.append(n+" = ");
+      row.forEach((value,i)=>{
+        const part = document.createElement("span");
+        part.textContent = (i === 0 ? "" : value > 0 ? "+ " : "− ")+Math.abs(value);
+        if (Math.abs(value) === 1) part.className = value > 0 ? "powPlus" : "powMinus";
+        line.append(part);
+      });
+      list.append(line);
+    }
+    if (!list.childElementCount)
+      list.textContent = n%2 ? "No shortest sum uses this sign for 1." : "Even targets always leave 1 out.";
+    el("powTerm").textContent = term;
+  }
+  powerTarget.onchange = powerFilter.onchange = drawPowers;
+  drawPowers();
+
   const schur = Symbolic.schurTools(SK_NUMBERS);
   const schurK = el("schurK"), schurPattern = el("schurPattern");
   let schurCase, schurRow, schurAttempt;

@@ -7873,6 +7873,82 @@ Allow four ones and positions 0, 19, 22, 27 work. Minimize the number itself and
 [Full check and generalization](../../research/sparse_digits.md) · [Replay](../../research/sparse_digits.py)
 <!-- sparse-digits-end -->
 
+<!-- signed-powers-start -->
+<a id="signed-powers"></a>
+## Why does 11 have three shortest sums, but 27 only one?
+
+Take the numbers 1, 2, 4, 8, 16, 32, … Each is twice the previous one. Use each at most once. You can add it or subtract it. How few numbers will make the target? For example, 8+4+2+1 takes four terms to make 15. The sum 16−1 takes only two.
+
+### Write the number as a sequence of actions
+
+Start with an empty sequence. `U` doubles the current value. `V` doubles it and adds one. Inside the brackets z is the starting point and u and v are the two actions. Build 11, then prepare two readings. `Ways` asks how many shortest sums we have. `Cost` asks how many terms each needs. [Full SK definition of Read](../../research/signed_powers.md#closed-sk-program)
+
+```text
+Empty := [zuv] z
+U     := [wzuv] u (w z u v)
+V     := [wzuv] v (w z u v)
+W₁₁   := V (V (U (V Empty)))
+
+I    := S K K
+B    := S (K S) K
+Add  := B S (B B)
+Next := S B
+Zero := K I
+Ways := [w] Read w I I I I Add
+Cost := [w] Read w Zero I Next Next K
+```
+
+Read from the innermost parentheses outwards. We build 11 by going 0 → 1 → 2 → 5 → 11. Now give the same sequence to `Read`. Let e stand for the empty sum. The letter d doubles every term, p doubles then adds 1, and m doubles then subtracts 1. At j keep the choices on both sides.
+
+```text
+Read W₁₁ e d p m j
+  →* j (p (p (d (p e)))) (m (d (j (p (p e)) (m (d (p e))))))
+
+11 =  8 + 2 + 1
+   =  8 + 4 − 1
+   = 16 − 4 − 1
+
+Ways W₁₁ f x →* f (f (f x))
+Cost W₁₁ f x →* f (f (f x))
+```
+
+Start with the left branch `p (p (d (p e)))`. From zero we reach 1, 2, 5 and 11. Expanding gives 8+2+1. The right branch contains another j, so it gives two sums.
+
+How do we count them? There is one empty sum. Doubling, adding one or subtracting one preserves the number of choices. At j we add the two counts. To count terms instead, start at zero and charge one for adding or subtracting one. Both sides of j have the same cost, so K can take the left one. **Both answers happen to be 3.** Try 15 for a contrast. It has one shortest sum of two terms.
+
+### Finding one winner and finding them all
+
+11 is odd, so we must use 1. Remove it and every remaining term can be halved.
+
+- Choose +1. This leaves 10. Half is 5, with just one shortest sum, 4+1.
+- Choose −1. This leaves 12. Half is 6, with two shortest sums, 4+2 and 8−2.
+
+Both sides need two terms, so keep both. For 27 we compare 13 with 14. The first needs at least three terms while 14 needs only 16−2. So **27 = 32−4−1** wins alone.
+
+Both 11 and 27 leave remainder 3 on division by 4. Choosing −1 works for both if one winner is enough. Can +1 tie? Even dividing by 16 gives the same remainder, 11, for both numbers. Keep doubling the divisor. Each time exactly two odd remainders still leave the tie question open.
+
+### Can we test both signs without listing the sums?
+
+Check whether the outermost operation in the tree is j. Give j a rule that returns K immediately. Every other case returns No. This skips the choices deeper in the tree.
+
+```text
+No   := K I
+Skip := K No
+Both := [w] Read w No Skip Skip Skip (K (K K))
+
+Both W₁₁ yes no →* yes
+```
+
+Ordinary arithmetic also works. For an odd target, multiply it by 3. Of the two neighbours of the result, take the one divisible by 4. Halve until the number is odd.
+
+- For 11 we get 32 → 16 → 8 → 4 → 2 → 1. Five halvings, an odd count. Both signs work.
+- For 27 we get 80 → 40 → 20 → 10 → 5. Four halvings, an even count. Only one sign works.
+
+The two tests agree for every odd target. [Why count the halvings?](../../research/signed_powers.md#a-halving-test-for-both-signs)
+
+[Choose a target and filter by sign](https://tertiozhang.github.io/algebra-in-sk/#numbers/signed-powers) · [Why two remainders always remain](../../research/signed_powers.md#exactly-two-unresolved-odd-residues)
+<!-- signed-powers-end -->
+
 <!-- schur-boxes-start -->
 <a id="schur-boxes"></a>
 ## Why can 7 take any color, yet 14 take none?
