@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=divisor1">
-  <script defer src="actions.js?v=divisor1"></script>
-  <script defer src="symbols.js?v=divisor1"></script>
-  <script defer src="numbers.js?v=divisor1"></script>
-  <script defer src="atlas.js?v=divisor1"></script>
+  <link rel="stylesheet" href="lesson.css?v=reading1">
+  <script defer src="actions.js?v=reading1"></script>
+  <script defer src="symbols.js?v=reading1"></script>
+  <script defer src="numbers.js?v=reading1"></script>
+  <script defer src="atlas.js?v=reading1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1444,6 +1444,32 @@ Meet  := [p q] p q (S K)</pre>
             <p id="sbVerdict"></p>
           </div>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/sum_boxes.md">Why two commuting pairs force all four ↗</a>
+        </section>
+        <section class="logicLab" id="two-readings" aria-labelledby="trHeading">
+          <h2 id="trHeading">Can two answers recover a whole rule?</h2>
+          <p class="guide">Two boxes make each total from 0 to 23 exactly once. The left box contains 1. A hidden rule F tells you the left part of each total. Try rules 1 and 2. Both give 5 at 23.</p>
+          <div class="logicInputs">
+            <label>Hidden rule <select id="trRule"></select></label>
+            <label>Predict at <select id="trTarget"></select></label>
+          </div>
+          <div aria-live="polite">
+            <div id="trCards">
+              <div><strong id="trFirst"></strong><span id="trRemain"></span></div>
+              <div><strong id="trSecond"></strong><span>1 rule fits both</span></div>
+            </div>
+            <p id="trPredict" class="mdFormula"></p>
+            <p id="trCompare"></p>
+            <p id="trEnd"></p>
+          </div>
+          <details>
+            <summary>Reveal the two boxes and how recovery works</summary>
+            <p id="trBoxes" class="mdFormula"></p>
+            <p>Read the two answers together. If both are even or both are odd, remove one binary place by halving and rounding down. An odd pair keeps that place. An even pair skips it.</p>
+            <p>If their parities differ, a place with three choices comes next. Add the answers and divide by 3. The remainder tells whether to keep that place. The quotient tells which higher places to keep. Stop when both answers are zero.</p>
+            <p>The prediction uses just the two answers. A separate run evaluates the original rule at your target to check the prediction.</p>
+            <a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/two_readings.md">Why these two totals work for every interval of size 3 × 2ᵏ</a>
+            <details><summary>Expanded SK expression for Recover</summary><p id="trTerm" class="mdFormula"></p></details>
+          </details>
         </section>
         <section class="logicLab" id="pair-sums" aria-labelledby="pairSumHeading">
           <h2 id="pairSumHeading">Can you recover eight numbers from their pair sums?</h2>

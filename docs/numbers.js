@@ -2662,6 +2662,27 @@
   };
   changeLastSquare();
 
+  const twoReadings = Symbolic.twoReadingTools(SK_NUMBERS);
+  const trRule = el("trRule"), trTarget = el("trTarget");
+  for (let i=0;i<twoReadings.count;i++) trRule.add(new Option(i+1,i));
+  for (let x=0;x<24;x++) trTarget.add(new Option(x,x));
+  trTarget.value="11";
+  function drawReadings() {
+    const x = +trTarget.value;
+    const {boxes,u,v,end,predicted,actual,remaining,endpoint} = twoReadings.inspect(+trRule.value,x);
+    el("trFirst").textContent = "F(7) = "+u;
+    el("trSecond").textContent = "F(15) = "+v;
+    el("trRemain").textContent = remaining+(remaining===1 ? " rule fits" : " rules fit")+" so far";
+    el("trPredict").textContent = "Recover "+u+" "+v+" "+x+"  ⇒  "+predicted;
+    el("trCompare").textContent = "Checked against the hidden rule. "+x+" = "+actual+" + "+(x-actual)+".";
+    el("trEnd").textContent = "At the last total, F(23) = "+end+". "+
+      (endpoint===1 ? "Only this rule gives that answer." : endpoint+" rules give that same answer.");
+    el("trBoxes").textContent = "Left  {"+boxes[0].join(", ")+"}\nRight {"+boxes[1].join(", ")+"}";
+  }
+  trRule.onchange = trTarget.onchange = drawReadings;
+  el("trTerm").textContent = twoReadings.term;
+  drawReadings();
+
   const sumBoxes = Symbolic.sumBoxTools(SK_NUMBERS);
   const sbSize = el("sbSize"), sbAB = el("sbAB"), sbCD = el("sbCD"), sbInput = el("sbInput");
   let sbPaths, sbModel;

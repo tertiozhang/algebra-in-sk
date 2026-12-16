@@ -9529,6 +9529,51 @@ The same 6 splits as 4 + 2 and as 1 + 5. Take the blue part 1 first. Its red par
 
 For green and gold the two orders both give 0 at 6. One example cannot establish agreement everywhere. The final 20 says every input from 0 through 19 has been checked. These two operators **commute**. There are four ways to pair a color from the first rule with one from the second. If any two pairs commute, the other two must commute too. [Change the rules](https://tertiozhang.github.io/algebra-in-sk/#numbers/sum-boxes) · [General proof](../../research/sum_boxes.md#why-two-commuting-pairs-force-all-four)
 
+<!-- two-readings-start -->
+<a id="two-readings"></a>
+## Can two answers recover a whole rule?
+
+Take one card from each of two boxes. The totals cover 0 through 23 exactly once, with no other sums. We know the left box contains 1. Someone hides the boxes but will answer “How much did the left box contribute to this total?” There are 20 possible rules.
+
+Reuse `Project` from the last section. Give it a factor list and a selector. `K` picks the left part. `Pred` takes the predecessor. `Recover` takes two answers and returns a rule that we can apply to other totals. [Full SK definitions](../../research/two_readings.md#closed-sk-terms)
+
+```text
+P := Project [2,2,2,3] K
+Q := Project [6,4] K
+
+Learn := [nh] Recover (h (Pred (n 2))) (h (Pred (B 2 (n 2))))
+B := S (K S) K
+```
+
+Here `3 2` is 2 to the third power, or 8. The expression `B 2 8` multiplies 2 by 8 to give 16. Subtract one from each to get the two totals to ask about, **7 and 15**.
+
+```text
+P 23 ⇒ 5              Q 23 ⇒ 5
+
+P 7  ⇒ 5              Q 7  ⇒ 1
+P 15 ⇒ 5              Q 15 ⇒ 3
+
+Learn 3 P 11 ⇒ 1      Learn 3 Q 11 ⇒ 5
+Recover 5 5 11 ⇒ 1    Recover 1 3 11 ⇒ 5
+```
+
+Look at the first line. Both rules give 5 at the last total, 23. That answer leaves us unsure. Ask about 7 and 15 instead. Feed the two answers to `Recover`. It predicts that 11 splits as **1 + 10** under the first rule and **5 + 6** under the second.
+
+### What do the two answers tell us?
+
+Follow the second pair of answers, 1 and 3.
+
+1. Both answers are odd. Keep the remainder on division by 2. Dividing 11 by 2 gives a remainder of 1 and a quotient of 5. Halve the answers and round down to get 0 and 1.
+2. One answer is odd and one is even. Now we group by 3. Add the answers. Their sum 1 leaves remainder 1 on division by 3, so keep this place too. Our previous quotient 5 leaves remainder 2 on division by 3. Since we halved once, this 2 counts double.
+3. The sum of the answers divided by 3 has quotient zero. Nothing higher remains to keep. We get 1 + 2 × 2 = 5.
+
+Why 7 and 15? Each is one below a power of two. When we group by 2 both leave 1. When we group by 3 we have 7 = 3 × 2 + 1 and 15 = 3 × 5 + 0. The quotients 2 and 5 share out the places 1, 2 and 4 perfectly. One takes 2 and the other takes 1 and 4.
+
+Replace 24 by 48, 96 or 192. Ask about 15 and 31, 31 and 63, or 63 and 127, respectively. Keep doubling the size of the interval. Two questions always suffice, while no single choice of total guarantees success. We rely on the specified interval sizes and on every total having exactly one split.
+
+[Change the hidden rule](https://tertiozhang.github.io/algebra-in-sk/#numbers/two-readings) · [Why one question falls short](../../research/two_readings.md#why-no-single-input-works)
+<!-- two-readings-end -->
+
 ## Does every way of splitting end with the same number of boxes?
 
 Last time the sums filled an interval. Now leave out 2, 12 and 13 from the numbers 0 through 14. Each remaining total must still occur exactly once. There are two ways to finish the job.

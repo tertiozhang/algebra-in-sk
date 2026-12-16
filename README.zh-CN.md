@@ -238,6 +238,8 @@
 
 [拆到底都剩一样多的盒子吗？](book/zh/natural-numbers.md#拆到底都剩一样多的盒子吗) 去掉三个和，同一集合能彻底拆成两盒或三盒。[从十二个输入到任意大的差距](research/box_lengths.md)
 
+[只问两个总数，能还原整套拆法吗？](book/zh/natural-numbers.md#two-readings) 0 到 23 各有唯一拆法时，只读出 7 和 15 的左盒贡献，SK 算子就能给出任意总数的左盒贡献。区间长度不断翻倍也只需两问。[试一试](https://tertiozhang.github.io/algebra-in-sk/#numbers/two-readings) · [证明](research/two_readings.md)
+
 [哪两盒数能让每个和恰好出现一次？](book/zh/natural-numbers.md#哪两盒数能让每个和恰好出现一次) 把两套拆分算子交给另一个算子，找出第一个顺序有影响的数。四对中为什么只能有零对、一对或四对可交换？[换一组拆法](https://tertiozhang.github.io/algebra-in-sk/#numbers/sum-boxes)
 
 [五个数能告诉我们全部 28 个和吗？](book/zh/natural-numbers.md#五个数能告诉我们全部-28-个和吗) 八个数对称时，从五个读数恢复整张和表。没有对称提示时，最坏要读六处才能判断原数是否唯一。[试着还原三组数](https://tertiozhang.github.io/algebra-in-sk/#numbers/pair-sums)
@@ -501,7 +503,7 @@ python3 -B verify.py
 
 试运行 `python3 -B research/synthesize.py k 'k=K' --body 1 --all`。待求算子 `k` 和基本组合子 `K` 分属不同类型，只有 `k = K` 通过。若没有声明 `k` 待求，它就是自由变量。
 
-`verify.py` 运行 223 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 运行 224 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

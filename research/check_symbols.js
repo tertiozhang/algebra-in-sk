@@ -11,6 +11,29 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const {count,inspect} = Symbolic.twoReadingTools(SK_NUMBERS);
+  const inputs = new Set(), pairs = new Set(), ends = new Set();
+  assert.equal(count,20);
+  for (let i=0;i<count;i++) {
+    const {boxes,path,u,v,end} = inspect(i,11);
+    inputs.add(path.join());
+    pairs.add([u,v].join());
+    ends.add(end);
+    const sums = new Map();
+    for (const a of boxes[0]) for (const b of boxes[1]) sums.set(a+b,a);
+    assert.equal(sums.size,24);
+    assert.equal(sums.get(7),u);
+    assert.equal(sums.get(15),v);
+    assert.equal(sums.get(23),end);
+    for (let x=0;x<24;x++) assert.equal(inspect(i,x).predicted,sums.get(x));
+  }
+  assert.equal(inputs.size,20);
+  assert.equal(pairs.size,20);
+  assert.equal(ends.size,16);
+  console.log("All 20 projection rules recovered from two readings on 24 totals");
+}
+
+{
   const {deck,values,inspect} = Symbolic.divisorGeneratorTools(SK_NUMBERS);
   const gcd = (x,y)=>y ? gcd(y,x%y) : x;
   assert.deepEqual(Array.from(values),Array.from({length:360},(_,i)=>i+1).filter(x=>360%x===0));

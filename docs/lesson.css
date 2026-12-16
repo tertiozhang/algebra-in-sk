@@ -1065,3 +1065,11 @@
 #dgTrace{margin:.4rem 0;font-family:var(--mono);color:#4334b0}
 #dgTerm{overflow-wrap:anywhere}
 @media(max-width:550px){#dgGrid{grid-template-columns:repeat(4,1fr)}}
+
+#trCards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#trCards div{display:grid;gap:4px;padding:14px;border-radius:10px;color:#393192;background:#eeeefe}
+#trCards div+div{color:#075640;background:#daf4eb}
+#trCards strong{font:600 1.1rem/1.35 var(--mono)}
+#trCards span{font-size:.9rem}
+#trTerm,#trBoxes{overflow-wrap:anywhere}
+#trPredict{padding:10px 14px;background:#f5f6fb;border-radius:9px}

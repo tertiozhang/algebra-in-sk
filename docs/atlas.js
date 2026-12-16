@@ -145,6 +145,7 @@ function select() {
     if (view === "product-windows") $("product-windows").scrollIntoView({block:"start"});
     if (view === "distinct-squares") $("distinct-squares").scrollIntoView({block:"start"});
     if (view === "sum-boxes") $("sum-boxes").scrollIntoView({block:"start"});
+    if (view === "two-readings") $("two-readings").scrollIntoView({block:"start"});
     if (view === "pair-sums") $("pair-sums").scrollIntoView({block:"start"});
     if (view === "fibonacci-entry") $("fibonacci-entry").scrollIntoView({block:"start"});
     if (view === "coprime-gaps") $("coprime-gaps").scrollIntoView({block:"start"});
