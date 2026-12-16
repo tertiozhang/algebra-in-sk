@@ -2,6 +2,8 @@
 
 [English](README.md) · [研究日志](研究日志.md) · [每日回顾](reviews/README.md) · [实验方法与原始数据](EXPERIMENTS.zh-CN.md)
 
+[计算捷径速查](research/shortcuts.md) · [按问题查实验、源码与证明](research/methods.md)
+
 ## 长期研究纲领
 
 从 S、K 两个基本组合子出发，实验性地重构数学，探索数学对象、运算与规律的产生机制，寻找更简单、更统一的数学知识组织方式，并系统地探索现有数学尚未充分涉足的结构。

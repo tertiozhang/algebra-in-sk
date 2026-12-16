@@ -4,6 +4,8 @@
 
 [中文版](README.zh-CN.md) · [Research notebook / 研究日志](研究日志.md) · [Daily reviews in Chinese](reviews/README.md) · [Methods and data / 实验方法](EXPERIMENTS.zh-CN.md)
 
+[Computational shortcuts](research/shortcuts.md) · [Experiment finder](research/methods.md) (both in Chinese, with source links)
+
 ## Long-term research agenda
 
 Starting from the two basic combinators S and K, we aim to reconstruct mathematics through experiments, investigate how mathematical objects, operations and laws arise, find simpler and more unified ways to organize mathematical knowledge, and systematically explore structures that mathematics has yet to study in depth.

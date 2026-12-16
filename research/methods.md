@@ -1,0 +1,274 @@
+# 实验方法速查 · Experiment finder
+
+[计算捷径和适用条件](shortcuts.md) · [验证入口](../verify.py) · [研究日志](../研究日志.md)
+
+按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-16 本次整理时 `verify.py` 列出的 227 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
+
+在浏览器里查中文关键词或模块名。本地可在仓库根目录运行 `rg -i '进位|carry|kummer' research/{shortcuts,methods}.md`。特殊入口另见[通用合成](synthesize.py)、[联立方程](equation_holes.md)、[峰值项大小](reduction_peak.md)、[交替取整](alternating_rounds.md)、[盒子的分解长度](box_lengths.md)和[原生后端](../native/README.md)。
+
+## 自然数表示与规约成本
+
+| 问题或方法 | 源码 | 说明 |
+|---|---|---|
+| 双语教材开篇演算重放 | [book_replay](book_replay.py) | — |
+| 后继、前驱与零测试合成 | [number_steps](number_steps.py) | — |
+| 成对抵消迭代步，比较两个自然数 | [number_order](number_order.py) | — |
+| 一次遍历直接选择小于、等于、大于三支 | [number_choice](number_choice.py) | — |
+| 等价零测试在不同调用位置的代价 | [number_observation](number_observation.py) | — |
+| 零与一互换，比较规约顺序 | [number_flip](number_flip.py) | — |
+| 用同一算子求任意正模数的余数 | [number_remainder](number_remainder.py) | — |
+| 一次遍历同时交出商与余数 | [number_division](number_division.py) | — |
+| 只读足够长的除数前缀判整除 | [number_divisibility](number_divisibility.py) | — |
+| 按倍增块输出后继层 | [number_blocks](number_blocks.py) | — |
+| 最短算式与逐层暴露的成本 | [number_profiles](number_profiles.py) | — |
+| 等值正数在不同算术上下文的成本 | [number_weights](number_weights.py) | — |
+| 单层乘方的快慢会在嵌套中反转 | [number_nested](number_nested.py) | — |
+| 用依赖候选的幂塔测试比较全程成本 | [number_towers](number_towers.py) | [说明](number_towers.md) |
+| 比较所有提前停止位置的成本 | [number_prefixes](number_prefixes.py) | [说明](number_prefixes.md) |
+| 不展开整个幂块就比较前缀差 | [number_prefix_blocks](number_prefix_blocks.py) | [说明](number_prefix_blocks.md) |
+
+## 丢番图方程与两平方和
+
+| 问题或方法 | 源码 | 说明 |
+|---|---|---|
+| 同一方程换坐标，比较首解 | [diophantine_squares](diophantine_squares.py) | [说明](diophantine_squares.md) |
+| 目标减半时交换首解的排序要求 | [square_descent](square_descent.py) | [说明](square_descent.md) |
+| 目标除四，解的坐标同时减半 | [square_quarter](square_quarter.py) | [说明](square_quarter.md) |
+| 保留四的幂因子，避开一元前缀读取下界 | [square_guard](square_guard.py) | [说明](square_guard.md) |
+| 只问坐标性质时，先编译余数问题 | [square_questions](square_questions.py) | [说明](square_questions.md) |
+| 有限判据检查首解是否因顺序改变 | [square_orders](square_orders.py) | [说明](square_orders.md) |
+| 用 Pell 变换生成解对，测试遍历顺序 | [square_moduli](square_moduli.py) | [说明](square_moduli.md) |
+| 在余数格之间构造小型判别证据 | [square_stars](square_stars.py) | [说明](square_stars.md) |
+| 反向运行 Pell 步，指定末端格子 | [square_rewind](square_rewind.py) | [说明](square_rewind.md) |
+| 只枚举靠近上界平方的窗口 | [square_windows](square_windows.py) | [说明](square_windows.md) |
+| 按模四格子包装已有搜索器 | [square_grids](square_grids.py) | [说明](square_grids.md) |
+| 用等差数列覆盖候选，比较最小网格 | [square_covers](square_covers.py) | [说明](square_covers.md) |
+| 短路组合搜索，同一顺序下改变括号 | [square_brackets](square_brackets.py) | [说明](square_brackets.md) |
+| 相同上界收缩成一节点，比较提问次数与 SK 步数 | [square_ties](square_ties.py) | [说明](square_ties.md) |
+| 按素因子指数奇偶读最小乘数 | [prime_readings](prime_readings.py) | [说明](prime_readings.md) |
+
+## 整除、循环与可逆表示
+
+| 问题或方法 | 源码 | 说明 |
+|---|---|---|
+| 欧几里得余数迭代与 Bézout 系数 | [euclid](euclid.py) | [说明](euclid.md) |
+| 用生成函数流计数非负表示 | [forward_steps](forward_steps.py) | [说明](forward_steps.md) |
+| 整数分拆，等份合并与拆开 | [partitions](partitions.py) | [说明](partitions.md) |
+| 通过逆序对读置换奇偶 | [permutation_sign](permutation_sign.py) | [说明](permutation_sign.md) |
+| 按旋转轨道计项链 | [necklaces](necklaces.py) | [说明](necklaces.md) |
+| 用杨辉三角首个非零余数定位因子 | [pascal](pascal.py) | [说明](pascal.md) |
+| 合并两套周期日程 | [clock_meet](clock_meet.py) | [说明](clock_meet.md) |
+| 有理数编码成两种动作的路径 | [rational_paths](rational_paths.py) | [说明](rational_paths.md) |
+| 合成使根号二返回的非空路径 | [root_two](root_two.py) | [说明](root_two.md) |
+| 恢复与区间步进可交换的加法映射 | [quadratic_actions](quadratic_actions.py) | [说明](quadratic_actions.md) |
+| 判断自然素数在二次扩张中能否分解 | [quadratic_primes](quadratic_primes.py) | [说明](quadratic_primes.md) |
+| 先取差或先加入根号二，比较四种路径 | [signed_quadratics](signed_quadratics.py) | [说明](signed_quadratics.md) |
+| 用差分或递推计满射 | [surjections](surjections.py) | [说明](surjections.md) |
+| 从全部返回次数剥离真因子贡献 | [period_inversion](period_inversion.py) | [说明](period_inversion.md) |
+| 按循环类型构造置换平方根 | [permutation_roots](permutation_roots.py) | [说明](permutation_roots.md) |
+| 截断减法的迭代根 | [subtraction_roots](subtraction_roots.py) | [说明](subtraction_roots.md) |
+| 用一条恢复律推导并核对四位置证据 | [one_law](one_law.py) | [说明](one_law.md) |
+| 不指定原点的中点运算 | [midpoints](midpoints.py) | [说明](midpoints.md) |
+| 从因数层大小恢复素因子重数 | [divisor_levels](divisor_levels.py) | [说明](divisor_levels.md) |
+| 从无标号整除区间重建乘法 | [divisibility_product](divisibility_product.py) | [说明](divisibility_product.md) |
+| 用阶乘标记辨认素数方向 | [factorial_marks](factorial_marks.py) | [说明](factorial_marks.md) |
+| 用对称量做无减法乘方 | [symmetric_card](symmetric_card.py) | [说明](symmetric_card.md) |
+| 用对称读数区分无序余数对 | [residue_pairs](residue_pairs.py) | [说明](residue_pairs.md) |
+| 由奇因数构造连续正整数和 | [consecutive_runs](consecutive_runs.py) | [说明](consecutive_runs.md) |
+| 只保留不可互相支配的硬币候选 | [coin_frontier](coin_frontier.py) | [说明](coin_frontier.md) |
+| 斐波那契表示直接按下标相加 | [zeckendorf](zeckendorf.py) | [说明](zeckendorf.md) |
+| 加法链和额外寄存器的作用 | [addition_chains](addition_chains.py) | [说明](addition_chains.md) |
+| 正规化路径步数插值，未给最短路算法 | [step_intervals](step_intervals.py) | [说明](step_intervals.md) |
+
+## 乘法、表示与数论判据
+
+| 问题或方法 | 源码 | 说明 |
+|---|---|---|
+| 无和着色，保留可独立填写的位置 | [schur_boxes](schur_boxes.py) | [说明](schur_boxes.md) |
+| 按素因子权重压缩着色表 | [schur_weights](schur_weights.py) | [说明](schur_weights.md) |
+| 权重相加查乘积，越界值共用拒绝位 | [multiplication_labels](multiplication_labels.py) | [说明](multiplication_labels.md) |
+| 用乘积与少量后继关系恢复匿名数字 | [successor_clues](successor_clues.py) | [说明](successor_clues.md) |
+| 从无向可比关系恢复整除方向 | [divisor_arrows](divisor_arrows.py) | [说明](divisor_arrows.md) |
+| 从互素信息限制乘积可能值 | [coprime_cards](coprime_cards.py) | [说明](coprime_cards.md) |
+| 相容商与预先构造的除法动作 | [coprime_quotient](coprime_quotient.py) | [说明](coprime_quotient.md) |
+| 互素商规模的极限界 | [quotient_density](quotient_density.py) | [说明](quotient_density.md) |
+| 带符号幂和的最短表示与并列判据 | [signed_powers](signed_powers.py) | [说明](signed_powers.md) |
+| 用素因子出现模式筛选整除格生成元 | [divisor_generators](divisor_generators.py) | [说明](divisor_generators.md) |
+| 把分数拆成两个单位分数 | [unit_fractions](unit_fractions.py) | [说明](unit_fractions.md) |
+| 合成勾股数的线性生成树 | [pythagorean](pythagorean.py) | [说明](pythagorean.md) |
+| 按素数幂贡献反求因数和的原像 | [inverse_sigma](inverse_sigma.py) | [说明](inverse_sigma.md) |
+| 从素因子读实用数的覆盖范围 | [practical_numbers](practical_numbers.py) | [说明](practical_numbers.md) |
+| 杨辉三角行前缀公因数及必要列 | [pascal_gcd](pascal_gcd.py) | [说明](pascal_gcd.md) |
+| 用少量测试辨认递推的强整除性 | [strong_divisibility](strong_divisibility.py) | [说明](strong_divisibility.md) |
+| 二阶递推的 Lucas 型与几何型分类 | [lucas_triangle](lucas_triangle.py) | [说明](lucas_triangle.md) |
+| 由零出现位置限制可能周期 | [zero_returns](zero_returns.py) | [说明](zero_returns.md) |
+| 对角钩型分拆图的排名 | [diagonal_hooks](diagonal_hooks.py) | [说明](diagonal_hooks.md) |
+| Franklin 对合抵消与欧拉递推 | [franklin](franklin.py) | [说明](franklin.md) |
+| 首个交换决定格路径面积奇偶的配对 | [path_parity](path_parity.py) | [说明](path_parity.md) |
+| 进位块复合，用两次读数重建动作 | [kummer_blocks](kummer_blocks.py) | [说明](kummer_blocks.md) |
+| 小数循环节和稀疏逆向搜索 | [repetends](repetends.py) | [说明](repetends.md) |
+| 斐波那契移位与 Wythoff 数对 | [wythoff](wythoff.py) | [说明](wythoff.md) |
+| 周期信号的差分与最低次数 | [difference_clocks](difference_clocks.py) | [说明](difference_clocks.md) |
+| 用三个活动叶子恢复括号树 | [catalan](catalan.py) | [说明](catalan.md) |
+| 用指数测试分开 Carmichael 数的素因子 | [carmichael](carmichael.py) | [说明](carmichael.md) |
+| 模乘法配对及不动点 | [wilson](wilson.py) | [说明](wilson.md) |
+| 四平方和复合与下降 | [four_squares](four_squares.py) | [说明](four_squares.md) |
+| 不通分就求倒数幂和的二因子次数 | [harmonic](harmonic.py) | [说明](harmonic.md) |
+| 把前缀编译成只等最后输入的选取操作 | [integer_mean](integer_mean.py) | [说明](integer_mean.md) |
+| 共用位置选择器，减少所需算子 | [shared_picks](shared_picks.py) | [说明](shared_picks.md) |
+| 用短循环合成最大阶乘子 | [primitive_roots](primitive_roots.py) | [说明](primitive_roots.md) |
+| 逐位提升多项式根 | [root_lifts](root_lifts.py) | [说明](root_lifts.md) |
+| 用相消堆测量有限博弈 | [heap_probes](heap_probes.py) | [说明](heap_probes.md) |
+| 从无序距离恢复整数刻度尺 | [ruler_distances](ruler_distances.py) | [说明](ruler_distances.md) |
+| 用各余数类首次到达点恢复加法半群 | [semigroup_carries](semigroup_carries.py) | [说明](semigroup_carries.md) |
+| 把钩长禁令的蕴含化为加法可达性 | [core_hooks](core_hooks.py) | [说明](core_hooks.md) |
+| 同和同积的三元组歧义 | [triple_products](triple_products.py) | [说明](triple_products.md) |
+
+## 结构计数与有限判定
+
+| 问题或方法 | 源码 | 说明 |
+|---|---|---|
+| 前缀树上分配可执行路径 | [prefix_paths](prefix_paths.py) | [说明](prefix_paths.md) |
+| 公平随机输入下的精确抽取 | [fair_draws](fair_draws.py) | [说明](fair_draws.md) |
+| 反演整除开关，读取周期 | [divisor_lamps](divisor_lamps.py) | [说明](divisor_lamps.md) |
+| Hilbert 乘法幺半群中的分解 | [hilbert_factors](hilbert_factors.py) | [说明](hilbert_factors.md) |
+| 用 Prüfer 串恢复树边与受限计数 | [prufer_trees](prufer_trees.py) | [说明](prufer_trees.md) |
+| 隔一个出列的圆环与反向大小 | [circle_order](circle_order.py) | [说明](circle_order.md) |
+| 双盘称重的区间覆盖证书 | [balance_weights](balance_weights.py) | [说明](balance_weights.md) |
+| 只传递四个边界计数来拼接铺法 | [domino_strips](domino_strips.py) | [说明](domino_strips.md) |
+| 从循环窗口和恢复圆环标号 | [window_fibers](window_fibers.py) | [说明](window_fibers.md) |
+| 平移与交换构造等幂和 | [power_twins](power_twins.py) | [说明](power_twins.md) |
+| 用有序空位表示稳定的筹码棋盘 | [chip_path](chip_path.py) | [说明](chip_path.md) |
+| 组合数排名和最小阴影反演 | [colex_faces](colex_faces.py) | [说明](colex_faces.md) |
+| 停车函数的队列动作与圆环编码 | [parking_flow](parking_flow.py) | [说明](parking_flow.md) |
+| 耐心排序分堆及长度证据 | [patience_ranks](patience_ranks.py) | [说明](patience_ranks.md) |
+| 从各素因子次数读任意进制的阶乘尾零 | [factorial_zeros](factorial_zeros.py) | [说明](factorial_zeros.md) |
+| 偶完全数的真因数子集等式 | [perfect_divisors](perfect_divisors.py) | [说明](perfect_divisors.md) |
+| 用幂等余数拆互素因子块 | [idempotent_splits](idempotent_splits.py) | [说明](idempotent_splits.md) |
+| 首个幂等幂与后续乘方轨道 | [power_arrivals](power_arrivals.py) | [说明](power_arrivals.md) |
+| 把 Markov 解的路径用作数字或列操作 | [markov_routes](markov_routes.py) | [说明](markov_routes.md) |
+| 用带符号因子流读分圆多项式系数 | [cyclotomic_streams](cyclotomic_streams.py) | [说明](cyclotomic_streams.md) |
+| 用有限前缀判定无限周期流相等 | [exact_covers](exact_covers.py) | [说明](exact_covers.md) |
+| 由有限窗口求整系数多项式固定因子 | [fixed_divisors](fixed_divisors.py) | [说明](fixed_divisors.md) |
+| 多项式在各素数幂上的置换判据 | [permutation_lifts](permutation_lifts.py) | [说明](permutation_lifts.md) |
+| 按本原方向计可见格点 | [visible_patches](visible_patches.py) | [说明](visible_patches.md) |
+| 由边界步行读面积与格点 | [lattice_area](lattice_area.py) | [说明](lattice_area.md) |
+| 从度数清单构造简单图 | [degree_lists](degree_lists.py) | [说明](degree_lists.md) |
+| 用剩余出口组织循环通用词 | [word_rings](word_rings.py) | [说明](word_rings.md) |
+| 增广匹配或给出短缺证据 | [distinct_representatives](distinct_representatives.py) | [说明](distinct_representatives.md) |
+| 允许不同素数代表的最小公共乘数 | [prime_multiplier](prime_multiplier.py) | [说明](prime_multiplier.md) |
+| 从两两最大公因数恢复不同标号 | [gcd_recovery](gcd_recovery.py) | [说明](gcd_recovery.md) |
+| 给定互素模式寻找素数支持 | [prime_pairs](prime_pairs.py) | [说明](prime_pairs.md) |
+| 从连续最大公因数表重建起点 | [gcd_windows](gcd_windows.py) | [说明](gcd_windows.md) |
+| 最大置换阶问题中的不同循环长度 | [distinct_cycles](distinct_cycles.py) | [说明](distinct_cycles.md) |
+| 由两段小数恢复分母的素数幂划分 | [midy](midy.py) | [说明](midy.md) |
+| 合并局部指数约束寻找稀疏十进制倍数 | [sparse_digits](sparse_digits.py) | [说明](sparse_digits.md) |
+| 等和积表示的最少项数 | [product_sum](product_sum.py) | [说明](product_sum.md) |
+| 用预算的最大可达值剪去加法拆分 | [integer_complexity](integer_complexity.py) | [说明](integer_complexity.md) |
+| 贪心排除三项等比数列 | [greedy_ratios](greedy_ratios.py) | [说明](greedy_ratios.md) |
+| 延迟辨认素数标签所需的最少记忆 | [late_labels](late_labels.py) | [说明](late_labels.md) |
+| 由相对因子拆两个单位分数 | [opposite_divisors](opposite_divisors.py) | [说明](opposite_divisors.md) |
+| 用真因数和迭代检验友爱数 | [amicable](amicable.py) | [说明](amicable.md) |
+| 两种进制全一数的轨道 | [repunit_orbits](repunit_orbits.py) | [说明](repunit_orbits.md) |
+| 零一倍数的末尾约束 | [suffix_tests](suffix_tests.py) | [说明](suffix_tests.md) |
+| 特定奇异数族的首次越界测试 | [weird_numbers](weird_numbers.py) | [说明](weird_numbers.md) |
+| 折半计数因数等和分拆 | [divisor_halves](divisor_halves.py) | [说明](divisor_halves.md) |
+| 差分计数匹配并单独求奇偶性 | [gcd_assignments](gcd_assignments.py) | [说明](gcd_assignments.md) |
+| 按素数求杨辉三角行最小公倍数 | [pascal_lcm](pascal_lcm.py) | [说明](pascal_lcm.md) |
+| 从因数个数反推最小整数 | [least_divisor_counts](least_divisor_counts.py) | [说明](least_divisor_counts.md) |
+| 从生成函数系数恢复允许的部件 | [partition_alphabets](partition_alphabets.py) | [说明](partition_alphabets.md) |
+| 按素数幂阈值反求斐波那契首次整除位置 | [fibonacci_entry](fibonacci_entry.py) | [说明](fibonacci_entry.md) |
+| 由两两和及其重数恢复原集合 | [pair_sums](pair_sums.py) | [说明](pair_sums.md) |
+
+## 表示、乘积、几何与探针
+
+| 问题或方法 | 源码 | 说明 |
+|---|---|---|
+| 按有序因数分解生成唯一和的两盒 | [sum_boxes](sum_boxes.py) | [说明](sum_boxes.md) |
+| 洗牌最大词、重数探针及奇偶捷径 | [shuffle_probe](shuffle_probe.py) | [说明](shuffle_probe.md) |
+| Lyndon 分解与两次入栈合并判据 | [lyndon](lyndon.py) | [说明](lyndon.md) |
+| 按行列错位分类圆环的唯一和 | [cyclic_boxes](cyclic_boxes.py) | [说明](cyclic_boxes.md) |
+| 用两次读数重建整条投影 | [two_readings](two_readings.py) | [说明](two_readings.md) |
+| 不同平方数的子集和 | [distinct_squares](distinct_squares.py) | [说明](distinct_squares.md) |
+| 用局部窗口反演连续三项乘积 | [product_windows](product_windows.py) | [说明](product_windows.md) |
+| 反演树动作，构造修正或给出次数障碍 | [forest_inverse](forest_inverse.py) | [说明](forest_inverse.md) |
+| 两三角数表示的乘法与提升 | [triangular_pairs](triangular_pairs.py) | [说明](triangular_pairs.md) |
+| 按子集公因数合成幂满数的乘法 | [full_products](full_products.py) | [说明](full_products.md) |
+| 逐素数处理幂满数内部的公倍数 | [full_multiples](full_multiples.py) | [说明](full_multiples.md) |
+| 先约简指数族再找相邻光滑数 | [smooth_pairs](smooth_pairs.py) | [说明](smooth_pairs.md) |
+| 用互素块追踪平方子乘积 | [square_subsets](square_subsets.py) | [说明](square_subsets.md) |
+| 用剩余类状态计立方子乘积 | [cube_products](cube_products.py) | [说明](cube_products.md) |
+| 受条件限制的折半与整除反链 | [primitive_moves](primitive_moves.py) | [说明](primitive_moves.md) |
+| 整除链长度受限的最大子集 | [divisor_layers](divisor_layers.py) | [说明](divisor_layers.md) |
+| 按素数幂块反演欧拉函数 | [inverse_totients](inverse_totients.py) | [说明](inverse_totients.md) |
+| 一次迭代和两个相邻读数生成整数边三角形 | [triangle_paths](triangle_paths.py) | [说明](triangle_paths.md) |
+| 从平方距离检验整数网格嵌入 | [heron_grid](heron_grid.py) | [说明](heron_grid.md) |
+| 用乘子轨道剪枝循环差集 | [cyclic_plane](cyclic_plane.py) | [说明](cyclic_plane.md) |
+| 从直线和恢复点权 | [line_sums](line_sums.py) | [说明](line_sums.md) |
+| 用新素数提升互素余数间隔 | [coprime_gaps](coprime_gaps.py) | [说明](coprime_gaps.md) |
+| 单一状态机区分迭代次数 | [count_separation](count_separation.py) | — |
+| 组合独立时钟的读数 | [parallel_counts](parallel_counts.py) | — |
+| 由耦合移位恢复带进位加法 | [carry_groups](carry_groups.py) | — |
+
+## 代数结构、状态与有限观察
+
+| 问题或方法 | 源码 | 说明 |
+|---|---|---|
+| 用首尾变量压缩矩形带表达式 | [first_last](first_last.py) | — |
+| 从无标号矩形带恢复正方形对称 | [square](square.py) | — |
+| 对八个正方形程序合成复合与逆 | [program_group](program_group.py) | — |
+| 三重迭代器的有限重写封闭证书 | [cube_certificate](cube_certificate.py) | — |
+| 同一项的二元投影和一元用途 | [partial_extensions](partial_extensions.py) | — |
+| 用部分应用实现有限后继 | [observable_states](observable_states.py) | — |
+| 判断一元映射能否来自二元运算的部分应用 | [row_factor](row_factor.py) | — |
+| 从直接 SK 应用辨认隐藏群 | [hidden_groups](hidden_groups.py) | — |
+| 保留重置与拼接时可区分的颜色 | [color_capacity](color_capacity.py) | — |
+| 从状态恢复构造器再复用 | [recover_builder](recover_builder.py) | — |
+| 不同可读编码上的一致恢复 | [uniform_recovery](uniform_recovery.py) | — |
+| 带布尔观察的循环映射 | [marked_cycle](marked_cycle.py) | — |
+| 重置决策树的成本证书 | [cycle_order](cycle_order.py) | — |
+| 不知道周期长度时寻找首个标记 | [first_mark](first_mark.py) | — |
+| 无限流在不同读法下的相等 | [stream_equality](stream_equality.py) | — |
+| 由单向流的操作表示整数环 | [stream_integers](stream_integers.py) | — |
+| 从局部抵消到二次整数环 | [quadratic_words](quadratic_words.py) | — |
+| 用自由群字测试平方规则的结合律 | [free_products](free_products.py) | — |
+| 用栈辨认结合律并恢复字 | [associativity_probe](associativity_probe.py) | — |
+| 利用结合律询问恢复自由群字 | [probe_grid](probe_grid.py) | — |
+| 一次结合律测试辨认指定子集 | [copy_grid](copy_grid.py) | — |
+| 有方向的复制与单次询问 | [directional_words](directional_words.py) | — |
+| 询问次数与未知量出现次数的权衡 | [four_copies](four_copies.py) | — |
+| 判定无限网格上的一次询问 | [infinite_grid](infinite_grid.py) | — |
+| 让字为下一步供给字母来编译多项式 | [word_polynomials](word_polynomials.py) | — |
+| 按规律组合计数矩形带上的映射 | [law_bundles](law_bundles.py) | — |
+| 无需可逆假设检验无序乘积律 | [folds](folds.py) | — |
+| 合并门最少需要几个 | [merge_cost](merge_cost.py) | — |
+| 允许复制坐标时可实现的变换 | [duplicate](duplicate.py) | — |
+| 串联局部门生成自映射 | [local_gates](local_gates.py) | — |
+| 两个串联分支末尾拼接 | [final_join](final_join.py) | — |
+| 按未来可区分性最小化共享表示 | [shared_state](shared_state.py) | — |
+| 用固定的双侧探针恢复拼接商 | [probes](probes.py) | — |
+
+## 搜索、校验与历史对照
+
+| 问题或方法 | 源码 | 说明 |
+|---|---|---|
+| 按闭包生成载体再联立群律 | [joint_groups](joint_groups.py) | — |
+| 幂等约束与未完成项剪枝 | [require_idempotence](require_idempotence.py) | — |
+| 同一算子换载体实现群与半格 | [carrier_change](carrier_change.py) | — |
+| 按依赖顺序求解各行 | [adjoin_zero](adjoin_zero.py) | — |
+| 为开放空位选择次序，按已知行为共享 | [hole_order](hole_order.py) | — |
+| 多个部分项按需求联合补空 | [coupled_holes](coupled_holes.py) | — |
+| 限定观察器能读出的乘法行为 | [rewrite_scope](rewrite_scope.py) | — |
+| 从无限正规形族构造结合商 | [selector_quotient](selector_quotient.py) | — |
+| 开放读出项搜索 | [partial_reader](partial_reader.py) | — |
+| 公共外部读数与内部读出的区别 | [internal_observation](internal_observation.py) | — |
+| 生成英文图谱并复核有限动作 | [atlas](atlas.py) | — |
+| 交换半群按重命名归类 | [semigroups](semigroups.py) | — |
+| 四元素上的公理模型搜索 | [laws](laws.py) | — |
+| 独立重放合成证书 | [check_synthesis](check_synthesis.py) | — |
+| 占位符联立求解与小域对照 | [check_equation_holes](check_equation_holes.py) | — |
+| 区分方程有解、成环和可读取 | [paradox](paradox.py) | — |
+| 闭合时钟与状态单元 | [clock_bit](clock_bit.py) | — |
+| 按相位读取低位 | [adic_clock](adic_clock.py) | — |
+| 历史复用搜索见证的独立核验 | [reuse/check](reuse/check.py) | — |
+| 历史迁移实验的独立头部重放 | [transfer/verify](transfer/verify.py) | — |
