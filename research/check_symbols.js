@@ -11,6 +11,20 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const {samples,inspect} = Symbolic.hookLayerTools(SK_NUMBERS);
+  assert.equal(samples.length,7);
+  for (let i=0;i<samples.length;i++) for (const p of [2,3,5]) {
+    const {rows,size,count,levels,exponent} = inspect(i,p);
+    const hooks = rows.flatMap((r,j)=>Array.from({length:r},(_,k)=>
+      r-k+rows.slice(j+1).filter(w=>w>k).length));
+    assert.equal(size,hooks.length);
+    assert.equal(hooks.reduce((f,h,j)=>f*(j+1),1),count*hooks.reduce((a,b)=>a*b,1));
+    for (const {d,hits} of levels) assert.equal(hits,hooks.filter(h=>h%d===0).length);
+    assert.ok(count%p**exponent===0 && count%p**(exponent+1)!==0);
+  }
+}
+
+{
   const {samples,inspect} = Symbolic.shuffleTools(SK_NUMBERS);
   // Compare against a letter-by-letter recurrence with no factorization.
   const cache = new Map();

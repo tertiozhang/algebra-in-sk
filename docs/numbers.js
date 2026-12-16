@@ -2662,6 +2662,47 @@
   };
   changeLastSquare();
 
+  const hookLayers = Symbolic.hookLayerTools(SK_NUMBERS);
+  const hlShape = el("hlShape"), hlPrime = el("hlPrime");
+  hookLayers.samples.forEach(({rows},i)=>hlShape.add(new Option(rows.join(" + "),i)));
+  function renderHooks() {
+    const p = +hlPrime.value;
+    const {rows,word,count,size,levels,exponent} = hookLayers.inspect(+hlShape.value,p);
+    const powers = el("hlPowers");
+    function show(level) {
+      for (const b of powers.children) b.setAttribute("aria-pressed",String(+b.value===level?.d));
+      el("hlDiagram").replaceChildren(...rows.map((width,i)=>{
+        const row = document.createElement("div");
+        for (let j=0;j<width;j++) {
+          const h = width-j+rows.slice(i+1).filter(r=>r>j).length;
+          const cell = document.createElement("span");
+          cell.textContent = h;
+          if (level && h%level.d===0) cell.className = "hit";
+          row.append(cell);
+        }
+        return row;
+      }));
+      el("hlReading").textContent = level ?
+        `Multiples of ${level.d} from 1 to ${size}, minus highlighted hooks · ${level.total} − ${level.hits} = ${level.gap}` :
+        `No positive power of ${p} fits in ${size} squares.`;
+    }
+    powers.replaceChildren(...levels.map(level=>{
+      const button = document.createElement("button");
+      button.type = "button";
+      button.value = button.textContent = level.d;
+      button.onclick = ()=>show(level);
+      return button;
+    }));
+    show(levels[levels.length-1]);
+    const sum = levels.map(x=>x.gap).join(" + ") || "0";
+    el("hlResult").textContent = `${count} legal shuffles · Exponent of ${p} = ${sum}`+
+      (levels.length>1 ? ` = ${exponent}` : "");
+    el("hlBoundary").textContent = "Boundary · "+word;
+  }
+  for (const control of [hlShape,hlPrime]) control.addEventListener("change",renderHooks);
+  el("hlTerm").textContent = hookLayers.term;
+  renderHooks();
+
   const shuffleProbe = Symbolic.shuffleTools(SK_NUMBERS);
   const shfSample = el("shfSample"), shfCopies = el("shfCopies");
   shuffleProbe.samples.forEach(([w,l],i)=>shfSample.add(new Option(w+" · "+l,i)));

@@ -1445,6 +1445,36 @@ Meet  := [p q] p q (S K)</pre>
           </div>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/sum_boxes.md">Why two commuting pairs force all four ↗</a>
         </section>
+        <section class="logicLab" id="hook-layers" aria-labelledby="hlHeading">
+          <h2 id="hlHeading">What makes a shuffle count even?</h2>
+          <p class="guide">Each row is a packet. At every step, the number drawn from each packet must be at least the number drawn from the next. Count the possible sequences of packet choices.</p>
+          <div class="logicInputs">
+            <label>Packet sizes <select id="hlShape"></select></label>
+            <label>Prime <select id="hlPrime"><option>2</option><option>3</option><option>5</option></select></label>
+          </div>
+          <div id="hlPanel">
+            <div>
+              <strong>Hook lengths</strong>
+              <div id="hlDiagram"></div>
+            </div>
+            <div>
+              <strong>Choose a power to highlight its multiples</strong>
+              <div id="hlPowers"></div>
+              <p id="hlReading"></p>
+            </div>
+          </div>
+          <p aria-live="polite" id="hlResult"></p>
+          <p>A hook counts its own square plus every square to the right or below in its row or column. Try 2 + 2 and 3 + 1 with prime 2. Each has two even hooks. Only one has a hook of length four.</p>
+          <details>
+            <summary>From the boundary to the answer</summary>
+            <p>The boundary has a bead B at the first hook length of each row, with positions starting at zero. Each dot followed by a bead represents a square. Their distance is its hook length.</p>
+            <p id="hlBoundary"></p>
+            <p>For each power d, H counts dot–bead pairs at distances divisible by d. Subtract this from the number of multiples of d up to the diagram size. Exp adds all these differences in SK. The exact shuffle count is supplied separately by counting possible last draws.</p>
+            <a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/hook_layers.md">Proof and replay</a>
+            <details><summary>Expanded SK operators</summary><p class="mdFormula" id="hlTerm"></p></details>
+          </details>
+        </section>
+
         <section class="logicLab" id="shuffle-probe" aria-labelledby="shfHeading">
           <h2 id="shfHeading">How many factors can three answers reveal?</h2>
           <p class="guide">Mix two packets one letter at a time, keeping each packet in order. Put K before S. Count only the deals that make the last word in dictionary order. The second packet holds 1, 2 or 4 copies of the same factor.</p>

@@ -9744,6 +9744,83 @@ Try KKS. It ends in KS, but its only factor is KKS. All three answers are odd an
 
 [Change the packet](https://tertiozhang.github.io/algebra-in-sk/#numbers/shuffle-probe) · [Why even the total number of copies is optimal](../../research/shuffle_probe.md#optimal-cost-even-with-adaptive-queries) · [SK definitions and checks](../../research/shuffle_probe.py)
 
+<a id="hook-layers"></a>
+## Why are there only two ways to deal two cards from each packet?
+
+**The symbols.** A dot `.` is a gap and `B` is a bead. Both are selectors.
+The bead has the same SK expression as zero. Brackets eliminate arguments to
+leave only S and K. `Next` adds one, `Plus` adds, `Times` multiplies, `Sub`
+subtracts down to zero and `Div a b K` takes the whole quotient.
+
+```text
+I    = S K K                 0 = K I          1 = I
+.    = K                     B = K I
+Nil  = [c z] z               Cons = [a r c z] c a r
+Tail = [w] w 0 Nil
+R    = [g d w] w ([a r] a I Next (g g d (d Tail w))) 0
+Ray  = R R
+U    = [g d w] w ([a r] a (Plus (Ray d (d Tail w))) I (g g d r)) 0
+H    = U U
+Gap  = [d w] Sub (Div (H 1 w) d K) (H d w)
+A    = [p w g d] Plus (Gap d w) (g (Times p d))
+Exp  = [p j w] j (A p w) (K 0) p
+```
+
+`..BB` abbreviates `Cons . (Cons . (Cons B (Cons B Nil)))`. `Tail` drops
+one symbol. `d Tail` skips d symbols. `Ray` checks every dth position and
+adds one for each bead. `H` starts a walk one jump ahead of each gap and
+adds up those counts.
+
+`Gap d w` divides the total size `H 1 w` by d, keeps the whole quotient
+and subtracts `H d w`. `Exp p j w` adds j such differences. It starts at p
+and multiplies the jump by p each time. For example, `Exp 2 2 w` uses jumps
+of two and four. For the full answer, continue until the next jump would
+exceed the number of squares.
+
+**Try it.** With jumps of two, the first gap sees the first bead and the
+second gap sees the second. With jumps of four, both walks leave the word
+at once.
+
+```text
+H 1 ..BB       →* 4
+H 2 ..BB       →* 2
+H 4 ..BB       →* 0
+Gap 2 ..BB     →* 2 − 2 = 0
+Gap 4 ..BB     →* 1 − 0 = 1
+Exp 2 2 ..BB   →* 0 + 1 = 1
+```
+
+**Where are the cards?** Start with two on the left and two on the right.
+Draw one at a time. Never take more from the right than you have already
+taken from the left. Only LLRR and LRLR work. The count, two, can be
+divided by two exactly once. That is the final 1.
+
+Draw a row for each packet. A square's **hook length** counts the square
+itself plus all squares to its right in the row and below it in the column.
+Starting at position zero, put a bead at each first-column hook length.
+
+```text
+2 + 2          3 + 1
+3 2            4 2 1
+2 1            1
+..BB           .B..B
+```
+
+Each gap paired with a later bead gives one hook length, their distance.
+`H d` counts lengths divisible by d. The classical hook formula multiplies
+the numbers from one to the total number of cards and divides by the
+product of the hook lengths. To count factors of two, count even numbers
+above and below the fraction bar, then count multiples of four. Four
+contains two factors of two, so it must be counted twice. With more cards
+continue to eight, sixteen and beyond.
+
+With three cards on the left and one on the right, three deals work.
+Both diagrams have two even hooks. Only the second has a hook of length
+four, cancelling the remaining factor of two. **Counting only the even
+hooks misses the difference between an odd and an even answer.**
+
+[Change the diagram and prime](https://tertiozhang.github.io/algebra-in-sk/#numbers/hook-layers) · [Derivation](../../research/hook_layers.md) · [SK replay](../../research/hook_layers.py)
+
 ## Does every way of splitting end with the same number of boxes?
 
 Last time the sums filled an interval. Now leave out 2, 12 and 13 from the numbers 0 through 14. Each remaining total must still occur exactly once. There are two ways to finish the job.

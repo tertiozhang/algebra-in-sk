@@ -1099,3 +1099,16 @@
 #shfTrace strong{font:600 1rem/1.5 var(--mono);color:#393192}
 #shfTerm{overflow-wrap:anywhere}
 @media(max-width:480px){#shfCards div{padding:9px}#shfCards span{font-size:.8rem}}
+
+#hlPanel{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;padding:16px;background:#f5f6fc;border-radius:12px}
+#hlPanel>div:last-child{flex:1 1 220px}
+#hlDiagram,#hlPowers{margin-top:10px}
+#hlDiagram div,#hlPowers{display:flex;gap:4px;margin-bottom:4px}
+#hlDiagram span,#hlPowers button{display:grid;place-items:center;border-radius:6px;background:white;color:#353d68}
+#hlDiagram span{width:32px;height:32px;font-weight:600}
+#hlDiagram .hit{color:#fff;background:#08705c}
+#hlPowers button{border:1px solid #aaafd1;width:46px;height:42px;cursor:pointer}
+#hlPowers button[aria-pressed=true]{background:#4b42d7;color:#fff}
+#hlPanel #hlReading{margin:8px 0 0}
+#hook-layers #hlResult{font-weight:700;color:#383195}
+#hlBoundary{font-family:monospace;letter-spacing:.08em}

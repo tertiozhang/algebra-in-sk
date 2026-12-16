@@ -244,6 +244,8 @@
 
 [只听三次奇偶，能数出几块吗？](book/zh/natural-numbers.md#shuffle-probe) [洗两叠卡片](https://tertiozhang.github.io/algebra-in-sk/#numbers/shuffle-probe)，看一个计数算子怎样变成另一个算子的输入。[最优询问代价的证明](research/shuffle_probe.md)
 
+[只数偶数为什么看不出奇偶？](book/zh/natural-numbers.md#hook-layers) 给洗牌加一道先后限制，让 SK 沿着图形边界数素因子。[点亮钩长](https://tertiozhang.github.io/algebra-in-sk/#numbers/hook-layers) · [从 5 格扩到 13 格的证明](research/hook_layers.md)
+
 [一串字母也有唯一分解吗？](book/zh/natural-numbers.md#lyndon) 直接用 K 和 S 当字母。两个操作能否合成一个？[用一次输入判定](https://tertiozhang.github.io/algebra-in-sk/#numbers/lyndon) · [一般证明](research/lyndon.md)
 
 [每一半都重复，合起来还会重复吗？](book/zh/natural-numbers.md#cyclic-boxes) 用 SK 从钟面上的终点倒推左盒的卡片。[平移试试](https://tertiozhang.github.io/algebra-in-sk/#numbers/cyclic-boxes) · [固定左盒，右盒有多少种选法](research/cyclic_boxes.md)
@@ -511,7 +513,7 @@ python3 -B verify.py
 
 试运行 `python3 -B research/synthesize.py k 'k=K' --body 1 --all`。待求算子 `k` 和基本组合子 `K` 分属不同类型，只有 `k = K` 通过。若没有声明 `k` 待求，它就是自由变量。
 
-`verify.py` 运行 228 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 运行 229 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

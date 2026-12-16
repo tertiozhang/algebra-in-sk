@@ -9744,6 +9744,57 @@ S | KS | KS | KS | KS | KS | K
 
 [换一叠卡片](https://tertiozhang.github.io/algebra-in-sk/#numbers/shuffle-probe) · [为什么连第二叠用掉的总份数也不能更少](../../research/shuffle_probe.md#optimal-cost-even-with-adaptive-queries) · [SK 定义和核验](../../research/shuffle_probe.py)
 
+<a id="hook-layers"></a>
+## 两叠各两张，为什么只有两种洗法？
+
+**先给出符号。** 用 `.` 表示空位，用 `B` 表示珠子。它们是两个选择器。`B` 与数字零的写法相同。这里的方括号仍表示把参数消去，展开成 S、K。`Next` 加一，`Plus` 相加，`Times` 相乘，`Sub` 相减到零为止，`Div a b K` 取整商。
+
+```text
+I    = S K K                 0 = K I          1 = I
+.    = K                     B = K I
+Nil  = [c z] z               Cons = [a r c z] c a r
+Tail = [w] w 0 Nil
+R    = [g d w] w ([a r] a I Next (g g d (d Tail w))) 0
+Ray  = R R
+U    = [g d w] w ([a r] a (Plus (Ray d (d Tail w))) I (g g d r)) 0
+H    = U U
+Gap  = [d w] Sub (Div (H 1 w) d K) (H d w)
+A    = [p w g d] Plus (Gap d w) (g (Times p d))
+Exp  = [p j w] j (A p w) (K 0) p
+```
+
+`..BB` 缩写了 `Cons . (Cons . (Cons B (Cons B Nil)))`。`Tail` 去头，`d Tail` 就是跳过 d 个位置。`Ray` 每隔 d 个位置看一次，见到珠子加一。`H` 从每个空位跳出去，把看到的珠子数加起来。
+
+`Gap d w` 先把格子总数 `H 1 w` 除以 d 取整，再减去 `H d w`。`Exp p j w` 从 p 开始，连续算 j 层，每到下一层就把步长乘以 p。比如 `Exp 2 2 w` 算步长 2 和 4 两层。要得到完整答案，应算到下一个步长已经大于格子总数为止。
+
+**试算。** 间隔为 2 时，从第一个空位能看到第一颗珠子，从第二个空位能看到第二颗。间隔为 4 时，第一跳就到了外面。
+
+```text
+H 1 ..BB       →* 4
+H 2 ..BB       →* 2
+H 4 ..BB       →* 0
+Gap 2 ..BB     →* 2 − 2 = 0
+Gap 4 ..BB     →* 1 − 0 = 1
+Exp 2 2 ..BB   →* 0 + 1 = 1
+```
+
+**这和洗牌有什么关系？** 左右两叠各有两张。每次从一叠取一张，任何时候右边取出的张数都不能超过左边。只剩「左左右右」「左右左右」两种。2 能被 2 整除一次。这就是最后读出的 1。
+
+把每叠画成一行，从任意一格向右和向下看，连自己在内一共看到几格，就是这格的**钩长**。从零开始编号，在每行第一格的钩长处放珠子，就得到边界串。
+
+```text
+2 + 2          3 + 1
+3 2            4 2 1
+2 1            1
+..BB           .B..B
+```
+
+每个空位和右侧一颗珠子配成一对，距离就是一格的钩长。`H d` 数出能被 d 整除的钩长有几个。已知的钩长公式说，把 1 到总张数连乘，再除以所有钩长的乘积，就得到合规洗法数。要知道里面有几个因子 2，先数上下各有几个偶数，再数各有几个 4 的倍数。4 含两个因子 2，所以要数两次。张数更多时接着看 8、16 等。
+
+换成左三右一，有三种洗法。两张图都有两个偶数钩长，只有右图还有一个 4。它把上面剩下的那个 2 也约掉了。**只数偶数，反而判断不了洗法数的奇偶。**
+
+[自己切换图形和素数](https://tertiozhang.github.io/algebra-in-sk/#numbers/hook-layers) · [一般推导](../../research/hook_layers.md) · [SK 实验](../../research/hook_layers.py)
+
 ## 拆到底都剩一样多的盒子吗？
 
 上一节让和填满一段连续的数。这次从 0 到 14 里拿掉 2、12、13。还是要求每个留下的数恰好出现一次。这里有两套拆法。

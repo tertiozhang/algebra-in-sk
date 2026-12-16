@@ -145,6 +145,7 @@ function select() {
     if (view === "product-windows") $("product-windows").scrollIntoView({block:"start"});
     if (view === "distinct-squares") $("distinct-squares").scrollIntoView({block:"start"});
     if (view === "sum-boxes") $("sum-boxes").scrollIntoView({block:"start"});
+    if (view === "hook-layers") $("hook-layers").scrollIntoView({block:"start"});
     if (view === "shuffle-probe") $("shuffle-probe").scrollIntoView({block:"start"});
     if (view === "lyndon") $("lyndon").scrollIntoView({block:"start"});
     if (view === "cyclic-boxes") $("cyclic-boxes").scrollIntoView({block:"start"});

@@ -130,6 +130,7 @@ from least_divisor_counts import build as least_divisor_terms
 from fibonacci_entry import build as fibonacci_entry_terms
 from pair_sums import build as pair_sum_terms
 from sum_boxes import build as sum_box_terms
+from hook_layers import build as hook_terms
 from shuffle_probe import build as shuffle_terms
 from lyndon import build as lyndon_terms
 from cyclic_boxes import build as cyclic_box_terms
@@ -468,6 +469,7 @@ if __name__ == "__main__":
     numbers["pascalLcm"] = pascal_lcm_terms()
     numbers["leastDivisorCounts"] = least_divisor_terms()
     numbers["sumBoxes"] = sum_box_terms()
+    numbers["hookLayers"] = hook_terms()
     numbers["shuffleProbe"] = shuffle_terms()
     numbers["lyndon"] = lyndon_terms()
     numbers["cyclicBoxes"] = cyclic_box_terms()
