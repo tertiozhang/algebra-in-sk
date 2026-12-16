@@ -2,7 +2,7 @@
 
 [计算捷径和适用条件](shortcuts.md) · [验证入口](../verify.py) · [研究日志](../研究日志.md)
 
-按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-16 本次整理时 `verify.py` 列出的 227 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
+按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-16 本次整理时 `verify.py` 列出的 228 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
 
 在浏览器里查中文关键词或模块名。本地可在仓库根目录运行 `rg -i '进位|carry|kummer' research/{shortcuts,methods}.md`。特殊入口另见[通用合成](synthesize.py)、[联立方程](equation_holes.md)、[峰值项大小](reduction_peak.md)、[交替取整](alternating_rounds.md)、[盒子的分解长度](box_lengths.md)和[原生后端](../native/README.md)。
 
@@ -267,6 +267,7 @@
 | 四元素上的公理模型搜索 | [laws](laws.py) | — |
 | 独立重放合成证书 | [check_synthesis](check_synthesis.py) | — |
 | 占位符联立求解与小域对照 | [check_equation_holes](check_equation_holes.py) | — |
+| 自动匹配捷径、回退和计时 | [check_shortcuts](check_shortcuts.py) | [说明](shortcut_rules.md) |
 | 区分方程有解、成环和可读取 | [paradox](paradox.py) | — |
 | 闭合时钟与状态单元 | [clock_bit](clock_bit.py) | — |
 | 按相位读取低位 | [adic_clock](adic_clock.py) | — |

@@ -32,6 +32,10 @@ print(info["backend"], info["reason"])             # cpu small
 PY
 ```
 
+## 自动查找和替换
+
+`try_reduce(term, shortcuts=True)` 和 `reduce_both(term, shortcuts=True)` 在进入 C 或 Python 规约器前执行一次[有条件的替换](../research/shortcut_rules.md)。前者的 `.rules` 给出命中的规则编号。预算和步数均针对替换后的项。研究原始规约路径时保留默认设置。用 `python3 -B research/check_shortcuts.py --bench` 对比包含查找开销的耗时。
+
 ## 超限后怎样取回结果
 
 `try_reduce` 返回结构化结果。得到正规形时为 `ok`，步数用尽时为 `unknown`，且 `value` 为 `None`。参数错误、工作空间耗尽和两套规约器不一致仍会抛出异常。严格接口 `reduce_both` 继续返回二元组，超限时抛出可单独捕获的 `BudgetExhausted`，它继承自 `RuntimeError`。

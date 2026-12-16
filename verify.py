@@ -67,7 +67,7 @@ EXPERIMENTS = (
     "shared_state", "probes", "joint_groups", "require_idempotence", "carrier_change",
     "adjoin_zero", "hole_order", "coupled_holes", "rewrite_scope", "selector_quotient",
     "partial_reader", "internal_observation", "atlas",
-    "semigroups", "laws", "check_synthesis", "check_equation_holes", "paradox", "clock_bit",
+    "semigroups", "laws", "check_synthesis", "check_equation_holes", "check_shortcuts", "paradox", "clock_bit",
     "adic_clock", "reuse/check", "transfer/verify",
 )
 

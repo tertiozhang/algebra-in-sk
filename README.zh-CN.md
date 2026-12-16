@@ -2,7 +2,7 @@
 
 [English](README.md) · [研究日志](研究日志.md) · [每日回顾](reviews/README.md) · [实验方法与原始数据](EXPERIMENTS.zh-CN.md)
 
-[计算捷径速查](research/shortcuts.md) · [按问题查实验、源码与证明](research/methods.md)
+[计算捷径速查](research/shortcuts.md) · [自动替换与测速](research/shortcut_rules.md) · [按问题查实验、源码与证明](research/methods.md)
 
 ## 长期研究纲领
 
@@ -511,7 +511,7 @@ python3 -B verify.py
 
 试运行 `python3 -B research/synthesize.py k 'k=K' --body 1 --all`。待求算子 `k` 和基本组合子 `K` 分属不同类型，只有 `k = K` 通过。若没有声明 `k` 待求，它就是自由变量。
 
-`verify.py` 运行 227 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 运行 228 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

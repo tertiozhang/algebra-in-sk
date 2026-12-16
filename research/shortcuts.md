@@ -4,7 +4,9 @@
 
 先问**最后要读出什么**。例如，洗牌实验里要读精确计数，就查 `Probe`。只问特定位置的奇偶，才查 `Fast`。同一份输入，这两种任务允许跳过的计算不同。
 
-本表供研究者和后续实验查用。只有写入相应算法的规则才会执行。通用规约器仍逐步应用 S、K 两条规则。按模块名、算子名或问题查找，例如在仓库根目录运行：
+用 `try_reduce(term, shortcuts=True)` 可在规约前[自动查找和替换](shortcut_rules.md) A01、A03、A04、A05 中符合条件的表达式。`.rules` 列出命中编号。其余条目供查阅。默认保留原项和原始步数。
+
+按模块名、算子名或问题查找，例如在仓库根目录运行：
 
 ```sh
 rg -i '洗牌|Fast|shuffle_probe' research/{shortcuts,methods}.md
@@ -78,7 +80,7 @@ rg -i '占位符|空位|holes' research/{shortcuts,methods}.md
 
 | 任务 | 已有入口 | 返回的东西 |
 |---|---|---|
-| 执行一次完整规约 | [`reduce_both`](sk_engine.py)，用 `make -C native` 编译后默认自动选 C11 CPU，否则用 Python | 同一最左最外策略下，两个独立遍历核对完整正规形与步数。不会自动应用上表公式 |
+| 执行一次完整规约 | [`reduce_both`](sk_engine.py)，用 `make -C native` 编译后默认自动选 C11 CPU，否则用 Python | 同一最左最外策略下，两个独立遍历核对完整正规形与步数。启用 `shortcuts=True` 后核对替换后的项 |
 | 对一批候选读取布尔行为 | [`boolean_tables`、`boolean_grid`](../native/README.md)，编译扩展后按批选择 CPU 或 Metal，用 `return_info=True` 看实际选择 | 读取探针结果，不保证整个输入存在正规形。GPU 没有接管一般的 `reduce_both` |
 | 并行复查独立实验 | [`python3 -B verify.py -j 6`](../verify.py) | 同时处理多个实验，不减少单条规约的步数 |
 | 超限重试 | [`try_reduce`](sk_engine.py)，按需指定 `max_budget` | 首轮未知才从头再跑。`steps` 是末轮步数，`total_steps` 才包含重试代价。不能把未知缓存成失败 |

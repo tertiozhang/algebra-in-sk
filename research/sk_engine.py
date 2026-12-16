@@ -182,6 +182,7 @@ class Reduction:
     attempts: int
     total_steps: int
     reason: str | None = None
+    rules: tuple[str, ...] = ()
 
 
 def _attempt(t, budget):
@@ -195,9 +196,11 @@ def _attempt(t, budget):
         return None
 
 
-def try_reduce(t, budget=500000, *, max_budget=None):
+def try_reduce(t, budget=500000, *, max_budget=None, shortcuts=False):
     """Return a normal form or an explicit unknown. Retry at most once.
 
+    With shortcuts=True, plan guarded replacements before starting the engine.
+    rules lists applied IDs. All step counts refer to the selected SK term.
     steps describes the final attempt. total_steps includes the first attempt
     when restarting with a larger limit. Neither doubles the verification cost.
     """
@@ -205,20 +208,24 @@ def try_reduce(t, budget=500000, *, max_budget=None):
     cap = budget if max_budget is None else index(max_budget)
     if not 0 <= budget <= cap:
         raise ValueError("expected 0 <= budget <= max_budget")
+    rules = ()
+    if shortcuts:
+        from shortcut_rules import optimize
+        t, rules = optimize(t)
     result = _attempt(t, budget)
     spent, attempts = 0, 1
     if result is None and cap > budget:
         spent, attempts = budget, 2
         result = _attempt(t, cap)
     if result is None:
-        return Reduction("unknown", None, cap, attempts, spent + cap, "budget")
+        return Reduction("unknown", None, cap, attempts, spent + cap, "budget", rules)
     value, steps = result
-    return Reduction("ok", value, steps, attempts, spent + steps)
+    return Reduction("ok", value, steps, attempts, spent + steps, rules=rules)
 
 
-def reduce_both(t, budget=500000, *, max_budget=None):
+def reduce_both(t, budget=500000, *, max_budget=None, shortcuts=False):
     """Strict compatibility API. Unknowns cannot pass as normal forms."""
-    if max_budget is None:
+    if max_budget is None and not shortcuts:
         budget = index(budget)
         if budget < 0:
             raise ValueError("negative SK budget")
@@ -226,7 +233,7 @@ def reduce_both(t, budget=500000, *, max_budget=None):
         if result is None:
             raise BudgetExhausted(budget)
         return result
-    result = try_reduce(t, budget, max_budget=max_budget)
+    result = try_reduce(t, budget, max_budget=max_budget, shortcuts=shortcuts)
     if result.status == "unknown":
         raise BudgetExhausted(result.steps)
     return result.value, result.steps
