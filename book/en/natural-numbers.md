@@ -9744,6 +9744,77 @@ Try KKS. It ends in KS, but its only factor is KKS. All three answers are odd an
 
 [Change the packet](https://tertiozhang.github.io/algebra-in-sk/#numbers/shuffle-probe) · [Why even the total number of copies is optimal](../../research/shuffle_probe.md#optimal-cost-even-with-adaptive-queries) · [SK definitions and checks](../../research/shuffle_probe.py)
 
+<a id="factorial-unit"></a>
+## How long an instruction fits in three digits?
+
+**Four numbers and five instructions.** Four selectors stand for the nonzero
+remainders on division by five. `R3` always chooses the third argument.
+Write `(1,4)` for `Pair R1 R4`. Eliminating the bracketed parameters
+turns every definition below into pure SK.
+
+```text
+I    = S K K
+Pair = [u v h] h u v
+R1   = [a b c d] a             R2 = [a b c d] b
+R3   = [a b c d] c             R4 = [a b c d] d
+M2   = [u a b c d] u b d a c
+M4   = [u a b c d] u d c b a
+
+D0   = [t] t ([u v] Pair (I v)  (I u))
+D1   = [t] t ([u v] Pair (I v)  (M4 u))
+D2   = [t] t ([u v] Pair (M2 v) (M2 u))
+D3   = D1
+D4   = [t] t ([u v] Pair (M4 v) (M4 u))
+```
+
+`M2` doubles the index and `M4` multiplies it by four, taking the remainder
+on division by five. Three times two is six, leaving one. The first two
+lines show multiplication by rearranging arguments. Then try reversing
+two instructions.
+
+```text
+M2 R3 a b c d  →* R3 b d a c  →* a
+M4 R1 a b c d  →* R1 d c b a  →* d
+
+(1,1) ──D1──▶ (1,4) ──D2──▶ (3,2)
+(1,1) ──D2──▶ (2,2) ──D1──▶ (2,3)
+```
+
+**What did the first slot compute?** Read the input in base five. Five
+ones make a bundle. The digits `12` mean one bundle and two loose ones,
+or seven. Multiply the numbers from one through seven to make `7!`.
+Divide out every factor of five. What remainder do we get on division by five?
+
+```text
+7! = 5040
+5040 ÷ 5 = 1008
+1008 = 5 × 201 + 3
+```
+
+The first slot gives three. This is the first digit we meet when we write
+`7!` in base five and skip all zeros from the right. With `21`, or eleven,
+the answer is two.
+
+**What is the second slot for?** It answers the question we would ask
+after appending a zero. The empty string and `1` both give one now, but
+their second slots are one and four. Reading zero exchanges the slots,
+exposing the difference. A zero at the start of a block can matter.
+
+Why does this work? Appending digit r turns n into 5n+r. Group one
+through 5n into bundles of five. Remove one five from each final member
+and those members become one through n, bringing us back to the earlier
+problem. The other four members multiply to a remainder of four in every
+bundle, which reverses the sign. The r leftover factors contribute `r!`.
+These facts give the five instructions. [Full derivation](../../research/factorial_unit.md)
+
+**Try a longer block.** In `31420`, the first two instructions reverse
+both signs. `D4` reverses them back and swaps the slots. `D2` swaps and
+doubles, then `D0` swaps again. The whole block acts exactly like `D2`,
+whatever the starting pair. Even though the number changes, any later
+digits will still give the same first answer.
+
+[Repeat a block four times](https://tertiozhang.github.io/algebra-in-sk/#numbers/factorial-unit) · [All 16 actions found by the search](../../research/factorial_unit.md#the-base-five-sk-implementation)
+
 <a id="hook-layers"></a>
 ## Why are there only two ways to deal two cards from each packet?
 

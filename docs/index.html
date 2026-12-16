@@ -1445,6 +1445,30 @@ Meet  := [p q] p q (S K)</pre>
           </div>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/sum_boxes.md">Why two commuting pairs force all four ↗</a>
         </section>
+        <section class="logicLab" id="factorial-unit" aria-labelledby="fuTitle">
+          <h2 id="fuTitle">How short can a factorial instruction be?</h2>
+          <p class="guide">Read a number n in base five, left to right. In n!, remove every factor of five. The remainder modulo five is the last nonzero base-five digit. Each input digit acts on a pair of stored answers.</p>
+          <div class="logicInputs">
+            <label>Earlier digits <select id="fuPrefix"><option value="">None</option><option>1</option></select></label>
+            <label>Next block <input type="text" inputmode="numeric" maxlength="24" id="fuBlock" value="31420" autocomplete="off" aria-describedby="fuHint"></label>
+          </div>
+          <p id="fuHint">Use up to 24 digits from 0 to 4. Leading zeros in a block can matter.</p>
+          <div id="fuChoices" aria-label="Example blocks"></div>
+          <div aria-live="polite">
+            <p id="fuAnswer"></p>
+            <div id="fuTrace"></div>
+            <p id="fuResult"></p>
+          </div>
+          <p>The pair gives the answer now and after appending a zero. Try 0 with and without the earlier digit 1. It swaps the two answers, even when both happen to be equal.</p>
+          <details>
+            <summary>Why do four copies restore the pair?</summary>
+            <p>Each digit swaps the two slots and multiplies their contents by fixed nonzero residues, possibly with opposite signs. A whole block either swaps or keeps the slots. Its fourth power always restores both. Try 1234 repeated four times.</p>
+            <p>SK compares all block actions using two free selectors. The shortest equivalent block works after any prefix. It preserves the pair of answers, while the number itself can change.</p>
+            <a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/factorial_unit.md">Proof and all 16 actions</a>
+            <details><summary>Expanded SK digit operators</summary><p class="mdFormula" id="fuTerms"></p></details>
+          </details>
+        </section>
+
         <section class="logicLab" id="hook-layers" aria-labelledby="hlHeading">
           <h2 id="hlHeading">What makes a shuffle count even?</h2>
           <p class="guide">Each row is a packet. At every step, the number drawn from each packet must be at least the number drawn from the next. Count the possible sequences of packet choices.</p>

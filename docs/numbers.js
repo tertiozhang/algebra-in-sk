@@ -2662,6 +2662,41 @@
   };
   changeLastSquare();
 
+  const factorialUnit = Symbolic.factorialUnitTools(SK_NUMBERS);
+  const fuBlock = el("fuBlock"), fuPrefix = el("fuPrefix");
+  function renderFactorialUnit() {
+    const w = fuBlock.value, prefix = fuPrefix.value;
+    const trace = el("fuTrace");
+    trace.replaceChildren();
+    el("fuResult").textContent = "";
+    if (!/^[0-4]{1,24}$/.test(w)) {
+      el("fuAnswer").textContent = "Enter one to 24 base-five digits.";
+      return;
+    }
+    const {short,start,once,compressed,four} = factorialUnit.inspect(w,prefix);
+    el("fuAnswer").textContent = "Shortest equivalent block · "+(short || "empty (skip it)");
+    for (const [name,values] of [["Start",start],["Once",once],["Shortest",compressed],["Four times",four]]) {
+      const item = document.createElement("div");
+      const pair = document.createElement("strong");
+      pair.textContent = values.join(" , ");
+      item.append(name,pair);
+      trace.append(item);
+    }
+    const n = [...prefix+w].reduce((x,c)=>5n*x+BigInt(c),0n);
+    el("fuResult").textContent = `n = ${n} in decimal · Last nonzero base-five digit of n! = ${once[0]}`;
+  }
+  for (const w of ["0","12","21","31420","1234".repeat(4)]) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = w.length>5 ? "1234 × 4 copies" : w;
+    button.onclick = ()=>{ fuBlock.value = w; renderFactorialUnit(); };
+    el("fuChoices").append(button);
+  }
+  fuBlock.addEventListener("input",renderFactorialUnit);
+  fuPrefix.addEventListener("change",renderFactorialUnit);
+  el("fuTerms").textContent = factorialUnit.term;
+  renderFactorialUnit();
+
   const hookLayers = Symbolic.hookLayerTools(SK_NUMBERS);
   const hlShape = el("hlShape"), hlPrime = el("hlPrime");
   hookLayers.samples.forEach(({rows},i)=>hlShape.add(new Option(rows.join(" + "),i)));

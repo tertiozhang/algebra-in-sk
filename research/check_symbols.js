@@ -11,6 +11,31 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const {words,inspect} = Symbolic.factorialUnitTools(SK_NUMBERS);
+  assert.equal(words.length,16);
+  assert.equal(Math.max(...words.map(w=>w.length)),3);
+  for (const w of words) assert.equal(inspect(w).short,w);
+  for (let n=0;n<125;n++) for (const prefix of ["","1"]) {
+    const w = n.toString(5), k = parseInt(prefix+w,5);
+    let unit = 1;
+    for (let i=1;i<=k;i++) {
+      let j = i;
+      while (j%5===0) j /= 5;
+      unit = unit*j%5;
+    }
+    const {start,once,compressed,four} = inspect(w,prefix);
+    assert.deepEqual([...once],[unit,k%2 ? 5-unit : unit]);
+    assert.deepEqual(once,compressed);
+    assert.deepEqual(four,start);
+  }
+  const long = inspect("314204".repeat(4),"1");
+  assert.equal(long.short,"");
+  assert.deepEqual(long.once,long.start);
+  assert.throws(()=>inspect("5"));
+  console.log("16 factorial digit actions, 250 prefix readings and a repeated block");
+}
+
+{
   const {samples,inspect} = Symbolic.hookLayerTools(SK_NUMBERS);
   assert.equal(samples.length,7);
   for (let i=0;i<samples.length;i++) for (const p of [2,3,5]) {

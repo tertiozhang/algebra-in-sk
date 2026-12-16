@@ -1112,3 +1112,15 @@
 #hlPanel #hlReading{margin:8px 0 0}
 #hook-layers #hlResult{font-weight:700;color:#383195}
 #hlBoundary{font-family:monospace;letter-spacing:.08em}
+
+#fuBlock{max-width:100%;width:16em;font:inherit;padding:8px;border:1px solid #b7bcd2;border-radius:7px}
+#fuChoices{display:flex;gap:7px;flex-wrap:wrap}
+#fuChoices button{color:#423aa7;background:#efeffc;border:1px solid #d7d6fc;border-radius:8px;padding:9px 13px;cursor:pointer}
+#fuChoices button:hover{background:#deddfa}
+#factorial-unit #fuAnswer{font-weight:700;color:#383195}
+#fuTrace{display:grid;gap:7px;grid-template-columns:repeat(4,1fr)}
+#fuTrace div{display:grid;gap:6px;padding:12px;border-radius:9px;color:#403899;background:#eeedff;font-size:.88rem}
+#fuTrace div:first-child,#fuTrace div:last-child{background:#daf4eb;color:#075640}
+#fuTrace strong{font-size:1.15rem}
+#fuResult{overflow-wrap:anywhere}
+@media(max-width:550px){#fuTrace{grid-template-columns:repeat(2,1fr)}#factorial-unit .logicInputs label{min-width:0}}

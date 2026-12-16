@@ -9744,6 +9744,54 @@ S | KS | KS | KS | KS | KS | K
 
 [换一叠卡片](https://tertiozhang.github.io/algebra-in-sk/#numbers/shuffle-probe) · [为什么连第二叠用掉的总份数也不能更少](../../research/shuffle_probe.md#optimal-cost-even-with-adaptive-queries) · [SK 定义和核验](../../research/shuffle_probe.py)
 
+<a id="factorial-unit"></a>
+## 三位数字够放下多长的指令？
+
+**先造四个数和五条指令。** 这次用四个选择器表示除以 5 后可能出现的四个非零余数。`R3` 总是选第三个。`(1,4)` 是 `Pair R1 R4` 的简写。把方括号里的参数消去，下面每一行都能写成纯 SK。
+
+```text
+I    = S K K
+Pair = [u v h] h u v
+R1   = [a b c d] a             R2 = [a b c d] b
+R3   = [a b c d] c             R4 = [a b c d] d
+M2   = [u a b c d] u b d a c
+M4   = [u a b c d] u d c b a
+
+D0   = [t] t ([u v] Pair (I v)  (I u))
+D1   = [t] t ([u v] Pair (I v)  (M4 u))
+D2   = [t] t ([u v] Pair (M2 v) (M2 u))
+D3   = D1
+D4   = [t] t ([u v] Pair (M4 v) (M4 u))
+```
+
+`M2` 把编号乘以 2，`M4` 把编号乘以 4，超过 4 就取除以 5 的余数。比如 3 乘 2 得 6，余 1。看前两行怎样通过交换参数的位置实现乘法。接下来从同一对数出发，调换两条指令试试。
+
+```text
+M2 R3 a b c d  →* R3 b d a c  →* a
+M4 R1 a b c d  →* R1 d c b a  →* d
+
+(1,1) ──D1──▶ (1,4) ──D2──▶ (3,2)
+(1,1) ──D2──▶ (2,2) ──D1──▶ (2,3)
+```
+
+**第一格算出的是什么？** 把输入当成五进制数字。五个一换成一组，所以 `12` 是一组加两个，也就是 7。把 1 到 7 乘起来，写成 `7!`。把所有的因子 5 都除掉，剩下的数除以 5 余多少？
+
+```text
+7! = 5040
+5040 ÷ 5 = 1008
+1008 = 5 × 201 + 3
+```
+
+第一格恰好是 3。它就是 `7!` 写成五进制时，从右边跳过所有零后遇到的第一个数字。换成 `21`，也就是 11，得到 2。
+
+**第二格留给谁？** 它提前回答「如果再写一个零呢」。空串和 `1` 的第一格都是 1，第二格分别是 1 和 4。读到零时交换两格，差异就显出来了。块开头的零不能随手删掉。
+
+为什么这套指令总是算对？把刚读完的数记成 n，接着写一位 r，就到了 5n+r。把 1 到 5n 每五个分一组。最后一个数去掉一个 5，各组就留下 1 到 n，正好接回原来的问题。每组前四个数的乘积都余 4，也就是把余数变成它的相反数。最后再乘上多出来的 r 个数，等价于乘 `r!`。这就给出了上面的五条指令。[完整推导](../../research/factorial_unit.md)
+
+**再试一串。** `31420` 中，前两条 `D3 D1` 把两格同时变成相反数。`D4` 把它们变回来再交换，`D2` 交换并乘二，`D0` 最后交换一次。合起来恰好就是 `D2`，从哪一对开始都一样。输入的数变了，后面无论接什么数字，第一格给出的答案都相同。
+
+[试试把同一串重复四次](https://tertiozhang.github.io/algebra-in-sk/#numbers/factorial-unit) · [程序找出的 16 种操作](../../research/factorial_unit.md#the-base-five-sk-implementation)
+
 <a id="hook-layers"></a>
 ## 两叠各两张，为什么只有两种洗法？
 
