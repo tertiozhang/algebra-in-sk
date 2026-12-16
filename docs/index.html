@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=reading1">
-  <script defer src="actions.js?v=reading1"></script>
-  <script defer src="symbols.js?v=reading1"></script>
-  <script defer src="numbers.js?v=reading1"></script>
-  <script defer src="atlas.js?v=reading1"></script>
+  <link rel="stylesheet" href="lesson.css?v=cyclic1">
+  <script defer src="actions.js?v=cyclic1"></script>
+  <script defer src="symbols.js?v=cyclic1"></script>
+  <script defer src="numbers.js?v=cyclic1"></script>
+  <script defer src="atlas.js?v=cyclic1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1445,6 +1445,29 @@ Meet  := [p q] p q (S K)</pre>
           </div>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/sum_boxes.md">Why two commuting pairs force all four ↗</a>
         </section>
+        <section class="logicLab" id="cyclic-boxes" aria-labelledby="cbHeading">
+          <h2 id="cbHeading">Can two repeating patterns lose every repeat?</h2>
+          <p class="guide">Add one number from A = {0, 8, 16, 18, 26, 34} to one from B. Wrap around at 72. Every position has exactly one split. Try shifting B by 24 and then by 36. A check means the new position belongs to B.</p>
+          <div class="logicInputs">
+            <label>Pattern in B <select id="cbMode"><option value="mixed">Different repeats</option><option value="same">Matching repeats</option></select></label>
+            <label>Shift B <select id="cbShift"></select></label>
+            <label>Position to split <select id="cbTarget"></select></label>
+          </div>
+          <div aria-live="polite">
+            <strong>Even starts</strong><div id="cbEven" class="cbMoves"></div>
+            <strong>Odd starts</strong><div id="cbOdd" class="cbMoves"></div>
+            <p id="cbReport"></p>
+            <p id="cbRead" class="mdFormula"></p>
+          </div>
+          <details>
+            <summary>How SK finds the part from A</summary>
+            <p>Write the position as parity + 8x + 18y, wrapping at 72. The parity selector chooses a row rule R or a column rule C. Each rule returns the position within a 3 × 2 tile as a number from A. The browser subtracts this answer to get the part from B. Positions with answer zero form B itself.</p>
+            <p>Even starts use R. Odd starts use C for different repeats and R for matching repeats. Both splits are unique. Only the first arrangement removes all repeats from B.</p>
+            <a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/cyclic_boxes.md">Why exactly 432 choices of B have no repeat</a>
+            <details><summary>Expanded SK rules</summary><p id="cbTerms" class="mdFormula"></p></details>
+          </details>
+        </section>
+
         <section class="logicLab" id="two-readings" aria-labelledby="trHeading">
           <h2 id="trHeading">Can two answers recover a whole rule?</h2>
           <p class="guide">Two boxes make each total from 0 to 23 exactly once. The left box contains 1. A hidden rule F tells you the left part of each total. Try rules 1 and 2. Both give 5 at 23.</p>

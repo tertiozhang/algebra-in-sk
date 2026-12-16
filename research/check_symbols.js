@@ -11,6 +11,24 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const {inspect} = Symbolic.cyclicBoxTools(SK_NUMBERS);
+  for (const mixed of [true,false]) {
+    const {left,right,box,periods} = inspect(mixed);
+    assert.equal(box.length,12);
+    assert.deepEqual(Array.from(periods),mixed ? [] : [24,48]);
+    const seen = new Set();
+    for (const a of [0,8,16,18,26,34]) for (const b of box) {
+      const n = (a+b)%72;
+      assert.equal(left[n],a);
+      assert.equal(right[n],b);
+      seen.add(n);
+    }
+    assert.equal(seen.size,72);
+    assert.equal(left[3],mixed ? 8 : 26);
+  }
+}
+
+{
   const {count,inspect} = Symbolic.twoReadingTools(SK_NUMBERS);
   const inputs = new Set(), pairs = new Set(), ends = new Set();
   assert.equal(count,20);

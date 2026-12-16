@@ -1073,3 +1073,10 @@
 #trCards span{font-size:.9rem}
 #trTerm,#trBoxes{overflow-wrap:anywhere}
 #trPredict{padding:10px 14px;background:#f5f6fb;border-radius:9px}
+
+.cbMoves{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:6px;margin:6px 0 14px}
+.cbMoves span{font:600 .86rem/1.4 var(--mono);text-align:center;padding:9px 0;border-radius:8px}
+.cbMoves .inside{color:#075640;background:#daf4eb}
+.cbMoves .outside{color:#953c0b;background:#fff0e4}
+#cbTerms{overflow-wrap:anywhere;white-space:pre-wrap}
+#cbRead{padding:10px 14px;background:#f5f6fb;border-radius:9px}

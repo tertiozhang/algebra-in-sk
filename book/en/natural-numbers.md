@@ -9574,6 +9574,54 @@ Replace 24 by 48, 96 or 192. Ask about 15 and 31, 31 and 63, or 63 and 127, resp
 [Change the hidden rule](https://tertiozhang.github.io/algebra-in-sk/#numbers/two-readings) · [Why one question falls short](../../research/two_readings.md#why-no-single-input-works)
 <!-- two-readings-end -->
 
+<a id="cyclic-boxes"></a>
+## Can two repeating patterns lose every repeat?
+
+Mark a clock from 0 to 71. At 72 you are back at 0. Take one card from each box and walk the two distances in turn.
+
+- A holds 0, 8, 16, 18, 26, 34.
+- The even cards of B are 0, 20, 24, 44, 48, 68.
+- The odd cards of B are 1, 25, 31, 37, 61, 67.
+
+Starting at 0, each destination has exactly one pair of cards. Can we recover the card from A just by looking at the destination?
+
+Write a position as `e + 8x + 18y`, allowing full turns. Picture two sheets of paper, each with nine columns and four rows. Use e = 0 or 1 to pick the sheet, x from 0 to 8 to pick the column and y from 0 to 3 to pick the row. Opposite edges meet. Each card in B marks the start of a small rectangle. Move right zero, one or two cells and down zero or one cell. These six moves are exactly the cards of A.
+
+Use `Xᵢ = [a b c d e f g h j]` followed by letter i to select a column and `Yᵢ = [a b c d]` followed by letter i to select a row. Count from zero, so `Y₁ = [a b c d] b`. On the even sheet `E = K` picks rule R. On the odd sheet `E = K I` picks rule C. Use our earlier `Add` for natural numbers. All brackets expand into S and K.
+
+```text
+I    = S K K
+Comp = S (K S) K
+Add  = Comp S (Comp Comp)
+Swap = [v a b] v b a
+Back = [v a b c] v c a b
+Low3 = [X a b c] X a b c a b c a b c
+Low2 = [Y a b] Y a b a b
+R    = [X Y] Add (Y I I Back Back (Low3 X) 0 8 16) (Low2 Y 0 18)
+C    = [X Y] Add (Low3 X 0 8 16) (X I I I I I I Swap Swap Swap (Low2 Y) 0 18)
+F    = [E X Y] E R C X Y
+```
+
+`Low3` groups the columns in threes and `Low2` groups the rows in twos. On the even sheet the rectangles in the bottom two rows start one cell farther right. `Back` moves the reading back one place. On the odd sheet the rectangles in the last three columns start one cell lower. `Swap` exchanges the two readings.
+
+Try destination 3. It lands in column 7, row 1 of the odd sheet.
+
+```text
+1 + 8×7 + 18×1 = 75 → 3
+F (K I) X₇ Y₁
+→* C X₇ Y₁
+→* Add (Low3 X₇ 0 8 16) (Swap (Low2 Y₁) 0 18)
+→* Add 8 0
+```
+
+Applied to f and x, the result gives eight layers of f. A contributes 8 and B contributes 67. The sum is 75, which wraps to 3. [Try another destination](https://tertiozhang.github.io/algebra-in-sk/#numbers/cyclic-boxes).
+
+Now shift every even card of B by 24. After wrapping, the same six even numbers appear. A shift of 36 does the same for the odd cards. But +24 sends the odd card 25 to 49, outside B. And +36 sends the even card 0 to 36, also outside B.
+
+Could another shift work? We could repeat any successful shift. The number of steps to return to the start divides 72. For a shift from 1 to 71 that count exceeds one, so it has a factor of 2 or 3. Half or a third of the steps would give a half turn or a third turn in some direction. Two backward third turns give one forward third turn. We ruled out both shifts above. **Each half repeats, yet together they have no repeat.**
+
+[Why every position occurs once and how many choices of B work](../../research/cyclic_boxes.md)
+
 ## Does every way of splitting end with the same number of boxes?
 
 Last time the sums filled an interval. Now leave out 2, 12 and 13 from the numbers 0 through 14. Each remaining total must still occur exactly once. There are two ways to finish the job.

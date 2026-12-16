@@ -2662,6 +2662,38 @@
   };
   changeLastSquare();
 
+  const cyclicBoxes = Symbolic.cyclicBoxTools(SK_NUMBERS);
+  const cbMode = el("cbMode"), cbShift = el("cbShift"), cbTarget = el("cbTarget");
+  for (let i=0;i<72;i++) {
+    if (i) cbShift.add(new Option("+"+i,i));
+    cbTarget.add(new Option(i,i));
+  }
+  cbShift.value = "24";
+  cbTarget.value = "3";
+  function renderCyclic() {
+    const {box,left,right,periods} = cyclicBoxes.inspect(cbMode.value==="mixed");
+    const h = +cbShift.value, n = +cbTarget.value;
+    for (const parity of [0,1]) {
+      const nodes = box.filter(b=>b%2===parity).map(b=>{
+        const chip = document.createElement("span"), dest = (b+h)%72;
+        const hit = box.includes(dest);
+        chip.textContent = `${b} → ${dest} ${hit?"✓":"×"}`;
+        chip.className = hit ? "inside" : "outside";
+        return chip;
+      });
+      el(parity ? "cbOdd" : "cbEven").replaceChildren(...nodes);
+    }
+    const hits = box.filter(b=>box.includes((b+h)%72)).length;
+    el("cbReport").textContent = `${hits} of 12 land in B. ` +
+      (periods.length ? "Only +24 and +48 preserve B." : "None of the 71 shifts preserves B.");
+    const a = left[n], b = right[n];
+    el("cbRead").textContent = `F(${n}) = ${a}   ·   ${a} + ${b} = ${a+b}` +
+      (a+b>=72 ? ` → ${n}` : "");
+  }
+  for (const control of [cbMode,cbShift,cbTarget]) control.addEventListener("change",renderCyclic);
+  el("cbTerms").textContent = `R = ${cyclicBoxes.row}\nC = ${cyclicBoxes.column}`;
+  renderCyclic();
+
   const twoReadings = Symbolic.twoReadingTools(SK_NUMBERS);
   const trRule = el("trRule"), trTarget = el("trTarget");
   for (let i=0;i<twoReadings.count;i++) trRule.add(new Option(i+1,i));
