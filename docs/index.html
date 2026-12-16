@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=cyclic1">
-  <script defer src="actions.js?v=cyclic1"></script>
-  <script defer src="symbols.js?v=cyclic1"></script>
-  <script defer src="numbers.js?v=cyclic1"></script>
-  <script defer src="atlas.js?v=cyclic1"></script>
+  <link rel="stylesheet" href="lesson.css?v=lyndon1">
+  <script defer src="actions.js?v=lyndon1"></script>
+  <script defer src="symbols.js?v=lyndon1"></script>
+  <script defer src="numbers.js?v=lyndon1"></script>
+  <script defer src="atlas.js?v=lyndon1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1445,6 +1445,40 @@ Meet  := [p q] p q (S K)</pre>
           </div>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/sum_boxes.md">Why two commuting pairs force all four ↗</a>
         </section>
+        <section class="logicLab" id="lyndon" aria-labelledby="lfHeading">
+          <h2 id="lfHeading">When can two operations become one?</h2>
+          <p class="guide">Order words like a dictionary with K before S. Push a block onto the left. While it is smaller than its neighbor, join the two and compare again. Equal blocks stay apart.</p>
+          <div class="logicInputs">
+            <label>First block u <select id="lfU"></select></label>
+            <label>Second block v <select id="lfV"></select></label>
+            <label>Starting list <select id="lfMode">
+              <option value="split">Factor uv first</option>
+              <option value="raw">Keep uv whole</option>
+              <option value="empty">Empty</option>
+            </select></label>
+          </div>
+          <div aria-live="polite">
+            <p id="lfStart"></p>
+            <div id="lfOutputs">
+              <div><span>Push v, then u</span><strong id="lfTwo"></strong></div>
+              <div><span>Push uv once</span><strong id="lfOne"></strong></div>
+            </div>
+            <p id="lfResult"></p>
+            <div id="lfTests">
+              <span>Safe for all factored lists? <strong id="lfCanonical"></strong></span>
+              <span>Safe for all lists? <strong id="lfRaw"></strong></span>
+            </div>
+          </div>
+          <p>Try u = K and v = KK. Switch between splitting KKK and keeping it whole. The letters never change. Watch the boundaries.</p>
+          <details>
+            <summary>Which rule works for every input?</summary>
+            <p>A Lyndon word comes strictly before all its rotations through less than a full turn, excluding the zero shift. Starting with an empty list, push individual letters from right to left to get the unique nonincreasing list of Lyndon words.</p>
+            <p>On such lists, the two operations agree for every starting list exactly when u &lt; v. If arbitrary nonempty blocks are allowed in the list, the test becomes uv &lt; v. The empty list alone decides the first question. A list containing only the uncut block uv decides the second. Other inputs can agree by chance.</p>
+            <a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/lyndon.md">Proof and SK definitions</a>
+            <details><summary>Expanded SK decision and word action</summary><p class="mdFormula" id="lfTerm"></p></details>
+          </details>
+        </section>
+
         <section class="logicLab" id="cyclic-boxes" aria-labelledby="cbHeading">
           <h2 id="cbHeading">Can two repeating patterns lose every repeat?</h2>
           <p class="guide">Add one number from A = {0, 8, 16, 18, 26, 34} to one from B. Wrap around at 72. Every position has exactly one split. Try shifting B by 24 and then by 36. A check means the new position belongs to B.</p>

@@ -242,6 +242,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [Can two answers recover a whole rule?](book/en/natural-numbers.md#two-readings) Two readings at 7 and 15 identify how every total from 0 to 23 splits. The same SK decoder works as the interval size doubles. [Try it](https://tertiozhang.github.io/algebra-in-sk/#numbers/two-readings) · [Proof](research/two_readings.md)
 
+[Can a word have a unique factorization?](book/en/natural-numbers.md#lyndon) Let K and S serve as letters. [Test a rewrite](https://tertiozhang.github.io/algebra-in-sk/#numbers/lyndon) on one decisive input or [read the proof](research/lyndon.md).
+
 [Can two repeating patterns lose every repeat?](book/en/natural-numbers.md#cyclic-boxes) Recover the left card on a circular board. [Shift the starts](https://tertiozhang.github.io/algebra-in-sk/#numbers/cyclic-boxes) or [count all complements for this tile](research/cyclic_boxes.md).
 
 [Which two boxes make every sum once?](book/en/natural-numbers.md#which-two-boxes-make-every-sum-once) Generate the boxes from ordered factors, then feed two splitting programs to a third program. Why do precisely zero, one or four pairs commute? [Compare two rules](https://tertiozhang.github.io/algebra-in-sk/#numbers/sum-boxes)
@@ -503,7 +505,7 @@ In the [solver's notation](research/equation_holes.md#what-a-name-means), an **u
 
 Try `python3 -B research/synthesize.py k 'k=K' --body 1 --all`. Only `k = K` survives. Here `k` is an unknown operator and `K` is a primitive. In a query where `k` is undeclared, it is a free variable.
 
-`verify.py` runs 225 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 226 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

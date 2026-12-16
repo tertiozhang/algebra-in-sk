@@ -9622,6 +9622,76 @@ F (K I) X₇ Y₁
 
 [为什么每个位置只出现一次，以及有多少种这样的 B](../../research/cyclic_boxes.md)
 
+<a id="lyndon"></a>
+## 一串字母也有唯一分解吗？
+
+把写着 K、S 的卡片穿成圈。从不同位置剪开，可能读出 KKS、KSK 或 SKK。按字典顺序，K 排在 S 之前。开头完全相同时，较短的排在前面。所以这三种读法里 KKS 最小。
+
+用 S 和 K 自己当卡片。`One` 把一张卡装成一串，`Cat` 把两串接起来。`Nil` 是空清单，`Cons` 把一串放到清单最左边。
+
+```text
+I          = S K K
+Tag        = [a] a K I K I
+One        = [a c] c a
+Cat        = [u v c z] u c (v c z)
+Nil        = K
+Cons       = [h t n c] c h t
+
+Tag K x y  →* K K I K I x y →* K x y   →* x
+Tag S x y  →* S K I K I x y →* K I x y →* y
+```
+
+后两行说明，`Tag` 可以直接请卡片选择答案。本节的 `KKS` 是 `Cat (One K) (Cat (One K) (One S))` 的简写。写成应用 `K K S` 就会立刻规约成 K，丢掉两张卡。
+
+如果每次换一个起点读都严格大于原串，就把原串叫作 **Lyndon 词**。单个字母也算。KS 算，KSKS 却不算，因为转半圈还是 KSKS。
+
+怎样找出一串字母里的这些词？`LT u v` 在 u 排在 v 之前时选第一个答案，否则选第二个。[展开字典比较的 SK 定义](../../research/lyndon.md#how-a-word-becomes-an-sk-operation)。
+
+```text
+Loop = [g u r] r (Cons u Nil)
+         ([v t] LT u v (g g (Cat u v) t) (Cons u (Cons v t)))
+Push = Loop Loop
+Act  = [w] w ([a] Push (One a))
+```
+
+`Push` 把一块放到最左边。如果它小于右邻，就把两块拼成一块，再往右比。相等就停。`Act` 从右到左逐张放卡。从空清单开始，试算 `Act SKKS Nil`。
+
+```text
+      S → S
+     KS → KS
+    KKS → KKS
+   SKKS → S | KKS
+```
+
+最后一步里 S 大于 KKS，保留分隔线。**每个有限串都恰好有一种拆法，使每块都是 Lyndon 词，而且从左到右不会变大。** 这像自然数的素因子分解，但这里必须保留字母的先后顺序。
+
+现在试着少做一次操作。先放整块 KK，再放 K，能直接改成放一次 KKK 吗？下面两行的输入都有三张 K。
+
+```text
+                    Push K (Push KK r)    Push KKK r
+r = K | K | K       KKK | K | K | K       KKK | K | K | K
+r = KKK             KKKKKK                KKK | KKK
+```
+
+第二行里，KK 比 KKK 小，先合成五张 K，再吸收最左边的一张。直接放 KKK 却遇到相等的邻居，当场停住。两边都得到六张 K，分隔线却不同。
+
+如果输入只允许上面那种唯一分解，先放 v 再放 u 能合成一次的条件恰好是 `u < v`。允许任意分块时，条件就变成 `uv < v`。这里 uv 表示拼接。要判断后一条改写能否用于所有清单，**只要拿整块 uv 当一次输入**。理由见[两种判据的证明](../../research/lyndon.md#two-different-universal-tests)。
+
+还能把这两条判据写成同一个算子。参数 d 选择允许哪些输入。用 K 选已分解的清单，用 K I 选任意清单。下面的 U、V 分别装着一张和两张 K。
+
+```text
+Safe = [d u v] LT (d u (Cat u v)) v
+U = One K
+V = Cat U U
+
+Safe K     U V x y  →* LT U V x y          →* x
+Safe (K I) U V x y  →* LT (Cat U V) V x y  →* y
+```
+
+让 x 表示“可以合并”，y 表示“保留两步”。只换一个参数，答案就变了。
+
+[亲手换一条分隔线](https://tertiozhang.github.io/algebra-in-sk/#numbers/lyndon)
+
 ## 拆到底都剩一样多的盒子吗？
 
 上一节让和填满一段连续的数。这次从 0 到 14 里拿掉 2、12、13。还是要求每个留下的数恰好出现一次。这里有两套拆法。

@@ -2662,6 +2662,28 @@
   };
   changeLastSquare();
 
+  const lyndon = Symbolic.lyndonTools(SK_NUMBERS);
+  const lfU = el("lfU"), lfV = el("lfV"), lfMode = el("lfMode");
+  for (const control of [lfU,lfV]) {
+    for (const w of ["K","S","KK","KS","SK","SS"]) control.add(new Option(w,w));
+  }
+  lfV.value = "KK";
+  function renderLyndon() {
+    const u = lfU.value, v = lfV.value;
+    const {canonical,unrestricted,factors,initial,separate,fused} = lyndon.inspect(u,v,lfMode.value);
+    el("lfCanonical").textContent = canonical ? "Yes" : "No";
+    el("lfRaw").textContent = unrestricted ? "Yes" : "No";
+    const show = parts=>parts.join(" | ") || "empty";
+    el("lfStart").textContent = "Factors of "+u+v+" = "+show(factors)+". Start with "+show(initial)+".";
+    el("lfTwo").textContent = show(separate);
+    el("lfOne").textContent = show(fused);
+    el("lfResult").textContent = show(separate)===show(fused) ?
+      "Same boundaries on this input." : "Different boundaries on this input.";
+  }
+  for (const control of [lfU,lfV,lfMode]) control.addEventListener("change",renderLyndon);
+  el("lfTerm").textContent = lyndon.term;
+  renderLyndon();
+
   const cyclicBoxes = Symbolic.cyclicBoxTools(SK_NUMBERS);
   const cbMode = el("cbMode"), cbShift = el("cbShift"), cbTarget = el("cbTarget");
   for (let i=0;i<72;i++) {

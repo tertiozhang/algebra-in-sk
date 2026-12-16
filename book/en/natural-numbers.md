@@ -9622,6 +9622,76 @@ Could another shift work? We could repeat any successful shift. The number of st
 
 [Why every position occurs once and how many choices of B work](../../research/cyclic_boxes.md)
 
+<a id="lyndon"></a>
+## Can a string of letters have a unique factorization?
+
+Thread cards marked K and S onto a ring. Cutting at different places can give KKS, KSK or SKK. In dictionary order K comes before S. When one word starts with the whole of the other, the shorter word comes first. So KKS is the least of these three readings.
+
+Use the terms K and S themselves as cards. `One` makes a one-card word and `Cat` joins two words. `Nil` is an empty list. `Cons` places a word at the left of a list.
+
+```text
+I          = S K K
+Tag        = [a] a K I K I
+One        = [a c] c a
+Cat        = [u v c z] u c (v c z)
+Nil        = K
+Cons       = [h t n c] c h t
+
+Tag K x y  →* K K I K I x y →* K x y   →* x
+Tag S x y  →* S K I K I x y →* K I x y →* y
+```
+
+The last two lines show how `Tag` lets the card choose an answer. Here `KKS` stands for `Cat (One K) (Cat (One K) (One S))`. Writing the application `K K S` would immediately reduce to K, losing two cards.
+
+A **Lyndon word** comes strictly before the reading from every other starting point. A single letter qualifies. So does KS. KSKS fails because half a turn gives KSKS again.
+
+How do we find these words in a string? `LT u v` selects its first answer if u comes before v, and its second answer otherwise. [Expand the dictionary comparison into SK](../../research/lyndon.md#how-a-word-becomes-an-sk-operation).
+
+```text
+Loop = [g u r] r (Cons u Nil)
+         ([v t] LT u v (g g (Cat u v) t) (Cons u (Cons v t)))
+Push = Loop Loop
+Act  = [w] w ([a] Push (One a))
+```
+
+`Push` places a block on the left. If it comes before its right neighbor, join them and compare again. Stop on a tie. `Act` pushes one letter at a time from right to left. Start with an empty list and try `Act SKKS Nil`.
+
+```text
+      S → S
+     KS → KS
+    KKS → KKS
+   SKKS → S | KKS
+```
+
+At the last step S comes after KKS, so we keep the divider. **Every finite word splits in exactly one way into Lyndon words in nonincreasing order.** This resembles prime factorization of numbers, with the extra requirement that letters stay in their original order.
+
+Can we save an operation? Try replacing a push of the whole block KK followed by a push of K with a single push of KKK. Both inputs below contain three K cards.
+
+```text
+                    Push K (Push KK r)    Push KKK r
+r = K | K | K       KKK | K | K | K       KKK | K | K | K
+r = KKK             KKKKKK                KKK | KKK
+```
+
+In the second row KK comes before KKK. They join into five cards and then take in the last K on the left. Pushing KKK directly meets an equal neighbor and stops. Both outputs contain six K cards. Their boundaries differ.
+
+On the unique factorizations above, pushing v and then u can always be combined into a single push precisely when `u < v`. Allow any division into blocks and the condition becomes `uv < v`, where uv means concatenation. To decide the rule for all such lists, **try just one input consisting of the single block uv**. [Why one test suffices](../../research/lyndon.md#two-different-universal-tests).
+
+One operator can decide both rules. Use K for lists that have already been factored and K I for arbitrary lists. Here U holds one K card and V holds two.
+
+```text
+Safe = [d u v] LT (d u (Cat u v)) v
+U = One K
+V = Cat U U
+
+Safe K     U V x y  →* LT U V x y          →* x
+Safe (K I) U V x y  →* LT (Cat U V) V x y  →* y
+```
+
+Let x mean “combine the operations” and y mean “keep both steps.” Changing one argument changes the answer.
+
+[Change a divider](https://tertiozhang.github.io/algebra-in-sk/#numbers/lyndon)
+
 ## Does every way of splitting end with the same number of boxes?
 
 Last time the sums filled an interval. Now leave out 2, 12 and 13 from the numbers 0 through 14. Each remaining total must still occur exactly once. There are two ways to finish the job.

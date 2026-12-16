@@ -11,6 +11,33 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const {inspect} = Symbolic.lyndonTools(SK_NUMBERS);
+  const blocks = ["K","S","KK","KS","SK","SS"];
+  function push(u,rest) {
+    const stack = [...rest];
+    while (stack.length && u<stack[0]) u += stack.shift();
+    return [u,...stack];
+  }
+  for (const u of blocks) for (const v of blocks) {
+    const w = u+v;
+    const pieces = Array.from(w).reduceRight((r,a)=>push(a,r),[]);
+    for (const mode of ["empty","split","raw"]) {
+      const {canonical,unrestricted,factors,initial,separate,fused} = inspect(u,v,mode);
+      assert.equal(canonical,u<v);
+      assert.equal(unrestricted,w<v);
+      const r = mode==="raw" ? [w] : mode==="split" ? pieces : [];
+      assert.deepEqual(Array.from(factors),pieces);
+      assert.deepEqual(Array.from(initial),r);
+      assert.deepEqual(Array.from(separate),push(u,push(v,r)));
+      assert.deepEqual(Array.from(fused),push(w,r));
+      if (u<v && mode!=="raw") assert.equal(separate.join(),fused.join());
+      if (mode==="empty") assert.equal(separate.join()===fused.join(),u<v);
+      if (mode==="raw") assert.equal(separate.join()===fused.join(),w<v);
+    }
+  }
+}
+
+{
   const {inspect} = Symbolic.cyclicBoxTools(SK_NUMBERS);
   for (const mixed of [true,false]) {
     const {left,right,box,periods} = inspect(mixed);
