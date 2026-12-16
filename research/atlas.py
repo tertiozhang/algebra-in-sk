@@ -130,6 +130,7 @@ from least_divisor_counts import build as least_divisor_terms
 from fibonacci_entry import build as fibonacci_entry_terms
 from pair_sums import build as pair_sum_terms
 from sum_boxes import build as sum_box_terms
+from distinct_product import build as distinct_product_terms
 from decimal_tail import build as decimal_terms
 from factorial_unit import build as unit_digit_terms
 from hook_layers import build as hook_terms
@@ -471,6 +472,7 @@ if __name__ == "__main__":
     numbers["pascalLcm"] = pascal_lcm_terms()
     numbers["leastDivisorCounts"] = least_divisor_terms()
     numbers["sumBoxes"] = sum_box_terms()
+    numbers["distinctProduct"] = distinct_product_terms()
     numbers["decimalTail"] = decimal_terms()
     numbers["factorialUnit"] = unit_digit_terms()
     numbers["hookLayers"] = hook_terms()

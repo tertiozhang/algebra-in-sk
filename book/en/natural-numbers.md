@@ -9744,6 +9744,71 @@ Try KKS. It ends in KS, but its only factor is KKS. All three answers are odd an
 
 [Change the packet](https://tertiozhang.github.io/algebra-in-sk/#numbers/shuffle-probe) · [Why even the total number of copies is optimal](../../research/shuffle_probe.md#optimal-cost-even-with-adaptive-queries) · [SK definitions and checks](../../research/shuffle_probe.py)
 
+<a id="distinct-product"></a>
+## Which sum gives the largest product?
+
+Write ten as a sum of different positive integers. We can use ten alone,
+four plus six, or two plus three plus five. Multiplying the parts gives
+10, 24 and 30. Could another sum do better?
+
+**Build two symbols.** `Best` gives the parts. `Max` multiplies them.
+With numbers as repetitions, composition `B` implements multiplication.
+Write `[]` for `Nil` and `[3,2]` for `Cons 3 (Cons 2 Nil)`.
+Brackets around argument names still mean bracket abstraction.
+
+```text
+I = S K K                 B = S (K S) K
+1 = I                     Next = S B           2 = Next 1
+Pair = [a b h] h a b      Tail = [p] p (S K)
+Nil  = [c h] h            Cons = [a r c h] c a r
+Drop = [t] t ([a b] b) Nil
+F = [g f z t] t ([x r] f x (g g f z r)) z
+Fold = F F
+Rev = Fold ([x g t] g (Cons x t)) I
+
+W = [g t y e] t ([a r] Pair (Rev t y)
+                         (g g r (Cons (Next a) y) e))
+                (Pair y e)
+Walk = W W
+Extra = [m t] Drop (Rev t (Cons (Next (Next m)) Nil))
+R = [g m t] Walk t Nil (Pair (Extra m t)
+                              (g g (Next m) (Cons (Next m) t)))
+All  = Pair Nil (Pair (Cons 1 Nil) (R R 2 (Cons 2 Nil)))
+Best = [n] n Tail All K
+Max  = [n] Fold B 1 (Best n)
+```
+
+**Follow one calculation.** `Walk` has two lists. Move the first number on
+the left to the front of the right list, adding one on the way. To see the
+answer, `Rev` reverses the left list and attaches the right one. The
+columns give the total, left list, right list, parts and product.
+
+```text
+ 9     [4,3,2]     []           [2,3,4]      24
+10     [3,2]       [5]          [2,3,5]      30
+11     [2]         [4,5]        [2,4,5]      40
+12     []          [3,4,5]      [3,4,5]      60
+13     Extra 4 [4,3,2]          [3,4,6]      72
+14     [5,4,3,2]   []           [2,3,4,5]   120
+```
+
+In `Best 10` the number ten itself performs ten `Tail` operations, starting
+at entry zero. It reaches `[2,3,5]`. So `Max 10` gives `2 × 3 × 5 = 30`.
+Which number from two through five is missing? The gap moves from five
+to four, three and two. The next row starts at 14. That leaves 13.
+`Extra` takes the original 2, 3, 4, removes 2 and adds 6 to make 13.
+
+**How can we find second place?** Every losing sum has at least one of
+[four improving moves](../../research/distinct_product.md#four-improving-moves).
+Moving four and six closer would give two fives, which is forbidden.
+Replacing both by two, three and five works.
+
+An improvement from second place can only reach first place. So undoing
+one move from the winner in every possible way must reveal all runners-up.
+For ten, both `4 × 6` and `1 × 2 × 3 × 4` give 24.
+
+[Try 22 and 500](https://tertiozhang.github.io/algebra-in-sk/#numbers/distinct-product) · [SK program](../../research/distinct_product.py) · [Why six candidates suffice](../../research/distinct_product.md#the-reverse-search)
+
 <a id="decimal-tail"></a>
 ## Can a change of notation require more memory?
 

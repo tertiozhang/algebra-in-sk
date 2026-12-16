@@ -244,6 +244,8 @@
 
 [只听三次奇偶，能数出几块吗？](book/zh/natural-numbers.md#shuffle-probe) [洗两叠卡片](https://tertiozhang.github.io/algebra-in-sk/#numbers/shuffle-probe)，看一个计数算子怎样变成另一个算子的输入。[最优询问代价的证明](research/shuffle_probe.md)
 
+[怎样拆，乘起来最大？](book/zh/natural-numbers.md#distinct-product) SK 逐项生成互不重复的最优加数。从第一名反走一步，至多比较六种拆法就能找齐第二名。[试试 500](https://tertiozhang.github.io/algebra-in-sk/#numbers/distinct-product) · [只有五个总数并列第二的证明](research/distinct_product.md)
+
 [同一个问题，换种写法会需要更多记忆吗？](book/zh/natural-numbers.md#decimal-tail) 求阶乘末个非零十进制数字时，五进制输入只需 18 种状态，十进制输入却没有固定上限。[给两个数添上同样的后缀](https://tertiozhang.github.io/algebra-in-sk/#numbers/decimal-tail) · [上下界](research/decimal_tail.md)
 
 [再长的数字串也能缩到三位吗？](book/zh/natural-numbers.md#factorial-unit) 让每位数字成为一个算子，求阶乘在五进制下的末个非零数字。[输入一串数字](https://tertiozhang.github.io/algebra-in-sk/#numbers/factorial-unit) · [为什么需要 8 种状态和 16 种操作](research/factorial_unit.md)
@@ -517,7 +519,7 @@ python3 -B verify.py
 
 试运行 `python3 -B research/synthesize.py k 'k=K' --body 1 --all`。待求算子 `k` 和基本组合子 `K` 分属不同类型，只有 `k = K` 通过。若没有声明 `k` 待求，它就是自由变量。
 
-`verify.py` 运行 231 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 运行 232 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

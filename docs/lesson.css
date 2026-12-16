@@ -1137,3 +1137,17 @@
 #decTailRows small{color:#505773}
 #decimal-tail #decTailVerdict{color:#075640;font-weight:700}
 @media(max-width:540px){#decTailRows{grid-template-columns:1fr}}
+
+#dpOptControls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:15px}
+#dpOptControls input,#dpOptControls button{font:inherit;border-radius:8px;padding:8px 10px;border:1px solid #bcc1dc}
+#dpOptControls input{width:5.5em}
+#dpOptControls button{background:#eeedff;color:#403899;cursor:pointer}
+#dpOptControls button:hover{background:#e1dffe}
+#dpOptResult p:empty{display:none}
+#dpOptResult .best,#dpOptOthers>div{display:grid;gap:5px;padding:14px;border-radius:10px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#dpOptResult .best{background:#daf4eb;color:#075640}
+#dpOptOthers{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#dpOptOthers .second{background:#eeedff;color:#383195}
+#dpOptOthers .lower{background:#f4f5fb;color:#505773}
+#dpOptOthers strong{font-size:.86rem}
+@media(max-width:540px){#dpOptOthers{grid-template-columns:1fr}}

@@ -2662,6 +2662,45 @@
   };
   changeLastSquare();
 
+  const dpOpt = Symbolic.distinctProductTools(SK_NUMBERS), dpInput = el("dpOptInput");
+  function renderDistinctProduct() {
+    const n = dpInput.valueAsNumber;
+    const winner = el("dpOptWinner"), others = el("dpOptOthers");
+    winner.replaceChildren();
+    others.replaceChildren();
+    el("dpOptLabel").textContent = "";
+    if (!Number.isInteger(n) || n<1 || n>500) {
+      el("dpOptStatus").textContent = "Enter a whole number from 1 to 500.";
+      return;
+    }
+    el("dpOptStatus").textContent = "";
+    const {parts,score,candidates} = dpOpt.inspect(n);
+    function row(title,terms,product,kind) {
+      const item = document.createElement("div"), label = document.createElement("strong");
+      const factors = document.createElement("span"), value = document.createElement("b");
+      item.className = kind;
+      label.textContent = title;
+      factors.textContent = terms.join(" + ");
+      value.textContent = "Product · "+product.toLocaleString("en-US");
+      item.append(label,factors,value);
+      return item;
+    }
+    winner.append(row("Maximum",parts,score,"best"));
+    el("dpOptLabel").textContent = candidates.length ?
+      `One move back · ${candidates.length} candidate${candidates.length===1?"":"s"}` :
+      "Only one partition. There is no second place.";
+    for (const item of candidates) {
+      const second = item.score===candidates[0].score;
+      others.append(row(second?"Runner-up":"Lower product",item.parts,item.score,second?"second":"lower"));
+    }
+  }
+  dpInput.addEventListener("input",renderDistinctProduct);
+  for (const button of document.querySelectorAll("#dpOptControls button")) {
+    button.onclick = ()=>{dpInput.value = button.dataset.total; renderDistinctProduct();};
+  }
+  el("dpOptTerms").textContent = dpOpt.term;
+  renderDistinctProduct();
+
   const decTail = Symbolic.decimalTailTools(SK_NUMBERS);
   const decTailSuffix = el("decTailSuffix");
   function renderDecTail() {

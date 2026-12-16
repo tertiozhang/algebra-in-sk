@@ -9744,6 +9744,54 @@ S | KS | KS | KS | KS | KS | K
 
 [换一叠卡片](https://tertiozhang.github.io/algebra-in-sk/#numbers/shuffle-probe) · [为什么连第二叠用掉的总份数也不能更少](../../research/shuffle_probe.md#optimal-cost-even-with-adaptive-queries) · [SK 定义和核验](../../research/shuffle_probe.py)
 
+<a id="distinct-product"></a>
+## 怎样拆，乘起来最大？
+
+把 10 写成几个不同的正整数相加。可以只写 10，也可以写 4 + 6，或者 2 + 3 + 5。把各项乘起来，分别得到 10、24、30。怎样知道还有没有更大的？
+
+**先造出两个符号。** `Best` 给出一组加数，`Max` 把它们乘起来。沿用前面用数字表示重复次数的写法，`B` 把两次重复接起来，正好实现乘法。`[]` 表示 `Nil`，`[3,2]` 表示 `Cons 3 (Cons 2 Nil)`。等号右边带参数的方括号仍表示消去参数。
+
+```text
+I = S K K                 B = S (K S) K
+1 = I                     Next = S B           2 = Next 1
+Pair = [a b h] h a b      Tail = [p] p (S K)
+Nil  = [c h] h            Cons = [a r c h] c a r
+Drop = [t] t ([a b] b) Nil
+F = [g f z t] t ([x r] f x (g g f z r)) z
+Fold = F F
+Rev = Fold ([x g t] g (Cons x t)) I
+
+W = [g t y e] t ([a r] Pair (Rev t y)
+                         (g g r (Cons (Next a) y) e))
+                (Pair y e)
+Walk = W W
+Extra = [m t] Drop (Rev t (Cons (Next (Next m)) Nil))
+R = [g m t] Walk t Nil (Pair (Extra m t)
+                              (g g (Next m) (Cons (Next m) t)))
+All  = Pair Nil (Pair (Cons 1 Nil) (R R 2 (Cons 2 Nil)))
+Best = [n] n Tail All K
+Max  = [n] Fold B 1 (Best n)
+```
+
+**看一次演算。** `Walk` 面前有两列数。每次取走左列的第一个数，加一，放到右列开头。读答案时，`Rev` 把左列倒过来，接上右列。下面从左到右分别是总数、左列、右列、读到的加数和乘积。
+
+```text
+ 9     [4,3,2]     []           [2,3,4]      24
+10     [3,2]       [5]          [2,3,5]      30
+11     [2]         [4,5]        [2,4,5]      40
+12     []          [3,4,5]      [3,4,5]      60
+13     Extra 4 [4,3,2]          [3,4,6]      72
+14     [5,4,3,2]   []           [2,3,4,5]   120
+```
+
+`Best 10` 用数字 10 自己执行十次 `Tail`，从第零项开始走到 `[2,3,5]`。于是 `Max 10` 的读数就是 `2 × 3 × 5 = 30`。注意看 2 到 5 之间缺哪个数。缺口从 5 移到 4，再到 3、2。下一排从 14 开始，中间还剩 13。`Extra` 从最初的 2、3、4 中去掉 2，补上 6，正好得到 13。
+
+**为什么能找到第二名？** 每一种没拿第一的拆法，都能用[四条规则中的一条](../../research/distinct_product.md#four-improving-moves)提高乘积。比如 4 和 6 若各挪一步，会碰成两个 5，不允许。把它们一起换成 2、3、5 却完全合法。
+
+从第二名再提高，唯一能到的就是第一名。所以从第一名把合法的动作倒做一次，就能找到全部第二名。10 有两种拆法并列第二，`4 × 6` 和 `1 × 2 × 3 × 4` 都得到 24。
+
+[试试 22 和 500](https://tertiozhang.github.io/algebra-in-sk/#numbers/distinct-product) · [SK 程序](../../research/distinct_product.py) · [为什么只需比较六种](../../research/distinct_product.md#the-reverse-search)
+
 <a id="decimal-tail"></a>
 ## 同一个问题，换种写法会需要更多记忆吗？
 

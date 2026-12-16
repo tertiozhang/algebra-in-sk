@@ -11,6 +11,31 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const {inspect} = Symbolic.distinctProductTools(SK_NUMBERS);
+  // Keep the top two scores with repetitions and a third to catch runner-up ties.
+  const table = Array.from({length:501},()=>[]);
+  table[0] = [1n];
+  for (let j=1;j<=500;j++) for (let n=500;n>=j;n--) {
+    const added = table[n-j].map(x=>x*BigInt(j));
+    table[n] = table[n].concat(added).sort((a,b)=>a>b?-1:a<b?1:0).slice(0,4);
+  }
+  for (let n=1;n<=500;n++) {
+    const {parts,score,candidates} = inspect(n);
+    assert.equal(score,table[n][0]);
+    assert.ok(candidates.length<=6);
+    for (const row of [{parts,score},...candidates]) {
+      assert.equal(row.parts.reduce((a,b)=>a+b,0),n);
+      assert.equal(new Set(row.parts).size,row.parts.length);
+      assert.equal(row.parts.reduce((p,x)=>p*BigInt(x),1n),row.score);
+    }
+    assert.equal(candidates[0]?.score,table[n][1]);
+    assert.equal(candidates.filter(c=>c.score===table[n][1]).length,
+                 table[n].filter(s=>s===table[n][1]).length);
+  }
+  console.log("500 maximum products and all runner-up scores and ties");
+}
+
+{
   const {inspect} = Symbolic.decimalTailTools(SK_NUMBERS);
   let f = 1n;
   for (let n=0;n<=250;n++) {

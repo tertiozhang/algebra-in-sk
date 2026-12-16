@@ -1445,6 +1445,31 @@ Meet  := [p q] p q (S K)</pre>
           </div>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/sum_boxes.md">Why two commuting pairs force all four ↗</a>
         </section>
+        <section class="logicLab" id="distinct-product" aria-labelledby="dpOptTitle">
+          <h2 id="dpOptTitle">How close can second place get?</h2>
+          <p class="guide">Write the total as a sum of different positive integers. A single part is allowed. Multiply the parts. SK constructs the unique winner, then we undo one improving move at a time to find every runner-up.</p>
+          <div id="dpOptControls">
+            <label>Total <input id="dpOptInput" type="number" min="1" max="500" value="22"></label>
+            <button type="button" data-total="10">10 · tie</button>
+            <button type="button" data-total="22">22 · six candidates</button>
+            <button type="button" data-total="500">500 · large total</button>
+          </div>
+          <div aria-live="polite" id="dpOptResult">
+            <p id="dpOptStatus"></p>
+            <div id="dpOptWinner"></div>
+            <p id="dpOptLabel"></p>
+            <div id="dpOptOthers"></div>
+          </div>
+          <details>
+            <summary>Why one move is enough</summary>
+            <p>Every losing sum has a move that strictly improves its product. From second place that move must lead straight to the winner. The reverse moves give at most six candidates, including any ties.</p>
+            <p>Try 10. The parts 4 and 6 can look stuck until you replace them together with 2, 3 and 5. This raises the product from 24 to 30. The other runner-up uses 1, 2, 3 and 4.</p>
+            <p>SK returns the parts. The page multiplies them using exact integers and lists reverse moves in JavaScript. Through 20 it also checks the product by direct SK multiplication.</p>
+            <a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/distinct_product.md">Four moves and the five totals with ties</a>
+            <details><summary>Expanded SK operators</summary><p class="mdFormula" id="dpOptTerms"></p></details>
+          </details>
+        </section>
+
         <section class="logicLab" id="decimal-tail" aria-labelledby="decTailTitle">
           <h2 id="decTailTitle">When do two prefixes stop agreeing?</h2>
           <p class="guide">Take n!, the product of all integers from 1 to n. Skip the zeros at the right and read the first digit left over. For example, 5! = 120 gives 2. Both the product and the answer are decimal.</p>
