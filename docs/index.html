@@ -1445,6 +1445,32 @@ Meet  := [p q] p q (S K)</pre>
           </div>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/sum_boxes.md">Why two commuting pairs force all four ↗</a>
         </section>
+        <section class="logicLab" id="coin-pairs" aria-labelledby="coinPairTitle">
+          <h2 id="coinPairTitle">Can two neighboring totals have these counts?</h2>
+          <p class="guide">Pick how many ways to make each of two consecutive totals. Count coin quantities, ignoring order. The lower total may be zero, with one way to use no coins.</p>
+          <div class="logicInputs">
+            <label>Ways for the lower total <select id="coinPairA"></select></label>
+            <label>Ways for the next total <select id="coinPairB"></select></label>
+          </div>
+          <div aria-live="polite">
+            <div id="coinPairPanels">
+              <div><span>1, 2, 4, 8, … · at most two each</span><strong id="coinPairTwo"></strong></div>
+              <div><span>1, 3, 9, 27, … · at most three each</span><strong id="coinPairThree"></strong></div>
+            </div>
+            <p id="coinPairCode"></p>
+            <div id="coinPairTrace"></div>
+            <p id="coinPairCompare"></p>
+          </div>
+          <p>Start at (0, 1). A 0 adds the first count to the second. A 1 adds the second to the first. A 2 copies the second into both slots. Only the third operation can change the greatest common divisor.</p>
+          <details>
+            <summary>How to find the first occurrence</summary>
+            <p>Undo the additions by subtracting the smaller count from the larger until they agree. This fixes the final digits. A separate search finds the earliest prefix giving the equal pair. Try 6 and 6 to see how much this saves.</p>
+            <p>SK computes a direct solution, builds the first solution from a precomputed prefix, and verifies both. The prefix search uses integer arithmetic outside SK. These counts refer to adjacent totals, so 4 and 6 cannot be replaced by 2 and 3.</p>
+            <a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/coin_pairs.md">Proof and search algorithm</a>
+            <details><summary>Expanded SK operators</summary><p class="mdFormula" id="coinPairTerms"></p></details>
+          </details>
+        </section>
+
         <section class="logicLab" id="distinct-product" aria-labelledby="dpOptTitle">
           <h2 id="dpOptTitle">How close can second place get?</h2>
           <p class="guide">Write the total as a sum of different positive integers. A single part is allowed. Multiply the parts. SK constructs the unique winner, then we undo one improving move at a time to find every runner-up.</p>

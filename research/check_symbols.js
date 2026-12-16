@@ -11,6 +11,36 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const {inspect} = Symbolic.coinPairTools(SK_NUMBERS);
+  function firsts(b) {
+    // The longest direct witness reaches 12,028 even though the first is earlier.
+    const counts = Array(12029).fill(0), seen = new Map();
+    counts[0]=1;
+    for (let coin=1;coin<counts.length;coin*=b)
+      for (let n=counts.length-1;n>=coin;n--)
+        for (let k=1;k<=b && k*coin<=n;k++) counts[n]+=counts[n-k*coin];
+    for (let t=1;t<counts.length;t++) {
+      const key = counts[t-1]+","+counts[t];
+      if (!seen.has(key)) seen.set(key,t);
+    }
+    return {counts,seen};
+  }
+  const two=firsts(2), three=firsts(3);
+  for (let a=1;a<=8;a++) for (let b=1;b<=8;b++) {
+    const {w,t,trace,direct,binary}=inspect(a,b);
+    assert.equal(t,three.seen.get([a,b].join(",")));
+    assert.equal(binary,two.seen.get([a,b].join(","))??null);
+    const pos=parseInt(direct,3);
+    assert.deepEqual(three.counts.slice(pos-1,pos+1),[a,b]);
+    for (let i=0;i<w.length;i++) {
+      const n=parseInt(w.slice(0,i+1),3);
+      assert.deepEqual([...trace[i]],three.counts.slice(n-1,n+1));
+    }
+  }
+  console.log("64 exact coin pairs and first occurrences in bases two and three");
+}
+
+{
   const {inspect} = Symbolic.distinctProductTools(SK_NUMBERS);
   // Keep the top two scores with repetitions and a third to catch runner-up ties.
   const table = Array.from({length:501},()=>[]);

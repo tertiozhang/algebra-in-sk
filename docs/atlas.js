@@ -145,6 +145,7 @@ function select() {
     if (view === "product-windows") $("product-windows").scrollIntoView({block:"start"});
     if (view === "distinct-squares") $("distinct-squares").scrollIntoView({block:"start"});
     if (view === "sum-boxes") $("sum-boxes").scrollIntoView({block:"start"});
+    if (view === "coin-pairs") $("coin-pairs").scrollIntoView({block:"start"});
     if (view === "distinct-product") $("distinct-product").scrollIntoView({block:"start"});
     if (view === "decimal-tail") $("decimal-tail").scrollIntoView({block:"start"});
     if (view === "factorial-unit") $("factorial-unit").scrollIntoView({block:"start"});

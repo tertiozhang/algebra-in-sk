@@ -2662,6 +2662,35 @@
   };
   changeLastSquare();
 
+  const coinPairs = Symbolic.coinPairTools(SK_NUMBERS);
+  const coinA = el("coinPairA"), coinB = el("coinPairB");
+  for (const control of [coinA,coinB]) {
+    for (let i=1;i<=8;i++) control.add(new Option(String(i),String(i)));
+    control.addEventListener("change",renderCoinPairs);
+  }
+  coinA.value = "4";
+  coinB.value = "6";
+  function renderCoinPairs() {
+    const {g,w,t,trace,direct,binary} = coinPairs.inspect(+coinA.value,+coinB.value);
+    el("coinPairTwo").textContent = binary===null ?
+      `Impossible · common divisor ${g}` : `Only totals · ${binary-1} and ${binary}`;
+    el("coinPairThree").textContent = `First totals · ${t-1} and ${t}`;
+    el("coinPairCode").textContent = `Read ${t} in base three · ${w}`;
+    el("coinPairTrace").replaceChildren(...trace.map(([a,b],i)=>{
+      const step = document.createElement("div"), digit = document.createElement("strong");
+      digit.textContent = w[i];
+      if (w[i]==="2") step.className = "copy";
+      step.append(digit,`(${a}, ${b})`);
+      return step;
+    }));
+    const raw = parseInt(direct,3);
+    el("coinPairCompare").textContent = raw===t ?
+      "The direct construction also finds the first occurrence." :
+      `Direct construction · ${direct} in base three gives ${raw-1} and ${raw}. The earlier prefix brings the first occurrence forward by ${raw-t}.`;
+  }
+  el("coinPairTerms").textContent = coinPairs.term;
+  renderCoinPairs();
+
   const dpOpt = Symbolic.distinctProductTools(SK_NUMBERS), dpInput = el("dpOptInput");
   function renderDistinctProduct() {
     const n = dpInput.valueAsNumber;

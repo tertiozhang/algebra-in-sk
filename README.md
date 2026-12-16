@@ -246,6 +246,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [Can three odd-or-even answers count the blocks?](book/en/natural-numbers.md#shuffle-probe) [Shuffle two packets](https://tertiozhang.github.io/algebra-in-sk/#numbers/shuffle-probe) and [prove the optimal query cost](research/shuffle_probe.md).
 
+[Can adjacent totals have four and six coin combinations?](book/en/natural-numbers.md#coin-pairs) Reuse the two rational-tree operators and add one copy operation to reach every positive pair. [Choose the counts](https://tertiozhang.github.io/algebra-in-sk/#numbers/coin-pairs) or [find their first occurrence](research/coin_pairs.md).
+
 [Which sum gives the largest product?](book/en/natural-numbers.md#distinct-product) SK generates distinct summands. At most six reverse moves find every runner-up. [Try 500](https://tertiozhang.github.io/algebra-in-sk/#numbers/distinct-product) or [see why only five totals have ties for second](research/distinct_product.md).
 
 [Can a change of notation require more memory?](book/en/natural-numbers.md#decimal-tail) The last nonzero decimal digit of n! needs 18 states on base-five input and unbounded memory on decimal input. [Try matching suffixes](https://tertiozhang.github.io/algebra-in-sk/#numbers/decimal-tail) or [read the bounds](research/decimal_tail.md).
@@ -517,7 +519,7 @@ In the [solver's notation](research/equation_holes.md#what-a-name-means), an **u
 
 Try `python3 -B research/synthesize.py k 'k=K' --body 1 --all`. Only `k = K` survives. Here `k` is an unknown operator and `K` is a primitive. In a query where `k` is undeclared, it is a free variable.
 
-`verify.py` runs 232 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 233 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

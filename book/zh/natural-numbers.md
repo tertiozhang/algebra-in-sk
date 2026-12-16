@@ -9744,6 +9744,46 @@ S | KS | KS | KS | KS | KS | K
 
 [换一叠卡片](https://tertiozhang.github.io/algebra-in-sk/#numbers/shuffle-probe) · [为什么连第二叠用掉的总份数也不能更少](../../research/shuffle_probe.md#optimal-cost-even-with-adaptive-queries) · [SK 定义和核验](../../research/shuffle_probe.py)
 
+<a id="coin-pairs"></a>
+## 能不能让相邻两个总数恰好有四种和六种凑法？
+
+**先造三个动作。** 用 `(a,b)` 简写 `Pair a b`。方括号沿用消去参数的写法。`L` 和 `R` 就是[给分数指路的两个算子](#把一个分数当作程序)。`Copy` 把右边的数交给两边。
+
+```text
+I    = S K K                  0 = K I         1 = I
+B    = S (K S) K              Plus = S B (B B)
+Pair = [a b h] h a b
+L    = [p] p ([a b] Pair a (Plus a b))
+R    = [p] p ([a b] Pair (Plus a b) b)
+Copy = [p] p ([a b] Pair b b)
+Start = Pair 0 1
+W     = [l r c z] l (r (c (l (r z))))
+Counts = [w] w L R Copy Start
+```
+
+**把一串数字当成指令。** 0 做 L，1 做 R，2 做 Copy。`W` 从最里层开始读，顺序是 1、0、2、1、0。
+
+```text
+Counts W
+→* L (R (Copy (L (R Start))))
+(0,1) ─1→ (1,1) ─0→ (1,2) ─2→ (2,2) ─1→ (4,2) ─0→ (4,6)
+```
+
+**这两个答案数的是什么？** 先拿面额 1、2、4、8……的硬币，每种最多用两枚。不计次序。5 有两种凑法，6 有三种。
+
+```text
+5 = 4 + 1 = 2 + 2 + 1
+6 = 4 + 2 = 4 + 1 + 1 = 2 + 2 + 1 + 1
+```
+
+把较大的总数 6 写成二进制，得到 `110`。从 `Start` 出发做 R、R、L，得到 (2,3)。只用 L 和 R，每次都是把两个数的和写进其中一格。如果一个数能同时整除新的一对，用减法就知道它也能同时整除旧的一对。最初有个 1，所以不可能得到 (4,6)。
+
+现在换成面额 1、3、9、27……，每种最多用三枚。三个一组，凑 3n 时，面额 1 只能用零枚或三枚。其余硬币的面额都除以 3，剩下的问题便是凑 n 或 n−1。这两种情况的凑法数要相加。凑 3n+1 或 3n+2 时，面额 1 必须恰好用一枚或两枚，两边剩下的都是凑 n。**这正是 `Copy`。**
+
+把 `10210` 按三进制读，是 81 + 18 + 3 = 102。于是刚才读出的 (4,6) 说的是 101 有四种凑法，102 有六种。这里不能把 (4,6) 约成 (2,3)，因为问题要的是两次计数的准确值。
+
+[自己指定凑法数](https://tertiozhang.github.io/algebra-in-sk/#numbers/coin-pairs) · [为什么任何一对正整数都能出现](../../research/coin_pairs.md)
+
 <a id="distinct-product"></a>
 ## 怎样拆，乘起来最大？
 

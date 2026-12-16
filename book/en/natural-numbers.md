@@ -9744,6 +9744,61 @@ Try KKS. It ends in KS, but its only factor is KKS. All three answers are odd an
 
 [Change the packet](https://tertiozhang.github.io/algebra-in-sk/#numbers/shuffle-probe) · [Why even the total number of copies is optimal](../../research/shuffle_probe.md#optimal-cost-even-with-adaptive-queries) · [SK definitions and checks](../../research/shuffle_probe.py)
 
+<a id="coin-pairs"></a>
+## Can neighboring totals have exactly four and six coin combinations?
+
+**Make three moves.** Write `(a,b)` for `Pair a b`. Brackets eliminate
+arguments as before. `L` and `R` are the same operators used for
+[rational paths](../../research/rational_paths.md). `Copy` puts the right
+number in both slots.
+
+```text
+I    = S K K                  0 = K I         1 = I
+B    = S (K S) K              Plus = S B (B B)
+Pair = [a b h] h a b
+L    = [p] p ([a b] Pair a (Plus a b))
+R    = [p] p ([a b] Pair (Plus a b) b)
+Copy = [p] p ([a b] Pair b b)
+Start = Pair 0 1
+W     = [l r c z] l (r (c (l (r z))))
+Counts = [w] w L R Copy Start
+```
+
+**Read digits as instructions.** Use L for 0, R for 1 and Copy for 2.
+Working from the inside out, `W` runs the digits 1, 0, 2, 1, 0.
+
+```text
+Counts W
+→* L (R (Copy (L (R Start))))
+(0,1) ─1→ (1,1) ─0→ (1,2) ─2→ (2,2) ─1→ (4,2) ─0→ (4,6)
+```
+
+**What do the two answers count?** First use coins worth 1, 2, 4, 8, …
+with at most two of each. Ignore order. Five has two combinations and six
+has three.
+
+```text
+5 = 4 + 1 = 2 + 2 + 1
+6 = 4 + 2 = 4 + 1 + 1 = 2 + 2 + 1 + 1
+```
+
+Write the larger total, six, in base two to get `110`. From `Start` run
+R, R, L to obtain (2,3). L and R replace one entry with the sum. If a
+number divides both new entries, subtraction shows it also divided both
+old entries. We started with a one, so (4,6) is impossible.
+
+Now use coins worth 1, 3, 9, 27, … with at most three of each. To make 3n
+we need zero or three unit coins. Divide the remaining coin values by
+three and we are making n or n−1. Add the two counts. For 3n+1 or 3n+2,
+we need exactly one or two unit coins respectively. Both leave the same
+task of making n. **This gives `Copy`.**
+
+Read `10210` in base three to get 81 + 18 + 3 = 102. The pair (4,6)
+means four ways to make 101 and six ways to make 102. Reducing the pair
+to (2,3) would lose the very counts we asked for.
+
+[Choose your counts](https://tertiozhang.github.io/algebra-in-sk/#numbers/coin-pairs) · [Why every positive pair occurs](../../research/coin_pairs.md)
+
 <a id="distinct-product"></a>
 ## Which sum gives the largest product?
 
