@@ -2,7 +2,7 @@
 
 [计算捷径和适用条件](shortcuts.md) · [验证入口](../verify.py) · [研究日志](../研究日志.md)
 
-按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-17 本次整理时 `verify.py` 列出的 234 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
+按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-17 本次整理时 `verify.py` 列出的 235 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
 
 在浏览器里查中文关键词或模块名。本地可在仓库根目录运行 `rg -i '进位|carry|kummer' research/{shortcuts,methods}.md`。特殊入口另见[通用合成](synthesize.py)、[联立方程](equation_holes.md)、[峰值项大小](reduction_peak.md)、[交替取整](alternating_rounds.md)、[盒子的分解长度](box_lengths.md)和[原生后端](../native/README.md)。
 
@@ -98,6 +98,7 @@
 | 合成勾股数的线性生成树 | [pythagorean](pythagorean.py) | [说明](pythagorean.md) |
 | 按素数幂贡献反求因数和的原像 | [inverse_sigma](inverse_sigma.py) | [说明](inverse_sigma.md) |
 | 从素因子读实用数的覆盖范围 | [practical_numbers](practical_numbers.py) | [说明](practical_numbers.md) |
+| 自由选列保持整行公因数和固定首列的代价 | [pascal_cover](pascal_cover.py) | [说明](pascal_cover.md) |
 | 杨辉三角行前缀公因数及必要列 | [pascal_gcd](pascal_gcd.py) | [说明](pascal_gcd.md) |
 | 用少量测试辨认递推的强整除性 | [strong_divisibility](strong_divisibility.py) | [说明](strong_divisibility.md) |
 | 二阶递推的 Lucas 型与几何型分类 | [lucas_triangle](lucas_triangle.py) | [说明](lucas_triangle.md) |

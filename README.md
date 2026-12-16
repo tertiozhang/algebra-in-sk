@@ -142,6 +142,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [Can the same total hide a gap?](book/en/natural-numbers.md#can-the-same-total-hide-a-gap) Both 66 and 70 have eight divisors totaling 144. Find the first missing sum with SK, then try making 18 beyond the gap. [Pick the cards](https://tertiozhang.github.io/algebra-in-sk/#numbers/practical) · [Constructive proof and search](research/practical_numbers.md)
 
+[Can skipping the smallest entry save a choice?](book/en/natural-numbers.md#pascal-cover) Row 66 is the first where keeping column 1 costs an extra entry. [Run the SK filter](https://tertiozhang.github.io/algebra-in-sk/#numbers/pascal-cover) · [Proof and search](research/pascal_cover.md)
+
 [Which columns can we leave out?](book/en/natural-numbers.md#which-columns-can-we-leave-out) Read the running GCD of a Pascal row from a prime record. How can column 30 help in row 60 if it never changes a running GCD? [Pick columns](https://tertiozhang.github.io/algebra-in-sk/#numbers/pascal-gcd) · [Proof and search](research/pascal_gcd.md)
 
 [Can four terms certify a whole sequence?](book/en/natural-numbers.md#can-four-terms-certify-a-whole-sequence) For a second-order linear recurrence with positive integer seeds and coefficients, two equalities decide whether the GCD can move to the indices. [Change the seeds and stride](https://tertiozhang.github.io/algebra-in-sk/#numbers/strong) · [Proof and minimal tests](research/strong_divisibility.md)
@@ -521,7 +523,7 @@ In the [solver's notation](research/equation_holes.md#what-a-name-means), an **u
 
 Try `python3 -B research/synthesize.py k 'k=K' --body 1 --all`. Only `k = K` survives. Here `k` is an unknown operator and `K` is a primitive. In a query where `k` is undeclared, it is a free variable.
 
-`verify.py` runs 234 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 235 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

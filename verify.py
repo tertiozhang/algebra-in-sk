@@ -24,7 +24,7 @@ EXPERIMENTS = (
     "consecutive_runs", "coin_frontier", "zeckendorf", "addition_chains", "step_intervals", "schur_boxes", "schur_weights",
     "multiplication_labels", "successor_clues", "divisor_arrows", "coprime_cards",
     "coprime_quotient", "quotient_density", "signed_powers", "divisor_generators", "unit_fractions",
-    "pythagorean", "inverse_sigma", "practical_numbers", "pascal_gcd",
+    "pythagorean", "inverse_sigma", "practical_numbers", "pascal_gcd", "pascal_cover",
     "strong_divisibility", "lucas_triangle", "zero_returns", "diagonal_hooks", "franklin",
     "path_parity",
     "kummer_blocks",

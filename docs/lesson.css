@@ -1168,3 +1168,11 @@
 #coin-gaps button{font:inherit;cursor:pointer;border:1px solid #c9c4eb;border-radius:8px;padding:7px 12px;color:#4336a2;background:#f6f5ff}
 #coin-gaps #gapNext{background:#493fca;color:white}
 #coin-gaps button:disabled{opacity:.5;cursor:default}
+
+#pcSolve{background:#493fca;color:white;font:inherit;border:0;border-radius:8px;padding:9px 13px;cursor:pointer}
+#pcRead{background:#f4f5fa;color:#37336b;padding:15px;border-radius:12px}
+#pcRead.complete{background:#e4f7ed;color:#155b45}
+#pcTests{display:flex;flex-wrap:wrap;gap:6px}
+#pcTests span{background:white;padding:6px 9px;border-radius:7px;color:#146042}
+#pcTests .pending{background:#ffeadc;color:#8b3810}
+#pcOptions{display:grid;gap:5px;color:var(--sub);margin-bottom:12px}

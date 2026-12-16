@@ -4167,6 +4167,70 @@ Counting mirror positions separately and allowing any three columns, there are 2
 
 [Pick your columns](https://tertiozhang.github.io/algebra-in-sk/#numbers/pascal-gcd) · [Why three is the minimum](../../research/pascal_gcd.md) · [SK terms and search](../../research/pascal_gcd.py)
 
+<a id="pascal-cover"></a>
+## Can skipping the smallest entry save a choice?
+
+Last time we kept column 1. Let it go. The smallest entry inside row 66,
+excluding the two outer ones, is 66. Pick as few entries as possible so
+that no whole number greater than 1 divides them all.
+
+**Make a column answer a question.** Our earlier comparison `C` takes
+the answers for less, equal and greater in that order. `Y` picks the
+first branch and `O` the second. `Both` requires two yes answers and
+`Either` needs just one.
+
+```text
+Y := K                   I := S K K          O := K I
+Digit := [a b] C a b Y Y O
+Both  := [a b] a b O
+Either := [a b] a Y b
+Keep  := [b j t] b (j t) t
+```
+
+Can column 27 clear the prime 3? It must give us an entry that 3 does
+**not** divide. Write the row and column in base three. Each column
+digit must be at most the corresponding row digit. The individual digits
+still use our SK numbers for repetition.
+
+```text
+66 = 2×27 + 1×9 + 1×3 + 0       2110
+27 = 1×27 + 0×9 + 0×3 + 0       1000
+Digit 1 2 →* Y       Digit 0 1 →* Y       Digit 0 0 →* Y
+Both Y (Both Y (Both Y (Both Y Y))) →* Y
+```
+
+So column 27 clears 3. Change the prime and we change the base.
+[Why the digits suffice](../../research/pascal_cover.md#why-66-is-first)
+
+**Circle at least one column on each line.** The right half mirrors
+the left. Here are the left-hand columns that clear each prime.
+
+```text
+ 2     2
+ 3     3, 9, 12, 27, 30
+11     11, 22, 33
+ 5     1, 5, 6, 10, 11, 15, 16, 25, 26, 30, 31
+13     1, 13, 14, 26, 27
+```
+
+The first three lines share no column with one another. We need at
+least three entries. Column 1 misses all three lines, so including it
+takes at least four. Columns 1, 2, 3, 11 work.
+
+To get down to three, start with column 2, the only way to clear 2.
+Its entry is 2145 = 3 × 5 × 11 × 13. Only the other four primes
+in the table can remain. We have five choices on the second line and
+three on the third. To cover 13 as well we must choose 27 on the
+second line. To cover 5 that leaves only 11 on the third.
+
+`Keep Y j t →* j t` and `Keep O j t →* t`. Let `j` put a candidate
+in front of the remaining list `t`. Use `Either` across the three
+columns for each prime, then `Both` across primes. Applying `Keep`
+to all 15 candidates leaves just **2, 11, 27**. Simply crossing out 1
+from the old solution would leave 2, 3, 11 with a common factor of 13.
+
+[Filter the 15 choices in SK](https://tertiozhang.github.io/algebra-in-sk/#numbers/pascal-cover) · [Code](../../research/pascal_cover.py)
+
 ## Can four terms certify a whole sequence?
 
 Suppose we want the greatest common divisor of two huge numbers. If we know where they sit in a sequence, can we work with those two positions and skip the huge numbers?

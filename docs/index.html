@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=gaps1">
-  <script defer src="actions.js?v=gaps1"></script>
-  <script defer src="symbols.js?v=gaps1"></script>
-  <script defer src="numbers.js?v=gaps1"></script>
-  <script defer src="atlas.js?v=gaps1"></script>
+  <link rel="stylesheet" href="lesson.css?v=cover1">
+  <script defer src="actions.js?v=cover1"></script>
+  <script defer src="symbols.js?v=cover1"></script>
+  <script defer src="numbers.js?v=cover1"></script>
+  <script defer src="atlas.js?v=cover1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -838,6 +838,28 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <p>The program reads the row’s prime factorization in pure SK to compute each running GCD and the final answer. The browser uses exact integers for your selection. A separate search found the shortest selections with column 1 fixed.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/pascal_gcd.md">Why every prime power is needed across rows ↗</a>
             <details><summary>Expanded SK terms</summary><div class="skline" id="pgTerms"></div></details>
+          </details>
+        </section>
+        <section class="logicLab" id="pascal-cover" aria-labelledby="pcTitle">
+          <h2 id="pcTitle">What if you give up column 1?</h2>
+          <p class="guide">In row 66, keeping column 1 takes four entries to reach GCD 1. Try to do it in three. Only column 2 on the left has an odd entry, so start there. Its value is 2,145 = 3 × 5 × 11 × 13.</p>
+          <div class="logicInputs">
+            <label>Clear 3 at column <select id="pcA"></select></label>
+            <label>Clear 11 at column <select id="pcB"></select></label>
+            <button id="pcSolve" type="button">Filter all 15 pairs in SK</button>
+          </div>
+          <div id="pcRead" aria-live="polite">
+            <strong id="pcSummary"></strong>
+            <p id="pcLeft"></p>
+            <div id="pcTests"></div>
+          </div>
+          <p>The three sets of columns below are disjoint. Each choice must handle a different prime. The last two primes, 5 and 13, still have to be cleared by those same choices.</p>
+          <div id="pcOptions"></div>
+          <details>
+            <summary>How can SK test these large numbers?</summary>
+            <p>Write the column and row in base p. A column clears prime p if each digit of the column is at most the matching digit of the row. The browser supplies the digits. SK compares them and combines the tests. The GCD shown above is checked separately with exact integers.</p>
+            <a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/pascal_cover.md">Proof and search limits</a>
+            <details><summary>Expanded SK operators</summary><p id="pcTerms" class="mdFormula"></p></details>
           </details>
         </section>
         <section class="logicLab" id="strong" aria-label="Strong divisibility">

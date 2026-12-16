@@ -100,6 +100,7 @@ function select() {
     if (view === "permutations") $("permutations").scrollIntoView({block:"start"});
     if (view === "necklaces") $("necklaces").scrollIntoView({block:"start"});
     if (view === "pascal") $("pascal").scrollIntoView({block:"start"});
+    if (view === "pascal-cover") $("pascal-cover").scrollIntoView({block:"start"});
     if (view === "pascal-gcd") $("pascal-gcd").scrollIntoView({block:"start"});
     if (view === "strong") $("strong").scrollIntoView({block:"start"});
     if (view === "lucas-triangle") $("lucas-triangle").scrollIntoView({block:"start"});

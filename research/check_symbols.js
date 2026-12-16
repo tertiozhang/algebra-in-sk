@@ -11,6 +11,21 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const {options,filter,left} = Symbolic.pascalCoverTools(SK_NUMBERS);
+  const row = [1n];
+  for (let i=1n;i<=33n;i++) row.push(row.at(-1)*(67n-i)/i);
+  const ps = [2,3,5,11,13];
+  for (const [j,p] of ps.entries())
+    assert.deepEqual(Array.from(options[j]),row.map((v,i)=>i).filter(i=>i && row[i]%BigInt(p)));
+  for (const i of options[1]) for (const j of options[3]) {
+    const cols = [2,i,j];
+    assert.deepEqual(Array.from(left(cols)),ps.filter(p=>cols.every(k=>row[k]%BigInt(p)===0n)));
+  }
+  assert.deepEqual(Array.from(filter(),t=>Array.from(t)),[[27,11]]);
+  console.log("165 Pascal tests, 15 trials and one SK witness");
+}
+
+{
   const {advance} = Symbolic.coinGapTools(SK_NUMBERS);
   const bags = Array.from({length:241},()=>[]);
   for (let c=0;c<=12;c++) for (let b=0;20*c+9*b<=240;b++)

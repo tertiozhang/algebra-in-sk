@@ -1147,6 +1147,50 @@
   pgRow.value = "60";
   pgChange();
 
+  (() => {
+    const pc = Symbolic.pascalCoverTools(SK_NUMBERS);
+    const pcA = el("pcA"), pcB = el("pcB");
+    for (const [select,indices] of [[pcA,pc.options[1]],[pcB,pc.options[3]]])
+      for (const i of indices) select.add(new Option(i,i));
+    for (const [p,j] of [[2,0],[3,1],[11,3]]) {
+      const row = document.createElement("div");
+      row.textContent = "Clear "+p+" at "+pc.options[j].join(", ");
+      el("pcOptions").append(row);
+    }
+    function drawPascalCover(solved=false) {
+      const cols = [2,+pcA.value,+pcB.value];
+      const left = pc.left(cols);
+      let g=2145n;
+      for (const k of cols.slice(1)) {
+        let v=1n;
+        for (let i=1n;i<=BigInt(k);i++) v=v*(67n-i)/i;
+        while (v) [g,v]=[v,g%v];
+      }
+      if (g!==left.reduce((a,p)=>a*BigInt(p),1n)) throw Error("Prime tests and GCD disagree");
+      el("pcRead").classList.toggle("complete",g===1n);
+      el("pcSummary").textContent = (solved ? "Only solution · " : "")+
+        "Columns "+cols.sort((a,b)=>a-b).join(", ")+" · GCD "+g;
+      el("pcLeft").textContent = g===1n ? "No prime divides all three entries." :
+        "Still shared by all three entries · "+left.join(" and ");
+      el("pcTests").replaceChildren(...[2,3,5,11,13].map(p=>{
+        const cell=document.createElement("span"), stays=left.includes(p);
+        cell.textContent=p+(stays ? " stays" : " cleared");
+        if (stays) cell.className="pending";
+        return cell;
+      }));
+    }
+    pcA.onchange = pcB.onchange = ()=>drawPascalCover();
+    el("pcSolve").onclick = ()=>{
+      const wins=pc.filter();
+      if (wins.length!==1) throw Error("Expected a unique pair");
+      pcA.value=wins[0][0];
+      pcB.value=wins[0][1];
+      drawPascalCover(true);
+    };
+    el("pcTerms").textContent=pc.term;
+    drawPascalCover();
+  })();
+
   const sdData = SK_NUMBERS.strong, sdPrepare = Symbolic.strongTools(SK_NUMBERS);
   const sdSeq = el("sdSeq"), sdStride = el("sdStride"), sdPair = el("sdPair");
   const sdLabels = ["Fibonacci","Pell","Scaled Jacobsthal","Changed second term",

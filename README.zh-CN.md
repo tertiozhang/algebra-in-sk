@@ -140,6 +140,8 @@
 
 [同样多的因数能拼出同样的数吗](book/zh/natural-numbers.md#同样多的因数能拼出同样的数吗) 66 和 70 各有八个正因数，总和都是 144。用 SK 找出第一个拼不出的数，再看怎样越过缺口拼出 18。[动手挑牌](https://tertiozhang.github.io/algebra-in-sk/#numbers/practical) · [实用数的构造证明](研究日志.md#L6823)
 
+[不选最小的数，反而能少选一个？](book/zh/natural-numbers.md#pascal-cover) 第 66 行首次出现固定第一列要多选一项的情形。[让 SK 筛选](https://tertiozhang.github.io/algebra-in-sk/#numbers/pascal-cover) · [证明和搜索](research/pascal_cover.md)
+
 [杨辉三角里哪些列不能省](book/zh/natural-numbers.md#杨辉三角里哪些列不能省) 从素因数记录读出前几项的最大公因数。第 30 列从来不改变逐列读数，怎么会让第 60 行的选法更短？[亲手选列](https://tertiozhang.github.io/algebra-in-sk/#numbers/pascal-gcd) · [完整推导](研究日志.md#L6915)
 
 [只看四项就能判断整条数列吗](book/zh/natural-numbers.md#只看四项就能判断整条数列吗) 对正整数初值和系数的二阶线性递推，检查两条等式就能决定是否可以先对下标求最大公因数。[改动初值和步长](https://tertiozhang.github.io/algebra-in-sk/#numbers/strong) · [任意步长与最少检查次数](研究日志.md#L7066)
@@ -523,7 +525,7 @@ python3 -B verify.py
 
 试运行 `python3 -B research/synthesize.py k 'k=K' --body 1 --all`。待求算子 `k` 和基本组合子 `K` 分属不同类型，只有 `k = K` 通过。若没有声明 `k` 待求，它就是自由变量。
 
-`verify.py` 运行 234 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 运行 235 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

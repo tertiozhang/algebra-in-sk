@@ -68,6 +68,7 @@ from partitions import build as partition_terms
 from permutation_sign import build as permutation_terms
 from necklaces import build as necklace_terms
 from pascal import build as pascal_terms
+from pascal_cover import build as pascal_cover_terms
 from pascal_gcd import build as pascal_gcd_terms
 from strong_divisibility import build as strong_terms
 from lucas_triangle import build as lucas_triangle_terms
@@ -414,6 +415,7 @@ if __name__ == "__main__":
     numbers["permutations"] = permutation_terms()
     numbers["necklaces"] = necklace_terms()
     numbers["pascal"] = pascal_terms()
+    numbers["pascalCover"] = pascal_cover_terms()
     numbers["pascalGcd"] = pascal_gcd_terms()
     numbers["strong"] = strong_terms()
     numbers["lucasTriangle"] = lucas_triangle_terms()
