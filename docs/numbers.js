@@ -2691,6 +2691,33 @@
   el("coinPairTerms").textContent = coinPairs.term;
   renderCoinPairs();
 
+  const gaps = Symbolic.coinGapTools(SK_NUMBERS);
+  const gapSeeds = {18:[0,2,0],60:[0,0,3],72:[2,0,3],90:[5,0,3],108:[8,0,3],120:[0,0,6]};
+  let gapTarget;
+  function showBag(bag) {
+    const [a,b,c] = bag, n = a+b+c;
+    const tile = document.createElement("div"), title = document.createElement("strong");
+    title.textContent = n+" coins";
+    tile.append(title, a+" × 6 + "+b+" × 9 + "+c+" × 20");
+    el("gapBags").append(tile);
+    gapTarget = gaps.advance(bag);
+    el("gapNext").disabled = !gapTarget;
+    el("gapReason").textContent = gapTarget ?
+      "Next increase · +"+(gapTarget.reduce((x,y)=>x+y)-n)+(b>=2 ?
+        " by trading two 9s for three 6s." :
+        " by trading three 20s"+(gapTarget[0]<a ? " and "+(a-gapTarget[0])+" sixes." : ".")) :
+      "This is the longest possible way to make "+el("gapAmount").value+".";
+  }
+  function resetGaps() {
+    el("gapBags").replaceChildren();
+    showBag(gapSeeds[el("gapAmount").value]);
+  }
+  el("gapTerm").textContent = gaps.term;
+  el("gapAmount").addEventListener("change",resetGaps);
+  el("gapNext").addEventListener("click",()=>showBag(gapTarget));
+  el("gapStart").addEventListener("click",resetGaps);
+  resetGaps();
+
   const dpOpt = Symbolic.distinctProductTools(SK_NUMBERS), dpInput = el("dpOptInput");
   function renderDistinctProduct() {
     const n = dpInput.valueAsNumber;

@@ -1160,3 +1160,11 @@
 #coinPairTrace div{display:grid;gap:5px;padding:10px;min-width:56px;border-radius:8px;background:#eeedff;color:#403899;text-align:center}
 #coinPairTrace strong{font-size:1.15rem}
 @media(max-width:540px){#coinPairPanels{grid-template-columns:1fr}#coin-pairs .logicInputs label{flex-basis:100%}}
+
+#gapBags{display:flex;flex-wrap:wrap;gap:8px}
+#gapBags>div{display:grid;gap:5px;font-size:.91rem;padding:12px;background:#f3f4fa;border-radius:10px}
+#gapBags>div:last-child{background:#daf4eb;color:#075640}
+#gapBags strong{font-size:1.12rem}
+#coin-gaps button{font:inherit;cursor:pointer;border:1px solid #c9c4eb;border-radius:8px;padding:7px 12px;color:#4336a2;background:#f6f5ff}
+#coin-gaps #gapNext{background:#493fca;color:white}
+#coin-gaps button:disabled{opacity:.5;cursor:default}

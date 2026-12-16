@@ -2,7 +2,7 @@
 
 [计算捷径和适用条件](shortcuts.md) · [验证入口](../verify.py) · [研究日志](../研究日志.md)
 
-按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-17 本次整理时 `verify.py` 列出的 233 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
+按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-17 本次整理时 `verify.py` 列出的 234 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
 
 在浏览器里查中文关键词或模块名。本地可在仓库根目录运行 `rg -i '进位|carry|kummer' research/{shortcuts,methods}.md`。特殊入口另见[通用合成](synthesize.py)、[联立方程](equation_holes.md)、[峰值项大小](reduction_peak.md)、[交替取整](alternating_rounds.md)、[盒子的分解长度](box_lengths.md)和[原生后端](../native/README.md)。
 
@@ -185,6 +185,7 @@
 | 问题或方法 | 源码 | 说明 |
 |---|---|---|
 | 按有序因数分解生成唯一和的两盒 | [sum_boxes](sum_boxes.py) | [说明](sum_boxes.md) |
+| 同一总额的下一个硬币枚数及最少直接交换规则 | [coin_gaps](coin_gaps.py) | [说明](coin_gaps.md) |
 | 相邻总数的硬币凑法和指定计数首次出现的位置 | [coin_pairs](coin_pairs.py) | [说明](coin_pairs.md) |
 | 互异加数的最大乘积与第二名 | [distinct_product](distinct_product.py) | [说明](distinct_product.md) |
 | 十进制阶乘读数与输入进制的记忆下界 | [decimal_tail](decimal_tail.py) | [说明](decimal_tail.md) |

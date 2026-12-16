@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=shuffle1">
-  <script defer src="actions.js?v=shuffle1"></script>
-  <script defer src="symbols.js?v=shuffle1"></script>
-  <script defer src="numbers.js?v=shuffle1"></script>
-  <script defer src="atlas.js?v=shuffle1"></script>
+  <link rel="stylesheet" href="lesson.css?v=gaps1">
+  <script defer src="actions.js?v=gaps1"></script>
+  <script defer src="symbols.js?v=gaps1"></script>
+  <script defer src="numbers.js?v=gaps1"></script>
+  <script defer src="atlas.js?v=gaps1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1468,6 +1468,29 @@ Meet  := [p q] p q (S K)</pre>
             <p>SK computes a direct solution, builds the first solution from a precomputed prefix, and verifies both. The prefix search uses integer arithmetic outside SK. These counts refer to adjacent totals, so 4 and 6 cannot be replaced by 2 and 3.</p>
             <a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/coin_pairs.md">Proof and search algorithm</a>
             <details><summary>Expanded SK operators</summary><p class="mdFormula" id="coinPairTerms"></p></details>
+          </details>
+        </section>
+
+        <section class="logicLab" id="coin-gaps" aria-labelledby="coinGapTitle">
+          <h2 id="coinGapTitle">Why jump from three coins to seven?</h2>
+          <p class="guide">Use as many 6, 9 and 20 coins as you like. Keep the amount fixed. Each step finds the smallest possible increase in the number of coins, starting from the bag shown.</p>
+          <div class="logicInputs">
+            <label>Amount <select id="gapAmount">
+              <option>60</option><option>72</option><option>90</option><option>108</option><option>120</option><option>18</option>
+            </select></label>
+            <button type="button" id="gapNext">Next length</button>
+            <button type="button" id="gapStart">Start over</button>
+          </div>
+          <div aria-live="polite">
+            <div id="gapBags"></div>
+            <p id="gapReason"></p>
+          </div>
+          <details>
+            <summary>Why five exchanges?</summary>
+            <p>Trade two 9s for three 6s whenever possible. Otherwise we need three 20s. Combine them with 8, 5, 2 or 0 sixes, taking the first affordable option. This adds 1, 2, 3 or 4 coins. Try 108 to see why checking only the 20s would skip a length.</p>
+            <p>Next runs in SK on the three counts. Each tile shows one way to reach a length. Different bags may have the same length.</p>
+            <a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/coin_gaps.md">Why all five are necessary</a>
+            <details><summary>Expanded SK operator</summary><p class="mdFormula" id="gapTerm"></p></details>
           </details>
         </section>
 

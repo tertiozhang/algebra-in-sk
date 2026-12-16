@@ -11,6 +11,24 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const {advance} = Symbolic.coinGapTools(SK_NUMBERS);
+  const bags = Array.from({length:241},()=>[]);
+  for (let c=0;c<=12;c++) for (let b=0;20*c+9*b<=240;b++)
+    for (let a=0;20*c+9*b+6*a<=240;a++) bags[20*c+9*b+6*a].push([a,b,c]);
+  const size = ([a,b,c])=>a+b+c;
+  for (const group of bags) for (const x of group) {
+    const y = advance(x);
+    const target = Math.min(...group.map(size).filter(n=>n>size(x)));
+    if (target===Infinity) assert.equal(y,null);
+    else {
+      assert.equal(size(y),target);
+      assert.ok(group.some(t=>t.every((v,i)=>v===y[i])));
+    }
+  }
+  console.log(bags.flat().length,"coin bags through total 240");
+}
+
+{
   const {inspect} = Symbolic.coinPairTools(SK_NUMBERS);
   function firsts(b) {
     // The longest direct witness reaches 12,028 even though the first is earlier.

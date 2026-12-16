@@ -9799,6 +9799,59 @@ to (2,3) would lose the very counts we asked for.
 
 [Choose your counts](https://tertiozhang.github.io/algebra-in-sk/#numbers/coin-pairs) · [Why every positive pair occurs](../../research/coin_pairs.md)
 
+<a id="coin-gaps"></a>
+## Why jump from three coins to seven?
+
+Make 60 using as many coins of values 6, 9 and 20 as you like. Three
+20s work. Can we make the same amount with just one more coin?
+
+**Give each pile a counter.** Here zero is `Z`. Wrap a counter in `C`
+to add one, so `C³ a` means `C (C (C a))`. Brackets eliminate the
+parameters to leave pure SK. The counts of 6s, 9s and 20s are a, b and c.
+
+```text
+Z := K                     C := [n z f] f n
+T₀ := [n y z] y n          Tᵢ₊₁ := [n y z] n z ([u] Tᵢ u y z)
+
+Next := [a b c f z]
+  T₂ b ([v] f (C³ a) v c)
+    (T₃ c ([w]
+      T₈ a ([u] f u (C¹² b) w)
+       (T₅ a ([u] f u (C¹⁰ b) w)
+        (T₂ a ([u] f u (C⁸ b) w)
+         (T₀ a ([u] f (C u) (C⁶ b) w) z)))) z)
+```
+
+`T₂ b y z` tries to take two 9s. If there are enough, it gives the
+remaining count to `y`. Otherwise it selects `z`. For example,
+`T₂ (C³ Z) y z →* T₁ (C² Z) y z →* T₀ (C Z) y z →* y (C Z)`.
+The counter itself chooses which line to run.
+
+**Feed the result straight into another step.** `Next` passes the new
+counts to `f` or returns `z` if we already have the most coins possible.
+Digits below stand for the counters above. The second line puts `Next`
+itself in the place of `f`.
+
+```text
+Next 0 0 3 f z       →* f 1 6 0
+Next 0 0 3 Next z f z →* f 4 4 0
+
+(0,0,3) → (1,6,0) → (4,4,0) → (7,2,0) → (10,0,0)
+   3          7         8         9         10
+```
+
+Why skip four, five and six? Both 6 and 9 split evenly into threes.
+Replacing one or two 20s would require making 20 or 40, neither of which
+splits evenly into threes. Replace all three. Even six 9s only make 54.
+Seven coins work because 6 + 6 × 9 = 60. Now trading two 9s for three
+6s adds exactly one coin each time.
+
+**Try 108.** Eight 6s and three 20s make eleven coins. Replacing only
+the three 20s as above would jump to fifteen. Trade the eight 6s with
+them and we get twelve 9s directly. That is why we try the `T₈` line first.
+
+[Step through the exchanges](https://tertiozhang.github.io/algebra-in-sk/#numbers/coin-gaps) · [Why exactly five direct exchanges?](../../research/coin_gaps.md) · [Code](../../research/coin_gaps.py)
+
 <a id="distinct-product"></a>
 ## Which sum gives the largest product?
 
