@@ -2662,6 +2662,39 @@
   };
   changeLastSquare();
 
+  const decTail = Symbolic.decimalTailTools(SK_NUMBERS);
+  const decTailSuffix = el("decTailSuffix");
+  function renderDecTail() {
+    const s = decTailSuffix.value, rows = el("decTailRows"), verdict = el("decTailVerdict");
+    rows.replaceChildren();
+    if (!/^[0-9]{0,7}$/.test(s)) {
+      verdict.textContent = "Use decimal digits only.";
+      return;
+    }
+    const answers = ["141","891"].map(prefix=>{
+      const {digits,last} = decTail.inspect(Number(prefix+s));
+      const card = document.createElement("div");
+      const n = document.createElement("strong"), suffix = document.createElement("span");
+      n.textContent = prefix;
+      suffix.textContent = s;
+      n.append(suffix);
+      const basis = document.createElement("small"), result = document.createElement("b");
+      basis.textContent = "Base five · "+digits;
+      result.textContent = "Last nonzero digit · "+last;
+      card.append(n,basis,result);
+      rows.append(card);
+      return last;
+    });
+    verdict.textContent = answers[0]===answers[1] ?
+      `Same answer · both give ${answers[0]}` : `Different answers · ${answers[0]} and ${answers[1]}`;
+  }
+  decTailSuffix.addEventListener("input",renderDecTail);
+  for (const [name,k] of [["Six",6],["Seven",7],["Clear",0]]) {
+    el("decTail"+name).onclick = ()=>{decTailSuffix.value = "0".repeat(k); renderDecTail();};
+  }
+  el("decTailTerms").textContent = decTail.term;
+  renderDecTail();
+
   const factorialUnit = Symbolic.factorialUnitTools(SK_NUMBERS);
   const fuBlock = el("fuBlock"), fuPrefix = el("fuPrefix");
   function renderFactorialUnit() {

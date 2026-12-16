@@ -1445,6 +1445,31 @@ Meet  := [p q] p q (S K)</pre>
           </div>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/sum_boxes.md">Why two commuting pairs force all four ↗</a>
         </section>
+        <section class="logicLab" id="decimal-tail" aria-labelledby="decTailTitle">
+          <h2 id="decTailTitle">When do two prefixes stop agreeing?</h2>
+          <p class="guide">Take n!, the product of all integers from 1 to n. Skip the zeros at the right and read the first digit left over. For example, 5! = 120 gives 2. Both the product and the answer are decimal.</p>
+          <label for="decTailSuffix">Append the same decimal digits to 141 and 891</label>
+          <div id="decTailChoices">
+            <input id="decTailSuffix" inputmode="numeric" type="text" maxlength="7" value="000000" aria-describedby="decTailHint">
+            <button type="button" id="decTailSix">Six zeros</button>
+            <button type="button" id="decTailSeven">Seven zeros</button>
+            <button type="button" id="decTailClear">Clear</button>
+          </div>
+          <p id="decTailHint">Try any suffix up to seven digits long. Leading zeros count.</p>
+          <div aria-live="polite">
+            <div id="decTailRows"></div>
+            <p id="decTailVerdict"></p>
+          </div>
+          <p>These two prefixes agree for every suffix up to six digits. All ten million seven-digit suffixes separate them. Grouping suffixes in runs of 78,125 reduces the check to 128 pairs.</p>
+          <details>
+            <summary>Why the input base matters</summary>
+            <p>The page first converts each complete number to base five. SK then needs just 18 possible states to return the decimal answer. A machine reading decimal digits directly from left to right would need unbounded memory for arbitrarily long inputs.</p>
+            <p>Every group of five factors contains one multiple of five. The machine tracks the residue after removing tens, a power of two, and whether the input is still zero or one.</p>
+            <a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/decimal_tail.md">Proof and the search for two prefixes</a>
+            <details><summary>Expanded SK operators</summary><p class="mdFormula" id="decTailTerms"></p></details>
+          </details>
+        </section>
+
         <section class="logicLab" id="factorial-unit" aria-labelledby="fuTitle">
           <h2 id="fuTitle">How short can a factorial instruction be?</h2>
           <p class="guide">Read a number n in base five, left to right. In n!, remove every factor of five. The remainder modulo five is the last nonzero base-five digit. Each input digit acts on a pair of stored answers.</p>

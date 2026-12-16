@@ -1124,3 +1124,16 @@
 #fuTrace strong{font-size:1.15rem}
 #fuResult{overflow-wrap:anywhere}
 @media(max-width:550px){#fuTrace{grid-template-columns:repeat(2,1fr)}#factorial-unit .logicInputs label{min-width:0}}
+
+#decTailChoices{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+#decTailChoices input,#decTailChoices button{font:inherit;border-radius:8px;border:1px solid #bcc1dc;padding:8px 12px}
+#decTailChoices input{width:9em;letter-spacing:.09em}
+#decTailChoices button{background:#eeedff;color:#403899;cursor:pointer}
+#decTailChoices button:hover{background:#e2e0fc}
+#decTailRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#decTailRows div{display:grid;padding:14px;gap:6px;border-radius:10px;background:#f4f5fb;overflow-wrap:anywhere}
+#decTailRows strong{font-size:1.22rem;font-variant-numeric:tabular-nums}
+#decTailRows strong span{color:#5443cd}
+#decTailRows small{color:#505773}
+#decimal-tail #decTailVerdict{color:#075640;font-weight:700}
+@media(max-width:540px){#decTailRows{grid-template-columns:1fr}}

@@ -9744,6 +9744,75 @@ Try KKS. It ends in KS, but its only factor is KKS. All three answers are odd an
 
 [Change the packet](https://tertiozhang.github.io/algebra-in-sk/#numbers/shuffle-probe) · [Why even the total number of copies is optimal](../../research/shuffle_probe.md#optimal-cost-even-with-adaptive-queries) · [SK definitions and checks](../../research/shuffle_probe.py)
 
+<a id="decimal-tail"></a>
+## Can a change of notation require more memory?
+
+**The symbols.** Brackets eliminate arguments as before. `R1` through `R4`
+select one of four positions. `M3` triples an index and takes its remainder
+after division by five. In `Mul v u` the selector v chooses how to multiply
+u. `Pack` hands two selectors and a tag to a reader. The tags `Z, O, G` mean
+zero, one, and at least two. The digits in `Show` are output labels.
+
+```text
+R1 = [a b c d] a             R2 = [a b c d] b
+R3 = [a b c d] c             R4 = [a b c d] d
+M1 = S K K                   M2 = [u a b c d] u b d a c
+M3 = [u a b c d] u c a d b   M4 = [u a b c d] u d c b a
+Mul = [v u] v u (M2 u) (M3 u) (M4 u)
+
+Z = [a b c] a      O = [a b c] b      G = [a b c] c
+Pack = [u v t h] h u v t
+Start = Pack R1 R1 Z
+Read = [a b c d e u v t] t a a (u b c d e)
+Show = [x] x (Read 1 6 2 8 4)
+
+E0 = [x] x ([u v t] Pack (M1 (Mul v u)) (M1 v) (t Z G G))
+E1 = [x] x ([u v t] Pack (M1 (Mul v u)) (M2 v) (t O G G))
+E2 = [x] x ([u v t] Pack (M2 (Mul v u)) (M4 v) G)
+E3 = [x] x ([u v t] Pack (M1 (Mul v u)) (M3 v) G)
+E4 = [x] x ([u v t] Pack (M4 (Mul v u)) (M1 v) G)
+```
+
+**Base-five input, decimal answer.** Multiply the numbers from one through
+the input. Cross off the zeros at the right and read the final digit.
+Feed in `1` then `0`. Base-five `10` means five. For readability we write
+selectors with the same action using their short names.
+
+```text
+E1 Start            →* Pack R1 R2 O
+E0 (E1 Start)       →* Pack R2 R2 G
+Show (E0 (E1 Start)) →* 2
+```
+
+Check directly. The product 1 × 2 × 3 × 4 × 5 is 120. Cross off the zero
+and the last digit is two.
+
+**Why groups of five?** Each contains one multiple of five. Removing a five
+and a two removes one decimal zero. The other four factors multiply to a
+remainder of four modulo five. To cancel the two, find a number that gives
+four after doubling modulo five. It is two. Each group therefore contributes
+one doubling. The second selector stores their combined effect. The first
+stores the residue after removing the zeros. For inputs at least two an even
+digit remains, so residues 1, 2, 3 and 4 point to 6, 2, 8 and 4 respectively.
+
+**What if we read decimal digits directly?** Write 141 on one card and
+891 on another. Both answers are four. Append six zeros to each and both
+answers are six. In fact any common six-digit ending gives equal answers.
+Now try seven zeros.
+
+```text
+1410000000  →  6
+8910000000  →  2
+```
+
+The machine must remember which card it read. Otherwise the same seven
+zeros would have to produce the same answer. Base five needs exactly 18
+states. No fixed number suffices when reading arbitrarily long decimal
+inputs directly from left to right. Converting to base five first works,
+but that conversion also takes work.
+
+[Try a suffix](https://tertiozhang.github.io/algebra-in-sk/#numbers/decimal-tail) · [How to distinguish any two prefixes](../../research/decimal_tail.md#a-constructive-separation-bound)
+
 <a id="factorial-unit"></a>
 ## How long an instruction fits in three digits?
 

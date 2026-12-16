@@ -11,6 +11,22 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const {inspect} = Symbolic.decimalTailTools(SK_NUMBERS);
+  let f = 1n;
+  for (let n=0;n<=250;n++) {
+    if (n) f *= BigInt(n);
+    assert.equal(inspect(n).last,Number(f.toString().replace(/0+$/,"").slice(-1)));
+  }
+  for (let k=0;k<=7;k++) for (let s=0;s<2**k;s++) {
+    const [a,b] = [141,891].map(x=>inspect(x*10**k+s*5**k).last);
+    assert.equal(a===b,k<=6);
+  }
+  assert.equal(inspect(1410000000).last,6);
+  assert.equal(inspect(8910000000).last,2);
+  console.log("251 decimal factorial digits and 255 compressed suffix pairs");
+}
+
+{
   const {words,inspect} = Symbolic.factorialUnitTools(SK_NUMBERS);
   assert.equal(words.length,16);
   assert.equal(Math.max(...words.map(w=>w.length)),3);

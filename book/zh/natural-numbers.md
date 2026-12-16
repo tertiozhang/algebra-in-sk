@@ -9744,6 +9744,54 @@ S | KS | KS | KS | KS | KS | K
 
 [换一叠卡片](https://tertiozhang.github.io/algebra-in-sk/#numbers/shuffle-probe) · [为什么连第二叠用掉的总份数也不能更少](../../research/shuffle_probe.md#optimal-cost-even-with-adaptive-queries) · [SK 定义和核验](../../research/shuffle_probe.py)
 
+<a id="decimal-tail"></a>
+## 同一个问题，换种写法会需要更多记忆吗？
+
+**先约定符号。** 方括号仍用来消去参数。`R1` 到 `R4` 是四个选择器。`M3` 把编号乘三，再取除以五的余数。`Mul v u` 让 v 自己选择对 u 做哪种乘法。`Pack` 把两个选择器和一个标记交给读者。`Z、O、G` 分别表示输入是零、一、至少二。`Show` 里的数字是给读者看的标签。
+
+```text
+R1 = [a b c d] a             R2 = [a b c d] b
+R3 = [a b c d] c             R4 = [a b c d] d
+M1 = S K K                   M2 = [u a b c d] u b d a c
+M3 = [u a b c d] u c a d b   M4 = [u a b c d] u d c b a
+Mul = [v u] v u (M2 u) (M3 u) (M4 u)
+
+Z = [a b c] a      O = [a b c] b      G = [a b c] c
+Pack = [u v t h] h u v t
+Start = Pack R1 R1 Z
+Read = [a b c d e u v t] t a a (u b c d e)
+Show = [x] x (Read 1 6 2 8 4)
+
+E0 = [x] x ([u v t] Pack (M1 (Mul v u)) (M1 v) (t Z G G))
+E1 = [x] x ([u v t] Pack (M1 (Mul v u)) (M2 v) (t O G G))
+E2 = [x] x ([u v t] Pack (M2 (Mul v u)) (M4 v) G)
+E3 = [x] x ([u v t] Pack (M1 (Mul v u)) (M3 v) G)
+E4 = [x] x ([u v t] Pack (M4 (Mul v u)) (M1 v) G)
+```
+
+**输入用五进制，答案用十进制。** 把一个数从 1 乘到它自己，去掉结果右边的零，读最后一位。试试先读 `1` 再读 `0`。五进制的 `10` 就是十进制的 5。下面把作用相同的选择器写回短符号。
+
+```text
+E1 Start            →* Pack R1 R2 O
+E0 (E1 Start)       →* Pack R2 R2 G
+Show (E0 (E1 Start)) →* 2
+```
+
+可以直接核对。1 × 2 × 3 × 4 × 5 = 120，去掉零，最后是 2。
+
+**为什么五个一组？** 每组里有一个 5 的倍数。去掉它的一个 5，还要再去掉一个 2，才能去掉一个十进制的零。其余四项相乘除以 5 余 4。要抵消那个 2，找一个数，乘 2 后余 4。答案就是 2。所以每组给我们一次乘二。第二个选择器记住这些乘二合起来的效果，第一个选择器记住去掉零后的余数。输入至少是 2 时，去掉零后仍然是偶数，余数 1、2、3、4 分别指向 6、2、8、4。
+
+**换成直接读十进制呢？** 想象两张卡片，一张写 141，另一张写 891。现在读答案，都是 4。往两边都添六个零，都是 6。事实上，添上任何同样的六位数字，结果都相同。再添一个零看看。
+
+```text
+1410000000  →  6
+8910000000  →  2
+```
+
+机器读完两个前缀时必须能区分它们，否则接下来读到同样的七个零，怎么可能给出不同答案？五进制输入只需 18 种状态。直接从左到右读任意长的十进制输入，多少种固定状态都不够。把整个输入先换成五进制当然可以，那一步也需要计算。
+
+[自己填后缀](https://tertiozhang.github.io/algebra-in-sk/#numbers/decimal-tail) · [区分任意两个前缀的办法](../../research/decimal_tail.md#a-constructive-separation-bound)
+
 <a id="factorial-unit"></a>
 ## 三位数字够放下多长的指令？
 
