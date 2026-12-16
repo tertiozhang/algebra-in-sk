@@ -1053,3 +1053,15 @@
 #powSums .powPlus{color:#075640;background:#daf4eb;border-radius:4px}
 #powSums .powMinus{color:#8a390e;background:#ffe6d3;border-radius:4px}
 #powTerm{overflow-wrap:anywhere}
+
+#dgGrid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+#dgGrid button{font:inherit;font-variant-numeric:tabular-nums;cursor:pointer;border:1px solid #d7dfeb;border-radius:8px;background:#f5f7fb;color:#263551;padding:8px 0}
+#dgGrid .dgGiven{font-weight:750;color:#075640;background:#daf4eb;border-color:#97ceba}
+#dgGrid .dgMissing{background:#fff3e8;color:#913b11;border:2px dashed #b35a27}
+#dgGrid button[aria-pressed=true]{box-shadow:0 0 0 2px var(--accent)}
+#dgGrid button:focus-visible{outline:3px solid #30214d;outline-offset:2px}
+#dgGuide{font-size:.88rem;color:var(--sub)}
+#dgReadout{padding:14px 16px;border-radius:12px;background:#f5f6fb;line-height:1.55}
+#dgTrace{margin:.4rem 0;font-family:var(--mono);color:#4334b0}
+#dgTerm{overflow-wrap:anywhere}
+@media(max-width:550px){#dgGrid{grid-template-columns:repeat(4,1fr)}}

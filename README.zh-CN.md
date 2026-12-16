@@ -120,6 +120,8 @@
 
 [最短的写法有几种](book/zh/natural-numbers.md#最短的写法有几种) 直接把两串斐波那契数的位置相加。只用两个计数就能找出有多少种最短写法，数量上限又是斐波那契数列。[试一试 116](https://tertiozhang.github.io/algebra-in-sk/#numbers/fibonacci) · [一般证明](研究日志.md#L6208)。
 
+[360 的 24 个因数，四张卡能造出几个？](book/zh/natural-numbers.md#divisor-generators) 只用最大公因数和最小公倍数，四张卡最多造出 22 张。恰有两组起点能达到上限，补上任一缺项即可造出全部。[挑选第五张卡](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-generators) · [一般证明](research/divisor_generators.md)
+
 [为什么 11 有三种最短写法，27 却只有一种？](book/zh/natural-numbers.md#signed-powers) 允许加减 2 的幂。除以 4 的余数足够挑出一种最短写法，要保留所有并列答案则需要更多信息。用同一段 SK 演算列举、计数或计算最少项数。[按正负号筛选](https://tertiozhang.github.io/algebra-in-sk/#numbers/signed-powers) · [证明](research/signed_powers.md)
 
 [为什么 7 随便涂，14 却没法涂？](book/zh/natural-numbers.md#schur-boxes) 四色的 273 个答案最少能压成 42 个独立填空的图案。[换一种颜色](https://tertiozhang.github.io/algebra-in-sk/#numbers/schur-boxes) · [证明与证书](research/schur_boxes.md)
@@ -499,7 +501,7 @@ python3 -B verify.py
 
 试运行 `python3 -B research/synthesize.py k 'k=K' --body 1 --all`。待求算子 `k` 和基本组合子 `K` 分属不同类型，只有 `k = K` 通过。若没有声明 `k` 待求，它就是自由变量。
 
-`verify.py` 运行 222 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 运行 223 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

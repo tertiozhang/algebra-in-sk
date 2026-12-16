@@ -178,6 +178,7 @@ from coin_frontier import build as coin_frontier_terms
 from zeckendorf import build as zeckendorf_terms
 from addition_chains import build as chain_terms
 from step_intervals import build as interval_terms
+from divisor_generators import build as divisor_generator_terms
 from signed_powers import build as signed_power_terms
 from schur_boxes import build as schur_terms
 from unit_fractions import build as fraction_terms
@@ -514,6 +515,7 @@ if __name__ == "__main__":
     numbers["zeckendorf"] = zeckendorf_terms()
     numbers["chains"] = chain_terms()
     numbers["stepIntervals"] = interval_terms()
+    numbers["divisorGenerators"] = divisor_generator_terms()
     numbers["signedPowers"] = signed_power_terms()
     numbers["schur"] = schur_terms()
     numbers["unitFractions"] = fraction_terms()

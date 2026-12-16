@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=power1">
-  <script defer src="actions.js?v=power1"></script>
-  <script defer src="symbols.js?v=power1"></script>
-  <script defer src="numbers.js?v=power1"></script>
-  <script defer src="atlas.js?v=power1"></script>
+  <link rel="stylesheet" href="lesson.css?v=divisor1">
+  <script defer src="actions.js?v=divisor1"></script>
+  <script defer src="symbols.js?v=divisor1"></script>
+  <script defer src="numbers.js?v=divisor1"></script>
+  <script defer src="atlas.js?v=divisor1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -3231,6 +3231,29 @@ Fix j t c = c (Cut j) t</p>
             <p>Each slot stores an action. Composing two actions with B = S (K S) K adds their repetition counts. The host finds the schedule. The SK term runs it on a fresh action f and a seed x. The cost here counts additions, not SK reductions or memory used by the evaluator.</p>
             <p><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/addition_chains.md">Proof, search bounds and live values</a></p>
             <details><summary>Expanded SK program for this schedule</summary><p class="mdFormula" id="acTerm"></p></details>
+          </details>
+        </section>
+        <section class="logicLab" id="divisor-generators" aria-label="Generating divisors with gcd and lcm">
+          <h2>Four cards can make 22 of 24 divisors. Which two escape?</h2>
+          <p class="guide">Start with 8, 15, 18 and 20. Keep every card. Take any pair and add its greatest common divisor (gcd) or least common multiple (lcm). Repeat as often as you like.</p>
+          <div class="logicInputs">
+            <label>Add a fifth card <select id="dgExtra"><option value="0">None</option></select></label>
+            <strong id="dgScore" aria-live="polite"></strong>
+          </div>
+          <div id="dgGrid" role="group" aria-label="Choose a divisor of 360"></div>
+          <p id="dgGuide">Bold cards are given. A dashed outline marks a missing card. Pick any target to see the calculation.</p>
+          <div id="dgReadout" aria-live="polite">
+            <strong id="dgResult"></strong>
+            <div id="dgTrace"></div>
+            <div id="dgWhy"></div>
+          </div>
+          <details>
+            <summary>Why can no four starting cards make all 24?</summary>
+            <p>Count the factors of 2 on each card. A gcd keeps the smaller count and an lcm keeps the larger. All four counts 0, 1, 2 and 3 must be present from the start.</p>
+            <p>The only odd card must contain both 9 and 5 to allow odd multiples of each. The only multiple of 8 can have no factor of 3 or 5, or we could never make 8. The other two cards must separate 9 and 5 in both directions. That leaves no card divisible by 3 but not by 9.</p>
+            <p>For the displayed hand, try adding either missing card. The SK expression answers divisibility questions for the smallest reachable multiple of the target. The browser translates those answers into a number.</p>
+            <p><a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/divisor_generators.md">Proof and all optimal starting hands</a></p>
+            <details><summary>Expanded SK expression for Close</summary><p id="dgTerm" class="mdFormula"></p></details>
           </details>
         </section>
         <section class="logicLab" id="signed-powers" aria-label="Shortest signed power sums">

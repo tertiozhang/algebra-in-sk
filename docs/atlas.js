@@ -209,6 +209,7 @@ function select() {
     if (view === "coin-frontier") $("coin-frontier").scrollIntoView({block:"start"});
     if (view === "fibonacci") $("fibonacci").scrollIntoView({block:"start"});
     if (view === "addition-chains") $("addition-chains").scrollIntoView({block:"start"});
+    if (view === "divisor-generators") $("divisor-generators").scrollIntoView({block:"start"});
     if (view === "signed-powers") $("signed-powers").scrollIntoView({block:"start"});
     if (view === "schur-boxes") $("schur-boxes").scrollIntoView({block:"start"});
     if (view === "step-intervals") $("step-intervals").scrollIntoView({block:"start"});

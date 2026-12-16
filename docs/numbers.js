@@ -6069,6 +6069,55 @@
   el("acEnd").onclick = () => { acStep = acPlan.rows.length-1; acDisplay(); };
   acChange();
 
+  const generatorLab = Symbolic.divisorGeneratorTools(SK_NUMBERS);
+  const dgExtra = el("dgExtra"), dgGrid = el("dgGrid");
+  for (const d of generatorLab.values) {
+    if (!generatorLab.deck.includes(d)) dgExtra.add(new Option(d,d));
+  }
+  let dgTarget = 9, dgCase;
+  function explainGenerator() {
+    const {x,result,parts} = dgCase.rows.find(row=>row.x===dgTarget);
+    for (const b of dgGrid.children) b.setAttribute("aria-pressed",String(+b.value === x));
+    el("dgResult").textContent = result === x ? x+" is reachable." :
+      x+" is missing. Its least reachable multiple is "+result+".";
+    const trace = el("dgTrace");
+    trace.replaceChildren();
+    function line(text) {
+      const div=document.createElement("div");
+      div.textContent=text;
+      trace.append(div);
+    }
+    if (x === 1) line("gcd("+dgCase.hand.join(", ")+") = 1");
+    for (const p of parts) line("Multiples of "+p.v+" → "+(p.cards.length===1 ?
+      p.result+" alone" : "gcd("+p.cards.join(", ")+") = "+p.result));
+    if (parts.length>1) line("lcm("+parts.map(p=>p.result).join(", ")+") = "+result);
+    el("dgWhy").textContent = result!==x ?
+      "Every starting multiple of 9 is even. Both operations preserve this implication. The target is odd." :
+      x===1 ? "All the starting cards together have no common factor greater than 1." :
+      "For each required prime power, take the gcd of all starting cards that contain it. Combine the results by lcm.";
+  }
+  function drawGenerators() {
+    dgCase = generatorLab.inspect(+dgExtra.value);
+    dgGrid.replaceChildren();
+    let reached=0;
+    for (const {x,result} of dgCase.rows) {
+      const b=document.createElement("button");
+      b.type="button";
+      b.value=x;
+      b.textContent=x;
+      if (x===result) reached++;
+      b.className=dgCase.hand.includes(x) ? "dgGiven" : x===result ? "dgMade" : "dgMissing";
+      b.setAttribute("aria-label",x+(b.className==="dgGiven" ? ", given" : x===result ? ", reachable" : ", missing"));
+      b.onclick=()=>{dgTarget=x; explainGenerator();};
+      dgGrid.append(b);
+    }
+    el("dgScore").textContent = reached+" of "+dgCase.rows.length+" reachable";
+    explainGenerator();
+  }
+  dgExtra.onchange=drawGenerators;
+  el("dgTerm").textContent=generatorLab.term;
+  drawGenerators();
+
   const powerRead = Symbolic.signedPowerTools(SK_NUMBERS);
   const powerTarget = el("powTarget"), powerFilter = el("powFilter");
   for (const n of [...Array.from({length:63},(_,i)=>i+1),107,179,717,2867])

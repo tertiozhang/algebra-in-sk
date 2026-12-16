@@ -7873,6 +7873,83 @@ Allow four ones and positions 0, 19, 22, 27 work. Minimize the number itself and
 [Full check and generalization](../../research/sparse_digits.md) · [Replay](../../research/sparse_digits.py)
 <!-- sparse-digits-end -->
 
+<!-- divisor-generators-start -->
+<a id="divisor-generators"></a>
+## How many of the 24 divisors of 360 can four cards make?
+
+Pack 360 beans into equal bags with nothing left over. How many beans could go in one bag? For example, 8, 15, 18 and 20 all work. Such numbers are the positive divisors of 360. There are 24.
+
+### Write a card as an action that answers questions
+
+Ask six questions in order. Is the number divisible by 2, 4, 8, 3, 9 or 5? Since 360 = 8 × 9 × 5 these answers recover any divisor. For 18 we get yes for 2, 3 and 9. Keep the highest power of each prime that got a yes. This gives 2 × 9 = 18.
+
+Use Y for yes and N for no. `Q₅` asks about 5 by choosing the sixth slot. `Q₉` chooses the fifth slot. The row of numbers below labels the slots.
+
+```text
+I := S K K        Y := K        N := K I
+Q₂ := [abcdef] a
+Q₅ := [abcdef] f
+Q₉ := [abcdef] e
+
+            2 4 8 3 9 5
+C₈  := [h] h Y Y Y N N N
+C₁₅ := [h] h N N N Y N Y
+C₁₈ := [h] h Y N N Y Y N
+C₂₀ := [h] h Y Y N N N Y
+
+Meet := [xyi] x i (y i) N
+Join := [xyi] x i Y (y i)
+```
+
+`Meet` needs a yes from both cards. `Join` needs a yes from at least one card. Try 15 and 20.
+
+```text
+Meet C₁₅ C₂₀ Q₅ →* Y (C₂₀ Q₅) N →* Y
+Meet C₁₅ C₂₀ Q₉ →* N (C₂₀ Q₉) N →* N
+
+Meet C₁₅ C₂₀  ⇒ 5
+Join C₁₈ (Meet C₁₅ C₂₀) ⇒ 90
+```
+
+Only 5 survives both cards. This gives the **greatest common divisor**. Combine the answers of 18 and 5. The positive answers are 2, 3, 9 and 5. Read them as 2 × 9 × 5 = 90, the **least common multiple**. The questions use prime powers for a reason. Asking directly about 6 would fail. Neither 2 nor 3 is divisible by 6, yet their least common multiple is 6.
+
+### Why do 9 and 45 stay out of reach?
+
+Start with the four cards above. Pick any pair and apply `Meet` or `Join`. Keep all the cards and repeat as often as you like.
+
+Only 18 starts out divisible by 9, and it is even. If a `Meet` result contains 9, both inputs contain 9, so both are even. If a `Join` result contains 9, at least one input contains 9, so its factor of 2 comes along. **However many steps we take, the factor of 9 always brings a factor of 2.**
+
+Both 9 and 45 are odd. The other 22 cards are reachable. The four calculations below give 2, 4, 3 and 5. Combine them with the original 8 and 18 to make all the others.
+
+```text
+Meet C₈ C₁₈ ⇒ 2        Meet C₈ C₂₀  ⇒ 4
+Meet C₁₅ C₁₈ ⇒ 3       Meet C₁₅ C₂₀ ⇒ 5
+```
+
+Add either 9 or 45 and we can make the other. Could a different set of four starters make all 24? Count the factors of 2. The gcd takes the smaller count and the lcm takes the larger. Neither invents a missing count. We need one starting card each with 0, 1, 2 and 3 factors of 2.
+
+The only odd card must contain both 9 and 5 to produce the odd numbers 9 and 5. The only multiple of 8 must have no factor of 3 or 5, or that factor will always accompany 8. The other two must separate 9 and 5. One needs 9 without 5 and the other needs 5 without even a single 3. This leaves no card with exactly one factor of 3. We cannot make 3.
+
+### A question can turn into a card
+
+Give `Force` the four starters. `Cons` puts one card at the front of a list and `Nil` is the empty list. `Force G i j` asks whether every starting card that answers yes to i also answers yes to j.
+
+```text
+Nil  := N
+Cons := [xtfz] f x (t f z)
+G    := Cons C₈ (Cons C₁₅ (Cons C₁₈ (Cons C₂₀ Nil)))
+Force := [gij] g ([db] d i (d j b N) b) Y
+
+Force G Q₉ Q₂ →* Y
+Force G Q₉ Q₅ →* N
+Force G Q₉    ⇒ 18
+```
+
+Every starting multiple of 9 contains 2, but some starting multiple of 9 lacks 5. Leave the last question open and `Force G Q₉` itself answers questions just like a card. Its six answers agree with those of 18. The arrow `⇒` gives the number read from those answers.
+
+[Choose the fifth card](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-generators) · [An SK action that turns a question into a card](../../research/divisor_generators.md#sk-realization) · [General proof](../../research/divisor_generators.md)
+<!-- divisor-generators-end -->
+
 <!-- signed-powers-start -->
 <a id="signed-powers"></a>
 ## Why does 11 have three shortest sums, but 27 only one?

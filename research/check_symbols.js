@@ -11,6 +11,29 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const {deck,values,inspect} = Symbolic.divisorGeneratorTools(SK_NUMBERS);
+  const gcd = (x,y)=>y ? gcd(y,x%y) : x;
+  assert.deepEqual(Array.from(values),Array.from({length:360},(_,i)=>i+1).filter(x=>360%x===0));
+  for (const extra of [0,...values.filter(d=>!deck.includes(d))]) {
+    const {hand,rows} = inspect(extra);
+    const seen = new Set(hand);
+    for (const x of seen) for (const y of seen) {
+      seen.add(gcd(x,y));
+      seen.add(x*y/gcd(x,y));
+    }
+    assert.equal(seen.size,[9,45].includes(extra) ? 24 : 22);
+    for (const {x,result,parts} of rows) {
+      const multiples = Array.from(seen).filter(y=>y%x===0);
+      assert.equal(result,multiples.reduce(gcd));
+      assert.equal(result===x,seen.has(x));
+      for (const block of parts) assert.equal(block.result,block.cards.reduce(gcd));
+      assert.equal(parts.reduce((a,b)=>a*b.result/gcd(a,b.result),1),result);
+    }
+  }
+  console.log("21 divisor decks, every least reachable multiple and gcd witness");
+}
+
+{
   const run = Symbolic.signedPowerTools(SK_NUMBERS), best = new Map();
   function visit(k,value,row) {
     if (k === 0) {

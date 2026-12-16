@@ -122,6 +122,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [How many shortest sums are there?](book/en/natural-numbers.md#how-many-shortest-sums-are-there) Add Fibonacci sums by their positions. Two counters find every tie, and the maximum count follows the same Fibonacci sequence. [Try 116](https://tertiozhang.github.io/algebra-in-sk/#numbers/fibonacci) · [Proof](research/zeckendorf.md).
 
+[How many of the 24 divisors of 360 can four cards make?](book/en/natural-numbers.md#divisor-generators) With gcd and lcm only two starting hands reach the maximum of 22. Either missing divisor completes its hand. [Add a fifth card](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-generators) · [Proof](research/divisor_generators.md)
+
 [Why does 11 have three shortest sums, but 27 only one?](book/en/natural-numbers.md#signed-powers) Add or subtract powers of two. The remainder modulo four guides one optimal choice. Finding every tie takes more information. Read one SK program for the sums, their count or their cost. [Filter by sign](https://tertiozhang.github.io/algebra-in-sk/#numbers/signed-powers) · [Proof](research/signed_powers.md)
 
 [Why can 7 take any color, yet 14 take none?](book/en/natural-numbers.md#schur-boxes) Exactly 42 independent patterns cover all 273 extremal four-color partitions. [Try a color](https://tertiozhang.github.io/algebra-in-sk/#numbers/schur-boxes) · [Proof and certificate](research/schur_boxes.md)
@@ -497,7 +499,7 @@ In the [solver's notation](research/equation_holes.md#what-a-name-means), an **u
 
 Try `python3 -B research/synthesize.py k 'k=K' --body 1 --all`. Only `k = K` survives. Here `k` is an unknown operator and `K` is a primitive. In a query where `k` is undeclared, it is a free variable.
 
-`verify.py` runs 222 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 223 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 
