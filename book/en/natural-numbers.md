@@ -9692,6 +9692,58 @@ Let x mean “combine the operations” and y mean “keep both steps.” Changi
 
 [Change a divider](https://tertiozhang.github.io/algebra-in-sk/#numbers/lyndon)
 
+<a id="shuffle-probe"></a>
+## Can three odd-or-even answers count the blocks?
+
+Keep the cards from the previous lesson. First name the operations. `B` composes functions, `Next` adds one and `Double` doubles a number. Use K for yes and K I for no. Give `Odd` a counting operation a and it becomes a new operation that only tells you whether the count is odd. We write q for such an operation.
+
+```text
+B       = S (K S) K
+Next    = S B
+Add     = B S (B B)
+Double  = [n] B n 2
+Not     = [b] b (K I) K
+Odd     = [a r] a r Not (K I)
+Digit   = [q g r] q r I Next (Double (g (Double r)))
+Recover = [h q] h (Digit q) (K 0) 1
+```
+
+Mix two packets by taking the front card from either packet at each step. Keep each packet in order. With KS in each packet there are six ways to deal. Four give KKSS and two give KSKS. In dictionary order with K before S, KSKS comes last. Count only deals that make this greatest word. The answer is 2.
+
+Hide the first packet w. Put r copies of KS together in a single second packet. `Probe KS w r` counts the winning deals. `Mult KS w` counts the whole KS blocks in the unique factorization of w. `Bin n r` counts ways to choose r places out of n. Read row n and column r of Pascal’s triangle, starting both at zero.
+
+```text
+Probe = [l w r] Bin (Add (Mult l w) r) r
+```
+
+Why does this work? The [shuffle theorem](../../research/shuffle_probe.md#the-leading-term) gives the greatest output by placing all Lyndon blocks in descending order, allowing ties. If the first packet had m copies of KS there are now m+r places for KS. Just choose which r of those places come from the second packet.
+
+Ask only whether the count is odd. Suppose there are zero to seven KS factors in the first packet. Cover the second column and try to recover the number.
+
+| Copies of KS in packet two | Winning deals | Answer | Action |
+|---:|---:|---|---|
+| 1 | 6 | Even | Keep 1 |
+| 2 | 21 | Odd | Skip |
+| 4 | 126 | Even | Keep 4 |
+
+```text
+q = Odd (Probe KS w)
+Recover 3 q
+→* Next (Double (I (Double (Next (Double 0)))))
+```
+
+Work from the inside. First get 1, double it and keep 2, then double and add one to get 5. Or simply add the two sizes you kept, 1 and 4. Reveal the first packet and there are indeed five KS blocks.
+
+```text
+S | KS | KS | KS | KS | KS | K
+```
+
+Why keep the even answers? Write m as a sum of distinct sizes from 1, 2 and 4. If it already uses 2, adding another 2 carries into the 4 place. Exactly this carry makes the number of ways to choose two places from m+2 even. The same reasoning works for 1 and 4. Beyond seven, three answers recover only the remainder on division by eight. Three yes-or-no answers can distinguish eight possibilities. Two can distinguish at most four.
+
+Try KKS. It ends in KS, but its only factor is KKS. All three answers are odd and the decoder returns zero.
+
+[Change the packet](https://tertiozhang.github.io/algebra-in-sk/#numbers/shuffle-probe) · [Why even the total number of copies is optimal](../../research/shuffle_probe.md#optimal-cost-even-with-adaptive-queries) · [SK definitions and checks](../../research/shuffle_probe.py)
+
 ## Does every way of splitting end with the same number of boxes?
 
 Last time the sums filled an interval. Now leave out 2, 12 and 13 from the numbers 0 through 14. Each remaining total must still occur exactly once. There are two ways to finish the job.

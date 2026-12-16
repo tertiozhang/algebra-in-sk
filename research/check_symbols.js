@@ -11,6 +11,31 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const {samples,inspect} = Symbolic.shuffleTools(SK_NUMBERS);
+  // Compare against a letter-by-letter recurrence with no factorization.
+  const cache = new Map();
+  function best(x,y) {
+    if (!x || !y) return [x+y,1];
+    const key = x+"|"+y;
+    if (!cache.has(key)) {
+      const [a,m] = best(x.slice(1),y), [b,n] = best(x,y.slice(1));
+      const left = x[0]+a, right = y[0]+b;
+      cache.set(key,left===right ? [left,m+n] : left>right ? [left,m] : [right,n]);
+    }
+    return cache.get(key);
+  }
+  assert.equal(samples.length,10);
+  for (let i=0;i<samples.length;i++) {
+    const {w,l,rows,answer} = inspect(i);
+    assert.equal(answer,[0,1,0,1,2,3,4,5,6,7][i]);
+    for (const {r,top,count} of rows) {
+      assert.deepEqual([top.join(""),count],best(w,l.repeat(r)));
+      assert.equal(count%2,1-((answer&r) ? 1 : 0));
+    }
+  }
+}
+
+{
   const {inspect} = Symbolic.lyndonTools(SK_NUMBERS);
   const blocks = ["K","S","KK","KS","SK","SS"];
   function push(u,rest) {

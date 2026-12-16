@@ -1089,3 +1089,13 @@
 #lfTests{display:flex;flex-wrap:wrap;gap:6px 22px;padding:12px 14px;border-radius:10px;background:#f5f6fb}
 #lfTests strong{color:#393192}
 #lfTerm{overflow-wrap:anywhere;white-space:pre-wrap}
+
+#shfCards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#shfCards div,#shfTrace{display:grid;padding:14px;gap:6px;border-radius:10px}
+#shfCards .take{background:#daf4eb;color:#075640}
+#shfCards .skip{background:#eeeefe;color:#393192}
+#shfCards span,#shfTrace span{font-size:.89rem}
+#shfTrace{background:#f5f6fb}
+#shfTrace strong{font:600 1rem/1.5 var(--mono);color:#393192}
+#shfTerm{overflow-wrap:anywhere}
+@media(max-width:480px){#shfCards div{padding:9px}#shfCards span{font-size:.8rem}}

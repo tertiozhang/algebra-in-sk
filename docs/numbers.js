@@ -2662,6 +2662,35 @@
   };
   changeLastSquare();
 
+  const shuffleProbe = Symbolic.shuffleTools(SK_NUMBERS);
+  const shfSample = el("shfSample"), shfCopies = el("shfCopies");
+  shuffleProbe.samples.forEach(([w,l],i)=>shfSample.add(new Option(w+" · "+l,i)));
+  shfSample.value = "7";
+  shfCopies.value = "2";
+  function renderShuffle() {
+    const {l,rows,answer} = shuffleProbe.inspect(+shfSample.value);
+    const r = +shfCopies.value;
+    const {top,count} = rows.find(row=>row.r===r);
+    el("shfCards").replaceChildren(...rows.map(row=>{
+      const card = document.createElement("div");
+      const head = document.createElement("span"), value = document.createElement("strong");
+      const result = document.createElement("span");
+      head.textContent = row.r===1 ? "1 copy" : row.r+" copies";
+      value.textContent = row.count===1 ? "1 deal" : row.count+" deals";
+      result.textContent = row.count%2 ? "Odd · skip" : "Even · add "+row.r;
+      card.className = row.count%2 ? "skip" : "take";
+      card.append(head,value,result);
+      return card;
+    }));
+    const sum = rows.filter(row=>row.count%2===0).map(row=>row.r).join(" + ") || "0";
+    el("shfAnswer").textContent = `${sum} = ${answer} · ${l} occurs ${answer} ${answer===1?"time":"times"} in the first factorization.`;
+    el("shfTop").textContent = top.join(" | ");
+    el("shfExplain").textContent = `Choose ${r} of the ${answer+r} places for ${l} from packet two. ${count} ${count===1?"choice":"choices"}.`;
+  }
+  for (const control of [shfSample,shfCopies]) control.addEventListener("change",renderShuffle);
+  el("shfTerm").textContent = shuffleProbe.term;
+  renderShuffle();
+
   const lyndon = Symbolic.lyndonTools(SK_NUMBERS);
   const lfU = el("lfU"), lfV = el("lfV"), lfMode = el("lfMode");
   for (const control of [lfU,lfV]) {

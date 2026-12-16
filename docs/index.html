@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=lyndon1">
-  <script defer src="actions.js?v=lyndon1"></script>
-  <script defer src="symbols.js?v=lyndon1"></script>
-  <script defer src="numbers.js?v=lyndon1"></script>
-  <script defer src="atlas.js?v=lyndon1"></script>
+  <link rel="stylesheet" href="lesson.css?v=shuffle1">
+  <script defer src="actions.js?v=shuffle1"></script>
+  <script defer src="symbols.js?v=shuffle1"></script>
+  <script defer src="numbers.js?v=shuffle1"></script>
+  <script defer src="atlas.js?v=shuffle1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -1445,6 +1445,34 @@ Meet  := [p q] p q (S K)</pre>
           </div>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/sum_boxes.md">Why two commuting pairs force all four ↗</a>
         </section>
+        <section class="logicLab" id="shuffle-probe" aria-labelledby="shfHeading">
+          <h2 id="shfHeading">How many factors can three answers reveal?</h2>
+          <p class="guide">Mix two packets one letter at a time, keeping each packet in order. Put K before S. Count only the deals that make the last word in dictionary order. The second packet holds 1, 2 or 4 copies of the same factor.</p>
+          <div class="logicInputs">
+            <label>First packet · factor to find <select id="shfSample"></select></label>
+            <label>Inspect a deal <select id="shfCopies">
+              <option value="1">1 copy</option><option value="2">2 copies</option><option value="4">4 copies</option>
+            </select></label>
+          </div>
+          <div aria-live="polite">
+            <div id="shfCards"></div>
+            <p id="shfAnswer"></p>
+            <div id="shfTrace">
+              <span>Last word, with factor boundaries</span>
+              <strong id="shfTop"></strong>
+              <span id="shfExplain"></span>
+            </div>
+          </div>
+          <p>Try KKS with factor KS. It ends in KS, but KKS is itself one Lyndon factor. The count you are measuring is the number of whole factors.</p>
+          <details>
+            <summary>How the three answers work</summary>
+            <p>Suppose the first packet has m copies of this factor. The last word puts all Lyndon factors in descending order, allowing ties. With r new copies there are exactly as many winning deals as ways to choose r places among m + r.</p>
+            <p>For r = 1, 2 and 4, an even answer means include r in the sum. An odd answer means skip it. SK computes the exact counts, then a second operator reads only their parity. This recovers m for 0 through 7 and its remainder on division by 8 beyond that.</p>
+            <a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/shuffle_probe.md">Proof, including why two answers cannot suffice</a>
+            <details><summary>Expanded SK decoder</summary><p class="mdFormula" id="shfTerm"></p></details>
+          </details>
+        </section>
+
         <section class="logicLab" id="lyndon" aria-labelledby="lfHeading">
           <h2 id="lfHeading">When can two operations become one?</h2>
           <p class="guide">Order words like a dictionary with K before S. Push a block onto the left. While it is smaller than its neighbor, join the two and compare again. Equal blocks stay apart.</p>

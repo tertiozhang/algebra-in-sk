@@ -9692,6 +9692,58 @@ Safe (K I) U V x y  →* LT (Cat U V) V x y  →* y
 
 [亲手换一条分隔线](https://tertiozhang.github.io/algebra-in-sk/#numbers/lyndon)
 
+<a id="shuffle-probe"></a>
+## 只听三次奇偶，能数出几块吗？
+
+沿用上一节的卡片。先约定几个记号。`B` 是函数复合，`Next` 加一，`Double` 加倍。用 K 表示“是”，K I 表示“否”。给 `Odd` 一个会回答数目的操作 a，它就变成一个只回答奇偶的操作。q 表示这样一个操作。
+
+```text
+B       = S (K S) K
+Next    = S B
+Add     = B S (B B)
+Double  = [n] B n 2
+Not     = [b] b (K I) K
+Odd     = [a r] a r Not (K I)
+Digit   = [q g r] q r I Next (Double (g (Double r)))
+Recover = [h q] h (Digit q) (K 0) 1
+```
+
+现在把两叠卡片混成一叠。每次从任选一叠的最前面抽一张，两叠内部的顺序都不动。比如两叠都是 KS 时，六种抽法中，四种得到 KKSS，两种得到 KSKS。按 K 在 S 之前的字典顺序，KSKS 排在最后。我们只数产生这个最大结果的抽法，答案是 2。
+
+把第一叠藏起来，叫作 w。第二叠由 r 份 KS 接成，始终只有这两叠。`Probe KS w r` 就是上面要数的抽法数。`Mult KS w` 数 w 的唯一分解中有几块恰好是 KS。`Bin n r` 是从 n 个位置中选 r 个的选法数，可以从杨辉三角第 n 行、第 r 列读到，行列从 0 开始。
+
+```text
+Probe = [l w r] Bin (Add (Mult l w) r) r
+```
+
+为什么可以这样算？[洗牌定理](../../research/shuffle_probe.md#the-leading-term)保证，最大的结果可以把所有 Lyndon 块从大到小依次放下得到。若原来有 m 块 KS，就有 m+r 个 KS 的位置。只需选出其中哪 r 个来自第二叠。
+
+只许问奇偶。假定原来有 0 至 7 块 KS，试着从三次回答还原数量。中间一列先遮住。
+
+| 第二叠放几份 KS | 实际抽法数 | 听到的回答 | 怎么做 |
+|---:|---:|---|---|
+| 1 | 6 | 偶 | 记下 1 |
+| 2 | 21 | 奇 | 跳过 |
+| 4 | 126 | 偶 | 记下 4 |
+
+```text
+q = Odd (Probe KS w)
+Recover 3 q
+→* Next (Double (I (Double (Next (Double 0)))))
+```
+
+从最里面读，先得到 1，翻倍后保持 2，再翻倍加一得到 5。也可以直接把记下的 1 和 4 加起来。揭开第一叠，果然有五块 KS。
+
+```text
+S | KS | KS | KS | KS | KS | K
+```
+
+为什么偶数反而要记下来？把 m 写成 1、2、4 中若干个不同数的和。若它已经用了 2，再加 2 就要向 4 进位。正是这次进位，让从 m+2 个位置选两个的选法数变成偶数。1 和 4 也一样。超过 7 时三次回答只能读出除以 8 的余数。三次回答足够辨认八种情况，两次最多只能辨认四种。
+
+注意，KKS 的末尾虽然有 KS，分解后却只有 KKS 一块。换成这叠再试，三次都回答奇，得到 0。
+
+[换一叠卡片](https://tertiozhang.github.io/algebra-in-sk/#numbers/shuffle-probe) · [为什么连第二叠用掉的总份数也不能更少](../../research/shuffle_probe.md#optimal-cost-even-with-adaptive-queries) · [SK 定义和核验](../../research/shuffle_probe.py)
+
 ## 拆到底都剩一样多的盒子吗？
 
 上一节让和填满一段连续的数。这次从 0 到 14 里拿掉 2、12、13。还是要求每个留下的数恰好出现一次。这里有两套拆法。
