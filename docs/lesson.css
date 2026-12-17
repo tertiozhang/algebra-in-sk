@@ -1205,3 +1205,8 @@
 #paRows span:nth-child(2) { font-family:Georgia,serif; overflow-wrap:anywhere }
 #paRows span:last-child { text-align:right; font-weight:700; color:#4338ca }
 #paTerms { white-space:pre-wrap; overflow-wrap:anywhere }
+
+#rsTrials > div { display:flex; gap:1.25rem; padding:.6rem; border-bottom:1px solid #dce2ed; font-variant-numeric:tabular-nums }
+#rsTrials .rsMatch { font-weight:700; color:#075a47; background:#e6f7f0 }
+#rsTable { display:grid; grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr)); gap:.5rem; font-variant-numeric:tabular-nums }
+#rsTerms { white-space:pre-wrap; overflow-wrap:anywhere }

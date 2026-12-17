@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=ring1">
-  <script defer src="actions.js?v=ring1"></script>
-  <script defer src="symbols.js?v=ring1"></script>
-  <script defer src="numbers.js?v=ring1"></script>
-  <script defer src="atlas.js?v=ring1"></script>
+  <link rel="stylesheet" href="lesson.css?v=ask1">
+  <script defer src="actions.js?v=ask1"></script>
+  <script defer src="symbols.js?v=ask1"></script>
+  <script defer src="numbers.js?v=ask1"></script>
+  <script defer src="atlas.js?v=ask1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -3455,6 +3455,31 @@ Fix j t c = c (Cut j) t</p>
             <details><summary>Expanded SK terms</summary><pre class="skline" id="paTerms"></pre></details>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_addition.md">Why every positive number coprime to 6 works</a>
+        </section>
+        <section class="logicLab" id="recover-sum" aria-labelledby="rsTitle">
+          <h2 id="rsTitle">Can adding one recover a hidden sum?</h2>
+          <p>Keep ordinary multiplication and the addition laws above. You may only ask for T(n) = n ⊕ 1. Two models give the same answers from 0 through 9. Can SK tell what 2 ⊕ 3 is?</p>
+          <div class="logicInputs">
+            <label>Model <select id="rsModel"><option value="0">A</option><option value="1">B</option></select></label>
+            <label>Available answers
+              <select id="rsStage">
+                <option value="0">Only 0 through 9</option>
+                <option value="1">Through trial 1</option>
+                <option value="2" selected>Through trial 5</option>
+                <option value="3">Through trial 7</option>
+              </select>
+            </label>
+          </div>
+          <h3 id="rsAnswer" aria-live="polite"></h3>
+          <p>For a positive guess z, compare T(2z) × T(3z) with T(17z²). Both models have T(6) = 17. Skip all multiples of 2 or 3.</p>
+          <div id="rsTrials"></div>
+          <details>
+            <summary>Which answers did SK receive?</summary>
+            <div id="rsTable"></div>
+            <p>SK asks for each needed value in turn. A missing entry stops this search. A failed equality only rules out that guess. Zero would always pass the equality, so check separately whether the two inputs are equal.</p>
+            <details><summary>Expanded SK terms</summary><pre class="skline" id="rsTerms"></pre></details>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/recover_sum.md">Why no fixed number of questions always suffices</a>
         </section>
         <section class="logicLab" id="factorial-marks" aria-label="Anonymous primes and factorial marks">
           <h2>Can you know a sum before you know its terms?</h2>

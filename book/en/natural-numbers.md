@@ -3119,6 +3119,50 @@ By choosing a new set of names we can make 2 ⊕ 3 any positive integer divisibl
 
 [Choose a target](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-addition) · [Why exactly these numbers work](../../research/prime_addition.md)
 
+<a id="recover-sum"></a>
+## Can we find a sum by asking only about adding one?
+
+In the last lesson we chose names for primes. Now someone has chosen the names and hidden them. We can still multiply as usual and ask for `T(n) = n ⊕ 1`. Asking twice returns n because two copies of 1 cancel.
+
+First make a checker. Reuse multiplication B and the comparison `Equal`. Entry records question i and answer j before an older list r. The expression `t x h` looks up x in list t and passes its answer to h. Miss means an entry is missing. Found returns a number, keeping even a result of 0 distinct from a missing answer.
+
+```text
+Found := [a h v] h a
+Miss  := K (K (K I))
+Entry := [i j r x h] Equal x i (h j) (r x h)
+Test  := [t x y w z r]
+           t (B x z) ([a] t (B y z) ([b]
+             t (B (B z z) w) ([c] Equal (B a b) c (Found z) r)))
+```
+
+To read Test, first obtain w = T(xy). Guess a **positive** value z for x ⊕ y. Multiply the two answers on the left and compare with the answer on the right.
+
+```text
+T(xz) × T(yz)  ?=  T(z² × w)
+```
+
+Expand T. Both sides contain 1 and xyz². Cancelling them leaves (x ⊕ y)z and z². Since z is positive we can cancel it too. If the comparison succeeds, Test returns `Found z`. Otherwise it continues with r. Guessing 0 would always give equality. First check whether x and y are equal. Exactly then the answer is 0.
+
+### Try two lists of answers
+
+Both lists contain the following entries.
+
+```text
+T(2) = 11      T(3) = 13       T(6) = 17
+T(5) = 7       T(7) = 5        T(17) = 6
+```
+
+Guessing 2 ⊕ 3 = 1 compares 11 × 13 with 6, so 1 fails. The preceding lesson rules out multiples of 2 and 3. The next candidate is 5. Ask for T(10), T(15) and T(425) because 5 × 5 × 17 = 425.
+
+| Guess | List A | List B |
+|---|---|---|
+| 5 | 19 × 23 = 437, return 5 | 29 × 31 ≠ 37, continue |
+| 7 | already finished | 19 × 23 = 437, return 7 |
+
+With a complete list the search eventually succeeds. Yet the first ten answers are identical in both models. Even if we choose each question after seeing previous answers, no fixed number of questions guarantees finding 2 ⊕ 3 for all such additions.
+
+[Reveal answers in stages](https://tertiozhang.github.io/algebra-in-sk/#numbers/recover-sum) · [Full SK search and proof](../../research/recover_sum.md)
+
 ## Can we add two unnamed primes?
 
 First give “known” and “still unknown” their own terms. `Some u` hands u to the first action. `None` returns the fallback. `Lift` applies an operation only when a value is available.

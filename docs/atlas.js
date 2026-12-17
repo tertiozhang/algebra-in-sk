@@ -218,6 +218,7 @@ function select() {
     if (view === "divisor-levels") $("divisor-levels").scrollIntoView({block:"start"});
     if (view === "order-product") $("order-product").scrollIntoView({block:"start"});
     if (view === "prime-addition") $("prime-addition").scrollIntoView({block:"start"});
+    if (view === "recover-sum") $("recover-sum").scrollIntoView({block:"start"});
     if (view === "factorial-marks") $("factorial-marks").scrollIntoView({block:"start"});
     if (view === "symmetric-card") $("symmetric-card").scrollIntoView({block:"start"});
     if (view === "residue-pairs") $("residue-pairs").scrollIntoView({block:"start"});

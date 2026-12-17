@@ -1811,6 +1811,25 @@ console.log("25 block swaps and", testedRoutes, "adjacent swap sequences");
   assert.throws(()=>inspect(36));
   console.log("All 36 proposed sums, with exact coefficients for the 12 allowed targets");
 }
+{
+  const {inspect,solve}=Symbolic.recoverSumTools(SK_NUMBERS);
+  const [a,b]=SK_NUMBERS.recoverSum.tables;
+  assert.deepEqual(a.slice(0,10),b.slice(0,10));
+  assert.equal(solve([], [2,2]),0);
+  assert.equal(solve([], [2,3]),null);
+  for(const [model,answer] of [[0,5],[1,7]]) {
+    const full=SK_NUMBERS.recoverSum.tables[model];
+    assert.equal(solve(full,[0,3]),3);
+    assert.equal(solve(full,[2,11]),1);
+    for(let stage=0;stage<=3;stage++) {
+      const result=inspect(model,stage);
+      assert.equal(result.answer,stage>=model+2?answer:null);
+      if(result.answer===null) assert.equal(result.trials.at(-1).missing,[17,10,14][stage]);
+    }
+    assert.equal(solve(full.filter(([k])=>k!==425)),null);
+  }
+  console.log("Two compatible successor tables, eight disclosure stages, zero and missing cases");
+}
 const necklaces = Symbolic.necklaceTools(SK_NUMBERS);
 for (let n = 1; n <= 6; n++) {
   const {positions, counts, total} = necklaces(2, n);

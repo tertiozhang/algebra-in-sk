@@ -6267,6 +6267,35 @@
     display(25);
   })();
 
+  (()=>{
+    const {inspect}=Symbolic.recoverSumTools(SK_NUMBERS);
+    const model=el("rsModel"), stage=el("rsStage");
+    function show() {
+      const {answer,trials,rows}=inspect(+model.value,+stage.value);
+      el("rsAnswer").textContent=answer===null?"More information needed":"2 ⊕ 3 = "+answer;
+      el("rsTrials").replaceChildren(...trials.map(({z,missing,a,b,c})=>{
+        const line=document.createElement("div");
+        const guess=document.createElement("span"), check=document.createElement("span");
+        guess.textContent="z = "+z;
+        if(missing!==undefined) check.textContent="Waiting for T("+missing+")";
+        else {
+          check.textContent=a+" × "+b+(a*b===c?" = ":" ≠ ")+c;
+          if(a*b===c) line.className="rsMatch";
+        }
+        line.append(guess,check);
+        return line;
+      }));
+      el("rsTable").replaceChildren(...rows.map(([i,v])=>{
+        const cell=document.createElement("span");
+        cell.textContent="T("+i+") = "+v;
+        return cell;
+      }));
+    }
+    model.onchange=stage.onchange=show;
+    el("rsTerms").textContent=Object.entries(SK_NUMBERS.recoverSum.terms).map(([k,t])=>k+" := "+t).join("\n");
+    show();
+  })();
+
   const fmRun = Symbolic.factorialTools(SK_NUMBERS);
   const fmMarks = el("fmMarks"), fmPair = el("fmPair");
   const fmLetters = "ABCD";
