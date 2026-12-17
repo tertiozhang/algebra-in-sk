@@ -3348,6 +3348,41 @@ The program searches for the smallest total number of copies that lets us recove
 
 [Switch among five examples](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-scan) · [Optimality and what changes with repeated primes](../../research/prime_scan.md)
 
+<a id="prime-split"></a>
+## How can two extra questions save work?
+
+```text
+Ask₁ := [d] d 0 1 1
+Ask₂ := [d] d 1 0 1
+Ask₃ := [d] d 1 2 1
+
+All  := [d] Order 5 (Ask₃ d)
+XZ   := [d] Sub (Order 3 (Ask₂ d)) (All d)
+```
+
+Use the two counters from the last section. No prime occurs twice in any one input. The first three lines ask for the divisor counts of yz, xz and xy²z. `Order p n` counts how many times we can divide n by p without a remainder. `Sub` subtracts, stopping at zero. `All` counts primes in all three positions. `XZ` counts primes in x and z but absent from y.
+
+```text
+                Ask₁  Ask₂  Ask₃   All  XZ
+D₁ (6,10,15)      12    12    48     0   1
+D₂ (6,10,14)      12    12    60     1   0
+```
+
+Look at the middle question. A prime in both x and z occurs twice in xz. A divisor can take zero, one or two copies, giving a factor of 3. A prime in only one of the two positions gives a factor of 2. Both rows answer 12, with just one factor of 3.
+
+Is that shared prime also in y? The third question uses y twice. Only a prime in all three positions can occur four times and give a factor of 5. So we can subtract.
+
+```text
+XZ D₁ ⇒ Sub (Order 3 12) (Order 5 48) ⇒ Sub 1 0 ⇒ 1
+XZ D₂ ⇒ Sub (Order 3 12) (Order 5 60) ⇒ Sub 1 1 ⇒ 0
+```
+
+In the first row the prime 3 occurs only in 6 and 15. In the second row the prime 2 occurs everywhere. Similar additions and subtractions [recover all seven counts](../../research/prime_split.md).
+
+Reading all seven groups in the first row takes 576,992 steps with one question and just 42,225 with three. Yet if we count every copy of each repeated expression, the peak with three questions is about 148 times as large. In the second row the peak gets smaller too. **Step count and intermediate size measure different things.**
+
+[Change inputs and compare four plans](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-split) · [Code and checks](../../research/prime_split.py)
+
 <a id="divisor-moments"></a>
 ## Can adding the divisors reveal the original number?
 

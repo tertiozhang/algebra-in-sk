@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=degrees1">
-  <script defer src="actions.js?v=degrees1"></script>
-  <script defer src="symbols.js?v=degrees1"></script>
-  <script defer src="numbers.js?v=degrees1"></script>
-  <script defer src="atlas.js?v=degrees1"></script>
+  <link rel="stylesheet" href="lesson.css?v=split1">
+  <script defer src="actions.js?v=split1"></script>
+  <script defer src="symbols.js?v=split1"></script>
+  <script defer src="numbers.js?v=split1"></script>
+  <script defer src="atlas.js?v=split1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -3583,6 +3583,22 @@ Fix j t c = c (Cut j) t</p>
             <pre class="skline" id="pscTerms"></pre>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_scan.md">Why 22 is optimal and what changes with repeated primes</a>
+        </section>
+        <section class="logicLab" id="prime-split" aria-labelledby="pspTitle">
+          <h2 id="pspTitle">Can three questions beat one?</h2>
+          <p>Keep the same goal. Recover how many primes belong to each of the seven groups. Each input is squarefree. A question (a, b, c) counts the divisors of xᵃ yᵇ zᶜ.</p>
+          <div class="logicInputs"><label>Choose x, y, z <select id="pspInput"></select></label></div>
+          <div aria-live="polite">
+            <p id="pspCounts"></p>
+            <div id="pspPlans" class="cprCards"></div>
+            <p id="pspResult"></p>
+          </div>
+          <details>
+            <summary>How can the faster plan grow larger?</summary>
+            <p>Several small answers take less work to read in many examples. Combining them requires extra arithmetic. S can copy a large unfinished term, then K can discard it. Peak size counts every leaf of the expanded tree, including repeated copies. It is not memory use.</p>
+            <p>The browser runs the four SK decoders and checks agreement. The displayed divisor counts, reduction steps and peaks come from the recorded experiment. The chosen plans minimize total exponent weight for their question limits. They may use more steps than other implementations.</p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_split.md">Proof, SK recipes and the 120-profile comparison</a>
         </section>
         <section class="logicLab" id="divisor-moments" aria-labelledby="dmoTitle">
           <h2 id="dmoTitle">Can two sums reveal a hidden number?</h2>

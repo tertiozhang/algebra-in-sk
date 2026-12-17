@@ -126,6 +126,8 @@
 
 [一次计数，读出七组素数](book/zh/natural-numbers.md#prime-scan) 三个无平方因子正整数分别取 4、6、12 次幂，乘积的约数个数就记录了每种位置组合的素数种数。允许指数任意大时，任何预设的有限问题清单都不能恢复全部重数，按首答选第二问却能做到。[切换五个例子](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-scan) · [搜索与证明](research/prime_scan.md)
 
+[多问两次，为什么反而更快？](book/zh/natural-numbers.md#prime-split) 同样读出七组数量，允许一、二、三问时，最小总幂次从 22 降到 11 再降到 8。步数减少时，展开树的峰值仍可能增大。[切换四种问法](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-split) · [证明和实测](research/prime_split.md)
+
 [把约数相加，能认出原来的数吗？](book/zh/natural-numbers.md#divisor-moments) 6 和 11 的约数和都是 12。让第一次的答案决定第二次取几次幂，能保证找回任意正整数。去掉整除关系，同一个求解器还能找出一袋数的最大值。[切换七个数](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-moments) · [保证范围与反例](research/divisor_moments.md)
 
 [不知道哪张卡是 1，还能比较乘积吗？](book/zh/natural-numbers.md#step-balance) 六张卡里没有 36，仍能判断 6 × 6 = 3 × 12。把同一条 SK 演算连用两次，从函数复合得到加法，再得到比较乘积的办法。[自己换一张卡作 1](https://tertiozhang.github.io/algebra-in-sk/#numbers/step-balance) · [找回单位元](research/step_origins.md) · [最少规约步数](research/step_balance.md) · [能省几处观察](research/corner_probes.md)
@@ -559,7 +561,7 @@ python3 -B verify.py
 
 试运行 `python3 -B research/synthesize.py k 'k=K' --body 1 --all`。待求算子 `k` 和基本组合子 `K` 分属不同类型，只有 `k = K` 通过。若没有声明 `k` 待求，它就是自由变量。
 
-`verify.py` 运行 257 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 运行 258 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

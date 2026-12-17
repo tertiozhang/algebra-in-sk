@@ -223,6 +223,7 @@ function select() {
     if (view === "shared-primes") $("shared-primes").scrollIntoView({block:"start"});
     if (view === "common-primes") $("common-primes").scrollIntoView({block:"start"});
     if (view === "prime-scan") $("prime-scan").scrollIntoView({block:"start"});
+    if (view === "prime-split") $("prime-split").scrollIntoView({block:"start"});
     if (view === "divisor-moments") $("divisor-moments").scrollIntoView({block:"start"});
     if (view === "prime-families") $("prime-families").scrollIntoView({block:"start"});
     if (view === "step-balance") $("step-balance").scrollIntoView({block:"start"});

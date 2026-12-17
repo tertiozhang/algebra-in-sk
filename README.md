@@ -128,6 +128,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [One count reveals seven prime groups](book/en/natural-numbers.md#prime-scan) For squarefree inputs, powers 4, 6 and 12 encode all seven groups in a single divisor count. With unbounded exponents, no fixed finite list recovers all multiplicities, yet two adaptive questions suffice. [Five examples](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-scan) · [Search and proof](research/prime_scan.md)
 
+[Can two extra questions save work?](book/en/natural-numbers.md#prime-split) For the same seven counts, minimum total exponent weight drops from 22 to 11 to 8 with one, two and three questions. A shorter run can have a much larger peak. [Compare four plans](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-split) · [Proof and measurements](research/prime_split.md)
+
 [Can adding the divisors reveal the original number?](book/en/natural-numbers.md#divisor-moments) Both 6 and 11 give 12. Choose a second power from that first answer to recover any positive integer. The same SK solver can also recover the maximum of a bag of numbers. [Seven examples](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-moments) · [Bounds and counterexamples](research/divisor_moments.md)
 
 [Can we compare products without knowing which card is 1?](book/en/natural-numbers.md#step-balance) Six cards let you check an equation even when 36 is missing. Use the same SK calculation twice to turn composition into addition and then into a product test. [Choose the unit](https://tertiozhang.github.io/algebra-in-sk/#numbers/step-balance) · [Recovering the unit](research/step_origins.md) · [Minimum step counts](research/step_balance.md) · [How many probes?](research/corner_probes.md)
@@ -557,7 +559,7 @@ In the [solver's notation](research/equation_holes.md#what-a-name-means), an **u
 
 Try `python3 -B research/synthesize.py k 'k=K' --body 1 --all`. Only `k = K` survives. Here `k` is an unknown operator and `K` is a primitive. In a query where `k` is undeclared, it is a free variable.
 
-`verify.py` runs 257 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 258 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

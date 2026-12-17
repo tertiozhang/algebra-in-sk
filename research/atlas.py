@@ -74,6 +74,7 @@ from ordered_sum import build as ordered_sum_terms
 from shared_primes import build as shared_prime_terms
 from common_primes import build as common_prime_terms
 from prime_scan import build as prime_scan_terms
+from prime_split import build as prime_split_terms
 from divisor_moments import build as divisor_moment_terms
 from step_balance import build as step_balance_terms
 from step_relations import build as step_relation_terms
@@ -437,6 +438,7 @@ if __name__ == "__main__":
     numbers["sharedPrimes"] = shared_prime_terms()
     numbers["commonPrimes"] = common_prime_terms()
     numbers["primeScan"] = prime_scan_terms()
+    numbers["primeSplit"] = prime_split_terms()
     numbers["divisorMoments"] = divisor_moment_terms()
     numbers["stepBalance"] = step_balance_terms()
     numbers["stepRelations"] = step_relation_terms()

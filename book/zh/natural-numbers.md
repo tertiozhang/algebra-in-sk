@@ -3348,6 +3348,41 @@ Scan (Ask D₂) (Show emit f x) →* emit (f x) (f x) x (f x) x x (f x)
 
 [亲手切换五个例子](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-scan) · [最小性和允许素因子重复时的证明](../../research/prime_scan.md)
 
+<a id="prime-split"></a>
+## 多问两次，为什么反而更快？
+
+```text
+Ask₁ := [d] d 0 1 1
+Ask₂ := [d] d 1 0 1
+Ask₃ := [d] d 1 2 1
+
+All  := [d] Order 5 (Ask₃ d)
+XZ   := [d] Sub (Order 3 (Ask₂ d)) (All d)
+```
+
+沿用上一节的两个计数算子。每个数都没有重复的素因子。前三行请它们分别数出 yz、xz、xy²z 有多少个正约数。`Order p n` 数 n 能连续除以 p 多少次，`Sub` 做减法，最小减到零。`All` 数三处共有的素数，`XZ` 只数出现在 x 和 z、没有出现在 y 的素数。
+
+```text
+                Ask₁  Ask₂  Ask₃   All  XZ
+D₁ (6,10,15)      12    12    48     0   1
+D₂ (6,10,14)      12    12    60     1   0
+```
+
+看中间那一问。一个素数在 x 和 z 都出现，在 xz 里就有两份。取约数时可以拿零份、一份、两份，所以它贡献一个因子 3。只在其中一处出现的素数贡献 2。两行的回答都是 12，里面都只有一个 3。
+
+怎样知道这个素数在 y 里有没有出现？第三问把 y 用两次。只有三处都有的素数才能凑足四份，贡献一个因子 5。于是
+
+```text
+XZ D₁ ⇒ Sub (Order 3 12) (Order 5 48) ⇒ Sub 1 0 ⇒ 1
+XZ D₂ ⇒ Sub (Order 3 12) (Order 5 60) ⇒ Sub 1 1 ⇒ 0
+```
+
+第一行的 3 只在 6 和 15 里，第二行的 2 却在三个数里。用类似的加减法可以[读出全部七组](../../research/prime_split.md)。
+
+对第一行，读完七组，一问要 576,992 步，三问只要 42,225 步。可三问中途的表达式能膨胀得更大，按每份都展开来数，峰值约为一问的 148 倍。换到第二行，三问连最高峰也更小。**步数和中间表达式的大小是两个问题。**
+
+[切换输入，比较四种问法](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-split) · [程序与复核](../../research/prime_split.py)
+
 <a id="divisor-moments"></a>
 ## 把约数相加，能认出原来的数吗？
 

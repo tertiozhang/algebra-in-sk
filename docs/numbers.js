@@ -6400,6 +6400,34 @@
   })();
 
   (()=>{
+    const {compare,examples}=Symbolic.primeScanTools(SK_NUMBERS);
+    const input=el("pspInput"), format=n=>n.toLocaleString("en-US");
+    examples.forEach(({xs},i)=>input.add(new Option(xs.join(", "),i)));
+    function show() {
+      const {counts,rows}=compare(+input.value);
+      el("pspCounts").textContent="All four plans agree. Counts for x, y, xy, z, xz, yz, xyz (exact groups): "+counts.join(", ")+".";
+      const best=Math.min(...rows.map(row=>row.steps));
+      el("pspPlans").replaceChildren(...rows.map(({weights,answers,steps,peak})=>{
+        const card=document.createElement("div"), title=document.createElement("strong");
+        const k=weights.length;
+        title.textContent=k+(k===1?" question":" questions")+(steps===best?" · Fewest steps":"");
+        if(steps===best) card.className="pspBest";
+        const costs=document.createElement("p"), lines=document.createElement("p");
+        costs.textContent=format(steps)+" steps · Peak of "+format(peak)+" leaves";
+        lines.textContent=weights.map((w,j)=>"("+w.join(", ")+") → "+format(answers[j])).join("\n");
+        card.append(title,costs,lines);
+        return card;
+      }));
+      const [one,,three]=rows;
+      el("pspResult").textContent="Compared with one question, three take "+
+        (three.steps<one.steps?"fewer":"more")+" steps and reach a "+
+        (three.peak<one.peak?"smaller":"larger")+" peak on this input.";
+    }
+    input.onchange=show;
+    show();
+  })();
+
+  (()=>{
     const {recover,examples}=Symbolic.divisorMomentTools(SK_NUMBERS);
     const input=el("dmoInput");
     examples.forEach(({n},i)=>input.add(new Option(n,i)));

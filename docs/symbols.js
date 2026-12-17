@@ -591,21 +591,39 @@ const Symbolic = (() => {
   function primeScanTools(data) {
     const {terms,examples,markers}=data.primeScan, {read}=partitionTools(data);
     const ask=parse(terms.ask), scan=parse(terms.scan), show=parse(terms.show);
-    function solve(i) {
-      if(!Number.isInteger(i)||!examples[i]) throw RangeError("Choose a squarefree triple");
-      const {term,xs}=examples[i];
-      const query=[ask,parse(term)];
-      let out=normalizeWithin(apply(scan,query,apply(show,"emit","f","x")),2500000);
+    function unpack(term) {
+      let out=normalizeWithin(apply(term,apply(show,"emit","f","x")),2500000);
       const counts=[];
       for(let j=0;j<markers.length;j++) {
         counts.unshift(read(out[1]));
         out=out[0];
       }
       if(out!=="emit") throw Error("Malformed SK scan");
+      return counts;
+    }
+    function solve(i) {
+      if(!Number.isInteger(i)||!examples[i]) throw RangeError("Choose a squarefree triple");
+      const {term,xs}=examples[i];
+      const counts=unpack([scan,[ask,parse(term)]]);
       const answer=counts.reduce((v,c,j)=>v*markers[j]**c,1);
       return {xs,counts,answer};
     }
-    return {solve,examples,markers};
+    function compare(i) {
+      if(!Number.isInteger(i)||!examples[i]) throw RangeError("Choose a squarefree triple");
+      const {macros,plans}=data.primeSplit, d=parse(examples[i].term);
+      let reference;
+      const rows=plans.map(({weights,asks,decoder,costs})=>{
+        const questions=asks.map(q=>[parse(q),d]);
+        const sk=decoder.replace(/[ODA]/g,key=>macros[key]);
+        const counts=unpack(apply(parse(sk),...questions));
+        if(!reference) reference=counts;
+        if(counts.some((x,j)=>x!==reference[j])) throw Error("The SK plans disagree");
+        const {steps,peak,answers}=costs[i];
+        return {weights,answers,steps,peak};
+      });
+      return {counts:reference,rows};
+    }
+    return {solve,compare,examples,markers};
   }
 
   function divisorMomentTools(data) {
