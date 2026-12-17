@@ -6421,6 +6421,79 @@
     show();
   })();
 
+  (()=>{
+    const {inspect,ways,rim,hubs}=Symbolic.primeFamilyTools(SK_NUMBERS);
+    const square=el("pfmSquare"), names="ABCDH";
+    const points=[[48,46],[272,46],[272,250],[48,250],[160,148]];
+    const letters=mask=>Array.from(names).filter((_,i)=>mask>>i&1).join("");
+    const sideMasks=[3,6,12,9], primes=[2,5,7,3];
+    function draw(parent,type,attrs,text) {
+      const node=document.createElementNS(square.namespaceURI,type);
+      for(const [k,v] of Object.entries(attrs)) node.setAttribute(k,v);
+      if(text!==undefined) node.textContent=text;
+      parent.append(node);
+    }
+    const buttons=hubs.map(h=>{
+      const button=document.createElement("button");
+      button.type="button";
+      button.textContent=h;
+      button.onclick=()=>show(h);
+      el("pfmHubs").append(button);
+      return button;
+    });
+    function show(h) {
+      const {groups,rows,triples}=inspect(h);
+      buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(hubs[i]===h)));
+      const sides=el("pfmSides"), vertices=el("pfmCorners");
+      sides.replaceChildren();
+      vertices.replaceChildren();
+      const labels=[...rim,h], selected=[];
+      const tags=sideMasks.map((mask,i)=>{
+        const group=groups.find(c=>(mask&c)===mask);
+        const on=!!(group&16);
+        if(on) selected.push(letters(mask));
+        const [x1,y1]=points[i],[x2,y2]=points[(i+1)%4];
+        const x=(x1+x2)/2,y=(y1+y2)/2,color=on?"#08795c":"#686d88";
+        draw(sides,"line",{x1,y1,x2,y2,stroke:color,"stroke-width":on?8:3});
+        draw(sides,"circle",{cx:x,cy:y,r:17,fill:color});
+        draw(sides,"text",{x,y:y+6,fill:"white"},primes[i]);
+        const tag=document.createElement("span");
+        tag.textContent=primes[i]+" · "+letters(group);
+        if(on) tag.className="pfmOn";
+        return tag;
+      });
+      points.forEach(([x,y],i)=>{
+        const hub=i===4, color=hub?"white":"#352f73";
+        draw(vertices,"circle",{cx:x,cy:y,r:34,fill:hub?"#5148cd":"white",stroke:"#5148cd","stroke-width":2});
+        draw(vertices,"text",{x,y:y-4,fill:color},names[i]);
+        draw(vertices,"text",{x,y:y+18,fill:color},labels[i]);
+      });
+      square.setAttribute("aria-label","A 6, B 10, C 35, D 21. Hub "+h+" uses "+selected.join(", "));
+      el("pfmChoice").textContent="H = "+h+" · "+selected.join(", ");
+      const result=triples.find(t=>t.mask===19);
+      el("pfmProbe").textContent="6 × 10 × "+h+"² has "+result.q+" divisors. "+
+        (result.common?"A, B and H share 2.":"A, B and H share no prime.");
+      el("pfmGroups").replaceChildren(...tags);
+      el("pfmRows").replaceChildren(...Array.from(rows,([pair,row])=>{
+        const cell=document.createElement("span");
+        cell.textContent=letters(pair)+" → "+letters(row);
+        if(groups.includes(row)) cell.className="pfmOn";
+        return cell;
+      }));
+    }
+    show(14);
+    const m=el("pfmSize"), r=el("pfmCount");
+    function update() {
+      r.options[3].disabled=+m.value>5;
+      if(r.options[3].disabled && r.value==="3") r.value="2";
+      el("pfmTotal").textContent="SK counts "+ways(+m.value,+r.value)+
+        " minimum "+(r.value==="0"?"realization":"realizations")+" using "+m.value+" primes.";
+    }
+    m.onchange=r.onchange=update;
+    update();
+    el("pfmTerms").textContent=Object.entries(SK_NUMBERS.primeFamilies.terms).map(([k,t])=>k+" := "+t).join("\n");
+  })();
+
   const fmRun = Symbolic.factorialTools(SK_NUMBERS);
   const fmMarks = el("fmMarks"), fmPair = el("fmPair");
   const fmLetters = "ABCD";

@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=edge1">
-  <script defer src="actions.js?v=edge1"></script>
-  <script defer src="symbols.js?v=edge1"></script>
-  <script defer src="numbers.js?v=edge1"></script>
-  <script defer src="atlas.js?v=edge1"></script>
+  <link rel="stylesheet" href="lesson.css?v=family1">
+  <script defer src="actions.js?v=family1"></script>
+  <script defer src="symbols.js?v=family1"></script>
+  <script defer src="numbers.js?v=family1"></script>
+  <script defer src="atlas.js?v=family1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -3589,6 +3589,43 @@ Fix j t c = c (Cut j) t</p>
             <details><summary>Expanded SK terms</summary><pre class="skline" id="pegTerms"></pre></details>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_edges.md">Proof of the sharp bound and the first six-vertex choices</a>
+        </section>
+        <section class="logicLab" id="prime-families" aria-labelledby="pfmTitle">
+          <h2 id="pfmTitle">One graph, seven ways to share four primes</h2>
+          <p>The square needs four different primes, one per side. The hub H must meet every corner. Choose a label for H. Compare 14 with 15. For these two choices, all pairwise divisor counts agree, even when you change the powers.</p>
+          <div id="pfmHubs" role="group" aria-label="Choose a hub label"></div>
+          <div class="pfmBoard">
+            <svg id="pfmSquare" viewBox="0 0 320 296" role="img" aria-label="A square with a central hub">
+              <path d="M48 46L272 250M272 46L48 250" stroke="#a5a8bb" stroke-width="3"/>
+              <g id="pfmSides"></g>
+              <g id="pfmCorners"></g>
+            </svg>
+            <div aria-live="polite">
+              <h3 id="pfmChoice"></h3>
+              <p>Green sides share their prime with H. Every corner still touches H.</p>
+              <p id="pfmProbe"></p>
+              <p><strong>Groups recovered by SK</strong></p>
+              <div id="pfmGroups"></div>
+            </div>
+          </div>
+          <details>
+            <summary>How can triples recover every group?</summary>
+            <p>For each edge, start with its endpoints. Add every third point sharing a prime with both at once. Keep the rows that contain no strictly smaller row, taking each just once.</p>
+            <div id="pfmRows"></div>
+            <p>Every indispensable prime has a pair that shares only that prime. Its row gives the full group. Other rows are unions of groups. This works when removing any one prime changes the graph.</p>
+            <p>The page counts divisors of each product xy z². SK tests divisibility by 5, filters the rows and removes duplicates. The page then checks every pair and triple against the result.</p>
+          </details>
+          <details>
+            <summary>What changes if we add another hub?</summary>
+            <p>Each new hub must meet all corners and every other hub. On a square, only 14 and 15 are mutually incompatible. Two labeled hubs therefore have 7 × 7 − 2 = 47 choices.</p>
+            <div class="logicInputs">
+              <label>Ring size <select id="pfmSize"><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
+              <label>Hubs <select id="pfmCount"><option>0</option><option>1</option><option selected>2</option><option>3</option></select></label>
+            </div>
+            <p id="pfmTotal" aria-live="polite"></p>
+            <details><summary>Expanded SK terms</summary><pre class="skline" id="pfmTerms"></pre></details>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_families.md">Proofs, reconstruction limits and the full census</a>
         </section>
         <section class="logicLab" id="factorial-marks" aria-label="Anonymous primes and factorial marks">
           <h2>Can you know a sum before you know its terms?</h2>

@@ -1899,6 +1899,27 @@ console.log("25 block swaps and", testedRoutes, "adjacent swap sequences");
   assert.equal(solve(127).labels.join(","),"30,30,2,3,5");
   console.log("All 1024 five-vertex graphs: minimum prime counts and reconstructed edges");
 }
+{
+  const {inspect,ways,rim,hubs}=Symbolic.primeFamilyTools(SK_NUMBERS);
+  for(const h of hubs) {
+    const {groups,triples,rows}=inspect(h);
+    const points=[...rim,h];
+    assert.equal(rows.size,8);
+    assert.equal(triples.length,10);
+    const supports=[2,3,5,7].map(p=>points.reduce((s,x,i)=>s|(x%p?0:1<<i),0));
+    assert.equal(groups.sort().join(),supports.sort().join());
+    if(h===14||h===15) {
+      const abh=triples.find(t=>t.mask===19);
+      assert.equal(abh.q,h===14?60:48);
+      assert.equal(abh.common,h===14?1:0);
+    }
+  }
+  assert.throws(()=>inspect(2),/hub labels/);
+  for(const [m,expected] of [[4,[1,7,47,307]],[5,[1,11,121,1331]],[6,[1,18,322]],[7,[1,29,841]]]) {
+    expected.forEach((answer,r)=>assert.equal(ways(m,r),answer));
+  }
+  console.log("Seven realizations from triple queries and 14 ring counts");
+}
 const necklaces = Symbolic.necklaceTools(SK_NUMBERS);
 for (let n = 1; n <= 6; n++) {
   const {positions, counts, total} = necklaces(2, n);

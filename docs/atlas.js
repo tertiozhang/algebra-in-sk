@@ -222,6 +222,7 @@ function select() {
     if (view === "ordered-sum") $("ordered-sum").scrollIntoView({block:"start"});
     if (view === "shared-primes") $("shared-primes").scrollIntoView({block:"start"});
     if (view === "common-primes") $("common-primes").scrollIntoView({block:"start"});
+    if (view === "prime-families") $("prime-families").scrollIntoView({block:"start"});
     if (view === "prime-edges") $("prime-edges").scrollIntoView({block:"start"});
     if (view === "factorial-marks") $("factorial-marks").scrollIntoView({block:"start"});
     if (view === "symmetric-card") $("symmetric-card").scrollIntoView({block:"start"});

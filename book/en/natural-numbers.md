@@ -3345,6 +3345,115 @@ Only the requirement between A and B changed. Why must C, D and E all change the
 
 [Toggle the edges and watch the labels](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-edges) · [General proof and SK definitions of plans](../../research/prime_edges.md)
 
+<a id="prime-families"></a>
+## Is there just one cheapest representation?
+
+```text
+I := S K K        T := K        F := K I
+Inside  := [v a b] v ([x] a x (b x) T)
+Minimal := [v e a] Fold ([b r] Inside v b a (Inside v a b r F) r) T e
+Final   := [v t a] Fold ([b r] Inside v b a F r) T t
+Walk    := [g v e h z l] l
+           ([a t] Final v t a (Minimal v e a (h a) I) I (g g v e h z t))
+           z
+Recover := [v e h z] Walk Walk v e h z e
+```
+
+We want to find which points carry each prime. Write ABH for “2 occurs at A, B and H.” The prime can be renamed, but the point names stay fixed. For now we care only about presence, regardless of how many times a prime occurs.
+
+A row is also an action. Applying ABH to A gives T. Applying it to C gives F. The operator `v` checks all points. `Inside v a b` asks whether every point in a belongs to b. `Minimal` keeps a row only if the table e contains no strictly smaller row inside it. `Final` skips repeated copies that will appear again later. `Recover` walks through the table using `Walk` and hands the surviving rows to h.
+
+### Seven cheapest representations of a square
+
+Place four points around a square. Join the center H to all four corners. Leave opposite corners unjoined. As before, joined points must share a prime and unjoined points must be coprime.
+
+| Point | A | B | C | D |
+|---|---:|---:|---:|---:|
+| Number | 6 | 10 | 35 | 21 |
+| Factors | 2 × 3 | 2 × 5 | 5 × 7 | 7 × 3 |
+
+The sides need four different primes. Sharing one across two sides would join opposite corners. Give AB, BC, CD and DA the primes 2, 5, 7 and 3 in order. The center H needs to take enough of those primes to reach all four corners.
+
+- Take all four to get 210.
+- Leave one out to get 30, 42, 70 or 105.
+- Take two opposite sides to get 14 or 15.
+
+That gives seven choices. One side misses two corners. Two neighboring sides still miss one.
+
+### Where do 14 and 15 differ?
+
+14 = 2 × 7 and 15 = 3 × 5. Each shares exactly one prime with every corner. If we examine only two points at a time, even counting the divisors of every powered product cannot tell these arrangements apart.
+
+Now look at A, B and H together. Use our earlier `Triple`. The two counting operations `D₁₄` and `D₁₅` answer divisor questions with the two different centers.
+
+```text
+Triple D₁₄ f x →* f x       Order 5 60 f x →* f x
+Triple D₁₅ f x →* x         Order 5 48 f x →* x
+```
+
+The prime 2 shared by 6 and 10 also divides 14. It does not divide 15. The number 6 × 10 × 14² has 60 divisors. We can divide that count by 5 once. Using 15² instead gives 48 divisors, and 5 does not divide 48.
+
+### Write a row for every edge
+
+Start with the endpoints of each edge. Add a third point when **all three share the same prime**. With 14 in the center, take the edges in order AB, BC, CD, DA, AH, BH, CH, DH.
+
+```text
+e := [ABH, BC, CDH, AD, ABH, ABH, CDH, CDH]
+Recover v e Show End →* [BC, AD, ABH, CDH]
+```
+
+`v` checks every point. `Show` prints the membership tests for one row and `End` ends the list. The letters abbreviate the points present in each row. The order of the list does not affect the groups. Why check containment as well? Try H = 210. The row for AH is ABDH. A and H share 2 and 3, so B joins via 2 and D joins via 3. **No single prime appears at all four points.** The rows for AB and AD are ABH and ADH respectively. Both fit strictly inside ABDH, so discard ABDH.
+
+We need one guarantee. Every prime must be indispensable, meaning that removing it everywhere breaks at least one edge. Its endpoints share only this prime. Their row lists exactly the points carrying it. Other rows may combine several groups. Remove rows containing a strictly smaller row, then remove duplicates. Every cheapest representation satisfies this guarantee.
+
+### Add another center
+
+The two centers must also meet each other. There are 49 ordered pairs of choices, but (14,15) and (15,14) have no shared prime. That leaves 47.
+
+```text
+B := S (K S) K       N := S B
+Tick   := [a c h x y] h (Add (B a x) (B c y)) (B (N a) y)
+Square := [r] r (Tick 5 2) K I I
+Square 1 f x →* f⁷ x
+Square 2 f x →* f⁴⁷ x
+Square 3 f x →* f³⁰⁷ x
+```
+
+`Tick` keeps two counts, x for unrestricted choices and y when one of 14 and 15 is already forbidden. Adding a center gives five choices without a new restriction and two that rule out the opposite choice. Thus x becomes 5x + 2y. With one already forbidden, we have six choices and y becomes 6y. Start both counts at 1 and use K to read out x at the end.
+
+### Must we ask about each center?
+
+Suppose we know how many primes each center shares with each corner. If a corner says “two”, both incident sides are selected. Walk around the square. At each new corner we know one side and the sum of the two sides, so we can infer the other side.
+
+Only four answers of “one” leave a choice between 14 and 15. All centers with that choice must agree because 14 and 15 are coprime. **Test any one of those centers together with A and B to settle every center at once.** On a pentagon, alternation cannot close up, so even that last question disappears.
+
+### The same phenomenon on nine points
+
+Put a different prime in each cell of a three-by-three grid. Make three row cards, three column cards and three hub cards. Each row or column card takes all the primes in that row or column. Two hubs take only the main diagonal. The last hub may take either of the following patterns. A filled dot means the prime is included.
+
+```text
+     1 2 3          1 2 3
+1    ● ● ·     1    ● · ●
+2    · ● ●     2    ● ● ·
+3    ● · ●     3    · ● ●
+```
+
+Both choices take two primes in every row and column and share three with each of the other hubs. Every pair gives the same answers. Now pick the first row, second column and last hub. On the left they share the prime in row 1, column 2. On the right they have no common prime.
+
+### Which cells can we skip?
+
+Keep just one hub card. This time it picks exactly one cell in every row and column. The hub, a row and a column share a prime exactly when their crossing is picked. Suppose the chosen columns are 3, 1 and 2 in that order. Watch `Match` recover them.
+
+```text
+1    Ask 1 → No    Ask 2 → No    Pick 3
+2    Ask 1 → Yes                 Pick 1
+3                                Pick 2
+```
+
+Two misses in the first row force column 3. Once the second row takes column 1, only column 2 remains for the last row. Three questions settle nine cells. The last row needs no question at all. [The SK term and its worst-case cost](../../research/prime_recovery.md#one-hub-as-a-hidden-permutation)
+
+[Switch between seven centers](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-families) · [Counting formula](../../research/prime_families.md) · [Uniqueness criterion](../../research/prime_uniqueness.md) · [Recovery and the information bound](../../research/prime_recovery.md)
+
 ## Can we add two unnamed primes?
 
 First give “known” and “still unknown” their own terms. `Some u` hands u to the first action. `None` returns the fallback. `Lift` applies an operation only when a value is available.

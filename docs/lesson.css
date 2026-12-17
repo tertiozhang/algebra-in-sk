@@ -1243,3 +1243,15 @@
 #pegGroups span { background:#e5f7ef; color:#075a47; padding:.2rem .5rem; border-radius:.4rem }
 #pegTerms { white-space:pre-wrap; overflow-wrap:anywhere }
 @media(max-width:720px){.pegBoard{grid-template-columns:1fr}}
+
+.pfmBoard { display:grid; grid-template-columns:minmax(0,1fr) minmax(16rem,1fr); align-items:center; gap:1.25rem; margin:1rem 0 }
+#pfmSquare { display:block; width:100%; max-width:380px; margin:auto; background:#f7f8fc; border-radius:1rem; font:650 18px system-ui; text-anchor:middle }
+#pfmHubs { display:grid; grid-template-columns:repeat(7,minmax(0,4.3rem)); gap:clamp(.2rem,1vw,.4rem) }
+#pfmHubs button { font:inherit; background:white; color:#4037ae; border:1px solid #b3acce; border-radius:.6rem; padding:.5rem .1rem; cursor:pointer; min-width:0 }
+#pfmHubs button[aria-pressed=true] { color:white; background:#5148cd; border-color:#5148cd }
+#pfmGroups, #pfmRows { display:grid; grid-template-columns:repeat(auto-fit,minmax(8rem,1fr)); gap:.4rem }
+#pfmGroups { grid-template-columns:repeat(2,minmax(0,1fr)) }
+#pfmGroups span, #pfmRows span { padding:.45rem .55rem; background:#f2f3fa; border-radius:.4rem; font-variant-numeric:tabular-nums }
+#pfmGroups .pfmOn, #pfmRows .pfmOn { background:#d6f7eb; color:#075a47; font-weight:650 }
+#pfmTerms { white-space:pre-wrap; overflow-wrap:anywhere }
+@media(max-width:700px){.pfmBoard{grid-template-columns:1fr; gap:.45rem}}
