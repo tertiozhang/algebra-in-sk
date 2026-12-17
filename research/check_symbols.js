@@ -1879,6 +1879,26 @@ console.log("25 block swaps and", testedRoutes, "adjacent swap sequences");
   assert.throws(()=>general("rejected"),/Squarefree/);
   console.log("Three-way intersection, pair ambiguity and squarefree guard");
 }
+{
+  const {solve,edges}=Symbolic.primeEdgeTools(SK_NUMBERS);
+  const costs=Array(1024).fill(Infinity);
+  costs[0]=0;
+  const blocks=Array.from({length:32},(_,m)=>edges.reduce((g,[a,b],i)=>
+    g+((m&(1<<a))&&(m&(1<<b))?1<<i:0),0));
+  const gcd=(x,y)=>y?gcd(y,x%y):x;
+  for(let g=0;g<1024;g++) {
+    for(const b of blocks) costs[g|b]=Math.min(costs[g|b],costs[g]+1);
+    const {cost,labels}=solve(g);
+    assert.equal(cost,costs[g]);
+    assert.ok(labels.every(n=>n>=1));
+    const actual=edges.reduce((mask,[a,b],i)=>mask+((gcd(labels[a],labels[b])>1?1:0)<<i),0);
+    assert.equal(actual,g);
+    assert.equal([2,3,5,7,11,13].filter(p=>labels.some(v=>v%p===0)).length,cost);
+  }
+  assert.equal(solve(126).labels.join(","),"30,1001,14,33,65");
+  assert.equal(solve(127).labels.join(","),"30,30,2,3,5");
+  console.log("All 1024 five-vertex graphs: minimum prime counts and reconstructed edges");
+}
 const necklaces = Symbolic.necklaceTools(SK_NUMBERS);
 for (let n = 1; n <= 6; n++) {
   const {positions, counts, total} = necklaces(2, n);

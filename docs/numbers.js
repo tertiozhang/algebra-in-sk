@@ -6370,6 +6370,57 @@
     el("cprTerms").textContent=Object.entries(SK_NUMBERS.commonPrimes).map(([k,t])=>k+" := "+t).join("\n");
   })();
 
+  (()=>{
+    const {solve,edges}=Symbolic.primeEdgeTools(SK_NUMBERS);
+    const names="ABCDE", points=[[52,112],[400,112],[226,42],[332,233],[120,233]];
+    const svg=el("pegGraph");
+    let graph=126, last;
+    function draw(type,attrs,text) {
+      const node=document.createElementNS(svg.namespaceURI,type);
+      for(const [k,v] of Object.entries(attrs)) node.setAttribute(k,v);
+      if(text!==undefined) node.textContent=text;
+      svg.append(node);
+    }
+    const buttons=edges.map(([a,b],i)=>{
+      const button=document.createElement("button");
+      button.type="button";
+      button.textContent=names[a]+names[b];
+      button.onclick=()=>{graph^=1<<i;show(i);};
+      el("pegButtons").append(button);
+      return button;
+    });
+    function show(changed) {
+      const {cost,labels}=solve(graph);
+      svg.replaceChildren();
+      edges.forEach(([a,b],i)=>{
+        const on=!!(graph>>i&1);
+        buttons[i].setAttribute("aria-pressed",String(on));
+        const [x1,y1]=points[a], [x2,y2]=points[b];
+        if(on) draw("line",{x1,y1,x2,y2,stroke:i===0?"#b54a18":"#5148cd","stroke-width":5});
+      });
+      points.forEach(([x,y],i)=>{
+        draw("circle",{cx:x,cy:y,r:38,fill:"#fff",stroke:"#4035ad","stroke-width":3});
+        draw("text",{x,y:y-6},names[i]);
+        draw("text",{x,y:y+20},labels[i]);
+      });
+      svg.setAttribute("aria-label",labels.map((n,i)=>names[i]+" = "+n).join(", "));
+      el("pegCost").textContent="Minimum · "+cost+(cost===1?" prime":" primes");
+      const delta=cost-last;
+      el("pegChange").textContent=changed===undefined?"Try adding AB.":
+        ((graph>>changed&1)?"Added ":"Removed ")+buttons[changed].textContent+
+        (delta===0?" · no change":" · "+last+" → "+cost);
+      last=cost;
+      el("pegGroups").replaceChildren(...[2,3,5,7,11,13].slice(0,cost).map(p=>{
+        const tag=document.createElement("span");
+        tag.textContent=p+" · "+Array.from(names).filter((_,i)=>labels[i]%p===0).join("");
+        return tag;
+      }));
+    }
+    el("pegReset").onclick=()=>{graph=126;show();};
+    el("pegTerms").textContent=Object.entries(SK_NUMBERS.primeEdges.terms).map(([k,t])=>k+" := "+t).join("\n");
+    show();
+  })();
+
   const fmRun = Symbolic.factorialTools(SK_NUMBERS);
   const fmMarks = el("fmMarks"), fmPair = el("fmPair");
   const fmLetters = "ABCD";

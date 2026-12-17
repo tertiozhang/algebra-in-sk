@@ -3303,6 +3303,48 @@ Common := [r d] Ask r d (After r)
 
 [切换两盒中的位置和幂次](https://tertiozhang.github.io/algebra-in-sk/#numbers/common-primes) · [为什么一次询问所用的总份数最少](../../research/common_primes.md)
 
+<a id="prime-edges"></a>
+## 多连一条线，为什么反而能少用三种素数？
+
+```text
+I := S K K       B := S (K S) K        N := S B
+Race  := [gxylr] x ([au] y ([bt] g g u t l r) r) l
+Best  := [xy] Race Race x y x y
+Solve := [d] d Cons Best Nil
+Count := [d] Fold (K N) 0 (Solve d)
+Step  := [vcfw] w ([pt] c v (B p) I (f t)) 0
+Label := [dwv] Fold (Step v) (K I) (Solve d) w
+```
+
+给五个点各放一个正整数。有线相连的两个数必须共用素因子，没连线的两个数必须互素。允许写相同的数。我们想让整张图用到的**素数种数**最少。
+
+把能合用一种素数的一组点记成一列。例如 ABC 表示 A、B、C 都用这个素数。这三个点之间必须两两相连。`Best` 从两份列清单里挑短的，做法是两边各去掉一项，看哪边先空。`Solve` 按给定的选择方案 d 逐步添列、择短，`Count` 数最后保留了几列。`Label` 依次分配素数，算出每个点的数字。
+
+先把 A、B 各自连到 C、D、E，别的线都不画。然后只加一条 AB。
+
+| 要求 | A | B | C | D | E | 素数种数 |
+|---|---:|---:|---:|---:|---:|---:|
+| 原有六条线 | 30 | 1001 | 14 | 33 | 65 | 6 |
+| 再连 AB | 30 | 30 | 2 | 3 | 5 | 3 |
+
+看第一行的 C。14 = 2 × 7，它用 2 联系 A，用 7 联系 B。原先 A 和 B 必须互素，所以这两个素数必须分开。D、E 又都不能和 C 共用素数，也不能彼此共用。这样每个外围点都要用两种，一共六种。
+
+加上 AB 后，C 可以只用 2 就同时联系 A 和 B。D 只用 3，E 只用 5。三个外围点仍然彼此互素，所以三种已经最少。
+
+```text
+w := [2,3,5,7,11,13]
+Solve d →* [ABC, ABD, ABE]
+Count d f x →* f (f (f x))
+Label d w A f x →* B 2 (B 3 (B 5 I)) f x →* f³⁰ x
+Label d w C f x →* B 2 (I (I I)) f x     →* f (f x)
+```
+
+这里用点名简写选取动作。列 c 遇到点 v，若 v 在这一列里就选 `B p`，即乘以素数 p，否则选 `I`，保留原数。两种情况都会用掉清单里的一个位置，保证不同的点在同一列读到同一个素数。
+
+这个例子里只改了 A 和 B 之间的要求，为什么 C、D、E 都得换数字？原来每个外围点都带两种素数，如今只能带一种。A、B 原来互素，如今都要带齐那三种素数。因此五个点里，最多保留一个原来的数字。
+
+[自己连线，看数字怎样变](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-edges) · [任意多个点的证明和选择方案的 SK 定义](../../research/prime_edges.md)
+
 ## 不知道两个素数的名字也能求和吗
 
 先给“有答案”和“暂时认不出”各一个写法。`Some u` 把 u 交给第一个动作，`None` 交出备用答案。`Lift` 只在有答案时对它做一次运算。

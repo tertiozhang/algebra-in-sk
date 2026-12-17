@@ -1229,3 +1229,17 @@
 .cprCards p { margin:.4rem 0 0 }
 #cprLimit { padding:.7rem 1rem; background:#fff3e9; border-left:3px solid #ac531f }
 #cprTerms { white-space:pre-wrap; overflow-wrap:anywhere }
+
+.pegBoard { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(16rem,1fr); gap:1rem; align-items:center; margin:1.25rem 0 }
+#pegGraph { width:100%; background:#f7f8fc; border-radius:1rem }
+#pegGraph text { font:600 22px system-ui; fill:#29225d; text-anchor:middle }
+#pegButtons { display:grid; grid-template-columns:repeat(5,1fr); gap:.35rem }
+.pegBoard button { font:inherit; padding:.45rem .2rem; background:white; color:#413aa4; border:1px solid #aba5cc; border-radius:.55rem; cursor:pointer }
+#pegButtons button[aria-pressed=true] { color:white; background:#5148cd; border-color:#5148cd }
+#pegButtons button:first-child[aria-pressed=true] { background:#a74216; border-color:#a74216 }
+#pegReset { padding:.4rem .7rem }
+#pegChange { margin:.25rem 0 }
+#pegGroups { display:flex; flex-wrap:wrap; gap:.35rem; margin:.7rem 0 }
+#pegGroups span { background:#e5f7ef; color:#075a47; padding:.2rem .5rem; border-radius:.4rem }
+#pegTerms { white-space:pre-wrap; overflow-wrap:anywhere }
+@media(max-width:720px){.pegBoard{grid-template-columns:1fr}}

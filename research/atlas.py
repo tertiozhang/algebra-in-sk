@@ -73,6 +73,7 @@ from recover_sum import build as recover_sum_terms
 from ordered_sum import build as ordered_sum_terms
 from shared_primes import build as shared_prime_terms
 from common_primes import build as common_prime_terms
+from prime_edges import build as prime_edge_terms
 from necklaces import build as necklace_terms
 from pascal import build as pascal_terms
 from pascal_cover import build as pascal_cover_terms
@@ -429,6 +430,7 @@ if __name__ == "__main__":
     numbers["orderedSum"] = ordered_sum_terms()
     numbers["sharedPrimes"] = shared_prime_terms()
     numbers["commonPrimes"] = common_prime_terms()
+    numbers["primeEdges"] = prime_edge_terms()
     numbers["necklaces"] = necklace_terms()
     numbers["pascal"] = pascal_terms()
     numbers["pascalCover"] = pascal_cover_terms()

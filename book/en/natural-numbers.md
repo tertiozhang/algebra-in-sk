@@ -3303,6 +3303,48 @@ For five numbers the next prime is 7. Take 7 − 5 = 2 copies of the last number
 
 [Change the pair and the powers](https://tertiozhang.github.io/algebra-in-sk/#numbers/common-primes) · [Why the total number of copies is optimal for a single question](../../research/common_primes.md)
 
+<a id="prime-edges"></a>
+## How can one more edge save three primes?
+
+```text
+I := S K K       B := S (K S) K        N := S B
+Race  := [gxylr] x ([au] y ([bt] g g u t l r) r) l
+Best  := [xy] Race Race x y x y
+Solve := [d] d Cons Best Nil
+Count := [d] Fold (K N) 0 (Solve d)
+Step  := [vcfw] w ([pt] c v (B p) I (f t)) 0
+Label := [dwv] Fold (Step v) (K I) (Solve d) w
+```
+
+Put a positive integer at each of five points. Two numbers must share a prime if their points are joined, and must be coprime otherwise. Numbers may repeat. We want the fewest **distinct primes** across the entire picture.
+
+Write one column for each group of points sharing a prime. For example, ABC means that A, B and C all use it. Every pair among those three must be joined. `Best` picks the shorter of two lists of columns by dropping one item from each until a list runs out. `Solve` follows a plan d, adding columns and choosing shorter lists. `Count` counts the surviving columns. `Label` assigns primes in order and computes the number at a point.
+
+Join each of A and B to C, D and E. Draw no other edges. Then add just AB.
+
+| Requirement | A | B | C | D | E | Distinct primes |
+|---|---:|---:|---:|---:|---:|---:|
+| Original six edges | 30 | 1001 | 14 | 33 | 65 | 6 |
+| Add AB | 30 | 30 | 2 | 3 | 5 | 3 |
+
+Look at C in the first row. Its number 14 = 2 × 7 uses 2 to meet A and 7 to meet B. The two primes must be different because A and B are coprime. D and E can share no prime with C or with each other. That takes two different primes per outer point, six in all.
+
+After adding AB, C can use 2 alone to meet both A and B. D uses 3 and E uses 5. The three outer points are still pairwise coprime, so three is the minimum.
+
+```text
+w := [2,3,5,7,11,13]
+Solve d →* [ABC, ABD, ABE]
+Count d f x →* f (f (f x))
+Label d w A f x →* B 2 (B 3 (B 5 I)) f x →* f³⁰ x
+Label d w C f x →* B 2 (I (I I)) f x     →* f (f x)
+```
+
+The point names stand for selectors. A column c applied to a point v picks `B p` to multiply by prime p if v belongs to it. Otherwise it picks `I` to keep the number unchanged. Both consume one position in the list so all points see the same prime in the same column.
+
+Only the requirement between A and B changed. Why must C, D and E all change their numbers? Each used two distinct primes and now can have only one. A and B were coprime but now both need all three primes. At most one of the five numbers can stay as it was.
+
+[Toggle the edges and watch the labels](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-edges) · [General proof and SK definitions of plans](../../research/prime_edges.md)
+
 ## Can we add two unnamed primes?
 
 First give “known” and “still unknown” their own terms. `Some u` hands u to the first action. `None` returns the fallback. `Lift` applies an operation only when a value is available.

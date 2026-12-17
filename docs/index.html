@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=common1">
-  <script defer src="actions.js?v=common1"></script>
-  <script defer src="symbols.js?v=common1"></script>
-  <script defer src="numbers.js?v=common1"></script>
-  <script defer src="atlas.js?v=common1"></script>
+  <link rel="stylesheet" href="lesson.css?v=edge1">
+  <script defer src="actions.js?v=edge1"></script>
+  <script defer src="symbols.js?v=edge1"></script>
+  <script defer src="numbers.js?v=edge1"></script>
+  <script defer src="atlas.js?v=edge1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -3566,6 +3566,29 @@ Fix j t c = c (Cut j) t</p>
             <details><summary>Expanded SK terms</summary><pre class="skline" id="cprTerms"></pre></details>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/common_primes.md">Why four copies are optimal and how to handle more numbers</a>
+        </section>
+        <section class="logicLab" id="prime-edges" aria-labelledby="pegTitle">
+          <h2 id="pegTitle">Can one more edge save three primes?</h2>
+          <p>Two vertices must share a prime exactly when they are joined. Press AB to join the two hubs, then try toggling any pair. The numbers may change together.</p>
+          <div class="pegBoard">
+            <svg id="pegGraph" viewBox="0 0 452 280" role="img" aria-label="Five numbers and their shared factors"></svg>
+            <div>
+              <div id="pegButtons" role="group" aria-label="Toggle edges"></div>
+              <div aria-live="polite">
+                <h3 id="pegCost"></h3>
+                <p id="pegChange"></p>
+                <div id="pegGroups"></div>
+              </div>
+              <button type="button" id="pegReset">Reset example</button>
+            </div>
+          </div>
+          <details>
+            <summary>Why can extra edges lower the cost?</summary>
+            <p>Initially none of C, D and E may share a prime with one another. Each needs two primes to meet A and B separately. Once AB is present, a single prime can join each outer vertex to both hubs. The three resulting triangles use different primes.</p>
+            <p>Each prime covers a group whose members are all joined. JavaScript lists maximal groups and branches on the edge with the fewest options. SK evaluates the plan and multiplies the selected primes for each vertex. A repeated label is allowed. An isolated vertex gets 1.</p>
+            <details><summary>Expanded SK terms</summary><pre class="skline" id="pegTerms"></pre></details>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_edges.md">Proof of the sharp bound and the first six-vertex choices</a>
         </section>
         <section class="logicLab" id="factorial-marks" aria-label="Anonymous primes and factorial marks">
           <h2>Can you know a sum before you know its terms?</h2>
