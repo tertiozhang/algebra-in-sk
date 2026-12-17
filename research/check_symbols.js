@@ -1787,6 +1787,30 @@ console.log("25 block swaps and", testedRoutes, "adjacent swap sequences");
   assert.throws(()=>inspect(12,12,0,1));
   console.log("49 factorial fraction observations through column 1203");
 }
+{
+  const inspect=Symbolic.primeAdditionTools(SK_NUMBERS);
+  let hits=0;
+  for(let n=0;n<=35;n++) {
+    const result=inspect(n);
+    if(n%2===0 || n%3===0) {
+      assert.equal(result.obstruction,n%2===0?2:3);
+      continue;
+    }
+    hits++;
+    const target=n===1?[[0,0]]:n===25?[[0,2]]:n===35?[[0,2],[0,1]]:[[0,1]];
+    const check=(actual,expected)=>assert.deepEqual(Array.from(actual,String).sort(),expected.map(String).sort());
+    const square=target.map(([,j])=>[0,2*j]);
+    const shifted=target.map(([,j])=>[1,j]);
+    check(result.sum,target);
+    check(result.three,[[1,0],...target]);
+    check(result.six,[[2,0],...shifted]);
+    check(result.square,square);
+    check(result.triple,[...shifted,...square]);
+  }
+  assert.equal(hits,12);
+  assert.throws(()=>inspect(36));
+  console.log("All 36 proposed sums, with exact coefficients for the 12 allowed targets");
+}
 const necklaces = Symbolic.necklaceTools(SK_NUMBERS);
 for (let n = 1; n <= 6; n++) {
   const {positions, counts, total} = necklaces(2, n);

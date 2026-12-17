@@ -6226,6 +6226,47 @@
   opX.onchange = opY.onchange = showOrderProduct;
   changeOrderGoal();
 
+  (()=>{
+    const inspect=Symbolic.primeAdditionTools(SK_NUMBERS);
+    const picker=el("paTarget");
+    for(let i=0;i<=35;i++) picker.add(new Option(i,i));
+    const power=(x,i)=>i?x+["","","²","³","⁴"][i]:"";
+    const show=terms=>terms.map(([i,j])=>power("X",i)+power("Y",j)||"1").join(" + ")||"0";
+    function display(n) {
+      picker.value=n;
+      const result=inspect(n);
+      el("paExample").hidden=Boolean(result.obstruction);
+      if(result.obstruction) {
+        const p=result.obstruction, other=6/p;
+        el("paResult").textContent="Impossible under these laws";
+        el("paExplain").textContent="Each number cancels itself. This would force "+other+
+          " = "+p+" ⊕ "+n+" = "+p+" × (1 ⊕ "+(n/p)+"). But "+p+" does not divide "+other+".";
+        return;
+      }
+      const {factors,three,sum,six,square,triple}=result;
+      el("paResult").textContent="Possible. Multiplication still gives 2 × 3 = 6.";
+      el("paExplain").textContent="Use X for 2 and "+show(three)+" for 3. In their sum the two copies of X cancel.";
+      el("paTags").textContent=factors.length?
+        "Prime names for this target: "+factors.map((p,i)=>p+" ↦ "+(i?"Y + 1":"Y")).join(", ")+".":"The empty product represents 1.";
+      el("paRows").replaceChildren(...[
+        ["2 ⊕ 3",sum,n],["2 × 3",six,6],["4 ⊕ 9",square,n*n],["6 ⊕ 9",triple,3*n]
+      ].map(([label,poly,value])=>{
+        const row=document.createElement("div");
+        for(const text of [label,show(poly),String(value)]) {
+          const cell=document.createElement("span");
+          cell.textContent=text;
+          row.append(cell);
+        }
+        return row;
+      }));
+    }
+    el("paTerms").textContent=Object.entries(SK_NUMBERS.primeAddition).map(([k,t])=>k+" := "+t).join("\n");
+    picker.onchange=()=>display(Number(picker.value));
+    el("paBlocked").onclick=()=>display(10);
+    el("paProduct").onclick=()=>display(35);
+    display(25);
+  })();
+
   const fmRun = Symbolic.factorialTools(SK_NUMBERS);
   const fmMarks = el("fmMarks"), fmPair = el("fmPair");
   const fmLetters = "ABCD";

@@ -3069,6 +3069,56 @@ The first question gives us at least one 2 and one 3 in x. The next two tell us 
 
 [Try two other cards](https://tertiozhang.github.io/algebra-in-sk/#numbers/order-product) · [Why five questions are optimal](../../research/divisibility_product.md) · [Replay](../../research/divisibility_product.py)
 
+<a id="prime-addition"></a>
+## Can 2 and 3 add to 25 with multiplication unchanged?
+
+Keep 0, 1 and ordinary multiplication. Call the new addition ⊕. We can exchange the inputs, move the parentheses, add 0 without changing anything and distribute multiplication over ⊕. Ask for one more property. Every number has a partner that adds to it to give 0.
+
+Let u be the partner of 1. Multiply `1 ⊕ u = 0` by u to get `u ⊕ u² = 0`. Partners are unique. If v and w both cancel u, then `v = v ⊕ (u ⊕ w) = (v ⊕ u) ⊕ w = w`. So u² = 1. Among 0, 1, 2, … this forces u = 1. Multiplying by any x gives **x ⊕ x = 0**.
+
+This rules out 10. If 2 ⊕ 3 = 10, adding 2 to both sides gives 3 = 2 ⊕ 10 = 2 × (1 ⊕ 5). That would make 3 even. What about 25?
+
+### Multiply by moving
+
+Imagine a grid extending to the right and upwards. A question f gives a yes or no answer at each square. X asks one square to the right. Y asks one square up. Xor answers yes when the answers differ. Each name below expands to S, K and application.
+
+```text
+B      := S (K S) K
+I      := S K K
+N      := S B
+False  := K I
+Xor    := [a b] a (b False K) b
+Empty  := K (K (K False))
+X      := [f] B f N
+Y      := B X
+Add    := [p q f i j] Xor (p f i j) (q f i j)
+Mul    := B
+```
+
+`Add` asks both questions from the same square and compares their answers. Duplicate moves cancel in pairs. `Mul` chains the moves. Two steps up give Y². `Empty` always answers no and represents 0. `I` stays put and represents 1.
+
+Name the prime 2 by X and the prime 5 by Y. The name for 25 is Y². To make 2 ⊕ 3 equal 25 we must name 3 by the sum of X and Y². P3 below is our new representation of 3.
+
+```text
+P2  := X
+P5  := Y
+P25 := Mul P5 P5
+P3  := Add P2 P25
+
+Add P2 P3                     ≃ P25
+Mul P2 P3                     ≃ Add (Mul X X) (Mul X P25)
+Add (Mul P2 P2) (Mul P3 P3)   ≃ Mul P25 P25
+Add (Mul P2 P3) (Mul P3 P3)   ≃ Mul P3 P25
+```
+
+`≃` means that both sides agree for every question at every square. On the first line the two copies of X cancel, leaving Y². Hence **2 ⊕ 3 = 25**. The second line still gives 2 × 3 = 6. The third gives 4 ⊕ 9 = 625 because the two cross terms in the square cancel. The last gives 6 ⊕ 9 = 75.
+
+These names extend to all natural numbers. Write the moves as polynomials, cancelling repeated terms in pairs. These polynomials also have unique factorization. X + Y² cannot be split into smaller factors. Since X occurs to degree one, one factor would have to be independent of X and divide its coefficient 1. That factor can only be 1. Match the remaining primes with the remaining irreducible factors and all products have names.
+
+By choosing a new set of names we can make 2 ⊕ 3 any positive integer divisible by neither 2 nor 3. Each fixed assignment gives just one answer.
+
+[Choose a target](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-addition) · [Why exactly these numbers work](../../research/prime_addition.md)
+
 ## Can we add two unnamed primes?
 
 First give “known” and “still unknown” their own terms. `Some u` hands u to the first action. `None` returns the fallback. `Lift` applies an operation only when a value is available.

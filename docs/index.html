@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=frac1">
-  <script defer src="actions.js?v=frac1"></script>
-  <script defer src="symbols.js?v=frac1"></script>
-  <script defer src="numbers.js?v=frac1"></script>
-  <script defer src="atlas.js?v=frac1"></script>
+  <link rel="stylesheet" href="lesson.css?v=ring1">
+  <script defer src="actions.js?v=ring1"></script>
+  <script defer src="symbols.js?v=ring1"></script>
+  <script defer src="numbers.js?v=ring1"></script>
+  <script defer src="atlas.js?v=ring1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -3432,6 +3432,29 @@ Fix j t c = c (Cut j) t</p>
             <details><summary>Expanded SK term for card multiplication</summary><p id="opTerm" class="mdFormula"></p></details>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/divisibility_product.md">Why multiplication survives renaming, why addition does not, and how few questions suffice ↗</a>
+        </section>
+        <section class="logicLab" id="prime-addition" aria-labelledby="paTitle">
+          <h2 id="paTitle">What can 2 ⊕ 3 be?</h2>
+          <p>Keep the usual multiplication on 0, 1, 2, … . Let ⊕ be commutative and associative with identity 0 and an inverse for every number. Multiplication must distribute over ⊕.</p>
+          <div class="logicInputs">
+            <label>Proposed sum <select id="paTarget"></select></label>
+            <button id="paBlocked" type="button">Try 10</button>
+            <button id="paProduct" type="button">Try 35</button>
+          </div>
+          <h3 id="paResult" aria-live="polite"></h3>
+          <p id="paExplain"></p>
+          <div id="paExample">
+            <p id="paTags"></p>
+            <div id="paRows"></div>
+            <p>Each successful target selects an addition on all natural numbers. Changing the target changes the model. The displayed range is 0 through 35.</p>
+          </div>
+          <details>
+            <summary>Why does a repeated term disappear?</summary>
+            <p>Let u cancel 1. Distributing u over 1 ⊕ u gives u ⊕ u² = 0. So u² must be 1. Only 1 has that square here. Multiplying 1 ⊕ 1 = 0 by x gives x ⊕ x = 0.</p>
+            <p>Name primes by irreducible polynomials in X and Y, with equal terms cancelling in pairs. Products keep the same prime factors. SK composes the two shift operators with B and combines coefficient tests with Add. The browser selects the prime names and displays the resulting polynomials.</p>
+            <details><summary>Expanded SK terms</summary><pre class="skline" id="paTerms"></pre></details>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_addition.md">Why every positive number coprime to 6 works</a>
         </section>
         <section class="logicLab" id="factorial-marks" aria-label="Anonymous primes and factorial marks">
           <h2>Can you know a sum before you know its terms?</h2>
