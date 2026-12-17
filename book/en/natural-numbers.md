@@ -3348,6 +3348,83 @@ The program searches for the smallest total number of copies that lets us recove
 
 [Switch among five examples](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-scan) · [Optimality and what changes with repeated primes](../../research/prime_scan.md)
 
+<a id="divisor-moments"></a>
+## Can adding the divisors reveal the original number?
+
+```text
+Block  := [p e] e ([t] N (B p t)) I
+Moment := [r v] r ([p e] Block (v p) e)
+Power  := [r v] r ([p e] Block p (B v e))
+
+Use    := [d v] Root v (d v)
+Solve  := [c d] Use d (c (d I))
+```
+
+Counting divisors cannot distinguish 2 from 3. Each has two divisors. Adding them gives different answers, 1 + 2 = 3 and 1 + 3 = 4. Now try another pair.
+
+```text
+6       1 + 2 + 3 + 6 = 12
+11      1 + 11        = 12
+```
+
+Hide the number on the left. You can only tell a function d which power to use. It raises each divisor to that power and adds the results. `d I` uses the first power. `Solve` passes this answer to c to choose the next question. `Root v q` finds the largest integer a whose v-th power is at most q.
+
+### Let the first answer choose the next question
+
+Both first answers are 12. If we try squares next, 6 gives 1 + 4 + 9 + 36 = 50. There is a trap. For 7 we get 1 + 49 = 50 as well. Rounding the square root of 50 down would mistake 6 for 7.
+
+`Pick 12` chooses cubes. Try both numbers.
+
+```text
+1³ + 2³ + 3³ + 6³ = 252       216 ≤ 252 < 343       6³ ≤ 252 < 7³
+1³ + 11³         = 1332     1331 ≤ 1332 < 1728   11³ ≤ 1332 < 12³
+```
+
+Why does this work? The largest divisor is the original number itself. As long as the other powers together cannot fill the gap to the next integer’s power, `Root` must recover it.
+
+### Choosing the power and taking the root in SK
+
+```text
+Seek := [g b v u] LE b (B v u) v (g g b (N v) (B 2 u))
+Pick := [b] LE b 11 2 (Seek Seek b 3 12)
+Walk := [g v q a] LE (v (N a)) q (g g v q (N a)) a
+Root := [v q] Walk Walk v q 1
+
+Solve Pick (Moment r₆)  f x →* f⁶ x
+Solve Pick (Moment r₁₁) f x →* f¹¹ x
+```
+
+`LE a b` chooses its first alternative when a is at most b, and its second otherwise. `N` adds one. Use squares if the first answer is at most 11. Otherwise `Seek` starts at v = 3 and u = 12. If the answer exceeds v × u, increase v by one and double u. The successive limits are 36, 96, 240 and so on. Each limit guarantees enough room in the gap above. `Walk` starts at 1 and takes another step whenever the next power still fits.
+
+### Two ways to use an exponent
+
+`r₆` is the prime factorization record of 6. `Block p e` computes 1 + p + … + pᵉ. `Moment` changes the base. `Power` changes the exponent. Recall that our numbers repeat actions. `v p` represents p to the power v, and `B v e` represents v times e.
+
+- `Moment r₆ 2` squares each divisor of 6 and adds the results, giving 50.
+- `Power r₆ 2` squares 6 first and then adds the divisors of 36, giving 91.
+
+With `Power` we can use `I` to choose the exponent. Whatever the first answer is, use that very number as the next exponent. For 4, the divisors add to 7. The divisors of 4⁷ add to 32767, between 4⁷ and 5⁷.
+
+```text
+Solve I (Power r₄) f x →* f⁴ x
+```
+
+This also guarantees recovery, although the second answer can be huge. With `Moment` the second answer for 4 is only 21.
+
+### What if the numbers are just a bag?
+
+```text
+Bag222 := [v] Add (Add (v 2) (v 2)) (v 2)
+Half   := [b] N (Div b 2 K)
+Solve Half Bag222 f x →* f (f x)
+```
+
+Put three copies of 2 in a bag. The first answer is 6. Our earlier `Pick` chooses squares. Their sum is 12, whose square root rounds down to 3. Yet the largest entry is 2. Change just one operator. `Half` divides the sum by two, takes the quotient and adds one. This chooses 4. The fourth powers add to 48, between 2⁴ and 3⁴, so we get 2.
+
+`Half` guarantees the maximum for any nonempty bag of positive integers. The extra structure in a list of divisors often lets us use smaller powers safely.
+
+[Try another number](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-moments) · [Proofs and the first failures](../../research/divisor_moments.md)
+
 <a id="prime-edges"></a>
 ## How can one more edge save three primes?
 

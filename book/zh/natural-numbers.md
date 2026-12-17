@@ -3348,6 +3348,83 @@ Scan (Ask D₂) (Show emit f x) →* emit (f x) (f x) x (f x) x x (f x)
 
 [亲手切换五个例子](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-scan) · [最小性和允许素因子重复时的证明](../../research/prime_scan.md)
 
+<a id="divisor-moments"></a>
+## 把约数相加，能认出原来的数吗？
+
+```text
+Block  := [p e] e ([t] N (B p t)) I
+Moment := [r v] r ([p e] Block (v p) e)
+Power  := [r v] r ([p e] Block p (B v e))
+
+Use    := [d v] Root v (d v)
+Solve  := [c d] Use d (c (d I))
+```
+
+前面数约数有几个，分不清 2 和 3。它们都有两个约数。把约数相加就有了区别，1 + 2 = 3，1 + 3 = 4。但换两个数试一试。
+
+```text
+6       1 + 2 + 3 + 6 = 12
+11      1 + 11        = 12
+```
+
+现在藏起左边的数。你只能告诉一个算子 d 要取几次幂，它把约数分别取幂再相加。`d I` 就是取一次幂。`Solve` 把这个回答交给 c，让它决定下一问。`Root v q` 找最大的整数 a，使 a 的 v 次幂不超过 q。
+
+### 让第一次的答案决定下一步
+
+第一次都得到 12。若再问平方，6 得到 1 + 4 + 9 + 36 = 50。这里有个陷阱，7 也得到 1 + 49 = 50。把 50 开平方，只取整数部分，会把 6 认成 7。
+
+`Pick 12` 选择立方。试试看。
+
+```text
+1³ + 2³ + 3³ + 6³ = 252       216 ≤ 252 < 343       6³ ≤ 252 < 7³
+1³ + 11³         = 1332     1331 ≤ 1332 < 1728   11³ ≤ 1332 < 12³
+```
+
+为什么能认出来？最大的约数是原数自己。只要其他约数的幂加在一起，填不满它和下一个整数的幂之间的空隙，`Root` 就一定能找回它。
+
+### 把选幂和开根也写成 SK
+
+```text
+Seek := [g b v u] LE b (B v u) v (g g b (N v) (B 2 u))
+Pick := [b] LE b 11 2 (Seek Seek b 3 12)
+Walk := [g v q a] LE (v (N a)) q (g g v q (N a)) a
+Root := [v q] Walk Walk v q 1
+
+Solve Pick (Moment r₆)  f x →* f⁶ x
+Solve Pick (Moment r₁₁) f x →* f¹¹ x
+```
+
+`LE a b` 在 a 不大于 b 时选第一项，否则选第二项。`N` 加一。第一次的答案不超过 11 就用平方。否则 `Seek` 从 v = 3、u = 12 开始，检查答案有没有超过 v × u。超过就把 v 加一、u 翻倍。这样依次得到 36、96、240 等上限。`Walk` 则从 1 开始，只要下一个数的幂仍然装得下，就再走一步。每个上限都保证了上面说的空隙足够大。
+
+### 同一个数还可以怎样取幂？
+
+`r₆` 是 6 的素因子记录。`Block p e` 算 1 + p + … + pᵉ。`Moment` 改变底数，`Power` 改变指数。还记得用自然数表示重复动作吗？`v p` 就是 p 的 v 次幂，`B v e` 是 v 乘 e。
+
+- `Moment r₆ 2` 把 6 的每个约数平方再相加，得到 50。
+- `Power r₆ 2` 把 6 平方，再把 36 的约数相加，得到 91。
+
+换用 `Power` 后，有一个特别简单的选幂算子 `I`。第一次算出多少，第二次就用多少次幂。比如 4 的约数和为 7，4⁷ 的约数和为 32767。它在 4⁷ 和 5⁷ 之间。
+
+```text
+Solve I (Power r₄) f x →* f⁴ x
+```
+
+这样也能保证找回原数，只是第二次的回答可能很大。用 `Moment` 认出 4 时，第二次的回答只要 21。
+
+### 如果这一袋数根本不是约数呢？
+
+```text
+Bag222 := [v] Add (Add (v 2) (v 2)) (v 2)
+Half   := [b] N (Div b 2 K)
+Solve Half Bag222 f x →* f (f x)
+```
+
+袋子里放三个 2。第一次回答 6。刚才的 `Pick` 会选平方，得到 12，开平方取整数部分是 3。可袋里最大的数明明是 2。现在只换一个算子。`Half` 把总和除以 2，取商再加一，这次选 4。三个 2 的四次幂之和是 48，它在 2⁴ 和 3⁴ 之间，结果就对了。
+
+对任意一袋非空的正整数，`Half` 都能保证找出最大值。约数之间多了整除关系，因此常能放心选用更低的幂次。
+
+[换一个数试试](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-moments) · [两个保证的证明和第一次失效的位置](../../research/divisor_moments.md)
+
 <a id="prime-edges"></a>
 ## 多连一条线，为什么反而能少用三种素数？
 

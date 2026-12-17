@@ -2,7 +2,7 @@
 
 [计算捷径和适用条件](shortcuts.md) · [验证入口](../verify.py) · [研究日志](../研究日志.md)
 
-按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-17 本次整理时 `verify.py` 列出的 249 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
+按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-17 本次整理时 `verify.py` 列出的 250 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
 
 在浏览器里查中文关键词或模块名。本地可在仓库根目录运行 `rg -i '进位|carry|kummer' research/{shortcuts,methods}.md`。特殊入口另见[通用合成](synthesize.py)、[联立方程](equation_holes.md)、[峰值项大小](reduction_peak.md)、[交替取整](alternating_rounds.md)、[盒子的分解长度](box_lengths.md)和[原生后端](../native/README.md)。
 
@@ -79,6 +79,7 @@
 | 两次约数计数读出共同素因子种数 | [shared_primes](shared_primes.py) | [说明](shared_primes.md) |
 | 多个无平方因子数共有多少种素因子 | [common_primes](common_primes.py) | [说明](common_primes.md) |
 | 一问恢复无平方因子分组，按回答选第二问恢复任意重数 | [prime_scan](prime_scan.py) | [说明](prime_scan.md) |
+| 两次约数观察恢复原数和一般幂和的最大值 | [divisor_moments](divisor_moments.py) | [说明及清单实验](divisor_moments.md) |
 | 用最少的素数实现一张图 | [prime_edges](prime_edges.py) | [说明](prime_edges.md) |
 | 最少素数分组是否唯一 | [prime_uniqueness](prime_uniqueness.py) | [说明](prime_uniqueness.md) |
 | 由两点和三点的回答恢复不可删分组 | [prime_recovery](prime_recovery.py) | [说明](prime_recovery.md) |

@@ -6400,6 +6400,27 @@
   })();
 
   (()=>{
+    const {recover,examples}=Symbolic.divisorMomentTools(SK_NUMBERS);
+    const input=el("dmoInput");
+    examples.forEach(({n},i)=>input.add(new Option(n,i)));
+    function show() {
+      const i=+input.value, {b,k,q,n,squares,powerSum}=recover(i);
+      const ds=Array.from({length:examples[i].n},(_,j)=>j+1).filter(d=>examples[i].n%d===0);
+      const exp=String(k).replace(/\d/g,d=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[d]);
+      el("dmoFirst").textContent=ds.join(" + ")+" = "+b;
+      el("dmoPick").textContent="Pick "+b+" → "+k+(k===2?" · squares":k===3?" · cubes":"");
+      el("dmoNext").textContent=ds.map(d=>d+exp).join(" + ")+" = "+q;
+      el("dmoBounds").textContent=n+exp+" ≤ "+q+" < "+(n+1)+exp;
+      el("dmoResult").textContent="Recovered number · "+n;
+      el("dmoCompare").textContent="Squaring each divisor of "+n+" and adding gives "+squares+
+        ". Adding the divisors of "+n+"² gives "+powerSum+".";
+    }
+    input.onchange=show;
+    show();
+    el("dmoTerms").textContent=Object.entries(SK_NUMBERS.divisorMoments.terms).map(([k,t])=>k+" := "+t).join("\n");
+  })();
+
+  (()=>{
     const {solve,edges}=Symbolic.primeEdgeTools(SK_NUMBERS);
     const names="ABCDE", points=[[52,112],[400,112],[226,42],[332,233],[120,233]];
     const svg=el("pegGraph");

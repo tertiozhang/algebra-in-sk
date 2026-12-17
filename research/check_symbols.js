@@ -1862,6 +1862,29 @@ console.log("25 block swaps and", testedRoutes, "adjacent swap sequences");
   console.log("Shared primes from two counts, including indistinguishable first answers");
 }
 {
+  const {recover,examples,choose}=Symbolic.divisorMomentTools(SK_NUMBERS);
+  const direct=(n,k)=>{
+    let s=0;
+    for(let d=1;d<=n;d++) if(n%d===0) s+=d**k;
+    return s;
+  };
+  for(const [i,{n}] of examples.entries()) {
+    const row=recover(i), b=direct(n,1);
+    assert.equal(row.b,b);
+    assert.equal(row.n,n);
+    assert.equal(row.q,direct(n,row.k));
+    assert.ok(n**row.k<=row.q && row.q<(n+1)**row.k);
+    assert.equal(row.squares,direct(n,2));
+    assert.equal(row.powerSum,direct(n*n,1));
+  }
+  assert.equal(examples.length,7);
+  for(const [b,k] of [[11,2],[12,3],[36,3],[37,4],[42,4],[96,4],[97,5]]) {
+    assert.equal(choose(b),k);
+  }
+  assert.throws(()=>recover(-1),/divisor example/);
+  console.log("Seven divisor moment recoveries and exact power selection boundaries");
+}
+{
   const {solve,examples,markers}=Symbolic.primeScanTools(SK_NUMBERS);
   assert.equal(markers.join(","),"5,7,11,13,17,19,23");
   assert.equal(examples.length,5);

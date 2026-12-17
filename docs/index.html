@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=scan1">
-  <script defer src="actions.js?v=scan1"></script>
-  <script defer src="symbols.js?v=scan1"></script>
-  <script defer src="numbers.js?v=scan1"></script>
-  <script defer src="atlas.js?v=scan1"></script>
+  <link rel="stylesheet" href="lesson.css?v=moments1">
+  <script defer src="actions.js?v=moments1"></script>
+  <script defer src="symbols.js?v=moments1"></script>
+  <script defer src="numbers.js?v=moments1"></script>
+  <script defer src="atlas.js?v=moments1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -3583,6 +3583,30 @@ Fix j t c = c (Cut j) t</p>
             <pre class="skline" id="pscTerms"></pre>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_scan.md">Why 22 is optimal and what changes with repeated primes</a>
+        </section>
+        <section class="logicLab" id="divisor-moments" aria-labelledby="dmoTitle">
+          <h2 id="dmoTitle">Can two sums reveal a hidden number?</h2>
+          <p>Try 6 and 11. Their divisors add up to the same number. The SK decoder sees only a function that sums powers of the hidden number’s divisors.</p>
+          <div class="logicInputs"><label>Hidden number <select id="dmoInput"></select></label></div>
+          <div aria-live="polite">
+            <div class="cprCards">
+              <div><strong>1 · Add the divisors</strong><p id="dmoFirst"></p><p id="dmoPick"></p></div>
+              <div><strong>2 · Add their powers</strong><p id="dmoNext"></p><p id="dmoBounds"></p></div>
+            </div>
+            <p id="dmoResult"></p>
+          </div>
+          <details>
+            <summary>Two ways to use the same exponent</summary>
+            <p id="dmoCompare"></p>
+            <p>For 6 the squares of the divisors add up to 50, just as for 7. Taking the square root and rounding down would give 7 in both cases.</p>
+          </details>
+          <details>
+            <summary>How SK chooses the next power</summary>
+            <p>Use 2 for a first sum up to 11. Otherwise start at k = 3 and increase k until the first sum fits under or on the bound 3 × k × 2ᵏ⁻¹. Cubes are safe through 36. For 26 the first sum is 42, and the sum of cubes is 19,782. Rounding the cube root down gives 27. The rule chooses fourth powers instead.</p>
+            <p>Moment raises each prime base. Power stretches the length of each geometric sum. Solve uses Moment and Pick here.</p>
+            <pre class="skline" id="dmoTerms"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/divisor_moments.md">Proof, sharpness and the first failures</a>
         </section>
         <section class="logicLab" id="prime-edges" aria-labelledby="pegTitle">
           <h2 id="pegTitle">Can one more edge save three primes?</h2>
