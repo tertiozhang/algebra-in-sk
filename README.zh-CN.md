@@ -124,6 +124,8 @@
 
 [每一对都一样，合起来也一样吗？](book/zh/natural-numbers.md#common-primes) 每一对的所有约数计数都相同，三个数却可能没有共同素因子。对无平方因子数，一次联合询问足够。[比较两盒数](https://tertiozhang.github.io/algebra-in-sk/#numbers/common-primes) · [最少总份数的证明](research/common_primes.md)
 
+[一次计数，读出七组素数](book/zh/natural-numbers.md#prime-scan) 三个无平方因子正整数分别取 4、6、12 次幂，乘积的约数个数就记录了每种位置组合的素数种数。允许指数任意大时，任何预设的有限问题清单都不能恢复全部重数，按首答选第二问却能做到。[切换五个例子](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-scan) · [搜索与证明](research/prime_scan.md)
+
 [多连一条线，为什么反而能少用三种素数？](book/zh/natural-numbers.md#prime-edges) 两点连线表示两数有共同素因子。n 个点只加一条线，最多能省 n−2 种素数，达到上限时至少要改 n−1 个数字。[任意连线](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-edges) · [证明和搜索](research/prime_edges.md)
 
 [最省的表示只有一种吗？](book/zh/natural-numbers.md#prime-families) 正方形加一个中心有七份同样省素数的表示。任意两点的全部约数计数仍可能分不清它们，三点的共同素因子测试足以恢复不可删的分组。[切换 14 与 15](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-families) · [唯一性判据](research/prime_uniqueness.md) · [环上的计数](research/prime_families.md) · [恢复与信息量下界](research/prime_recovery.md)
@@ -547,7 +549,7 @@ python3 -B verify.py
 
 试运行 `python3 -B research/synthesize.py k 'k=K' --body 1 --all`。待求算子 `k` 和基本组合子 `K` 分属不同类型，只有 `k = K` 通过。若没有声明 `k` 待求，它就是自由变量。
 
-`verify.py` 运行 248 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 运行 249 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

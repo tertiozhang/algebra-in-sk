@@ -3303,6 +3303,51 @@ For five numbers the next prime is 7. Take 7 − 5 = 2 copies of the last number
 
 [Change the pair and the powers](https://tertiozhang.github.io/algebra-in-sk/#numbers/common-primes) · [Why the total number of copies is optimal for a single question](../../research/common_primes.md)
 
+<a id="prime-scan"></a>
+## Can one divisor count reveal seven prime groups?
+
+```text
+Ask  := [d] d 4 6 12
+Scan := [n h] h (Order 5 n)  (Order 7 n)  (Order 11 n)
+                (Order 13 n) (Order 17 n) (Order 19 n) (Order 23 n)
+Show := [u v x a b c d e f g] u (a v x) (b v x) (c v x) (d v x)
+                                (e v x) (f v x) (g v x)
+```
+
+Recall that `Order p n` counts how many times we can divide n by p exactly. `Ask` gives the counter d one question. Take four copies of x, six of y and twelve of z. How many positive divisors does their product have? `Scan` uses the same answer in seven calls to `Order` and passes the results to h. `Show` lets us read each number with f and x.
+
+As before, each prime occurs at most once in each input. Suppose a prime occurs only in the first and second numbers. The product has 4 + 6 = 10 copies of it. A divisor can use 0, 1, …, 10 copies. That gives **11 choices**. Do the same for the other positions.
+
+| Exact positions | x only | y only | x and y | z only | x and z | y and z | All three |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Choices | 5 | 7 | 11 | 13 | 17 | 19 | 23 |
+
+All seven numbers are different primes. They serve as markers in the answer. A marker of 11 tells us the positions. The original prime could easily have been 2.
+
+Let D₁ count divisors for (6, 10, 15) and D₂ for (6, 10, 14).
+
+```text
+Ask D₁ f x →* f³⁵⁵³ x
+Ask D₂ f x →* f¹⁰⁴⁶⁵ x
+
+Scan (Ask D₁) (Show emit f x) →* emit x x (f x) x (f x) (f x) x
+Scan (Ask D₂) (Show emit f x) →* emit (f x) (f x) x (f x) x x (f x)
+```
+
+Read across the table from left to right. Each `x` represents zero and each `f x` represents one.
+
+- 3553 = 11 × 17 × 19. Each pair alone shares one prime. No prime occurs in all three inputs.
+- 10465 = 5 × 7 × 13 × 23. Each number has a prime of its own. One more prime occurs in all three.
+- Try (6, 6, 6). The answer is 529 = 23 × 23. The last entry is two because both 2 and 3 occur in all three positions.
+
+### Why not use 1, 2 and 4?
+
+These powers give different sums for different sets of positions. But a prime in x alone has two choices and a prime in exactly x and y has four. Two factors of 2 also make 4. For example, (6, 1, 1) and (2, 2, 1) give the same answer.
+
+The program searches for the smallest total number of copies that lets us recover the groups for arbitrarily many distinct primes. For three inputs the minimum is 22. Only 4, 6 and 12 work at that total up to order. One question can carry a lot of information. Its answer may be large, and SK reduction may compute it again at each use.
+
+[Switch among five examples](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-scan) · [Optimality and what changes with repeated primes](../../research/prime_scan.md)
+
 <a id="prime-edges"></a>
 ## How can one more edge save three primes?
 

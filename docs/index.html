@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=family1">
-  <script defer src="actions.js?v=family1"></script>
-  <script defer src="symbols.js?v=family1"></script>
-  <script defer src="numbers.js?v=family1"></script>
-  <script defer src="atlas.js?v=family1"></script>
+  <link rel="stylesheet" href="lesson.css?v=scan1">
+  <script defer src="actions.js?v=scan1"></script>
+  <script defer src="symbols.js?v=scan1"></script>
+  <script defer src="numbers.js?v=scan1"></script>
+  <script defer src="atlas.js?v=scan1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -3566,6 +3566,23 @@ Fix j t c = c (Cut j) t</p>
             <details><summary>Expanded SK terms</summary><pre class="skline" id="cprTerms"></pre></details>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/common_primes.md">Why four copies are optimal and how to handle more numbers</a>
+        </section>
+        <section class="logicLab" id="prime-scan" aria-labelledby="pscTitle">
+          <h2 id="pscTitle">One divisor count reveals seven groups</h2>
+          <p>Each prime appears at most once in each number. Count the divisors of x⁴ y⁶ z¹². A prime appearing in x and y alone has 4 + 6 copies in the product, so a divisor can take 0 through 10 copies. That gives 11 choices.</p>
+          <div class="logicInputs"><label>Choose x, y, z <select id="pscInput"></select></label></div>
+          <div aria-live="polite">
+            <p id="pscAnswer"></p>
+            <div id="pscGroups"></div>
+            <p id="pscExplain"></p>
+          </div>
+          <details>
+            <summary>How the SK terms read one answer</summary>
+            <p>Ask applies the divisor counter to 4, 6 and 12. Scan counts how often each marker divides that answer. Show reads the seven results. The page reconstructs the product above from those counts. A tree reducer may repeat the same calculation.</p>
+            <p>The squarefree condition matters. For example, (8, 1, 1) and (1, 1, 2) both give 13 divisors. The first input repeats a prime and falls outside this rule.</p>
+            <pre class="skline" id="pscTerms"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_scan.md">Why 22 is optimal and what changes with repeated primes</a>
         </section>
         <section class="logicLab" id="prime-edges" aria-labelledby="pegTitle">
           <h2 id="pegTitle">Can one more edge save three primes?</h2>

@@ -6371,6 +6371,35 @@
   })();
 
   (()=>{
+    const {solve,examples,markers}=Symbolic.primeScanTools(SK_NUMBERS);
+    const input=el("pscInput"), groups=el("pscGroups");
+    const names=["x only","y only","x and y only","z only","x and z only","y and z only","all three"];
+    examples.forEach(({xs},i)=>input.add(new Option(xs.join(", "),i)));
+    function show() {
+      const {answer,counts}=solve(+input.value);
+      const parts=[];
+      groups.replaceChildren(...counts.map((count,i)=>{
+        const card=document.createElement("div");
+        const label=document.createElement("strong");
+        label.textContent=names[i];
+        card.append(label,document.createTextNode("Marker "+markers[i]+" · "+count+(count===1?" prime":" primes")));
+        if(count) {
+          card.className="pscUsed";
+          for(let j=0;j<count;j++) parts.push(markers[i]);
+        }
+        return card;
+      }));
+      el("pscAnswer").textContent="Divisor count  ·  "+answer+(parts.length>1?" = "+parts.join(" × "):"");
+      el("pscExplain").textContent=parts.length?
+        "Each copy of a marker stands for one distinct prime in exactly that group.":
+        "The product is 1. Its only divisor is 1, and all seven groups are empty.";
+    }
+    input.onchange=show;
+    show();
+    el("pscTerms").textContent=Object.entries(SK_NUMBERS.primeScan.terms).map(([k,t])=>k+" := "+t).join("\n");
+  })();
+
+  (()=>{
     const {solve,edges}=Symbolic.primeEdgeTools(SK_NUMBERS);
     const names="ABCDE", points=[[52,112],[400,112],[226,42],[332,233],[120,233]];
     const svg=el("pegGraph");

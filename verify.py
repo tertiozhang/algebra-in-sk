@@ -16,7 +16,7 @@ EXPERIMENTS = (
     "diophantine_squares", "square_descent", "square_quarter", "square_guard",
     "square_questions", "square_orders", "square_moduli", "square_stars", "square_rewind",
     "square_windows", "square_grids", "square_covers", "square_brackets", "square_ties",
-    "prime_readings", "euclid", "forward_steps", "partitions", "permutation_sign", "factoradic", "factorial_fraction", "prime_addition", "recover_sum", "ordered_sum", "shared_primes", "common_primes", "prime_edges",
+    "prime_readings", "euclid", "forward_steps", "partitions", "permutation_sign", "factoradic", "factorial_fraction", "prime_addition", "recover_sum", "ordered_sum", "shared_primes", "common_primes", "prime_scan", "prime_edges",
     "prime_uniqueness", "prime_recovery", "prime_families", "necklaces", "pascal",
     "clock_meet", "rational_paths", "root_two", "quadratic_actions",
     "quadratic_primes", "signed_quadratics", "surjections", "period_inversion",

@@ -73,6 +73,7 @@ from recover_sum import build as recover_sum_terms
 from ordered_sum import build as ordered_sum_terms
 from shared_primes import build as shared_prime_terms
 from common_primes import build as common_prime_terms
+from prime_scan import build as prime_scan_terms
 from prime_edges import build as prime_edge_terms
 from prime_families import build as prime_family_terms
 from necklaces import build as necklace_terms
@@ -431,6 +432,7 @@ if __name__ == "__main__":
     numbers["orderedSum"] = ordered_sum_terms()
     numbers["sharedPrimes"] = shared_prime_terms()
     numbers["commonPrimes"] = common_prime_terms()
+    numbers["primeScan"] = prime_scan_terms()
     numbers["primeEdges"] = prime_edge_terms()
     numbers["primeFamilies"] = prime_family_terms()
     numbers["necklaces"] = necklace_terms()

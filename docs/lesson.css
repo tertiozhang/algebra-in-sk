@@ -1228,6 +1228,11 @@
 .cprCards > div + div { background:#e6f7ef }
 .cprCards p { margin:.4rem 0 0 }
 #cprLimit { padding:.7rem 1rem; background:#fff3e9; border-left:3px solid #ac531f }
+#pscGroups { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)); gap:.5rem }
+#pscGroups div { display:grid; gap:.2rem; padding:.65rem .8rem; border-radius:.6rem; font-size:.94rem; color:#505976; background:#f3f5fa }
+#pscGroups .pscUsed { color:#075a47; background:#d6f7eb }
+#pscAnswer { font-size:1.12rem; font-weight:650; font-variant-numeric:tabular-nums }
+#pscTerms { white-space:pre-wrap; overflow-wrap:anywhere }
 #cprTerms { white-space:pre-wrap; overflow-wrap:anywhere }
 
 .pegBoard { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(16rem,1fr); gap:1rem; align-items:center; margin:1.25rem 0 }

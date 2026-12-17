@@ -1862,6 +1862,36 @@ console.log("25 block swaps and", testedRoutes, "adjacent swap sequences");
   console.log("Shared primes from two counts, including indistinguishable first answers");
 }
 {
+  const {solve,examples,markers}=Symbolic.primeScanTools(SK_NUMBERS);
+  assert.equal(markers.join(","),"5,7,11,13,17,19,23");
+  assert.equal(examples.length,5);
+  for(let i=0;i<examples.length;i++) {
+    const {xs,counts,answer}=solve(i);
+    const expected=Array(7).fill(0);
+    let q=1;
+    for(let p=2;p<=Math.max(...xs);p++) {
+      if(xs.every(n=>n%p)) continue;
+      let prime=true;
+      for(let d=2;d*d<=p;d++) if(p%d===0) prime=false;
+      if(!prime) continue;
+      let mask=0, degree=0;
+      xs.forEach((n,j)=>{
+        if(n%p===0) {
+          assert.notEqual(n%(p*p),0);
+          mask|=1<<j;
+          degree+=[4,6,12][j];
+        }
+      });
+      expected[mask-1]++;
+      q*=1+degree;
+    }
+    assert.equal(counts.join(","),expected.join(","));
+    assert.equal(answer,q);
+  }
+  assert.throws(()=>solve(-1),/squarefree/);
+  console.log("Seven support counts from a single weighted divisor count in five SK examples");
+}
+{
   const {count,solve,general}=Symbolic.commonPrimeTools(SK_NUMBERS);
   for(const [model,total,shared] of [["triangle",48,0],["star",60,1],["double",25,2]]) {
     const r=solve(model);
