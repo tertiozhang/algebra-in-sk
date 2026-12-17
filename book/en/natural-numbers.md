@@ -3579,6 +3579,32 @@ The second letters are all A. The first letters ask the first deck about BBF = C
 
 [Try the decks together](https://tertiozhang.github.io/algebra-in-sk/#numbers/step-relations) · [How to delay the first difference to any number of factors](../../research/step_relations.md)
 
+<a id="step-threshold"></a>
+## When do we need a fourth card?
+
+```text
+Four a b c d := Merge (Three a b c) d
+Test v p q   := Same v p q
+```
+
+Use the distance cards from the previous section. Both decks have the same letters. For each equation ask whether every allowed numbering makes it true. Repeats are fine. If the decks agree on all three-card questions, they agree on pairs too. Just add the same card to both sides.
+
+**With at most 767 cards per deck, agreement on triples determines all longer answers.** At 768 cards it becomes possible to need a fourth.
+
+Where does 768 come from? Arrange eight positions around a circle, one per prime. Start with zero or one copy of each prime. That gives 256 cards. Now let one position hold two copies, provided the preceding position is empty. Each of the other six positions has two choices. This adds 8 × 64 cards, for a total of 768.
+
+Number the positions from 0 to 7 and wrap around to 0. Put a 2 at position i and a 1 one and three places ahead to make Tᵢ. Leave the other positions empty.
+
+```text
+Test v (Four T₀ T₂ T₄ T₆) (Four T₁ T₃ T₅ T₇)
+```
+
+In the first deck, two copies at any position balance one copy on each of two cards on the opposite side. The other allowed numbering also preserves this equation. In the second deck each position uses separate primes for 1 and 2, and the equation fails.
+
+Why can’t a shorter question expose the difference? At each position count the 2s on the left and subtract the count on the right. The first deck’s two numberings force these differences to alternate in sign with the same magnitude. Any discrepancy therefore requires extra 2s at four positions on the left. Each card can supply only one. The general proof shows why any construction needing four cards per side must contain at least eight such directions.
+
+[The sharp bound](../../research/step_threshold.md) · [Program and SK checks](../../research/step_threshold.py)
+
 <a id="prime-edges"></a>
 ## How can one more edge save three primes?
 
