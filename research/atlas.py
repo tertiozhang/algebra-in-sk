@@ -77,6 +77,7 @@ from prime_scan import build as prime_scan_terms
 from divisor_moments import build as divisor_moment_terms
 from step_balance import build as step_balance_terms
 from step_relations import build as step_relation_terms
+from divisor_degrees import build as divisor_degree_terms
 from prime_edges import build as prime_edge_terms
 from prime_families import build as prime_family_terms
 from necklaces import build as necklace_terms
@@ -439,6 +440,7 @@ if __name__ == "__main__":
     numbers["divisorMoments"] = divisor_moment_terms()
     numbers["stepBalance"] = step_balance_terms()
     numbers["stepRelations"] = step_relation_terms()
+    numbers["divisorDegrees"] = divisor_degree_terms()
     numbers["primeEdges"] = prime_edge_terms()
     numbers["primeFamilies"] = prime_family_terms()
     numbers["necklaces"] = necklace_terms()

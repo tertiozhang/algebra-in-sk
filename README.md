@@ -136,6 +136,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [When do we need a fourth card?](book/en/natural-numbers.md#step-threshold) Up to 767 cards, all triple answers determine every longer product comparison. At 768, two decks can first disagree on four factors. [Sharp bounds for every order](research/step_threshold.md)
 
+[Can you read the exponents after losing a divisor?](book/en/natural-numbers.md#divisor-degrees) Start with at least three cards and erase one. The surviving coprime counts determine the prime exponents unless the original card count was even and the survivors form a star. [Remove a card](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-degrees) · [Proof](research/divisor_degrees.md)
+
 [How can one more edge save three primes?](book/en/natural-numbers.md#prime-edges) Join two points when their labels share a prime. One extra edge can save n−2 primes, forcing at least n−1 labels to change between optimal assignments. [Edit the graph](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-edges) · [Proof and search](research/prime_edges.md)
 
 [Is there just one cheapest representation?](book/en/natural-numbers.md#prime-families) A square with a hub has seven. All pairwise divisor counts can agree, yet triple tests recover every indispensable prime group. [Switch between 14 and 15](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-families) · [Uniqueness](research/prime_uniqueness.md) · [Counting on cycles](research/prime_families.md) · [Recovery and the information bound](research/prime_recovery.md)
@@ -555,7 +557,7 @@ In the [solver's notation](research/equation_holes.md#what-a-name-means), an **u
 
 Try `python3 -B research/synthesize.py k 'k=K' --body 1 --all`. Only `k = K` survives. Here `k` is an unknown operator and `K` is a primitive. In a query where `k` is undeclared, it is a free variable.
 
-`verify.py` runs 256 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 257 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

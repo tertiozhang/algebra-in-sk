@@ -134,6 +134,8 @@
 
 [什么时候非问第四张不可？](book/zh/natural-numbers.md#step-threshold) 每副至多 767 张牌时，三卡题的答案决定所有更长的比较。到 768 张才可能首次在四个因子上分出差别。[各阶最小牌数和证明](research/step_threshold.md)
 
+[抽走一张约数卡，还能读出素因子重数吗？](book/zh/natural-numbers.md#divisor-degrees) 原来至少三张，恰好抽走一张。只看每张剩余卡有几个互素伙伴，唯一的歧义来自原卡数为偶数、剩下的卡连成星形。[自己抽卡](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-degrees) · [证明](research/divisor_degrees.md)
+
 [多连一条线，为什么反而能少用三种素数？](book/zh/natural-numbers.md#prime-edges) 两点连线表示两数有共同素因子。n 个点只加一条线，最多能省 n−2 种素数，达到上限时至少要改 n−1 个数字。[任意连线](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-edges) · [证明和搜索](research/prime_edges.md)
 
 [最省的表示只有一种吗？](book/zh/natural-numbers.md#prime-families) 正方形加一个中心有七份同样省素数的表示。任意两点的全部约数计数仍可能分不清它们，三点的共同素因子测试足以恢复不可删的分组。[切换 14 与 15](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-families) · [唯一性判据](research/prime_uniqueness.md) · [环上的计数](research/prime_families.md) · [恢复与信息量下界](research/prime_recovery.md)
@@ -557,7 +559,7 @@ python3 -B verify.py
 
 试运行 `python3 -B research/synthesize.py k 'k=K' --body 1 --all`。待求算子 `k` 和基本组合子 `K` 分属不同类型，只有 `k = K` 通过。若没有声明 `k` 待求，它就是自由变量。
 
-`verify.py` 运行 256 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 运行 257 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

@@ -6532,6 +6532,48 @@
   })();
 
   (()=>{
+    const run=Symbolic.divisorDegreeTools(SK_NUMBERS);
+    const {decks,degree,missing}=SK_NUMBERS.divisorDegrees;
+    const deck=el("ddDeck"), gone=el("ddGone");
+    const options=xs=>xs.map(x=>new Option(x,x));
+    deck.replaceChildren(...options(Object.keys(decks)));
+    function show() {
+      const {counts,answers}=run(+deck.value,+gone.value);
+      el("ddCounts").textContent=counts.join(" · ");
+      el("ddVerdict").textContent=answers.length===1 ? "One possible pattern" : "Two possible patterns";
+      el("ddAnswers").replaceChildren(...answers.map(({powers,hit,d})=>{
+        const card=document.createElement("div"), title=document.createElement("strong");
+        const left=hit.slice(), factors=[];
+        title.textContent="N = "+powers.map((a,i)=>{
+          const name="pqr"[i], j=left.indexOf(a);
+          if(j>=0) { factors.push(name); left.splice(j,1); }
+          return name+(a===1?"":"⁰¹²³⁴⁵⁶⁷⁸⁹"[a]);
+        }).join(" × ");
+        const info=document.createElement("p");
+        info.textContent=(hit.length ? "Primes on the missing card: "+factors.join(", ") : "The missing card is 1")+
+          ". It had "+d+" coprime "+(d===1?"partner.":"partners.");
+        card.append(title,info);
+        return card;
+      }));
+    }
+    function choose(x) {
+      gone.replaceChildren(...options(decks[deck.value]));
+      gone.value=x;
+      show();
+    }
+    deck.onchange=()=>choose(1);
+    gone.onchange=show;
+    el("ddSwap").onclick=()=>{
+      const swap=deck.value==="12"&&gone.value==="3";
+      deck.value=swap?"32":"12";
+      choose(swap?16:3);
+    };
+    el("ddTerms").textContent="Degree := "+degree+"\nMissing := "+missing;
+    deck.value="12";
+    choose(3);
+  })();
+
+  (()=>{
     const {solve,edges}=Symbolic.primeEdgeTools(SK_NUMBERS);
     const names="ABCDE", points=[[52,112],[400,112],[226,42],[332,233],[120,233]];
     const svg=el("pegGraph");

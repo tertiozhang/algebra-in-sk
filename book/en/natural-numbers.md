@@ -3605,6 +3605,42 @@ Why can’t a shorter question expose the difference? At each position count the
 
 [The sharp bound](../../research/step_threshold.md) · [Program and SK checks](../../research/step_threshold.py)
 
+<a id="divisor-degrees"></a>
+## One divisor is missing. Can we recover the exponents?
+
+```text
+First   := [duv] d
+Hit     := [xy] Equal (Euclid x y First First) 1
+Bump    := [xyc] Hit x y (N c) c
+Degree  := [xl] Fold (Bump x) 0 l
+
+Factor  := [wp] B (A w (P w)) p
+Total   := Fold Factor 1
+Sum     := Fold A 0
+Missing := [wl] Div (N (Sum l) P (Total w)) 2 K
+```
+
+Write the six divisors of 12 on cards. Take away 3. That leaves 1, 2, 4, 6 and 12. Two cards are **coprime** if their only common divisor is 1. `First` takes the greatest common divisor from the answer returned by Euclid. `Hit` tests whether it equals 1. If it does, `Bump` uses N to count one more partner. `Degree` starts at zero and does this for each other card.
+
+```text
+Degree 2 [1,4,6,12]       ⇒ 1
+Degree 1 [2,4,6,12]       ⇒ 4
+Missing [2,3] [4,1,1,1,1] ⇒ 3
+Missing [6]   [4,1,1,1,1] ⇒ 1
+```
+
+Only 1 is a partner of 2. All four even cards are partners of 1. Hide the labels and we see **4, 1, 1, 1, 1**. Now take the divisors of 32 and remove 16. We get the very same counts.
+
+Where do the two lists in the last two lines come from? Write 12 as 2 × 2 × 3. In a divisor, 3 can appear zero or one time. The prime 2 can appear zero, one or two times. That gives `[2,3]` choices. For 32, the only prime is 2, which can appear zero through five times. That gives `[6]`.
+
+Take a prime with w choices. In an ordered pair of coprime cards, at least one card must use it zero times. Putting zero first gives w pairs. Putting zero second gives w pairs. We counted two zeros together twice. `Factor` uses addition A, predecessor P and multiplication B to multiply by `w + (w − 1)`. Multiply these factors with `Total` and subtract the single pair of 1 with itself to get the original sum of all counts.
+
+Each lost partnership costs two counts. `Missing` adds one to the observed sum of 8, applies predecessor that many times to the product and takes the quotient with `Div … 2 K`. For 12 we get `(3 × 5 − 9) ÷ 2 = 3`. The missing 3 had partners 1, 2 and 4. For 32 we get `(11 − 9) ÷ 2 = 1`. The missing 16 had only 1.
+
+**With at least three original cards and exactly one removed, two exponent patterns are possible precisely when the original card count is even and the survivors form a star.** In a star one card meets every other card and no other pair meets. Try taking 2 out of the divisors of 12. The counts become 4, 2, 2, 1, 1. Only one exponent pattern works. Taking 4 instead gives the same counts, so the exact missing label can still be a mystery.
+
+[Remove a card](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-degrees) · [Recovering every possible pattern](../../research/divisor_degrees.md) · [SK checks](../../research/divisor_degrees.py)
+
 <a id="prime-edges"></a>
 ## How can one more edge save three primes?
 

@@ -1280,5 +1280,6 @@
 
 #strDecks svg { display:block; max-width:16rem; width:100%; margin:auto }
 #strDecks p { font-weight:650; text-align:center }
-#strChoices button { color:#403898; font:inherit; padding:.4rem .7rem; border:1px solid #c5c5ee; border-radius:.5rem; background:#f6f6ff; cursor:pointer }
+#ddCounts { display:block; color:#33288e; font-size:1.25rem; font-variant-numeric:tabular-nums }
+#ddChoices button, #strChoices button { color:#403898; font:inherit; padding:.4rem .7rem; border:1px solid #c5c5ee; border-radius:.5rem; background:#f6f6ff; cursor:pointer }
 #strVerdict { font-weight:600; color:#33288e }
