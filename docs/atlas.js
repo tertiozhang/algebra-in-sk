@@ -98,6 +98,7 @@ function select() {
     if (view === "forward") $("forward").scrollIntoView({block:"start"});
     if (view === "partitions") $("partitions").scrollIntoView({block:"start"});
     if (view === "permutations") $("permutations").scrollIntoView({block:"start"});
+    if (view === "factoradic") $("factoradic").scrollIntoView({block:"start"});
     if (view === "necklaces") $("necklaces").scrollIntoView({block:"start"});
     if (view === "pascal") $("pascal").scrollIntoView({block:"start"});
     if (view === "pascal-cover") $("pascal-cover").scrollIntoView({block:"start"});

@@ -1189,3 +1189,9 @@
 #runRows strong { color:#075a47; background:#d9f6ee }
 #runTerms { white-space:pre-wrap; overflow-wrap:anywhere }
 #prime-run select { max-width:100% }
+
+#factoradic .factLine { display:flex; flex-wrap:wrap; gap:.35rem; align-items:center; margin:.5rem 0 }
+#factoradic .factLine > :first-child { min-width:5rem; font-weight:600 }
+#factoradic .factLine > :not(:first-child) { display:grid; place-items:center; min-width:2rem; min-height:2.5rem; background:#eef0fa; color:#263458; border-radius:.4rem; font-variant-numeric:tabular-nums }
+#factoradic .factLine > strong:not(:first-child) { background:#4338ca; color:white }
+#factTerms { white-space:pre-wrap; overflow-wrap:anywhere }

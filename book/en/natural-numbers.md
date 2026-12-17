@@ -1660,6 +1660,54 @@ We now have two routes to multiplication. `B 2 3` repeats an action of three ste
 
 [Swap two blocks](https://tertiozhang.github.io/algebra-in-sk/#numbers/permutations) · [What an abelian group can remember](../../research/permutation_sign.md) · [Replay](../../research/permutation_sign.py)
 
+<a id="factoradic"></a>
+## How can 17 rearrange four cards?
+
+Start with 1, 2, 3, 4. Skip two cards and take 3. From 1, 2, 4 skip two again and take 4. From 1, 2 skip one and take 2. Only 1 remains. You drew **3, 4, 2, 1**.
+
+Write the three skip counts backwards to get 1, 2, 2. W passes them to an action h of your choice. Reuse `Swap` and `Slide` from the preceding lesson, successor N, addition A and multiplication B.
+
+```text
+W       := [h z] h 1 (h 2 (h 2 z))
+Layer   := [d t r] A d (B r (t (N r)))
+Value   := [w] w Layer (K 0) 2
+Draw    := [d] d ([p] B (B p) Swap) I
+Select  := [d p] B (Draw d) (B p)
+Restore := [d p] B (B p) (Slide d)
+Build   := [f w] w ([d t p] t (f d p)) I I
+Deal    := Build Select
+Undo    := Build Restore
+```
+
+```text
+Value W                ↝ 17
+Deal W h a b c d       →* h c d b a
+Undo W h a b c d       →* h d c a b
+Deal W (Undo W h) a b c d →* h a b c d
+```
+
+**Read a number.** `Value` computes 1 + 2 × (2 + 3 × 2), or 1 × 1 + 2 × 2 + 2 × 6. The weights 1, 2, 6 are factorials. We write 1!, 2!, 3! for 1, 1 × 2, 1 × 2 × 3. This way of writing numbers is called the **factorial number system**.
+
+Why 17? Sort the arrangements by first card, breaking ties by the next card, and so on. Starting with 3 skips two groups of six. Taking 4 next skips two groups of two. Taking 2 skips one last arrangement. There are 12 + 4 + 1 = 17 earlier rows, so the rank is 17 when we start counting at 0.
+
+**Read an action.** `Draw 2` brings the third card to the front. `Slide 2` puts it back. Select makes the last instruction it reads act first. Restore undoes the remaining cards before returning the first card. The arguments a, b, c, d could themselves be operators.
+
+### Where did one card go?
+
+```text
+Loop   := [a g u] u a (g g)
+Repeat := [a] (Loop a) (Loop a)
+Prefix := [m l h z] m ([t q] q ([d r] h d (t r))) (K z) l
+
+Deal (Prefix 3 (Repeat 1)) h a b c d →* h b c d a
+```
+
+`Repeat 1` keeps producing ones. `Prefix` takes just as many as requested. Three digits give 2, 3, 4, 1. Four give 2, 3, 4, 5, 1. Each deal can be undone. Card 1 is always last. Yet the first position eventually always shows 2, the second shows 3, and each fixed position shows its number plus one. The infinite sequence read this way has no 1 anywhere.
+
+Now use one fixed stream U. Write 0, then all two-digit words 00, 01, 10, 11, then all three-digit words over 0, 1, 2, and continue. Set `Open := [m] Deal (Prefix m U)`. To start with 3, 1, 2, skip 2, 0, 0. We want the last three digits read to be 002. Stage one contributes 1 digit, stage two contributes 8, then 000, 001, 002 contribute 9 more. Stop at digit 18. In the next stage, stop after 0000, 0001, 0002 at digit 102. The same first three cards return.
+
+[Choose three cards](https://tertiozhang.github.io/algebra-in-sk/#numbers/factoradic) · [The SK definition of U and how to choose any beginning](../../research/factoradic.md#address)
+
 ## How many necklaces can four beads make?
 
 Use [Slide](#how-many-pairs-change-order) on an entire row. Since `P n` is one less than n, `Slide (P n)` moves the first entry to the end. The number j repeats this action j times. We need at least one bead.

@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=run1">
-  <script defer src="actions.js?v=run1"></script>
-  <script defer src="symbols.js?v=run1"></script>
-  <script defer src="numbers.js?v=run1"></script>
-  <script defer src="atlas.js?v=run1"></script>
+  <link rel="stylesheet" href="lesson.css?v=fact1">
+  <script defer src="actions.js?v=fact1"></script>
+  <script defer src="symbols.js?v=fact1"></script>
+  <script defer src="numbers.js?v=fact1"></script>
+  <script defer src="atlas.js?v=fact1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -774,6 +774,36 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <strong>Parity</strong><div id="paritySK" class="skline"></div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/permutation_sign.md">Why parity survives and what happens with repeated labels ↗</a>
+        </section>
+        <section class="logicLab" id="factoradic" aria-labelledby="factTitle">
+          <h2 id="factTitle">One number, two inverse moves</h2>
+          <p>Start with 1, 2, 3, 4. Read the factorial digits from right to left. Each digit tells you how many cards to skip before taking the next one.</p>
+          <div class="logicInputs">
+            <label>Rank starting at 0 <select id="factRank"></select></label>
+          </div>
+          <p id="factEquation" aria-live="polite"></p>
+          <div id="factCards"></div>
+          <h3>When does card 1 come back?</h3>
+          <p>Let SK produce an endless stream of ones. Each extra digit adds a card. Watch the last card and then watch a fixed position.</p>
+          <div class="logicInputs">
+            <label>Digits to read <select id="factOnes"></select></label>
+          </div>
+          <div id="factShift" aria-live="polite"></div>
+          <h3>Find a beginning inside one fixed stream</h3>
+          <p>The stream lists every one-digit word over 0, then every two-digit word over 0 and 1, then every three-digit word over 0, 1 and 2, and so on. Only the stopping point changes.</p>
+          <div class="logicInputs">
+            <label>Wanted first three <select id="factWanted"></select></label>
+          </div>
+          <p id="factAddress" aria-live="polite"></p>
+          <div id="factHead"></div>
+          <details>
+            <summary>How can the same beginning return?</summary>
+            <p>To draw 3, 1, 2, skip 2, 0, 0. Look for the reversed digits 002. They end at digit 18. The next alphabet includes 0002, ending at 102. Extra leading zeros leave the last three digits intact.</p>
+            <p id="factAgain"></p>
+            <p>The browser computes the stopping point from the requested cards. The closed SK term Open takes that number, reads the stream and deals the cards. Only the first few cards are shown.</p>
+            <details><summary>Expanded SK terms</summary><pre class="skline" id="factTerms"></pre></details>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/factoradic.md">Why every finite list of distinct positive labels occurs</a>
         </section>
         <section class="logicLab" id="necklaces" aria-label="Counting necklaces">
           <h2>How many necklaces can you make?</h2>

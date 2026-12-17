@@ -2,7 +2,7 @@
 
 [计算捷径和适用条件](shortcuts.md) · [验证入口](../verify.py) · [研究日志](../研究日志.md)
 
-按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-17 本次整理时 `verify.py` 列出的 237 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
+按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-17 本次整理时 `verify.py` 列出的 238 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
 
 在浏览器里查中文关键词或模块名。本地可在仓库根目录运行 `rg -i '进位|carry|kummer' research/{shortcuts,methods}.md`。特殊入口另见[通用合成](synthesize.py)、[联立方程](equation_holes.md)、[峰值项大小](reduction_peak.md)、[交替取整](alternating_rounds.md)、[盒子的分解长度](box_lengths.md)和[原生后端](../native/README.md)。
 
@@ -54,6 +54,7 @@
 | 欧几里得余数迭代与 Bézout 系数 | [euclid](euclid.py) | [说明](euclid.md) |
 | 用生成函数流计数非负表示 | [forward_steps](forward_steps.py) | [说明](forward_steps.md) |
 | 整数分拆，等份合并与拆开 | [partitions](partitions.py) | [说明](partitions.md) |
+| 阶乘进制取牌、还原与指定输出开头 | [factoradic](factoradic.py) | [说明](factoradic.md) |
 | 通过逆序对读置换奇偶 | [permutation_sign](permutation_sign.py) | [说明](permutation_sign.md) |
 | 按旋转轨道计项链 | [necklaces](necklaces.py) | [说明](necklaces.md) |
 | 用杨辉三角首个非零余数定位因子 | [pascal](pascal.py) | [说明](pascal.md) |

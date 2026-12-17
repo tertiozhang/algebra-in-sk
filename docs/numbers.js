@@ -981,6 +981,47 @@
   });
   showRoute();
 
+  (()=>{
+    const {rank,ones,seek,stop}=Symbolic.factoradicTools(SK_NUMBERS);
+    function cards(label,row,highlight) {
+      const line=document.createElement("div"), title=document.createElement("span");
+      line.className="factLine";
+      title.textContent=label;
+      line.append(title);
+      row.forEach((x,i)=>{
+        const tile=document.createElement(highlight(i,x)?"strong":"span");
+        tile.textContent=x;
+        line.append(tile);
+      });
+      return line;
+    }
+    function picker(id,choices,initial,render) {
+      const select=el(id);
+      for(const name of choices) select.add(new Option(name,name));
+      select.value=initial;
+      select.onchange=()=>render(select.value);
+      select.onchange();
+    }
+    picker("factRank",Array.from({length:24},(_,i)=>i),17,n=>{
+      const {digits,picks,restored,value}=rank(+n);
+      el("factEquation").textContent=value+" = "+digits[0]+" × 1 + "+digits[1]+" × 2 + "+
+        digits[2]+" × 6. Skip "+[...digits].reverse().join(", ")+", then take the last card.";
+      el("factCards").replaceChildren(cards("Deal",picks,()=>true),cards("Undo",restored,()=>false));
+    });
+    picker("factOnes",Array.from({length:11},(_,i)=>i+1),5,n=>{
+      const {picks}=ones(+n);
+      el("factShift").replaceChildren(cards("Deal",picks,(_,x)=>x===1));
+    });
+    picker("factWanted",["123","132","213","231","312","321"],"312",s=>{
+      const {m,skips,picks}=seek([...s].map(Number),3);
+      el("factAddress").textContent="Skip "+skips.join(", ")+". The digits "+[...skips].reverse().join("")+
+        " end at position "+m+" in the three-digit stage, counting from the start of the stream.";
+      el("factHead").replaceChildren(cards("Open "+m,[...picks.slice(0,7),"…"],i=>i<3));
+    });
+    el("factAgain").textContent="Open 102 begins with "+stop(102).slice(0,6).join(", ")+", …";
+    el("factTerms").textContent=Object.entries(SK_NUMBERS.factoradic).map(([k,t])=>k+" := "+t).join("\n");
+  })();
+
   const countRings = Symbolic.necklaceTools(SK_NUMBERS);
   const beadCount = el("beadCount"), beadShift = el("beadShift");
   for (const key of ["turn", "fix", "neck"]) el(key+"SK").textContent = SK_NUMBERS.necklaces[key];

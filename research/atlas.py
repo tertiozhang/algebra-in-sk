@@ -66,6 +66,7 @@ from euclid import build as euclid
 from forward_steps import build as forward_steps
 from partitions import build as partition_terms
 from permutation_sign import build as permutation_terms
+from factoradic import build as factoradic_terms
 from necklaces import build as necklace_terms
 from pascal import build as pascal_terms
 from pascal_cover import build as pascal_cover_terms
@@ -415,6 +416,7 @@ if __name__ == "__main__":
     numbers["forward"] = forward_steps()
     numbers["partitions"] = partition_terms()
     numbers["permutations"] = permutation_terms()
+    numbers["factoradic"] = factoradic_terms()
     numbers["necklaces"] = necklace_terms()
     numbers["pascal"] = pascal_terms()
     numbers["pascalCover"] = pascal_cover_terms()

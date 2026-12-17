@@ -1660,6 +1660,54 @@ B 2 3                  ⇒ 6
 
 [试着交换两组号码](https://tertiozhang.github.io/algebra-in-sk/#numbers/permutations) · [为什么交换群至多保留奇偶性](../../研究日志.md#L4449) · [复核程序](../../research/permutation_sign.py)
 
+<a id="factoradic"></a>
+## 17 怎么把四张牌重新排队？
+
+把 1、2、3、4 四张牌排成一行。从左边跳过两张，拿走 3。还剩 1、2、4，再跳过两张，拿走 4。还剩 1、2，跳过一张，拿走 2。最后只剩 1。你拿到的顺序是 **3、4、2、1**。
+
+把三次跳过的张数倒过来写，就是 1、2、2。下面的 W 把这三个数字交给你选的动作 h。沿用上一节的 `Swap` 和 `Slide`，以及加一的 N、加法 A、乘法 B。
+
+```text
+W       := [h z] h 1 (h 2 (h 2 z))
+Layer   := [d t r] A d (B r (t (N r)))
+Value   := [w] w Layer (K 0) 2
+Draw    := [d] d ([p] B (B p) Swap) I
+Select  := [d p] B (Draw d) (B p)
+Restore := [d p] B (B p) (Slide d)
+Build   := [f w] w ([d t p] t (f d p)) I I
+Deal    := Build Select
+Undo    := Build Restore
+```
+
+```text
+Value W                ↝ 17
+Deal W h a b c d       →* h c d b a
+Undo W h a b c d       →* h d c a b
+Deal W (Undo W h) a b c d →* h a b c d
+```
+
+**读成数。** `Value` 算的是 1 + 2 × (2 + 3 × 2)，展开就是 1 × 1 + 2 × 2 + 2 × 6。这里的 1、2、6 叫阶乘，写成 1!、2!、3!，分别是 1、1 × 2、1 × 2 × 3。这种写数的方法叫**阶乘进制**。
+
+为什么恰好是 17？按第一张牌从小到大列出所有排列，第一张相同再比第二张，依此类推。拿 3 开头会跳过两组，每组六种。再拿 4 会跳过两组，每组两种。再拿 2 会跳过一种。前面共有 12 + 4 + 1 = 17 种，从 0 编号正好是第 17 号。
+
+**读成动作。** `Draw 2` 把第三张提到开头，`Slide 2` 把它送回去。`Select` 把后读到的指令放到前面执行。`Restore` 反过来，先还原剩下的牌，再送回第一张。把 a、b、c、d 换成四个算子也照样能排。
+
+### 一张牌怎么会消失？
+
+```text
+Loop   := [a g u] u a (g g)
+Repeat := [a] (Loop a) (Loop a)
+Prefix := [m l h z] m ([t q] q ([d r] h d (t r))) (K z) l
+
+Deal (Prefix 3 (Repeat 1)) h a b c d →* h b c d a
+```
+
+`Repeat 1` 不断给出 1。`Prefix` 只取指定的位数。三位时得到 2、3、4、1，四位时得到 2、3、4、5、1。每次都能还原，牌 1 总在最后。不过，固定看第一格，最终一直是 2。看第二格，最终一直是 3。看第几格，最终就比格号大一。这样逐格读到的无限序列里，哪里都没有 1。
+
+再换成一个固定的数字流 U。先写 0，再写所有两位串 00、01、10、11，接着用 0、1、2 写出所有三位串，依次继续。令 `Open := [m] Deal (Prefix m U)`。想让开头是 3、1、2，需要跳过 2、0、0 张，所以要让读到的最后三位是 002。第一段写 1 位，第二段写 8 位，第三段写完 000、001、002 又添 9 位。停在第 18 位就行。下一段写完 0000、0001、0002，停在第 102 位也行。
+
+[选三张牌试一试](https://tertiozhang.github.io/algebra-in-sk/#numbers/factoradic) · [U 的 SK 定义和任意指定开头的算法](../../research/factoradic.md#address)
+
 ## 四颗珠子能串出几种项链
 
 把[上节](#有多少对交换了顺序)的 `Slide` 用在一整行上。`P n` 是 n 的前一个数，所以 `Slide (P n)` 把第一项搬到末尾。给它一个数 j，就让它做 j 次。这里 n 至少是 1。

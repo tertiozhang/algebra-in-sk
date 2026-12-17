@@ -1730,6 +1730,36 @@ function checkSwaps(steps, order) {
 }
 checkSwaps([], [1,2,3,4]);
 console.log("25 block swaps and", testedRoutes, "adjacent swap sequences");
+{
+  const {rank,ones,seek,stop}=Symbolic.factoradicTools(SK_NUMBERS);
+  const id=n=>Array.from({length:n},(_,i)=>i+1);
+  const rows=[];
+  for(let i=0;i<24;i++) {
+    const {digits,picks,restored,value}=rank(i);
+    assert.equal(value,i);
+    assert.equal(digits[0]+2*digits[1]+6*digits[2],i);
+    assert.deepEqual(Array.from(restored),id(4));
+    assert.deepEqual(Array.from(picks).sort(),id(4));
+    rows.push(picks.join(""));
+  }
+  assert.equal(new Set(rows).size,24);
+  assert.deepEqual(rows,[...rows].sort());
+  assert.equal(rows[17],"3421");
+  for(let m=1;m<=11;m++) {
+    const {picks,restored}=ones(m);
+    assert.deepEqual(Array.from(picks),[...id(m+1).slice(1),1]);
+    assert.deepEqual(Array.from(restored),id(m+1));
+  }
+  for(const s of ["123","132","213","231","312","321"]) {
+    const {picks}=seek([...s].map(Number),3);
+    assert.equal(picks.slice(0,3).join(""),s);
+  }
+  for(const [b,m] of [[3,18],[4,102]]) {
+    assert.equal(seek([3,1,2],b).m,m);
+    assert.equal(stop(m).slice(0,3).join(""),"312");
+  }
+  console.log("24 factorial ranks, 11 rotations and universal stops through 102");
+}
 const necklaces = Symbolic.necklaceTools(SK_NUMBERS);
 for (let n = 1; n <= 6; n++) {
   const {positions, counts, total} = necklaces(2, n);

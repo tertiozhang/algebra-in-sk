@@ -78,6 +78,8 @@
 
 [有多少对交换了顺序](book/zh/natural-numbers.md#有多少对交换了顺序) 做乘法的 B 也能让交换动作往后移一格。[数交叉点](https://tertiozhang.github.io/algebra-in-sk/#numbers/permutations) · [交换群能保留什么](研究日志.md#L4449)。
 
+[17 怎么把四张牌重新排队？](book/zh/natural-numbers.md#factoradic) 同一个阶乘进制表达式可以读数、取牌、还原。[指定开头三张牌](https://tertiozhang.github.io/algebra-in-sk/#numbers/factoradic) · [一条流能给出哪些极限](research/factoradic.md)
+
 [四颗珠子能串出几种项链](book/zh/natural-numbers.md#四颗珠子能串出几种项链) 最大公因数直接充当指数。[试着转动项链](https://tertiozhang.github.io/algebra-in-sk/#numbers/necklaces) · [精确计数和费马小定理](研究日志.md#L4500)。
 
 [杨辉三角里藏着哪两个因子](book/zh/natural-numbers.md#杨辉三角里藏着哪两个因子) 取第一个非零余数和它的列号。[换一行试试](https://tertiozhang.github.io/algebra-in-sk/#numbers/pascal) · [用旋转证明](研究日志.md#L4563)。
@@ -529,7 +531,7 @@ python3 -B verify.py
 
 试运行 `python3 -B research/synthesize.py k 'k=K' --body 1 --all`。待求算子 `k` 和基本组合子 `K` 分属不同类型，只有 `k = K` 通过。若没有声明 `k` 待求，它就是自由变量。
 
-`verify.py` 运行 237 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 运行 238 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

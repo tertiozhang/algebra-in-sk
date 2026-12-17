@@ -80,6 +80,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [How many pairs change order?](book/en/natural-numbers.md#how-many-pairs-change-order) The same B that multiplies numbers shifts a swap one place. [Count crossings](https://tertiozhang.github.io/algebra-in-sk/#numbers/permutations) · [Why parity survives composition](research/permutation_sign.md).
 
+[How can 17 rearrange four cards?](book/en/natural-numbers.md#factoradic) Read one factorial word as a number, a deal and its inverse. [Choose a beginning](https://tertiozhang.github.io/algebra-in-sk/#numbers/factoradic) · [What one fixed stream can show](research/factoradic.md)
+
 [How many necklaces can four beads make?](book/en/natural-numbers.md#how-many-necklaces-can-four-beads-make) A greatest common divisor acts as an exponent. [Rotate the rings](https://tertiozhang.github.io/algebra-in-sk/#numbers/necklaces) · [What divisibility forgets](research/necklaces.md).
 
 [Which two factors are hidden in Pascal’s triangle?](book/en/natural-numbers.md#which-two-factors-are-hidden-in-pascals-triangle) Read a factor pair from a column and its remainder. [Try the rows](https://tertiozhang.github.io/algebra-in-sk/#numbers/pascal) · [Proof by rotation](research/pascal.md).
@@ -527,7 +529,7 @@ In the [solver's notation](research/equation_holes.md#what-a-name-means), an **u
 
 Try `python3 -B research/synthesize.py k 'k=K' --body 1 --all`. Only `k = K` survives. Here `k` is an unknown operator and `K` is a primitive. In a query where `k` is undeclared, it is a free variable.
 
-`verify.py` runs 237 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 238 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 
