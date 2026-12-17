@@ -11,6 +11,31 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const scan=Symbolic.primeRunTools(SK_NUMBERS);
+  for(const [a,b] of [[24,27],[140,147],[2184,2197],[3740,3757]]) {
+    for(const mode of ["auto","forward","backward"]) {
+      const {rows,raw,picks}=scan(a,b,mode);
+      const pass=back=>{
+        const used=[];
+        for(const r of back?[...rows].reverse():rows) {
+          const p=r.find(x=>!used.includes(x));
+          if(p===undefined) return undefined;
+          used.push(p);
+        }
+        return back?used.reverse():used;
+      };
+      const expected=mode==="backward"?pass(true):pass(false) || (mode==="auto"?pass(true):undefined);
+      assert.deepEqual(picks && Array.from(picks),expected);
+      if(picks) picks.forEach((p,i)=>assert.equal((a+i)%p,0));
+      if(a===2184) assert.deepEqual(Array.from(raw),mode==="forward"?[]:[2,1,2,4]);
+      if(a===3740) assert.equal(raw.length===0,mode==="backward");
+      if(a===24) assert.deepEqual(Array.from(picks),[2,5,13,3]);
+    }
+  }
+  console.log("12 prime runs match the full scans in both directions and with fallback");
+}
+
+{
   const {layer,compare,last} = Symbolic.factorialFiberTools(SK_NUMBERS);
   for(const a of layer) for(const b of layer) {
     const {t} = compare(a,b);

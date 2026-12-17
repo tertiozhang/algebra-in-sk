@@ -115,6 +115,7 @@ from lattice_area import build as lattice_area_terms
 from degree_lists import build as degree_list_terms
 from word_rings import build as word_ring_terms
 from distinct_representatives import build as representative_terms
+from prime_run import build as prime_run_terms
 from prime_multiplier import build as multiplier_terms
 from product_sum import build as product_sum_terms
 from integer_complexity import build as complexity_terms
@@ -463,6 +464,7 @@ if __name__ == "__main__":
     numbers["degreeLists"] = degree_list_terms()
     numbers["wordRings"] = word_ring_terms()
     numbers["representatives"] = representative_terms()
+    numbers["primeRun"] = prime_run_terms()
     numbers["primeMultiplier"] = multiplier_terms()
     numbers["productSum"] = product_sum_terms()
     numbers["integerComplexity"] = complexity_terms()

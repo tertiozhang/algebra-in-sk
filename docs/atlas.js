@@ -164,6 +164,7 @@ function select() {
     if (view === "pascal-lcm") $("pascal-lcm").scrollIntoView({block:"start"});
     if (view === "gcd-assignments") $("gcd-assignments").scrollIntoView({block:"start"});
     if (view === "representatives") $("representatives").scrollIntoView({block:"start"});
+    if (view === "prime-run") $("prime-run").scrollIntoView({block:"start"});
     if (view === "prime-multiplier") $("prime-multiplier").scrollIntoView({block:"start"});
     if (view === "product-sum") $("product-sum").scrollIntoView({block:"start"});
     if (view === "weird-numbers") $("weird-numbers").scrollIntoView({block:"start"});

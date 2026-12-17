@@ -7712,6 +7712,50 @@ The second line begins with 0. The people named after it can use only A and B be
 
 For any group, count the different slots on all its rows together. Everyone can be seated exactly when each group has at least as many slots as people. This is **Hall's marriage theorem**. At the first failed arrival the SK search finds the smallest group responsible. Within the prefix processed so far, removing exactly one person repairs the assignment precisely when that person belongs to the reported group. [Change the allowed slots](https://tertiozhang.github.io/algebra-in-sk/#numbers/representatives) · [Why the group is unique](../../research/distinct_representatives.md#why-failure-identifies-the-least-deficient-group)
 
+<a id="prime-run"></a>
+## Which end should choose first?
+
+Give 24, 25, 26 and 27 different prime divisors. If 24 takes its largest prime, 3, then 27 has nothing left. Group the factors in 24 = 2 × 2 × 2 × 3. The three twos give 8, which beats 3. Rank the primes by the size of these groups multiplied out. Now the four numbers take 2, 5, 13 and 3.
+
+Each number gets a list. `Push` puts an option first and `Node` puts a list first. `Member` uses `Equal` to check whether a label is taken. `Scan` makes one pass. `Both` can start over from the other end.
+
+```text
+I        := S K K
+B        := S (K S) K
+Member   := [i l] Fold ([a t] Equal a i K t) 0 l
+Empty    := [t u n] n
+Push     := [p g t u n] Member p u (g t u n) (t (Cons p u) n)
+Node     := [r w h z] h r (w h z)
+Back     := [r t g] t (r g)
+Done     := [i u n] Cons i u
+Scan     := [w i d n] w d I (Done i) Nil n
+Both     := [w] Scan w 1 B (Scan w 2 Back Nil)
+R        := Push 4 (Push 1 (Push 3 (Push 2 Empty)))
+W        := Node R (Node (Push 2 Empty) (Node (Push 4 Empty) 0))
+```
+
+Read `Push` with p as the current label and u as the list of used labels. If p is taken, try the remaining options g. Otherwise record p and continue to the next row t. When a row runs out, return n. Putting the opposite scan in that position gives `Both`.
+
+Try the numbers from 2184 through 2197. Set aside a number if its first choice appears nowhere on any other list. It always gets that choice. Repeat until only three lists remain.
+
+| Number | Grouped factors | Preference |
+|---|---|---|
+| 2184 | 13 × 8 × 7 × 3 | 13, 2, 7, 3 |
+| 2187 | 3⁷ | 3 |
+| 2197 | 13³ | 13 |
+
+Number the primes 2, 3, 7, 13 as 1, 2, 3, 4 to get W above. The host prepares the lists and labels. SK makes the choices.
+
+```text
+Scan W 1 B Nil    ↝ []
+Scan W 2 Back Nil ↝ [2,1,2,4]
+Both W            ↝ [2,1,2,4]
+```
+
+The empty list means the forward pass got stuck. After 2184 takes 13, nothing remains for 2197. The first 2 on the second line means we started from the right. Each newly chosen label goes at the front, so the remaining 1, 2, 4 now read in increasing order of the original numbers. They assign 2, 3, 13 to 2184, 2187, 2197.
+
+For up to 30 consecutive composite numbers, at least one direction works, however large the starting number. [Change direction](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-run) · [Why a finite check suffices](../../research/prime_run.md)
+
 ## How small can the shared multiplier be?
 
 Four cards read **2, 4, 8, 15**. Label each card with a prime that divides its number. No two cards may have the same label. The first three cards can only use 2. Suppose we can multiply all four numbers by the same positive integer. How small can it be?

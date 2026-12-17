@@ -7671,6 +7671,50 @@ Report Nil Slots ↝ [1,0,0,0]
 
 任取一群人，把他们清单里的位置合起来，重复的位置只数一次。每群人的可选位置数都至少等于人数，就一定能给所有人分配不同的位置。这就是**霍尔婚配定理**。第一次安排失败时，SK 搜索能找出造成短缺的最小人群。在已经处理的人里，单独移走谁能恢复分配，这份名单恰好全部列出。[改变一个人的选项](https://tertiozhang.github.io/algebra-in-sk/#numbers/representatives) · [为什么这个人群唯一](../../research/distinct_representatives.md#why-failure-identifies-the-least-deficient-group)
 
+<a id="prime-run"></a>
+## 从哪一头开始挑素数？
+
+给 24、25、26、27 各挑一个能整除它的素数，不能重复。先给 24 挑最大的 3，轮到 27 就糟了，它只有 3 可选。把相同的因子聚在一起看看，24 = 2 × 2 × 2 × 3。三个 2 乘起来是 8，比 3 大。按这个大小排队，24 先挑 2。四个数依次挑到 2、5、13、3。
+
+现在把同样的规则交给 SK。每个数写一张清单。`Push` 把一个选项放到清单开头，`Node` 把一张清单放到一排清单的开头。`Member` 用 `Equal` 逐项检查一个编号有没有用过。`Scan` 从一头开始挑，`Both` 在第一次卡住时从另一头重新开始。
+
+```text
+I        := S K K
+B        := S (K S) K
+Member   := [i l] Fold ([a t] Equal a i K t) 0 l
+Empty    := [t u n] n
+Push     := [p g t u n] Member p u (g t u n) (t (Cons p u) n)
+Node     := [r w h z] h r (w h z)
+Back     := [r t g] t (r g)
+Done     := [i u n] Cons i u
+Scan     := [w i d n] w d I (Done i) Nil n
+Both     := [w] Scan w 1 B (Scan w 2 Back Nil)
+R        := Push 4 (Push 1 (Push 3 (Push 2 Empty)))
+W        := Node R (Node (Push 2 Empty) (Node (Push 4 Empty) 0))
+```
+
+读一遍 `Push`。p 是眼前的编号，u 是已经挑走的编号。用过 p 就看余下的选项 g，没用过就把 p 记下来，交给下一张清单 t。一张清单试完都挑不到，就执行 n。把另一个方向的演算填在 n 的位置，便得到了 `Both`。
+
+试试从 2184 到 2197。先把首选素数在别人清单里完全没出现的数放到一旁，它肯定拿得到首选。重复下去，只剩三张。
+
+| 数 | 乘开 | 挑选顺序 |
+|---|---|---|
+| 2184 | 13 × 8 × 7 × 3 | 13、2、7、3 |
+| 2187 | 3⁷ | 3 |
+| 2197 | 13³ | 13 |
+
+把 2、3、7、13 依次编号为 1、2、3、4，就得到上面的 W。分解和编号由外部程序完成。接下来的选择由 SK 完成。
+
+```text
+Scan W 1 B Nil    ↝ []
+Scan W 2 Back Nil ↝ [2,1,2,4]
+Both W            ↝ [2,1,2,4]
+```
+
+第一行的空清单表示从左走不通。2184 拿走了 13，2197 就没得挑了。第二行开头的 2 表示从右往左。每挑到一个编号就放在最前面，所以后面的 1、2、4 恰好按从小到大的数序读，分别给 2184、2187、2197 分配了 2、3、13。
+
+对最多 30 个连续合数，无论起点多大，这两种顺序至少有一种能走通。[换个方向试试](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-run) · [为什么只需检查有限多段](../../research/prime_run.md)
+
 ## 给每张牌一个不同的素数，最少要同乘几？
 
 四张牌上写着 **2、4、8、15**。给每张牌贴一个能整除牌上数字的素数，标签不能重复。前三张都只有 2 可选。现在允许把四张牌都乘同一个正整数，最小要乘几？

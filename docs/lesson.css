@@ -1182,3 +1182,10 @@
 #fiberTrace .different{background:#d9f5e9;color:#10573e}
 #fiberLast .selected{background:#e6e3ff;color:#3e329b}
 #fiberTrace strong,#fiberLast strong{font-size:1.06rem}
+
+#runRows > div { display:flex; align-items:center; gap:.5rem; margin:.4rem 0 }
+#runRows span, #runRows strong { min-width:2rem; text-align:center; padding:.2rem; border-radius:.4rem }
+#runRows span:first-child { min-width:4rem; text-align:left; font-weight:600 }
+#runRows strong { color:#075a47; background:#d9f6ee }
+#runTerms { white-space:pre-wrap; overflow-wrap:anywhere }
+#prime-run select { max-width:100% }

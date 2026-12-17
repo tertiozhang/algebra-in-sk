@@ -3283,6 +3283,46 @@
   gcdBoardSize.onchange = drawGcdAssignments;
   drawGcdAssignments();
 
+  (()=>{
+    const scan=Symbolic.primeRunTools(SK_NUMBERS);
+    const span=el("runSpan"), mode=el("runMode");
+    function render() {
+      const [a,b]=span.value.split(",").map(Number);
+      const {rows,kept,raw,picks}=scan(a,b,mode.value);
+      const reverse=raw[0]===2;
+      el("runResult").textContent=picks?
+        (reverse?(mode.value==="auto"?"Restarted from the right":"Right to left works"):"Left to right works"):
+        "This pass got stuck";
+      const note={
+        24:"All first choices are distinct. No rows need a decision.",
+        140:"Both ends want 7. The one that chooses second can take another prime.",
+        2184:"From the left, 2184 takes 13. That leaves 2197 = 13³ with no choice. Starting from the right gives 2184 its next choice, 2.",
+        3740:"From the right, 3757 takes 17, 3751 takes 11, 3750 takes 5 and 3744 takes 2. That leaves 3740 with nothing."
+      };
+      el("runExplain").textContent=note[a]+(kept.length?
+        " Remaining lists in order of preference."+(picks?" Bold primes are the final choices.":" Try the other direction."):"");
+      el("runRows").replaceChildren(...kept.map(i=>{
+        const line=document.createElement("div");
+        const n=document.createElement("span");
+        n.textContent=a+i;
+        line.append(n);
+        for(const p of rows[i]) {
+          const item=document.createElement(picks && picks[i]===p?"strong":"span");
+          item.textContent=p;
+          line.append(item);
+        }
+        return line;
+      }));
+      el("runFull").textContent=picks?picks.map((p,i)=>(a+i)+" → "+p).join(" · "):
+        "No complete assignment in this order. This alone cannot rule out a solution.";
+      el("runRaw").textContent="SK returned ["+raw.join(", ")+
+        "]. The first entry gives the direction (1 forward, 2 backward), followed by the chosen labels in reverse visit order. An empty list means the pass failed.";
+    }
+    el("runTerms").textContent=Object.entries(SK_NUMBERS.primeRun).map(([k,t])=>k+" := "+t).join("\n");
+    span.onchange=mode.onchange=render;
+    render();
+  })();
+
   const readMatching = Symbolic.representativeTools(SK_NUMBERS);
   const slotNames = ["A","B","C"];
   const slotInputs = [[0,1],[1,2],[0]].map((allowed, i) => {

@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=fiber1">
-  <script defer src="actions.js?v=fiber1"></script>
-  <script defer src="symbols.js?v=fiber1"></script>
-  <script defer src="numbers.js?v=fiber1"></script>
-  <script defer src="atlas.js?v=fiber1"></script>
+  <link rel="stylesheet" href="lesson.css?v=run1">
+  <script defer src="actions.js?v=run1"></script>
+  <script defer src="symbols.js?v=run1"></script>
+  <script defer src="numbers.js?v=run1"></script>
+  <script defer src="atlas.js?v=run1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -2301,6 +2301,43 @@ End reading = Ends d (L−d) R</div>
           </table>
           <p id="slotAnswer" aria-live="polite"></p>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/distinct_representatives.md">Why the failed search singles out these people ↗</a>
+        </section>
+        <section class="logicLab" id="prime-run" aria-labelledby="runTitle">
+          <h2 id="runTitle">Which end should choose first?</h2>
+          <p>Give each number a different prime divisor. Rank primes by their full powers in that number. In 24, the 2 counts as 8, so it comes before 3. Take the first free prime on each list.</p>
+          <div class="logicInputs">
+            <label>Consecutive composites
+              <select id="runSpan">
+                <option value="24,27">24–27</option>
+                <option value="140,147">140–147</option>
+                <option value="2184,2197" selected>2184–2197</option>
+                <option value="3740,3757">3740–3757</option>
+              </select>
+            </label>
+            <label>Order
+              <select id="runMode">
+                <option value="auto">Restart from the right if stuck</option>
+                <option value="forward">Left to right only</option>
+                <option value="backward">Right to left only</option>
+              </select>
+            </label>
+          </div>
+          <h3 id="runResult" aria-live="polite"></h3>
+          <p id="runExplain"></p>
+          <div id="runRows"></div>
+          <details>
+            <summary>All assignments and the SK calculation</summary>
+            <p id="runFull"></p>
+            <p>The browser ranks the primes and sets aside a row if its first choice occurs nowhere else among the remaining rows. It repeats this, then numbers the remaining primes from 1 in increasing order. SK chooses from these lists.</p>
+            <p id="runRaw"></p>
+            <p>Scan w i d n = w d I (Done i) Nil n. Both w = Scan w 1 B (Scan w 2 Back Nil). A failed pass returns n, so a retry starts with an empty list of used primes.</p>
+            <details><summary>Expanded SK terms</summary><pre class="skline" id="runTerms"></pre></details>
+          </details>
+          <details>
+            <summary>Why can we check all starting points?</summary>
+            <p>Suppose two first choices are the same prime. The smaller winning power divides the gap, at most 29 for a run of length 30. Every prime power in that number is therefore at most 29. The number divides the least common multiple of 1 through 29.</p>
+            <p>Checking those divisors and their neighbors leaves 782 runs of length at most 30 with repeated first choices. Left to right fails on 41, right to left on 4. The lists do not overlap. Longer runs are outside this check. <a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_run.md">Read the proof and checks</a></p>
+          </details>
         </section>
         <section class="logicLab" id="prime-multiplier" aria-labelledby="pxTitle">
           <h2 id="pxTitle">How small can the shared multiplier be?</h2>

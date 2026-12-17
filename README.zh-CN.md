@@ -272,6 +272,8 @@
 
 [每个人都能选到不同的位置吗？](book/zh/natural-numbers.md#每个人都能选到不同的位置吗) 连续换两次座，让第三个人坐下。如果换座失败，SK 会列出哪几个人合起来少一个位置。[改一项选择](https://tertiozhang.github.io/algebra-in-sk/#numbers/representatives)
 
+[从哪一头开始挑素数？](book/zh/natural-numbers.md#prime-run) 让连续合数各选一个不同的素因子。2184 拿走 13，2197 就无路可走。[试试从右边开始](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-run) · [长度不超过 30 的所有起点](research/prime_run.md)
+
 [给每张牌一个不同的素数，最少要同乘几？](book/zh/natural-numbers.md#给每张牌一个不同的素数最少要同乘几) 把 2、4、8、15 都乘上 21 就能分配不同的素因子。只数两次，就能排除所有更小的乘数。[换一张牌](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-multiplier) · [研究日志](研究日志.md#prime-multiplier)
 
 [只看两两的最大公因数，能找回卡片上的数吗？](book/zh/natural-numbers.md#gcd-recovery) 任意三张都说得通，四张可能矛盾。要求各张数值不同，原来的 SK 排座程序就能用来分配素数。[证明与核对](研究日志.md#gcd-recovery)
@@ -527,7 +529,7 @@ python3 -B verify.py
 
 试运行 `python3 -B research/synthesize.py k 'k=K' --body 1 --all`。待求算子 `k` 和基本组合子 `K` 分属不同类型，只有 `k = K` 通过。若没有声明 `k` 待求，它就是自由变量。
 
-`verify.py` 运行 236 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 运行 237 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 
