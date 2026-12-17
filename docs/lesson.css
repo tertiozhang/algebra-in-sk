@@ -1176,3 +1176,9 @@
 #pcTests span{background:white;padding:6px 9px;border-radius:7px;color:#146042}
 #pcTests .pending{background:#ffeadc;color:#8b3810}
 #pcOptions{display:grid;gap:5px;color:var(--sub);margin-bottom:12px}
+
+#fiberTrace,#fiberLast{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+#fiberTrace>div,#fiberLast>div{display:grid;gap:6px;padding:10px 13px;background:#f3f4fa;color:#434861;border-radius:9px;font-variant-numeric:tabular-nums}
+#fiberTrace .different{background:#d9f5e9;color:#10573e}
+#fiberLast .selected{background:#e6e3ff;color:#3e329b}
+#fiberTrace strong,#fiberLast strong{font-size:1.06rem}

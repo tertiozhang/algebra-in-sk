@@ -187,6 +187,7 @@ function select() {
     if (view === "power-arrivals") $("power-arrivals").scrollIntoView({block:"start"});
     if (view === "idempotent-splits") $("idempotent-splits").scrollIntoView({block:"start"});
     if (view === "perfect-divisors") $("perfect-divisors").scrollIntoView({block:"start"});
+    if (view === "factorial-fiber") $("factorial-fiber").scrollIntoView({block:"start"});
     if (view === "factorial-zeros") $("factorial-zeros").scrollIntoView({block:"start"});
     if (view === "patience-ranks") $("patience-ranks").scrollIntoView({block:"start"});
     if (view === "parking-flow") $("parking-flow").scrollIntoView({block:"start"});

@@ -7036,6 +7036,78 @@ Match 5 Twelve 1 0 ↝ 0
 
 `Match` takes a prime and a threshold operator. It tests whether the first index giving one or more zeros equals that prime. Its two branches above return 1 for yes and 0 for no. Bases 4 and 8 illustrate why the first index must be prime. Both first show a zero at $4!$, then give different counts at $6!$. The choice of inputs matters too. The integer 5 itself has one trailing zero in base 5 and none in base 120. Those bases agree on the entire factorial sequence. [Try the bases and targets](https://tertiozhang.github.io/algebra-in-sk/#numbers/factorial-zeros) · [All endpoint and gap proofs](../../research/factorial_zeros.md)
 
+<a id="factorial-fiber"></a>
+## Which multiplier first tells 5 and 10 apart?
+
+In the last lesson, bases 5 and 10 gave the same trailing-zero count
+for every factorial. Now multiply both numbers by the same positive
+integer. Which factorial does each product first divide? Start each
+test with the original numbers.
+
+**Write the two numbers together.** As before, `Val p m` counts factors
+of p in m!. `N` adds one and `∸` subtracts with a floor at zero.
+`Min` and `Max` take the smaller and larger number. `Equal` picks the
+first answer on a tie. `K` means no candidate yet. `Some a` remembers
+a candidate, and `Add` keeps the smaller one.
+
+```text
+Some := [a z h] h a
+Add  := [a t] t (Some a) ([b] Some (Min a b))
+Exp  := [m p u v] N ((Val p m) ∸ (Max u v))
+Try  := [m p u v t] Equal u v t (Add ((Exp m p u v) p) t)
+Separate := [m r] r (Try m) K
+FiveTen  := [h z] h 2 0 1 (h 5 1 1 z)
+```
+
+`FiveTen` gives `h` two facts. There are zero and one factors of 2 in
+5 and 10 respectively. Both have one factor of 5. Skip equal counts.
+For unequal counts, `Exp` asks how many more copies it takes to exceed
+the supply on the side that already uses more.
+
+```text
+Separate 5 FiveTen 0 I
+  →* Try 5 2 0 1 (Try 5 5 1 1 K) 0 I
+  →* Add ((Exp 5 2 0 1) 2) K 0 I
+  →* (Exp 5 2 0 1) 2
+  ↝  3 2  ↝  8
+```
+
+`5! = 120 = 2 × 2 × 2 × 3 × 5`. The number 10 already uses one 2.
+It can take two more, but a third is too many. Applying the iterator
+`3` to the doubling operation `2` doubles the number of repetitions
+three times, giving eight.
+
+| Multiplier | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| First factorial index after multiplying 5 | 5 | 5 | 5 | 5 | 10 | 5 | 7 | 5 |
+| First factorial index after multiplying 10 | 5 | 5 | 5 | 5 | 10 | 5 | 7 | 6 |
+
+At multiplier 5 both products have to wait until 10!. At multiplier 8,
+40 divides 120 while 80 has to wait until 720.
+
+**What if we could pick any pair?** Choose distinct numbers that first
+divide the same m!, with m at least 3. `Last` finds the multiplier
+needed by the hardest pair. It passes a prime and an exponent to
+another operation.
+
+```text
+Pick  := [m] Equal (N (Val 2 m)) m 3 2
+Send  := [p m h] h p (Val p m)
+Last  := [m] Send (Pick m) m
+Power := [p e] e p
+
+Last 7 Power ↝ 16          Last 8 Power ↝ 9
+Last 16 K ↝ 3              Last 16 (K I) ↝ 6
+```
+
+At index 16 we can read out 3 and 6 directly. That gives 3⁶ = 729.
+Why switch to 3? Divide m! by the chosen number. The leftover cannot
+be a multiple of m, or the number would already divide the previous
+factorial. At 16 we cannot even leave four factors of 2. This lets a
+power of 3 overtake all the allowed powers of 2.
+
+[Try a multiplier](https://tertiozhang.github.io/algebra-in-sk/#numbers/factorial-fiber) · [Why the switch occurs exactly at powers of two](../../research/factorial_fiber.md) · [Program](../../research/factorial_fiber.py)
+
 ## Which divisors can we add in two different ways?
 
 The smaller positive numbers that divide 28 evenly are **1, 2, 4, 7, 14**. Add them all: $1+2+4+7+14=28$. A number with this property is called **perfect**. Now make 21 using each card at most once. Both $7+14$ and $1+2+4+14$ work. Cross out the common 14 and the two ways reduce to the equality $7=1+2+4$.

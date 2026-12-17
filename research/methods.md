@@ -2,7 +2,7 @@
 
 [计算捷径和适用条件](shortcuts.md) · [验证入口](../verify.py) · [研究日志](../研究日志.md)
 
-按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-17 本次整理时 `verify.py` 列出的 235 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
+按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-17 本次整理时 `verify.py` 列出的 236 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
 
 在浏览器里查中文关键词或模块名。本地可在仓库根目录运行 `rg -i '进位|carry|kummer' research/{shortcuts,methods}.md`。特殊入口另见[通用合成](synthesize.py)、[联立方程](equation_holes.md)、[峰值项大小](reduction_peak.md)、[交替取整](alternating_rounds.md)、[盒子的分解长度](box_lengths.md)和[原生后端](../native/README.md)。
 
@@ -143,6 +143,7 @@
 | 组合数排名和最小阴影反演 | [colex_faces](colex_faces.py) | [说明](colex_faces.md) |
 | 停车函数的队列动作与圆环编码 | [parking_flow](parking_flow.py) | [说明](parking_flow.md) |
 | 耐心排序分堆及长度证据 | [patience_ranks](patience_ranks.py) | [说明](patience_ranks.md) |
+| 首次整除同一阶乘的两个数需要多大的乘数才能分开 | [factorial_fiber](factorial_fiber.py) | [说明](factorial_fiber.md) |
 | 从各素因子次数读任意进制的阶乘尾零 | [factorial_zeros](factorial_zeros.py) | [说明](factorial_zeros.md) |
 | 偶完全数的真因数子集等式 | [perfect_divisors](perfect_divisors.py) | [说明](perfect_divisors.md) |
 | 用幂等余数拆互素因子块 | [idempotent_splits](idempotent_splits.py) | [说明](idempotent_splits.md) |

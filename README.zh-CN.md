@@ -344,6 +344,8 @@
 
 [哪些因数之和有两种凑法？](book/zh/natural-numbers.md#哪些因数之和有两种凑法) 从 7 造出完全数 28，再从 28 读回 7。它的真因数之间只有两条消去共有项后的代换等式。[试着凑数](https://tertiozhang.github.io/algebra-in-sk/#numbers/perfect-divisors)
 
+[同时乘几，第一次看出 5 和 10 的差别？](book/zh/natural-numbers.md#factorial-fiber) 从同一个阶乘开始整除的两个数，第一次将它们分开的乘数必为素数幂。[逐个乘数比较](https://tertiozhang.github.io/algebra-in-sk/#numbers/factorial-fiber) · [为什么下标 16 比 15 容易区分](research/factorial_fiber.md)
+
 [阶乘的末尾能恰好有五个零吗？](book/zh/natural-numbers.md#阶乘的末尾能恰好有五个零吗) 两个端点给出全部答案。5、10 和 120 进制在每个阶乘上数出的零都一样，判断它们只需找第一次出现零的位置。[更换进制](https://tertiozhang.github.io/algebra-in-sk/#numbers/factorial-zeros)
 
 [哪些牌可以按递增顺序留下？](book/zh/natural-numbers.md#哪些牌可以按递增顺序留下) 每张牌只记一个堆号，就能找回一条最长选法，并证明它已经最长。同样的堆号，有时允许两种或四种选法，恰好三种却不可能。[发牌试试](https://tertiozhang.github.io/algebra-in-sk/#numbers/patience-ranks)
@@ -525,7 +527,7 @@ python3 -B verify.py
 
 试运行 `python3 -B research/synthesize.py k 'k=K' --body 1 --all`。待求算子 `k` 和基本组合子 `K` 分属不同类型，只有 `k = K` 通过。若没有声明 `k` 待求，它就是自由变量。
 
-`verify.py` 运行 235 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 运行 236 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

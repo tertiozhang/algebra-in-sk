@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=cover1">
-  <script defer src="actions.js?v=cover1"></script>
-  <script defer src="symbols.js?v=cover1"></script>
-  <script defer src="numbers.js?v=cover1"></script>
-  <script defer src="atlas.js?v=cover1"></script>
+  <link rel="stylesheet" href="lesson.css?v=fiber1">
+  <script defer src="actions.js?v=fiber1"></script>
+  <script defer src="symbols.js?v=fiber1"></script>
+  <script defer src="numbers.js?v=fiber1"></script>
+  <script defer src="atlas.js?v=fiber1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -2709,6 +2709,30 @@ End reading = Ends d (L−d) R</div>
           <h3>Does this base count like a prime?</h3>
           <p id="zerosClass"></p>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/factorial_zeros.md">Why the first zero can identify the entire sequence ↗</a>
+        </section>
+        <section class="logicLab" id="factorial-fiber" aria-labelledby="fiberTitle">
+          <h2 id="fiberTitle">How long can two numbers look the same?</h2>
+          <p class="guide">Each number below divides 5! = 120 but not 4! = 24. Multiply both by the same positive integer. Which multiplier first makes their earliest factorials differ?</p>
+          <div class="logicInputs">
+            <label>First number <select id="fiberA"></select></label>
+            <label>Second number <select id="fiberB"></select></label>
+          </div>
+          <div aria-live="polite">
+            <strong id="fiberAnswer"></strong>
+            <div id="fiberTrace"></div>
+            <p id="fiberWhy"></p>
+          </div>
+          <h3>How large a multiplier could we need?</h3>
+          <p>Consider every pair with the same first factorial m!. Look at the hardest pair to distinguish. Try 15, 16 and 17.</p>
+          <div class="logicInputs"><label>Index m <select id="fiberIndex"></select></label></div>
+          <div id="fiberLast" aria-live="polite"></div>
+          <details>
+            <summary>Why does the prime switch?</summary>
+            <p>Write each number as m! divided by a leftover factor. This factor must not be a multiple of m, or the number would already divide (m−1)!. At m = 16 the leftover can contain at most three factors of 2. Powers of 3 take over.</p>
+            <p>SK compares prime exponents for each selected pair. The browser checks the factorial indices with exact integers. For the hardest pair SK returns a prime and an exponent, which the browser then raises to a power.</p>
+            <a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/factorial_fiber.md">Read the proof</a>
+            <details><summary>Expanded SK operators</summary><p id="fiberTerms" class="mdFormula"></p></details>
+          </details>
         </section>
         <section class="logicLab" id="patience-ranks" aria-label="Increasing subsequences">
           <h2>Which cards form a longest increasing subsequence?</h2>

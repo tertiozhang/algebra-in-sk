@@ -1,6 +1,6 @@
 # Automatic SK shortcuts
 
-The [index](shortcuts.md) lists 47 ideas. Four have executable guards in
+The [index](shortcuts.md) lists 48 ideas. Four have executable guards in
 [shortcut_rules.py](shortcut_rules.py). Each one recognizes a particular
 calculation **and its readout**. No numerical answer cache is involved.
 

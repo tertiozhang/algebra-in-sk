@@ -346,6 +346,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [Which divisors can we add in two different ways?](book/en/natural-numbers.md#which-divisors-can-we-add-in-two-different-ways) Build 28 from 7, recover 7 from 28, and account for every equal pair of divisor sums with two exchanges. [Choose a target](https://tertiozhang.github.io/algebra-in-sk/#numbers/perfect-divisors)
 
+[Which multiplier first tells 5 and 10 apart?](book/en/natural-numbers.md#factorial-fiber) Two distinct numbers first dividing the same factorial separate at a prime power. [Try both numbers](https://tertiozhang.github.io/algebra-in-sk/#numbers/factorial-fiber) · [Why index 16 is easier than 15](research/factorial_fiber.md)
+
 [Can a factorial end in exactly five zeros?](book/en/natural-numbers.md#can-a-factorial-end-in-exactly-five-zeros) Two integer endpoints give every answer. Bases 5, 10 and 120 count the same zeros on every factorial, and the first nonzero reading explains why. [Change the base](https://tertiozhang.github.io/algebra-in-sk/#numbers/factorial-zeros)
 
 [Which cards can you keep in increasing order?](book/en/natural-numbers.md#which-cards-can-you-keep-in-increasing-order) Pile numbers give a longest selection and prove its length. Keep the pile numbers fixed and construct decks with the fewest or most longest selections. [Deal the cards](https://tertiozhang.github.io/algebra-in-sk/#numbers/patience-ranks)
@@ -523,7 +525,7 @@ In the [solver's notation](research/equation_holes.md#what-a-name-means), an **u
 
 Try `python3 -B research/synthesize.py k 'k=K' --body 1 --all`. Only `k = K` survives. Here `k` is an unknown operator and `K` is a primitive. In a query where `k` is undeclared, it is a free variable.
 
-`verify.py` runs 235 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 236 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

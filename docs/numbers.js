@@ -4174,6 +4174,45 @@
   perfectFactor.onchange = choosePerfect;
   choosePerfect();
 
+  (() => {
+    const tool = Symbolic.factorialFiberTools(SK_NUMBERS);
+    const a=el("fiberA"), b=el("fiberB"), n=el("fiberIndex");
+    for (const i of tool.layer) for (const sel of [a,b]) sel.add(new Option(i,i));
+    for (let m=3;m<=33;m++) n.add(new Option(m,m));
+    b.value="10";
+    n.value="16";
+    function tile(label,text,style) {
+      const cell=document.createElement("div"), title=document.createElement("strong");
+      title.textContent=label;
+      cell.append(title,text);
+      cell.className=style;
+      return cell;
+    }
+    function compare() {
+      const x=+a.value, y=+b.value, {t,trace}=tool.compare(x,y);
+      el("fiberAnswer").textContent=t ? "First difference at ×"+t : "Identical inputs · always equal";
+      el("fiberTrace").replaceChildren(...trace.map(([i,l,r])=>
+        tile("×"+i,l+"! and "+r+"!",l===r ? "" : "different")));
+      el("fiberWhy").textContent=t ?
+        "At ×"+t+", "+x*t+" first divides "+trace.at(-1)[1]+"! and "+y*t+
+        " first divides "+trace.at(-1)[2]+"!. Only one still divides 120." :
+        "Both products are equal for every multiplier. The first eight are shown.";
+    }
+    function hardest() {
+      const m=+n.value, cells=[];
+      for (let i=Math.max(3,m-1);i<=Math.min(33,m+1);i++) {
+        const {p,e,value}=tool.last(i);
+        cells.push(tile("m = "+i,p+"^"+e+" = "+value.toLocaleString("en-US"),i===m ? "selected" : ""));
+      }
+      el("fiberLast").replaceChildren(...cells);
+    }
+    a.onchange=b.onchange=compare;
+    n.onchange=hardest;
+    el("fiberTerms").textContent=tool.terms;
+    compare();
+    hardest();
+  })();
+
   const zeroTool = Symbolic.factorialZeroTools(SK_NUMBERS);
   const zerosBase = el("zerosBase"), zerosTarget = el("zerosTarget");
   for (const b of [2,3,4,5,6,8,10,12,15,20,30,40,60,120]) zerosBase.add(new Option(b,b));

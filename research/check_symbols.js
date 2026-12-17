@@ -11,6 +11,28 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const {layer,compare,last} = Symbolic.factorialFiberTools(SK_NUMBERS);
+  for(const a of layer) for(const b of layer) {
+    const {t} = compare(a,b);
+    let first=0;
+    for(let j=1;j<=8;j++) if ((120%(a*j)===0)!==(120%(b*j)===0)) {first=j;break;}
+    assert.equal(t,first);
+  }
+  for(let m=3;m<=33;m++) {
+    let total=1n, bound=1n;
+    for(let j=2;j<=m;j++) total*=BigInt(j);
+    for(let p=2;p<=m;p++) {
+      let prime=true;
+      for(let d=2;d*d<=p;d++) if(p%d===0) prime=false;
+      if(prime) for(let q=BigInt(p);total%q===0n && q%BigInt(m)!==0n;q*=BigInt(p))
+        if(q>bound) bound=q;
+    }
+    assert.equal(last(m).value,bound);
+  }
+  console.log("64 pairs with first index 5, 31 last multipliers");
+}
+
+{
   const {options,filter,left} = Symbolic.pascalCoverTools(SK_NUMBERS);
   const row = [1n];
   for (let i=1n;i<=33n;i++) row.push(row.at(-1)*(67n-i)/i);

@@ -101,6 +101,7 @@ from prufer_trees import build as prufer_tree_terms
 from parking_flow import build as parking_flow_terms
 from patience_ranks import build as patience_rank_terms
 from factorial_zeros import build as factorial_zero_terms
+from factorial_fiber import build as factorial_fiber_terms
 from perfect_divisors import build as perfect_divisor_terms
 from idempotent_splits import build as idempotent_split_terms
 from power_arrivals import build as power_arrival_terms
@@ -448,6 +449,7 @@ if __name__ == "__main__":
     numbers["parkingFlow"] = parking_flow_terms()
     numbers["patienceRanks"] = patience_rank_terms()
     numbers["factorialZeros"] = factorial_zero_terms()
+    numbers["factorialFiber"] = factorial_fiber_terms()
     numbers["perfectDivisors"] = perfect_divisor_terms()
     numbers["idempotentSplits"] = idempotent_split_terms()
     numbers["powerArrivals"] = power_arrival_terms()
