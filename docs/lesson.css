@@ -1215,3 +1215,10 @@
 #osReport p { margin:.45rem 0 0 }
 #osReport.osRejected { border-color:#ac531f; background:#fff3e9 }
 #osTerms { white-space:pre-wrap; overflow-wrap:anywhere }
+
+#shpDigits > div { display:flex; align-items:center; gap:.3rem; margin:.35rem 0; font-variant-numeric:tabular-nums }
+#shpDigits span { background:#f1f3f8; padding:.35rem 0; text-align:center; border-radius:5px; flex:1; max-width:3.25rem }
+#shpDigits span:first-child { flex:0 0 3rem; background:none; text-align:left }
+#shpDigits .shpOn { background:#d6f7eb; color:#065743; font-weight:700 }
+#shpSecond, #shpTerms { overflow-wrap:anywhere }
+#shpTerms { white-space:pre-wrap }

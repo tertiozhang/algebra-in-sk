@@ -6316,6 +6316,36 @@
     show();
   })();
 
+  (()=>{
+    const inspect=Symbolic.sharedPrimeTools(SK_NUMBERS), pair=el("shpPair");
+    function show() {
+      const [x,y]=pair.value.split(",").map(Number);
+      const {base,stride,q,rows,low,high,answer}=inspect(x,y);
+      el("shpFirst").textContent="1. "+x+" × "+y+" has "+base+(base===1n?" divisor.":" divisors.");
+      el("shpSecond").textContent=base===1n?"Both numbers must be 1. No second count is needed.":
+        "2. "+x+"^"+base+" × "+y+"^"+stride+" has "+q+" divisors. Read in base "+base+", units first.";
+      el("shpDigits").replaceChildren(...rows.map((row,i)=>{
+        const line=document.createElement("div");
+        const name=i===0?(rows.length===1?"Only":"First"):i===rows.length-1?"Last":"";
+        const label=document.createElement("span");
+        label.textContent=name;
+        line.append(label);
+        for (const digit of row) {
+          const cell=document.createElement("span");
+          cell.textContent=digit;
+          if (name && digit) cell.className="shpOn";
+          line.append(cell);
+        }
+        return line;
+      }));
+      el("shpResult").textContent=(rows.length?low+" − "+high+" = ":"")+answer+
+        (answer===1?" shared prime":" shared primes");
+    }
+    pair.onchange=show;
+    el("shpTerms").textContent=Object.entries(SK_NUMBERS.sharedPrimes).map(([k,t])=>k+" := "+t).join("\n");
+    show();
+  })();
+
   const fmRun = Symbolic.factorialTools(SK_NUMBERS);
   const fmMarks = el("fmMarks"), fmPair = el("fmPair");
   const fmLetters = "ABCD";

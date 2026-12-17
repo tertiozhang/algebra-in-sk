@@ -3208,6 +3208,55 @@ The other case depends on gaps between integers. Write f(n) = n ⊕ 1. Scale f(3
 
 [Try both operations and the rejected example](https://tertiozhang.github.io/algebra-in-sk/#numbers/ordered-sum)
 
+<a id="shared-primes"></a>
+## Can divisor counts tell us how many primes two numbers share?
+
+```text
+I := S K K         0 := K I        N := S (S (K S) K)
+Head := [r] r K Nil
+End := [g d t] t (g g) d
+Last := [r] r (End End) Nil
+Run := Fold ([d a] d (K (N a)) 0) 0
+Packed := [r] Sub (Run (Head r)) (Run (Last r))
+```
+
+Use our list and subtraction terms. `Head` takes the first row and `Last` walks to the final row. `Run` counts entries from the left up to the first zero. `Packed` subtracts the two counts.
+
+Imagine two hidden positive integers x and y. Choose how many copies of each to multiply together and ask for the number of positive divisors of the product. For instance, one copy of 6 has four divisors, 1, 2, 3 and 6. Asking about x, y and their product separately can leave us stuck.
+
+| Hidden pair | Divisors of x | Divisors of y | Divisors of xy | Shared primes |
+|---|---:|---:|---:|---|
+| 6 and 12 | 4 | 6 | 12 | 2 and 3 |
+| 8 and 12 | 4 | 6 | 12 | Only 2 |
+
+All three answers agree. Two questions chosen differently suffice. Ask about xy and call the answer B. If B is 1, both numbers must be 1. Otherwise start at 1 and double until you first pass B. Call the number of doublings L. Now ask about the product of **B copies of x and Bᴸ copies of y**.
+
+Here B is 12. Four doublings give 16, so L is 4. Use 12 copies of x and 12⁴ = 20736 copies of y. Repeatedly divide the answer by 12, writing down each remainder. Start a new row every four digits and pad the last row with zeros.
+
+| Second answer | First row | Middle row | Last row | SK reading |
+|---|---|---|---|---|
+| 860772265 | 1 2 1 0 | 3 3 0 0 | 2 0 0 0 | 3 − 1 = 2 |
+| 860772133 | 1 3 0 0 | 3 3 0 0 | 2 0 0 0 | 2 − 1 = 1 |
+
+```text
+R := [[1,2,1,0], [3,3,0,0], [2,0,0,0]]
+Packed R →* Sub (Run [1,2,1,0]) (Run [2,0,0,0])
+         →* Sub 3 1 →* 2
+```
+
+Why read the ends? The prime 2 occurs once in 6 and twice in 12. For i copies of 6 and j copies of 12 a divisor may contain anywhere from 0 to i + 2j copies of 2. That gives 1 + i + 2j choices. For 3 there are 1 + i + j choices. Multiply the counts.
+
+```text
+(1 + i + 2j)(1 + i + j)
+= (1 + 2i + i²) + (3 + 3i)j + 2j²
+```
+
+Read the coefficients in each group to see the rows above. In the first row every prime of x can supply an i. To reach the last row we must take every available j. Any prime also present in y can no longer supply an i. The loss in length counts exactly the shared primes.
+
+The second answer can be huge. What we save here is questions. The web example writes the complete answer in rows before SK reads them.
+
+[Switch pairs](https://tertiozhang.github.io/algebra-in-sk/#numbers/shared-primes) · [Why the digits fit and why one question cannot suffice](../../research/shared_primes.md)
+
 ## Can we add two unnamed primes?
 
 First give “known” and “still unknown” their own terms. `Some u` hands u to the first action. `None` returns the fallback. `Lift` applies an operation only when a value is available.

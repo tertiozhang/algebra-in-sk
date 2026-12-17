@@ -1845,6 +1845,22 @@ console.log("25 block swaps and", testedRoutes, "adjacent swap sequences");
   }
   console.log("Ordered operations, one-query selector and rejected diagonal mimic");
 }
+{
+  const inspect=Symbolic.sharedPrimeTools(SK_NUMBERS);
+  for (const [x,y,target] of [[6,12,2],[8,12,1],[12,8,1],[2,3,0],[1,1,0],[1,6,0],[30,30,3],[100,100,2]]) {
+    const r=inspect(x,y);
+    assert.equal(r.answer,target);
+    if (r.base>1n) assert.equal(r.low-r.high,target);
+    if (y===12) {
+      assert.equal(r.base,12n);
+      assert.equal(r.stride,20736n);
+      assert.equal(r.q,x===6?860772265n:860772133n);
+      assert.equal(r.rows.map(a=>a.join("")).join("/"),x===6?"1210/3300/2000":"1300/3300/2000");
+    }
+  }
+  assert.throws(()=>inspect(0,3),/1 through 100/);
+  console.log("Shared primes from two counts, including indistinguishable first answers");
+}
 const necklaces = Symbolic.necklaceTools(SK_NUMBERS);
 for (let n = 1; n <= 6; n++) {
   const {positions, counts, total} = necklaces(2, n);

@@ -2,7 +2,7 @@
 
 [计算捷径和适用条件](shortcuts.md) · [验证入口](../verify.py) · [研究日志](../研究日志.md)
 
-按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-17 本次整理时 `verify.py` 列出的 242 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
+按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-17 本次整理时 `verify.py` 列出的 243 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
 
 在浏览器里查中文关键词或模块名。本地可在仓库根目录运行 `rg -i '进位|carry|kummer' research/{shortcuts,methods}.md`。特殊入口另见[通用合成](synthesize.py)、[联立方程](equation_holes.md)、[峰值项大小](reduction_peak.md)、[交替取整](alternating_rounds.md)、[盒子的分解长度](box_lengths.md)和[原生后端](../native/README.md)。
 
@@ -76,6 +76,7 @@
 | 固定乘法，用移动算子实现带逆元的加法 | [prime_addition](prime_addition.py) | [说明](prime_addition.md) |
 | 用乘法和加 1 恢复隐藏加法 | [recover_sum](recover_sum.py) | [说明](recover_sum.md) |
 | 保序运算的一次询问判别 | [ordered_sum](ordered_sum.py) | [说明](ordered_sum.md) |
+| 两次约数计数读出共同素因子种数 | [shared_primes](shared_primes.py) | [说明](shared_primes.md) |
 | 用阶乘标记辨认素数方向 | [factorial_marks](factorial_marks.py) | [说明](factorial_marks.md) |
 | 用对称量做无减法乘方 | [symmetric_card](symmetric_card.py) | [说明](symmetric_card.md) |
 | 用对称读数区分无序余数对 | [residue_pairs](residue_pairs.py) | [说明](residue_pairs.md) |
