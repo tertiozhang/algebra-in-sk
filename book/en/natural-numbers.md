@@ -8136,6 +8136,36 @@ Power 24 2 4 ↝ 16
 
 Among all positive moduli, only **8 and 24** require raising the exponent of the unit group, from 2 to 4 in both cases. The proof covers arbitrarily large moduli. [Change the power at each step](https://tertiozhang.github.io/algebra-in-sk/#numbers/power-arrivals) · [Why only two exceptions occur](../../research/power_arrivals.md)
 
+<a id="power-meetings"></a>
+## Same arrival times. Same paths?
+
+```text
+M     := [a d] Sub a d
+Odd   := [a d u] LE (M a d) (A (Order 2 d) 2) 1 (Rem (d u) (M a d 2))
+Land  := [a d u] B (Odd a d u) (d 2)
+Meet  := [a d b] LE a (A d (A (Order 2 d) b))
+```
+
+At each step raise the current number to power d and keep its remainder modulo 2ᵃ. Start at twice an odd number, 2u, with d positive, even and less than a. `Land a d u` computes the first stop. Use A for addition, B for multiplication, Sub for subtraction, Rem for remainder and LE for “at most”. `Order 2 d` counts how often we can divide d by 2 without a remainder.
+
+Remember that a natural number can act on another number. `d u` gives u to power d, and `d 2` gives 2 to power d. Pull out the factor 2ᵈ. For the odd part we only need the remainder modulo 2 to power a−d. When the remainder must be 1, `Odd` selects 1 directly. For example, every odd square leaves remainder 1 on division by 8.
+
+Take a = 11, so we divide by 2048. To start at 2 and 6 use u = 1 and 3.
+
+```text
+Land 11  6 1 ⇒   64       Land 11  6 3 ⇒ 1600
+Land 11 10 1 ⇒ 1024       Land 11 10 3 ⇒ 1024
+
+Meet 11  6 2 ⇒ LE 11 (6 + 1 + 2)  ⇒ no
+Meet 11 10 2 ⇒ LE 11 (10 + 1 + 2) ⇒ yes
+```
+
+Both paths reach 0 after two steps. Power 6 sends them through 64 and 1600 separately. Power 10 brings them together at 1024 one step earlier. Looking only every second step hides the difference.
+
+`Meet` asks if 2 and `2 × (2ᵇ − 1)` meet after one step, for b at least 2. Taking b = 2 gives our pair 2 and 6. Addition and comparison suffice once we have counted the factors of 2. If each reply selects the next b, [three questions distinguish eight diagrams](../../research/power_meetings.md). A fixed list needs at least seven.
+
+[Change the time interval](https://tertiozhang.github.io/algebra-in-sk/#numbers/power-meetings) · [Code and checks](../../research/power_meetings.py)
+
 ## How can a route describe an integer solution?
 
 Look for three positive integers $x,y,z$ in increasing or equal order such that $x^2+y^2+z^2=3xyz$. For $(1,2,5)$ both sides equal 30. A solution is called a **Markov triple**. Keep 2 and 5 and replace 1 by $3\times2\times5-1=29$. This gives another solution, $(2,5,29)$. Replacing 29 by the same rule gives back 1.

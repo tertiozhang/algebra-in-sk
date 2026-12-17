@@ -374,6 +374,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [How can a route describe an integer solution?](book/en/natural-numbers.md#how-can-a-route-describe-an-integer-solution) Read a Markov triple as a route, then run it by replacing coordinates or composing functions on columns. [Compare the realizations](https://tertiozhang.github.io/algebra-in-sk/#numbers/markov-routes)
 
+[Same arrival times. Same paths?](book/en/natural-numbers.md#power-meetings) Modulo 2048, powers 6 and 10 agree on every destination and arrival time but disagree on when paths meet. [Change the time interval](https://tertiozhang.github.io/algebra-in-sk/#numbers/power-meetings) · [Classification and query bounds](research/power_meetings.md)
+
 [Can squaring skip a power?](book/en/natural-numbers.md#can-squaring-skip-a-power) Recover the unique idempotent among all positive powers and decide whether repeated squaring hits it. Only moduli 8 and 24 need a common exponent larger than that of the unit group. [Compare the orbits](https://tertiozhang.github.io/algebra-in-sk/#numbers/power-arrivals)
 
 [Which residues can tell factors apart?](book/en/natural-numbers.md#which-residues-can-tell-factors-apart) Recover coprime factors from a residue that survives squaring. Two such residues can distinguish four prime-power factors. [Change the residues](https://tertiozhang.github.io/algebra-in-sk/#numbers/idempotent-splits)
@@ -559,7 +561,7 @@ In the [solver's notation](research/equation_holes.md#what-a-name-means), an **u
 
 Try `python3 -B research/synthesize.py k 'k=K' --body 1 --all`. Only `k = K` survives. Here `k` is an unknown operator and `K` is a primitive. In a query where `k` is undeclared, it is a free variable.
 
-`verify.py` runs 258 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 259 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

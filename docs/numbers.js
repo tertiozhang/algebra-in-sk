@@ -4212,6 +4212,65 @@
   arrivalModulus.onchange = arrivalStride.onchange = drawArrival;
   drawArrival();
 
+  (()=>{
+    const tool=Symbolic.powerMeetingTools(SK_NUMBERS);
+    const stride=el("pmtStride"), power=el("pmtPower");
+    function picture(svg,mid) {
+      const full=stride.value==="1", same=mid[0]===mid[1];
+      svg.replaceChildren();
+      function add(tag,attrs,text) {
+        const node=document.createElementNS(svg.namespaceURI,tag);
+        for(const [k,v] of Object.entries(attrs)) node.setAttribute(k,v);
+        if(text!==undefined) node.textContent=text;
+        svg.append(node);
+      }
+      function point(x,y,label) {
+        add("rect",{x:x-32,y:y-18,width:64,height:36,rx:12,fill:"white",stroke:"#a6adc1"});
+        add("text",{x,y:y+5,fill:"#242f47","text-anchor":"middle","font-size":16},label);
+      }
+      function arrow(x1,y1,x2,y2) {
+        add("line",{x1,y1,x2,y2,stroke:"#616aa0","stroke-width":2});
+        add("path",{d:"M0 0 L-9 -5 L-9 5Z",fill:"#616aa0",
+          transform:"translate("+x2+" "+y2+") rotate("+Math.atan2(y2-y1,x2-x1)*180/Math.PI+")"});
+      }
+      [30,98].forEach((y,i)=>{
+        point(36,y,2+i*4);
+        if(!full) arrow(69,y,230,64);
+        else {
+          arrow(69,y,116,same?64:y);
+          if(!same||!i) {
+            point(150,same?64:y,mid[i]);
+            arrow(183,same?64:y,230,64);
+          }
+        }
+      });
+      point(264,64,0);
+      svg.setAttribute("aria-label",[2,6].map((x,i)=>x+" to "+(full?mid[i]+" to ":"")+"0").join(". "));
+    }
+    function draw() {
+      picture(el("pmtSix"),tool.six);
+      picture(el("pmtTen"),tool.ten);
+      el("pmtResult").textContent=stride.value==="1"?
+        "Power 6 keeps the paths apart for one more step. Power 10 sends both to 1024 immediately.":
+        "Both pictures now look identical. The missing step held the only difference for this pair.";
+    }
+    function solve() {
+      const {tests,rank}=tool.inspect(+power.value);
+      el("pmtQueries").replaceChildren(...tests.map(({b,hit})=>{
+        const li=document.createElement("li");
+        li.textContent="b = "+b+". Do 2 and "+(2*(2**b-1)).toLocaleString("en-US")+" meet? "+(hit==="yes"?"Yes.":"No.");
+        return li;
+      }));
+      el("pmtRank").textContent="Diagram "+rank+" of 8 · Power "+tool.exponents[rank-1];
+    }
+    tool.exponents.forEach(d=>power.add(new Option(d,d)));
+    el("pmtTerms").textContent=Object.entries(SK_NUMBERS.powerMeetings.terms).map(([k,v])=>k+" := "+v).join("\n");
+    stride.onchange=draw;
+    power.onchange=solve;
+    draw();
+    solve();
+  })();
+
   const splitTool = Symbolic.idempotentTools(SK_NUMBERS);
   const splitFirst = el("splitFirst"), splitSecond = el("splitSecond");
   function drawSplits() {

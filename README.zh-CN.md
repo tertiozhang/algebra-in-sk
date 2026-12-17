@@ -372,6 +372,8 @@
 
 [怎样用一条路线写出一组整数解？](book/zh/natural-numbers.md#怎样用一条路线写出一组整数解) 同一条 LR 路线既能更新马尔可夫方程的三个数，也能合成两个作用在数对上的 SK 函数。沿唯一的回程读回地址。[切换路线](https://tertiozhang.github.io/algebra-in-sk/#numbers/markov-routes)
 
+[一样久到达，路上也一样吗？](book/zh/natural-numbers.md#power-meetings) 模 2048 时六次方和十次方让每个起点同时到达各自的终点，但两条路径合并的时间可以不同。[切换观察间隔](https://tertiozhang.github.io/algebra-in-sk/#numbers/power-meetings) · [分类和提问下界](research/power_meetings.md)
+
 [平方会错过哪个余数？](book/zh/natural-numbers.md#平方会错过哪个余数) 模 56 时，2 的三次方是幂等元 8，反复平方却永远错过它。对所有底数共同求指数时，只有模 8 和模 24 需要把单位群的指数提高。[换一种步子](https://tertiozhang.github.io/algebra-in-sk/#numbers/power-arrivals)
 
 [哪些余数能把因子分开？](book/zh/natural-numbers.md#哪些余数能把因子分开) 从一个平方后不变的余数读出两组互素因子，再看两个余数怎样分开四种素数幂。[更换余数](https://tertiozhang.github.io/algebra-in-sk/#numbers/idempotent-splits)
@@ -561,7 +563,7 @@ python3 -B verify.py
 
 试运行 `python3 -B research/synthesize.py k 'k=K' --body 1 --all`。待求算子 `k` 和基本组合子 `K` 分属不同类型，只有 `k = K` 通过。若没有声明 `k` 待求，它就是自由变量。
 
-`verify.py` 运行 258 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 运行 259 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

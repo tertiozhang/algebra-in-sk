@@ -8095,6 +8095,36 @@ Power 24 2 4 ↝ 16
 
 在所有正模数里，只有 **8 和 24** 必须把单位群的指数再提高，两者都是从 2 提高到 4。这个结论对任意大的模数都有证明。[试着换步子](https://tertiozhang.github.io/algebra-in-sk/#numbers/power-arrivals) · [为什么只有两个例外](../../research/power_arrivals.md)
 
+<a id="power-meetings"></a>
+## 一样久到达，路上也一样吗？
+
+```text
+M     := [a d] Sub a d
+Odd   := [a d u] LE (M a d) (A (Order 2 d) 2) 1 (Rem (d u) (M a d 2))
+Land  := [a d u] B (Odd a d u) (d 2)
+Meet  := [a d b] LE a (A d (A (Order 2 d) b))
+```
+
+每次把当前数取 d 次方，再除以 2ᵃ 留下余数。先看两倍奇数 2u，d 取比 a 小的正偶数。`Land a d u` 算走一步到哪里。沿用 A 加法、B 乘法、Sub 减法、Rem 取余和 LE 小于等于。`Order 2 d` 数 d 能连续除以 2 多少次。
+
+记得自然数自己能做动作吗？`d u` 就是 u 的 d 次方，`d 2` 就是 2 的 d 次方。先把 2ᵈ 提出来，只要把奇数部分除以 2 的 a−d 次方取余。若这个余数必为 1，`Odd` 直接选 1。比如任何奇数的平方除以 8 都余 1。
+
+取 a = 11，也就是除以 2048。从 2 和 6 出发，u 分别为 1 和 3。
+
+```text
+Land 11  6 1 ⇒   64       Land 11  6 3 ⇒ 1600
+Land 11 10 1 ⇒ 1024       Land 11 10 3 ⇒ 1024
+
+Meet 11  6 2 ⇒ LE 11 (6 + 1 + 2)  ⇒ no
+Meet 11 10 2 ⇒ LE 11 (10 + 1 + 2) ⇒ yes
+```
+
+两条路都会在第二步到 0。六次方让两条路分别经过 64 和 1600，十次方让它们在 1024 提前相遇。只看每两步的结果，就看不到这次区别了。
+
+`Meet` 只问 2 和 `2 × (2ᵇ − 1)` 走一步后是否相等，这里 b 至少为 2。取 b = 2 正好问到 2 和 6。它用加法和比较就能回答。把回答拿来决定下一次选哪个 b，[八种图形只要问三次](../../research/power_meetings.md)。若提前列好全部问题，至少要七次。
+
+[切换观察间隔](https://tertiozhang.github.io/algebra-in-sk/#numbers/power-meetings) · [程序和复核](../../research/power_meetings.py)
+
 ## 怎样用一条路线写出一组整数解？
 
 找三个正整数，从小到大写成 $x,y,z$，使 $x^2+y^2+z^2=3xyz$。例如 $(1,2,5)$ 是一组解，左右两边都等于 30。这样的三元组叫作**马尔可夫三元组**。留下 2 和 5，把 1 换成 $3\times2\times5-1=29$，又得到一组解 $(2,5,29)$。再用 29 去换，就会拿回 1。

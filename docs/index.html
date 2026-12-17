@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=split1">
-  <script defer src="actions.js?v=split1"></script>
-  <script defer src="symbols.js?v=split1"></script>
-  <script defer src="numbers.js?v=split1"></script>
-  <script defer src="atlas.js?v=split1"></script>
+  <link rel="stylesheet" href="lesson.css?v=meet1">
+  <script defer src="actions.js?v=meet1"></script>
+  <script defer src="symbols.js?v=meet1"></script>
+  <script defer src="numbers.js?v=meet1"></script>
+  <script defer src="atlas.js?v=meet1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -2769,6 +2769,27 @@ End reading = Ends d (L−d) R</div>
           <label>Power at each step <select id="arrivalStride"><option selected>2</option><option>3</option><option>4</option><option>6</option></select></label>
           <p id="arrivalFirst"></p><p id="arrivalPath" aria-live="polite"></p><p id="arrivalCommon"></p>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/power_arrivals.md">Why only moduli 8 and 24 need a larger common exponent ↗</a>
+        </section>
+        <section class="logicLab" id="power-meetings" aria-labelledby="pmtTitle">
+          <h2 id="pmtTitle">Same arrival times. Same paths?</h2>
+          <p>Start anywhere from 0 to 2047. Raise the number to a fixed power and keep the remainder after division by 2048. Powers 6 and 10 take every starting number to the same destination in the same number of steps. Watch where 2 and 6 meet.</p>
+          <div class="logicInputs">
+            <label>Show <select id="pmtStride"><option value="1">Every step</option><option value="2">Every second step</option></select></label>
+          </div>
+          <div class="cprCards" id="pmtPictures">
+            <div><strong>Power 6</strong><svg viewBox="0 0 300 128" role="img" id="pmtSix"></svg></div>
+            <div><strong>Power 10</strong><svg viewBox="0 0 300 128" role="img" id="pmtTen"></svg></div>
+          </div>
+          <p id="pmtResult" aria-live="polite"></p>
+          <details>
+            <summary>Can three questions distinguish eight diagrams?</summary>
+            <p>Now work modulo 2⁵⁹. The eight powers below still give the same arrival times. The SK decision tree sees only a function that compares two paths. Each reply chooses the next pair.</p>
+            <label>Power <select id="pmtPower"></select></label>
+            <div aria-live="polite"><ol id="pmtQueries"></ol><p id="pmtRank"></p></div>
+            <p>Each question asks whether 2 and 2(2ᵇ − 1) meet after one step. A yes rules out the lower half of the remaining powers. A no rules out the upper half. A fixed list would need seven questions.</p>
+            <details><summary>Expanded SK terms</summary><pre class="skline" id="pmtTerms"></pre></details>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/power_meetings.md">Why the first disagreement disappears after two steps</a>
         </section>
         <section class="logicLab" id="idempotent-splits" aria-label="Idempotent residues">
           <h2>Which factors can two residues tell apart?</h2>

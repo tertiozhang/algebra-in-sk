@@ -2,7 +2,7 @@
 
 [计算捷径和适用条件](shortcuts.md) · [验证入口](../verify.py) · [研究日志](../研究日志.md)
 
-按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-18 本次整理时 `verify.py` 列出的 258 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
+按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-18 本次整理时 `verify.py` 列出的 259 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
 
 在浏览器里查中文关键词或模块名。本地可在仓库根目录运行 `rg -i '进位|carry|kummer' research/{shortcuts,methods}.md`。特殊入口另见[通用合成](synthesize.py)、[联立方程](equation_holes.md)、[峰值项大小](reduction_peak.md)、[交替取整](alternating_rounds.md)、[盒子的分解长度](box_lengths.md)和[原生后端](../native/README.md)。
 
@@ -169,6 +169,7 @@
 | 偶完全数的真因数子集等式 | [perfect_divisors](perfect_divisors.py) | [说明](perfect_divisors.md) |
 | 用幂等余数拆互素因子块 | [idempotent_splits](idempotent_splits.py) | [说明](idempotent_splits.md) |
 | 首个幂等幂与后续乘方轨道 | [power_arrivals](power_arrivals.py) | [说明](power_arrivals.md) |
+| 各起点到达时间相同，如何辨认不同的路径汇合方式 | [power_meetings](power_meetings.py) | [偶次方、二步同构和最少询问次数](power_meetings.md) |
 | 把 Markov 解的路径用作数字或列操作 | [markov_routes](markov_routes.py) | [说明](markov_routes.md) |
 | 用带符号因子流读分圆多项式系数 | [cyclotomic_streams](cyclotomic_streams.py) | [说明](cyclotomic_streams.md) |
 | 用有限前缀判定无限周期流相等 | [exact_covers](exact_covers.py) | [说明](exact_covers.md) |
