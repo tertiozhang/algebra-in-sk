@@ -122,6 +122,8 @@
 
 [只数约数，能认出共用的素数有几种吗？](book/zh/natural-numbers.md#shared-primes) 分别问两个数及其乘积可能失手。先问乘积，再按答案选幂，两次就能复原所有素因子在两边的重数，只差名字。[读出共同种数](https://tertiozhang.github.io/algebra-in-sk/#numbers/shared-primes) · [证明和边界](research/shared_primes.md)
 
+[每一对都一样，合起来也一样吗？](book/zh/natural-numbers.md#common-primes) 每一对的所有约数计数都相同，三个数却可能没有共同素因子。对无平方因子数，一次联合询问足够。[比较两盒数](https://tertiozhang.github.io/algebra-in-sk/#numbers/common-primes) · [最少总份数的证明](research/common_primes.md)
+
 [不知道两个素数的名字也能求和吗](book/zh/natural-numbers.md#不知道两个素数的名字也能求和吗) 两个点都未认出，和却已经确定。[试着标出几个阶乘](https://tertiozhang.github.io/algebra-in-sk/#numbers/factorial-marks) · [无穷多个标记为何足够](研究日志.md#L5813)。
 
 [除了和与积还该保存什么](book/zh/natural-numbers.md#除了和与积还该保存什么) 存下差的平方，就能只用加乘更新两个数的任意次幂的和、积与差的平方。[改变次数](https://tertiozhang.github.io/algebra-in-sk/#numbers/symmetric-card) · [为什么第四次方就能选出唯一的多项式](研究日志.md#L5885)。
@@ -541,7 +543,7 @@ python3 -B verify.py
 
 试运行 `python3 -B research/synthesize.py k 'k=K' --body 1 --all`。待求算子 `k` 和基本组合子 `K` 分属不同类型，只有 `k = K` 通过。若没有声明 `k` 待求，它就是自由变量。
 
-`verify.py` 运行 243 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 运行 244 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

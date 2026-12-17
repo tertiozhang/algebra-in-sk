@@ -221,6 +221,7 @@ function select() {
     if (view === "recover-sum") $("recover-sum").scrollIntoView({block:"start"});
     if (view === "ordered-sum") $("ordered-sum").scrollIntoView({block:"start"});
     if (view === "shared-primes") $("shared-primes").scrollIntoView({block:"start"});
+    if (view === "common-primes") $("common-primes").scrollIntoView({block:"start"});
     if (view === "factorial-marks") $("factorial-marks").scrollIntoView({block:"start"});
     if (view === "symmetric-card") $("symmetric-card").scrollIntoView({block:"start"});
     if (view === "residue-pairs") $("residue-pairs").scrollIntoView({block:"start"});

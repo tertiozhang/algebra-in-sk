@@ -124,6 +124,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [Can divisor counts tell us how many primes two numbers share?](book/en/natural-numbers.md#shared-primes) Three familiar counts can fail. Two adaptive counts recover the paired exponents up to renaming. [Read the two ends](https://tertiozhang.github.io/algebra-in-sk/#numbers/shared-primes) · [Proof and limits](research/shared_primes.md)
 
+[If every pair agrees, must the triples agree?](book/en/natural-numbers.md#common-primes) All pairwise divisor counts can agree while the common primes differ. For squarefree inputs one joint question suffices. [Compare two boxes](https://tertiozhang.github.io/algebra-in-sk/#numbers/common-primes) · [Optimal total weight](research/common_primes.md)
+
 [Can we add two unnamed primes?](book/en/natural-numbers.md#can-we-add-two-unnamed-primes) Two primes may have a known sum while their names remain uncertain. [Choose factorial marks](https://tertiozhang.github.io/algebra-in-sk/#numbers/factorial-marks) · [Proof and limits](research/factorial_marks.md).
 
 [What should we save besides the sum and product?](book/en/natural-numbers.md#what-should-we-save-besides-the-sum-and-product) The squared gap lets one SK term raise both hidden numbers to any natural power. [Try the calculation](https://tertiozhang.github.io/algebra-in-sk/#numbers/symmetric-card) · [Why the fourth power decides uniqueness](research/symmetric_card.md).
@@ -539,7 +541,7 @@ In the [solver's notation](research/equation_holes.md#what-a-name-means), an **u
 
 Try `python3 -B research/synthesize.py k 'k=K' --body 1 --all`. Only `k = K` survives. Here `k` is an unknown operator and `K` is a primitive. In a query where `k` is undeclared, it is a free variable.
 
-`verify.py` runs 243 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 244 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

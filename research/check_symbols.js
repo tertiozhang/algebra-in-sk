@@ -1861,6 +1861,24 @@ console.log("25 block swaps and", testedRoutes, "adjacent swap sequences");
   assert.throws(()=>inspect(0,3),/1 through 100/);
   console.log("Shared primes from two counts, including indistinguishable first answers");
 }
+{
+  const {count,solve,general}=Symbolic.commonPrimeTools(SK_NUMBERS);
+  for(const [model,total,shared] of [["triangle",48,0],["star",60,1],["double",25,2]]) {
+    const r=solve(model);
+    assert.equal(r.divisors,total);
+    assert.equal(r.shared,shared);
+    assert.equal(general(model),shared);
+  }
+  for(let i=0;i<=3;i++) for(let j=0;j<=3;j++) {
+    for(const powers of [[i,j,0],[i,0,j],[0,i,j]]) {
+      for(const key of ["triangle","star"]) assert.equal(count(key,...powers),(1+i)*(1+j)*(1+i+j));
+    }
+  }
+  assert.equal(count("rejected",1,1,2),5);
+  assert.throws(()=>solve("rejected"),/Squarefree/);
+  assert.throws(()=>general("rejected"),/Squarefree/);
+  console.log("Three-way intersection, pair ambiguity and squarefree guard");
+}
 const necklaces = Symbolic.necklaceTools(SK_NUMBERS);
 for (let n = 1; n <= 6; n++) {
   const {positions, counts, total} = necklaces(2, n);

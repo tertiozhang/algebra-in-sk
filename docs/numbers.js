@@ -6346,6 +6346,30 @@
     show();
   })();
 
+  (()=>{
+    const {count,solve}=Symbolic.commonPrimeTools(SK_NUMBERS);
+    const pair=el("cprPair"), powers=el("cprPowers");
+    function show() {
+      const ij=[0,0,0], pos=Array.from(pair.value,Number);
+      const [i,j]=powers.value.split(",").map(Number);
+      ij[pos[0]]=i;
+      ij[pos[1]]=j;
+      for(const [key,id,z] of [["triangle","cprTriangle",15],["star","cprStar",14]]) {
+        const ns=[6,10,z];
+        el(id).textContent=ns[pos[0]]+"^"+i+" × "+ns[pos[1]]+"^"+j+" has "+count(key,...ij)+" divisors.";
+      }
+    }
+    pair.onchange=powers.onchange=show;
+    show();
+    for(const [key,label] of [["triangle","A"],["star","B"]]) {
+      const {divisors,shared}=solve(key);
+      el("cpr"+label).textContent=label+" · "+divisors+" divisors → "+shared+" shared prime"+(shared===1?"":"s");
+    }
+    el("cprLimit").textContent="Rejected input · (4, 1, 2) gives "+count("rejected",1,1,2)+
+      " divisors but shares no prime. The factor 2 occurs twice in 4, breaking the squarefree condition.";
+    el("cprTerms").textContent=Object.entries(SK_NUMBERS.commonPrimes).map(([k,t])=>k+" := "+t).join("\n");
+  })();
+
   const fmRun = Symbolic.factorialTools(SK_NUMBERS);
   const fmMarks = el("fmMarks"), fmPair = el("fmPair");
   const fmLetters = "ABCD";

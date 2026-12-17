@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=share1">
-  <script defer src="actions.js?v=share1"></script>
-  <script defer src="symbols.js?v=share1"></script>
-  <script defer src="numbers.js?v=share1"></script>
-  <script defer src="atlas.js?v=share1"></script>
+  <link rel="stylesheet" href="lesson.css?v=common1">
+  <script defer src="actions.js?v=common1"></script>
+  <script defer src="symbols.js?v=common1"></script>
+  <script defer src="numbers.js?v=common1"></script>
+  <script defer src="atlas.js?v=common1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -3537,6 +3537,35 @@ Fix j t c = c (Cut j) t</p>
             <details><summary>Expanded SK terms</summary><pre class="skline" id="shpTerms"></pre></details>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/shared_primes.md">Why one count cannot always suffice</a>
+        </section>
+        <section class="logicLab" id="common-primes" aria-labelledby="cprTitle">
+          <h2 id="cprTitle">Can every pair agree and the triples differ?</h2>
+          <p>Two boxes each hold three squarefree numbers. Each prime occurs at most once per number. Choose two positions and ask how many divisors their powered product has.</p>
+          <div class="logicInputs">
+            <label>Positions
+              <select id="cprPair"><option value="01">x and y</option><option value="02">x and z</option><option value="12">y and z</option></select>
+            </label>
+            <label>Powers
+              <select id="cprPowers"><option>1,1</option><option>1,2</option><option>2,3</option><option>3,1</option></select>
+            </label>
+          </div>
+          <div class="cprCards" aria-live="polite">
+            <div><strong>A · 6, 10, 15</strong><p id="cprTriangle"></p></div>
+            <div><strong>B · 6, 10, 14</strong><p id="cprStar"></p></div>
+          </div>
+          <p>Every pair has one shared prime and one extra prime on each side. For any powers i and j, both boxes give (1 + i)(1 + j)(1 + i + j).</p>
+          <details>
+            <summary>Ask about all three at once</summary>
+            <p>Count the divisors of xyz². Then count how many times 5 divides that answer.</p>
+            <div class="cprCards">
+              <div><strong id="cprA"></strong><p>Each pair shares a different prime. The three pairs share 2, 3 and 5 in turn.</p></div>
+              <div><strong id="cprB"></strong><p>The same prime, 2, occurs in every number.</p></div>
+            </div>
+            <p>Only a prime in all three numbers reaches exponent 1 + 1 + 2 = 4. It supplies five choices for a divisor. Every other prime supplies fewer than five.</p>
+            <p id="cprLimit"></p>
+            <details><summary>Expanded SK terms</summary><pre class="skline" id="cprTerms"></pre></details>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/common_primes.md">Why four copies are optimal and how to handle more numbers</a>
         </section>
         <section class="logicLab" id="factorial-marks" aria-label="Anonymous primes and factorial marks">
           <h2>Can you know a sum before you know its terms?</h2>

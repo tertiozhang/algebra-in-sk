@@ -3257,6 +3257,52 @@ The second answer can be huge. What we save here is questions. The web example w
 
 [Switch pairs](https://tertiozhang.github.io/algebra-in-sk/#numbers/shared-primes) · [Why the digits fit and why one question cannot suffice](../../research/shared_primes.md)
 
+<a id="common-primes"></a>
+## If every pair agrees, must the triples agree?
+
+```text
+I := S K K       0 := K I       N := S (S (K S) K)
+Strip := [g p n] DivMod n p ([q r] r (K 0) (N (g g p q)))
+Order := Strip Strip
+Triple := [d] Order 5 (d 1 1 2)
+```
+
+Here `d i j h` answers a question. Multiply i copies of the first number, j copies of the second and h copies of the third. How many positive divisors does the result have? `Order p n` counts how many times we can divide positive n by p exactly, for p at least 2. `DivMod` passes the quotient q and remainder r to the next action. A nonzero remainder stops the count at zero. Otherwise count one step and repeat with the quotient.
+
+Compare two boxes. In each number, each prime occurs at most once. Such numbers are called **squarefree**. For example, 6 = 2 × 3 qualifies, while 4 = 2 × 2 does not.
+
+| Box | x | y | z | Shared by x, y | Shared by x, z | Shared by y, z |
+|---|---|---|---|---|---|---|
+| A | 2 × 3 | 2 × 5 | 3 × 5 | 2 | 3 | 5 |
+| B | 2 × 3 | 2 × 5 | 2 × 7 | 2 | 2 | 2 |
+
+Cover up the prime names. Each pair has one prime on the left alone, one on the right alone, and one in common. Even applying the previous method to every pair cannot tell us whether the shared prime is always the same one.
+
+Take one copy each of x and y and two of z. A prime in all three occurs four times. A divisor may contain 0, 1, 2, 3 or 4 copies, giving **five choices**. Every other prime occurs at most three times and contributes 2, 3 or 4 choices. When we multiply the counts, only a prime shared by all three can contribute a factor of 5.
+
+```text
+Dₐ 1 1 2 →* 48        Dᵦ 1 1 2 →* 60
+Triple Dₐ →* Order 5 48 →* 0
+Triple Dᵦ →* Order 5 60 →* N (Order 5 12) →* 1
+```
+
+The first box gives 48, which leaves a remainder on division by 5. The second gives 60. Divide once by 5 to get 12, then stop. If all three numbers are 6, the product has 25 divisors. Two divisions correspond to the primes 2 and 3.
+
+**Why take an extra copy of z?** Starting with no information, taking one copy of each turns (2,2,2) and (2,3,1) into 8 and 6. Both have four divisors, yet only the first triple shares a prime. If we already know all three pairwise counts of shared primes, the proof gives a different method.
+
+**What about more numbers?** Let `Prime` pick the left choice for a prime and the right choice otherwise. `After r` looks for a prime starting just above r. Now `d h` uses one copy of each earlier number and h copies of the last.
+
+```text
+Seek   := [g n] Prime n n (g g (N n))
+After  := [r] Seek Seek (N r)
+Ask    := [r d p] Order p (d (Sub p r))
+Common := [r d] Ask r d (After r)
+```
+
+For five numbers the next prime is 7. Take 7 − 5 = 2 copies of the last number, giving six copies in total. Count factors of 7 in the answer to learn how many distinct primes divide all five numbers.
+
+[Change the pair and the powers](https://tertiozhang.github.io/algebra-in-sk/#numbers/common-primes) · [Why the total number of copies is optimal for a single question](../../research/common_primes.md)
+
 ## Can we add two unnamed primes?
 
 First give “known” and “still unknown” their own terms. `Some u` hands u to the first action. `None` returns the fallback. `Lift` applies an operation only when a value is available.
