@@ -6296,6 +6296,26 @@
     show();
   })();
 
+  (()=>{
+    const inspect=Symbolic.orderedSumTools(SK_NUMBERS);
+    const model=el("osModel"), pair=el("osPair");
+    function show() {
+      const [x,y]=pair.value.split(",").map(Number);
+      const {diagonal,choice,direct,rebuilt,left,right}=inspect(model.value,x,y);
+      const rejected=left!==right;
+      el("osReport").classList.toggle("osRejected",rejected);
+      el("osChoice").textContent=(rejected?"Rejected · ":"")+"1 ⊕ 1 = "+diagonal+
+        (rejected?" would suggest ":" identifies ")+(choice==="add"?"addition":"maximum");
+      el("osCheck").textContent=x+" ⊕ "+y+" gives "+direct+". The selected rule gives "+rebuilt+".";
+      el("osLaw").textContent="(1 ⊕ 1) ⊕ 2 = "+left+" and 1 ⊕ (1 ⊕ 2) = "+right+
+        (rejected?". This breaks associativity, even if the selected pair agrees.":
+          ". This example illustrates the law. The proof covers all inputs.");
+    }
+    model.onchange=pair.onchange=show;
+    el("osTerms").textContent=Object.entries(SK_NUMBERS.orderedSum).map(([k,t])=>k+" := "+t).join("\n");
+    show();
+  })();
+
   const fmRun = Symbolic.factorialTools(SK_NUMBERS);
   const fmMarks = el("fmMarks"), fmPair = el("fmPair");
   const fmLetters = "ABCD";

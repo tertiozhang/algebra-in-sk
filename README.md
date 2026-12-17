@@ -120,6 +120,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [Can we find a sum by asking only about adding one?](book/en/natural-numbers.md#recover-sum) Four answers verify a guess. [Reveal the clues](https://tertiozhang.github.io/algebra-in-sk/#numbers/recover-sum) · [Why finding the answer takes an unbounded number of queries in the worst case](research/recover_sum.md#lower-bound)
 
+[Can one question tell us how to calculate?](book/en/natural-numbers.md#ordered-sum) With ordinary multiplication and order, associativity, identity 0, scaling and monotonicity leave only addition and maximum. Commutativity follows. [Ask for 1 ⊕ 1](https://tertiozhang.github.io/algebra-in-sk/#numbers/ordered-sum) · [Discrete proof](research/ordered_sum.md)
+
 [Can we add two unnamed primes?](book/en/natural-numbers.md#can-we-add-two-unnamed-primes) Two primes may have a known sum while their names remain uncertain. [Choose factorial marks](https://tertiozhang.github.io/algebra-in-sk/#numbers/factorial-marks) · [Proof and limits](research/factorial_marks.md).
 
 [What should we save besides the sum and product?](book/en/natural-numbers.md#what-should-we-save-besides-the-sum-and-product) The squared gap lets one SK term raise both hidden numbers to any natural power. [Try the calculation](https://tertiozhang.github.io/algebra-in-sk/#numbers/symmetric-card) · [Why the fourth power decides uniqueness](research/symmetric_card.md).
@@ -535,7 +537,7 @@ In the [solver's notation](research/equation_holes.md#what-a-name-means), an **u
 
 Try `python3 -B research/synthesize.py k 'k=K' --body 1 --all`. Only `k = K` survives. Here `k` is an unknown operator and `K` is a primitive. In a query where `k` is undeclared, it is a free variable.
 
-`verify.py` runs 241 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 242 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

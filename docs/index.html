@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=ask1">
-  <script defer src="actions.js?v=ask1"></script>
-  <script defer src="symbols.js?v=ask1"></script>
-  <script defer src="numbers.js?v=ask1"></script>
-  <script defer src="atlas.js?v=ask1"></script>
+  <link rel="stylesheet" href="lesson.css?v=order1">
+  <script defer src="actions.js?v=order1"></script>
+  <script defer src="symbols.js?v=order1"></script>
+  <script defer src="numbers.js?v=order1"></script>
+  <script defer src="atlas.js?v=order1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -3480,6 +3480,37 @@ Fix j t c = c (Cut j) t</p>
             <details><summary>Expanded SK terms</summary><pre class="skline" id="rsTerms"></pre></details>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/recover_sum.md">Why no fixed number of questions always suffices</a>
+        </section>
+        <section class="logicLab" id="ordered-sum" aria-labelledby="osTitle">
+          <h2 id="osTitle">Can one question identify an operation?</h2>
+          <p>On the natural numbers including zero, keep ordinary multiplication and order. Assume ⊕ is associative, has identity 0, and scales with multiplication. Increasing either input may never lower the output. We drop the earlier inverse requirement.</p>
+          <div class="logicInputs">
+            <label>Operation
+              <select id="osModel">
+                <option value="add">A</option>
+                <option value="max">B</option>
+                <option value="mock">C · Rejected example</option>
+              </select>
+            </label>
+            <label>Check on
+              <select id="osPair">
+                <option>1,2</option><option>2,3</option><option>0,3</option><option>2,2</option>
+              </select>
+            </label>
+          </div>
+          <div id="osReport" aria-live="polite">
+            <strong id="osChoice"></strong>
+            <p id="osCheck"></p>
+            <p id="osLaw"></p>
+          </div>
+          <details>
+            <summary>Why does this work?</summary>
+            <p>If 1 ⊕ 1 = 1, scaling gives n ⊕ n = n. For x ≤ y, the answer lies between 0 ⊕ y and y ⊕ y, both y. Otherwise the integer steps force ordinary addition. Neither case requires assuming commutativity.</p>
+            <p>Only the selector needs a single query. The other calculations compare its prediction with the original operation and check one grouping. C returns the larger of the maximum and twice the minimum. It agrees with addition on every equal pair but fails associativity.</p>
+            <p>Decode F = F I I K K K I. Rebuild F = Decode F Add Max. Here I represents 1.</p>
+            <pre class="skline" id="osTerms"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/ordered_sum.md">Proof that only two operations survive</a>
         </section>
         <section class="logicLab" id="factorial-marks" aria-label="Anonymous primes and factorial marks">
           <h2>Can you know a sum before you know its terms?</h2>

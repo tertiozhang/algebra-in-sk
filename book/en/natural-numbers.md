@@ -3163,6 +3163,51 @@ With a complete list the search eventually succeeds. Yet the first ten answers a
 
 [Reveal answers in stages](https://tertiozhang.github.io/algebra-in-sk/#numbers/recover-sum) · [Full SK search and proof](../../research/recover_sum.md)
 
+<a id="ordered-sum"></a>
+## Can one question tell us how to calculate?
+
+```text
+I := S K K        0 := K I       1 := I
+B := S (K S) K    2 := S B I
+T := S (K (S I)) K
+Le := [xy] x T 0 (y T (K 0)) (K K) 0
+Add := B S (B B)
+Max := [xy] Le x y y x
+Decode := [t] t I I K K K I
+Rebuild := [t] Decode t Add Max
+```
+
+`Le x y` picks the left option when x is at most y and the right one otherwise. So `Max 2 3` keeps 3. `Add 2 3` joins two repetitions to three more, giving 5.
+
+Someone hands us an operation F. Write `F x y` as x ⊕ y. Both inputs and the output are natural numbers starting at 0. We drop the previous requirement of inverses and agree on four rules.
+
+- Putting 0 on either side leaves the other number alone.
+- When combining three numbers, moving the parentheses makes no difference.
+- Multiplying both inputs by the same natural number multiplies the answer by it too.
+- Raising either input can leave the answer unchanged but can never lower it.
+
+Ask **what is 1 ⊕ 1?** If it is 1, use Max. If it is 2, use Add. Let the answer itself choose between p and q.
+
+```text
+Decode F p q
+→* (F 1 1) K K K I p q
+
+1 K K K I p q →* K K K I p q     → K I p q → I q →* q
+2 K K K I p q →* K (K K) K I p q → K K I p q → K p q → p
+```
+
+Supply Add and Max for p and q to get `Rebuild F`. For example, if the answer is 2, `Rebuild F 2 3` becomes `Add 2 3`.
+
+Why only two possibilities? If 1 ⊕ 1 = 1, then 3 ⊕ 3 = 3. Raise the left input in 0 ⊕ 3 from 0 to 3. Both ends give 3, so 2 ⊕ 3 in the middle must also give 3. This works for any pair.
+
+The other case depends on gaps between integers. Write f(n) = n ⊕ 1. Scale f(3) by 2 and f(2) by 3 to get **2 × f(3) = 6 ⊕ 2 ≤ 6 ⊕ 3 = 3 × f(2)**. If f(2) = 3, then f(3) cannot exceed 4 because twice 5 already exceeds 9. We can compare any two neighbors this way. The [full proof](../../research/ordered_sum.md) shows why f(2) must be 3 in this case and why every later step adds exactly 1. Requiring every increase in an input to raise the output rules out Max.
+
+**Check the promises first.** Try taking the greater of the larger input and twice the smaller input. It agrees with addition on every equal pair, yet (1 ⊕ 1) ⊕ 2 gives 4 while 1 ⊕ (1 ⊕ 2) gives 2. This breaks the grouping rule. One question identifies a qualifying operation. It cannot certify that the operation qualifies.
+
+**What if the order changes?** Allow moves from a number to any multiple of it. From 2 we can reach 6 but not 3. Every number can reach 0. So 6 ⊕ 10 must reach both 6 ⊕ 0 and 0 ⊕ 10. It must divide both 6 and 10. Likewise 1 ⊕ 1 can only be 1, so 2 ⊕ 2 is 2. Since 2 ⊕ 2 can reach 6 ⊕ 10, the answer has to be 2. This gives the greatest common divisor. It agrees with Max on 1 ⊕ 1. Ask **1 ⊕ 2** instead and addition, maximum and greatest common divisor give **3, 2 and 1** respectively.
+
+[Try both operations and the rejected example](https://tertiozhang.github.io/algebra-in-sk/#numbers/ordered-sum)
+
 ## Can we add two unnamed primes?
 
 First give “known” and “still unknown” their own terms. `Some u` hands u to the first action. `None` returns the fallback. `Lift` applies an operation only when a value is available.

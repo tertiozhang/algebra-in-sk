@@ -1210,3 +1210,8 @@
 #rsTrials .rsMatch { font-weight:700; color:#075a47; background:#e6f7f0 }
 #rsTable { display:grid; grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr)); gap:.5rem; font-variant-numeric:tabular-nums }
 #rsTerms { white-space:pre-wrap; overflow-wrap:anywhere }
+
+#osReport { border-left:4px solid #077964; padding:.85rem 1rem; background:#edf9f4 }
+#osReport p { margin:.45rem 0 0 }
+#osReport.osRejected { border-color:#ac531f; background:#fff3e9 }
+#osTerms { white-space:pre-wrap; overflow-wrap:anywhere }

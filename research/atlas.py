@@ -70,6 +70,7 @@ from factoradic import build as factoradic_terms
 from factorial_fraction import build as fraction_digit_terms
 from prime_addition import build as prime_addition_terms
 from recover_sum import build as recover_sum_terms
+from ordered_sum import build as ordered_sum_terms
 from necklaces import build as necklace_terms
 from pascal import build as pascal_terms
 from pascal_cover import build as pascal_cover_terms
@@ -423,6 +424,7 @@ if __name__ == "__main__":
     numbers["fractionDigits"] = fraction_digit_terms()
     numbers["primeAddition"] = prime_addition_terms()
     numbers["recoverSum"] = recover_sum_terms()
+    numbers["orderedSum"] = ordered_sum_terms()
     numbers["necklaces"] = necklace_terms()
     numbers["pascal"] = pascal_terms()
     numbers["pascalCover"] = pascal_cover_terms()

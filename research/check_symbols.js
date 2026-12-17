@@ -1830,6 +1830,21 @@ console.log("25 block swaps and", testedRoutes, "adjacent swap sequences");
   }
   console.log("Two compatible successor tables, eight disclosure stages, zero and missing cases");
 }
+{
+  const inspect=Symbolic.orderedSumTools(SK_NUMBERS);
+  for (const op of ["add","max","mock"]) {
+    for (const [x,y] of [[1,2],[2,3],[0,3],[2,2]]) {
+      const r=inspect(op,x,y);
+      assert.equal(r.diagonal,op==="max"?1:2);
+      assert.equal(r.choice,op==="max"?"max":"add");
+      assert.equal(r.rebuilt,op==="max"?Math.max(x,y):x+y);
+      assert.equal(r.direct,op==="mock"?Math.max(x,y,2*Math.min(x,y)):r.rebuilt);
+      assert.equal(r.left,op==="max"?2:4);
+      assert.equal(r.right,op==="add"?4:2);
+    }
+  }
+  console.log("Ordered operations, one-query selector and rejected diagonal mimic");
+}
 const necklaces = Symbolic.necklaceTools(SK_NUMBERS);
 for (let n = 1; n <= 6; n++) {
   const {positions, counts, total} = necklaces(2, n);
