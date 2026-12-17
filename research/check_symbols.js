@@ -1760,6 +1760,33 @@ console.log("25 block swaps and", testedRoutes, "adjacent swap sequences");
   }
   console.log("24 factorial ranks, 11 rotations and universal stops through 102");
 }
+{
+  const inspect=Symbolic.fractionDigitTools(SK_NUMBERS);
+  const cases=[[1,0,1],[2,0,1],[12,0,1],[12,1,1],[12,2,1],[4,3,1],[12,11,0]];
+  for(const [q,a,c] of cases) {
+    let h=a;
+    const digits=[];
+    for(let i=1;i<=1203;i++) {
+      const num=(i+1)*h+c;
+      digits.push(Math.floor(num/q));
+      h=num%q;
+    }
+    for(const i of [1,2,3,14,15,51,1203]) {
+      const w=inspect(q,a,c,i);
+      assert.deepEqual(Array.from(w.digits),digits.slice(0,8));
+      assert.equal(w.digit,digits[i-1]);
+      if(w.step!==null) assert.equal(w.step,digits[w.n+q-1]-digits[w.n-1]);
+      else assert.equal(w.j,0);
+      if(q===12 && !a && i===14) assert.deepEqual([w.first,w.j,w.digit],[3,0,6]);
+      if(a===3 || a===11) {
+        assert.equal(w.rank,17);
+        assert.deepEqual(Array.from(w.cards),[3,4,2,1]);
+      }
+    }
+  }
+  assert.throws(()=>inspect(12,12,0,1));
+  console.log("49 factorial fraction observations through column 1203");
+}
 const necklaces = Symbolic.necklaceTools(SK_NUMBERS);
 for (let n = 1; n <= 6; n++) {
   const {positions, counts, total} = necklaces(2, n);

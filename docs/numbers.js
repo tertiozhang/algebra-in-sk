@@ -1022,6 +1022,36 @@
     el("factTerms").textContent=Object.entries(SK_NUMBERS.factoradic).map(([k,t])=>k+" := "+t).join("\n");
   })();
 
+  (()=>{
+    const inspect=Symbolic.fractionDigitTools(SK_NUMBERS);
+    const source=el("ffSource"), index=el("ffIndex");
+    for(const i of [1,2,3,4,5,6,7,8,14,15,51,1203]) index.add(new Option(i,i));
+    index.value="51";
+    function display() {
+      const [q,a,c]=source.value.split(",").map(Number);
+      const target=Number(index.value);
+      const {first,n,j,base,step,digit,digits,rank,cards}=inspect(q,a,c,target);
+      el("ffStrip").replaceChildren(...digits.map((d,i)=>{
+        const tile=document.createElement(i+1===target?"strong":"span");
+        tile.textContent=d;
+        tile.title="Position "+(i+1)+", weight 1/"+(i+2)+"!";
+        return tile;
+      }));
+      el("ffAlso").textContent="First three digits as a rank: "+rank+
+        ". As a deal: "+cards.join(", ")+".";
+      el("ffAnswer").textContent="Digit "+target+" is "+digit;
+      let explanation="Jumps of "+q+" are safe from position "+first+". ";
+      if(j) explanation+="Start at digit "+n+" and add the incoming remainder "+step+
+        " for each jump. "+base+" + "+j+" × "+step+" = "+digit+".";
+      else explanation+="This digit is read directly.";
+      if(!c) explanation+=" All digits from position "+first+" onward are zero.";
+      el("ffJump").textContent=explanation;
+    }
+    el("ffTerms").textContent=Object.entries(SK_NUMBERS.fractionDigits).map(([k,t])=>k+" := "+t).join("\n");
+    source.onchange=index.onchange=display;
+    display();
+  })();
+
   const countRings = Symbolic.necklaceTools(SK_NUMBERS);
   const beadCount = el("beadCount"), beadShift = el("beadShift");
   for (const key of ["turn", "fix", "neck"]) el(key+"SK").textContent = SK_NUMBERS.necklaces[key];

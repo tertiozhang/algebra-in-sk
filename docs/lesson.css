@@ -1195,3 +1195,8 @@
 #factoradic .factLine > :not(:first-child) { display:grid; place-items:center; min-width:2rem; min-height:2.5rem; background:#eef0fa; color:#263458; border-radius:.4rem; font-variant-numeric:tabular-nums }
 #factoradic .factLine > strong:not(:first-child) { background:#4338ca; color:white }
 #factTerms { white-space:pre-wrap; overflow-wrap:anywhere }
+
+#ffStrip { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:.25rem; max-width:25rem; margin:1rem 0 }
+#ffStrip > * { display:grid; place-items:center; min-height:2.5rem; border-radius:.4rem; background:#eef0fa; color:#263458; font-variant-numeric:tabular-nums }
+#ffStrip strong { background:#4338ca; color:white }
+#ffTerms { white-space:pre-wrap; overflow-wrap:anywhere }

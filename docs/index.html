@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=fact1">
-  <script defer src="actions.js?v=fact1"></script>
-  <script defer src="symbols.js?v=fact1"></script>
-  <script defer src="numbers.js?v=fact1"></script>
-  <script defer src="atlas.js?v=fact1"></script>
+  <link rel="stylesheet" href="lesson.css?v=frac1">
+  <script defer src="actions.js?v=frac1"></script>
+  <script defer src="symbols.js?v=frac1"></script>
+  <script defer src="numbers.js?v=frac1"></script>
+  <script defer src="atlas.js?v=frac1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -804,6 +804,38 @@ Closest pair 40n + 146·2ᵏ + k² + 141k + 1404</div>
             <details><summary>Expanded SK terms</summary><pre class="skline" id="factTerms"></pre></details>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/factoradic.md">Why every finite list of distinct positive labels occurs</a>
+        </section>
+        <section class="logicLab" id="factorial-fraction" aria-labelledby="ffTitle">
+          <h2 id="ffTitle">The same digits can name a fraction</h2>
+          <p>Read the first digit in halves, the second in sixths, the third in twenty-fourths. A stream of ones gives 1/2! + 1/3! + 1/4! + … = e − 2.</p>
+          <div class="logicInputs">
+            <label>Number
+              <select id="ffSource">
+                <option value="1,0,1">e − 2</option>
+                <option value="2,0,1">(e − 2) / 2</option>
+                <option value="12,0,1" selected>(e − 2) / 12</option>
+                <option value="12,1,1">(e − 1) / 12</option>
+                <option value="12,2,1">e / 12</option>
+                <option value="4,3,1">(e + 1) / 4</option>
+                <option value="12,11,0">11 / 12</option>
+              </select>
+            </label>
+            <label>Digit position
+              <select id="ffIndex"></select>
+            </label>
+          </div>
+          <div id="ffStrip" aria-label="First eight digits"></div>
+          <p id="ffAlso"></p>
+          <h3 id="ffAnswer" aria-live="polite"></h3>
+          <p id="ffJump"></p>
+          <details>
+            <summary>When is a jump safe?</summary>
+            <p>Write the number as (a + c × (e − 2)) / q. Start with remainder a. At digit n, multiply the remainder by n + 1, add c and divide by q. Keep the quotient as the digit and carry the new remainder forward.</p>
+            <p>The incoming remainder repeats after q positions as soon as q divides (a − 2c) × n!. From then on, each jump of q positions adds that remainder to the digit. The browser finds the first safe position. SK divides the stream and evaluates the jump.</p>
+            <p>Try 11 / 12 and (e + 1) / 4. Both start with 1, 2, 2. Their fourth digits disagree.</p>
+            <details><summary>Expanded SK terms</summary><pre class="skline" id="ffTerms"></pre></details>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/factorial_fraction.md">Proof of the exact starting position</a>
         </section>
         <section class="logicLab" id="necklaces" aria-label="Counting necklaces">
           <h2>How many necklaces can you make?</h2>

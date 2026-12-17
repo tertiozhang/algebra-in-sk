@@ -1708,6 +1708,57 @@ Now use one fixed stream U. Write 0, then all two-digit words 00, 01, 10, 11, th
 
 [Choose three cards](https://tertiozhang.github.io/algebra-in-sk/#numbers/factoradic) · [The SK definition of U and how to choose any beginning](../../research/factoradic.md#address)
 
+<a id="factorial-fraction"></a>
+## What fraction hides in the digits of 17?
+
+The word 1, 2, 2 gave us 17 and dealt four cards in the order 3, 4, 2, 1. Now measure pieces of a sheet of paper. Add one half, two sixths and two twenty-fourths, all measured against the same whole sheet.
+
+```text
+1/2 + 2/6 + 2/24 = (12 + 8 + 2)/24 = 11/12
+```
+
+The first digit counts pieces of size 1/2!, the second 1/3!, the third 1/4!. What if every digit is 1? One way of writing the constant e starts with two ones followed by just these smaller pieces.
+
+```text
+e = 1 + 1 + 1/2! + 1/3! + 1/4! + …
+```
+
+In the last lesson `Repeat 1` kept pushing card 1 to the end. Read the same term this way and it gives **e−2**.
+
+### How does SK write the digits?
+
+Reuse addition A, multiplication B and successor N. `Div x q f` divides x by q and calls `f d v` with quotient d and remainder v. `Word q a c m` starts with remainder a and reads m copies of c. Choose 0 for a/q or 1 for (a+e−2)/q. Here q is a positive integer and a ranges from 0 through q−1.
+
+```text
+Cut    := [q x r u] Div (A (B r u) x) q
+Turn   := [q h x t r u] Cut q x r u ([d v] h d (t (N r) v))
+Split  := [q a w h z] w (Turn q h) (K (K z)) 2 a
+Stream := [m c] Prefix m (Repeat c)
+Word   := [q a c m] Split q a (Stream m c)
+```
+
+```text
+Word 12 11 0 4  ↝ [1,2,2,0]
+Word  4  3 1 4  ↝ [1,2,2,1]
+Word  2  0 1 8  ↝ [0,2,0,3,0,4,0,5]
+```
+
+In the first line, multiply 11 by 2 and divide by 12 to get 1 with remainder 10. Multiply 10 by 3 and divide to get 2 with remainder 6. Multiply 6 by 4 and divide to get 2 with remainder 0. All later digits vanish. Two digits cannot suffice because they only give whole multiples of one sixth.
+
+The second line represents (e+1)/4. Add 1 after each multiplication before dividing. The first three digits give the same rank 17 and the same deal. The fourth separates the two numbers. The last line represents (e−2)/2. Odd positions give 0 and the even ones count up from 2.
+
+### Can we skip digits?
+
+Try (e−2)/12. The first division leaves 1. At the second position, 3 × 1 + 1 leaves 4. At the third, 4 × 4 + 1 gives quotient 1. Remember the 4 that entered this third division.
+
+| Position | 3 | 15 | 27 | 39 | 51 |
+|---|---|---|---|---|---|
+| Digit | 1 | 5 | 9 | 13 | 17 |
+
+Each jump of 12 adds 4. The incoming remainder is always 4 at these positions. Increasing the multiplier by 12 adds 48 to the dividend. Digit 51 is therefore 1 + 4 × 4. Starting at position 2 would give the wrong answer because the remainders have yet to settle into their cycle.
+
+[Choose a position](https://tertiozhang.github.io/algebra-in-sk/#numbers/factorial-fraction) · [Why position 3 is the exact starting point](../../research/factorial_fraction.md#jump)
+
 ## How many necklaces can four beads make?
 
 Use [Slide](#how-many-pairs-change-order) on an entire row. Since `P n` is one less than n, `Slide (P n)` moves the first entry to the end. The number j repeats this action j times. We need at least one bead.
