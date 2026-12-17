@@ -130,6 +130,10 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [Can adding the divisors reveal the original number?](book/en/natural-numbers.md#divisor-moments) Both 6 and 11 give 12. Choose a second power from that first answer to recover any positive integer. The same SK solver can also recover the maximum of a bag of numbers. [Seven examples](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-moments) · [Bounds and counterexamples](research/divisor_moments.md)
 
+[Can we compare products without knowing which card is 1?](book/en/natural-numbers.md#step-balance) Six cards let you check an equation even when 36 is missing. Use the same SK calculation twice to turn composition into addition and then into a product test. [Choose the unit](https://tertiozhang.github.io/algebra-in-sk/#numbers/step-balance) · [Recovering the unit](research/step_origins.md) · [Minimum step counts](research/step_balance.md) · [How many probes?](research/corner_probes.md)
+
+[Can agreement on every pair hide a difference on triples?](book/en/natural-numbers.md#step-relations) Two decks give the same answers to 210 questions. One triple equation separates them. The first difference can be delayed to any number of factors. [Compare both decks](https://tertiozhang.github.io/algebra-in-sk/#numbers/step-relations) · [Construction and proof](research/step_relations.md)
+
 [How can one more edge save three primes?](book/en/natural-numbers.md#prime-edges) Join two points when their labels share a prime. One extra edge can save n−2 primes, forcing at least n−1 labels to change between optimal assignments. [Edit the graph](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-edges) · [Proof and search](research/prime_edges.md)
 
 [Is there just one cheapest representation?](book/en/natural-numbers.md#prime-families) A square with a hub has seven. All pairwise divisor counts can agree, yet triple tests recover every indispensable prime group. [Switch between 14 and 15](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-families) · [Uniqueness](research/prime_uniqueness.md) · [Counting on cycles](research/prime_families.md) · [Recovery and the information bound](research/prime_recovery.md)
@@ -549,7 +553,7 @@ In the [solver's notation](research/equation_holes.md#what-a-name-means), an **u
 
 Try `python3 -B research/synthesize.py k 'k=K' --body 1 --all`. Only `k = K` survives. Here `k` is an unknown operator and `K` is a primitive. In a query where `k` is undeclared, it is a free variable.
 
-`verify.py` runs 250 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 255 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

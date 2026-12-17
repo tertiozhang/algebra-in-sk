@@ -128,6 +128,10 @@
 
 [把约数相加，能认出原来的数吗？](book/zh/natural-numbers.md#divisor-moments) 6 和 11 的约数和都是 12。让第一次的答案决定第二次取几次幂，能保证找回任意正整数。去掉整除关系，同一个求解器还能找出一袋数的最大值。[切换七个数](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-moments) · [保证范围与反例](research/divisor_moments.md)
 
+[不知道哪张卡是 1，还能比较乘积吗？](book/zh/natural-numbers.md#step-balance) 六张卡里没有 36，仍能判断 6 × 6 = 3 × 12。把同一条 SK 演算连用两次，从函数复合得到加法，再得到比较乘积的办法。[自己换一张卡作 1](https://tertiozhang.github.io/algebra-in-sk/#numbers/step-balance) · [找回单位元](research/step_origins.md) · [最少规约步数](research/step_balance.md) · [能省几处观察](research/corner_probes.md)
+
+[两张卡的题全答得一样，三张卡呢？](book/zh/natural-numbers.md#step-relations) 两副牌在 210 道题上完全一致，换成三张卡，恰好一道题分出了差别。第一次分歧可以推迟到任意多个因子。[比较两副牌](https://tertiozhang.github.io/algebra-in-sk/#numbers/step-relations) · [构造与证明](research/step_relations.md)
+
 [多连一条线，为什么反而能少用三种素数？](book/zh/natural-numbers.md#prime-edges) 两点连线表示两数有共同素因子。n 个点只加一条线，最多能省 n−2 种素数，达到上限时至少要改 n−1 个数字。[任意连线](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-edges) · [证明和搜索](research/prime_edges.md)
 
 [最省的表示只有一种吗？](book/zh/natural-numbers.md#prime-families) 正方形加一个中心有七份同样省素数的表示。任意两点的全部约数计数仍可能分不清它们，三点的共同素因子测试足以恢复不可删的分组。[切换 14 与 15](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-families) · [唯一性判据](research/prime_uniqueness.md) · [环上的计数](research/prime_families.md) · [恢复与信息量下界](research/prime_recovery.md)
@@ -551,7 +555,7 @@ python3 -B verify.py
 
 试运行 `python3 -B research/synthesize.py k 'k=K' --body 1 --all`。待求算子 `k` 和基本组合子 `K` 分属不同类型，只有 `k = K` 通过。若没有声明 `k` 待求，它就是自由变量。
 
-`verify.py` 运行 250 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 运行 255 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

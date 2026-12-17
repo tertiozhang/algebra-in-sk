@@ -6421,6 +6421,117 @@
   })();
 
   (()=>{
+    const {compare,readings}=Symbolic.stepBalanceTools(SK_NUMBERS);
+    const names="ABCDEF", inputs=Array.from(el("stbQuestion").querySelectorAll("select"));
+    const presets=[[4,4,3,5],[2,4,1,5],[0,1,4,5]];
+    const cards=Array.from(names,(name,i)=>{
+      const btn=document.createElement("button");
+      btn.type="button";
+      btn.onclick=()=>{ root=i; show(); };
+      btn.setAttribute("aria-label","Make "+name+" the unit");
+      el("stbMap").append(btn);
+      return btn;
+    });
+    let root=0;
+    function preset(ids) {
+      inputs.forEach((input,i)=>input.value=ids[i]);
+      show();
+    }
+    function show() {
+      const ids=inputs.map(input=>+input.value);
+      const {left,right,box,ideal}=compare(...ids);
+      const [x,y,z,w]=ids.map(i=>readings[root][i]);
+      cards.forEach((btn,i)=>{
+        btn.textContent=names[i]+" · "+readings[root][i];
+        btn.setAttribute("aria-pressed",i===root?"true":"false");
+      });
+      el("stbOrigin").textContent=root%3===1?"Two horizontal primes · only the second assumption applies":"Corner · all divisors of 12";
+      el("stbArithmetic").textContent=x+" × "+y+" = "+x*y+(x*y===z*w?"  =  ":"  ≠  ")+z*w+" = "+z+" × "+w;
+      function answer({equal,missing}) {
+        return (equal?"Always equal. ":"Not guaranteed. ")+
+          (missing===null?"No fourth card works in every reading.":"For the last card use "+names[missing]+".");
+      }
+      el("stbBox").textContent=answer(box);
+      el("stbIdeal").textContent=answer(ideal);
+      const table=document.createElement("table");
+      for(const [label,values] of [["To",names],[names[ids[0]]+names[ids[1]],left],[names[ids[2]]+names[ids[3]],right]]) {
+        const tr=table.insertRow();
+        for(const [i,v] of [label,...values].entries()) {
+          const cell=document.createElement(i && values!==names?"td":"th");
+          cell.textContent=v;
+          if(i && left[i-1]!==right[i-1]) cell.className="stbDiff";
+          tr.append(cell);
+        }
+      }
+      el("stbReadings").replaceChildren(table);
+    }
+    for(const input of inputs) {
+      Array.from(names).forEach((name,i)=>input.add(new Option(name,i)));
+      input.onchange=show;
+    }
+    Array.from(el("stbExamples").children).forEach((btn,i)=>btn.onclick=()=>preset(presets[i]));
+    preset(presets[0]);
+    el("stbTerms").textContent=Object.entries(SK_NUMBERS.stepBalance.terms).filter(([k])=>k!=="deck")
+      .map(([k,t])=>k+" := "+t).join("\n");
+  })();
+
+  (()=>{
+    const compare=Symbolic.stepRelationTools(SK_NUMBERS);
+    const names="ABCDEF", count=el("strCount"), x=el("strX"), y=el("strY");
+    const positions=[[60,42],[156,42],[60,122],[252,42],[156,122],[60,202]];
+    SK_NUMBERS.stepRelations.forEach(({edges},j)=>{
+      const ns="http://www.w3.org/2000/svg", svg=document.createElementNS(ns,"svg");
+      function put(kind,attrs,label) {
+        const t=document.createElementNS(ns,kind);
+        for(const [k,v] of Object.entries(attrs)) t.setAttribute(k,v);
+        if(label) t.textContent=label;
+        svg.append(t);
+      }
+      svg.setAttribute("viewBox","0 0 310 244");
+      svg.setAttribute("role","img");
+      svg.setAttribute("aria-label","Edges "+edges.map(([a,b])=>names[a]+names[b]).join(", "));
+      const points=j===0?positions:[[155,122],[250,122],[155,45],[60,122],[250,45],[155,199]];
+      for(const [a,b] of edges) {
+        const [x1,y1]=points[a], [x2,y2]=points[b];
+        put("line",{x1,y1,x2,y2,stroke:"#92a2bc","stroke-width":3});
+      }
+      points.forEach(([x,y],i)=>{
+        const root=i===0||(!j&&i===4);
+        put("circle",{cx:x,cy:y,r:25,fill:root?"#463cc1":"white",stroke:"#a1acc4"});
+        put("text",{x,y:y+7,"text-anchor":"middle",fill:root?"white":"#28234e","font-size":21},names[i]);
+      });
+      el(j?"strSecond":"strFirst").append(svg);
+    });
+    function show() {
+      const ids=t=>Array.from(t,c=>names.indexOf(c));
+      const [first,second]=compare(ids(x.value),ids(y.value));
+      const label=ok=>ok?"Always equal":"Not guaranteed";
+      el("strLeft").textContent=label(first);
+      el("strRight").textContent=label(second);
+      el("strVerdict").textContent=x.value+" = "+y.value+" · "+
+        (first!==second?"The decks disagree.":first?"Equal in both decks.":"Neither deck guarantees it.");
+    }
+    function reset() {
+      x.replaceChildren();
+      y.replaceChildren();
+      function grow(prefix,lo) {
+        if(prefix.length===+count.value) {
+          for(const input of [x,y]) input.add(new Option(prefix,prefix));
+          return;
+        }
+        for(let i=lo;i<6;i++) grow(prefix+names[i],i);
+      }
+      grow("",0);
+      [x.value,y.value]=+count.value===2?["AE","BC"]:["BBF","CCD"];
+      show();
+    }
+    count.onchange=reset;
+    x.onchange=y.onchange=show;
+    el("strReset").onclick=()=>{ count.value="3"; reset(); };
+    reset();
+  })();
+
+  (()=>{
     const {solve,edges}=Symbolic.primeEdgeTools(SK_NUMBERS);
     const names="ABCDE", points=[[52,112],[400,112],[226,42],[332,233],[120,233]];
     const svg=el("pegGraph");

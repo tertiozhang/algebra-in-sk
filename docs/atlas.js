@@ -225,6 +225,8 @@ function select() {
     if (view === "prime-scan") $("prime-scan").scrollIntoView({block:"start"});
     if (view === "divisor-moments") $("divisor-moments").scrollIntoView({block:"start"});
     if (view === "prime-families") $("prime-families").scrollIntoView({block:"start"});
+    if (view === "step-balance") $("step-balance").scrollIntoView({block:"start"});
+    if (view === "step-relations") $("step-relations").scrollIntoView({block:"start"});
     if (view === "prime-edges") $("prime-edges").scrollIntoView({block:"start"});
     if (view === "factorial-marks") $("factorial-marks").scrollIntoView({block:"start"});
     if (view === "symmetric-card") $("symmetric-card").scrollIntoView({block:"start"});

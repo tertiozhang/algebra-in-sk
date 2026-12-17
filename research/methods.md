@@ -2,7 +2,7 @@
 
 [计算捷径和适用条件](shortcuts.md) · [验证入口](../verify.py) · [研究日志](../研究日志.md)
 
-按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-17 本次整理时 `verify.py` 列出的 250 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
+按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-18 本次整理时 `verify.py` 列出的 255 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
 
 在浏览器里查中文关键词或模块名。本地可在仓库根目录运行 `rg -i '进位|carry|kummer' research/{shortcuts,methods}.md`。特殊入口另见[通用合成](synthesize.py)、[联立方程](equation_holes.md)、[峰值项大小](reduction_peak.md)、[交替取整](alternating_rounds.md)、[盒子的分解长度](box_lengths.md)和[原生后端](../native/README.md)。
 
@@ -80,6 +80,11 @@
 | 多个无平方因子数共有多少种素因子 | [common_primes](common_primes.py) | [说明](common_primes.md) |
 | 一问恢复无平方因子分组，按回答选第二问恢复任意重数 | [prime_scan](prime_scan.py) | [说明](prime_scan.md) |
 | 两次约数观察恢复原数和一般幂和的最大值 | [divisor_moments](divisor_moments.py) | [说明及清单实验](divisor_moments.md) |
+| 擦去素因子步的方向和名字，哪些点能作单位元 | [step_origins](step_origins.py) | [定根识别、初段与约数盒](step_origins.md) |
+| 把距离卡相加，判断卡外乘积相等并补出第四张卡 | [step_balance](step_balance.py) | [两种前提和判据](step_balance.md) |
+| 按步数合成，允许源项任意长 | [step_lift](step_lift.py) | [下界证明](step_balance.md) · [不共享副本的复核](step_bound.c) |
+| 少读一个角时，最多能比较几个因子的乘积 | [corner_probes](corner_probes.py) | [证书](corner_probes.md) · [消元](corner_circuits.c) · [独立枚举](corner_audit.c) |
+| 所有短乘积等式都一致，第一次分歧还能推迟多久 | [step_relations](step_relations.py) | [任意阶分离和六张卡反例](step_relations.md) |
 | 用最少的素数实现一张图 | [prime_edges](prime_edges.py) | [说明](prime_edges.md) |
 | 最少素数分组是否唯一 | [prime_uniqueness](prime_uniqueness.py) | [说明](prime_uniqueness.md) |
 | 由两点和三点的回答恢复不可删分组 | [prime_recovery](prime_recovery.py) | [说明](prime_recovery.md) |

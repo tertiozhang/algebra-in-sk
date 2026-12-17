@@ -1862,6 +1862,56 @@ console.log("25 block swaps and", testedRoutes, "adjacent swap sequences");
   console.log("Shared primes from two counts, including indistinguishable first answers");
 }
 {
+  const compare=Symbolic.stepRelationTools(SK_NUMBERS);
+  const decks=[[[1,2,3,4,6,9],[6,2,3,4,1,9]],[[1,2,3,5,6,7]]];
+  for(const k of [2,3]) {
+    const lists=[], hits=[0,0], diff=[];
+    function grow(xs) {
+      if(xs.length===k) { lists.push(xs); return; }
+      for(let j=xs.at(-1)??0;j<6;j++) grow([...xs,j]);
+    }
+    grow([]);
+    for(const [i,a] of lists.entries()) for(const b of lists.slice(i+1)) {
+      const got=compare(a,b);
+      for(const j of [0,1]) {
+        const prod=(r,s)=>s.reduce((v,x)=>v*r[x],1);
+        assert.equal(got[j],decks[j].every(r=>prod(r,a)===prod(r,b)));
+        if(got[j]) hits[j]++;
+      }
+      if(got[0]!==got[1]) diff.push([a,b]);
+    }
+    assert.deepEqual(hits,k===2?[1,1]:[7,6]);
+    assert.deepEqual(diff,k===2?[]:[[[1,1,5],[2,2,3]]]);
+  }
+  assert.throws(()=>compare([0,0],[1,2,3]));
+  console.log("Two six-card decks agree on 210 comparisons and differ on one of 1,540 triples");
+}
+
+{
+  const {compare,readings,rows}=Symbolic.stepBalanceTools(SK_NUMBERS);
+  const ids=[0,1,2,3,4,5];
+  for(const i of ids) for(const j of ids)
+    assert.equal(rows[i][j],Math.abs(i%3-j%3)+Math.abs(Math.floor(i/3)-Math.floor(j/3)));
+  for(const x of ids) for(const y of ids) for(const z of ids) for(const w of ids) {
+    const got=compare(x,y,z,w);
+    for(const [answer,origins] of [[got.box,[0,2,3,5]],[got.ideal,ids]]) {
+      const works=u=>origins.every(i=>{
+        const r=readings[i];
+        return r[x]*r[y]===r[z]*r[u];
+      });
+      assert.equal(answer.equal,works(w));
+      assert.equal(answer.missing,ids.find(works)??null);
+    }
+    for(const i of ids) {
+      assert.equal(got.left[i],rows[x][i]+rows[y][i]);
+      assert.equal(got.right[i],rows[z][i]+rows[w][i]);
+    }
+  }
+  assert.throws(()=>compare(0,1,2,6),/Choose cards/);
+  console.log("1,296 anonymous product questions in both regimes, including fourth cards");
+}
+
+{
   const {recover,examples,choose}=Symbolic.divisorMomentTools(SK_NUMBERS);
   const direct=(n,k)=>{
     let s=0;

@@ -3425,6 +3425,160 @@ Put three copies of 2 in a bag. The first answer is 6. Our earlier `Pick` choose
 
 [Try another number](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-moments) · [Proofs and the first failures](../../research/divisor_moments.md)
 
+<a id="step-balance"></a>
+## Can we compare products without knowing which card is 1?
+
+```text
+L     := S (K S)
+B     := L K
+Φ     := S (K L) B
+Add   := L (S (K B))
+Merge := L (S (K Add))
+```
+
+Read the last two lines first. Substitute `Add` for `B` and keep every other symbol in place. What does the new operation do?
+
+```text
+B     f g x      →* f (g x)
+Add   a b f x    →* a f (b f x)
+Merge a b t f x  →* a t f (b t f x)
+```
+
+The first line does g first, then f. In the second, a number tells us how many times to do something. Do f a total of b times, then a more times. This adds the counts. On the third line a and b are cards. Ask both about the same place t and each reports a number. `Merge` adds their answers. The result can still answer questions.
+
+### Join six cards
+
+```text
+A — B — C
+|   |   |
+D — E — F
+```
+
+Each step multiplies or divides by one prime. Cover the numbers. How far is E from A? A shortest path takes two steps. From E to C, D and F the distances are two, one and one. These four destinations are the corners.
+
+| Card or expression | To A | To C | To D | To F |
+|---|---:|---:|---:|---:|
+| E | 2 | 2 | 1 | 1 |
+| D | 1 | 3 | 0 | 2 |
+| F | 3 | 1 | 2 | 0 |
+| `Merge E E` | 4 | 4 | 2 | 2 |
+| `Merge D F` | 4 | 4 | 2 | 2 |
+
+**If the deck consists of all divisors of one number, E × E = D × F.** Why? Take A as 1. The distance to A counts all the steps. Moving right adds a step to that distance and takes one away from the distance to C. Moving down adds one to both. Subtract the two readings to isolate horizontal movement. Another pair of corners does the same for vertical movement. Multiplication adds up steps in each direction separately, since those steps count copies of each prime. Each side uses two cards, so changing the starting corner preserves the comparison.
+
+```text
+A = 1   B = 2   C = 4
+D = 3   E = 6   F = 12
+
+6 × 6 = 3 × 12 = 36
+```
+
+There is no card for 36. We can still compare the products. We can even cover F and have SK try each card in `E × E = D × □`.
+
+### What if we promise less?
+
+Now require only that every divisor of every card be present. The very same lines allow B to be 1.
+
+```text
+A = 2   B = 1   C = 5
+D = 6   E = 3   F = 15
+```
+
+From B we multiply by 2 to go left and by 5 to go right. Our old equation now compares 9 with 90. Asking about B reveals the difference. Each E is one step away. D and F each take two steps. To guarantee equality under every such reading of this graph, ask about all six places.
+
+**Try it.** Switch to `C × E = B × F`. Every choice of 1 preserves this equation. Which rows and which columns does each pair occupy?
+
+### Use the same calculation twice
+
+```text
+Φ g = S (K L) B g
+    → K L g (B g)
+    → L (B g)
+    → L (K S g (K g))
+    → L (S (K g))
+```
+
+Put B in place of g to get Add. Now put Add in place of g to get Merge. Each time we can do four steps in advance. With the arbitrary inputs at the top, leftmost outermost reduction takes 9 steps for Add and 14 for Merge. This counts the work up to the displayed symbolic results. Reading an answer after substituting concrete numbers takes additional work.
+
+[Choose the unit yourself](https://tertiozhang.github.io/algebra-in-sk/#numbers/step-balance) · [Recover the unit](../../research/step_origins.md) · [SK and the step bounds](../../research/step_balance.md) · [How few probes suffice?](../../research/corner_probes.md)
+
+<a id="step-relations"></a>
+## If every pair agrees, what about triples?
+
+Take two new decks. **We can reuse a card.** Keep Merge and name the comparison.
+
+```text
+Two   a b     := Merge a b
+Three a b c   := Merge (Two a b) c
+Same  v p q   := v (L (S (K Equal)) p q)
+```
+
+`Equal` compares two natural numbers. `v` asks about the chosen places and requires equal answers at every one. Each deck gives us the lines. Every divisor of every card must be present. If even one allowed reading breaks an equation, the deck cannot guarantee it.
+
+Here are the readings. We can rename the primes throughout a reading without changing the answers.
+
+| Deck | A | B | C | D | E | F |
+|---|---:|---:|---:|---:|---:|---:|
+| First, A is 1 | 1 | 2 | 3 | 4 | 6 | 9 |
+| First, E is 1 | 6 | 2 | 3 | 4 | 1 | 9 |
+| Second, A is 1 | 1 | 2 | 3 | 5 | 6 | 7 |
+
+Choose two cards on each side. Ignore order and skip comparisons of a list with itself. Of the 210 remaining questions the same single equation is guaranteed in both decks.
+
+```text
+A × E = B × C
+```
+
+Multiply both sides by the same card to get six more equations. The first deck has one extra.
+
+```text
+Same v (Three B B F) (Three C C D)
+```
+
+Both readings of the first deck give `2 × 2 × 9 = 3 × 3 × 4 = 36`. The second gives `2 × 2 × 7 = 28` and `3 × 3 × 5 = 45`. This is the only disagreement among the 1,540 three-card comparisons.
+
+**What did we record?** Only whether two products must agree. A complete multiplication table with every result in the deck would let us multiply two cards and then use the result with a third. Here even 36 has no card.
+
+### Try a swap inside the first deck
+
+Use A through F as six selectors. D, for instance, chooses the fourth of six inputs. Give each selector a reordered list.
+
+```text
+Flip := [p] p A B C F E D
+Flip D →* F         Flip F →* D
+```
+
+Only D and F trade places. Neither occurs in the sole two-card law AE = BC, so every two-card answer stays the same. Now look at three cards.
+
+```text
+Before   BBF = CCD      2 × 2 × 9 = 3 × 3 × 4
+After    BBD ≠ CCF      2 × 2 × 4 ≠ 3 × 3 × 9
+```
+
+The same swap on the same deck preserves all two-card equations, yet a third card reveals the difference. Six is the smallest deck allowing this under our assumptions. [Why five cannot suffice](../../research/step_relations.md)
+
+### Turn the two decks into one
+
+Take a card from each deck and write them as a pair. We now have 36 cards. Check each position separately and require both positions to agree.
+
+```text
+Pair := [abg] g a b
+Swap := [pg] p ([ab] g b a)
+      = S B (K (S (L (S (K K) S)) (K K)))
+
+Swap (Pair a b) g →* g b a
+```
+
+Exchange the letters inside each card. The two original decks agree on every two-card comparison, so this preserves every such answer.
+
+```text
+(B,A) × (B,A) × (F,A) = (C,A) × (C,A) × (D,A)
+```
+
+The second letters are all A. The first letters ask the first deck about BBF = CCD. Swap the letters and the second deck now gets that question. The equation fails. Swap again and it holds.
+
+[Try the decks together](https://tertiozhang.github.io/algebra-in-sk/#numbers/step-relations) · [How to delay the first difference to any number of factors](../../research/step_relations.md)
+
 <a id="prime-edges"></a>
 ## How can one more edge save three primes?
 

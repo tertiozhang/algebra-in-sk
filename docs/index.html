@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=moments1">
-  <script defer src="actions.js?v=moments1"></script>
-  <script defer src="symbols.js?v=moments1"></script>
-  <script defer src="numbers.js?v=moments1"></script>
-  <script defer src="atlas.js?v=moments1"></script>
+  <link rel="stylesheet" href="lesson.css?v=step1">
+  <script defer src="actions.js?v=step1"></script>
+  <script defer src="symbols.js?v=step1"></script>
+  <script defer src="numbers.js?v=step1"></script>
+  <script defer src="atlas.js?v=step1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -3607,6 +3607,66 @@ Fix j t c = c (Cut j) t</p>
             <pre class="skline" id="dmoTerms"></pre>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/divisor_moments.md">Proof, sharpness and the first failures</a>
+        </section>
+        <section class="logicLab" id="step-balance" aria-labelledby="stbTitle">
+          <h2 id="stbTitle">Can you multiply without knowing which card is 1?</h2>
+          <p>Follow a line to multiply or divide by one prime. The letters stay put. Pick a new home for 1 and watch the numbers change.</p>
+          <div class="stbBoard">
+            <div>
+              <div id="stbMap" role="group" aria-label="Choose the card that means one"></div>
+              <p id="stbOrigin"></p>
+            </div>
+            <div>
+              <div id="stbQuestion" role="group" aria-label="Choose two products">
+                <select aria-label="First factor"></select> × <select aria-label="Second factor"></select>
+                <span>=</span>
+                <select aria-label="Third factor"></select> × <select aria-label="Fourth factor"></select>
+              </div>
+              <p id="stbArithmetic" aria-live="polite"></p>
+              <div id="stbExamples">
+                <button type="button">EE = DF</button><button type="button">CE = BF</button><button type="button">AB = EF</button>
+              </div>
+            </div>
+          </div>
+          <p>What follows from the lines alone? SK tests the equation under two assumptions and solves for the last card.</p>
+          <div class="cprCards" aria-live="polite">
+            <div><strong>All divisors of one number</strong><p>Only the four corner readings count here.</p><p id="stbBox"></p></div>
+            <div><strong>Every card’s divisors are present</strong><p>Any of these six cards can be 1.</p><p id="stbIdeal"></p></div>
+          </div>
+          <details>
+            <summary>Compare sums of distances</summary>
+            <p>Count steps along a shortest path from each factor to a column’s letter, then add the two counts. The first test uses A, C, D and F. The second uses every column.</p>
+            <div id="stbReadings"></div>
+            <p>Try EE = DF. Moving 1 from A to B changes a single prime direction into two different primes. Now try CE = BF. Even this change preserves the equality.</p>
+          </details>
+          <details>
+            <summary>From distances to SK</summary>
+            <p>Each card is a function from a letter to a distance. With L = S (K S), B = L K and Φ = S (K L) B, use Φ B to add counts and Φ (Φ B) to combine cards. Reduce Φ g to L (S (K g)) in four steps before each use. The browser checks the encoded distances against the graph. SK compares the sums and searches the deck. The displayed numbers only illustrate one reading.</p>
+            <pre class="skline" id="stbTerms"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/step_balance.md">Why distance sums work even for products outside the deck</a>
+        </section>
+        <section class="logicLab" id="step-relations" aria-labelledby="strTitle">
+          <h2 id="strTitle">Two decks agree on every pair. What about triples?</h2>
+          <p>In both decks a line changes one prime factor and every card’s divisors are present. An equation must hold for every valid choice of 1. Letters keep their places in the equation as you switch decks.</p>
+          <div class="cprCards" id="strDecks">
+            <div><strong>Deck I · 1 can be A or E</strong><div id="strFirst"></div><p id="strLeft"></p></div>
+            <div><strong>Deck II · only A can be 1</strong><div id="strSecond"></div><p id="strRight"></p></div>
+          </div>
+          <div class="logicInputs" id="strChoices">
+            <label>Factors per side <select id="strCount"><option>2</option><option selected>3</option></select></label>
+            <label>Left <select id="strX"></select></label>
+            <label>Right <select id="strY"></select></label>
+            <button type="button" id="strReset">Try BBF = CCD</button>
+          </div>
+          <p id="strVerdict" aria-live="polite"></p>
+          <details>
+            <summary>Which equation separates them?</summary>
+            <p>With two cards on each side, AE = BC is the only equality between distinct sorted lists in either deck. With three cards, multiplying that equality by any one card gives six matches in both decks.</p>
+            <p>Deck I has one more. Take A, B, C, D, E, F as 1, 2, 3, 4, 6, 9. Now BBF and CCD both give 36. Swapping 1 and 6 leaves this true. In Deck II use 1, 2, 3, 5, 6, 7 and the two products are 28 and 45.</p>
+            <p>The two SK computations use the same Merge and Same with different distance cards and probes. The lists repeat letters when needed. The counts omit reordered copies and comparisons of a list with itself.</p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/step_relations.md">How to postpone the first difference to any length</a>
         </section>
         <section class="logicLab" id="prime-edges" aria-labelledby="pegTitle">
           <h2 id="pegTitle">Can one more edge save three primes?</h2>
