@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=primes1">
-  <script defer src="actions.js?v=primes1"></script>
-  <script defer src="symbols.js?v=primes1"></script>
-  <script defer src="numbers.js?v=primes1"></script>
-  <script defer src="atlas.js?v=primes1"></script>
+  <link rel="stylesheet" href="lesson.css?v=primes2">
+  <script defer src="actions.js?v=primes2"></script>
+  <script defer src="symbols.js?v=primes2"></script>
+  <script defer src="numbers.js?v=primes2"></script>
+  <script defer src="atlas.js?v=primes2"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -2924,6 +2924,25 @@ End reading = Ends d (L−d) R</div>
             <pre id="pclrTerm" class="skline"></pre>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_colors.md">The proof and the twelve pairs</a>
+        </section>
+        <section class="logicLab" id="prime-streams" aria-labelledby="psqTitle">
+          <h2 id="psqTitle">Three states recover the number</h2>
+          <p>Keep the prime names. For each prime, pool its counts in n and n + 1. Keep just “absent”, “odd” or “positive even”. Forget which neighbor supplied it.</p>
+          <label>Starting number n <select id="psqMenu"></select></label>
+          <div id="psqPanel" aria-live="polite">
+            <div id="psqCards"></div>
+            <p id="psqCode"></p>
+            <p id="psqTest"></p>
+            <strong id="psqResult"></strong>
+          </div>
+          <button type="button" id="psqDecode">Recover n separately in SK</button>
+          <p id="psqBack" aria-live="polite"></p>
+          <details><summary>Why can we test for a prime directly?</summary>
+            <p>For each present prime keep one copy for odd counts or two for even counts. Multiply these contributions to obtain C. Let p be the largest prime on the cards. If n is an odd prime, p must equal n. The test asks whether p + 1 is C/p times a positive square. This equality forces n = p. The number 2 has a separate test because its neighbor 3 is larger.</p>
+            <p>To recover the whole number, find the first positive m for which m(m + 1) is C times a square. The decoder visits only the two residue classes 0 and −1 modulo p. Factoring the example and ordering the prime names happen outside SK. The three-state updates, prime test and optional reconstruction run in SK.</p>
+            <pre id="psqTerm" class="skline"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_decode.md">Why this works for every n, and why the gap matters</a>
         </section>
         <section class="logicLab" id="tower-hints" aria-labelledby="thTitle">
           <h2 id="thTitle">One hint, four different numbers</h2>

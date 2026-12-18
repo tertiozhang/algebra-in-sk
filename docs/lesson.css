@@ -1370,3 +1370,14 @@
   #pclrSwitches button{font-size:.89em}
   #pclrRows div{grid-template-columns:1fr;gap:.12em}
 }
+
+#prime-streams select{font:inherit;color:#241876;padding:.32em .6em;border:1px solid #d4d9eb;border-radius:.45em;background:white}
+#psqPanel{background:#f5f6fb;border-radius:.65em;padding:1em;margin:.85em 0}
+#psqCards{display:flex;gap:.45em;flex-wrap:wrap}
+#psqCards span{color:#17584f;background:#dbf2ea;font-weight:600;border-radius:.38em;padding:.4em .6em}
+#psqCards .psqEven{color:#4837a6;background:#e9e6ff}
+#psqPanel p{margin:.62em 0}
+#psqResult{font-size:1.15em}
+#psqDecode{border:0;font:inherit;border-radius:.48em;padding:.55em .8em;background:#493eb4;color:white;cursor:pointer}
+#psqDecode:disabled{opacity:.55;cursor:default}
+#psqBack{color:#413399;font-weight:600}

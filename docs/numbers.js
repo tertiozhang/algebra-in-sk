@@ -4524,6 +4524,48 @@
   })();
 
   (() => {
+    const tool=Symbolic.primeStreamTools(SK_NUMBERS), menu=el("psqMenu");
+    const button=el("psqDecode"), cards=el("psqCards"), back=el("psqBack");
+    let reading;
+    for(const n of tool.examples) menu.add(new Option(String(n),String(n)));
+    menu.value="8";
+    function draw() {
+      reading=null;
+      button.disabled=true;
+      cards.replaceChildren();
+      for(const id of ["psqCode","psqTest","psqResult","psqBack"]) el(id).textContent="";
+      try {
+        reading=tool.run(+menu.value);
+        const {report,p,c,product,prime}=reading;
+        for(const [q,label] of report) {
+          const tile=document.createElement("span");
+          tile.textContent=q+" · "+(label===1?"odd":"positive even");
+          if(label===2) tile.className="psqEven";
+          cards.append(tile);
+        }
+        const parts=report.map(([q,label])=>q+(label===2?"²":""));
+        el("psqCode").textContent="C = "+parts.join(" × ")+" = "+product;
+        const j=Math.floor(Math.sqrt((p+1)/c));
+        el("psqTest").textContent="Largest prime "+p+". "+
+          (p===3 && c===2?"Special case C = 6. Only n = 2 gives this record.":
+           j*j*c===p+1?(p+1)+" = "+c+" × "+j+"².":
+           (p+1)+" is not "+c+" times a positive square.");
+        el("psqResult").textContent=prime?"Prime":"Not prime";
+        button.disabled=false;
+      } catch(err) { el("psqResult").textContent="Undecided. "+err.message; }
+    }
+    button.onclick=()=>{
+      try {
+        const m=reading.recover(), k=Math.sqrt(m*(m+1)/reading.product);
+        back.textContent="First match at "+m+" · "+m+" × "+(m+1)+" = "+reading.product+" × "+k+"²";
+      } catch(err) { back.textContent="Undecided. "+err.message; }
+    };
+    menu.onchange=draw;
+    el("psqTerm").textContent=Object.entries(SK_NUMBERS.primeStreams.terms).map(([k,v])=>k+" := "+v).join("\n");
+    draw();
+  })();
+
+  (() => {
     const hints=Symbolic.towerHintTools(SK_NUMBERS);
     const first=el("thFirst"), second=el("thSecond");
     for(const n of hints.heights) for(const field of [first,second])

@@ -11,6 +11,29 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const tool=Symbolic.primeStreamTools(SK_NUMBERS);
+  for(const n of tool.examples) {
+    const r=tool.run(n);
+    const q=n>1 && Array.from({length:n-2},(_,i)=>i+2).every(d=>n%d);
+    assert.equal(r.prime,q);
+    assert.equal(r.recover(),n);
+    assert.equal(r.c*r.p,r.product);
+    assert.ok(Number.isInteger(Math.sqrt(n*(n+1)/r.product)));
+    assert.equal(r.prime,(r.p===3 && r.c===2) || Number.isInteger(Math.sqrt((r.p+1)/r.c)));
+    let x=n*(n+1);
+    for(const [p,label] of r.report) {
+      let k=0;
+      while(x%p===0) { x/=p; k++; }
+      assert.ok(k>0);
+      assert.equal(label,k%2?1:2);
+    }
+    assert.equal(x,1);
+  }
+  assert.throws(()=>tool.run(0));
+  console.log(tool.examples.length+" three-state prime decisions and full restorations");
+}
+
+{
   const tool=Symbolic.primeColorTools(SK_NUMBERS);
   const seen=new Set();
   const prime=n=>n>1 && Array.from({length:Math.floor(Math.sqrt(n))},(_,i)=>i+1)

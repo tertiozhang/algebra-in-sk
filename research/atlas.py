@@ -128,6 +128,7 @@ from eraser_saving import build as eraser_terms
 from identity_words import build as identity_word_terms
 from tower_hints import build as tower_hint_terms
 from prime_colors import build as prime_color_terms
+from prime_streams import build as prime_stream_terms
 from markov_routes import build as markov_route_terms
 from cyclotomic_streams import build as cyclotomic_terms
 from exact_covers import build as cover_terms
@@ -500,6 +501,7 @@ if __name__ == "__main__":
     numbers["identityWords"] = identity_word_terms()
     numbers["towerHints"] = tower_hint_terms()
     numbers["primeColors"] = prime_color_terms()
+    numbers["primeStreams"] = prime_stream_terms()
     numbers["markovRoutes"] = markov_route_terms()
     numbers["cyclotomic"] = cyclotomic_terms()
     numbers["exactCovers"] = cover_terms()

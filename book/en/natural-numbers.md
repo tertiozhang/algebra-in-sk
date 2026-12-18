@@ -2985,6 +2985,50 @@ Both rows light up 2, 5, 11 and 109. Yet 109 is prime and 1089 is 33 × 33. Ligh
 
 [Change a light](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-colors) · [Why twelve comparisons suffice](../../research/prime_colors.md)
 
+<a id="prime-streams"></a>
+
+## What if every prime gets three states?
+
+Keep the same pooled factors. Give each prime three possible states, written as familiar SK expressions.
+
+```text
+I = S K K             B = S (K S) K
+Z = K I               T = S B I             H = S I K
+Tick a = a H I Z T
+Color k = k Tick Z    Merge a b = b Tick a
+```
+
+Here Z, I and T also mean zero, one and two repetitions. H exchanges Z and I. Run Tick whenever the prime occurs.
+
+```text
+Tick Z →* I            absent → odd
+Tick I →* T            odd → positive even
+Tick T →* I            positive even → odd
+```
+
+The state itself acts on a prime p. Z p gives 1, I p gives p, and T p repeats p twice by composition and gives p². Multiply the contributions to get C.
+
+```text
+8 × 9 = 2 × 2 × 2 × 3 × 3
+Color 3 →* I          Color 2 →* T
+C = (I 2) × (T 3) = 2 × 9 = 18
+```
+
+How do we recover the 8? Write two rows. In the first multiply every number by its neighbor. In the second multiply 18 by each positive square.
+
+```text
+2, 6, 12, 20, 30, 42, 56, 72, 90, …
+      18,                72,       162, …
+```
+
+The first meeting is 72, and 72 = 8 × 9. This always works for neighbors. The [proof using Størmer’s theorem](../../research/prime_decode.md) shows why a later meeting introduces a prime absent from the record. Even a gap of two works. At a gap of three the products 2 × 5 and 5 × 8 give the same C, namely 10.
+
+**A shorter question.** Let p be the largest prime in the record and put c = C/p. If p+1 is c times a positive square, the original number is p. In fact p would give a meeting, so the first meeting starts at or before p. The prime p must divide one of those two neighbors. The only other possible start is p−1, which would require two multiples of c by positive squares to differ by 2. Even the two closest positive squares, 1 and 4, are farther apart.
+
+For any odd prime its even neighbor has only smaller prime factors. So this check catches every odd prime. Also accept C = 6 for the prime 2. Try 109 and 1089. Both have largest prime 109, but only one passes the test.
+
+[Run both SK readers](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-streams) · [Expanded programs](../../research/prime_streams.py)
+
 ## Can any move be zero?
 
 Start by composing three moves. The small letter m below can receive an operation. Add uses it for addition, Neg finds a partner that adds back to zero, and Move renames a point when we change zero. First try the specific M below.
