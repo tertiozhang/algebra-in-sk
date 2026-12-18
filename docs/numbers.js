@@ -4388,6 +4388,65 @@
     draw();
   })();
 
+  (() => {
+    const model=Symbolic.eraserSpaceTools(SK_NUMBERS);
+    const picker=el("msCase"), start=el("msStart"), ledger=el("msLedger");
+    function line(parent,tag,text,style="") {
+      const node=document.createElement(tag);
+      node.textContent=text;
+      if(style) node.className=style;
+      parent.append(node);
+      return node;
+    }
+    function draw(change) {
+      const id=picker.selectedIndex, trace=el("msTrace"), note=el("msText");
+      for(const node of [trace,ledger,el("msWhy"),el("msGoal"),el("msTerms")]) node.replaceChildren();
+      try {
+        const m=model(id);
+        if(change) {
+          const prev=start.value, sameTask=start.options.length===m.inputs.length;
+          start.replaceChildren(...m.inputs.map(s=>new Option(s,s)));
+          start.value=sameTask&&m.inputs.includes(prev)?prev:id<2?"A":"D5";
+        }
+        const {path,middle}=m.run(start.selectedIndex);
+        el("msGoal").textContent="Target    "+path[0]+" → "+path[2];
+        for(const [name,mid,steps] of [["Moves",path[1],["U","V"]],["Half steps",middle,["h","h"]]]) {
+          const row=line(trace,"div","");
+          line(row,"span",name);
+          line(row,"b",path[0]);
+          line(row,"small",steps[0]+" →");
+          line(row,"b",mid);
+          line(row,"small",steps[1]+" →");
+          line(row,"b",path[2]);
+        }
+        note.textContent="Reflect "+path[1]+" to get "+middle+". "+(m.extra.includes(middle)
+          ?"This half step needs a place outside the original set."
+          :"This half step stays inside the original set.");
+        const total=m.extra.length+m.copies.length;
+        line(ledger,"strong",total+" extra places");
+        for(const [label,places] of [["Borrowed",m.extra],["Copies",m.copies]]) {
+          const row=line(ledger,"div","");
+          line(row,"span",label+" ("+places.length+")");
+          for(const p of places) line(row,"b",p,p===middle||p===path[1]?"msUsed":"");
+        }
+        el("msWhy").textContent=[
+          "A single swap needs two partners X and Y. Try the second task to see what can replace them.",
+          "A → C → B → D → A. Take two steps around this loop to perform both swaps. No borrowed points.",
+          "A and B stay fixed after two steps. Each L goes to A, each C to B and each D to its matching C. All half steps stay inside, but twelve outputs need copies.",
+          "The targets stay the same on all 17 inputs. Borrow X for D5 and the copy count drops from twelve to ten. That saves one place overall."
+        ][id];
+        const data=SK_NUMBERS.eraserSpace;
+        el("msTerms").textContent=Object.entries({...data.terms,half:data.examples[id].half})
+          .map(([k,v])=>k+" := "+v).join("\n");
+      } catch(err) {
+        note.textContent="Undecided. "+err.message;
+      }
+    }
+    picker.onchange=()=>draw(true);
+    start.onchange=()=>draw(false);
+    draw(true);
+  })();
+
   const splitTool = Symbolic.idempotentTools(SK_NUMBERS);
   const splitFirst = el("splitFirst"), splitSecond = el("splitSecond");
   function drawSplits() {

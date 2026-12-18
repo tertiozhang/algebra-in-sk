@@ -2826,6 +2826,32 @@ L 0  →  R 1  →  Empty
 
 [怎样把运算也装进去](../../research/alternating_zeros.md) · [为什么 J、E、D 加起来最少需要十二个字母](../../research/minimal_option.md)
 
+<a id="mirror-space"></a>
+
+## 为什么交换两对反而更省地方
+
+继续用上面的盒子。固定一个动作 U。把左右两格交换，做一次 U，再把左右两格交换回来，这就得到了 V。
+
+```text
+Mirror p = Pair (p (K I)) (p K)
+h p      = Mirror (U p)
+V p      = Mirror (U (Mirror p))
+```
+
+对我们做的盒子，照两次镜子就回到原样。所以连做两次 h，等于先做 U 再做 V。现在我们只要找一条路线，让**连走两小步**刚好完成指定的动作。
+
+先让 A 和 B 互换。第一小步能从 A 走回 A 吗？那就困在 A 了。能直接走到 B 吗？那第二小步就得从 B 走回 B，轮到 B 出发时就走不到 A 了。两边都需要新站点，终点不同，中间站也不能相同。可以走 `A → X → B → Y → A`。
+
+现在让 A 和 B 互换，同时让 C 和 D 互换。
+
+```text
+A → C → B → D → A
+```
+
+任选一个点，沿箭头走两步试试。第二对恰好能给第一对当中间站。两条路线的输出都要做四份镜像。第一条还要添 X 和 Y，所以单独交换一对要额外六个位置，同时交换两对却只用四个。两种方案共用的空状态都没算进去。
+
+[自己选起点](https://tertiozhang.github.io/algebra-in-sk/#numbers/mirror-space) · [全部 SK 定义与最小值证明](../../research/eraser_space.md) · [借一个位置，什么时候反而能省地方](../../research/eraser_saving.md)
+
 ## 哪个动作都能当零吗
 
 先把三个动作连起来。下面的小写字母 m 可以接收一个算子。Add 用它做加法，Neg 找出相加后回到零的那个动作，Move 在换零点时给动作改名。先试具体的 M。

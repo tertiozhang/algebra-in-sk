@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=erase1">
-  <script defer src="actions.js?v=erase1"></script>
-  <script defer src="symbols.js?v=erase1"></script>
-  <script defer src="numbers.js?v=erase1"></script>
-  <script defer src="atlas.js?v=erase1"></script>
+  <link rel="stylesheet" href="lesson.css?v=mirror1">
+  <script defer src="actions.js?v=mirror1"></script>
+  <script defer src="symbols.js?v=mirror1"></script>
+  <script defer src="numbers.js?v=mirror1"></script>
+  <script defer src="atlas.js?v=mirror1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -2858,6 +2858,33 @@ End reading = Ends d (L−d) R</div>
             <pre id="azTerms" class="skline"></pre>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/alternating_zeros.md">Why two fixed moves can run any supplied SK update</a>
+        </section>
+        <section class="logicLab" id="mirror-space" aria-labelledby="msTitle">
+          <h2 id="msTitle">Two swaps can take less space than one</h2>
+          <p>Keep the two erasing moves. Now the same reflection must turn U into V and V back into U. A single swap needs six extra places. Two swaps can share a route and use only four.</p>
+          <div class="logicInputs">
+            <label>Task <select id="msCase">
+              <option>Swap A and B</option>
+              <option>Swap A and B, C and D</option>
+              <option>17 points · stay inside</option>
+              <option>17 points · borrow one</option>
+            </select></label>
+            <label>Start <select id="msStart"></select></label>
+          </div>
+          <div aria-live="polite">
+            <p id="msGoal"></p>
+            <div id="msTrace"></div>
+            <p id="msText"></p>
+            <div id="msLedger"></div>
+            <p id="msWhy"></p>
+          </div>
+          <details><summary>What is being counted?</summary>
+            <p>A prime mark means a mirror copy. The half step h means “do U, then reflect”. Two half steps give the target. A middle point outside the original set costs one place, and every distinct output of h needs a mirror copy. The shared empty state is free in both counts.</p>
+            <p>The browser reduces the displayed SK terms. It checks both U then V and two half steps, and checks that repeating U or V clears the selected input. The proof establishes the minima.</p>
+            <pre id="msTerms" class="skline"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/eraser_space.md">Minimum space for any table</a>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/eraser_saving.md">Why the first saving occurs at 17 points</a>
         </section>
         <section class="logicLab" id="idempotent-splits" aria-label="Idempotent residues">
           <h2>Which factors can two residues tell apart?</h2>

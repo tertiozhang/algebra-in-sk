@@ -191,6 +191,7 @@ function select() {
     if (view === "missing-step") $("missing-step").scrollIntoView({block:"start"});
     if (view === "step-numerals") $("step-numerals").scrollIntoView({block:"start"});
     if (view === "alternating-zeros") $("alternating-zeros").scrollIntoView({block:"start"});
+    if (view === "mirror-space") $("mirror-space").scrollIntoView({block:"start"});
     if (view === "power-arrivals") $("power-arrivals").scrollIntoView({block:"start"});
     if (view === "idempotent-splits") $("idempotent-splits").scrollIntoView({block:"start"});
     if (view === "perfect-divisors") $("perfect-divisors").scrollIntoView({block:"start"});

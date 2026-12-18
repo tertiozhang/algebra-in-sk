@@ -2826,6 +2826,32 @@ What comes after 7 on the first line? You can keep going for as many rounds as y
 
 [How it works](../../research/alternating_zeros.md) · [Why J, E and D need twelve letters in total](../../research/minimal_option.md)
 
+<a id="mirror-space"></a>
+
+## Why can two swaps take less space than one?
+
+Keep the boxes. This time use a fixed U. Make V by exchanging left and right, doing U, then exchanging left and right again.
+
+```text
+Mirror p = Pair (p (K I)) (p K)
+h p      = Mirror (U p)
+V p      = Mirror (U (Mirror p))
+```
+
+On our boxes, mirroring twice restores the box. So two h moves give the same result as U followed by V. We can solve the puzzle by finding a route where **two small steps** give the requested change.
+
+First make A and B trade places. Can h take A to A? That would trap it there. Can h take A to B? Then B must stay at B, so it cannot get back to A in two steps. We need two new stops, X and Y. They must differ because A and B have different destinations. Use `A → X → B → Y → A`.
+
+Now ask A and B to trade places **and** C and D to trade places.
+
+```text
+A → C → B → D → A
+```
+
+Follow any two arrows. The second pair supplies the two missing stops for the first. Each route has four outputs needing four mirror copies. The first needs X and Y as well. So we spend six extra places on the first task and four on the second. Both share the same empty state, left out of the count.
+
+[Pick a start](https://tertiozhang.github.io/algebra-in-sk/#numbers/mirror-space) · [All the SK definitions and the minimum](../../research/eraser_space.md) · [When can adding a stop save space?](../../research/eraser_saving.md)
+
 ## Can any move be zero?
 
 Start by composing three moves. The small letter m below can receive an operation. Add uses it for addition, Neg finds a partner that adds back to zero, and Move renames a point when we change zero. First try the specific M below.

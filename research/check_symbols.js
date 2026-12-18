@@ -11,6 +11,28 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const model=Symbolic.eraserSpaceTools(SK_NUMBERS);
+  const task=[0,1,...Array(5).fill(1),...Array(5).fill(0),2,3,4,5,6];
+  const goals=[[1,0],[1,0,3,2],task,task];
+  const halves=[[3,2],[2,3,1,0],
+    [1,0,...Array(5).fill(0),2,3,4,5,6,7,8,9,10,11],
+    [0,1,1,1,2,3,1,...Array(5).fill(0),4,5,12,13,17]];
+  for(const [id,goal] of goals.entries()) {
+    const m=model(id), names=[...m.inputs,...m.extra];
+    assert.equal(m.inputs.length,goal.length);
+    assert.equal(m.extra.length,[2,0,0,1][id]);
+    assert.equal(m.copies.length,[4,4,12,10][id]);
+    goal.forEach((end,i)=>{
+      const r=m.run(i), y=names[halves[id][i]];
+      assert.deepEqual(Array.from(r.path),[names[i],y+"′",names[end]]);
+      assert.equal(r.middle,y);
+    });
+    assert.throws(()=>m.run(goal.length));
+  }
+  assert.throws(()=>model(4));
+}
+
+{
   const scan=Symbolic.primeRunTools(SK_NUMBERS);
   for(const [a,b] of [[24,27],[140,147],[2184,2197],[3740,3757]]) {
     for(const mode of ["auto","forward","backward"]) {

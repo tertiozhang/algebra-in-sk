@@ -1315,3 +1315,24 @@
 #azPath li{min-width:4.3em;list-style:none;text-align:center;background:#edf6f5;color:#14584b;border-radius:7px;padding:.5em;font-weight:600}
 #azPath span{display:block;font-weight:400;font-size:.82em;margin-bottom:.18em}
 #azPath .lost{background:#fff0db;color:#824012}
+
+#mirror-space .logicInputs{display:flex;flex-wrap:wrap;gap:.65rem}
+#mirror-space label{display:grid;gap:.25em;max-width:100%}
+#mirror-space select{max-width:100%}
+#msGoal{font-weight:650;white-space:pre-wrap}
+#msTrace{max-width:29em;display:grid;gap:.5em}
+#msTrace div{display:grid;grid-template-columns:5.8em repeat(5,1fr);align-items:center;text-align:center;gap:.25em}
+#msTrace span{text-align:left;color:var(--muted)}
+#msTrace b,#msLedger b{background:#e9f6f3;color:#185b51;border-radius:.38em;padding:.4em .2em;font-weight:620}
+#msTrace b:nth-of-type(2),#msLedger b.msUsed{background:#5044bf;color:white}
+#msLedger{padding:1em;background:#f5f6fb;border-radius:10px}
+#msLedger strong{font-size:1.16em}
+#msLedger div{display:flex;align-items:center;flex-wrap:wrap;margin-top:.6em;gap:.35em}
+#msLedger span{min-width:7.4em}
+#msLedger b{min-width:2.55em;text-align:center;padding:.2em;background:#fff;color:#46516d}
+#mirror-space .choiceProof{display:block;margin:.45em 0}
+@media(max-width:460px){
+  #msLedger span{flex-basis:100%;font-size:.9em}
+  #msTrace div{grid-template-columns:repeat(5,1fr)}
+  #msTrace span{grid-column:1/-1;font-size:.88em}
+}

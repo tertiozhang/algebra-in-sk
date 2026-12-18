@@ -124,6 +124,7 @@ from power_meetings import build as power_meeting_terms
 from missing_step import build as missing_step_terms
 from step_numerals import build as step_numeral_terms
 from alternating_zeros import build as alternating_zero_terms
+from eraser_saving import build as eraser_terms
 from markov_routes import build as markov_route_terms
 from cyclotomic_streams import build as cyclotomic_terms
 from exact_covers import build as cover_terms
@@ -492,6 +493,7 @@ if __name__ == "__main__":
     numbers["missingStep"] = missing_step_terms()
     numbers["stepNumerals"] = step_numeral_terms()
     numbers["alternatingZeros"] = alternating_zero_terms()
+    numbers["eraserSpace"] = eraser_terms()
     numbers["markovRoutes"] = markov_route_terms()
     numbers["cyclotomic"] = cyclotomic_terms()
     numbers["exactCovers"] = cover_terms()
