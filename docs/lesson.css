@@ -1296,3 +1296,14 @@
 .msGrid th:first-child{text-align:left}
 .msGrid select{width:100%;max-width:3.4rem;min-height:36px;font:inherit;color:var(--ink);border:1px solid #c9cede;border-radius:7px;background:white}
 #msF{color:#155849;background:#e4f5ef;font-weight:700}
+
+.snGrid{border-collapse:collapse;width:100%;max-width:34rem;font-variant-numeric:tabular-nums}
+.snGrid td,.snGrid th{padding:.5em .1em;text-align:center}
+.snGrid th:first-child{text-align:left}
+.snGrid tr>*:nth-child(3){background:#fff0db;color:#824012;font-weight:650}
+.snGrid tbody tr:last-child{border-top:1px solid #b8c3d4}
+#snRead{line-height:1.75;font-variant-numeric:tabular-nums}
+
+#step-numerals .logicInputs{display:grid;grid-template-columns:repeat(3,max-content);gap:.85rem}
+#step-numerals .logicInputs label{display:grid;gap:.2rem}
+#step-numerals .logicInputs select{min-width:4rem}

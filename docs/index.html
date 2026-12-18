@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=step23">
-  <script defer src="actions.js?v=step23"></script>
-  <script defer src="symbols.js?v=step23"></script>
-  <script defer src="numbers.js?v=step23"></script>
-  <script defer src="atlas.js?v=step23"></script>
+  <link rel="stylesheet" href="lesson.css?v=move1">
+  <script defer src="actions.js?v=move1"></script>
+  <script defer src="symbols.js?v=move1"></script>
+  <script defer src="numbers.js?v=move1"></script>
+  <script defer src="atlas.js?v=move1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -2813,6 +2813,33 @@ End reading = Ends d (L−d) R</div>
             <details><summary>Expanded SK terms</summary><pre id="msTerms" class="skline"></pre></details>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/missing_step.md">Why a failed construction rules out every move</a>
+        </section>
+        <section class="logicLab" id="step-numerals" aria-labelledby="snTitle">
+          <h2 id="snTitle">A number hidden in the first move</h2>
+          <p>Turn two numbers into moves. A third move represents their sum. Start on the same card and repeat each move three times. Watch the first stop change while the next two stay fixed.</p>
+          <div class="logicInputs">
+            <label>Left <select id="snLeft"></select></label>
+            <label>Right <select id="snRight"></select></label>
+            <label>Start <select id="snStart"></select></label>
+          </div>
+          <div aria-live="polite">
+            <table class="snGrid">
+              <thead><tr><th>Move</th><th>Start</th><th>One</th><th>Two</th><th>Three</th></tr></thead>
+              <tbody id="snPaths"></tbody>
+            </table>
+            <p id="snExplain"></p>
+          </div>
+          <details open>
+            <summary>Read each number with at most two questions</summary>
+            <p>Ask where T goes. Z means zero. If T leads to Y1, that card hands X1 back to the move. V1 means 3 and T means 4. The same rule works on every branch j, giving 2j + 1 or 2j + 2.</p>
+            <ol id="snRead"></ol>
+          </details>
+          <details>
+            <summary>What does SK compute?</summary>
+            <p>Make creates an action. Index reads its number. Add reads two actions, adds their indices and returns another action. Every row uses SK reduction. The order comes from numbering the branches. The two observations alone do not order them.</p>
+            <pre class="skline" id="snTerms"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/step_numerals.md">The same two tables, infinitely many moves</a>
         </section>
         <section class="logicLab" id="idempotent-splits" aria-label="Idempotent residues">
           <h2>Which factors can two residues tell apart?</h2>

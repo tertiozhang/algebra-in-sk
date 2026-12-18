@@ -122,6 +122,7 @@ from idempotent_splits import build as idempotent_split_terms
 from power_arrivals import build as power_arrival_terms
 from power_meetings import build as power_meeting_terms
 from missing_step import build as missing_step_terms
+from step_numerals import build as step_numeral_terms
 from markov_routes import build as markov_route_terms
 from cyclotomic_streams import build as cyclotomic_terms
 from exact_covers import build as cover_terms
@@ -488,6 +489,7 @@ if __name__ == "__main__":
     numbers["powerArrivals"] = power_arrival_terms()
     numbers["powerMeetings"] = power_meeting_terms()
     numbers["missingStep"] = missing_step_terms()
+    numbers["stepNumerals"] = step_numeral_terms()
     numbers["markovRoutes"] = markov_route_terms()
     numbers["cyclotomic"] = cyclotomic_terms()
     numbers["exactCovers"] = cover_terms()

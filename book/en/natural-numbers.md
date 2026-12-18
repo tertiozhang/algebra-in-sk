@@ -2732,6 +2732,58 @@ Try `00001` after two steps and `00000` after three. Check that both `00102` and
 
 [Edit a cell](https://tertiozhang.github.io/algebra-in-sk/#numbers/missing-step) · [Construction and proof](../../research/missing_step.md) · [Count all answers](../../research/step_counts.md)
 
+<a id="step-numerals"></a>
+
+## Hide a number in the first step
+
+The four answers suggest a way to write numbers. Make the first move different on purpose. Start with two shared cards Z and T. Give each branch six more cards. Branch numbers j start at 0. As before the brackets in these definitions expand to S and K.
+
+```text
+Other d a b := b d
+Z := Other ([z t x v w p q] z)
+T := Other ([z t x v w p q] t)
+X j := Other ([z t x v w p q] x j)
+V j := Other ([z t x v w p q] v j)
+W j := Other ([z t x v w p q] w j)
+P j := Other ([z t x v w p q] p j)
+Q j := Other ([z t x v w p q] q j)
+Y j a b := a (X j)
+
+Build y r u := u (K Z) ([d] d Z y r Y V W P)
+F₀ := Build Z V
+F₃ := Build (Y 1) V
+F₄ := Build (Y 1) ([j] Choose j 1 (V j) T (V j))
+```
+
+`Choose` picks the first, second or third option when j is smaller than, equal to or larger than 1. So only X 1 goes to T under the X rule of F₄. Start at X 1 and trace both routes. Each arrow applies the move at the left once.
+
+```text
+F₃    X 1  →  V 1  →  Y 1  →  Z
+F₄    X 1  →  T    →  Y 1  →  Z
+```
+
+The paths meet on the second step. Every other starting card also gives matching results on steps two and three. How can we read the number back?
+
+Apply f to T. If the result is Z, read zero. If it is Y j, the card itself can hand X j back to f. Read 2j+1 for V j and 2j+2 for T. One line picks the next question.
+
+```text
+Second f := f T f (K Z)
+Second F₃ →* Y 1 F₃ (K Z) →* F₃ (X 1) →* V 1
+Second F₄ →* Y 1 F₄ (K Z) →* F₄ (X 1) →* T
+```
+
+Call the reader that keeps the branch number and uses this rule Index. Call the action builder Make. They carry the addition we already know over to these moves. Here ≡ means doing the same thing on every card.
+
+```text
+Add f g := Make (Plus (Index f) (Index g))
+Add F₃ F₄ ≡ F₇
+Index (Add F₃ F₄) tick end →* tick (tick (tick (tick (tick (tick (tick end))))))
+```
+
+Try it. Where does Make 7 send T? Seven is twice three plus one. We reach Y 3, then asking about X 3 gives V 3. We supplied the branch numbers. The second and third rows alone allow any two entire branches to trade names.
+
+[Change the numbers and start](https://tertiozhang.github.io/algebra-in-sk/#numbers/step-numerals) · [All definitions and proofs](../../research/step_numerals.md) · [Replay](../../research/step_numerals.py)
+
 ## Can any move be zero?
 
 Start by composing three moves. The small letter m below can receive an operation. Add uses it for addition, Neg finds a partner that adds back to zero, and Move renames a point when we change zero. First try the specific M below.

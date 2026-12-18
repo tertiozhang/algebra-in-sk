@@ -4310,6 +4310,51 @@
     menu.onchange();
   })();
 
+  (() => {
+    const tool=Symbolic.stepNumeralTools(SK_NUMBERS);
+    const left=el("snLeft"), right=el("snRight"), start=el("snStart");
+    for(let i=0;i<=8;i++){
+      left.add(new Option(i,i));
+      right.add(new Option(i,i));
+      start.add(new Option(i?"X"+(i-1):"T",i-1));
+    }
+    left.value="3";
+    right.value="4";
+    start.value="1";
+    function draw(){
+      const label=start.selectedOptions[0].text;
+      const body=el("snPaths"), list=el("snRead"), note=el("snExplain");
+      body.replaceChildren();
+      list.replaceChildren();
+      try {
+        const rows=tool.compare(Number(left.value),Number(right.value),Number(start.value));
+        rows.forEach((r,i)=>{
+          const tr=body.insertRow();
+          const heading=document.createElement("th");
+          heading.scope="row";
+          heading.textContent=["Left ","Right ","Sum "][i]+r.value;
+          tr.append(heading);
+          for(const s of [label,...r.path]) tr.insertCell().textContent=s;
+          const line=document.createElement("li");
+          line.textContent=(r.first==="Z"?"T → Z":"T → "+r.first+", then X"+r.first.slice(1)+" → "+r.next)
+            +". Read "+r.value+".";
+          list.append(line);
+        });
+        const different=new Set(rows.map(r=>r.path[0])).size>1;
+        note.textContent=different
+          ?"Different first stops. All three reach "+rows[0].path[1]+" after two moves and Z after three."
+          :rows[2].value===0?"All three moves represent zero."
+          :label==="T"?"Try X"+rows[0].first.slice(1)+" to see the other route."
+          :"All three took the same route here. Try starting at T.";
+      } catch(err) {
+        note.textContent="Undecided. "+err.message;
+      }
+    }
+    el("snTerms").textContent=Object.entries(SK_NUMBERS.stepNumerals).map(([k,v])=>k+" := "+v).join("\n");
+    left.onchange=right.onchange=start.onchange=draw;
+    draw();
+  })();
+
   const splitTool = Symbolic.idempotentTools(SK_NUMBERS);
   const splitFirst = el("splitFirst"), splitSecond = el("splitSecond");
   function drawSplits() {

@@ -2732,6 +2732,58 @@ F (F (F P₄)) →* P₁
 
 [自己改一格](https://tertiozhang.github.io/algebra-in-sk/#numbers/missing-step) · [构造与证明](../../research/missing_step.md) · [数出所有答案](../../research/step_counts.md)
 
+<a id="step-numerals"></a>
+
+## 用第一步藏一个自然数
+
+上一页的四个答案让我们有了一个新用法。可以故意让第一步不一样，用这种差别来表示数。先准备两张公用卡 Z、T，每条支路再准备六张卡。支路号 j 从 0 开始。下面是记号的 SK 定义，方括号仍用前面的规则展开。
+
+```text
+Other d a b := b d
+Z := Other ([z t x v w p q] z)
+T := Other ([z t x v w p q] t)
+X j := Other ([z t x v w p q] x j)
+V j := Other ([z t x v w p q] v j)
+W j := Other ([z t x v w p q] w j)
+P j := Other ([z t x v w p q] p j)
+Q j := Other ([z t x v w p q] q j)
+Y j a b := a (X j)
+
+Build y r u := u (K Z) ([d] d Z y r Y V W P)
+F₀ := Build Z V
+F₃ := Build (Y 1) V
+F₄ := Build (Y 1) ([j] Choose j 1 (V j) T (V j))
+```
+
+`Choose` 在 j 小于、等于、大于 1 时分别挑后面三项中的一项。所以 F₄ 只在 j 等于 1 时把 X 卡送到 T。先把手指放在 X 1 上，沿两条路各走三步。每个箭头都表示把行首的同一个算子用一次。
+
+```text
+F₃    X 1  →  V 1  →  Y 1  →  Z
+F₄    X 1  →  T    →  Y 1  →  Z
+```
+
+第二步已经合在一起了。换任何起点走两步或三步，两行结果也都一样。那怎样把数字读回来？
+
+先把动作 f 用在 T 上。到 Z 就读作零。到了 Y j，这张卡可以直接把 X j 交回给 f。走到 V j 读作 2j+1，走到 T 读作 2j+2。这条选问规则只有一行。
+
+```text
+Second f := f T f (K Z)
+Second F₃ →* Y 1 F₃ (K Z) →* F₃ (X 1) →* V 1
+Second F₄ →* Y 1 F₄ (K Z) →* F₄ (X 1) →* T
+```
+
+把保留了支路号并按上面规则读数的算子叫 Index，把按序生成动作的算子叫 Make。用它们就能把熟悉的加法带过来。≡ 表示在每张卡上做同样的事。
+
+```text
+Add f g := Make (Plus (Index f) (Index g))
+Add F₃ F₄ ≡ F₇
+Index (Add F₃ F₄) tick end →* tick (tick (tick (tick (tick (tick (tick end))))))
+```
+
+试一试。Make 7 会让 T 去哪张卡？7 是两倍的 3 再加 1，所以先到 Y 3，接着问 X 3 会得到 V 3。这里我们给支路编了号。单看第二步和第三步的表，任意两条支路都能整条换名。
+
+[换数字和起点](https://tertiozhang.github.io/algebra-in-sk/#numbers/step-numerals) · [全部定义和证明](../../research/step_numerals.md) · [重放](../../research/step_numerals.py)
+
 ## 哪个动作都能当零吗
 
 先把三个动作连起来。下面的小写字母 m 可以接收一个算子。Add 用它做加法，Neg 找出相加后回到零的那个动作，Move 在换零点时给动作改名。先试具体的 M。
