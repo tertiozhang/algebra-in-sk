@@ -2952,6 +2952,39 @@ p Z selects the hint, and p K the tower. Bound computes a safe limit. Read uses 
 
 [Try another pair](https://tertiozhang.github.io/algebra-in-sk/#numbers/tower-hints) · [Definitions and proof](../../research/tower_hints.md) · [Replay](../../research/tower_hints.py)
 
+<a id="prime-colors"></a>
+
+## Can one light per prime recognize a prime?
+
+In the experiment each question returns one of two SK terms. A third term chooses the next question.
+
+```text
+I = S K K          On = K          Off = K I
+Choose b u v = b u v
+On  u v → u
+Off u v → I v →* v
+```
+
+A prime is a whole number greater than 1 that can only be divided evenly by 1 and itself. Pick a number n. Mix all the prime factors of n and its neighbor n+1. Each prime has its own light. Its rule may depend on how many times that prime occurs. Can the lights tell whether n was prime?
+
+```text
+5 ×  6 = 2 × 3     × 5
+9 × 10 = 2 × 3 × 3 × 5
+```
+
+Only the light for 3 can separate 5 from 9. If it lights up once and goes dark on two copies, these numbers can be told apart. Try that rule for 3, lighting it again at all positive counts except 2 and 5. For 2 leave the light off at counts 3, 4 and 5. For every other prime light it whenever present. Absent primes stay dark.
+
+That works through 1088. Then this happens.
+
+```text
+ 109 ×  110 = 2      × 5 × 11      × 109
+1089 × 1090 = 2 × 3² × 5 × 11 × 11 × 109
+```
+
+Both rows light up 2, 5, 11 and 109. Yet 109 is prime and 1089 is 33 × 33. Lighting up 3 at count two fixes this pair but spoils 5 and 9. Even changing all the rules together cannot work through 1089. The SK program asks at most five yes-or-no questions about the rules and selects an example that they miss.
+
+[Change a light](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-colors) · [Why twelve comparisons suffice](../../research/prime_colors.md)
+
 ## Can any move be zero?
 
 Start by composing three moves. The small letter m below can receive an operation. Add uses it for addition, Neg finds a partner that adds back to zero, and Move renames a point when we change zero. First try the specific M below.

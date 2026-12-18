@@ -4486,6 +4486,44 @@
   })();
 
   (() => {
+    const tool=Symbolic.primeColorTools(SK_NUMBERS);
+    const switches=el("pclrSwitches"), rows=el("pclrRows");
+    const bits=tool.initial.slice(), buttons=[];
+    const power=(p,e)=>String(p)+(e===1?"":Array.from(String(e),d=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[d]).join(""));
+    function draw() {
+      buttons.forEach((button,i)=>{
+        button.setAttribute("aria-pressed",String(!!bits[i]));
+        button.textContent=power(...tool.keys[i])+"   "+(bits[i]?"On":"Off");
+      });
+      rows.replaceChildren();
+      try {
+        const {prime,composite}=tool.run(bits);
+        for(const [title,v] of [["Prime",prime],["Composite",composite]]) {
+          const line=document.createElement("div"), label=document.createElement("b");
+          label.textContent=title+" "+v.n;
+          const expanded=v.factors.map(([p,e])=>power(p,e)).join(" × ");
+          line.append(label,v.n+" × "+(v.n+1)+" = "+expanded);
+          rows.append(line);
+        }
+        el("pclrMatch").textContent="Same lights on in both rows · "+(prime.word.join(", ") || "none");
+      } catch(err) {
+        el("pclrMatch").textContent="Undecided. "+err.message;
+      }
+    }
+    tool.keys.forEach(([p,e],i)=>{
+      const b=document.createElement("button");
+      b.type="button";
+      b.setAttribute("aria-label","Light for "+p+" at count "+e);
+      b.onclick=()=>{ bits[i]^=1; draw(); };
+      switches.append(b);
+      buttons.push(b);
+    });
+    el("pclrReset").onclick=()=>{ bits.splice(0,bits.length,...tool.initial); draw(); };
+    el("pclrTerm").textContent="Choose = "+SK_NUMBERS.primeColors.operator;
+    draw();
+  })();
+
+  (() => {
     const hints=Symbolic.towerHintTools(SK_NUMBERS);
     const first=el("thFirst"), second=el("thSecond");
     for(const n of hints.heights) for(const field of [first,second])

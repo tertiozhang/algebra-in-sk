@@ -2,7 +2,7 @@
 
 [计算捷径和适用条件](shortcuts.md) · [验证入口](../verify.py) · [研究日志](../研究日志.md)
 
-按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-18 本次整理时 `verify.py` 列出的 277 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
+按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-18 本次整理时 `verify.py` 列出的 278 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
 
 在浏览器里查中文关键词或模块名。本地可在仓库根目录运行 `rg -i '进位|carry|kummer' research/{shortcuts,methods}.md`。特殊入口另见[通用合成](synthesize.py)、[联立方程](equation_holes.md)、[峰值项大小](reduction_peak.md)、[交替取整](alternating_rounds.md)、[盒子的分解长度](box_lengths.md)和[原生后端](../native/README.md)。
 
@@ -85,6 +85,7 @@
 | 联立方程的单位元推理与头部循环检查 | [check_equation_units](check_equation_units.py) | [剪枝和计时](equation_holes.md#identity-actions) |
 | 同零同前驱，能否定义加法与判零 | [tower_numbers](tower_numbers.py) | [任意有限元数的分类与反例](tower_numbers.md) |
 | 给 K 层附上什么提示能恢复加法 | [tower_hints](tower_hints.py) | [可计算上界与欧拉函数](tower_hints.md) |
+| 把相邻两数的素因子混合，每种只报一位能否判素 | [prime_colors](prime_colors.py) | [1089 的分界与十二对最小反例集](prime_colors.md) |
 | 两个单独清空的动作能否交替计算 | [alternating_zeros](alternating_zeros.py) | [联立合成与开放等式](alternating_zeros.md) |
 | 从没有编号的点里找支路序号 | [step_forks](step_forks.py) | [刚性、可计算性和分叉证据](step_forks.md) |
 | 用一条恢复律推导并核对四位置证据 | [one_law](one_law.py) | [说明](one_law.md) |

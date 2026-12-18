@@ -11,6 +11,28 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const tool=Symbolic.primeColorTools(SK_NUMBERS);
+  const seen=new Set();
+  const prime=n=>n>1 && Array.from({length:Math.floor(Math.sqrt(n))},(_,i)=>i+1)
+    .every(d=>d===1 || n%d!==0);
+  const base=tool.run(tool.initial);
+  assert.equal(base.prime.n,109);
+  assert.equal(base.composite.n,1089);
+  for(let m=0;m<512;m++) {
+    const bits=tool.keys.map((_,i)=>(m>>i)&1);
+    const r=tool.run(bits);
+    assert.ok(prime(r.prime.n) && !prime(r.composite.n) && r.composite.n>1);
+    for(const v of [r.prime,r.composite])
+      assert.equal(v.factors.reduce((a,[p,e])=>a*p**e,1),v.n*(v.n+1));
+    assert.deepEqual(r.prime.word,r.composite.word);
+    seen.add(r.row);
+  }
+  assert.equal(seen.size,12);
+  assert.throws(()=>tool.run([]));
+  console.log("512 independent settings, all 12 prime/composite witnesses");
+}
+
+{
   const tool=Symbolic.towerHintTools(SK_NUMBERS);
   const gcd=(a,b)=>b?gcd(b,a%b):a;
   for(const a of tool.heights) for(const b of tool.heights) {

@@ -120,6 +120,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [A hint can be imprecise](book/en/natural-numbers.md#tower-hints) [Four heights share hint 4](https://tertiozhang.github.io/algebra-in-sk/#numbers/tower-hints) · [Which hints restore addition?](research/tower_hints.md)
 
+[One light per prime](book/en/natural-numbers.md#prime-colors) · [Change a rule](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-colors) · [The exact cutoff at 1089](research/prime_colors.md)
+
 [Can any move be zero?](book/en/natural-numbers.md#can-any-move-be-zero) One recovery equation determines addition after a choice of zero. The same SK term gives two different kinds of addition on four moves. [Try seven models](https://tertiozhang.github.io/algebra-in-sk/#numbers/one-law) · [Proof and lower bound](research/one_law.md).
 
 [Can two points have two midpoints?](book/en/natural-numbers.md#can-two-points-have-two-midpoints) Compare clocks with the rational line and find which averages can produce other averages. [Try the clocks](https://tertiozhang.github.io/algebra-in-sk/#numbers/midpoints) · [Proofs](research/midpoints.md).
@@ -573,7 +575,7 @@ In the [solver's notation](research/equation_holes.md#what-a-name-means), an **u
 
 Try `python3 -B research/synthesize.py k 'k=K' --body 1 --all`. Only `k = K` survives. Here `k` is an unknown operator and `K` is a primitive. In a query where `k` is undeclared, it is a free variable.
 
-`verify.py` runs 277 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 278 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

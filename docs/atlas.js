@@ -193,6 +193,7 @@ function select() {
     if (view === "alternating-zeros") $("alternating-zeros").scrollIntoView({block:"start"});
     if (view === "mirror-space") $("mirror-space").scrollIntoView({block:"start"});
     if (view === "identity-words") $("identity-words").scrollIntoView({block:"start"});
+    if (view === "prime-colors") $("prime-colors").scrollIntoView({block:"start"});
     if (view === "tower-hints") $("tower-hints").scrollIntoView({block:"start"});
     if (view === "power-arrivals") $("power-arrivals").scrollIntoView({block:"start"});
     if (view === "idempotent-splits") $("idempotent-splits").scrollIntoView({block:"start"});

@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=hint1">
-  <script defer src="actions.js?v=hint1"></script>
-  <script defer src="symbols.js?v=hint1"></script>
-  <script defer src="numbers.js?v=hint1"></script>
-  <script defer src="atlas.js?v=hint1"></script>
+  <link rel="stylesheet" href="lesson.css?v=primes1">
+  <script defer src="actions.js?v=primes1"></script>
+  <script defer src="symbols.js?v=primes1"></script>
+  <script defer src="numbers.js?v=primes1"></script>
+  <script defer src="atlas.js?v=primes1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -2906,6 +2906,24 @@ End reading = Ends d (L−d) R</div>
             <pre id="iwTerms" class="skline"></pre>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/identity_words.md">Why this works for every finite list of return laws</a>
+        </section>
+        <section class="logicLab" id="prime-colors" aria-labelledby="pclrTitle">
+          <h2 id="pclrTitle">One bit per prime</h2>
+          <p>Mix the prime factors of n and n + 1. Each prime gets one light. Its own count decides whether the light is on. Can the lights tell us if n is prime?</p>
+          <p>Change a rule below. For example, 3² means that 3 occurs exactly twice in the product.</p>
+          <div id="pclrSwitches"></div>
+          <button type="button" id="pclrReset">Restore the rule that works through 1088</button>
+          <div id="pclrReport" aria-live="polite">
+            <div id="pclrRows"></div>
+            <strong id="pclrMatch"></strong>
+          </div>
+          <details><summary>Why these nine switches suffice</summary>
+            <p>The default rule lights up every present prime except 2 at counts 3, 4 or 5 and 3 at counts 2 or 5. It separates every prime from every nonprime in 1 through 1088. At 1089 every rule fails somewhere.</p>
+            <p>For each prime we can swap on and off without affecting equality. For 2 we fix count one to on, since every product is even. For all other primes we fix count zero to off. Only nine further settings matter in the twelve witness pairs. Any count outside that list agrees on both sides or is a fixed reference.</p>
+            <p>A pure SK program selects a pair after testing at most five of the nine differences from the reference settings. The page factors both products separately and checks their lights.</p>
+            <pre id="pclrTerm" class="skline"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_colors.md">The proof and the twelve pairs</a>
         </section>
         <section class="logicLab" id="tower-hints" aria-labelledby="thTitle">
           <h2 id="thTitle">One hint, four different numbers</h2>

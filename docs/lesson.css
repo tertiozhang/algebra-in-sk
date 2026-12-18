@@ -1358,3 +1358,15 @@
 #thAnswer{background:#edf7f4;color:#155c51;padding:.85em 1em;display:flex;align-items:center;flex-wrap:wrap;gap:.5em 1.75em;border-radius:.5em}
 #thSum{font-size:1.2em}
 @media(max-width:500px){#thSlots{font-size:.86em;gap:.16em}}
+
+#pclrSwitches{display:grid;grid-template-columns:repeat(3,1fr);gap:.42em;max-width:28em}
+#pclrSwitches button,#pclrReset{border-radius:.5em;font:inherit;cursor:pointer;padding:.55em .3em;border:1px solid #dce0eb;color:#46516c;background:#fff;white-space:pre-wrap}
+#pclrSwitches button[aria-pressed=true]{background:#493eb4;color:white;border-color:#493eb4}
+#pclrReset{font-size:.87em;margin:.65em 0 1em;padding:.5em .8em}
+#pclrReport{background:#f5f6fb;border-radius:.7em;padding:1em}
+#pclrRows div{display:grid;grid-template-columns:minmax(9em,auto) 1fr;margin:0 0 .55em;gap:.35em}
+#pclrMatch{display:block;color:#146356;border-top:1px solid #dde2eb;padding-top:.65em}
+@media(max-width:550px){
+  #pclrSwitches button{font-size:.89em}
+  #pclrRows div{grid-template-columns:1fr;gap:.12em}
+}
