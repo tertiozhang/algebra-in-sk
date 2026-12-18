@@ -471,3 +471,54 @@ Choose “Two ways to pair”. Try 0, 1, 1, 0 and then 0, 2, 1, 0. In the second
 What if we remove both copies of $xy$ from the right side? Choose “Find the missing term”. The program hands back $xy$. The checker only needs to confirm the counts of 2 and 0 for that one piece to disprove the identity. A bad pairing tells us much less. Trying to cancel $+k^2$ with $-k$ cannot disprove the difference of squares.
 
 [The matching operators](../../research/sk_matching.md) · [Evidence for a negative answer](../../research/sk_verdict.md)
+
+<a id="common-proof"></a>
+
+## 16 · One proof for two problems
+
+The last lesson gave us a list of positions. Now try to use the same list twice.
+
+| Problem | Left | Right |
+|---|---|---|
+| First | $x+y+x$ | $x+x+y$ |
+| Second | $y+x+x$ | $x+y+x$ |
+
+What must the first choice give us? The first column on the left reads x, y from top to bottom. Only the middle column on the right reads x, y. Take position 1. Cross it out. There are two columns left. The second column on the left reads y, x, so take position 1 again. Only position 0 remains. **The shared proof is 1, 1, 0.**
+
+Why could solving them separately miss this? The first problem has two copies of x. Taking the first x works for that problem, but the second problem would get x when it needs y.
+
+Turn the two problems into one. Start each column at 1. Multiply by a for a y at the top and by b for a y at the bottom. This gives
+
+$$
+b+a+1=1+b+a.
+$$
+
+Give this problem to the SK program from the previous lesson. It produces 1, 1, 0. Try changing the second problem to $x+y+x=x+y+x$. Both equations hold separately. Can a single list still work?
+
+<a id="rotate-proof"></a>
+
+## 17 · A proof that need never see the letters
+
+Move the first x of a sum to the end. Here is one example.
+
+$$
+y+x+y+x=x+y+x+y.
+$$
+
+Pair up the left side in order. On the right leave the first x alone and always take the second piece. Whether it is x or y, we get the next piece we need. Finally take the first x. The list here is 1, 1, 1, 0.
+
+For 1,025 pieces we could simply say “take position 1 a total of 1,024 times, then take 0”. Write D for the number 1,024 and I and Z for one and zero.
+
+```text
+Proof = [f z] D (f I) (f Z z)
+```
+
+Why does one line suffice? D repeats the action `f I` a total of 1,024 times. With a display instruction we can read back the entire list. With a checking instruction the program really carries out 1,025 pairings.
+
+Another strategy also succeeds. Take the first matching piece each time. For x take 0, for y take 1. This second list remembers every letter you wrote. You could give the first proof to someone who chose all their letters differently, as long as they moved the initial x to the end.
+
+Can we write 1,024 more briefly? It is $2^{10}$. For ten we could start at one and take nine successor steps. Or we could compute $3^2$ and take one successor step. With our numerals `Two Three` applies “repeat three times” twice, giving nine. So `Next (Two Three)` gives ten. Apply this ten to Two and we get 1,024.
+
+We tried both spellings on the same eleven problems. The whole proof shrank from 80 occurrences of S or K to 58, yet checking it took 4,752 more steps. Which would you prefer to save, writing or calculation?
+
+[How far apart can the lengths be?](../../research/sk_proof_rotation.md) · [Finding a common pairing from eleven equations](../../research/sk_shared_proof.md) · [Changing the code for zero](../../research/sk_proof_cost.md) · [Compiling proofs](../../research/sk_proof_compile.md)
