@@ -1437,3 +1437,12 @@
 #euclidWitnessResult{font-size:1.06rem;color:var(--ink)}
 #euclidWitnessChoices[hidden]{display:none}
 #euclidWitnessCheck:empty{display:none}
+
+#powerNamesExamples{display:flex;gap:8px;flex-wrap:wrap}
+#powerNamesExamples button{background:#efecff;color:#372889;padding:.5em .75em;border:0;border-radius:8px;font:inherit;cursor:pointer}
+#powerNamesExamples button:hover{background:#ded9ff}
+#powerNamesRows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:12px;margin:16px 0}
+#powerNamesRows div{padding:16px;background:#f5f6fb;border-radius:12px;color:var(--sub)}
+#powerNamesRows b{display:block;margin-bottom:10px;color:var(--ink);font-variant-numeric:tabular-nums}
+#powerNamesRows span{display:inline-block;margin:3px 5px 3px 0;padding:.24em .58em;border-radius:6px;color:#125d4e;background:#d7f1e8}
+#powerNamesRows .missing{background:#ffe5d2;color:#953701}

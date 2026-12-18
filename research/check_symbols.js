@@ -20,6 +20,21 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("prime-memory"));
   assert.ok(ids.has("prime-checksum"));
   assert.ok(ids.has("prime-witness"));
+  assert.ok(ids.has("power-support"));
+}
+
+{
+  const tool=Symbolic.powerSupportTools(SK_NUMBERS);
+  assert.equal(tool.term.replace(/[^SK]/g,"").length,961);
+  for(let b=2;b<=8;b++) for(let n=1;n<=8;n++) for(let m=1;m<=8;m++){
+    // Strip the left value by repeated gcds with the right. Avoid the theorem.
+    function gcd(a,c){ while(c) [a,c]=[c,a%c]; return a; }
+    let v=b**n-1, u=b**m-1;
+    while(gcd(v,u)>1) v/=gcd(v,u);
+    assert.equal(tool.inspect(b,n,m),v===1);
+  }
+  assert.throws(()=>tool.inspect(1,2,3));
+  assert.throws(()=>tool.inspect(2,0,3));
 }
 
 {

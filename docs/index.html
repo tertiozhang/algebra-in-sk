@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=primes6">
-  <script defer src="actions.js?v=primes6"></script>
-  <script defer src="symbols.js?v=primes6"></script>
-  <script defer src="numbers.js?v=primes6"></script>
-  <script defer src="atlas.js?v=primes6"></script>
+  <link rel="stylesheet" href="lesson.css?v=primes7">
+  <script defer src="actions.js?v=primes7"></script>
+  <script defer src="symbols.js?v=primes7"></script>
+  <script defer src="numbers.js?v=primes7"></script>
+  <script defer src="atlas.js?v=primes7"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -3016,6 +3016,30 @@ End reading = Ends d (L−d) R</div>
             <pre id="primeMemTerm" class="skline"></pre>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_memory.md">Why addition and ordinary digits need more memory</a>
+        </section>
+        <section class="logicLab" id="power-support" aria-labelledby="powerNamesTitle">
+          <h2 id="powerNamesTitle">Can a list of primes remember the exponent?</h2>
+          <p>Raise the same base b to two different powers and subtract 1 each time. Keep each prime just once. Does the second list contain every prime in the first?</p>
+          <div class="logicInputs">
+            <label>Base b <select id="powerNamesBase"></select></label>
+            <label>First exponent n <select id="powerNamesFirst"></select></label>
+            <label>Second exponent m <select id="powerNamesSecond"></select></label>
+          </div>
+          <div id="powerNamesExamples" role="group" aria-label="Compare prime lists">
+            <button type="button" id="powerNamesYes">2 and 6 in base 2</button>
+            <button type="button" id="powerNamesNo">6 and 3 in base 2</button>
+            <button type="button" id="powerNamesOdd">2 and 1 in base 3</button>
+          </div>
+          <div id="powerNamesReading" role="status">
+            <div id="powerNamesRows"></div>
+            <strong id="powerNamesResult"></strong>
+            <p id="powerNamesWhy"></p>
+          </div>
+          <details><summary>Which calculation runs in SK?</summary>
+            <p>The SK program receives only b, n and m. It checks whether n divides m. It also accepts when n is 2 and b + 1 is a power of two. The browser factors the two values separately to display their lists. The number 1 has an empty list.</p>
+            <pre id="powerNamesTerm" class="skline"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/power_support.md">Why there is only one kind of exception</a>
         </section>
         <section class="logicLab" id="prime-witness" aria-labelledby="euclidWitnessTitle">
           <h2 id="euclidWitnessTitle">Which factor does the hidden prime divide?</h2>

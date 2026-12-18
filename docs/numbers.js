@@ -4680,6 +4680,63 @@
   })();
 
   (() => {
+    const tool=Symbolic.powerSupportTools(SK_NUMBERS);
+    const fields=["Base","First","Second"].map(id=>el("powerNames"+id));
+    function row(b,n) {
+      const value=b**n-1, names=[];
+      let rest=value;
+      for(let q=2;q<=rest/q;q++) if(rest%q===0) {
+        names.push(q);
+        while(rest%q===0) rest/=q;
+      }
+      if(rest>1) names.push(rest);
+      const card=document.createElement("div"), heading=document.createElement("b");
+      const power=document.createElement("sup");
+      power.textContent=n;
+      heading.append(String(b),power," − 1 = "+value.toLocaleString("en-US"));
+      card.append(heading);
+      if(!names.length) card.append("Empty list");
+      el("powerNamesRows").append(card);
+      return {card,names};
+    }
+    function draw() {
+      const [b,n,m]=fields.map(f=>Number(f.value));
+      const result=el("powerNamesResult"),why=el("powerNamesWhy");
+      el("powerNamesRows").replaceChildren();
+      why.textContent="";
+      const first=row(b,n),second=row(b,m);
+      const missing=first.names.filter(q=>!second.names.includes(q));
+      for(const {card,names} of [first,second]) for(const q of names) {
+        const badge=document.createElement("span");
+        badge.textContent=q;
+        if(missing.includes(q)) badge.className="missing";
+        card.append(badge);
+      }
+      try {
+        const yes=tool.inspect(b,n,m);
+        if(yes!==(missing.length===0)) throw Error("The prime lists disagree with the SK result.");
+        result.textContent=yes?"SK says yes. Every prime carries over.":"SK says no. Missing from the second list — "+missing.join(", ")+".";
+        why.textContent=m%n===0?n+" divides "+m+", so the first value divides the second.":
+          yes?n+" does not divide "+m+". The extra factor "+(b+1)+" is a power of two, and 2 already occurs in "+(b-1)+".":
+          n+" does not divide "+m+" and the exception does not apply.";
+      } catch(error) { result.textContent="No verified result. "+error.message; }
+    }
+    fields.forEach((field,i)=>{
+      for(let n=i?1:2;n<=8;n++) field.add(new Option(n,n));
+      field.onchange=draw;
+    });
+    function set(b,n,m) {
+      fields.forEach((field,i)=>field.value=String([b,n,m][i]));
+      draw();
+    }
+    el("powerNamesYes").onclick=()=>set(2,2,6);
+    el("powerNamesNo").onclick=()=>set(2,6,3);
+    el("powerNamesOdd").onclick=()=>set(3,2,1);
+    el("powerNamesTerm").textContent="Included b n m\n\nIncluded := "+tool.term;
+    set(2,2,6);
+  })();
+
+  (() => {
     const tool=Symbolic.primeWitnessTools(SK_NUMBERS);
     const x=el("euclidWitnessX"),d=el("euclidWitnessD"),p=el("euclidWitnessPrime");
     for(let i=1;i<=16;i++) for(const choice of [x,d]) choice.add(new Option(i,i));

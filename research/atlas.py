@@ -134,6 +134,7 @@ from prime_branches import build as branch_terms
 from prime_memory import build as prime_memory_terms
 from prime_checksum import build as prime_checksum_terms
 from prime_witness import FUSED as prime_witness_term
+from power_support import INCLUDED as power_support_term
 from markov_routes import build as markov_route_terms
 from cyclotomic_streams import build as cyclotomic_terms
 from exact_covers import build as cover_terms
@@ -512,6 +513,7 @@ if __name__ == "__main__":
     numbers["primeMemory"] = prime_memory_terms()
     numbers["primeChecksum"] = prime_checksum_terms()
     numbers["primeWitness"] = fmt(prime_witness_term).upper()
+    numbers["powerSupport"] = fmt(power_support_term).upper()
     numbers["markovRoutes"] = markov_route_terms()
     numbers["cyclotomic"] = cyclotomic_terms()
     numbers["exactCovers"] = cover_terms()

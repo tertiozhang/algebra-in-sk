@@ -269,3 +269,40 @@ Change 6 to 30. Now we have three colors, one for each missing prime. Put these 
 Remember to check the last 6 against the first 15. Every edge product is a multiple of 30, yet none of the squares is.
 
 Every integer greater than one gives us a palette. Each distinct prime contributes one color. For instance 12 still has only two colors even though it contains 2 twice. Try coloring the squares by the prime whose required power is missing. Why must neighbors differ? [General proof and SK execution](../../research/prime_graph.md)
+
+<a id="power-support"></a>
+
+## 10 · Replace a number by a list of primes
+
+```text
+I = S K K
+F = K I
+Divides = [n m] Rem m n (K F) K
+Extra = [b] Open (Next b) (K (Equal I)) F
+Included = [b n m] Divides n m K (Equal n Two (Extra b) F)
+```
+
+The brackets turn the expression that follows into an SK operator accepting those inputs. K means yes and F means no. Rem gives a remainder, Next adds one and Equal tests equality. Here I and Two represent 1 and 2. Open removes all factors of 2 and passes the removed power of two and the remaining odd part to the next operation. Extra checks whether that odd part is 1. [See the expanded SK expression](https://tertiozhang.github.io/algebra-in-sk/#numbers/power-support) in the interactive panel.
+
+Give each positive integer n a card. Multiply n copies of 2, subtract one and write each prime factor just once.
+
+| n | Result | Card |
+|---|---|---|
+| 1 | 1 | empty |
+| 2 | 3 | 3 |
+| 3 | 7 | 7 |
+| 4 | 15 | 3, 5 |
+| 6 | 63 | 3, 7 |
+| 12 | 4,095 | 3, 5, 7, 13 |
+
+**Read divisibility from the lists.** Every prime on card 6 occurs on card 12, so 6 divides 12. Card 6 contains 3 but card 3 lacks 3, so 6 does not divide 3. Watch the two roles played by 3 here. One is a card number, the other an entry.
+
+```text
+Included 2 6 12  ⇒  K
+Included 2 6 3   ⇒  F
+Included 3 2 1   ⇒  K
+```
+
+The arrows give the results of the calculations. In the last line we changed the base to 3. Now the cards come from $3^2-1=8$ and $3^1-1=2$. Both list only 2, although 2 does not divide 1. Extra catches this exception.
+
+Back in base two, do cards 6 and 4 together list the same primes as cards 3 and 4 together? First replace card 6 by cards 2 and 3. Card 4 already includes everything on card 2 because 2 divides 4. Both sides therefore give 3, 5 and 7. We can make the comparison without computing $2^6-1$. [General rule, merging lists and the partner problem](../../research/power_support.md)

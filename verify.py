@@ -31,7 +31,7 @@ EXPERIMENTS = (
     "prime_successor", "prime_staircase", "prime_checksum", "prime_proof",
     "prime_transport", "prime_reverse", "prime_euclid", "prime_witness",
     "prime_clauses", "prime_three", "prime_graph", "prime_blind",
-    "prime_iterator", "prime_census",
+    "prime_iterator", "prime_census", "power_support",
     "one_law", "midpoints", "divisor_levels",
     "divisibility_product", "factorial_marks", "symmetric_card", "residue_pairs",
     "consecutive_runs", "coin_frontier", "zeckendorf", "addition_chains", "step_intervals", "schur_boxes", "schur_weights",
