@@ -32,7 +32,7 @@ EXPERIMENTS = (
     "prime_transport", "prime_reverse", "prime_euclid", "prime_witness",
     "prime_clauses", "prime_three", "prime_graph", "prime_blind",
     "prime_iterator", "prime_census", "power_support", "prime_polynomials",
-    "prime_orbits", "prime_formula_search", "prime_rotations",
+    "prime_orbits", "prime_formula_search", "prime_rotations", "sk_polynomial", "prime_rigidity", "prime_root_audit", "prime_elimination",
     "one_law", "midpoints", "divisor_levels",
     "divisibility_product", "factorial_marks", "symmetric_card", "residue_pairs",
     "consecutive_runs", "coin_frontier", "zeckendorf", "addition_chains", "step_intervals", "schur_boxes", "schur_weights",

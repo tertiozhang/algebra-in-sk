@@ -2,7 +2,7 @@
 
 [计算捷径和适用条件](shortcuts.md) · [验证入口](../verify.py) · [研究日志](../研究日志.md)
 
-按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-18 本次整理时 `verify.py` 列出的 306 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
+按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-18 本次整理时 `verify.py` 列出的 310 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
 
 在浏览器里查中文关键词或模块名。本地可在仓库根目录运行 `rg -i '进位|carry|kummer' research/{shortcuts,methods}.md`。特殊入口另见[通用合成](synthesize.py)、[联立方程](equation_holes.md)、[峰值项大小](reduction_peak.md)、[交替取整](alternating_rounds.md)、[盒子的分解长度](box_lengths.md)和[原生后端](../native/README.md)。
 
@@ -112,6 +112,10 @@
 | 两条多项式公式的素因子名单能无穷多次相同吗 | [prime_orbits](prime_orbits.py) | [单边根与有限状态判定](prime_orbits.md) |
 | 如何从数百万个公式里筛出可能无穷多次成立的配对 | [prime_formula_search](prime_formula_search.py) | [根索引、素数障碍与低次分类](prime_formula_search.md) |
 | 怎样让 SK 直接判断两列相邻数是否有相同素因子 | [prime_rotations](prime_rotations.py) | [周期分解与两种规约代价](prime_rotations.md) |
+| 能否让 SK 判断符号恒等式，而不抽样代数值 | [sk_polynomial](sk_polynomial.py) | [用带符号的单项式计算整系数多项式](sk_polynomial.md) |
+| 允许任意次数，固定公式还能反复产生哪些素数同伴 | [prime_rigidity](prime_rigidity.py) | [素数位置分类、根的平方和与 SK 消元](prime_rigidity.md) |
+| 如何独立检查单边根的分类有没有漏项 | [prime_root_audit](prime_root_audit.py) | [有限域排除与特征零核查](prime_root_audit.md) |
+| 只给方程和要消去的符号，能否找回证明里的等式 | [prime_elimination](prime_elimination.py) | [有理数消元、一次因子的唯一性和 SK 逐项证书](prime_elimination.md) |
 | 素数只报缺席、奇数次、正偶数次，能恢复哪些间距的起点 | [prime_decode](prime_decode.py) | [三态最优与间距分类](prime_decode.md) |
 | 不还原邻数，直接用三态记录判素 | [prime_streams](prime_streams.py) | [两个 SK 读取器](prime_decode.md) |
 | 两个单独清空的动作能否交替计算 | [alternating_zeros](alternating_zeros.py) | [联立合成与开放等式](alternating_zeros.md) |

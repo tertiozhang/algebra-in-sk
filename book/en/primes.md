@@ -379,3 +379,64 @@ $$
 When x and y are integers, both products are even because each multiplies two neighbors. Apart from 2 and 3, every prime comes from the same two factors. The question left is whether removing two copies of 3 on the left leaves another 3. At t = 13 the starts are 55 and 539. Only the right list contains 3. Try 13 steps on both wheels. Which one says no?
 
 [Try the wheels](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-rotations) · [Cost of the two ways to turn](../../research/prime_rotations.md) · [How the formulas were found](../../research/prime_formula_search.md) · [Why frequent matches eventually give composites](../../research/prime_formula_search.md#a-fork-between-prime-entries-and-frequent-hits)
+
+<a id="prime-rigidity"></a>
+
+## 13 · How many partners can a prime have?
+
+Lay two cards on a table. On the back of each card write two consecutive numbers. On the front list all the primes used by either number, each just once.
+
+| Back | Break it down | Front |
+|---|---|---|
+| 41, 42 | $41,\ 2\times3\times7$ | 2, 3, 7, 41 |
+| 287, 288 | $7\times41,\ 2^5\times3^2$ | 2, 3, 7, 41 |
+
+Where did 287 come from? Pick 7 and call it k. Multiply by its neighbor 6 and subtract 1. That gives 41. Call it p. Now $kp=287$. The next number, $kp+1$, happens to be $6\times6\times8$. The only prime in 8 is 2, already present in 6. The fronts agree.
+
+Replace 7 by a different number. Which steps still work? Write the calculation with letters.
+
+$$
+p=k(k-1)-1,\qquad kp+1=(k-1)(k-1)(k+1).
+$$
+
+The second equation always works. The last step depends on the primes in $k+1$. Try 9. We still get a prime, $p=71$, but 10 brings in a new prime, 5. Now the fronts disagree.
+
+Here is another recipe. Write 17 and 18 on one card. Write $17^2-1$ and $17^2$ on the other. Can you explain the match using $17^2-1=16\times18$?
+
+Suppose we fix two different nonconstant polynomials with rational coefficients and positive leading coefficients. Give them the same positive integer and use the outputs as card starts whenever both are positive integers. If the fronts agree and one of the four entries is prime, all but finitely many such hits follow [three recipes](../../research/prime_rigidity.md). Any degrees are allowed, but the formulas must stay fixed. How often the recipes really yield primes remains open.
+
+Can different recipes hit the same prime? They give 5 three partners, 9, 15 and 24. Above 5 the three recipes together give at most one partner. The last two both need $p+1=a(a+1)$. One asks for $a-1$ to be a power of two, the other for $a+2$. The only powers of two differing by 3 are 1 and 4, giving $p=5$. If the first recipe asks for $p-1$ to be a power of two, look at $p-1=(a-1)(a+2)$. That is the same puzzle again. And $p+1=a(a+1)$ has an odd factor greater than 1.
+
+So three different fixed polynomials can produce only finitely many triples of cards with the same front, distinct backs and any prime entry. That restriction applies to fixed formulas. For example, 11 also has a partner 242 that none of these recipes can produce.
+
+<a id="formal-equality"></a>
+
+## 14 · How can SK check a line of a proof?
+
+Can SK check the words “always works” above? Start with a shorter equation.
+
+$$
+(k-1)(k+1)=k^2-1.
+$$
+
+Subtract the right side and break the result into signed pieces.
+
+```text
++k²    +k    −k    −1    −k²    +1
+```
+
+Count each kind of piece. There is one positive and one negative $k^2$. The same goes for k and for 1. Everything cancels. We never chose a value for k.
+
+We already know how to write numbers and addition in SK. Now use a number to say how often k occurs. Use zero for 1, one for k and two for $k^2$. To multiply two pieces, add their counts. Make a whole list of pieces into an operator that carries out instructions one at a time.
+
+```text
+Single = [u p n z] p u z
+Negate = [a p n] a n p
+Add    = [a b p n z] a p n (b p n z)
+```
+
+Run p on a positive piece and n on a negative one. Use z for the empty list. To negate, swap the instructions. Give p the instruction “add one when you see k” and n the instruction “leave the count alone”. That counts the positive copies of k. Swap the instructions and count again. Compare the two numbers to see whether all the k pieces cancel.
+
+Try $k^2=k$. Both zero and one pass a numerical test. But the positive $k^2$ has no negative partner, so the equation cannot hold for every number. Try $kp+1$ from lesson 13 next, replacing p with its definition. Can you pair up all the pieces?
+
+[Full SK definitions](../../research/sk_polynomial.md) · [Finding the next line from three equations](../../research/prime_elimination.md) · [Which steps still need an external proof?](../../research/prime_rigidity.md#which-parts-run-as-sk-proofs)

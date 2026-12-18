@@ -50,6 +50,8 @@ Finally a reducible polynomial has the form $GJ/c$ for nonconstant integral poly
 
 ### A sharper conclusion for a prime starting a card
 
+For the stronger result without a degree bound, including primes in the second slot, see [the general proof](prime_rigidity.md). Here is a shorter argument with restrictions.
+
 Suppose both degrees are at most three, and on infinitely many hits one **starting number** is prime. For all but finitely many such hits the prime p and the other start n must occur in the following list, for one of the two orientations of the cards.
 
 | p | n | Additional test |
@@ -113,5 +115,6 @@ Run `python3 -B research/prime_formula_search.py` for independent pairwise check
 |---|---:|---:|---:|---:|---:|---:|
 | 4, 4, 4 | 114,840 | 4,047 | 100 | 6 | 70 | 24 |
 | 4, 6, 4 | 9,486,708 | 285,507 | 121 | 14 | 80 | 27 |
+| 3, 7, 4 | 11,519,751 | 487,068 | 39 | 2 | 30 | 7 |
 
-All 14 periodic pairs in the larger box satisfy the substitution identity. These counts are of formulas, before identifying reparametrizations. The six periodic pairs in the smaller box were found by a first implementation that kept every key, before looking up the cubic construction. Those six include the displayed formulas in Zhang's notation. The second implementation recovered the counts with much less indexing. The root filter discards families only for the question of infinitely many hits. It would be unsound to use it to find every isolated hit.
+All periodic pairs in these boxes satisfy the substitution identity. These counts are of formulas, before identifying reparametrizations. The six periodic pairs in the smaller box were found by a first implementation that kept every key, before looking up the cubic construction. Those six include the displayed formulas in Zhang's notation. The second implementation recovered the counts with much less indexing. The root filter discards families only for the question of infinitely many hits. It would be unsound to use it to find every isolated hit.
