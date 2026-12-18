@@ -11,7 +11,7 @@ def occurs(x, term):
 
 
 def abstract(names, term):
-    """Bracket abstraction at build time. No variables survive in the machine."""
+    """Bind characters of a string, or whole names in a sequence of names."""
     for x in reversed(names):
         assert x not in (S, K)
         if term == x:
@@ -21,7 +21,7 @@ def abstract(names, term):
         elif term[1] == x and not occurs(x, term[0]):
             term = term[0]
         else:
-            term = app(S, abstract(x, term[0]), abstract(x, term[1]))
+            term = app(S, abstract((x,), term[0]), abstract((x,), term[1]))
     return term
 
 
@@ -92,7 +92,23 @@ def orbit(start):
     return visited
 
 
+def test_binders():
+    # In a sequence each name is one variable, even inside an application.
+    for names in (("a0", "a1", "a2"), ("foo", "b", "x"), ("sk", "s0", "k0")):
+        args = ("first", "second", "third")
+        for name, value in zip(names, args):
+            term = abstract(names, name)
+            leaves(term)
+            assert normal(app(term, *args)) == value
+        x, y, z = names
+        pair = app("free", (x, z), (y, x))
+        expected = app("free", ("first", "third"), ("second", "first"))
+        assert normal(app(abstract(names, pair), *args)) == expected
+    assert abstract("abc", "a") == abstract(("a", "b", "c"), "a")
+
+
 def test():
+    test_binders()
     bits = F, T
     for code in (CELL, RUN, NOT, PHASE, READ, write(F), write(T)):
         leaves(code)
