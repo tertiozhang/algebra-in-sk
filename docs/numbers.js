@@ -4680,6 +4680,66 @@
   })();
 
   (() => {
+    const tool=Symbolic.primeChecksumTools(SK_NUMBERS);
+    const choose=el("primeScorePair"), reverse=el("primeScoreReverse"), result=el("primeScoreResult");
+    tool.examples.forEach((ex,i)=>choose.add(new Option(ex.title,String(i))));
+    let step=0;
+    function size() {
+      return Math.max(...tool.examples[choose.selectedIndex].words.map(w=>w.length));
+    }
+    function draw() {
+      const {names,words}=tool.examples[choose.selectedIndex];
+      el("primeScoreNext").disabled=el("primeScoreFinish").disabled=step===size();
+      el("primeScoreReset").disabled=!step;
+      el("primeScoreRows").replaceChildren();
+      try {
+        const totals=words.map((raw,i)=>{
+          const word=reverse.checked?[...raw].reverse():raw;
+          const used=word.slice(0,step), pos=tool.inspect(used);
+          const row=document.createElement("article"), title=document.createElement("strong");
+          title.textContent=(i?"Composite":"Prime")+" · "+BigInt(names[i]).toLocaleString("en-US");
+          const dial=document.createElement("ol");
+          dial.setAttribute("aria-label","Position "+pos);
+          for(let j=0;j<4;j++) {
+            const slot=document.createElement("li");
+            slot.textContent=String(j);
+            if(j===pos) slot.setAttribute("aria-current","true");
+            dial.append(slot);
+          }
+          const note=document.createElement("small");
+          const next=word[step];
+          note.textContent=used.length+" of "+word.length+" factors · "+
+            (next?"Next "+next+" (+"+tool.weight(next)+")":"Complete");
+          const detail=document.createElement("div");
+          if(!used.length) detail.textContent="No factors read yet";
+          for(let j=0;j<used.length;) {
+            const begin=j;
+            while(used[j]===used[begin]) j++;
+            detail.append((begin?" × ":"Read ")+used[begin]);
+            if(j>begin+1) {
+              const exponent=document.createElement("sup");
+              exponent.textContent=String(j-begin);
+              detail.append(exponent);
+            }
+          }
+          row.append(title,dial,note,detail);
+          el("primeScoreRows").append(row);
+          return pos;
+        });
+        const summary=step<size()?"Keep going until both lists end.":
+          totals[0]===totals[1]?"Same position. This pair defeats the test.":"Different positions. The test separates this pair.";
+        result.textContent=totals.join(" and ")+" · "+summary;
+      } catch(err) { result.textContent="Undecided. "+err.message; }
+    }
+    choose.onchange=el("primeScoreReset").onclick=()=>{ step=0; draw(); };
+    reverse.onchange=draw;
+    el("primeScoreNext").onclick=()=>{ step++; draw(); };
+    el("primeScoreFinish").onclick=()=>{ step=size(); draw(); };
+    el("primeScoreTerms").textContent=tool.actions.map((t,i)=>"Move "+i+" := "+t).join("\n");
+    draw();
+  })();
+
+  (() => {
     const hints=Symbolic.towerHintTools(SK_NUMBERS);
     const first=el("thFirst"), second=el("thSecond");
     for(const n of hints.heights) for(const field of [first,second])

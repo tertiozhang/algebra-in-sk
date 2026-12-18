@@ -3017,6 +3017,28 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_memory.md">Why addition and ordinary digits need more memory</a>
         </section>
+        <section class="logicLab" id="prime-checksum" aria-labelledby="primeScoreTitle">
+          <h2 id="primeScoreTitle">Can four positions tell them apart?</h2>
+          <p>One number is prime, the other composite. In each row we factor n(n + 1). The two lists contain the same primes. Can we tell the numbers apart by counting repetitions?</p>
+          <div class="logicInputs">
+            <label>Pair <select id="primeScorePair"></select></label>
+            <label><input id="primeScoreReverse" type="checkbox"> Reverse both lists</label>
+          </div>
+          <p>Start at 0. Move two places for a 2. Stay put for an 11. All other primes move one place. After 3 comes 0.</p>
+          <div id="primeScoreRows"></div>
+          <div id="primeScoreControls">
+            <button id="primeScoreNext" type="button">Next factor</button>
+            <button id="primeScoreFinish" type="button">Run to end</button>
+            <button id="primeScoreReset" type="button">Start over</button>
+          </div>
+          <p id="primeScoreResult" role="status"></p>
+          <p>The score needs the original list of distinct primes for interpretation. Together they distinguish every prime up to two million from all other positive integers. Try the counterexample beyond that range.</p>
+          <details><summary>See the SK operators</summary>
+            <p>Start with K (K (K I)), where I = S K K. Each position drops one K. Applying I to the starting term returns to position 0. The numbers on the wheel are labels for SK normal forms.</p>
+            <pre id="primeScoreTerms" class="skline"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_checksum.md">Why three positions cannot work, and where four fail</a>
+        </section>
         <section class="logicLab" id="tower-hints" aria-labelledby="thTitle">
           <h2 id="thTitle">One hint, four different numbers</h2>
           <p>A tower starts at I. Each K wraps it once and discards one argument when used. How do we recover the height without opening the expression?</p>

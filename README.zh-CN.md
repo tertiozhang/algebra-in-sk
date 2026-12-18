@@ -134,6 +134,8 @@
 
 [加一为什么要记住 36 种状态？](book/zh/natural-numbers.md#prime-successor) · [哪些素因子信息能用有限状态保留](research/prime_successor.md)
 
+[只用四格来区分素数和合数同伴](book/zh/primes.md#four-positions) · [逐步计算](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-checksum) · [为什么三格一定不够](research/prime_checksum.md)
+
 [两个素数能共用一个计数器吗？](book/zh/natural-numbers.md#prime-staircase) · [从指定周期反推最少状态数](research/prime_staircase.md)
 
 [哪个动作都能当零吗](book/zh/natural-numbers.md#哪个动作都能当零吗) 一条恢复等式就能推出交换群的加法。同一个 SK 项怎样在四个动作上给出两种不同的加法？[切换七组表示](https://tertiozhang.github.io/algebra-in-sk/#numbers/one-law) · [证明与下界](研究日志.md#L5512)。
@@ -593,7 +595,7 @@ python3 -B verify.py
 
 试运行 `python3 -B research/synthesize.py k 'k=K' --body 1 --all`。待求算子 `k` 和基本组合子 `K` 分属不同类型，只有 `k = K` 通过。若没有声明 `k` 待求，它就是自由变量。
 
-`verify.py` 运行 289 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 运行 290 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

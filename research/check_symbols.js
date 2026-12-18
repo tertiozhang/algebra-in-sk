@@ -18,6 +18,28 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
     ids.add(name);
   }
   assert.ok(ids.has("prime-memory"));
+  assert.ok(ids.has("prime-checksum"));
+}
+
+{
+  const tool=Symbolic.primeChecksumTools(SK_NUMBERS);
+  for(const ex of tool.examples) {
+    const supports=ex.words.map(w=>[...new Set(w)].join());
+    assert.equal(supports[0],supports[1]);
+    const totals=ex.words.map((w,i)=>{
+      const n=BigInt(ex.names[i]);
+      assert.equal(w.reduce((x,p)=>x*BigInt(p),1n),n*(n+1n));
+      for(const order of [w,[...w].reverse()]) {
+        let r=0;
+        for(let j=0;j<=order.length;j++) {
+          assert.equal(tool.inspect(order.slice(0,j)),r);
+          if(j<order.length) r=(r+(order[j]==="2"?2:order[j]==="11"?0:1))%4;
+        }
+      }
+      return tool.inspect(w);
+    });
+    assert.equal(totals[0]===totals[1],ex.title==="Counterexample");
+  }
 }
 
 {

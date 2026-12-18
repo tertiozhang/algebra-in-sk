@@ -57,6 +57,36 @@ U = S A (K (S K))
 
 T saves two symbols. Nest it 20 times and read the result in leftmost outermost order. It costs **11,133 extra contractions**. [Derive both step counts](../../research/prime_flip_cost.md)
 
+<a id="four-positions"></a>
+
+## 5 · Four positions for a prime and its partner
+
+```text
+I  = S K K
+H₀ = I
+H₁ = K H₀
+H₂ = K H₁
+H₃ = K H₂
+
+Stay x = I x
+One  x = x H₃
+Two  x = x H₃ H₃
+
+H₃ H₃ → H₂
+H₂ H₃ → H₁
+H₁ H₃ → H₀
+H₀ H₃ →* H₃
+```
+
+Start with H₃ and label the four positions 0, 1, 2, 3 in the order shown. Now pick a number n and factor n(n + 1). Use Two for each 2, Stay for each 11 and One for every other prime. [Try it here](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-checksum).
+
+* For 5, the factors of 30 are 2, 3, 5. Move 2 + 1 + 1 places. Return to 0.
+* For 80, the factors of 6,480 are four 2s, four 3s and a 5. Move 8 + 4 + 1 places. Stop at 1.
+
+These two lists have exactly the same prime names. The wheel tells them apart. Keep **both** the list of distinct names and the position. Look for a prime in the reference table with this same combination. This suffices to decide whether n is a prime up to two million, even when n itself is larger. The wheel alone cannot do that.
+
+Try the counterexample. The longer list adds 38 copies of 2 and one each of 17, 241, 433 and 38,737. That makes 80 extra steps, exactly 20 full turns. [Why three states cannot work, and how we found the limit of this rule](../../research/prime_checksum.md)
+
 ---
 
 **Before comparing results**, check which information is already available and which work the program can skip. The general proofs are mathematical arguments outside SK. The programs search, check finite ranges and execute SK terms. Supplying factorizations has a separate cost whenever an experiment starts with a list of factors.

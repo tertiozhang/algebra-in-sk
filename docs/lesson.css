@@ -1415,3 +1415,16 @@
 #primeMemEdit button{background:#efecff;color:#352690}
 #primeMemControls button:disabled,#primeMemEdit button:disabled{opacity:.5;cursor:default}
 #primeMemHint{font-size:.88em;color:#5c6882}
+#prime-checksum{overflow-wrap:anywhere}
+#primeScoreRows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px;margin:16px 0}
+#primeScoreRows article{background:#f5f6fb;border-radius:12px;padding:16px;min-width:0}
+#primeScoreRows strong{display:block;font-variant-numeric:tabular-nums}
+#primeScoreRows small{color:#47526b;font-size:.87em}
+#primeScoreRows ol{display:flex;gap:9px;list-style:none;margin:12px 0;padding:0}
+#primeScoreRows li{display:grid;place-items:center;width:2em;height:2em;border-radius:50%;color:#47526b;background:#e2e6f1}
+#primeScoreRows li[aria-current]{background:#493eca;color:white;font-weight:bold;outline:2px solid #493eca;outline-offset:2px}
+#primeScoreControls{display:flex;gap:.55em;flex-wrap:wrap}
+#primeScoreControls button{font:inherit;cursor:pointer;padding:.46em .75em;border-radius:.45em;background:#efecff;color:#352690;border:0}
+#primeScoreControls #primeScoreNext{background:#493eca;color:white}
+#primeScoreControls button:disabled{opacity:.5;cursor:default}
+#primeScoreResult{font-weight:600}
