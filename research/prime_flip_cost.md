@@ -61,3 +61,14 @@ python3 -B research/prime_flip_cost.py --benchmark
 ```
 
 The benchmark takes the median of nine warmed dual reductions per variant and excludes constructing both input trees. The larger runs are optional. A workspace or step limit is not a mathematical counterexample.
+
+### A local timing observation
+
+With Python 3.14.3 and the native CPU dual reducer, three repetitions of the benchmark after the enumeration jobs finished gave the following medians in microseconds.
+
+| Variant | Run 1 | Run 2 | Run 3 |
+|---|---:|---:|---:|
+| T | 25,568.750 | 24,606.625 | 24,764.208 |
+| U | 25.167 | 25.083 | 24.833 |
+
+The ratio of the two median-of-medians is about 987 on this **one repeated word**. This is a change to the SK program. It is not an estimate of acceleration for the whole prime search. The smaller input in the browser is deliberately capped at twelve factors.

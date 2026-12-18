@@ -12,6 +12,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 ## Start from scratch
 
+[Prime lab · How much can a number forget?](book/en/primes.md) Start with two cards and explore multiplication, memory and the cost of SK programs.
+
 **[Start with natural numbers](book/en/natural-numbers.md)** · [Try the calculator](https://tertiozhang.github.io/algebra-in-sk/#numbers). Read the SK definitions of `0`, `1` and `2`, then step through successor, addition and multiplication. Learn about [zero tests and the predecessor](book/en/natural-numbers.md#what-happens-when-you-give-zero-to-a-number), then explore all 16 two-input truth tables.
 
 [Compare two numbers](https://tertiozhang.github.io/algebra-in-sk/#numbers/compare) by pairing off equal steps or by subtracting first. The [search](research/number_order.py) finds all four shortest SK terms satisfying the two pairing rules.
@@ -129,6 +131,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 [Five primes or 78,498?](book/en/natural-numbers.md#prime-branches) · [Try it](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-branches) · [An infinite tree and a minimal SK switch](research/prime_branches.md)
 
 [What must a product remember?](book/en/natural-numbers.md#prime-memory) · [Multiply in SK](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-memory) · [State bounds](research/prime_memory.md) · [Switch costs](research/prime_flip_cost.md)
+
+[A prime with a much larger partner](book/en/natural-numbers.md#prime-partners) · [All 21 pairs through two million](research/prime_partners.md)
 
 [Can any move be zero?](book/en/natural-numbers.md#can-any-move-be-zero) One recovery equation determines addition after a choice of zero. The same SK term gives two different kinds of addition on four moves. [Try seven models](https://tertiozhang.github.io/algebra-in-sk/#numbers/one-law) · [Proof and lower bound](research/one_law.md).
 
@@ -583,7 +587,7 @@ In the [solver's notation](research/equation_holes.md#what-a-name-means), an **u
 
 Try `python3 -B research/synthesize.py k 'k=K' --body 1 --all`. Only `k = K` survives. Here `k` is an unknown operator and `K` is a primitive. In a query where `k` is undeclared, it is a free variable.
 
-`verify.py` runs 284 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 286 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

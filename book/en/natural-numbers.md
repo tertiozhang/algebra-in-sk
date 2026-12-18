@@ -3109,6 +3109,34 @@ There is even a cost to the choice of flip. The seven-leaf T is shortest. On the
 
 [Try the switches](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-memory) · [Why ordinary digits require more states](../../research/prime_memory.md) · [Where the steps go](../../research/prime_flip_cost.md)
 
+<a id="prime-partners"></a>
+
+## A prime with a much larger partner
+
+Instead of writing a number n on a card, list the different prime factors in $n(n+1)$. Can a prime share its card with a composite number?
+
+$$
+17\cdot18=2\cdot3^2\cdot17,\qquad
+288\cdot289=2^5\cdot3^2\cdot17^2.
+$$
+
+Both cards read **2, 3, 17**. Only the count of 17 changes between odd and even. If we want to tell these two apart by the parity of individual primes, we must ask about 17.
+
+This example scales. For an odd prime p, try $n=p^2-1$. The ratio of the two products is $p(p-1)$. If $p-1$ is a power of two, this adds no new prime name. At $p=65{,}537$ the other input is **4,295,098,368**.
+
+We asked the question for every prime up to one million with no size limit on the other input. Sixteen primes have at least one composite partner. Extending the prime range to two million adds just one more, 1,051,649. The same seven questions below still work. The [table and proof of completeness](../../research/prime_partners.md) explain how to finish such a search.
+
+Suppose you already have the prime list on the card. Look up which primes through one million would have this list. For each possibility, compare counts only at 2, 3, 5, 7, 17, 257, 65537. Use the nine-leaf switch from above.
+
+```text
+U = S (S S (K (K K))) (K (S K))
+Agree a b = a U (b U K)
+Agree 1 2 →* S K
+Agree 2 2 →* K
+```
+
+Two counts agree in parity exactly when the total number of flips is even. All seven comparisons must agree with the **same** target row. The program accepts if some target row matches. This recognizes membership in the bounded list of primes, given the factor information and reference rows. It does not replace ordinary methods of finding primes.
+
 ## Can any move be zero?
 
 Start by composing three moves. The small letter m below can receive an operation. Add uses it for addition, Neg finds a partner that adds back to zero, and Move renames a point when we change zero. First try the specific M below.

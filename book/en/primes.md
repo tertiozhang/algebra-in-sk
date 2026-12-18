@@ -1,0 +1,60 @@
+# Prime lab · How much can a number forget?
+
+[中文](../zh/primes.md) · [Book](README.md) · [Natural numbers](natural-numbers.md)
+
+Take two cards. Write 5 and 24 on the backs. To fill the front, multiply the number by its successor and write each prime factor once.
+
+| Back | Product | Front |
+|---:|---|---|
+| 5 | $5\times6=2\times3\times5$ | 2, 3, 5 |
+| 24 | $24\times25=2^3\times3\times5^2$ | 2, 3, 5 |
+
+Which card hides a prime? One question distinguishes these two cards. **Does 5 occur an odd or an even number of times?**
+
+Here 5 plays three roles. It is a number on the back, an entry on the front, and an instruction to inspect a particular position. Follow those roles through four experiments.
+
+## 1 · Change the information you keep
+
+[One light per prime](natural-numbers.md#prime-colors) · [Change a rule](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-colors)
+
+Give each prime a light. Every light can have its own rule, using only its local count. For numbers from 1 through 1,088 some choice of rules separates all primes from all nonprimes. Add one more number to the range and every choice has a collision.
+
+[Three states per prime](natural-numbers.md#prime-streams) · [Run the two readers](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-streams)
+
+Now distinguish absence, an odd count and a positive even count. We can recover the original number, however large. The [proof](../../research/prime_decode.md) uses a classical lemma of Størmer.
+
+## 2 · Let the expression ask
+
+[Seven possible backs](natural-numbers.md#prime-questions) · [Answer three questions](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-questions)
+
+The front reads 2, 3, 5, 7. Answer odd, even, odd. When did the program ask about 7? Start again and answer even first. Which question comes next? Here a fixed list needs four questions, while choosing as we go takes only three. What changes if we only want to know whether the back is prime?
+
+## 3 · Distinguishing a pair and recognizing a prime
+
+[Five questions or 78,498?](natural-numbers.md#prime-branches) · [Find the first miss](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-branches)
+
+Each index k now generates two cards. The goal is for the answers within each pair to differ. Try 6, 42 and 5,334. Asking about 2 handles every odd index. What happens if we forbid this question? The two backs can both be composite.
+
+[Primes with composite partners](natural-numbers.md#prime-partners) · [Complete list](../../research/prime_partners.md)
+
+Return to recognizing primes. Given the entire front, seven fixed parity questions suffice to decide if the back is a prime through one million. The hidden number may exceed one million. Why can't we drop the question about 65,537?
+
+## 4 · Turn primes into actions
+
+[32 states](natural-numbers.md#prime-memory) · [Multiply in SK](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-memory)
+
+Return to the five questions in the pair experiment. We want to know when they all miss. Give the index as a stream of prime factors. Click ×337, ×5 and ×3. The product changes each time. The switches need not. Why can we identify 1 with 5 here, and why must we distinguish them as soon as we allow addition?
+
+Finally compare two programs. Both exchange $K$ and $S\,K$.
+
+```text
+A = S S (K (K K))
+T = S A S
+U = S A (K (S K))
+```
+
+T saves two symbols. Nest it 20 times and read the result in leftmost outermost order. It costs **11,133 extra contractions**. [Derive both step counts](../../research/prime_flip_cost.md)
+
+---
+
+**Before comparing results**, check which information is already available and which work the program can skip. The general proofs are mathematical arguments outside SK. The programs search, check finite ranges and execute SK terms. Supplying factorizations has a separate cost whenever an experiment starts with a list of factors.

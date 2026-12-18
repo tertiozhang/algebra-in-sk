@@ -10,6 +10,8 @@
 
 ## 从零开始读
 
+[素数实验课 · 一个数字可以忘掉多少信息？](book/zh/primes.md)　从两张卡片走到乘法、记忆与 SK 程序的代价。
+
 **[从自然数开始](book/zh/natural-numbers.md)** · [打开交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers)　从 `0`、`1`、`2` 的 SK 定义出发，试算后继、加法和乘法，逐步展开每一次规约。再看[判零和前驱](book/zh/natural-numbers.md#把零交给一个数会得到什么)，怎样只用数写出全部 16 种二元真假运算，为什么从 1 退回 0 却要多记一件事。
 
 [比较两个自然数](https://tertiozhang.github.io/algebra-in-sk/#numbers/compare)，可以先减再判零，也可以两边各消去一步。[搜索程序](research/number_order.py)找齐了满足两条配对规则的四个最短 SK 项。
@@ -127,6 +129,8 @@
 [一个素数为什么能省下几万个问题](book/zh/natural-numbers.md#prime-branches) · [亲自试算](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-branches) · [无限分叉和最短翻转算子](research/prime_branches.md)
 
 [乘积需要记住什么](book/zh/natural-numbers.md#prime-memory) · [把素数当作指令](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-memory) · [状态数的紧界](research/prime_memory.md) · [翻转的代价](research/prime_flip_cost.md)
+
+[一个素数和它大得多的同伴](book/zh/natural-numbers.md#prime-partners) · [素数查到两百万的 21 对实例](research/prime_partners.md)
 
 [哪个动作都能当零吗](book/zh/natural-numbers.md#哪个动作都能当零吗) 一条恢复等式就能推出交换群的加法。同一个 SK 项怎样在四个动作上给出两种不同的加法？[切换七组表示](https://tertiozhang.github.io/algebra-in-sk/#numbers/one-law) · [证明与下界](研究日志.md#L5512)。
 
@@ -585,7 +589,7 @@ python3 -B verify.py
 
 试运行 `python3 -B research/synthesize.py k 'k=K' --body 1 --all`。待求算子 `k` 和基本组合子 `K` 分属不同类型，只有 `k = K` 通过。若没有声明 `k` 待求，它就是自由变量。
 
-`verify.py` 运行 284 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 运行 286 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

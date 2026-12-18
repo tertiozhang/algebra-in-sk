@@ -2,7 +2,7 @@
 
 [计算捷径和适用条件](shortcuts.md) · [验证入口](../verify.py) · [研究日志](../研究日志.md)
 
-按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-18 本次整理时 `verify.py` 列出的 284 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
+按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-18 本次整理时 `verify.py` 列出的 286 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
 
 在浏览器里查中文关键词或模块名。本地可在仓库根目录运行 `rg -i '进位|carry|kummer' research/{shortcuts,methods}.md`。特殊入口另见[通用合成](synthesize.py)、[联立方程](equation_holes.md)、[峰值项大小](reduction_peak.md)、[交替取整](alternating_rounds.md)、[盒子的分解长度](box_lengths.md)和[原生后端](../native/README.md)。
 
@@ -90,6 +90,8 @@
 | 同一族相邻数对，固定追问哪些素数的奇偶 | [prime_branches](prime_branches.py) | [五个问题、无穷分叉与最短翻转](prime_branches.md) |
 | 素数当作乘法动作，同一个问题需要多少记忆 | [prime_memory](prime_memory.py) | [乘法恰好 32 态和任意进位制的渐近紧界](prime_memory.md) |
 | 最短翻转和最快重复翻转是否相同 | [prime_flip_cost](prime_flip_cost.py) | [七叶到九叶，指数步数降到线性](prime_flip_cost.md) |
+| 哪些素数与合数共用素因子名单 | [prime_partners](prime_partners.py) | [百万以内的素数和不限大小的合数](prime_partners.md) |
+| 换一条路线复核素数的全部同伴 | [prime_crosscheck](prime_crosscheck.py) | [从另一条连分数和幂次扩展复算](prime_partners.md) |
 | 素数只报缺席、奇数次、正偶数次，能恢复哪些间距的起点 | [prime_decode](prime_decode.py) | [三态最优与间距分类](prime_decode.md) |
 | 不还原邻数，直接用三态记录判素 | [prime_streams](prime_streams.py) | [两个 SK 读取器](prime_decode.md) |
 | 两个单独清空的动作能否交替计算 | [alternating_zeros](alternating_zeros.py) | [联立合成与开放等式](alternating_zeros.md) |

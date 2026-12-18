@@ -27,7 +27,7 @@ EXPERIMENTS = (
     "tower_numbers",
     "tower_hints",
     "prime_colors", "prime_decode", "prime_streams", "prime_questions", "prime_branches", "prime_memory",
-    "prime_flip_cost",
+    "prime_flip_cost", "prime_partners", "prime_crosscheck",
     "one_law", "midpoints", "divisor_levels",
     "divisibility_product", "factorial_marks", "symmetric_card", "residue_pairs",
     "consecutive_runs", "coin_frontier", "zeckendorf", "addition_chains", "step_intervals", "schur_boxes", "schur_weights",
