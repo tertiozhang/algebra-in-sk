@@ -1,7 +1,8 @@
 """A small annotated SK proof checker for implication and universal quantifiers.
 
 Object variables are lowercase names. D is a fixed unary predicate, P a
-predicate variable and Z a proposition variable. No arithmetic oracle.
+predicate variable and Z a proposition variable. Products and differences
+are object syntax only. No arithmetic oracle.
 """
 from functools import cache
 from natural_numbers import K, S
@@ -30,7 +31,7 @@ def name(x):
 def objects(t):
     if name(t):
         return {t}
-    require(isinstance(t, tuple) and len(t) == 3 and t[0] == "*")
+    require(isinstance(t, tuple) and len(t) == 3 and t[0] in ("*", "-"))
     return objects(t[1]) | objects(t[2])
 
 
@@ -64,7 +65,7 @@ def subst(body, x, value):
     def obj(t):
         if name(t):
             return value if t == x else t
-        return ("*", obj(t[1]), obj(t[2]))
+        return (t[0], obj(t[1]), obj(t[2]))
 
     def visit(f):
         if x not in free(f):
@@ -87,6 +88,15 @@ def specialize(formula, witnesses):
         require(isinstance(formula, tuple) and formula[0] == "all")
         formula = subst(formula[2], formula[1], w)
     return formula
+
+
+def quantify_result(f, x, depth):
+    """Move generalization past exactly depth fixed assumptions."""
+    require(type(depth) is int and depth >= 0)
+    if not depth:
+        return all_of(x, f)
+    require(f[0] == "->" and x not in free(f[1]))
+    return arr(f[1], quantify_result(f[2], x, depth-1))
 
 
 @cache
@@ -122,8 +132,10 @@ def infer(proof):
         case ("range", x, child):
             # From A -> B(x) infer A -> forall x. B(x) if x is fresh for A.
             term, f = infer(child)
-            require(f[0] == "->" and x not in free(f[1]))
-            result = arr(f[1], all_of(x, f[2]))
+            result = quantify_result(f, x, 1)
+        case ("range", x, child, depth):
+            term, f = infer(child)
+            result = quantify_result(f, x, depth)
         case _:
             raise Invalid("unknown proof rule")
     free(result)

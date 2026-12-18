@@ -128,6 +128,34 @@ If a prime divides the first product, apply q until we know a factor it divides.
 
 The [proof generator](../../research/prime_transport.md) builds SK terms for both directions. Now erase c from the second product. Set a and b to 3 and c to 2. Which direction breaks?
 
+<a id="proof-input"></a>
+
+### Can the proof give us a quotient?
+
+The proof q sends evidence to the left or to the right. Ask it for a particular number.
+
+$$3 × 14 = 7 × 6$$
+
+Since 7 is prime, it divides at least one of 3 and 14. Which one, and what is the quotient? Knowing only the prime 7 and the quotient 6 of the whole product cannot tell us which side to choose. Swapping 3 and 14 leaves both numbers unchanged.
+
+Instead give me the left factor 3 and the quotient 6. Divide both sides of the equation by 3 and by 7.
+
+$$\frac{14}{7}=\frac{6}{3}=2$$
+
+The right factor must be divisible by the prime, with quotient 2. I can answer even if you hide the prime.
+
+What if you give me 14 on the left and the same 6? Reduce $6/14$ to $3/7$. The denominator is greater than one. It must divide the hidden prime, so it is that prime. The 2 we cancelled is exactly the quotient on the left.
+
+```text
+xy = pd        p prime and x, y, d positive integers
+Run d x L R →* R (d ÷ x)       if x divides d
+Run d x L R →* L (gcd(x,d))   otherwise
+```
+
+L and R receive the left and right answers. The gcd is the largest positive divisor two numbers share. The rule assumes the equation and primality. Replace the prime with 4 in $2×2=4×1$ and neither factor is divisible by 4.
+
+We can now hand the [SK proof of q](../../research/prime_euclid.md) to E. The proof tracks what follows from what. Computing a quotient also requires choosing which data to supply. [Three SK programs and the missing-input examples](../../research/prime_witness.md) show how reducing a fraction saves two inputs.
+
 <a id="one-prime"></a>
 
 ## 7 · Why only three pairs in this class?

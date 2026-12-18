@@ -30,7 +30,7 @@ $$
 \forall x\,y\, Z.\ (D(x)\to Z)\to(D(y)\to Z)\to D(x*y)\to Z.
 $$
 
-Here Z ranges over propositions. A proof q of Q takes two handlers, then evidence about a product. It can produce Z using a proof about either factor. This is a continuation encoding of the prime product law. In the integers it is [Euclid VII.30](https://aleph0.clarku.edu/~djoyce/java/elements/bookVII/propVII30.html). Deriving that law from the elementary definition of prime is **outside this certificate**. Without a premise such as Q the implication is false. Take $D(x)$ to mean $4\mid x$ and let $a=2,n=2$.
+Here Z ranges over propositions. A proof q of Q takes two handlers, then evidence about a product. It can produce Z using a proof about either factor. This is a continuation encoding of the prime product law. In the integers it is [Euclid VII.30](https://aleph0.clarku.edu/~djoyce/java/elements/bookVII/propVII30.html). Deriving that law from the elementary definition of prime is **outside this certificate**. The [next certificate](prime_euclid.md) derives Q from a common-divisor principle, the definition of a prime and elementary closure facts. Without a premise such as Q the implication is false. Take $D(x)$ to mean $4\mid x$ and let $a=2,n=2$.
 
 For ascent use just $U_a=\forall v.\ D(v)\to D(a*v)$. In the intended interpretation, $v=pc$ implies $av=p(ac)$ for **any** divisor p.
 
