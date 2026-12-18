@@ -2784,6 +2784,48 @@ Index (Add F₃ F₄) tick end →* tick (tick (tick (tick (tick (tick (tick end
 
 [换数字和起点](https://tertiozhang.github.io/algebra-in-sk/#numbers/step-numerals) · [全部定义和证明](../../research/step_numerals.md) · [重放](../../research/step_numerals.py)
 
+<a id="alternating-zeros"></a>
+
+## 两个会忘事的动作
+
+想象一个有左右两格的盒子。里面放着数字零，和里面什么都没有，怎么区分？先看一格。
+
+```text
+I    = S K K             B = S (K S) K
+E    = S K               J = S S K
+D    = S (K (S (S (K K)))) K
+
+J E f     →* E
+J (D x) f →* f x
+```
+
+E 表示空格，`D x` 表示装了 x。`J t f` 读作“对 t 里装的东西做一次 f”。为什么能这样读？`J t f` 会变成 `t f t`。空格还给你空格。有东西时，`D x f` 变成 `K (f x)`，接下来那个参数就被丢掉了。只用 S 和 K 的两条规则就可以验算。
+
+```text
+Pair     = [a b c] c a b
+Empty    = Pair E E
+L x      = Pair (D x) E
+R x      = Pair E (D x)
+U f p    = Pair E (J (p K) (B D f))
+V f p    = Pair (J (p (K I)) (B D f)) E
+
+U f (L x) = R (f x)       V g (R y) = L (g y)
+U f (U f p) = Empty       V g (V g p) = Empty
+```
+
+`p K` 读左格，`p (K I)` 读右格。U 从左格取出东西，算一次，放进右格。V 反过来。试试连续做两次 U。第二次读到的，恰好是第一次刚腾空的格子。
+
+现在让 U 把数翻倍再加一，V 原样送回。下面一个箭头代表一次完整的动作。
+
+```text
+L 0  →  R 1  →  L 1  →  R 3  →  L 3  →  R 7  →  L 7
+L 0  →  R 1  →  Empty
+```
+
+第一行的 7 后面会出现哪个数？只要轮流做下去，就能算任意多轮。连“翻倍再加一”这条运算规则本身也可以装进盒子一起传递。[动手试算](https://tertiozhang.github.io/algebra-in-sk/#numbers/alternating-zeros)里就这样做了。演示用了满足同样两条等式的另一套读写方法。
+
+[怎样把运算也装进去](../../research/alternating_zeros.md) · [为什么 J、E、D 加起来最少需要十二个字母](../../research/minimal_option.md)
+
 ## 哪个动作都能当零吗
 
 先把三个动作连起来。下面的小写字母 m 可以接收一个算子。Add 用它做加法，Neg 找出相加后回到零的那个动作，Move 在换零点时给动作改名。先试具体的 M。

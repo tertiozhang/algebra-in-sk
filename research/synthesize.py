@@ -83,7 +83,7 @@ def candidates(arity, bound, extra):
 
 
 def solve(unknown, laws, bound=3, extra=1, fuel=64, limit=2, *, max_fuel=None,
-          strategy="adaptive", on_prune=None):
+          strategy="adaptive", on_prune=None, refine_unknown=False):
     """Return certified solutions, counts and parsed equations. None as limit
     exhausts the domain. The strategy changes traversal, never the laws.
     """
@@ -109,11 +109,29 @@ def solve(unknown, laws, bound=3, extra=1, fuel=64, limit=2, *, max_fuel=None,
     stats = dict(strategy=strategy, product=prod(map(len,domains.values())), tested=0, order=order,
                  proved=0, refuted=0, unknown=0, excluded=0, unresolved=0)
     memo = {}
+    if refine_unknown:
+        stats.update(lost_input=0, incompatible=0, divergent_head=0)
 
     def check(i, env):
         key = i, tuple(env[k] for k in deps[i])
         if key not in memo:
             status, _ = check_law(eqs[i], env, fuel, max_fuel=max_fuel)
+            if status == "unknown" and refine_unknown:
+                from equation_holes import separation
+                # A label can also disappear by reducing a subterm first,
+                # even when the whole expression keeps copying that subterm.
+                def support(t):
+                    last = trace(subst(t, env), max_fuel or fuel)[-1]
+                    possible = atoms(last)
+                    if isinstance(t, tuple) and possible:
+                        possible &= support(t[0])[1] | support(t[1])[1]
+                    return last, possible
+
+                (a, left), (b, right) = map(support, eqs[i])
+                reason = separation(a, b, left, right)
+                if reason:
+                    stats[reason] += 1
+                    status = "refuted"
             memo[key] = status
             stats["tested"] += 1
             stats[status] += 1
@@ -128,7 +146,7 @@ def solve(unknown, laws, bound=3, extra=1, fuel=64, limit=2, *, max_fuel=None,
             return paths[0][-1], paths[1][-1]
 
         solutions = search(domains, order, deps, residual, check, stats, limit, on_prune,
-                           strategy == "adaptive")
+                           strategy == "adaptive", refine_unknown)
     else:
         solutions, env = [], {}
 
@@ -139,15 +157,22 @@ def solve(unknown, laws, bound=3, extra=1, fuel=64, limit=2, *, max_fuel=None,
             name = order[depth]
             for t in domains[name]:
                 env[name] = t
+                undecided = False
                 for i, d in enumerate(deps):
                     if all(k in env for k in d):
                         status = check(i, env)
+                        if status == "unknown" and refine_unknown:
+                            undecided = True
+                            continue
                         if status != "proved":
                             volume = prod(len(domains[n]) for n in order[depth+1:])
                             stats["excluded" if status == "refuted" else "unresolved"] += volume
                             break
                 else:
-                    visit(depth+1)
+                    if undecided and depth+1 == len(order):
+                        stats["unresolved"] += 1
+                    else:
+                        visit(depth+1)
                 if limit is not None and len(solutions) >= limit:
                     break
             del env[name]
@@ -169,6 +194,9 @@ if __name__ == "__main__":
     p.add_argument("--steps", type=int, default=64)
     p.add_argument("--max-steps", type=int, help="retry inconclusive comparisons up to this bound")
     p.add_argument("--body", type=int, default=3)
+    p.add_argument("--extra", type=int, default=1, help="additional parameters in candidate bodies")
+    p.add_argument("--refine-unknown", action="store_true",
+                   help="check lost inputs and keep testing other laws after an unknown")
     p.add_argument("--trace", action="store_true")
     args = p.parse_args()
     if min(args.limit, args.body, args.steps) < 1:
@@ -188,6 +216,7 @@ if __name__ == "__main__":
         sols, stats, eqs = solve(args.names.split(","), args.laws, bound=args.body,
                                  fuel=args.steps, limit=None if args.all else args.limit,
                                  max_fuel=args.max_steps, strategy=args.strategy,
+                                 extra=args.extra, refine_unknown=args.refine_unknown,
                                  on_prune=explain if args.trace else None)
     except (ValueError, SyntaxError) as err:
         p.error(str(err))

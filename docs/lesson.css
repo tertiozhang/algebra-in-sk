@@ -1307,3 +1307,11 @@
 #step-numerals .logicInputs{display:grid;grid-template-columns:repeat(3,max-content);gap:.85rem}
 #step-numerals .logicInputs label{display:grid;gap:.2rem}
 #step-numerals .logicInputs select{min-width:4rem}
+
+.azKeys,#azPath{display:flex;gap:.45rem;flex-wrap:wrap;padding:0}
+.azKeys button{border:1px solid #c9cede;border-radius:7px;padding:.55em .9em;background:white;color:var(--ink);font:inherit;cursor:pointer}
+.azKeys button:nth-child(-n+2){background:#4940be;color:white;border-color:#4940be}
+.azKeys button:disabled{opacity:.5;cursor:default}
+#azPath li{min-width:4.3em;list-style:none;text-align:center;background:#edf6f5;color:#14584b;border-radius:7px;padding:.5em;font-weight:600}
+#azPath span{display:block;font-weight:400;font-size:.82em;margin-bottom:.18em}
+#azPath .lost{background:#fff0db;color:#824012}

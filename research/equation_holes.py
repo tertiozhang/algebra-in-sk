@@ -112,6 +112,58 @@ def constraints(pairs):
     return None, requests
 
 
+def lost_input(a, b, left, right):
+    """A free label below only rigid heads survives every reduction."""
+    def visible(t):
+        h, args = spine(t)
+        if rigid(h, args):
+            if isinstance(h, Free):
+                yield h
+            for child in args:
+                yield from visible(child)
+
+    return (any(x not in right for x in visible(a)) or
+            any(x not in left for x in visible(b)))
+
+
+def self_application(t):
+    """Recognize an inescapable Delta Delta on the function spine only."""
+    identity = (S, K), K
+    delta = (S, identity), identity
+
+    def wrapped(x):
+        # C = Delta | I C | K C arbitrary. Each reduct stays in C.
+        while x != delta:
+            if not isinstance(x, tuple):
+                return False
+            f, a = x
+            if f == identity:
+                x = a
+            elif isinstance(f, tuple) and f[0] == K:
+                x = f[1]
+            else:
+                return False
+        return True
+
+    while isinstance(t, tuple):
+        if wrapped(t[0]) and wrapped(t[1]):
+            return True
+        t = t[0]
+    return False
+
+
+def separation(a, b, left, right):
+    """Sufficient disproofs for inconclusive, fully instantiated equations."""
+    if lost_input(a, b, left, right):
+        return "lost_input"
+    if constraints(((a, b),))[0]:
+        return "incompatible"
+    if ((rigid(*spine(a)) and self_application(b)) or
+            (rigid(*spine(b)) and self_application(a))):
+        return "divergent_head"
+    return None
+
+
 class Lookahead:
     """Try the two most demanded holes. Back off after unhelpful comparisons."""
 
@@ -147,7 +199,7 @@ class Lookahead:
         return first
 
 
-def search(domains, order, dependencies, residual, check, stats, limit, on_prune, adaptive):
+def search(domains, order, dependencies, residual, check, stats, limit, on_prune, adaptive, refine_unknown=False):
     """Refine shared patterns, preserving the legacy order of certified answers."""
     tables = [Domain(n, domains[n]) for n in order]
     indices = {n:i for i,n in enumerate(order)}
@@ -223,12 +275,16 @@ def search(domains, order, dependencies, residual, check, stats, limit, on_prune
         status = "proved"
         for i, names in enumerate(dependencies):
             if opened.isdisjoint(names):
-                status = check(i, env)
-                if status != "proved":
-                    break
+                verdict = check(i, env)
+                if verdict != "proved":
+                    status = verdict
+                    if verdict == "refuted" or not refine_unknown:
+                        break
             else:
                 active.append(i)
-        if status != "proved":
+        # An unknown law cannot admit any answer. Other laws may still
+        # rule out some or all of its completions.
+        if status == "refuted" or (status == "unknown" and not (refine_unknown and active)):
             stats["excluded" if status == "refuted" else "unresolved"] += volume
             continue
         if not opened:

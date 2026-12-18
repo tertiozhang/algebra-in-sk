@@ -1,6 +1,6 @@
 # Automatic SK shortcuts
 
-The [index](shortcuts.md) lists 65 ideas. Four have executable guards in
+The [index](shortcuts.md) lists 66 ideas. Five have executable guards in
 [shortcut_rules.py](shortcut_rules.py). Each one recognizes a particular
 calculation **and its readout**. No numerical answer cache is involved.
 
@@ -48,6 +48,7 @@ reduction are outside this pass.
 | [A01](shuffle_probe.md) | Parity of `Probe L w` at r copies, or `Recover h` using that parity oracle | Use `Fast L w` for a Lyndon factor L and a word w. Direct r must be a positive power of two. Positive recovery depth h uses only such queries. Keep exact counts untouched. |
 | [A03](lyndon.md) | `Read … (Act w tail)` | Use `Push w tail` for a Lyndon word longer than one letter and a recognized finite stack. |
 | [A04](lyndon.md#two-different-universal-tests) | `Read … (Push u (Push v tail))` | Push the concatenation once. Require nonempty words and u < v on canonical stacks, or uv < v on other recognized stacks. |
+| [A30](alternating_zeros.md) | `Run n g x` or `Run n g x f v` with a pair of free readout symbols at the end | For exact iteration numerals n, drop Run. All three remaining arguments stay in SK. |
 | [A05](alternating_rounds.md#the-exact-number-of-rounds) | h iterations of `Down a` after `Down b` on x | For distinct positive a,b and h ≥ min(a,b)/gcd(a,b), round once to a multiple of lcm(a,b). Emit encoded zero directly if the multiple exceeds x. |
 
 Recognized stacks consist of nonempty word cells ending in `Nil` or
@@ -71,7 +72,7 @@ SK_ENGINE=native python3 -B research/check_shortcuts.py
 SK_ENGINE=native python3 -B research/check_shortcuts.py --bench
 ```
 
-The audit compares 436 observations to raw reduction and independent expected
+The audit compares 464 observations to raw reduction and independent expected
 values, including 234 matches and 202 controls. Additional checks cover
 partial applications, shared syntax, deep terms, exhaustion and retry.
 This finite test supplements the mathematical arguments linked above.
@@ -95,3 +96,7 @@ For x=12 the replacement still evaluates `Down 12 12`. The large gain
 does not depend on the zero shortcut. For the two pushes, fewer SK steps
 barely offset the planner cost. A miss adds about 11 microseconds here.
 Timings depend on the workload and machine.
+
+### A30 sample
+
+For [two alternating moves](alternating_zeros.md), replacing `RUN n g x` by `n g x` on literal counts costs a syntax check. At 512 rounds with free g and x the two normalizations used 206,680 and 2,557 primitive contractions (2.0165 and 0.0965 ms). With successor, zero and two output markers the figures were 209,243 and 5,120 (2.8572 and 0.1200 ms). These are local C medians of 21 warm runs of `--bench`, including lookup on the automatic side. A missed match in the same run cost 0.0895 vs 0.0763 ms. A30 is opt-in. Shortcut steps count the replacement term's SK execution, excluding the original derivation.

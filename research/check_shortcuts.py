@@ -6,8 +6,9 @@ from math import comb, gcd, lcm
 from statistics import median
 from time import perf_counter_ns
 
+from alternating_zeros import RUN as ALTERNATING
 from lyndon import ACT, NIL, PUSH, READ, encoded, expected, push, split, word, words
-from natural_numbers import B, I, K, S, app, layers, numeral
+from natural_numbers import B, I, K, NEXT, S, app, layers, numeral
 from shortcut_rules import DOWN, optimize
 from shuffle_probe import ODD, PROBE, RECOVER
 from sk_engine import BudgetExhausted, native, reduce_both, try_reduce
@@ -43,6 +44,9 @@ def cases():
     yield "whole word", read(app(ACT, word("KKSKS"), app(ACT, word("KSKS"), NIL)))
     yield "two pushes", insert("K", "KK", ("K",)*3)
     yield "round 3,4", rounds(3, 4, 3, 12)
+    for n in (8, 128, 512):
+        yield f"cycles {n}", app(ALTERNATING, numeral(n), "f", "x")
+    yield "count 512", app(ALTERNATING, numeral(512), NEXT, numeral(0), "f", "x")
     yield "miss r=3", parity("K", "K", 3)
 
 
@@ -58,6 +62,18 @@ def audit():
         if not ids:
             assert auto == plain and optimize(t)[0] is t
         hits[ids or ("miss",)] += 1
+
+    for n in (*range(12), 32, 128):
+        compare(app(ALTERNATING, numeral(n), "f", "x"), layers(n), "A30")
+        compare(app(ALTERNATING, numeral(n), NEXT, numeral(0), "f", "x"), layers(n), "A30")
+    for n in (K, S, "unknown", (NEXT, K)):
+        t = app(ALTERNATING, n, "f", "x")
+        assert optimize(t)[0] is t
+    for args in ((I,), (I, "f"), (I, K, "x"), (I, "f", S)):
+        t = app(ALTERNATING, *args)
+        assert optimize(t)[0] is t
+    stop = try_reduce(app(ALTERNATING, numeral(8), "f", "x"), 1, shortcuts=True)
+    assert stop.status == "unknown" and stop.rules == ("A30",)
 
     for l, w, r in product(("K", "S", "KS"), words(3), (1, 2, 3, 4)):
         n = comb(split(w).count(l) + r, r)

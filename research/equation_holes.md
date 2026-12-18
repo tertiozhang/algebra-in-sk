@@ -122,3 +122,19 @@ the successful first and second projections for each `G` recovers exactly
 the same two triples. The test also replays each witness step by step.
 This completeness check applies to this finite domain. See the
 [research log](../研究日志.md#adaptive-equation-holes) for timings and limits.
+
+## After an inconclusive check
+
+```sh
+python3 -B research/synthesize.py J,E,D 'J(E,f)=E' 'J(D(x),f)=f(x)' --body 2 --extra 2 --all --refine-unknown
+```
+
+`--extra` allows that many parameters beyond the observed arity before bracket abstraction. The optional `--refine-unknown` (`refine_unknown=True` in Python) preserves the certificate requirement. It keeps checking other equations after an inconclusive comparison. A single genuine contradiction rejects the joint assignment. An unresolved comparison can never qualify it. Without this flag, historical traversal and stopping conventions are retained.
+
+Three sufficient disproofs are available after the ordinary comparison of instantiated equations runs out of steps.
+
+* Different rigid heads or different argument counts under matching rigid heads cannot meet. Here a free variable is rigid, as are K with fewer than two arguments and S with fewer than three. The test can descend through these heads.
+* A free input visible through such heads must survive. If the opposite expression has **some** reduct without that input, the sides cannot meet by confluence. For each input separately, we can witness absence either in the last observed reduct or by reducing the two children independently until both lack the input. This also handles a parent that keeps duplicating a child. The approximated support need not itself be a single observed tree.
+* Write `I = S K K` and `Δ = S I I`. Consider wrappers `C ::= Δ | I C | K C u`, with arbitrary u. This class is closed under reduction, including `I C → K C (K C)`. With C₁ and C₂ in the class, `C₁ C₂` with any further arguments always retains a prefix of this kind. The only new contraction across the boundary is `Δ C₂ → I C₂ (I C₂)`. Thus it cannot meet an opposing rigid head. Look only along the function spine. For instance `K x (Δ Δ)` safely returns x.
+
+In the ordered pair example above, complete-candidate enumeration with refinement leaves zero unresolved assignments out of 16,350,750 and certifies the same two answers. Seven individual checks remained inconclusive, but other constraints eliminated their assignments. See [the two-slot experiment](alternating_zeros.md) for another example. These tests do not decide arbitrary SK convertibility.

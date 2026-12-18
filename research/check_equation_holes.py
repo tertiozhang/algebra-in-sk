@@ -158,6 +158,49 @@ def compare():
                     assert checked(names, laws, strategy, 1, **opts)[0] == expected[:1]
 
 
+def refinement():
+    from analyze import next_sk
+    from equation_holes import separation, self_application
+
+    x = Free("x")
+    delta = app(S, I, I)
+    omega = delta, delta
+    assert self_application(omega) and self_application((omega, x))
+    assert not self_application(app(K, x, omega))
+    assert separation(omega, delta, atoms(omega), atoms(delta)) == "divergent_head"
+    assert not separation(omega, (I, omega), atoms(omega), atoms(omega))
+    # All simultaneous one-step descendants of the same source are convertible.
+    level = [[], [S, K, x]]
+    checks = 0
+    for size in range(2, 7):
+        level.append([t for j in range(1, size) for t in product(level[j], level[size-j])])
+        for t in level[-1]:
+            reducts = [t, *next_sk(t)]
+            for i, a in enumerate(reducts):
+                for b in reducts[i+1:]:
+                    assert not separation(a, b, atoms(a), atoms(b))
+                    checks += 1
+    for _ in range(30):
+        assert self_application(omega) and all(map(self_application, next_sk(omega)))
+        omega = next(next_sk(omega))
+    for strategy in STRATEGIES:
+        # One step is insufficient for I x. Keep a true unknown, but let
+        # a second independent contradiction close the same assignment.
+        opts = dict(bound=1, extra=0, fuel=1, refine_unknown=True)
+        hits, s = checked("F", ["F(x)=x"], strategy, **opts)
+        assert not hits and s["unresolved"] == 1
+        hits, s = checked("F", ["F(x)=x", "x=y"], strategy, **opts)
+        assert not hits and not s["unresolved"]
+        laws = ["J(E,f)=E", "J(D(x),f)=f(x)"]
+        opts = dict(bound=2, extra=2)
+        old, before = checked("JED", laws, strategy, **opts)
+        hits, after = checked("JED", laws, strategy, refine_unknown=True, **opts)
+        assert old == hits and len(hits) == 2
+        assert before["unresolved"] and not after["unresolved"]
+        assert after["divergent_head"] and after["lost_input"]
+    print("Convertible pairs kept:", checks)
+
+
 def integration():
     shared = []
 
@@ -188,5 +231,6 @@ if __name__ == "__main__":
     hole_roles()
     branches()
     compare()
+    refinement()
     integration()
     print("verified typed symbols, shared holes, adaptive search and independent replay")

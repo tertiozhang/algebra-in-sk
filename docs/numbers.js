@@ -4355,6 +4355,39 @@
     draw();
   })();
 
+  (() => {
+    const tool=Symbolic.alternatingZeroTools(SK_NUMBERS);
+    let word="UVUV";
+    function draw(){
+      const path=el("azPath"), note=el("azNote");
+      path.replaceChildren();
+      el("azU").disabled=el("azV").disabled=word.length>=14;
+      el("azUndo").disabled=el("azReset").disabled=!word;
+      try {
+        const states=tool.run(word,el("azRule").value);
+        states.forEach((s,i)=>{
+          const item=document.createElement("li");
+          const key=document.createElement("span");
+          key.textContent=i?word[i-1]:"Start";
+          item.append(key,s==="empty"?"Empty":s);
+          item.className=s==="empty"?"lost":"";
+          path.append(item);
+        });
+        const last=states[states.length-1];
+        note.textContent=last==="empty"?"The value is gone. Subsequent moves keep both sides empty."
+          :word.length===14?"Seven complete rounds.":"Try "+(last[0]==="L"?"U":"V")+" to continue, or "+(last[0]==="L"?"V":"U")+" to clear the value.";
+      } catch(err) {
+        note.textContent="Undecided. "+err.message;
+      }
+    }
+    for(const c of ["U","V"]) el("az"+c).onclick=()=>{word+=c;draw();};
+    el("azReset").onclick=()=>{word="";draw();};
+    el("azUndo").onclick=()=>{word=word.slice(0,-1);draw();};
+    el("azRule").onchange=draw;
+    el("azTerms").textContent=Object.entries(SK_NUMBERS.alternatingZeros).map(([k,v])=>k+" := "+v).join("\n");
+    draw();
+  })();
+
   const splitTool = Symbolic.idempotentTools(SK_NUMBERS);
   const splitFirst = el("splitFirst"), splitSecond = el("splitSecond");
   function drawSplits() {

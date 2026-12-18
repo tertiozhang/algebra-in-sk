@@ -4,7 +4,7 @@
 
 先问**最后要读出什么**。例如，洗牌实验里要读精确计数，就查 `Probe`。只问特定位置的奇偶，才查 `Fast`。同一份输入，这两种任务允许跳过的计算不同。
 
-用 `try_reduce(term, shortcuts=True)` 可在规约前[自动查找和替换](shortcut_rules.md) A01、A03、A04、A05 中符合条件的表达式。`.rules` 列出命中编号。其余条目供查阅。默认保留原项和原始步数。
+用 `try_reduce(term, shortcuts=True)` 可在规约前[自动查找和替换](shortcut_rules.md) A01、A03、A04、A05、A30 中符合条件的表达式。`.rules` 列出命中编号。其余条目供查阅。默认保留原项和原始步数。
 
 按模块名、算子名或问题查找，例如在仓库根目录运行：
 
@@ -49,6 +49,7 @@ rg -i '占位符|空位|holes' research/{shortcuts,methods}.md
 | A27 连续合数选不同素因子 | 最多 30 个连续合数，按整除各数的最高素数幂的数值降序挑未用的素数 | 从左到右，失败就清空并从右到左。首选在别行从未出现的行可先取走 | [证明与有限检查](prime_run.md) · [程序](prime_run.py)。任意清单可能双向失败却有解 |
 | A28 阶乘小数跳读 | (a+c(e−2))/q，整数 q≥1、0≤a<q、c 为 0 或 1，第 n 位的权重为 1/(n+1)! | 从 q 整除 (a−2c)n! 的第一位起，每跳 q 位，数字加上进入原位的余数 | [证明](factorial_fraction.md#jump) · [程序](factorial_fraction.py)。从 (e−2)/12 的第 2 位跳到第 14 位会错，须从第 3 位起用 |
 | A29 预先规约共同的四步 | L = S (K S)，B = L K，Φ = S (K L) B，g 任意 | 把 Φ g 换成 L (S (K g))，逐层套用 | [开放等式](step_balance.md) · [规约复核](step_balance.py)。要求原路径和步数时仍保留原项 |
+| A30 交替两种清空动作 | `Run n g x` 或 `Run n g x f v`，n 是登记的迭代数语法，最后两个参数是自由读出符号 | 直接执行 `n g x` 或 `n g x f v`。不展开写入、返回和读出 | [证明](alternating_zeros.md) · [自动匹配](shortcut_rules.py) |
 
 <a id="observe"></a>
 ## 用有限次观察代替逐项询问

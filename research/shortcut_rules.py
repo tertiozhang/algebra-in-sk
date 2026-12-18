@@ -5,6 +5,7 @@ Only rewrite fully observed results, not bare functions or underapplied data.
 """
 from math import gcd, lcm
 
+from alternating_zeros import RUN as ALTERNATING
 from clock_bit import abstract
 from lyndon import ACT, CAT, CONS, EMPTY, NIL, ONE, PUSH, READ, split
 from natural_numbers import B, I, K, NEXT, S, TIMES, app, numeral
@@ -142,8 +143,16 @@ def _fuse(stack):
         return app(PUSH, app(CAT, outer[0], inner[0]), inner[1])
 
 
+def _alternating(t):
+    # Only the literal iteration numerals guarantee n cycles.
+    for arity in (1, 3):
+        args = _args(t, ALTERNATING, arity)
+        if args and _nat(args[0]) is not None:
+            return app(*args) if arity == 3 else args[0]
+
+
 # The register is indexed by readout. Each guard returns a replacement or None.
-RULES = {"number_or_flag": (("A01", _parity), ("A05", _rounds)),
+RULES = {"number_or_flag": (("A01", _parity), ("A05", _rounds), ("A30", _alternating)),
          "stack": (("A03", _whole), ("A04", _fuse))}
 
 
@@ -170,7 +179,7 @@ def _match(t):
 # These exact closed constants contain no free readout, hence no eligible match.
 # Keep strong references as well as ids. Copied syntax is still checked normally.
 _CLOSED = (K, S, I, NEXT, B, EMPTY, ONE, CAT, CONS, PUSH, ACT, READ,
-           FAST, ODD, PROBE, RECOVER, DOWN)
+           FAST, ODD, PROBE, RECOVER, DOWN, ALTERNATING)
 _SKIP = frozenset(map(id, _CLOSED))
 
 

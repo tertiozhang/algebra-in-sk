@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=move1">
-  <script defer src="actions.js?v=move1"></script>
-  <script defer src="symbols.js?v=move1"></script>
-  <script defer src="numbers.js?v=move1"></script>
-  <script defer src="atlas.js?v=move1"></script>
+  <link rel="stylesheet" href="lesson.css?v=erase1">
+  <script defer src="actions.js?v=erase1"></script>
+  <script defer src="symbols.js?v=erase1"></script>
+  <script defer src="numbers.js?v=erase1"></script>
+  <script defer src="atlas.js?v=erase1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -2840,6 +2840,24 @@ End reading = Ends d (L−d) R</div>
             <pre class="skline" id="snTerms"></pre>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/step_numerals.md">The same two tables, infinitely many moves</a>
+        </section>
+        <section class="logicLab" id="alternating-zeros" aria-labelledby="azTitle">
+          <h2 id="azTitle">Two moves that erase everything</h2>
+          <p>U updates a number and sends it from left to right. V brings it back. Use either move twice in a row and the value is lost. Alternate them and the computation can continue.</p>
+          <div class="logicInputs">
+            <label>Update <select id="azRule"><option value="double">2x + 1</option><option value="one">x + 1</option></select></label>
+          </div>
+          <div class="azKeys">
+            <button type="button" id="azU">U →</button><button type="button" id="azV">← V</button>
+            <button type="button" id="azUndo">Undo</button><button type="button" id="azReset">Reset</button>
+          </div>
+          <div aria-live="polite"><ol id="azPath"></ol><p id="azNote"></p></div>
+          <p>L(0) is a number on the left. Empty means neither side has a value. Undo the last move to try another route. This example runs up to 14 moves.</p>
+          <details><summary>How the moves were built</summary>
+            <p>In a small template search the solver found two ways to read an empty or occupied slot. One applies the slot to itself. Both obey the same two equations on valid slots. This example uses the other reader, which applies the slot to K.</p>
+            <pre id="azTerms" class="skline"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/alternating_zeros.md">Why two fixed moves can run any supplied SK update</a>
         </section>
         <section class="logicLab" id="idempotent-splits" aria-label="Idempotent residues">
           <h2>Which factors can two residues tell apart?</h2>

@@ -2784,6 +2784,48 @@ Try it. Where does Make 7 send T? Seven is twice three plus one. We reach Y 3, t
 
 [Change the numbers and start](https://tertiozhang.github.io/algebra-in-sk/#numbers/step-numerals) · [All definitions and proofs](../../research/step_numerals.md) · [Replay](../../research/step_numerals.py)
 
+<a id="alternating-zeros"></a>
+
+## Two moves that forget
+
+Imagine a box with two slots. We want to tell an empty slot from a slot holding the number zero. Start with one slot.
+
+```text
+I    = S K K             B = S (K S) K
+E    = S K               J = S S K
+D    = S (K (S (S (K K)))) K
+
+J E f     →* E
+J (D x) f →* f x
+```
+
+Read `J t f` as “use f on whatever t contains”. Why does it work? `J t f` reduces to `t f t`. An empty slot returns itself. A full slot `D x` takes f, makes `K (f x)` and ignores the next argument. You can check this with just S and K.
+
+```text
+Pair     = [a b c] c a b
+Empty    = Pair E E
+L x      = Pair (D x) E
+R x      = Pair E (D x)
+U f p    = Pair E (J (p K) (B D f))
+V f p    = Pair (J (p (K I)) (B D f)) E
+
+U f (L x) = R (f x)       V g (R y) = L (g y)
+U f (U f p) = Empty       V g (V g p) = Empty
+```
+
+`p K` reads the left slot, `p (K I)` the right. U reads the left, updates the value and puts it on the right. V goes the other way. Try U twice. The second time it reads the slot the first move just emptied.
+
+Now let U double the number and add one, and let V carry it back unchanged. In this picture each arrow stands for one whole move.
+
+```text
+L 0  →  R 1  →  L 1  →  R 3  →  L 3  →  R 7  →  L 7
+L 0  →  R 1  →  Empty
+```
+
+What comes after 7 on the first line? You can keep going for as many rounds as you choose. The same trick even carries the update rule inside the box. The [demo](https://tertiozhang.github.io/algebra-in-sk/#numbers/alternating-zeros) does this using a different solution of the same two slot equations.
+
+[How it works](../../research/alternating_zeros.md) · [Why J, E and D need twelve letters in total](../../research/minimal_option.md)
+
 ## Can any move be zero?
 
 Start by composing three moves. The small letter m below can receive an operation. Add uses it for addition, Neg finds a partner that adds back to zero, and Move renames a point when we change zero. First try the specific M below.

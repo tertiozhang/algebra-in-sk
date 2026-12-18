@@ -2,7 +2,7 @@
 
 [计算捷径和适用条件](shortcuts.md) · [验证入口](../verify.py) · [研究日志](../研究日志.md)
 
-按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-18 本次整理时 `verify.py` 列出的 267 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
+按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-18 本次整理时 `verify.py` 列出的 269 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
 
 在浏览器里查中文关键词或模块名。本地可在仓库根目录运行 `rg -i '进位|carry|kummer' research/{shortcuts,methods}.md`。特殊入口另见[通用合成](synthesize.py)、[联立方程](equation_holes.md)、[峰值项大小](reduction_peak.md)、[交替取整](alternating_rounds.md)、[盒子的分解长度](box_lengths.md)和[原生后端](../native/README.md)。
 
@@ -76,6 +76,8 @@
 | 用二、三次迭代相同的动作表示自然数 | [step_numerals](step_numerals.py) | [无限族、编号和加法](step_numerals.md) |
 | 同时给两张表改名，按连通结构计数 | [step_shapes](step_shapes.py) | [按对称性还原标签](step_series.md) |
 | 仅凭二、三步能唯一恢复动作的概率 | [step_series](step_series.py) | [生成函数与指数率](step_series.md) |
+| 两条开放等式的最短空值与取值接口 | [minimal_option](minimal_option.py) | [下界和唯一性](minimal_option.md) |
+| 两个单独清空的动作能否交替计算 | [alternating_zeros](alternating_zeros.py) | [联立合成与开放等式](alternating_zeros.md) |
 | 从没有编号的点里找支路序号 | [step_forks](step_forks.py) | [刚性、可计算性和分叉证据](step_forks.md) |
 | 用一条恢复律推导并核对四位置证据 | [one_law](one_law.py) | [说明](one_law.md) |
 | 不指定原点的中点运算 | [midpoints](midpoints.py) | [说明](midpoints.md) |
