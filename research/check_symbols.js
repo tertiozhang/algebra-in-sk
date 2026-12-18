@@ -26,6 +26,30 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("multiple-questions"));
   assert.ok(ids.has("gcd-sums"));
   assert.ok(ids.has("product-stride"));
+  assert.ok(ids.has("counting-cells"));
+}
+
+{
+  const {inspect,terms}=Symbolic.countingCellTools(SK_NUMBERS);
+  assert.equal(terms.length,5);
+  terms.slice(0,4).forEach(({samples:[x,y,z]},i)=>{
+    const a=z-2*y+x, b=y-x, r=Math.max(0,Math.ceil(-b/a));
+    const f=n=>x+b*n+a*n*(n-1)/2;
+    for(let n=0;n<=12;n++){
+      const cells=Array.from({length:r},(_,j)=>f(n+j));
+      cells.push(f(n+r),b+(n+r)*a,a);
+      assert.deepEqual([...inspect(i,n)],cells);
+    }
+  });
+  const f=n=>1-n+2*n*(n-1)/2-4*n*(n-1)*(n-2)/6+8*n*(n-1)*(n-2)*(n-3)/24;
+  let chain=[1,0,1,0,1,14,20,8];
+  for(let n=0;n<=12;n++){
+    assert.deepEqual([...inspect(4,n)],chain);
+    assert.deepEqual([...inspect(4,n,true)],[f(n),f(n+1),n*(n-1)*(n-2)/6,n*(n-1)/2,n,1].map(x=>x||0));
+    chain=chain.map((x,j)=>j<3?chain[j+1]:x+(chain[j+1]||0));
+  }
+  assert.throws(()=>inspect(0,13),/12/);
+  assert.throws(()=>inspect(0,3,true),/cycle/);
 }
 
 {

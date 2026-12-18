@@ -3017,6 +3017,30 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_memory.md">Why addition and ordinary digits need more memory</a>
         </section>
+        <section class="logicLab" id="counting-cells" aria-labelledby="cellsTitle">
+          <h2 id="cellsTitle">Can a loop save two cells?</h2>
+          <p>Watch the green cells. For the quartic, both programs produce the same sequence. Step past the first five values to see what happens. Choose a quadratic to try a single chain.</p>
+          <div class="logicInputs">
+            <label>Starting values <select id="cellsChoice"></select></label>
+            <button type="button" id="cellsReset">Reset</button>
+            <button type="button" id="cellsNext">Next step</button>
+          </div>
+          <div id="cellsLive" role="status">
+            <strong id="cellsCount"></strong>
+            <div id="cellsChainLabel"></div>
+            <div class="cellStrip" id="cellsRow"></div>
+            <div id="cellsLoopLabel"></div>
+            <div class="cellStrip" id="cellsLoop"></div>
+            <p id="cellsRule"></p>
+          </div>
+          <p>All cells update at once. “Copy” takes the right neighbor’s value. “Add” adds that neighbor to the current value. “Stay” keeps the value unchanged.</p>
+          <details><summary>Why this is the minimum</summary>
+            <p>Count only cells in a fixed linear update with nonnegative whole numbers, including the starting values and output weights. For the degree-four example, eight cells are necessary if no two distinct cells can feed back into each other, even indirectly. Six suffice with a loop, and five cannot work. For a quadratic with initial change b and positive second difference a, the minimum is three plus the number of times we must add a to b to reach zero or more.</p>
+            <p>For each choice the host builds a program. SK runs it for the selected number of steps and reads every cell. The input number itself repeats the update.</p>
+            <pre class="skline" id="cellsCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/counting_cells.md">Why three cells can be enough or arbitrarily far from enough</a>
+        </section>
         <section class="logicLab" id="product-stride" aria-labelledby="strideTitle">
           <h2 id="strideTitle">Can two products prove the common step?</h2>
           <p>Split the sum into two positive numbers with no common factor above 1. Multiply them. The common step is the greatest common divisor of all differences between products.</p>

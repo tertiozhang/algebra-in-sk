@@ -4680,6 +4680,56 @@
   })();
 
   (() => {
+    const {terms,inspect}=Symbolic.countingCellTools(SK_NUMBERS);
+    const choice=el("cellsChoice"), next=el("cellsNext"), reset=el("cellsReset");
+    let n=0;
+    terms.forEach((t,i)=>choice.add(new Option((t.cycle?"Quartic · ":"Quadratic · ")+t.samples.join(", "),String(i))));
+    choice.value=String(terms.length-1);
+    function render(target,values,labels){
+      values.forEach((value,j)=>{
+        const tile=document.createElement("div"), digit=document.createElement("strong");
+        digit.textContent=String(value);
+        tile.append(digit,labels[j]);
+        target.append(tile);
+      });
+    }
+    function draw(){
+      const i=Number(choice.value), t=terms[i];
+      el("cellsRow").replaceChildren();
+      el("cellsLoop").replaceChildren();
+      el("cellsChainLabel").textContent="";
+      el("cellsLoopLabel").textContent="";
+      next.disabled=n>=12;
+      reset.disabled=n===0;
+      el("cellsCode").textContent="Run := "+t.run+"\nRead first := "+t.readers[0]+
+        (t.cycle?"\nLoop := "+t.cycle.run+"\nRead first in loop := "+t.cycle.readers[0]:"");
+      try{
+        const state=inspect(i,n), count=state.length;
+        const loop=t.cycle&&inspect(i,n,true);
+        if(loop&&loop[0]!==state[0]) throw Error("The two SK programs disagree.");
+        el("cellsCount").textContent="Step "+n+" of 12   ·   Output "+state[0];
+        el("cellsChainLabel").textContent=(loop?"One-way chain":"Shortest chain")+" · "+count+" cells";
+        render(el("cellsRow"),state,state.map((_,j)=>j===count-1?"Stay":j<count-t.samples.length?"Copy":"Add"));
+        if(loop){
+          el("cellsLoopLabel").textContent="With feedback · 6 cells";
+          render(el("cellsLoop"),loop,["Copy","Mix","Add","Add","Add","Stay"]);
+          el("cellsRule").textContent="Mix takes the old first cell plus 16 copies of the old third cell. This sends the first value back into the second cell.";
+        } else {
+          const [x,y,z]=t.samples;
+          el("cellsRule").textContent="Initial change "+(y-x)+" · Change per step +"+(z-2*y+x)+
+            (count===3?". No copy cells needed.":". The first "+(count-3)+" cells let the output fall before it rises.");
+        }
+      } catch(e){
+        el("cellsCount").textContent=e.message;
+        el("cellsRule").textContent="";
+      }
+    }
+    choice.onchange=reset.onclick=()=>{n=0;draw();};
+    next.onclick=()=>{if(n<12){n++;draw();}};
+    draw();
+  })();
+
+  (() => {
     const {terms,inspect}=Symbolic.productStrideTools(SK_NUMBERS);
     const sum=el("strideSum"), board=el("stridePicks"), answer=el("strideAnswer");
     let current, selected=new Set();

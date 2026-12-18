@@ -696,3 +696,60 @@ Now try 30. Both numbers must be odd. Start with 15 beans on each side and move 
 **Try it.** List the products for a sum of 10. Why does `Step` include `Eq m 10 12`? What would `G 20 24` give on its own?
 
 [Pick your own products](https://tertiozhang.github.io/algebra-in-sk/#numbers/product-stride) · [Proof for all sums and the inverse problem](../../research/product_stride.md)
+
+<a id="counting-cells"></a>
+## 21 · Can a loop save two cells?
+
+Write down a row of numbers. At every step, read the old row and write a new one. Each cell may copy another cell or add several numbers together. It can use the same number many times. The rule stays fixed and all cells update together.
+
+Here are two programs. `[a b]` waits for two inputs. Write `Next 1` as `2`, apply `Next` once more for `3`, and so on. `Add` adds. `B` multiplies two numerals. The reader `h` picks out a cell. Both `First6` and `First8` pick the first.
+
+```text
+I = S K K           B = S (K S) K
+0 = K I             1 = I
+Next = S B          Add = B S (B B)
+
+First8 = [a b c d e f g j] a
+Chain = [h a b c d e f g j] h b c d (Add d e) (Add e f) (Add f g) (Add g j) j
+Run8 = [n h] n Chain h 1 0 1 0 1 14 20 8
+
+First6 = [a b c d e f] a
+Loop = [h a b c d e f] h b (Add a (B (4 2) c)) (Add c d) (Add d e) (Add e f) f
+Run6 = [n h] n Loop h 1 0 0 0 0 1
+```
+
+There is only a space between the numbers in `4 2`. Applying 4 directly to 2 gives 2 to the fourth power, or 16. The `n` in `Run6` also has a job. Give it 5 and it repeats `Loop` five times. Try just one step.
+
+```text
+Run6 1 First6
+→* Loop First6 1 0 0 0 0 1
+→* First6 0 (Add 1 (B (4 2) 0)) (Add 0 0) (Add 0 0) (Add 0 1) 1
+→* 0
+```
+
+Read every cell to get this table. The separate number on the left is the step. The six numbers on the right are the cells.
+
+```text
+0    1  0  0  0  0  1
+1    0  1  0  0  1  1
+2    1  0  0  1  2  1
+3    0  1  1  3  3  1
+4    1 16  4  6  4  1
+5   16 65 10 10  5  1
+```
+
+The first two cells seem to be trading places. At step 3 the third cell reaches 1 for the first time. On the next step the second cell gets the 0 from the first cell plus 16 copies of that 1, making 16. One step later, 16 moves into the first cell.
+
+The eight-cell program has no such loop. Its first three cells copy their right neighbors. The last stays fixed. Each cell in between adds its right neighbor to itself. Yet the first cells of the two programs always agree.
+
+| Step | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| First cell in both programs | 1 | 0 | 1 | 0 | 1 | 16 | 65 | 176 | 385 |
+
+**Where did division go?** Look at the third cell in the six-cell program. Picking three objects out of five in order gives `5 × 4 × 3` arrangements. Each group appears in six orders, leaving ten groups. The third cell reads 10. It only adds its neighbor. When a new object arrives, we keep every old triple. Each old pair and the newcomer form one new triple. This counts the same groups without dividing by six.
+
+**Why should the programs keep agreeing?** Subtract each output from the next to get a row of differences. In the long program, the change in cell four is the old value of cell five. Keep moving right and the fourth differences of cell four are all 8, the value of the last cell. The first cell copies cell four with a delay of three steps. The first three outputs fit the same pattern. In the short program, the first cell gains exactly 16 times the current third cell over two steps. The [derivation](../../research/counting_cells.md#a-two-cell-loop-saves-arbitrarily-many-cells) connects these two rules.
+
+Under the rules above we need at least six cells. Forbid feedback between distinct cells and we need eight. A cell can hold an arbitrarily large whole number. Fewer cells do not guarantee faster SK reduction.
+
+[Run both programs](https://tertiozhang.github.io/algebra-in-sk/#numbers/counting-cells) · [Source](../../research/counting_cells.py)
