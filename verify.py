@@ -20,7 +20,7 @@ EXPERIMENTS = (
     "prime_uniqueness", "prime_recovery", "prime_families", "necklaces", "pascal",
     "clock_meet", "rational_paths", "root_two", "quadratic_actions",
     "quadratic_primes", "signed_quadratics", "surjections", "period_inversion",
-    "permutation_roots", "subtraction_roots", "one_law", "midpoints", "divisor_levels",
+    "permutation_roots", "subtraction_roots", "missing_step", "step_counts", "one_law", "midpoints", "divisor_levels",
     "divisibility_product", "factorial_marks", "symmetric_card", "residue_pairs",
     "consecutive_runs", "coin_frontier", "zeckendorf", "addition_chains", "step_intervals", "schur_boxes", "schur_weights",
     "multiplication_labels", "successor_clues", "divisor_arrows", "coprime_cards",

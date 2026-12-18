@@ -108,6 +108,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [When one more input rules out every move](book/en/natural-numbers.md#when-one-more-input-rules-out-every-move) Two identical moves can subtract three on 0 through 5. Why does adding 6 defeat every choice? [Try it](https://tertiozhang.github.io/algebra-in-sk/#numbers/subtract-steps) · [Proof](research/subtraction_roots.md).
 
+[Where did the first step go?](book/en/natural-numbers.md#missing-step) Two and three steps can reveal a unique move, rule out every move or hide 41 moves forever. [Edit one cell](https://tertiozhang.github.io/algebra-in-sk/#numbers/missing-step) · [Reconstruction](research/missing_step.md) · [Counting](research/step_counts.md).
+
 [Can any move be zero?](book/en/natural-numbers.md#can-any-move-be-zero) One recovery equation determines addition after a choice of zero. The same SK term gives two different kinds of addition on four moves. [Try seven models](https://tertiozhang.github.io/algebra-in-sk/#numbers/one-law) · [Proof and lower bound](research/one_law.md).
 
 [Can two points have two midpoints?](book/en/natural-numbers.md#can-two-points-have-two-midpoints) Compare clocks with the rational line and find which averages can produce other averages. [Try the clocks](https://tertiozhang.github.io/algebra-in-sk/#numbers/midpoints) · [Proofs](research/midpoints.md).
@@ -561,7 +563,7 @@ In the [solver's notation](research/equation_holes.md#what-a-name-means), an **u
 
 Try `python3 -B research/synthesize.py k 'k=K' --body 1 --all`. Only `k = K` survives. Here `k` is an unknown operator and `K` is a primitive. In a query where `k` is undeclared, it is a free variable.
 
-`verify.py` runs 259 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 261 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

@@ -2,7 +2,7 @@
 
 [计算捷径和适用条件](shortcuts.md) · [验证入口](../verify.py) · [研究日志](../研究日志.md)
 
-按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-18 本次整理时 `verify.py` 列出的 259 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
+按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-18 本次整理时 `verify.py` 列出的 261 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
 
 在浏览器里查中文关键词或模块名。本地可在仓库根目录运行 `rg -i '进位|carry|kummer' research/{shortcuts,methods}.md`。特殊入口另见[通用合成](synthesize.py)、[联立方程](equation_holes.md)、[峰值项大小](reduction_peak.md)、[交替取整](alternating_rounds.md)、[盒子的分解长度](box_lengths.md)和[原生后端](../native/README.md)。
 
@@ -69,6 +69,8 @@
 | 从全部返回次数剥离真因子贡献 | [period_inversion](period_inversion.py) | [说明](period_inversion.md) |
 | 按循环类型构造置换平方根 | [permutation_roots](permutation_roots.py) | [说明](permutation_roots.md) |
 | 截断减法的迭代根 | [subtraction_roots](subtraction_roots.py) | [说明](subtraction_roots.md) |
+| 从二、三次迭代共同恢复一步 | [missing_step](missing_step.py) | [强制箭头与配对](missing_step.md) |
+| 保留相互依赖的选项，计数并按编号取解 | [step_counts](step_counts.py) | [条件计数与最大歧义](step_counts.md) |
 | 用一条恢复律推导并核对四位置证据 | [one_law](one_law.py) | [说明](one_law.md) |
 | 不指定原点的中点运算 | [midpoints](midpoints.py) | [说明](midpoints.md) |
 | 从因数层大小恢复素因子重数 | [divisor_levels](divisor_levels.py) | [说明](divisor_levels.md) |

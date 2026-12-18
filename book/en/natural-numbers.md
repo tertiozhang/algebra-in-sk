@@ -2696,6 +2696,42 @@ The middle rows differ. At the second step the contributions of c and d each occ
 
 [Change the range or the four slots](https://tertiozhang.github.io/algebra-in-sk/#numbers/subtract-steps) · [General construction and proof](../../research/subtraction_roots.md) · [Replay](../../research/subtraction_roots.py)
 
+<a id="missing-step"></a>
+
+## Where did the first step go?
+
+Write 0 through 4 on five cards. These numbers name cards. Each card takes five things and picks its own.
+
+```text
+P₀ = [a b c d e] a
+P₁ = [a b c d e] b
+P₂ = [a b c d e] c
+P₃ = [a b c d e] d
+P₄ = [a b c d e] e
+
+F = [x] x P₀ P₀ P₁ P₂ P₃
+F P₄ →* P₃
+F (F P₄) →* P₂
+F (F (F P₄)) →* P₁
+```
+
+The brackets still expand to S and K. Write F as `00123`, with the destination of each card in its slot. Cover the first move. Can you fill it back in?
+
+```text
+Start   0 1 2 3 4
+One     ? ? ? ? ?
+Two     0 0 0 1 2
+Three   0 0 0 0 1
+```
+
+Read down the last column. Two moves land on 2 and three land on 1. So **2 goes straight to 1**. In the same way, 0 and 1 go to 0. Now start at 4. To reach 2 in two steps we need a card that goes to 2. Cards 0, 1 and 2 cannot do it. Starting with 4 → 4 would leave us on 4 forever. Only 3 remains. We get 4 → 3 → 2 and the row is complete.
+
+Change the last 1 to 0. Now 0, 1 and 2 all go to 0. Only 3 and 4 could be stops on a two-step trip to 1 or 2. But if either went to 1 or 2 it would land on 0 after two steps, contrary to its own column. **That one change rules out every move.**
+
+Try `00001` after two steps and `00000` after three. Check that both `00102` and `00013` work. There are four answers in all. No matter how much longer you watch, you only see 0. Finding a move and finding out which one actually ran are different questions.
+
+[Edit a cell](https://tertiozhang.github.io/algebra-in-sk/#numbers/missing-step) · [Construction and proof](../../research/missing_step.md) · [Count all answers](../../research/step_counts.md)
+
 ## Can any move be zero?
 
 Start by composing three moves. The small letter m below can receive an operation. Add uses it for addition, Neg finds a partner that adds back to zero, and Move renames a point when we change zero. First try the specific M below.

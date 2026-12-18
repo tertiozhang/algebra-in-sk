@@ -188,6 +188,7 @@ function select() {
     if (view === "cyclotomic") $("cyclotomic").scrollIntoView({block:"start"});
     if (view === "markov-routes") $("markov-routes").scrollIntoView({block:"start"});
     if (view === "power-meetings") $("power-meetings").scrollIntoView({block:"start"});
+    if (view === "missing-step") $("missing-step").scrollIntoView({block:"start"});
     if (view === "power-arrivals") $("power-arrivals").scrollIntoView({block:"start"});
     if (view === "idempotent-splits") $("idempotent-splits").scrollIntoView({block:"start"});
     if (view === "perfect-divisors") $("perfect-divisors").scrollIntoView({block:"start"});

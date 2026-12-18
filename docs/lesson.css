@@ -1290,3 +1290,9 @@
 #ddCounts { display:block; color:#33288e; font-size:1.25rem; font-variant-numeric:tabular-nums }
 #ddChoices button, #strChoices button { color:#403898; font:inherit; padding:.4rem .7rem; border:1px solid #c5c5ee; border-radius:.5rem; background:#f6f6ff; cursor:pointer }
 #strVerdict { font-weight:600; color:#33288e }
+
+.msGrid{width:100%;max-width:30rem;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.msGrid td,.msGrid th{text-align:center;padding:4px 0}
+.msGrid th:first-child{text-align:left}
+.msGrid select{width:100%;max-width:3.4rem;min-height:36px;font:inherit;color:var(--ink);border:1px solid #c9cede;border-radius:7px;background:white}
+#msF{color:#155849;background:#e4f5ef;font-weight:700}

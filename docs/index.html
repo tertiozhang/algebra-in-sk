@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=meet1">
-  <script defer src="actions.js?v=meet1"></script>
-  <script defer src="symbols.js?v=meet1"></script>
-  <script defer src="numbers.js?v=meet1"></script>
-  <script defer src="atlas.js?v=meet1"></script>
+  <link rel="stylesheet" href="lesson.css?v=step23">
+  <script defer src="actions.js?v=step23"></script>
+  <script defer src="symbols.js?v=step23"></script>
+  <script defer src="numbers.js?v=step23"></script>
+  <script defer src="atlas.js?v=step23"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -2790,6 +2790,29 @@ End reading = Ends d (L−d) R</div>
             <details><summary>Expanded SK terms</summary><pre class="skline" id="pmtTerms"></pre></details>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/power_meetings.md">Why the first disagreement disappears after two steps</a>
+        </section>
+        <section class="logicLab" id="missing-step" aria-labelledby="msTitle">
+          <h2 id="msTitle">What happened on the first step?</h2>
+          <p>One move repeats. For each starting point, edit where it lands after two and three steps. Can the same move explain both rows?</p>
+          <div class="logicInputs"><label>Try <select id="msExample">
+            <option value="1">Two targets compete</option><option value="2">Change one entry</option>
+            <option value="0">Four possible moves</option><option value="3">All roads lead to zero</option>
+            <option value="4">A cycle</option><option value="" disabled>Edited rows</option>
+          </select></label></div>
+          <table class="msGrid">
+            <thead><tr><th scope="col">Start</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+            <tbody>
+              <tr id="msA"><th scope="row">Two</th></tr>
+              <tr id="msB"><th scope="row">Three</th></tr>
+              <tr id="msF"><th scope="row">One</th></tr>
+            </tbody>
+          </table>
+          <p id="msAnswer" aria-live="polite"></p>
+          <details><summary>How SK fills the row</summary>
+            <p>Every point reached after two steps has a forced next move. The solver pairs the remaining targets with available intermediate points, in label order. It checks every entry of both rows before returning one possible move. The browser checks that move again.</p>
+            <details><summary>Expanded SK terms</summary><pre id="msTerms" class="skline"></pre></details>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/missing_step.md">Why a failed construction rules out every move</a>
         </section>
         <section class="logicLab" id="idempotent-splits" aria-label="Idempotent residues">
           <h2>Which factors can two residues tell apart?</h2>

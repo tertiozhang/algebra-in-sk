@@ -4271,6 +4271,45 @@
     solve();
   })();
 
+  (() => {
+    const tool=Symbolic.missingStepTools(SK_NUMBERS), menu=el("msExample");
+    const slots=["msA","msB"].map((id,j)=>Array.from({length:5},(_,x)=>{
+      const pick=document.createElement("select");
+      pick.setAttribute("aria-label","From "+x+" after "+(j+2)+" steps");
+      for(let i=0;i<5;i++) pick.add(new Option(i,i));
+      pick.onchange=()=>{ menu.value=""; draw(); };
+      el(id).insertCell().append(pick);
+      return pick;
+    }));
+    const output=slots[0].map(()=>el("msF").insertCell());
+    function draw(){
+      const [a,b]=slots.map(row=>row.map(s=>Number(s.value)));
+      const answer=el("msAnswer");
+      output.forEach(td=>td.textContent="–");
+      try {
+        const f=tool.recover(a,b);
+        if(f) output.forEach((td,i)=>td.textContent=f[i]);
+        let note=f?"One valid move is shown. Both rows check out.":"No move fits both rows.";
+        if(a.join("")==="00012" && b.join("")==="00000")
+          note+=" Points 0, 1 and 2 must all go to 0. Neither 3 nor 4 can serve as a first stop on a trip ending at 1 or 2. Change the last entry of Three to 1.";
+        if(a.join("")==="00012" && b.join("")==="00001")
+          note+=" Follow 4 → 3 → 2 → 1. The new entry lets 2 go to 1.";
+        if(a.join("")==="00001" && b.join("")==="00000")
+          note+=" Try swapping the roles of 2 and 3. The two observed rows stay the same.";
+        answer.textContent=note;
+      } catch(err) {
+        answer.textContent="Undecided. "+err.message;
+      }
+    }
+    menu.onchange=()=>{
+      const example=tool.examples[Number(menu.value)];
+      slots.forEach((row,j)=>row.forEach((s,i)=>s.value=example[j][i]));
+      draw();
+    };
+    el("msTerms").textContent=Object.entries(SK_NUMBERS.missingStep.terms).map(([k,v])=>k+" := "+v).join("\n");
+    menu.onchange();
+  })();
+
   const splitTool = Symbolic.idempotentTools(SK_NUMBERS);
   const splitFirst = el("splitFirst"), splitSecond = el("splitSecond");
   function drawSplits() {
