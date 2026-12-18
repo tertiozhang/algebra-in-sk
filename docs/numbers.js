@@ -4950,6 +4950,44 @@
   })();
 
   (() => {
+    const {terms,rows,paths,shared,run}=Symbolic.transferLibraryTools(SK_NUMBERS);
+    const labels=["First","Middle","Last"], group=el("tlRows"), branch=el("tlBranch");
+    const buttons=rows.map((row,i)=>{
+      const b=document.createElement("button");
+      b.type="button";
+      b.textContent=row[0]+" × ("+row[1]+" × "+row[2]+")";
+      b.setAttribute("aria-pressed",String(i<2));
+      b.onclick=()=>{
+        b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));
+        show();
+      };
+      group.append(b);
+      return b;
+    });
+    function show(){
+      const mask=buttons.reduce((s,b,i)=>s+(b.getAttribute("aria-pressed")==="true"?1<<i:0),0);
+      const valid=mask?shared(mask):[];
+      el("tlRoutes").textContent=!mask?"Select at least one product.":!valid.length?
+        "No common route. Deselect any product to see the remaining pair’s proof.":
+        valid.map(code=>{
+          const {result,steps}=run(code);
+          return labels[paths.indexOf(code)]+" position → "+result+" · "+steps+" steps";
+        }).join("\n");
+      el("tlCode").textContent=(valid.length?valid:paths).map(c=>c+" := "+terms[c]).join("\n");
+    }
+    function compare(){
+      el("tlCosts").textContent=["LQII","QLIRLI"].map((c,i)=>{
+        const {leaves,result,steps}=run(c,branch.value);
+        return (i?"Library reference · 7 bits":"Literal · 9 bits")+"\n"+c+" · "+leaves+" SK leaves · "+steps+" steps → "+result;
+      }).join("\n\n");
+    }
+    branch.onchange=compare;
+    el("tlCompare").textContent="LQII := "+terms.LQII+"\nQLIRLI := "+terms.QLIRLI;
+    show();
+    compare();
+  })();
+
+  (() => {
     const tool=Symbolic.proofPairTools(SK_NUMBERS);
     const select=el("pairCase"), program=el("pairProgram"), status=el("pairStatus");
     for(const [key,item] of Object.entries(tool.cases)) select.add(new Option(item.name,key));

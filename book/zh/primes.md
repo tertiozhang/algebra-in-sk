@@ -844,3 +844,59 @@ Depth 2 (0,0,0,0) (1,0,0,0) (4,2,0,4) (4,2,0,0) I ?   ⇒ 5
 要恰好多出两层，照抄 R 的前两位，再故意把第三位改成 1。这样 `m = 4 + 2 × 5 + 1 × 25 = 39`，共 390 颗，项链条数恰好含四个 5。想多出更多层，照抄得再长一些，然后改一位就行。
 
 [逐位比较](https://tertiozhang.github.io/algebra-in-sk/#numbers/necklace-roots) · [程序源码](../../research/necklace_roots.py)
+
+<a id="transfer-library"></a>
+## 第二十四站 · 三道真命题能共用一份证明吗？
+
+假设一个素数能整除 a。要说明它也能整除 `b × (a × a)`，只要指出其中一个 a。我们把“指哪一个”写成能运行的证明。
+
+`Keep` 原样交回证据，`Left` 通过左因子证明整个乘积，`Right` 通过右因子证明。`Split` 用在已知一个乘积能被素数整除时，它给两个因子各准备一种做法。这里先列出四种写法怎样展开成 S、K。遇到下标 3 就往下展开到 0。第一遍可以直接跳到下面的三次演算。
+
+```text
+I = S K K
+B = S (K S) K
+J f = S (K K) f
+H₀ f = f
+Hₙ₊₁ f = K (Hₙ f)
+U₀ f g = f g
+Uₙ₊₁ f g = Uₙ (Uₙ (Hₙ S) f) g
+C g f = U₃ (U₃ (H₃ B) g) f
+
+Keep = H₃ I
+Left f = C (K (J I)) f
+Right f = C (K (K I)) f
+Split f g = U₃ (U₃ (J (J I)) f) g
+```
+
+每份证明都依次接收四个输入。`q` 是[素数整除乘积时的分类规则](#executable-proof)，`l`、`r` 分别把左、右因子的证据变成整个乘积的证据。`d` 是出发时已有的证据。上面的 `U₃` 把前三个输入同时交给两个算子，最后拿前者的结果作用到后者的结果上。
+
+```text
+Left Keep          q l r d  →* l d
+Right (Left Keep)  q l r d  →* r (l d)
+Right (Right Keep) q l r d  →* r (r d)
+```
+
+看中间一行。先用 `l` 从内层的左边进入 `a × a`，再用 `r` 把这个乘积放到外层的右边。所以 `r (l d)` 选中的是三个位置中的第二个。
+
+**现在要求每次都指同一个位置。** 假设 a 和 b 可以取任意正整数。下面的 A、B、C 是三道题的编号。
+
+```text
+A     b × (a × a)
+B     a × (b × a)
+C     a × (a × b)
+```
+
+A、B 共用最后一个位置，A、C 共用中间，B、C 共用第一个。三行一起看，每列各有一个 b。于是三道题都成立，却没有同一条选位置的路线能证明全部三题。增加到任意多个位置也能这样出题，每一行只在自己的位置放一个 b。
+
+**已有的证明值得留下吗？** 再看一题。从素数整除 `a × a` 出发，证明它整除 `a × (a × (a × b))`。把四个动作依次缩写成 `I,L,R,Q`。这里的 I 是证明指令，展开为 `Keep`。
+
+```text
+LQII    = Left (Split Keep Keep)
+QLIRLI  = Split (Left Keep) (Right (Left Keep))
+```
+
+第一份先选目标最左边的 a。无论来源给出哪一个 a，都能使用。第二份根据来源选第一个或第二个 a。它还可以证明更广的一族题，从 `a × b` 到 `a × (b × c)`。把 b 换成 a、c 换成原来的 b，就得到了眼前这题。
+
+把每个动作写成两位，直接写第一份只需 8 位。假设手边已经有装了八份证明的字典，第二份在里面，引用只用 6 位。再加一位说明采用哪种写法，分别是 9 位和 7 位。字典本身也占 92 位，得看整批题节省的空间能不能抵回来。两种写法交给 SK 展开，分别有 79 和 149 个 S、K。**存下来更短，执行时却可能更长。**
+
+[选一组题，看看能否共用](https://tertiozhang.github.io/algebra-in-sk/#numbers/transfer-library) · [证明与新题测试](../../research/transfer_library.md) · [程序](../../research/transfer_library.py)

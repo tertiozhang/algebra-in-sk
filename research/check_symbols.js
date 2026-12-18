@@ -29,6 +29,24 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("counting-cells"));
   assert.ok(ids.has("necklace-layers"));
   assert.ok(ids.has("necklace-roots"));
+  assert.ok(ids.has("transfer-library"));
+}
+
+{
+  const {run,shared}=Symbolic.transferLibraryTools(SK_NUMBERS);
+  assert.throws(()=>shared(0),/Select/);
+  const targets=["","RLI,RRI","LI,RRI","RRI","LI,RLI","RLI","LI",""];
+  for(let i=1;i<=7;i++) assert.equal(shared(i).join(","),targets[i]);
+  for(const [code,result,steps] of [["LI","l d",40],["RLI","r (l d)",73],["RRI","r (r d)",71]]){
+    assert.equal(run(code).result,result);
+    assert.equal(run(code).steps,steps);
+  }
+  for(const [code,leaves,steps,right] of [["LQII",79,71,"l d"],["QLIRLI",149,133,"r (l d)"]]){
+    assert.equal(run(code).steps,steps);
+    assert.equal(run(code).leaves,leaves);
+    assert.equal(run(code,"left").result,"l d");
+    assert.equal(run(code,"right").result,right);
+  }
 }
 
 {

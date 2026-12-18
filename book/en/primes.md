@@ -844,3 +844,59 @@ So **130 white beads** work. With 140 beads in total there are 4,097,564,087,500
 For exactly two extra factors, copy the first two digits and deliberately change the third to 1. This gives `m = 4 + 2 × 5 + 1 × 25 = 39`. With 390 beads, the count has exactly four factors of 5. For more factors, copy more digits before changing one.
 
 [Compare digits](https://tertiozhang.github.io/algebra-in-sk/#numbers/necklace-roots) · [Code](../../research/necklace_roots.py)
+
+<a id="transfer-library"></a>
+## 24 · Can three true claims share one proof?
+
+Suppose a prime divides a. To show it divides `b × (a × a)`, point to either a. We can make that choice into an executable proof.
+
+`Keep` hands back the evidence unchanged. `Left` proves divisibility of a product through its left factor, `Right` through its right factor. `Split` starts with evidence about a product and prepares a plan for each possible factor. Here are the definitions in S and K. Expand each subscript 3 down to 0. On a first reading, feel free to skip to the three calculations below.
+
+```text
+I = S K K
+B = S (K S) K
+J f = S (K K) f
+H₀ f = f
+Hₙ₊₁ f = K (Hₙ f)
+U₀ f g = f g
+Uₙ₊₁ f g = Uₙ (Uₙ (Hₙ S) f) g
+C g f = U₃ (U₃ (H₃ B) g) f
+
+Keep = H₃ I
+Left f = C (K (J I)) f
+Right f = C (K (K I)) f
+Split f g = U₃ (U₃ (J (J I)) f) g
+```
+
+Each proof receives four inputs in order. The [prime product rule](#executable-proof) is `q`. The inputs `l` and `r` turn evidence for a left or right factor into evidence for the whole product. The last input `d` is the starting evidence. The helper `U₃` passes the first three inputs to both operators and applies the first result to the second.
+
+```text
+Left Keep          q l r d  →* l d
+Right (Left Keep)  q l r d  →* r (l d)
+Right (Right Keep) q l r d  →* r (r d)
+```
+
+Read the middle line from the inside out. First `l` uses the left a in `a × a`. Then `r` places this product on the right of the outer multiplication. So `r (l d)` points to the middle position.
+
+**Now ask for the same position every time.** Let a and b stand for any positive integers. The letters A, B and C below label three problems.
+
+```text
+A     b × (a × a)
+B     a × (b × a)
+C     a × (a × b)
+```
+
+A and B share the last position. A and C share the middle one. B and C share the first. With all three rows, every column contains a b. Each claim holds, yet no single choice of position proves all three. You can make this puzzle with as many positions as you like by putting one b in a different position in each row.
+
+**Which proof is worth keeping?** Start from a prime dividing `a × a` and show it divides `a × (a × (a × b))`. Abbreviate the four actions as `I,L,R,Q`. The instruction I here expands to `Keep`.
+
+```text
+LQII    = Left (Split Keep Keep)
+QLIRLI  = Split (Left Keep) (Right (Left Keep))
+```
+
+The first proof uses the first target a whichever source factor is offered. The second chooses the first or second a according to the source. It also proves the more general step from `a × b` to `a × (b × c)`. Substitute a for b and the original b for c to recover our example.
+
+At two bits per instruction the first proof takes 8 bits. Suppose we have a dictionary of eight proofs which includes the second. Its reference takes 6 bits. Add a bit to say which format to read and the two prices are 9 and 7 bits. The dictionary costs another 92 bits once per collection. Whether it pays for itself depends on the other problems. Expanded into SK the two programs have 79 and 149 leaves. **The shorter message can carry a longer program.**
+
+[Pick a group of claims](https://tertiozhang.github.io/algebra-in-sk/#numbers/transfer-library) · [Proof and held-out results](../../research/transfer_library.md) · [Code](../../research/transfer_library.py)

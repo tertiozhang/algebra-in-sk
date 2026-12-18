@@ -3131,6 +3131,25 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="transfer-library" aria-labelledby="tlTitle">
+          <h2 id="tlTitle">Can three true claims share one proof?</h2>
+          <p>A prime divides a. Each product below contains a, so the prime divides it too. Choose the products that must use the same position of a.</p>
+          <div id="tlRows" role="group" aria-label="Products requiring a common position"></div>
+          <div id="tlRoutes" role="status"></div>
+          <p>Every pair has a common position. All three together have none. This rules out one shared route in this proof language. All three claims still hold.</p>
+          <details><summary>How SK carries the evidence</summary>
+            <p>The input d proves divisibility of a. The operators l and r carry that evidence from the left or right factor up one level. For example, r (l d) takes the middle a in b × (a × a).</p>
+            <pre class="skline" id="tlCode"></pre>
+          </details>
+          <details><summary>Can a longer proof take less space?</summary>
+            <p>Now go from a × a to a × (a × (a × b)). The prime rule q selects a source factor. Compare a literal proof with a reference to a stored lemma.</p>
+            <div class="logicInputs"><label>Source <select id="tlBranch"><option value="open">Keep q symbolic</option><option value="left">Use left factor</option><option value="right">Use right factor</option></select></label></div>
+            <div id="tlCosts" role="status"></div>
+            <p>Both prices include a mode bit. Sharing also needs a 92-bit library once per collection. Counts below the prices are actual SK reductions. The two choices of a factor are probes of the proof.</p>
+            <pre class="skline" id="tlCompare"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/transfer_library.md">Read the proof and the test on larger products</a>
+        </section>
         <section class="logicLab" id="proof-pairs" aria-labelledby="pairTitle">
           <h2 id="pairTitle">Can SK find a proof and check it?</h2>
           <p>Subtract the right side and expand. Pair each positive term with an equal negative term. No values for the letters are needed.</p>
