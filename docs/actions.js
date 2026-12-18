@@ -22644,6 +22644,20 @@ const SK_NUMBERS = {
       ]
     }
   ],
+  "primeBranches": {
+    "probes": [
+      2,
+      3,
+      7,
+      127,
+      337
+    ],
+    "terms": {
+      "flip": "((S ((S S) (K (K K)))) S)",
+      "first": "((S ((S ((S K) K)) (K (K (S K))))) (K K))",
+      "ask": "((S ((S ((S K) K)) (K ((S ((S S) (K (K K)))) S)))) (K K))"
+    }
+  },
   "markovRoutes": {
     "triple": "((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K S)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K K)))",
     "left": "((S ((S K) K)) (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K S)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K K))))))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S (K ((S (K (S ((S ((S K) K)) (K ((S ((S ((S ((S K) K)) (K ((S (K ((S (K (S ((S K) K)))) K))) (((S (K (S ((S K) K)))) K) (S ((S (K S)) K))))))) (K (K (K ((S K) K)))))) (K ((S K) K)))))))) K))))) ((S (K (S (K (((S (K S)) K) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K)))))))) ((S (K S)) K))))))) (K K)))))",

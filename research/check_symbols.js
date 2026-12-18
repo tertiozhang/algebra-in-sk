@@ -11,6 +11,30 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const tool=Symbolic.primeBranchTools(SK_NUMBERS);
+  for(const bad of [0,1,2.5,1797559,NaN]) assert.throws(()=>tool.inspect(bad));
+  for(let k=2;k<=120;k++) {
+    const x=(1n<<BigInt(k))-2n, y=x<<BigInt(k);
+    const val=(n,p)=>{
+      let e=0;
+      while(n%p===0n) { e++; n/=p; }
+      return e;
+    };
+    const r=tool.inspect(k);
+    for(const {p,e,change} of r.rows) {
+      const q=BigInt(p);
+      assert.equal(val(BigInt(k),q),e);
+      assert.equal(val(y*(y+1n),q)-val(x*(x+1n),q),change);
+    }
+    assert.equal(r.answer,r.rows.find(r=>r.change%2)?.p);
+  }
+  for(const [k,p] of [[2,3],[3,2],[6,7],[42,127],[5334,337],[229362,337],
+                      [608622,127],[1000000,3],[1797558,undefined]])
+    assert.equal(tool.inspect(k).answer,p);
+  console.log("Five SK parity probes, direct products and the first blind index");
+}
+
+{
   const tool=Symbolic.primeQuestionTools(SK_NUMBERS);
   let checks=0;
   for(const [i,{support,cases,modes}] of tool.examples.entries()) {

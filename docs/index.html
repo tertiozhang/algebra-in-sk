@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=primes3">
-  <script defer src="actions.js?v=primes3"></script>
-  <script defer src="symbols.js?v=primes3"></script>
-  <script defer src="numbers.js?v=primes3"></script>
-  <script defer src="atlas.js?v=primes3"></script>
+  <link rel="stylesheet" href="lesson.css?v=primes4">
+  <script defer src="actions.js?v=primes4"></script>
+  <script defer src="symbols.js?v=primes4"></script>
+  <script defer src="numbers.js?v=primes4"></script>
+  <script defer src="atlas.js?v=primes4"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -2971,6 +2971,29 @@ End reading = Ends d (L−d) R</div>
             <pre id="pqTerm" class="skline"></pre>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_questions.md">Why the list is complete, with no upper bound on n</a>
+        </section>
+        <section class="logicLab" id="prime-branches" aria-labelledby="pbTitle">
+          <h2 id="pbTitle">Five primes or 78,498?</h2>
+          <p>Take x = 2<sup>k</sup> − 2 and y = 2<sup>k</sup>x. The products x(x + 1) and y(y + 1) have exactly the same prime factors. Can we tell them apart by asking which exponents are odd?</p>
+          <div id="pbControls">
+            <label>k <input id="pbIndex" type="number" min="2" max="1797558" step="1" value="6"></label>
+            <button type="button" id="pbNext">Next example</button>
+            <button type="button" id="pbMiss">First miss</button>
+          </div>
+          <div id="pbPanel" aria-live="polite">
+            <p id="pbPair"></p>
+            <p>Increase in each exponent</p>
+            <div id="pbRows"></div>
+            <strong id="pbResult"></strong>
+            <p id="pbReason"></p>
+          </div>
+          <p>For every k from 2 through one million these five fixed questions suffice. Forbid the question about 2 and the minimum becomes 78,498. The task is to distinguish the two products within each pair.</p>
+          <details><summary>Why is 2 so useful?</summary>
+            <p>Moving from the first product to the second multiplies it by 2<sup>k</sup>(2<sup>k</sup> − 1). The exponent of 2 changes by k, so it detects every odd k. Without it, every odd prime index r needs a different factor of 2<sup>r</sup> − 1. These numbers are pairwise coprime.</p>
+            <p>For the five questions, the SK program reads only how often each prime divides k. The browser checks the displayed changes separately with modular arithmetic. Factoring k and choosing the list happen outside SK.</p>
+            <pre id="pbTerm" class="skline"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_branches.md">The optimal lists, an infinite tree and the seven-leaf SK term</a>
         </section>
         <section class="logicLab" id="tower-hints" aria-labelledby="thTitle">
           <h2 id="thTitle">One hint, four different numbers</h2>

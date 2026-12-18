@@ -4605,6 +4605,43 @@
   })();
 
   (() => {
+    const tool=Symbolic.primeBranchTools(SK_NUMBERS), input=el("pbIndex");
+    const examples=[2,3,6,42,5334,229362,608622,1000000,1797558];
+    const rows=el("pbRows"), result=el("pbResult"), pair=el("pbPair"), reason=el("pbReason");
+    function draw() {
+      const k=input.valueAsNumber;
+      rows.replaceChildren();
+      reason.textContent=pair.textContent="";
+      try {
+        const r=tool.inspect(k);
+        if(k<=20) {
+          const x=2**k-2, y=x*2**k;
+          pair.textContent=x+" × "+(x+1)+"   and   "+y+" × "+(y+1);
+        } else pair.textContent="Ratio of the products · 2^"+k+" × (2^"+k+" − 1)";
+        for(const {p,change} of r.rows) {
+          const card=document.createElement("span");
+          if(change%2) card.className="pbChanged";
+          const tag=document.createElement("b");
+          tag.textContent=p;
+          card.append(tag,"+"+change+" · "+(change%2?"odd":"even"));
+          rows.append(card);
+        }
+        result.textContent=r.answer?"SK picks "+r.answer:"All five miss this pair";
+        reason.textContent=r.answer?"An odd increase changes parity. SK stops at the first such prime.":
+          "The two products still differ. At k = 1,797,558 every selected exponent changes by an even number.";
+      } catch(err) { result.textContent=err.message; }
+    }
+    input.oninput=draw;
+    el("pbNext").onclick=()=>{
+      input.value=String(examples.find(n=>n>input.valueAsNumber)??examples[0]);
+      draw();
+    };
+    el("pbMiss").onclick=()=>{ input.value="1797558"; draw(); };
+    el("pbTerm").textContent=Object.entries(tool.terms).map(([k,t])=>k+" := "+t).join("\n");
+    draw();
+  })();
+
+  (() => {
     const hints=Symbolic.towerHintTools(SK_NUMBERS);
     const first=el("thFirst"), second=el("thSecond");
     for(const n of hints.heights) for(const field of [first,second])

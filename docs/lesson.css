@@ -1392,3 +1392,15 @@
 #pqControls #pqReset{background:#efecff;color:#352690}
 #pqControls button:disabled{opacity:.43;cursor:default}
 #pqAsk{font-size:1.12em}
+
+#pbPanel{background:#f5f6fb;border-radius:.65em;padding:1em;margin:.85em 0}
+#pbPanel p{margin:0 0 .6em}
+#pbPanel #pbReason{margin:.45em 0 0}
+#pbRows,#pbControls{display:flex;gap:.48em;flex-wrap:wrap;align-items:center;margin-bottom:.9em}
+#pbRows span{color:#495267;background:#e4e8ef;border-radius:.45em;padding:.5em;text-align:center;font-size:.9em;flex:1 0 auto}
+#pbRows b{display:block;font-size:1.2em}
+#pbRows .pbChanged{color:#07534b;background:#ccf1e2}
+#pbIndex{font:inherit;color:#241876;border:1px solid #cdd3e7;border-radius:.42em;padding:.36em;width:8em}
+#pbControls button{font:inherit;cursor:pointer;padding:.5em .75em;border-radius:.45em;background:#493eca;color:white;border:0}
+#pbControls #pbMiss{background:#efecff;color:#352690}
+#pbResult{font-size:1.12em}

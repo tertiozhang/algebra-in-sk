@@ -3054,6 +3054,33 @@ Change the task to “Is n prime?” Now all seven choices have the same answer.
 
 [Answer the questions](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-questions) · [Why the prime argument generalizes](../../research/prime_questions.md)
 
+<a id="prime-branches"></a>
+
+## Why one prime can replace thousands of questions
+
+Try two products, $62\cdot63$ and $3968\cdot3969$. The second is the first multiplied by $2^6\cdot3^2\cdot7$. Both use exactly the same primes. A question about whether an exponent is odd can tell them apart only at 7.
+
+These products come from a whole family. Pick $k\ge2$, put $x=2^k-2$ and $y=2^k x$. Compare $x(x+1)$ with $y(y+1)$. Since $y+1=(x+1)^2$, the ratio is $2^k(2^k-1)$. The exponent of 2 goes up by k. That one question catches every odd index.
+
+For every index from 2 through one million, the five primes 2, 3, 7, 127, 337 suffice. If we forbid 2, we need 78,498 primes. Each odd prime index r needs its own divisor of $2^r-1$. The [proof](../../research/prime_branches.md) also shows how to choose a sufficient list. The goal is to tell the two products apart within each pair.
+
+**How does SK choose?** Use these symbols, each defined entirely by S, K and application.
+
+```text
+L = K
+R = S K
+T = S (S S (K (K K))) S
+T z  →*  z (S z) K
+T L  →*  R
+T R  →*  L
+```
+
+L selects the left input and R selects the right one. A number e acts by repetition. At the first label, 2, use `e (K R) L`. It returns L when e is zero and R otherwise. At each later label use `e T L`. It returns L for even e and R for odd e. Apply each selector to the current label and the rest of the list.
+
+Here e counts how often the current prime divides **k**. For $k=42=2\cdot3\cdot7$ the first three answers are R. The next exponent is zero, so L selects 127. We never wrote down the two large products.
+
+[Try 42, then 5,334 and the first miss](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-branches)
+
 ## Can any move be zero?
 
 Start by composing three moves. The small letter m below can receive an operation. Add uses it for addition, Neg finds a partner that adds back to zero, and Move renames a point when we change zero. First try the specific M below.
