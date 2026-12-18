@@ -120,6 +120,14 @@ For the converse, d on the last line is evidence of divisibility for a. The proo
 
 How do we know E proves this claim? A [checker](../../research/sk_evidence.py) verifies the types for S, K and application and checks where we may say “for every”. The [derivation](../../research/prime_proof.md) spells out the statement it checks. We assume q here. Without type information the same string of S and K can have many interpretations.
 
+### Use a proof as the next input
+
+Return to 5 and 80. The two products are 30 and 6,480. Replace 2, 3, 5 throughout their factorizations by any positive integers a, b, c. Do `a b c` and `a⁴ b⁴ c` still have the same prime divisors? Here adjacent letters denote ordinary multiplication.
+
+If a prime divides the first product, apply q until we know a factor it divides. Suppose that factor is b. Raise it to the fourth power and multiply in the remaining factors. Conversely, if we find divisibility of b⁴ inside the second product, use E to recover divisibility of b.
+
+The [proof generator](../../research/prime_transport.md) builds SK terms for both directions. Now erase c from the second product. Set a and b to 3 and c to 2. Which direction breaks?
+
 ---
 
 **Before comparing results**, check which information is already available and which work the program can skip. The general proofs are mathematical arguments outside SK. The programs search, check finite ranges and execute SK terms. Supplying factorizations has a separate cost whenever an experiment starts with a list of factors.
