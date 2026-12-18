@@ -3029,6 +3029,31 @@ For any odd prime its even neighbor has only smaller prime factors. So this chec
 
 [Run both SK readers](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-streams) · [Expanded programs](../../research/prime_streams.py)
 
+<a id="prime-questions"></a>
+
+## Let an unfinished computation ask a question
+
+Someone chooses a positive integer $n$ and tells us that the prime factors of $n(n+1)$ are exactly 2, 3, 5, 7. The [complete list](../../research/prime_questions.md) of possible choices is short, even though we put no limit on n.
+
+$$
+14,\quad20,\quad35,\quad125,\quad224,\quad2400,\quad4374.
+$$
+
+Ask how many times a prime occurs, but accept only **odd** or **even**. Let $Q_p$ stand for its answer. Supply $K$ for odd or $K\,I$ for even, where $I=S\,K\,K$. Then $Q_p\,a\,b$ selects a for odd, b for even. The names at the tips below denote the seven output choices.
+
+```text
+Q3 (Q5 (Q2 14 20) (Q7 4374 2400))
+   (Q2 (Q5 125 224) 35)
+```
+
+With no answers yet, the symbol in front is $Q_3$. If the answer is odd, $K$ keeps the first branch and the next question is about 5. If even, the next question is about 2. Try **odd, even, odd**. The result is 4374 and the question about 2 never came up.
+
+Three questions always suffice. Any fixed list needs all four. For example, 14 and 20 differ only in the parity of 2. Similarly 14 and 125 require 3, 14 and 4374 require 5, and 2400 and 4374 require 7.
+
+Change the task to “Is n prime?” Now all seven choices have the same answer. With the primes 2, 3, 5 instead, the candidates are 5, 9, 15, 24, 80. Only 5 is prime. The questions on the path to 5 must already distinguish it from all the others. That path alone gives a fixed list, just as good in the worst case.
+
+[Answer the questions](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-questions) · [Why the prime argument generalizes](../../research/prime_questions.md)
+
 ## Can any move be zero?
 
 Start by composing three moves. The small letter m below can receive an operation. Add uses it for addition, Neg finds a partner that adds back to zero, and Move renames a point when we change zero. First try the specific M below.

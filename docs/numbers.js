@@ -4566,6 +4566,45 @@
   })();
 
   (() => {
+    const tool=Symbolic.primeQuestionTools(SK_NUMBERS);
+    const menu=el("pqSet"), mode=el("pqMode"), odd=el("pqOdd"), even=el("pqEven");
+    tool.examples.forEach(({support},i)=>menu.add(new Option(support.join(", "),String(i))));
+    const answers=[];
+    function draw() {
+      const i=Number(menu.value), goal=Number(mode.value);
+      odd.disabled=even.disabled=true;
+      el("pqList").replaceChildren();
+      for(const id of ["pqScore","pqPath","pqTerm","pqHelp"]) el(id).textContent="";
+      try {
+        const r=tool.inspect(i,goal,answers);
+        el("pqScore").textContent="Worst case · Fixed questions "+r.fixed.length+" · Adaptive questions "+r.depth;
+        for(const n of tool.examples[i].cases) {
+          const card=document.createElement("span");
+          card.textContent=n;
+          if(!r.remaining.includes(n)) card.className="pqOut";
+          el("pqList").append(card);
+        }
+        el("pqPath").textContent=r.history.map(([p,b])=>p+(b?" odd":" even")).join(" → ");
+        el("pqAsk").textContent=r.next?"Is the exponent of "+r.next+" odd or even?":
+          (goal?r.answer:"n = "+r.answer);
+        if(r.next) {
+          odd.disabled=even.disabled=false;
+          el("pqHelp").textContent=r.remaining.map(n=>{
+            let m=n*(n+1), e=0;
+            while(m%r.next===0) { m/=r.next; e++; }
+            return n+" → "+e+(e===1?" copy":" copies")+" of "+r.next;
+          }).join(" · ");
+        }
+        el("pqTerm").textContent="Inputs in order · "+tool.examples[i].support.join(", ")+"\n"+r.term;
+      } catch(err) { el("pqAsk").textContent="Undecided. "+err.message; }
+    }
+    odd.onclick=()=>{ answers.push(true); draw(); };
+    even.onclick=()=>{ answers.push(false); draw(); };
+    menu.onchange=mode.onchange=el("pqReset").onclick=()=>{ answers.length=0; draw(); };
+    draw();
+  })();
+
+  (() => {
     const hints=Symbolic.towerHintTools(SK_NUMBERS);
     const first=el("thFirst"), second=el("thSecond");
     for(const n of hints.heights) for(const field of [first,second])

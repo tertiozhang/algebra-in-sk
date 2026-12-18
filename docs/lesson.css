@@ -1381,3 +1381,14 @@
 #psqDecode{border:0;font:inherit;border-radius:.48em;padding:.55em .8em;background:#493eb4;color:white;cursor:pointer}
 #psqDecode:disabled{opacity:.55;cursor:default}
 #psqBack{color:#413399;font-weight:600}
+
+#pqPanel{background:#f5f6fb;border-radius:.65em;padding:1em;margin:.85em 0}
+#pqPanel p{margin:0 0 .68em}
+#pqPanel p:empty{display:none}
+#pqList,#pqControls{display:flex;gap:.5em;flex-wrap:wrap;margin-bottom:.8em}
+#pqList span{color:#17584f;background:#dbf2ea;font-weight:600;border-radius:.38em;padding:.3em .58em}
+#pqList .pqOut{color:#62677a;background:#e6e8ee;text-decoration:line-through}
+#pqControls button{font:inherit;cursor:pointer;padding:.45em .9em;border-radius:.45em;background:#493eca;color:white;border:0}
+#pqControls #pqReset{background:#efecff;color:#352690}
+#pqControls button:disabled{opacity:.43;cursor:default}
+#pqAsk{font-size:1.12em}

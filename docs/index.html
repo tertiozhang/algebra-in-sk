@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=primes2">
-  <script defer src="actions.js?v=primes2"></script>
-  <script defer src="symbols.js?v=primes2"></script>
-  <script defer src="numbers.js?v=primes2"></script>
-  <script defer src="atlas.js?v=primes2"></script>
+  <link rel="stylesheet" href="lesson.css?v=primes3">
+  <script defer src="actions.js?v=primes3"></script>
+  <script defer src="symbols.js?v=primes3"></script>
+  <script defer src="numbers.js?v=primes3"></script>
+  <script defer src="atlas.js?v=primes3"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -2943,6 +2943,34 @@ End reading = Ends d (L−d) R</div>
             <pre id="psqTerm" class="skline"></pre>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_decode.md">Why this works for every n, and why the gap matters</a>
+        </section>
+        <section class="logicLab" id="prime-questions" aria-labelledby="pqTitle">
+          <h2 id="pqTitle">Which prime should we ask next?</h2>
+          <p>Pick a secret n from the candidates. We know exactly which primes occur in n(n + 1). Answer one question at a time about how often each prime occurs.</p>
+          <div class="logicInputs">
+            <label>Primes present <select id="pqSet"></select></label>
+            <label>Goal <select id="pqMode"><option value="0">Recover n</option><option value="1">Test primality</option></select></label>
+          </div>
+          <div id="pqPanel" aria-live="polite">
+            <p id="pqScore"></p>
+            <div id="pqList"></div>
+            <p id="pqPath"></p>
+            <strong id="pqAsk"></strong>
+          </div>
+          <div id="pqControls">
+            <button id="pqOdd" type="button">Odd</button>
+            <button id="pqEven" type="button">Even</button>
+            <button id="pqReset" type="button">Start over</button>
+          </div>
+          <details><summary>How do I answer?</summary>
+            <p id="pqHelp"></p>
+            <p>For example, 14 × 15 = 210 = 2 × 3 × 5 × 7. Each prime occurs once. With 20 × 21 = 420, only 2 occurs twice.</p>
+          </details>
+          <details><summary>Watch SK choose the questions</summary>
+            <p>Each unanswered input stays a free symbol. The first symbol of the reduced term names the next prime. Odd supplies K, even supplies K (S K K). The resulting term selects an output. The candidate list and optimal program are prepared outside SK.</p>
+            <pre id="pqTerm" class="skline"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_questions.md">Why the list is complete, with no upper bound on n</a>
         </section>
         <section class="logicLab" id="tower-hints" aria-labelledby="thTitle">
           <h2 id="thTitle">One hint, four different numbers</h2>

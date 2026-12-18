@@ -11,6 +11,40 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const tool=Symbolic.primeQuestionTools(SK_NUMBERS);
+  let checks=0;
+  for(const [i,{support,cases,modes}] of tool.examples.entries()) {
+    for(const [mode,{depth}] of modes.entries()) {
+      let deepest=0;
+      for(const n of cases) {
+        let r=tool.inspect(i,mode,[]);
+        const answers=[];
+        const asked=new Set();
+        while(r.next) {
+          assert.ok(support.includes(r.next) && !asked.has(r.next));
+          asked.add(r.next);
+          let x=n*(n+1), e=0;
+          while(x%r.next===0) { e++; x/=r.next; }
+          assert.ok(e>0);
+          answers.push(Boolean(e%2));
+          const before=r.remaining.length;
+          r=tool.inspect(i,mode,answers);
+          assert.ok(r.remaining.length<before && r.remaining.includes(n));
+        }
+        const prime=n>1 && Array.from({length:Math.floor(Math.sqrt(n))-1},(_,j)=>j+2).every(d=>n%d);
+        assert.equal(r.answer,mode?(prime?"Prime":"Not prime"):String(n));
+        assert.throws(()=>tool.inspect(i,mode,answers.concat(true)));
+        deepest=Math.max(deepest,asked.size);
+        checks++;
+      }
+      assert.equal(deepest,depth);
+    }
+  }
+  assert.equal(checks,36);
+  console.log(checks+" adaptive SK question paths");
+}
+
+{
   const tool=Symbolic.primeStreamTools(SK_NUMBERS);
   for(const n of tool.examples) {
     const r=tool.run(n);
