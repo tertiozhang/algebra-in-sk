@@ -4680,6 +4680,45 @@
   })();
 
   (() => {
+    const tool=Symbolic.primeWitnessTools(SK_NUMBERS);
+    const x=el("euclidWitnessX"),d=el("euclidWitnessD"),p=el("euclidWitnessPrime");
+    for(let i=1;i<=16;i++) for(const choice of [x,d]) choice.add(new Option(i,i));
+    for(const q of [2,3,5,7,11,13,17,19]) p.add(new Option(q,q));
+    p.value="7";
+    function draw() {
+      const a=Number(x.value),b=Number(d.value);
+      el("euclidWitnessSetup").textContent=a+" × y = p × "+b;
+      el("euclidWitnessChoices").hidden=true;
+      for(const id of ["euclidWitnessReason","euclidWitnessCheck","euclidWitnessRatio"]) el(id).textContent="";
+      try {
+        const out=tool.inspect(b,a);
+        el("euclidWitnessRatio").textContent="d / x = "+b+" / "+a+" = "+(out.b===1?out.a:out.a+" / "+out.b)+" = y / p";
+        if(out.kind==="none") {
+          el("euclidWitnessResult").textContent="No prime fits these inputs.";
+          el("euclidWitnessReason").textContent="The reduced denominator "+out.b+" is composite. It cannot divide a prime. The SK program was not run.";
+          return;
+        }
+        const many=out.kind==="many",prime=many?Number(p.value):out.b;
+        const y=many?out.a*prime:out.a, left=out.tag==="left";
+        if((left?a:y)!==prime*out.quotient) throw Error("Incorrect quotient");
+        el("euclidWitnessChoices").hidden=!many;
+        el("euclidWitnessResult").textContent="SK returns "+out.tag+" with quotient "+out.quotient+".";
+        el("euclidWitnessReason").textContent=many?
+          "Any prime works. Change p below. Only the hidden factor y needs to change.":
+          "Only one prime works. The denominator "+out.b+" must be the prime, so y is "+y+".";
+        el("euclidWitnessCheck").textContent=a+" × "+y+" = "+prime+" × "+b+".  Check the "+out.tag+" factor — "+(left?a:y)+" ÷ "+prime+" = "+out.quotient+".";
+      } catch(error) {
+        el("euclidWitnessResult").textContent="No verified SK result. "+error.message;
+      }
+    }
+    function setPair(n) { x.value=String(n); d.value="6"; draw(); }
+    for(const [id,n] of [["euclidWitnessMany",3],["euclidWitnessOne",14],["euclidWitnessNone",8]]) el(id).onclick=()=>setPair(n);
+    x.onchange=d.onchange=p.onchange=draw;
+    el("euclidWitnessTerm").textContent="Run d x left right\n\nRun := "+tool.term;
+    setPair(3);
+  })();
+
+  (() => {
     const tool=Symbolic.primeChecksumTools(SK_NUMBERS);
     const choose=el("primeScorePair"), reverse=el("primeScoreReverse"), result=el("primeScoreResult");
     tool.examples.forEach((ex,i)=>choose.add(new Option(ex.title,String(i))));

@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=primes5">
-  <script defer src="actions.js?v=primes5"></script>
-  <script defer src="symbols.js?v=primes5"></script>
-  <script defer src="numbers.js?v=primes5"></script>
-  <script defer src="atlas.js?v=primes5"></script>
+  <link rel="stylesheet" href="lesson.css?v=primes6">
+  <script defer src="actions.js?v=primes6"></script>
+  <script defer src="symbols.js?v=primes6"></script>
+  <script defer src="numbers.js?v=primes6"></script>
+  <script defer src="atlas.js?v=primes6"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -3016,6 +3016,34 @@ End reading = Ends d (L−d) R</div>
             <pre id="primeMemTerm" class="skline"></pre>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_memory.md">Why addition and ordinary digits need more memory</a>
+        </section>
+        <section class="logicLab" id="prime-witness" aria-labelledby="euclidWitnessTitle">
+          <h2 id="euclidWitnessTitle">Which factor does the hidden prime divide?</h2>
+          <p>Two positive integers multiply to a prime times a whole number. You know the left factor x and the quotient d. Can you name a factor the prime divides and give its quotient?</p>
+          <div id="euclidWitnessSetup">x × y = p × d</div>
+          <div class="logicInputs">
+            <label>Left factor x <select id="euclidWitnessX"></select></label>
+            <label>Quotient d <select id="euclidWitnessD"></select></label>
+          </div>
+          <div id="euclidWitnessTry" role="group" aria-label="Try a pair of inputs">
+            <button type="button" id="euclidWitnessMany">3 and 6</button>
+            <button type="button" id="euclidWitnessOne">14 and 6</button>
+            <button type="button" id="euclidWitnessNone">8 and 6</button>
+          </div>
+          <div id="euclidWitnessPanel" role="status">
+            <span id="euclidWitnessRatio"></span>
+            <strong id="euclidWitnessResult"></strong>
+            <span id="euclidWitnessReason"></span>
+          </div>
+          <div id="euclidWitnessChoices" class="logicInputs">
+            <label>Try a prime p <select id="euclidWitnessPrime"></select></label>
+          </div>
+          <p id="euclidWitnessCheck"></p>
+          <details><summary>What does the SK program see?</summary>
+            <p>Only d and x, followed by two answer handlers. The page checks whether a prime can fit the fraction before running the SK program. The program divides d by x. If the remainder is zero it sends the quotient to the right. Otherwise it continues Euclid’s algorithm and sends the greatest common divisor to the left.</p>
+            <pre id="euclidWitnessTerm" class="skline"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_witness.md">Why these two inputs suffice</a>
         </section>
         <section class="logicLab" id="prime-checksum" aria-labelledby="primeScoreTitle">
           <h2 id="primeScoreTitle">Can four positions tell them apart?</h2>

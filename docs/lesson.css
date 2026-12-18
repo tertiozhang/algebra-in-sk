@@ -1428,3 +1428,12 @@
 #primeScoreControls #primeScoreNext{background:#493eca;color:white}
 #primeScoreControls button:disabled{opacity:.5;cursor:default}
 #primeScoreResult{font-weight:600}
+
+#euclidWitnessSetup{font:1.42rem Georgia,serif;color:var(--ink);margin:12px 0}
+#euclidWitnessTry{display:flex;flex-wrap:wrap;gap:8px}
+#euclidWitnessTry button{font:inherit;color:#382b9a;background:#efecff;border:0;border-radius:8px;padding:.45em .7em;cursor:pointer}
+#euclidWitnessTry button:hover{background:#ddd9fe}
+#euclidWitnessPanel{display:grid;gap:8px;padding:16px;margin:16px 0;border-radius:12px;background:#f5f6fb;color:var(--sub);line-height:1.5}
+#euclidWitnessResult{font-size:1.06rem;color:var(--ink)}
+#euclidWitnessChoices[hidden]{display:none}
+#euclidWitnessCheck:empty{display:none}

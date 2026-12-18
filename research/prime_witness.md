@@ -1,6 +1,6 @@
 # Which inputs does Euclid's lemma actually need?
 
-[Programs and checks](prime_witness.py) · [Checked product proof](prime_euclid.md) · [Lesson](../book/en/primes.md#proof-input)
+[Try the two inputs](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-witness) · [Programs and checks](prime_witness.py) · [Checked product proof](prime_euclid.md) · [Lesson](../book/en/primes.md#proof-input)
 
 A numerical witness that a prime p divides a product xy is the quotient d. Assume throughout that **p is prime, x, y and d are positive integers and $xy=pd$**. Return either a left tag and $x/p$ as an integer, or a right tag and $y/p$ as an integer. If both are available either answer is correct.
 

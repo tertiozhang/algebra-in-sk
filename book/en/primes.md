@@ -156,6 +156,8 @@ L and R receive the left and right answers. The gcd is the largest positive divi
 
 We can now hand the [SK proof of q](../../research/prime_euclid.md) to E. The proof tracks what follows from what. Computing a quotient also requires choosing which data to supply. [Three SK programs and the missing-input examples](../../research/prime_witness.md) show how reducing a fraction saves two inputs.
 
+Try [giving SK two numbers to calculate a quotient](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-witness). With 3 and 6 you can change the hidden prime. With 14 and 6 it must be 7. With 8 and 6 the reduced denominator is 4, so no prime fits.
+
 <a id="one-prime"></a>
 
 ## 7 · Why only three pairs in this class?
@@ -215,3 +217,21 @@ For 6, mark a position containing 2 and one containing 3. These could be the sam
 **Could two alternatives distinguish 6 from 30?** Allow any number of premises requiring products of variables to be divisible. With at most two alternative conclusions of that form, no product length suffices. Each failed conclusion needs just one missing prime. At most two primes can witness two failures, so we can reproduce a counterexample for 30 using the two primes of 6. In the opposite direction, include a factor 5 in every variable. We are comparing rules for every substitution. A test using the constant 6 is outside the language.
 
 [The general proof](../../research/prime_clauses.md) also covers repeated prime factors.
+
+<a id="prime-colors"></a>
+
+## 9 · Coloring a pentagon with primes
+
+Put a positive integer at each corner of a pentagon. Each neighboring pair multiplies to a multiple of 6. Can every square fail to be a multiple of 6?
+
+If so, each corner must lack a factor 2 or 3. Color it red if it lacks 2 and blue if it lacks 3. Choose either if both are missing. Neighbors cannot have the same color since their product would lack the same prime. Try alternating two colors around the pentagon. The final edge makes it impossible.
+
+Change 6 to 30. Now we have three colors, one for each missing prime. Put these numbers around the pentagon.
+
+```text
+15   10   15   10   6
+```
+
+Remember to check the last 6 against the first 15. Every edge product is a multiple of 30, yet none of the squares is.
+
+Every integer greater than one gives us a palette. Each distinct prime contributes one color. For instance 12 still has only two colors even though it contains 2 twice. Try coloring the squares by the prime whose required power is missing. Why must neighbors differ? [General proof and SK execution](../../research/prime_graph.md)

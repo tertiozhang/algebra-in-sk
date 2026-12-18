@@ -19,6 +19,28 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   }
   assert.ok(ids.has("prime-memory"));
   assert.ok(ids.has("prime-checksum"));
+  assert.ok(ids.has("prime-witness"));
+}
+
+{
+  const tool=Symbolic.primeWitnessTools(SK_NUMBERS);
+  assert.equal(tool.term.replace(/[^SK]/g,"").length,289);
+  // Look for completions independently. Any non-unit reduced denominator is <=16.
+  const primes=[2,3,5,7,11,13,17,19];
+  for(let d=1;d<=16;d++) for(let x=1;x<=16;x++) {
+    const visible=tool.inspect(d,x);
+    const choices=primes.filter(p=>p*d%x===0);
+    assert.equal(visible.kind,choices.length===0?"none":choices.length===1?"one":"many");
+    assert.equal(visible.a*x,visible.b*d);
+    if(!choices.length) assert.equal(visible.tag,undefined);
+    if(choices.length===1) assert.equal(visible.b,choices[0]);
+    for(const p of choices) {
+      const y=p*d/x;
+      assert.equal(p*visible.quotient,visible.tag==="left"?x:y);
+    }
+  }
+  assert.throws(()=>tool.inspect(0,3));
+  assert.throws(()=>tool.inspect(2,17));
 }
 
 {
