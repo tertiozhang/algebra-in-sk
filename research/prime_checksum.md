@@ -1,6 +1,6 @@
 # Four positions suffice. Three cannot.
 
-[Interactive SK wheel](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-checksum) · [Program](prime_checksum.py) · [Complete partner lists](prime_partners.md) · [Lesson](../book/en/primes.md#four-positions)
+[Interactive SK wheel](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-checksum) · [Program](prime_checksum.py) · [Complete partner lists](prime_partners.md) · [Extension through ten million](prime_census.md) · [Lesson](../book/en/primes.md#four-positions)
 
 Given a positive integer n, someone has supplied the **set** of primes dividing $z=n(n+1)$. We can also read its prime factors with repetitions once in any order. What is the smallest extra memory that lets us answer “is n a prime up to two million?” The input n itself is unbounded.
 

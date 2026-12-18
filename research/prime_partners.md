@@ -1,6 +1,6 @@
 # Which primes have composite partners?
 
-[Targeted search](prime_partners.py) · [Second search](prime_crosscheck.py) · [First lesson](../book/en/natural-numbers.md#prime-partners) · [Smooth-neighbor proof](prime_questions.md)
+[Extension through ten million](prime_census.md) · [Targeted search](prime_partners.py) · [Second search](prime_crosscheck.py) · [First lesson](../book/en/natural-numbers.md#prime-partners) · [Smooth-neighbor proof](prime_questions.md)
 
 Let $R(n)$ be the set of prime divisors of $n(n+1)$ for **positive** n. For each prime $p\le10^6$, which composite integers n have $R(n)=R(p)$? Only p has a size limit.
 

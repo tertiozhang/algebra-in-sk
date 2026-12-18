@@ -158,6 +158,40 @@ We can now hand the [SK proof of q](../../research/prime_euclid.md) to E. The pr
 
 Try [giving SK two numbers to calculate a quotient](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-witness). With 3 and 6 you can change the hidden prime. With 14 and 6 it must be 7. With 8 and 6 the reduced denominator is 4, so no prime fits.
 
+<a id="endless-proof"></a>
+
+### Feeding an endless iterator to a finite proof
+
+Return to E. Write `Q a l r d = Run d a l r`. Here d is the quotient of the whole product by the prime. Q sends the answer to the left handler l or the right handler r. Give E a concrete problem.
+
+$$4×4×4=2×32$$
+
+We know the quotient of the cube of 4 by 2 is 32. Find the quotient of 4 by 2. Give E our Q and the proof $N_3$ of how to build a cube. Here ⇝ shows the number read at each stage. The program passes SK terms throughout.
+
+```text
+E (Q 4) N₃ 32
+⇝ Q 4 I (Q 4 I I) 32
+⇝ Q 4 I I 8
+⇝ 2
+```
+
+Each time the right handler takes over, the quotient changes, from 32 to 8 and then to 2. We have used both steps supplied by $N_3$.
+
+What if we hide the number of factors? Give E an expression M that can supply another step indefinitely.
+
+```text
+W    = S I I
+B(f) = S (K f) W
+M    = K ([f] W (B(f)))
+M z f →* B(f) B(f) →* f (B(f) B(f))
+```
+
+Here `[f]` turns an expression using f into an SK operator accepting f. In `E (Q 4) M 32` the quotient still goes from 32 to 8 and then to 2. This time we can ask again. Since 4 does not divide 2, Q picks the left handler and returns the greatest common divisor of 4 and 2, namely 2. The next step on the right is never needed.
+
+**Both give 2 for different reasons.** $N_3$ proves how to build the cube. M keeps offering steps without saying how many factors there are. To justify termination we use another fact. Each right branch divides a positive integer by 4, making it strictly smaller.
+
+[Full argument and code](../../research/prime_iterator.md) explain why this works on every promised input and how to tell when there is no possible prime and exponent.
+
 <a id="one-prime"></a>
 
 ## 7 · Why only three pairs in this class?

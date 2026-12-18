@@ -3,7 +3,7 @@ from analyze import fmt
 from clock_bit import leaves
 from natural_numbers import I, K, app
 from sk_engine import reduce_both
-from sk_evidence import Invalid, all_of, apply, arr, check, compose, identity, infer
+from sk_evidence import Invalid, all_of, apply, arr, check, compose, identity, infer, specialize
 
 
 def mul(x, y):
@@ -42,10 +42,12 @@ def feed_identity(result):
     return apply(("S", g, t, result), identity(g), apply(("K", t, g), identity(A)))
 
 
-def theorem():
-    # q I gives the step, universally in v.
+def theorem(*, fixed_left=False):
+    # The step only uses the product law at x = a.
+    premise = specialize(PRIME, ("a",)) if fixed_left else PRIME
+    inputs = ("v", A) if fixed_left else ("a", "v", A)
     to_step = ("range", "v",
-               ("domain", feed_identity(J[2]), PRIME, ("a", "v", A)))
+               ("domain", feed_identity(J[2]), premise, inputs))
     # n I uses the predicate P(u) = D(u) -> D(a).
     to_fold = ("domain", feed_identity(arr(J, V)), N, (("u", arr(D("u"), A)),))
     # At q, supply the same step to the fold for any n.

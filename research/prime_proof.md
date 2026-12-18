@@ -1,6 +1,6 @@
 # A prime theorem as an executable SK proof
 
-[Annotated proofs](prime_proof.py) · [Small checker](sk_evidence.py) · [First lesson](../book/en/primes.md#executable-proof)
+[Annotated proofs](prime_proof.py) · [Small checker](sk_evidence.py) · [First lesson](../book/en/primes.md#executable-proof) · [Running the same term with no exponent](prime_iterator.md)
 
 Let p be a prime and n a **positive** integer. Then
 

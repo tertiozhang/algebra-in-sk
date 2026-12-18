@@ -2,7 +2,7 @@
 
 [计算捷径和适用条件](shortcuts.md) · [验证入口](../verify.py) · [研究日志](../研究日志.md)
 
-按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-18 本次整理时 `verify.py` 列出的 299 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
+按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-18 本次整理时 `verify.py` 列出的 301 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
 
 在浏览器里查中文关键词或模块名。本地可在仓库根目录运行 `rg -i '进位|carry|kummer' research/{shortcuts,methods}.md`。特殊入口另见[通用合成](synthesize.py)、[联立方程](equation_holes.md)、[峰值项大小](reduction_peak.md)、[交替取整](alternating_rounds.md)、[盒子的分解长度](box_lengths.md)和[原生后端](../native/README.md)。
 
@@ -105,6 +105,8 @@
 | 证明三个两两乘积中至少有一个能被 6 整除，需要什么前提 | [prime_three](prime_three.py) | [三选一的带类型 SK 证明](prime_three.md) |
 | 整除和染色有什么关系，四个变量能看出几个素因子 | [prime_graph](prime_graph.py) | [图的着色和变量数的精确界](prime_graph.md) |
 | 七问同时看不见的参数能产生素数同伴吗 | [prime_blind](prime_blind.py) | [构造内的确定性单底数判据及至 34,500 的检验](prime_blind.md) |
+| 不给指数也能运行幂次证明吗 | [prime_iterator](prime_iterator.py) | [把同一个证明项接到有限和无限迭代器上](prime_iterator.md) |
+| 一千万以内哪些素数有合数同伴 | [prime_census](prime_census.py) | [不限制同伴大小的区间普查与进度核对](prime_census.md) |
 | 素数只报缺席、奇数次、正偶数次，能恢复哪些间距的起点 | [prime_decode](prime_decode.py) | [三态最优与间距分类](prime_decode.md) |
 | 不还原邻数，直接用三态记录判素 | [prime_streams](prime_streams.py) | [两个 SK 读取器](prime_decode.md) |
 | 两个单独清空的动作能否交替计算 | [alternating_zeros](alternating_zeros.py) | [联立合成与开放等式](alternating_zeros.md) |
