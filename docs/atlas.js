@@ -195,6 +195,7 @@ function select() {
     if (view === "identity-words") $("identity-words").scrollIntoView({block:"start"});
     if (view === "prime-colors") $("prime-colors").scrollIntoView({block:"start"});
     if (view === "prime-memory") $("prime-memory").scrollIntoView({block:"start"});
+    if (view === "product-stride") $("product-stride").scrollIntoView({block:"start"});
     if (view === "gcd-sums") $("gcd-sums").scrollIntoView({block:"start"});
     if (view === "multiple-questions") $("multiple-questions").scrollIntoView({block:"start"});
     if (view === "proof-pairs") $("proof-pairs").scrollIntoView({block:"start"});

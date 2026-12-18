@@ -25,6 +25,23 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("proof-pairs"));
   assert.ok(ids.has("multiple-questions"));
   assert.ok(ids.has("gcd-sums"));
+  assert.ok(ids.has("product-stride"));
+}
+
+{
+  const {inspect}=Symbolic.productStrideTools(SK_NUMBERS);
+  for(let m=2;m<=120;m++){
+    const {rows,d,size,step,proof}=inspect(m);
+    const hits=rows.some((x,i)=>i>0&&x.p-rows[i-1].p===d);
+    assert.equal(size,rows.length===1?1:hits?2:3);
+    assert.equal(proof.length,size);
+    assert.equal(step(proof),d);
+  }
+  assert.equal(inspect(10).d,12);
+  assert.equal(inspect(14).size,3);
+  assert.equal(inspect(30).size,2);
+  assert.equal(inspect(60).d,24);
+  assert.throws(()=>inspect(121),/120/);
 }
 
 {

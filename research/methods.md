@@ -2,7 +2,7 @@
 
 [计算捷径和适用条件](shortcuts.md) · [验证入口](../verify.py) · [研究日志](../研究日志.md)
 
-按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-18 本次整理时 `verify.py` 列出的 318 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
+按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-18 本次整理时 `verify.py` 列出的 319 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
 
 在浏览器里查中文关键词或模块名。本地可在仓库根目录运行 `rg -i '进位|carry|kummer' research/{shortcuts,methods}.md`。特殊入口另见[通用合成](synthesize.py)、[联立方程](equation_holes.md)、[峰值项大小](reduction_peak.md)、[交替取整](alternating_rounds.md)、[盒子的分解长度](box_lengths.md)和[原生后端](../native/README.md)。
 
@@ -124,6 +124,7 @@
 | 能否由少数等式唯一确定一份通用证明 | [sk_shared_proof](sk_shared_proof.py) | [联合求解配对与最少探针](sk_shared_proof.md) |
 | 只问有几张卡是 d 的倍数，哪些 d 不能省 | [multiple_questions](multiple_questions.py) | [最少固定提问、歧义分布和三种素数的 SK 恢复](multiple_questions.md) |
 | 指定各项与总和的最大公因数，怎样数正整数有序分拆 | [gcd_sums](gcd_sums.py) | [两种统计量能恢复到五项，六项起每个长度都有反例](gcd_sums.md) |
+| 和与最大公因数给定后，乘积差有多大的公因数，几个乘积就能证明 | [product_stride](product_stride.py) | [最短见证与两种系数下的贝祖恒等式](product_stride.md) |
 | 素数只报缺席、奇数次、正偶数次，能恢复哪些间距的起点 | [prime_decode](prime_decode.py) | [三态最优与间距分类](prime_decode.md) |
 | 不还原邻数，直接用三态记录判素 | [prime_streams](prime_streams.py) | [两个 SK 读取器](prime_decode.md) |
 | 两个单独清空的动作能否交替计算 | [alternating_zeros](alternating_zeros.py) | [联立合成与开放等式](alternating_zeros.md) |

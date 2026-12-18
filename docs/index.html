@@ -3017,6 +3017,23 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_memory.md">Why addition and ordinary digits need more memory</a>
         </section>
+        <section class="logicLab" id="product-stride" aria-labelledby="strideTitle">
+          <h2 id="strideTitle">Can two products prove the common step?</h2>
+          <p>Split the sum into two positive numbers with no common factor above 1. Multiply them. The common step is the greatest common divisor of all differences between products.</p>
+          <div class="logicInputs"><label>Sum <select id="strideSum"></select></label>
+            <button type="button" id="strideProof">Show a shortest proof</button>
+            <button type="button" id="strideClear">Clear picks</button>
+          </div>
+          <div id="strideInfo"></div>
+          <p>Pick products below. Can you get the same step using as few as possible?</p>
+          <div id="stridePicks" role="group" aria-label="Choose products"></div>
+          <div id="strideAnswer" role="status"></div>
+          <details><summary>How SK gets the answer</summary>
+            <p>SK reads only the sum m. For two or more products it computes gcd(2m, 24), with one exception at m = 10. It also computes the minimum number of products needed. The page builds the list separately and checks the result.</p>
+            <pre class="skline" id="strideCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/product_stride.md">Why 24 appears and when a third product is essential</a>
+        </section>
         <section class="logicLab" id="gcd-sums" aria-labelledby="gsTitle">
           <h2 id="gsTitle">Can these numbers add up to exactly 6?</h2>
           <p>Each position has a required greatest common divisor (GCD) with 6. A GCD of 1 allows 1 or 5, a GCD of 2 allows 2 or 4, and a GCD of 3 forces 3. Pick one number per position. Order matters.</p>

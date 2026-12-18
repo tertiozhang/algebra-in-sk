@@ -1534,3 +1534,12 @@
 .gsCounts div:first-child{background:#daf4eb;color:#125347}
 .gsCounts strong{display:block;font-size:1.35rem}
 @media(max-width:540px){#gsButtons{display:grid;grid-template-columns:1fr 1fr}#gsRows>div{padding:10px}.gsCounts{gap:4px}.gsCounts div{font-size:.76rem}}
+
+#product-stride button{font:inherit;font-weight:600;cursor:pointer;border-radius:9px;padding:9px 13px;border:1px solid #d5d0f7;background:white;color:#423698}
+#product-stride button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#product-stride #strideProof,#stridePicks button[aria-pressed=true]{background:#5143cb;border-color:#5143cb;color:white}
+#stridePicks{display:flex;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+#strideAnswer,#strideInfo{border-radius:12px;padding:14px 16px;line-height:1.45}
+#strideAnswer{margin-top:14px;background:#f5f6fb;color:#48556f}
+#strideInfo{background:#e3f5ef;color:#155e50;font-weight:600}
+@media(max-width:540px){#product-stride button{font-size:.91rem;padding:8px 10px}}

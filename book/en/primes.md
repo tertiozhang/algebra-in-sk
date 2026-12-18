@@ -644,3 +644,55 @@ Both rows give 22 ways to make a multiple of 6. Now multiply the five cells by `
 Why can we just add the requirements? If a position asks for a greatest common divisor of 5, the pick must be a multiple of 5, and 5 itself works. The same reasoning applies to every position. In the second row every pick must be as small as possible. If we read cells 30, 60, 90, 120 and 150, the two summaries again agree across rows, this time at 72 and 144. From those two numbers alone we can lose even the answer to the yes-or-no question.
 
 [Switch between three and six positions](https://tertiozhang.github.io/algebra-in-sk/#numbers/gcd-sums) · [Why every length from six on admits such a pair](../../research/gcd_sums.md)
+
+<a id="product-stride"></a>
+## 20 · Why might we need three products?
+
+Split 14 into two positive whole numbers. They must have no common factor greater than 1. Multiply them. Which products can you get? What do the differences between them have in common?
+
+Meet two symbols. `Step` gives the greatest common divisor of all the differences. `Need` tells us how few products we can pick and still get that same answer. Both read only the sum. We reuse the SK definition of `Euclid` from [the lesson on reachable totals](natural-numbers.md#which-totals-can-we-reach). `Next` makes 2 from 1, then 3 from 2, and so on. `B` multiplies two numbers. `Eq x y a b` chooses `a` when the numbers match and `b` otherwise.
+
+```text
+I = S K K                  B = S (K S) K
+0 = K I                    1 = I
+Next = S B                 T = S (K (S I)) K
+V = S (S S) (K (S K))
+Eq = [x y] x T (S V (K (K (K 0)))) (y T (K 0)) (K K) 0
+First = [d u v] d
+G = [x y] Euclid x y First First
+
+Step = [m] Eq m 2 0 (Eq m 3 0 (Eq m 4 0 (Eq m 6 0
+           (Eq m 10 12 (G (B 2 m) 24)))))
+Size = [d m] Eq d 0 1 (Eq d 4 3 (Eq d 12 2 (Eq (G m 15) 15 3 2)))
+Need = [m] Size (Step m) m
+```
+
+Here `⇒` shows intermediate results in ordinary arithmetic. The program itself uses only the two S and K rules.
+
+```text
+Step 14 ⇒ G 28 24 ⇒ G 24 4 ⇒ G 4 0 ⇒ 4
+Need 14 ⇒ Size 4 14 ⇒ 3
+
+Step 30 ⇒ G 60 24 ⇒ 12
+Need 30 ⇒ Size 12 30 ⇒ 2
+```
+
+Check the first question by hand. Swapping the two numbers counts only once.
+
+| Two numbers | Product | How much above the smallest product? |
+|---|---:|---:|
+| 1 and 13 | 13 | 0 |
+| 3 and 11 | 33 | 20 |
+| 5 and 9 | 45 | 32 |
+
+The greatest common divisor of 20 and 32 is 4. Pick just two products and their difference can be 20, 32 or 12. None is 4. **Mark a line every four units starting at 13. All the products land on marks, but no two land on neighboring marks.** We need all three products to read off the step of 4.
+
+Why compare only with the smallest product? The difference between the last two products is also `32 − 20`. Anything that divides 32 and 20 divides that difference too.
+
+Now try 30. Both numbers must be odd. Start with 15 beans on each side and move two at a time from one side to the other. Write `r` for the number moved. The product becomes `(15 − r)(15 + r) = 225 − r²`. Moving two beans or four beans works. The products `13 × 17 = 221` and `11 × 19 = 209` differ by exactly 12. Every allowed `r` is even and indivisible by 3. Its square is a multiple of 4 and leaves remainder 1 when divided by 3. So the difference of any two such squares is divisible by both 4 and 3. Two products suffice to prove the answer is 12.
+
+**What if the greatest common divisor of the two numbers is 2?** Take a total of 28. Divide both numbers and the total by 2 to return to the first problem. Scaling back multiplies each product by 2 twice. Every difference grows fourfold. The step becomes 16 and we still need three products.
+
+**Try it.** List the products for a sum of 10. Why does `Step` include `Eq m 10 12`? What would `G 20 24` give on its own?
+
+[Pick your own products](https://tertiozhang.github.io/algebra-in-sk/#numbers/product-stride) · [Proof for all sums and the inverse problem](../../research/product_stride.md)

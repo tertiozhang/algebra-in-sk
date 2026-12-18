@@ -4680,6 +4680,58 @@
   })();
 
   (() => {
+    const {terms,inspect}=Symbolic.productStrideTools(SK_NUMBERS);
+    const sum=el("strideSum"), board=el("stridePicks"), answer=el("strideAnswer");
+    let current, selected=new Set();
+    function mark(){
+      const {d,size,rows,step}=current;
+      const chosen=rows.filter(x=>selected.has(x));
+      Array.from(board.children).forEach((b,i)=>b.setAttribute("aria-pressed",String(selected.has(rows[i]))));
+      if(size===1){
+        answer.textContent="The only product is "+rows[0].p+". There are no nonzero differences, so the step is recorded as 0.";
+      } else if(chosen.length<2){
+        answer.textContent="Pick "+(chosen.length?"one more product.":"two products to see their difference.");
+      } else {
+        const g=step(chosen), first=chosen[0].p;
+        const diffs=chosen.slice(1).map(x=>x.p-first);
+        const note=g!==d?"Try adding a product to bring the step down.":
+          chosen.length===size?"You found a shortest proof.":"The step matches. Try fewer products.";
+        answer.textContent="Differences from "+first+" · "+diffs.join(", ")+". Your step is "+g+". "+note;
+      }
+    }
+    function draw(){
+      board.replaceChildren();
+      selected.clear();
+      current=null;
+      el("strideInfo").textContent="";
+      try{
+        current=inspect(Number(sum.value));
+        const {d,size,rows}=current;
+        el("strideInfo").textContent="SK step = "+d+"   ·   Minimum = "+size+(size===1?" product":" products");
+        rows.forEach(row=>{
+          const b=document.createElement("button");
+          b.type="button";
+          b.textContent=row.a+" × "+row.b+" = "+row.p;
+          b.onclick=()=>{
+            if(selected.has(row)) selected.delete(row);
+            else selected.add(row);
+            mark();
+          };
+          board.append(b);
+        });
+        mark();
+      } catch(e){answer.textContent=e.message;}
+    }
+    for(let m=2;m<=120;m++) sum.add(new Option(String(m),String(m)));
+    sum.value="14";
+    sum.onchange=draw;
+    el("strideProof").onclick=()=>{if(current){selected=new Set(current.proof);mark();}};
+    el("strideClear").onclick=()=>{if(current){selected.clear();mark();}};
+    el("strideCode").textContent="Step := "+terms.stride+"\nMinimum := "+terms.need;
+    draw();
+  })();
+
+  (() => {
     const {terms,inspect}=Symbolic.gcdSumTools(SK_NUMBERS);
     const buttons=Array.from(el("gsButtons").querySelectorAll("button"));
     const explain=[
