@@ -1505,3 +1505,18 @@
 @media(max-width:540px){.pairRows{grid-template-columns:1fr;gap:2px}#pairBoard{padding:12px}#pairActions button{padding:9px 10px;font-size:.9rem}}
 
 #pairPlus .unmatched,#pairMinus .unmatched:disabled{background:#fff0dd;color:#8f4310;border-color:#e5a86c;opacity:1}
+
+#mqHands{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+#mqHands button{font:inherit;font-weight:600;cursor:pointer;border:1px solid #d5d0f7;color:#423698;background:white;border-radius:9px;padding:9px 13px}
+#mqHands button[aria-pressed=true]{background:#5143cb;color:white;border-color:#5143cb}
+#mqHands button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#mqLive{background:#f5f6fb;padding:18px;border-radius:16px}
+#mqReports{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+#mqReports div{display:grid;text-align:center;background:white;border-radius:9px;padding:9px 2px}
+#mqReports div:nth-child(n+4){background:#e3f5ef;color:#155e50}
+#mqReports strong{font-size:1.4rem;font-variant-numeric:tabular-nums}
+#mqReports span,#mqSize{font-size:.9rem}
+#mqReading{display:grid;gap:6px;margin-top:12px}
+#mqVerdict{font-size:1.18rem}
+#mqWhy,#mqSize{color:#48556f}
+@media(max-width:540px){#mqHands{display:grid;grid-template-columns:1fr 1fr}#mqHands button{padding:8px 2px;font-size:.91rem}#mqReports{grid-template-columns:repeat(3,1fr)}#mqLive{padding:12px}}

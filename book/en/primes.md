@@ -522,3 +522,48 @@ Can we write 1,024 more briefly? It is $2^{10}$. For ten we could start at one a
 We tried both spellings on the same eleven problems. The whole proof shrank from 80 occurrences of S or K to 58, yet checking it took 4,752 more steps. Which would you prefer to save, writing or calculation?
 
 [How far apart can the lengths be?](../../research/sk_proof_rotation.md) · [Finding a common pairing from eleven equations](../../research/sk_shared_proof.md) · [Changing the code for zero](../../research/sk_proof_cost.md) · [Compiling proofs](../../research/sk_proof_compile.md)
+
+<a id="multiple-questions"></a>
+
+## 18 · Can we skip the question about 30?
+
+Write one positive integer on each card. Repeated cards are allowed. Put a hand face down. You name a number d and I tell you how many cards are multiples of d. Call my answer $M(d)$. In the hand 6, 10, 15, two cards are multiples of 2, so $M(2)=2$.
+
+Use our earlier numbers to write a few instructions. P steps back once and stops at zero. Compare selects the next three arguments in the order less, equal, greater.
+
+```text
+Sub   = [x y] y P x
+Max   = [x y] Compare x y y x x
+Guess = [a u w] Sub w (Sub a u)
+```
+
+Give Guess three numbers. Let a count the even cards, u the multiples of 6 and w the multiples of 10. Every multiple of 6 is even. Only $a-u$ even cards can avoid 6. Fit as many of the w cards as possible in those places. Each card left over is a multiple of both 6 and 10, hence of 30.
+
+Suppose all three cards are even, two are multiples of 6 and two are multiples of 10.
+
+```text
+Guess Three Two Two →* Sub Two (Sub Three Two) →* Sub Two One →* One
+```
+
+At least one card is a multiple of 30. Could there be two? Repeat the argument from the viewpoints of 3 and 5 and take the largest estimate.
+
+```text
+a = M(2)     b = M(3)     c = M(5)
+u = M(6)     v = M(15)    w = M(10)
+Low = Max (Guess a u w) (Max (Guess b v u) (Guess c w v))
+```
+
+**With at most three cards, this lower bound is the exact answer.** Try 6, 10, 30. Then try 6, 10, 15. In the second hand each pair of primes occurs together once. If one card were responsible for all three pairs, we would still need one more occurrence each of 2, 3 and 5. No two of those could share a card. Two places would not suffice.
+
+Why stop at three? Ask the same six questions about these two hands.
+
+| Cards | 2 | 3 | 5 | 6 | 15 | 10 | 30 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1, 6, 10, 15 | 2 | 2 | 2 | 1 | 1 | 1 | 0 |
+| 2, 3, 5, 30 | 2 | 2 | 2 | 1 | 1 | 1 | 1 |
+
+Only the last column distinguishes these hands, even if we allow questions beyond the table. To raise the count for 30 by one without changing the six answers, we must lose one card of each pair-only kind, represented by 6, 10 and 15. We must also lose a card containing none of the three primes. That requires at least four cards.
+
+Make your own puzzle. Start from 12 and try dividing out one 2, one 3, both or neither. Put an even number of divisions on one side and an odd number on the other. We get 12, 2 against 6, 4. Only the question about 12 can distinguish them. Why not remove both copies of 2 at once? That would give 12, 1 against 3, 4. Asking about 6 would give the game away.
+
+[Try the hands](https://tertiozhang.github.io/algebra-in-sk/#numbers/multiple-questions) · [Which questions are essential for any hand size?](../../research/multiple_questions.md)

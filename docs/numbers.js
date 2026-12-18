@@ -4680,6 +4680,43 @@
   })();
 
   (() => {
+    const {terms,inspect,divisors}=Symbolic.multipleQuestionTools(SK_NUMBERS);
+    const hands=[[6,10,15],[6,10,30],[1,6,10,15],[2,3,5,30]];
+    const buttons=Array.from(el("mqHands").querySelectorAll("button"));
+    function show(i){
+      const cards=hands[i], board=el("mqReports");
+      buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
+      board.replaceChildren();
+      el("mqSize").textContent=cards.length+" cards · Counts of multiples";
+      try{
+        const {low,high,counts}=inspect(cards);
+        divisors.forEach((d,j)=>{
+          const box=document.createElement("div"),title=document.createElement("span");
+          const count=document.createElement("strong");
+          title.textContent="Of "+d;
+          count.textContent=counts[j];
+          box.append(title,count); board.append(box);
+        });
+        el("mqVerdict").textContent=low===high?
+          (low===1?"Exactly one multiple of 30":"No multiple of 30"):
+          "The count could be "+low+" or "+high;
+        el("mqWhy").textContent=[
+          "Each pair occurs once. A shared card would leave three single-prime counts to fill with only two cards.",
+          "Two cards are multiples of 6 and two are multiples of 10. With only three cards, they must overlap.",
+          "There is no 30 here. Try the last hand. All six counts will stay the same.",
+          "There is a 30 here. The previous hand has none, yet even asking about every other divisor cannot distinguish them."
+        ][i];
+      }catch(error){
+        el("mqVerdict").textContent="Unknown";
+        el("mqWhy").textContent=error.message;
+      }
+    }
+    buttons.forEach((b,i)=>{ b.onclick=()=>show(i); });
+    el("mqCode").textContent="Lower := "+terms.low+"\nUpper := "+terms.high;
+    show(0);
+  })();
+
+  (() => {
     const tool=Symbolic.proofPairTools(SK_NUMBERS);
     const select=el("pairCase"), program=el("pairProgram"), status=el("pairStatus");
     for(const [key,item] of Object.entries(tool.cases)) select.add(new Option(item.name,key));

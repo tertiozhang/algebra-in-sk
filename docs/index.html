@@ -3017,6 +3017,25 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_memory.md">Why addition and ordinary digits need more memory</a>
         </section>
+        <section class="logicLab" id="multiple-questions" aria-labelledby="mqTitle">
+          <h2 id="mqTitle">Can we skip the question about 30?</h2>
+          <p>Choose a hand. The SK programs see only its size and six counts of multiples. Can they tell how many cards are divisible by 30?</p>
+          <div id="mqHands" role="group" aria-label="Choose a hand of cards">
+            <button type="button">6 · 10 · 15</button>
+            <button type="button">6 · 10 · 30</button>
+            <button type="button">1 · 6 · 10 · 15</button>
+            <button type="button">2 · 3 · 5 · 30</button>
+          </div>
+          <div id="mqLive" role="status">
+            <div id="mqReports"></div>
+            <div id="mqReading"><span id="mqSize"></span><strong id="mqVerdict"></strong><span id="mqWhy"></span></div>
+          </div>
+          <details><summary>See the two SK programs</summary>
+            <p>Inputs are the counts for 2, 3, 5, 6, 15 and 10, in that order. The upper bound takes the hand size first. The two programs return the smallest and largest possible counts for 30.</p>
+            <pre class="skline" id="mqCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
+        </section>
         <section class="logicLab" id="proof-pairs" aria-labelledby="pairTitle">
           <h2 id="pairTitle">Can SK find a proof and check it?</h2>
           <p>Subtract the right side and expand. Pair each positive term with an equal negative term. No values for the letters are needed.</p>

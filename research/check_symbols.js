@@ -23,6 +23,33 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("power-support"));
   assert.ok(ids.has("prime-rotations"));
   assert.ok(ids.has("proof-pairs"));
+  assert.ok(ids.has("multiple-questions"));
+}
+
+{
+  const {inspect,divisors}=Symbolic.multipleQuestionTools(SK_NUMBERS);
+  const reports=new Map(), faces=[1,2,3,5,6,10,15,30];
+  function enumerate(cards,start){
+    if(cards.length){
+      const key=[cards.length,...divisors.map(d=>cards.filter(c=>!(c%d)).length)].join(",");
+      if(!reports.has(key)) reports.set(key,{cards,answers:new Set()});
+      reports.get(key).answers.add(cards.filter(c=>c===30).length);
+    }
+    if(cards.length<4) for(let i=start;i<faces.length;i++) enumerate([...cards,faces[i]],i);
+  }
+  enumerate([],0);
+  assert.equal(reports.size,493);
+  for(const [key,{cards,answers}] of reports){
+    const {counts,low,high}=inspect(cards);
+    assert.equal([cards.length,...counts].join(","),key);
+    assert.equal(low,Math.min(...answers));
+    assert.equal(high,Math.max(...answers));
+    assert.equal(high-low+1,answers.size);
+  }
+  assert.equal(inspect([6,10,30]).low,1);
+  assert.equal(inspect([6,10,15]).high,0);
+  for(const bad of [[],[0],[1.2],[31],[1,2,3,4,5]]) assert.throws(()=>inspect(bad));
+  console.log("493 reports of multiples, both SK bounds and the four-card ambiguity");
 }
 
 {
