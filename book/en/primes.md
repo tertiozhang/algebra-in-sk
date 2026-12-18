@@ -306,3 +306,36 @@ Included 3 2 1   ⇒  K
 The arrows give the results of the calculations. In the last line we changed the base to 3. Now the cards come from $3^2-1=8$ and $3^1-1=2$. Both list only 2, although 2 does not divide 1. Extra catches this exception.
 
 Back in base two, do cards 6 and 4 together list the same primes as cards 3 and 4 together? First replace card 6 by cards 2 and 3. Card 4 already includes everything on card 2 because 2 divides 4. Both sides therefore give 3, 5 and 7. We can make the comparison without computing $2^6-1$. [General rule, merging lists and the partner problem](../../research/power_support.md)
+
+<a id="partner-formulas"></a>
+
+## 11 · Which formulas keep working?
+
+Here are two products of neighbors.
+
+$$
+41\times42=41\times2\times3\times7,\qquad
+287\times288=7\times41\times2^5\times3^2.
+$$
+
+The lists of primes agree if we ignore repeats. How could we make another pair? Start with a number k. Here k is 7.
+
+```text
+Make = [n] P (B n (P n))
+Make 7 f x →* f⁴¹ x
+B 7 (Make 7) f x →* f²⁸⁷ x
+```
+
+Using our [natural numbers](natural-numbers.md), P takes one step back and B multiplies. The superscript counts applications of f to the input x. The letter n holds the multiplier k. Expand the brackets to run the expression with S and K. In ordinary symbols $x=k(k-1)-1$. Look for an extra factor when we take the next number on each side.
+
+$$
+x+1=k(k-1),\qquad kx+1=(k-1)^2(k+1).
+$$
+
+The extra $k+1$ must introduce no new primes. It differs from k by 1 and from $k-1$ by 2. It cannot share a prime with x either, since that prime would divide both kx and kx+1. Only 2 is possible. Conversely, when $k+1$ is a power of two, $k-1$ is even, so the lists agree.
+
+**Try it.** At k = 5, which new prime does $k+1=6$ bring in? Try 15 next.
+
+Can another fixed formula succeed infinitely often? Take k as the only input, allow rational constants and finitely many additions, subtractions, multiplications and divisions, and require $x>k\ge2$. When we compare $x,x+1$ with $kx,kx+1$, this is the only rational function that works infinitely often. Different ways of writing the same function count once. When the second pair is $kx,kx-1$, the answer becomes $x=k(k+1)-1$. Both allow composite x.
+
+One part of the [full argument](../../research/prime_polynomials.md) runs as an SK proof. Give it the location of a prime and evidence that the lists agree. It chooses the direction of the implication to use and shows which fixed constant the prime must divide. The final finiteness step uses an external theorem in number theory.
