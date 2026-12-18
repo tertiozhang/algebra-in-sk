@@ -84,7 +84,7 @@ def factors(n):
         yield n
 
 
-def partners(primes):
+def partners(primes, *, reject=None):
     R = prod(primes)
     M = R**5
 
@@ -110,6 +110,8 @@ def partners(primes):
     for length in range(1,len(primes)+1):
         for sel in combinations(primes,length):
             d = prod(sel)
+            if reject is not None and reject(d):
+                continue
             root = start(d,primes)
             if root:
                 yield from walk(d,*root,2)
