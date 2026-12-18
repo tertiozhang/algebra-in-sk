@@ -339,3 +339,43 @@ The extra $k+1$ must introduce no new primes. It differs from k by 1 and from $k
 Can another fixed formula succeed infinitely often? Take k as the only input, allow rational constants and finitely many additions, subtractions, multiplications and divisions, and require $x>k\ge2$. When we compare $x,x+1$ with $kx,kx+1$, this is the only rational function that works infinitely often. Different ways of writing the same function count once. When the second pair is $kx,kx-1$, the answer becomes $x=k(k+1)-1$. Both allow composite x.
 
 One part of the [full argument](../../research/prime_polynomials.md) runs as an SK proof. Give it the location of a prime and evidence that the lists agree. It chooses the direction of the implication to use and shows which fixed constant the prime must divide. The final finiteness step uses an external theorem in number theory.
+
+<a id="prime-rotations"></a>
+
+## 12 · Two small wheels replace large factorizations
+
+Take 15 and 80. Include the next number after each one.
+
+| Start | The two numbers | Primes used |
+|---|---|---|
+| 15 | $15=3\times5$, $16=2^4$ | 2, 3, 5 |
+| 80 | $80=2^4\times5$, $81=3^4$ | 2, 3, 5 |
+
+These come from [a known pair of formulas](https://ryzfsu.github.io/papers/equal-radicals-consecutive-products.pdf#page=6). Set t to 7 to get the table.
+
+$$
+x=(t^2-4)/3,\qquad y=(t^3-3t-2)/4.
+$$
+
+Choose an integer t starting at 7. We need both divisions to give whole numbers, then both lists of primes to agree. Try two wheels. On each, start at position 0, take t steps and wrap around after the last slot.
+
+```text
+Yes = K
+No = S K
+Four = [t] t J₄ q₀ No Yes Yes Yes
+Nine = [t] t J₉ q₀ No Yes Yes No No No No Yes Yes
+Match = [t] Nine t (Four t) No
+```
+
+Here q₀ picks the first input, q₁ the second, and so on. Each selector expects as many inputs as there are slots on its wheel. For example $J_4=[i]\,i\,q_1\,q_2\,q_3\,q_0$. So $J_4\,q_3$ returns to $q_0$. The numeral t itself repeats the turns. The answer can choose what to do next.
+
+**Why just 4 and 9?** The two products are
+
+$$
+\frac{(t^2-4)(t^2-1)}{9},\qquad
+\frac{(t^2-4)(t^2-1)^2}{16}.
+$$
+
+When x and y are integers, both products are even because each multiplies two neighbors. Apart from 2 and 3, every prime comes from the same two factors. The question left is whether removing two copies of 3 on the left leaves another 3. At t = 13 the starts are 55 and 539. Only the right list contains 3. Try 13 steps on both wheels. Which one says no?
+
+[Cost of the two ways to turn](../../research/prime_rotations.md) · [How the formulas were found](../../research/prime_formula_search.md) · [Why frequent matches eventually give composites](../../research/prime_formula_search.md#a-fork-between-prime-entries-and-frequent-hits)
