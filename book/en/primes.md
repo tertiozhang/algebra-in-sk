@@ -45,6 +45,8 @@ Return to recognizing primes. Given the entire front, seven fixed parity questio
 
 Return to the five questions in the pair experiment. We want to know when they all miss. Give the index as a stream of prime factors. Click ×337, ×5 and ×3. The product changes each time. The switches need not. Why can we identify 1 with 5 here, and why must we distinguish them as soon as we allow addition?
 
+Now count every 2 or 3, stopping after two hits. The numbers 2 and 3 give the same count. What happens if you add one to each? [From 3 states to 36](natural-numbers.md#prime-successor)
+
 Finally compare two programs. Both exchange $K$ and $S\,K$.
 
 ```text

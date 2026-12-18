@@ -3137,6 +3137,52 @@ Agree 2 2 →* K
 
 Two counts agree in parity exactly when the total number of flips is even. All seven comparisons must agree with the **same** target row. The program accepts if some target row matches. This recognizes membership in the bounded list of primes, given the factor information and reference rows. It does not replace ordinary methods of finding primes.
 
+<a id="prime-successor"></a>
+
+## Why can adding one take 36 states?
+
+```text
+I  = S K K
+H₀ = I
+H₁ = K I
+H₂ = K (K I)
+
+H₂ I → H₁
+H₁ I → H₀
+H₀ I →* H₀
+```
+
+Start with H₂. For each 2 or 3 in a list of prime factors, put I on the right. Skip every other prime. For 10 = 2 × 5 we get H₁. For 12 = 2 × 2 × 3 we get H₀. To ask whether the list contained **at least two hits**, give the result two more arguments. Read I as no and K I as yes.
+
+```text
+H₂ K I →* I
+H₁ K I →* I
+H₀ K I →* K I
+```
+
+The two hits can be 2 and 2, 2 and 3, or 3 and 3. So we have tested whether 4, 6 or 9 divides the number. Multiplication by another prime needs only the three states above.
+
+Now take 2 and 3. Both are at H₁. Adding one gives 3 and 4. One answers no and the other yes. We have lost information we need.
+
+Keep wrapping K around I until H₃₅. This time put **H₃₅** on the right at each step. The same family of terms now goes around a circle.
+
+```text
+H₃₅ H₃₅ → H₃₄
+…
+H₁  H₃₅ → H₀
+H₀  H₃₅ →* H₃₅
+```
+
+Start at H₃₅ before the first increment. Mark the yes positions on the circle. The answers repeat every 36 steps because 36 is divisible by 4, 6 and 9. Could we use fewer positions? List the yes positions in one turn.
+
+```text
+4  6  8  9  12  16  18  20  24  27  28  30  32  36
+```
+
+Look for “yes, yes, no, no”. The only consecutive pairs of yes answers start at 8 and 27. The second pair is followed too soon by 30. **Only 8 starts this four-answer pattern.** Count how many steps you must wait to see it and you know exactly where you started. Two positions sharing a state would have identical futures, including the same waiting time. So we need all 36. The [program](../../research/prime_successor.py) also checks all 36 starting positions.
+
+[Try the remainder wheel](https://tertiozhang.github.io/algebra-in-sk/#numbers/remainder) · [How large can the increase be?](../../research/prime_successor.md)
+
 ## Can any move be zero?
 
 Start by composing three moves. The small letter m below can receive an operation. Add uses it for addition, Neg finds a partner that adds back to zero, and Move renames a point when we change zero. First try the specific M below.
