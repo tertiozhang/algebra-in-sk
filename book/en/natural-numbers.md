@@ -3183,6 +3183,30 @@ Look for “yes, yes, no, no”. The only consecutive pairs of yes answers start
 
 [Try the remainder wheel](https://tertiozhang.github.io/algebra-in-sk/#numbers/remainder) · [How large can the increase be?](../../research/prime_successor.md)
 
+<a id="prime-staircase"></a>
+
+## Can two primes share a counter?
+
+```text
+H₀ = S K K
+H₁ = K H₀
+H₂ = K H₁
+…
+H₉ = K H₈
+
+H₉ H₀ → H₈
+H₉ H₀ H₀ → H₈ H₀ → H₇
+H₀ H₀ →* H₀
+```
+
+Start at H₉. For a 2 apply the state to H₀ once. For a 3 do it twice. For example 72 = 2 × 2 × 2 × 3 × 3 takes seven steps down the list, leaving H₂. Read yes only at H₀. It takes nine 2s to reach yes using just 2, or five 3s using just 3. We can track both with ten states.
+
+Now keep the five 3s but ask to reach yes with just **six** 2s. A single counter with one step per 2 cannot do it. One step per 3 would take six 3s. Two steps would take only three.
+
+Here is another question with the requested counts. Is the number divisible by 64, 243 or 6? Keep separate records for runs of 2 and runs of 3. Meeting both makes the answer yes at once. We can even share a state between 32 and 81. Both still say no, and either a 2 or a 3 will give yes.
+
+The [general proof](../../research/prime_staircase.md) shows that this still needs ten states, even if we are free to change the answers on all mixed inputs while keeping the two exact cutoffs.
+
 ## Can any move be zero?
 
 Start by composing three moves. The small letter m below can receive an operation. Add uses it for addition, Neg finds a partner that adds back to zero, and Move renames a point when we change zero. First try the specific M below.
