@@ -21,7 +21,7 @@ EXPERIMENTS = (
     "clock_meet", "rational_paths", "root_two", "quadratic_actions",
     "quadratic_primes", "signed_quadratics", "surjections", "period_inversion",
     "permutation_roots", "subtraction_roots", "missing_step", "step_counts",
-    "step_questions", "step_probes", "step_numerals", "step_shapes", "step_series",
+    "step_questions", "step_probes", "step_numerals", "step_shapes", "step_series", "step_forks",
     "one_law", "midpoints", "divisor_levels",
     "divisibility_product", "factorial_marks", "symmetric_card", "residue_pairs",
     "consecutive_runs", "coin_frontier", "zeckendorf", "addition_chains", "step_intervals", "schur_boxes", "schur_weights",

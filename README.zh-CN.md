@@ -108,7 +108,7 @@
 
 [第一步去了哪里](book/zh/natural-numbers.md#missing-step) 看到两步和三步的结果，可能有唯一解、无解，也可能有 41 种动作永远分不清。 [改一格](https://tertiozhang.github.io/algebra-in-sk/#numbers/missing-step) · [判定](research/missing_step.md) · [计数](research/step_counts.md).
 
-[用第一步藏一个自然数](book/zh/natural-numbers.md#step-numerals) 同一套二、三步记录可以藏下全部自然数。读数至多问两次。 [试算 3 + 4](https://tertiozhang.github.io/algebra-in-sk/#numbers/step-numerals) · [构造](research/step_numerals.md) · [最少询问](research/step_probes.md) · [唯一恢复的概率](research/step_series.md).
+[用第一步藏一个自然数](book/zh/natural-numbers.md#step-numerals) 同一套二、三步记录可以藏下全部自然数。读数至多问两次。 [试算 3 + 4](https://tertiozhang.github.io/algebra-in-sk/#numbers/step-numerals) · [构造](research/step_numerals.md) · [最少询问](research/step_probes.md) · [唯一恢复的概率](research/step_series.md) · [不用点名读出支路序号](research/step_forks.md).
 
 [哪个动作都能当零吗](book/zh/natural-numbers.md#哪个动作都能当零吗) 一条恢复等式就能推出交换群的加法。同一个 SK 项怎样在四个动作上给出两种不同的加法？[切换七组表示](https://tertiozhang.github.io/algebra-in-sk/#numbers/one-law) · [证明与下界](研究日志.md#L5512)。
 
@@ -567,7 +567,7 @@ python3 -B verify.py
 
 试运行 `python3 -B research/synthesize.py k 'k=K' --body 1 --all`。待求算子 `k` 和基本组合子 `K` 分属不同类型，只有 `k = K` 通过。若没有声明 `k` 待求，它就是自由变量。
 
-`verify.py` 运行 266 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 运行 267 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 
