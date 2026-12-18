@@ -128,6 +128,30 @@ If a prime divides the first product, apply q until we know a factor it divides.
 
 The [proof generator](../../research/prime_transport.md) builds SK terms for both directions. Now erase c from the second product. Set a and b to 3 and c to 2. Which direction breaks?
 
+<a id="one-prime"></a>
+
+## 7 · Why only three pairs in this class?
+
+Choose a prime card, say 11. Its front comes from 11 × 12. For another card to have the same front, one of its two consecutive numbers must be a multiple of 11. Try 3 × 11 = 33 and its neighbor 32.
+
+Every prime in 32 is absent from 33. So it must come from 12. Multiply 12 by 3 and subtract 32 to get 4. Any prime dividing both 12 and 32 divides 4. Before factoring 32, we already know it must be a power of 2.
+
+Replace 11 by a prime p and 3 by a multiplier k. The neighbor is kp + s with s equal to 1 or −1. The subtraction eliminates p.
+
+```text
+k(p + 1) − (kp + s) = k − s
+```
+
+Suppose 2 ≤ k < p and k − s has only one distinct prime factor. There are exactly three matching pairs. Try writing out the fronts of these cards.
+
+| Prime | Consecutive numbers | Multiplier k | k − s |
+|---:|---|---:|---:|
+| 5 | 9 and 10 | 2 | 3 |
+| 5 | 15 and 16 | 3 | 2 |
+| 11 | 32 and 33 | 3 | 4 |
+
+One distinct prime can occur several times, as in 4 = 2 × 2. The [proof](../../research/prime_reverse.md) also explains why Mersenne primes arise if we drop the primality requirement on the starting number.
+
 ---
 
 **Before comparing results**, check which information is already available and which work the program can skip. The general proofs are mathematical arguments outside SK. The programs search, check finite ranges and execute SK terms. Supplying factorizations has a separate cost whenever an experiment starts with a list of factors.
