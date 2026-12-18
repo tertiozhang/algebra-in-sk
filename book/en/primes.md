@@ -183,3 +183,35 @@ One distinct prime can occur several times, as in 4 = 2 × 2. The [proof](../../
 ---
 
 **Before comparing results**, check which information is already available and which work the program can skip. The general proofs are mathematical arguments outside SK. The programs search, check finite ranges and execute SK terms. Supplying factorizations has a separate cost whenever an experiment starts with a list of factors.
+
+<a id="alternatives"></a>
+
+## 8 · What can a question reveal?
+
+Write `D(x)` for “the chosen number divides x”. Choose 2 and then 6. Look for a rule about arbitrary positive integers that distinguishes the two choices.
+
+```text
+D(x × x)  ⇒  D(x)
+```
+
+Both pass. If 6 divides the square, then 2 and 3 divide the square separately. Both must divide x. Try two alternative conclusions.
+
+```text
+D(x × y)  ⇒  D(x) or D(y)
+```
+
+This holds for 2. For 6, multiply 2 and 3 to disprove it.
+
+Now compare 6 and 30. Both fail the last rule. Try three alternatives.
+
+```text
+D(x × y × z)  ⇒  D(x × y) or D(x × z) or D(y × z)
+```
+
+For 6, mark a position containing 2 and one containing 3. These could be the same position. Some pair of positions covers both marks. For 30, take 2, 3 and 5. No pair works.
+
+[The SK proof](../../research/prime_three.md) receives three ways to handle an answer and evidence about the whole product. It passes new evidence to one of the handlers.
+
+**Could two alternatives distinguish 6 from 30?** Allow any number of premises requiring products of variables to be divisible. With at most two alternative conclusions of that form, no product length suffices. Each failed conclusion needs just one missing prime. At most two primes can witness two failures, so we can reproduce a counterexample for 30 using the two primes of 6. In the opposite direction, include a factor 5 in every variable. We are comparing rules for every substitution. A test using the constant 6 is outside the language.
+
+[The general proof](../../research/prime_clauses.md) also covers repeated prime factors.
