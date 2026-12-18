@@ -4680,6 +4680,50 @@
   })();
 
   (() => {
+    const {terms,inspect,lengths}=Symbolic.necklaceLayerTools(SK_NUMBERS);
+    const menu=el("nlLength"), board=el("nlChart");
+    const black=k=>k===1?"1 black bead":k+" black beads";
+    const power=(p,e)=>String(p)+Array.from(String(e),digit=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[digit]).join("");
+    lengths.forEach(([p,e],i)=>menu.add(new Option(String(p**e),String(i))));
+    const fmt=x=>x.toLocaleString("en-US");
+    function show(r){
+      Array.from(board.children).forEach((b,j)=>b.setAttribute("aria-pressed",String(j+1===r.k)));
+      el("nlAnswer").textContent=black(r.k)+" · "+fmt(r.count)+(r.count===1n?" necklace":" necklaces");
+      el("nlCount").textContent="("+fmt(r.all)+" rows − "+fmt(r.repeated)+" repeating rows) ÷ "+r.n+" = "+fmt(r.count);
+      el("nlFactor").textContent="SK predicts exponent "+r.depth+". We get "+fmt(r.count)+" = "+power(r.p,r.depth)+" × "+fmt(r.unit)+
+        ". The last factor is not divisible by "+r.p+".";
+    }
+    function draw(){
+      const i=Number(menu.value), [p,e]=lengths[i], n=p**e;
+      board.replaceChildren();
+      el("nlPrime").textContent=n+" = "+power(p,e)+"   ·   Prime "+p;
+      el("nlKey").textContent="Bottom numbers show black beads. Bars show how many factors of "+p+" survive. Swapping the colors gives the same count, so we stop halfway.";
+      try{
+        const rows=Array.from({length:Math.floor(n/2)},(_,j)=>inspect(i,j+1));
+        const high=Math.max(...rows.map(r=>r.depth),1);
+        rows.forEach(r=>{
+          const b=document.createElement("button"), top=document.createElement("span"), bar=document.createElement("i");
+          b.type="button";
+          b.setAttribute("aria-label",black(r.k)+", exponent "+r.depth);
+          top.textContent=r.depth;
+          bar.style.height=(3+54*r.depth/high)+"px";
+          b.append(top,bar,String(r.k));
+          b.onclick=()=>show(r);
+          board.append(b);
+        });
+        show(rows[p-1]);
+      } catch(err){
+        board.replaceChildren();
+        el("nlAnswer").textContent=err.message;
+        el("nlCount").textContent=el("nlFactor").textContent="";
+      }
+    }
+    el("nlCode").textContent="Order := "+terms.order+"\nLayer := "+terms.layer;
+    menu.onchange=draw;
+    draw();
+  })();
+
+  (() => {
     const {terms,inspect}=Symbolic.countingCellTools(SK_NUMBERS);
     const choice=el("cellsChoice"), next=el("cellsNext"), reset=el("cellsReset");
     let n=0;

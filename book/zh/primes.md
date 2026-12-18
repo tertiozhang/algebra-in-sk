@@ -753,3 +753,52 @@ Run6 1 First6
 在开头约定的规则里，允许不同格子之间来回传数，最少要六格。禁止这种回路，最少要八格。这里数的是保存自然数的格子。一个格子可以装任意大的数。格子少也不保证 SK 演算更快。
 
 [同时运行两份程序](https://tertiozhang.github.io/algebra-in-sk/#numbers/counting-cells) · [程序源码](../../research/counting_cells.py)
+
+<a id="necklace-layers"></a>
+## 第二十二站 · 数一数不重复的项链
+
+把黑白两色的珠子穿成一圈。转一转就能重合，算同一条。不能翻面。如果转不到一整圈就能跟自己重合，先把它放到一边。剩下的叫**满周期项链**。
+
+想知道剩下的条数能连续除以 2 几次，每次都要除尽。能不能跳过数项链这一步？先写出两个符号。`Order p x` 数一数黑珠数 `x` 能连续除以素数 `p` 几次。`Layer p e x` 用这个小数目算项链条数里有几层 `p`。珠子总数是 `p` 连乘 `e` 次，两种颜色都要有。这里先用 2、3、5、7 这四个素数。
+
+沿用[装袋子的 DivMod](natural-numbers.md#装满了几袋) 和[第二十站的 Eq](#product-stride)。`P` 退一步，到了 0 就停在 0。方括号里的名字依次接收输入。
+
+```text
+I = S K K
+B = S (K S) K
+0 = K I
+1 = I
+Next = S B
+2 = Next 1
+3 = Next 2
+Add = B S (B B)
+T = S (K (S I)) K
+H = S (K T) (T Next)
+P = [n] n H (K 0) I
+Loop = [g p x] DivMod x p ([q r] r (K 0) (Next (g g p q)))
+Order = Loop Loop
+Weight = [p e t] t (K (Eq p 2 (Eq t 1 0 (P (P (Add e t)))) (Eq p 3 (P (Add e t)) (Add e t)))) 0
+Layer = [p e x] Weight p e (Order p x)
+```
+
+`DivMod` 把商 `q` 和余数 `r` 交给方括号里的动作。看 `r (K 0) y`。余数为 0，就对 `y` 做零次动作，留下 `y`。余数大于 0，做一次或更多次 `K 0`，结果都是 0。这样一来，只有除尽时，才多记一层，再拿商继续除。
+
+```text
+Order 2 4  ⇒ Next (Order 2 2) ⇒ Next (Next (Order 2 1)) ⇒ 2
+
+Layer 2 3 2  ⇒ Weight 2 3 1 ⇒ 0
+Layer 2 3 4  ⇒ Weight 2 3 2 ⇒ 3
+Layer 3 2 3  ⇒ Weight 3 2 1 ⇒ 2
+Layer 5 2 5  ⇒ Weight 5 2 1 ⇒ 3
+```
+
+这里的 ⇒ 表示用数字读出结果。试着核对前两行 `Layer`。同样是 8 颗珠子，为何会从 0 跳到 3？
+
+* **2 颗黑珠。** 从一颗黑珠沿较短的路走到另一颗，可能走 1、2、3 或 4 步。走 4 步时，两颗正好相对，转半圈就重合，要放到一边。剩下 3 条，连一次 2 也除不尽。
+* **4 颗黑珠。** 先做个起点标记，8 个位置挑 4 个涂黑，有 70 种。要是前后两半一样，只需在前 4 个位置挑 2 个，有 6 种。在 8 个位置上，能提前重合的都能在半圈时重合。剩下 64 种，擦去起点标记，每 8 种合成一条。得到 8 条，正好能连除 3 次。
+
+同样的算法，9 颗中有 3 颗黑珠，得到 (84 − 3) ÷ 9 = 9 条。25 颗中有 5 颗黑珠，得到 (53,130 − 5) ÷ 25 = 2,125 条，正好是 5 × 5 × 5 × 17。
+
+`Layer` 只用到总数里有几个 `p`，黑珠数里有几个 `p`，以及 `p` 本身。换到更大的素数，有时还得多查一个数。例如 16,843，只要黑珠数能被它整除，答案就比 `Layer` 多一层。[进阶推导](../../research/necklace_layers.md)解释了怎么判断。
+
+[改变黑珠数](https://tertiozhang.github.io/algebra-in-sk/#numbers/necklace-layers) · [程序源码](../../research/necklace_layers.py)

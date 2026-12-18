@@ -1557,3 +1557,15 @@
 #cellsLive .cellStrip strong{display:block;font-size:1.4rem}
 #cellsLive #cellsRule{margin:12px 0 0}
 @media(max-width:650px){#cellsLive .cellStrip{grid-template-columns:repeat(4,minmax(0,1fr))}#cellsLive #cellsLoop{grid-template-columns:repeat(3,minmax(0,1fr))}#cellsLive{padding:12px}}
+
+#nlChart{display:grid;grid-template-columns:repeat(auto-fit,minmax(30px,1fr));gap:4px;align-items:end}
+#nlChart button{cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:118px;gap:5px;background:#f5f6fb;border:1px solid transparent;border-radius:8px;padding:6px 2px;font:inherit;font-variant-numeric:tabular-nums;font-size:.84rem;color:#425073}
+#nlChart button span{font-weight:650;color:#423698}
+#nlChart button i{display:block;background:#938ae8;width:62%;max-width:35px;border-radius:4px}
+#nlChart button[aria-pressed=true]{background:#ece9ff;border-color:#5143cb;color:#30267b}
+#nlChart button[aria-pressed=true] i{background:#5143cb}
+#nlChart button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+#nlResult{border-radius:14px;background:#f5f6fb;padding:16px;display:grid;gap:7px;line-height:1.45;color:#465572;font-variant-numeric:tabular-nums}
+#nlAnswer{color:#145949}
+#nlKey{font-size:.88rem}
+@media(max-width:600px){#nlChart{grid-template-columns:repeat(auto-fit,minmax(31px,1fr))}#nlResult{padding:12px}}

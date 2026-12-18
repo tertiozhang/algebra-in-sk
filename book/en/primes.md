@@ -753,3 +753,52 @@ The eight-cell program has no such loop. Its first three cells copy their right 
 Under the rules above we need at least six cells. Forbid feedback between distinct cells and we need eight. A cell can hold an arbitrarily large whole number. Fewer cells do not guarantee faster SK reduction.
 
 [Run both programs](https://tertiozhang.github.io/algebra-in-sk/#numbers/counting-cells) · [Source](../../research/counting_cells.py)
+
+<a id="necklace-layers"></a>
+## 22 · Counting necklaces that never repeat early
+
+Make a ring of black and white beads. Two rings count as the same if a turn makes them match. Do not flip them over. Set aside any ring that matches itself before a full turn. We call the remaining rings **full-period necklaces**.
+
+How many times can we divide the number of remaining necklaces by 2 with no remainder? Can we skip counting the necklaces? Start with two symbols. `Order p x` counts how many times we can divide the black bead count `x` by the prime `p` without a remainder. `Layer p e x` uses that small answer to count factors of `p` in the number of necklaces. The ring has `e` copies of `p` multiplied together for its length. Use both colors. For this lesson take `p` from 2, 3, 5 and 7.
+
+Reuse [DivMod from packing bags](natural-numbers.md#how-many-full-bags) and [Eq from stop 20](#product-stride). `P` steps back one and stays at zero if already there. Names in square brackets receive inputs in order.
+
+```text
+I = S K K
+B = S (K S) K
+0 = K I
+1 = I
+Next = S B
+2 = Next 1
+3 = Next 2
+Add = B S (B B)
+T = S (K (S I)) K
+H = S (K T) (T Next)
+P = [n] n H (K 0) I
+Loop = [g p x] DivMod x p ([q r] r (K 0) (Next (g g p q)))
+Order = Loop Loop
+Weight = [p e t] t (K (Eq p 2 (Eq t 1 0 (P (P (Add e t)))) (Eq p 3 (P (Add e t)) (Add e t)))) 0
+Layer = [p e x] Weight p e (Order p x)
+```
+
+`DivMod` passes the quotient `q` and remainder `r` to the action in brackets. Look at `r (K 0) y`. With remainder zero we do nothing to `y`. With a positive remainder we apply `K 0` at least once and get zero. Only an exact division earns a layer and asks us to try again with the quotient.
+
+```text
+Order 2 4  ⇒ Next (Order 2 2) ⇒ Next (Next (Order 2 1)) ⇒ 2
+
+Layer 2 3 2  ⇒ Weight 2 3 1 ⇒ 0
+Layer 2 3 4  ⇒ Weight 2 3 2 ⇒ 3
+Layer 3 2 3  ⇒ Weight 3 2 1 ⇒ 2
+Layer 5 2 5  ⇒ Weight 5 2 1 ⇒ 3
+```
+
+Here ⇒ means reading the result as a number. Check the first two `Layer` lines. Both rings have 8 beads. Why does the answer jump from 0 to 3?
+
+* **Two black beads.** Take the shorter route from one to the other. It takes 1, 2, 3 or 4 steps. At 4 they are opposite, so a half turn makes the ring match itself. Set that one aside. We have 3 necklaces left. We cannot divide by 2 even once.
+* **Four black beads.** Mark a starting point. There are 70 ways to choose 4 of the 8 positions. If the halves match, just choose 2 of the first 4 positions, giving 6 ways. On an eight-bead ring every early repeat also matches at half a turn. That leaves 64 choices. Erase the mark and every 8 choices become one necklace. We get 8 necklaces, divisible by 2 three times.
+
+The same count with 3 black beads out of 9 gives (84 − 3) ÷ 9 = 9 necklaces. With 5 out of 25 we get (53,130 − 5) ÷ 25 = 2,125 necklaces, or 5 × 5 × 5 × 17.
+
+`Layer` uses only the prime and how often it divides the ring length and the black bead count. Some larger primes need an extra check. At 16,843, whenever the prime divides the black bead count, the answer is one more than `Layer` predicts. See the [proof and correction](../../research/necklace_layers.md).
+
+[Change the black bead count](https://tertiozhang.github.io/algebra-in-sk/#numbers/necklace-layers) · [Source](../../research/necklace_layers.py)

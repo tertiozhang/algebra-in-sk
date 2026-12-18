@@ -139,6 +139,7 @@ from multiple_questions import terms as multiple_question_terms
 from gcd_sums import terms as gcd_sum_terms
 from product_stride import terms as product_stride_terms
 from counting_cells import terms as counting_cell_terms
+from necklace_layers import terms as necklace_layer_terms
 from sk_verdict import web_terms as proof_pair_terms
 from prime_rotations import FAST, SHORT, compile_test, table as prime_rotation_table
 from markov_routes import build as markov_route_terms
@@ -524,6 +525,7 @@ if __name__ == "__main__":
     numbers["gcdSums"] = gcd_sum_terms()
     numbers["productStride"] = product_stride_terms()
     numbers["countingCells"] = counting_cell_terms()
+    numbers["necklaceLayers"] = necklace_layer_terms()
     numbers["proofPairs"] = proof_pair_terms()
     bits = prime_rotation_table()
     numbers["primeRotations"] = {

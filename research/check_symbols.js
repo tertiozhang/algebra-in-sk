@@ -27,6 +27,23 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("gcd-sums"));
   assert.ok(ids.has("product-stride"));
   assert.ok(ids.has("counting-cells"));
+  assert.ok(ids.has("necklace-layers"));
+}
+
+{
+  const {inspect,lengths}=Symbolic.necklaceLayerTools(SK_NUMBERS);
+  lengths.forEach(([p,e],i)=>{
+    for(let k=1;k<p**e;k++){
+      const {t,count,depth,unit}=inspect(i,k);
+      assert.equal(count,BigInt(p)**BigInt(depth)*unit);
+      assert.notEqual(unit%BigInt(p),0n);
+      assert.ok(k%p**t===0 && k%p**(t+1)!==0);
+    }
+  });
+  assert.equal(inspect(0,2).count,3n);
+  assert.equal(inspect(0,4).count,8n);
+  assert.equal(inspect(3,5).count,2125n);
+  assert.throws(()=>inspect(0,0),/both colors/);
 }
 
 {

@@ -3017,6 +3017,24 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_memory.md">Why addition and ordinary digits need more memory</a>
         </section>
+        <section class="logicLab" id="necklace-layers" aria-labelledby="nlTitle">
+          <h2 id="nlTitle">How many times does the prime divide the necklace count?</h2>
+          <p>Keep only two-color necklaces that take a full turn to repeat. Rotations count as the same necklace. Reflections can differ. Pick the number of black beads below.</p>
+          <div class="logicInputs"><label>Beads <select id="nlLength"></select></label><span id="nlPrime"></span></div>
+          <div id="nlChart" role="group" aria-label="Black beads and prime exponents"></div>
+          <p id="nlKey"></p>
+          <div id="nlResult" role="status">
+            <strong id="nlAnswer"></strong>
+            <div id="nlCount"></div>
+            <div id="nlFactor"></div>
+          </div>
+          <details><summary>How to check the prediction</summary>
+            <p>SK takes the prime p, the exponent e in the length pᵉ, and the black bead count k. It counts the factors of p in k and predicts the exponent in the number of necklaces. JavaScript independently counts the rows, removes repetitions and divides by the length.</p>
+            <p>The examples use 2, 3, 5 and 7. Larger primes can require a correction. The proof gives an example at 16,843.</p>
+            <pre class="skline" id="nlCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/necklace_layers.md">The paired factors, the unpaired middle and an exceptional prime</a>
+        </section>
         <section class="logicLab" id="counting-cells" aria-labelledby="cellsTitle">
           <h2 id="cellsTitle">Can a loop save two cells?</h2>
           <p>Watch the green cells. For the quartic, both programs produce the same sequence. Step past the first five values to see what happens. Choose a quadratic to try a single chain.</p>
