@@ -136,6 +136,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [Why can adding one take 36 states?](book/en/natural-numbers.md#prime-successor) · [Which prime observations survive addition?](research/prime_successor.md)
 
+[When a proof is an SK term](book/en/primes.md#executable-proof) · [Primes and positive powers](research/prime_proof.md) · [Small proof checker](research/sk_evidence.py)
+
 [Four positions for prime partners](book/en/primes.md#four-positions) · [Run the counter](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-checksum) · [Why three cannot suffice](research/prime_checksum.md)
 
 [Can two primes share a counter?](book/en/natural-numbers.md#prime-staircase) · [Exact minimum for two prime powers](research/prime_staircase.md)
@@ -593,7 +595,7 @@ In the [solver's notation](research/equation_holes.md#what-a-name-means), an **u
 
 Try `python3 -B research/synthesize.py k 'k=K' --body 1 --all`. Only `k = K` survives. Here `k` is an unknown operator and `K` is a primitive. In a query where `k` is undeclared, it is a free variable.
 
-`verify.py` runs 290 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 291 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

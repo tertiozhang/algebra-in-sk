@@ -87,6 +87,39 @@ These two lists have exactly the same prime names. The wheel tells them apart. K
 
 Try the counterexample. The longer list adds 38 copies of 2 and one each of 17, 241, 433 and 38,737. That makes 80 extra steps, exactly 20 full turns. [Why three states cannot work, and how we found the limit of this rule](../../research/prime_checksum.md)
 
+<a id="executable-proof"></a>
+
+## 6 · When the proof is an SK term
+
+```text
+I = S K K
+F = S I (K I)
+E = S (K (S F)) (S (K K) F)
+F g   →* g I
+E q n →* n I (q I)
+```
+
+If a prime divides a cube, must it divide the original number? For example, 5 divides both 1,000 and 10. The answer stays yes for every prime, every base and every positive power. Here is how E proves it.
+
+The input q is a theorem we take as given. A prime dividing a product divides at least one factor. Give q a plan for the left factor, a plan for the right factor and evidence of divisibility for the product. The input n tells us how to build the power by starting at a and multiplying by a repeatedly. A cube takes two steps because we start at a.
+
+```text
+N₃ z f →* f (f z)
+E q N₃ d →* q I (q I I) d
+I N₃ d u →* u (u d)
+```
+
+On the second line d is evidence that the prime divides the cube. Write the cube as a × (a × a). The outer q handles two cases.
+
+* If the prime divides the left a, return that evidence unchanged with I.
+* If it divides the right a × a, give that evidence to q I I. Whichever factor works, it is already a.
+
+Each time we multiply by a, we wrap the old proof h in q I h. The instructions n for building the power already tell us how many times to do that.
+
+For the converse, d on the last line is evidence of divisibility for a. The proof u says multiplication by a preserves divisibility. For a cube, use u twice. For any positive power we can simply reuse n. Even the primality assumption disappears. This is why the reverse proof can be as short as I.
+
+How do we know E proves this claim? A [checker](../../research/sk_evidence.py) verifies the types for S, K and application and checks where we may say “for every”. The [derivation](../../research/prime_proof.md) spells out the statement it checks. We assume q here. Without type information the same string of S and K can have many interpretations.
+
 ---
 
 **Before comparing results**, check which information is already available and which work the program can skip. The general proofs are mathematical arguments outside SK. The programs search, check finite ranges and execute SK terms. Supplying factorizations has a separate cost whenever an experiment starts with a list of factors.
