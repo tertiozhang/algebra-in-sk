@@ -25,6 +25,7 @@ EXPERIMENTS = (
     "eraser_space", "eraser_slots", "eraser_saving",
     "action_monoids", "identity_words", "check_equation_units",
     "tower_numbers",
+    "tower_hints",
     "one_law", "midpoints", "divisor_levels",
     "divisibility_product", "factorial_marks", "symmetric_card", "residue_pairs",
     "consecutive_runs", "coin_frontier", "zeckendorf", "addition_chains", "step_intervals", "schur_boxes", "schur_weights",

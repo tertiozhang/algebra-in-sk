@@ -4485,6 +4485,41 @@
     draw(true);
   })();
 
+  (() => {
+    const hints=Symbolic.towerHintTools(SK_NUMBERS);
+    const first=el("thFirst"), second=el("thSecond");
+    for(const n of hints.heights) for(const field of [first,second])
+      field.add(new Option(String(n),String(n)));
+    first.value="7";
+    second.value="11";
+    function draw() {
+      const grid=el("thSlots");
+      grid.replaceChildren();
+      for(const id of ["thRead","thSum","thNext","thBound"]) el(id).textContent="";
+      try {
+        const {a,b,t,bound,output,hint}=hints.run(Number(first.value),Number(second.value));
+        el("thBound").textContent="Safe bound    2 × "+t+"² = "+bound+". Prepare positions 0 through "+bound+".";
+        for(let i=0;i<=bound;i++){
+          const card=document.createElement("li");
+          card.textContent=String(i);
+          const state=i<a?"discarded":i===a?"selected":"unused";
+          card.className=state;
+          card.setAttribute("aria-label",i+" "+state);
+          grid.append(card);
+        }
+        el("thRead").textContent="The first tower drops "+a+" arguments. I picks position "+a+
+          ", whose wrappers discard the remaining "+(bound-a)+".";
+        el("thSum").textContent=a+" + "+b+" = "+output;
+        el("thNext").textContent="New hint    φ("+(output+1)+") = "+hint;
+      } catch(err) {
+        el("thRead").textContent="Undecided. "+err.message;
+      }
+    }
+    first.onchange=second.onchange=draw;
+    el("thTerms").textContent=Object.entries(SK_NUMBERS.towerHints).map(([k,v])=>k+" := "+v).join("\n");
+    draw();
+  })();
+
   const splitTool = Symbolic.idempotentTools(SK_NUMBERS);
   const splitFirst = el("splitFirst"), splitSecond = el("splitSecond");
   function drawSplits() {

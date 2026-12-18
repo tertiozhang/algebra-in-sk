@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=words1">
-  <script defer src="actions.js?v=words1"></script>
-  <script defer src="symbols.js?v=words1"></script>
-  <script defer src="numbers.js?v=words1"></script>
-  <script defer src="atlas.js?v=words1"></script>
+  <link rel="stylesheet" href="lesson.css?v=hint1">
+  <script defer src="actions.js?v=hint1"></script>
+  <script defer src="symbols.js?v=hint1"></script>
+  <script defer src="numbers.js?v=hint1"></script>
+  <script defer src="atlas.js?v=hint1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -2906,6 +2906,27 @@ End reading = Ends d (L−d) R</div>
             <pre id="iwTerms" class="skline"></pre>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/identity_words.md">Why this works for every finite list of return laws</a>
+        </section>
+        <section class="logicLab" id="tower-hints" aria-labelledby="thTitle">
+          <h2 id="thTitle">One hint, four different numbers</h2>
+          <p>A tower starts at I. Each K wraps it once and discards one argument when used. How do we recover the height without opening the expression?</p>
+          <div class="logicInputs">
+            <label>First height <select id="thFirst"></select></label>
+            <label>Second height <select id="thSecond"></select></label>
+          </div>
+          <p>For a height n, count the numbers from 1 to n + 1 that share no factor greater than 1 with n + 1. This count is Euler’s totient φ(n + 1). Every choice here gives the same hint, 4.</p>
+          <div aria-live="polite">
+            <p id="thBound"></p>
+            <ol id="thSlots" aria-label="Prepared arguments for the first tower"></ol>
+            <p id="thRead"></p>
+            <div id="thAnswer"><strong id="thSum"></strong><span id="thNext"></span></div>
+          </div>
+          <details><summary>How a hint becomes a bound</summary>
+            <p>For every positive integer m, m ≤ 2φ(m)². A hint of 4 therefore gives a safe height bound of 32. The reader works for any supplied upper bound. It uses SK to build the arguments. Each contains its own position wrapped in enough K layers to drop every argument after it.</p>
+            <p>The browser runs the encoder, both readers and addition, including computing a new hint for the answer. The grid shows the first reader’s positions. It is a diagram of the calculation, not a lookup table used by the operator.</p>
+            <pre id="thTerms" class="skline"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/tower_hints.md">Which hints make addition possible?</a>
         </section>
         <section class="logicLab" id="idempotent-splits" aria-label="Idempotent residues">
           <h2>Which factors can two residues tell apart?</h2>

@@ -1347,3 +1347,14 @@
 #iwTrace div{border-left:3px solid #665bcc;padding-left:.72em}
 #iwTrace div+div{border-color:#207e75}
 #iwBox p{margin-bottom:0}
+
+#tower-hints .logicInputs{display:flex;gap:1em;flex-wrap:wrap}
+#tower-hints label{display:grid;gap:.25em}
+#thBound,#thNext{white-space:pre-wrap}
+#thSlots{list-style:none;display:grid;grid-template-columns:repeat(11,1fr);max-width:34em;padding:0;gap:.3em;font-variant-numeric:tabular-nums}
+#thSlots li{padding:.35em 0;background:#f0f2f8;color:#4c5772;border-radius:.35em;text-align:center}
+#thSlots li.discarded{color:#68708a;background:#fff;text-decoration:line-through}
+#thSlots li.selected{background:#5044bf;color:white;font-weight:bold}
+#thAnswer{background:#edf7f4;color:#155c51;padding:.85em 1em;display:flex;align-items:center;flex-wrap:wrap;gap:.5em 1.75em;border-radius:.5em}
+#thSum{font-size:1.2em}
+@media(max-width:500px){#thSlots{font-size:.86em;gap:.16em}}

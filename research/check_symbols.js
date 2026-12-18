@@ -11,6 +11,21 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const tool=Symbolic.towerHintTools(SK_NUMBERS);
+  const gcd=(a,b)=>b?gcd(b,a%b):a;
+  for(const a of tool.heights) for(const b of tool.heights) {
+    const row=tool.run(a,b);
+    const v=a+b+1;
+    assert.equal(row.output,a+b);
+    assert.equal(row.hint,Array.from({length:v},(_,i)=>i+1).filter(x=>gcd(x,v)===1).length);
+    assert.equal(row.bound,32);
+    assert.equal(row.t,4);
+  }
+  assert.throws(()=>tool.run(3,4));
+  console.log("16 tower sums with equal totient hints and full re-encoding");
+}
+
+{
   const compare=Symbolic.identityWordTools(SK_NUMBERS);
   const results=[true,false,false,true,false];
   for(const [id,row] of SK_NUMBERS.identityWords.entries()) {

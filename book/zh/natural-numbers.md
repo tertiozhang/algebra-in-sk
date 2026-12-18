@@ -2905,6 +2905,53 @@ Add R₃ R₄ = C (C (C R₄)) = R₇
 
 [严格证明和可实现运算的完整分类](../../research/tower_numbers.md) · [重放](../../research/tower_numbers.py) · [怎样从还原等式构造反例](../../research/identity_words.md)
 
+<a id="tower-hints"></a>
+
+## 给一条不必精确的提示
+
+上一节的 K 层会把我们递过去的东西丢掉。现在只告诉你“最多三层”。能不能反过来利用它丢东西的本领？这里 V 表示可以直接用来重复动作的数，T 仍是用 K 包起来的数。
+
+```text
+I = S K K                 Z = K I
+N = S (S (K S) K)         T₂ = K (K I)
+V₀ = Z                    V₁ = N Z
+V₂ = N V₁                 V₃ = N V₂
+
+Read₃ t = t (K (K (K V₀))) (K (K V₁)) (K V₂) V₃
+```
+
+试算一次。给它四个位置，依次装上 0、1、2、3。越靠前的位置，外面的保护层越多。
+
+```text
+Read₃ T₂
+  →* I (K V₂) V₃
+  →* K V₂ V₃
+  →  V₂
+```
+
+两层 K 丢掉了前两个位置。I 交出第三个位置，里面的 K 再丢掉最后一个位置。剩下的就是可以拿来做加法的 2。假如有四层，四个位置全被丢掉，只剩 I，所以提示一定要可靠。
+
+**四个不同的数甚至可以共用一条提示。** 从 1 到 m，有几个数和 m 除了 1 没有别的公因数？把个数写作 φ(m)。例如 8 对应 1、3、5、7，所以 φ(8) = 4。看下面四个数。
+
+| 层数 n | 4 | 7 | 9 | 11 |
+|---|---:|---:|---:|---:|
+| 提示 φ(n+1) | 4 | 4 | 4 | 4 |
+
+有一条规律保证 n 不超过提示的平方再乘二。拿到 4 就能准备从 0 到 32 的位置。四个数拿到同一排位置，各自丢掉的个数却不同。
+
+```text
+Pair a b c = c a b
+Dₙ         = Pair Tₙ V_{φ(n+1)}
+Restore p  = Read (Bound (p Z)) (p K)
+Add p q    = Encode (Plus (Restore p) (Restore q))
+
+Add D₇ D₁₁ = D₁₈
+```
+
+p Z 取提示，p K 取原来的 K 层。Bound 算出安全上界，Read 按照上面的办法读数。最后 Encode 给答案重新包上 K，并算出新提示 φ(19) = 18。两份输入的提示明明都是 4，答案仍然是 18。
+
+[换一对数试试](https://tertiozhang.github.io/algebra-in-sk/#numbers/tower-hints) · [完整定义和证明](../../research/tower_hints.md) · [验算](../../research/tower_hints.py)
+
 ## 哪个动作都能当零吗
 
 先把三个动作连起来。下面的小写字母 m 可以接收一个算子。Add 用它做加法，Neg 找出相加后回到零的那个动作，Move 在换零点时给动作改名。先试具体的 M。

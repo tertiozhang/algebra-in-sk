@@ -2905,6 +2905,53 @@ The first row, including the absence of a zero test, occurs in [Theorem 2 of Nou
 
 [Proof and complete classification](../../research/tower_numbers.md) · [Replay](../../research/tower_numbers.py) · [How return equations produce counterexamples](../../research/identity_words.md)
 
+<a id="tower-hints"></a>
+
+## A hint can be imprecise
+
+The K layers in the previous lesson discard arguments. Suppose someone tells us there are at most three layers. Can we put that discarding to work? V counts repetitions of an action, and T still counts K layers.
+
+```text
+I = S K K                 Z = K I
+N = S (S (K S) K)         T₂ = K (K I)
+V₀ = Z                    V₁ = N Z
+V₂ = N V₁                 V₃ = N V₂
+
+Read₃ t = t (K (K (K V₀))) (K (K V₁)) (K V₂) V₃
+```
+
+Prepare four positions carrying 0, 1, 2 and 3 in order. Earlier positions have more protective wrappers.
+
+```text
+Read₃ T₂
+  →* I (K V₂) V₃
+  →* K V₂ V₃
+  →  V₂
+```
+
+Two K layers discard the first two positions. I passes on the third. Its wrapper discards the last position. What remains is a 2 we can use for addition. With four layers, all four positions would disappear and leave I. We need a reliable bound.
+
+**Four different heights can share a hint.** Count the numbers from 1 through m that have no common factor with m except 1. Write the count as φ(m). For 8 the numbers are 1, 3, 5 and 7, so φ(8) = 4.
+
+| Height n | 4 | 7 | 9 | 11 |
+|---|---:|---:|---:|---:|
+| Hint φ(n+1) | 4 | 4 | 4 | 4 |
+
+A theorem guarantees that n never exceeds twice the square of the hint. On seeing 4, prepare positions 0 through 32. All four heights receive the same row. Each discards a different number of positions.
+
+```text
+Pair a b c = c a b
+Dₙ         = Pair Tₙ V_{φ(n+1)}
+Restore p  = Read (Bound (p Z)) (p K)
+Add p q    = Encode (Plus (Restore p) (Restore q))
+
+Add D₇ D₁₁ = D₁₈
+```
+
+p Z selects the hint, and p K the tower. Bound computes a safe limit. Read uses the trick above. Finally Encode rebuilds the K layers and computes the new hint φ(19) = 18. Both inputs had hint 4, yet the sum comes out as 18.
+
+[Try another pair](https://tertiozhang.github.io/algebra-in-sk/#numbers/tower-hints) · [Definitions and proof](../../research/tower_hints.md) · [Replay](../../research/tower_hints.py)
+
 ## Can any move be zero?
 
 Start by composing three moves. The small letter m below can receive an operation. Add uses it for addition, Neg finds a partner that adds back to zero, and Move renames a point when we change zero. First try the specific M below.
