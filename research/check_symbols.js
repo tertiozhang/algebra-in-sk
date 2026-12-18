@@ -11,6 +11,39 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const html=fs.readFileSync(path.join(__dirname,"../docs/index.html"),"utf8");
+  const ids=new Set();
+  for(const [,name] of html.matchAll(/\sid="([^"]+)"/g)) {
+    assert.ok(!ids.has(name),"Duplicated HTML id "+name);
+    ids.add(name);
+  }
+  assert.ok(ids.has("prime-memory"));
+}
+
+{
+  const tool=Symbolic.primeMemoryTools(SK_NUMBERS);
+  function check(word) {
+    const r=tool.inspect(word);
+    assert.equal(r.k,word.reduce((x,p)=>x*BigInt(p),1n));
+    const bits=tool.probes.map(p=>{
+      const e=word.filter(q=>q===p).length;
+      return p===2?e>0:e%2===1;
+    });
+    assert.equal(r.bits.join(),bits.join());
+    assert.equal(r.answer,tool.probes[bits.indexOf(false)]);
+  }
+  for(let mask=0;mask<32;mask++) {
+    const word=tool.probes.filter((_,i)=>mask>>i&1);
+    check(word);
+    for(const p of tool.inputs) check([...word,p]);
+  }
+  for(const p of tool.inputs) check(Array(12).fill(p));
+  assert.throws(()=>tool.inspect([0]));
+  assert.throws(()=>tool.inspect(Array(13).fill(3)));
+  console.log("32 SK prime states, 192 transitions, six long products");
+}
+
+{
   const tool=Symbolic.primeBranchTools(SK_NUMBERS);
   for(const bad of [0,1,2.5,1797559,NaN]) assert.throws(()=>tool.inspect(bad));
   for(let k=2;k<=120;k++) {

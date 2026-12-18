@@ -194,6 +194,7 @@ function select() {
     if (view === "mirror-space") $("mirror-space").scrollIntoView({block:"start"});
     if (view === "identity-words") $("identity-words").scrollIntoView({block:"start"});
     if (view === "prime-colors") $("prime-colors").scrollIntoView({block:"start"});
+    if (view === "prime-memory") $("prime-memory").scrollIntoView({block:"start"});
     if (view === "prime-branches") $("prime-branches").scrollIntoView({block:"start"});
     if (view === "prime-questions") $("prime-questions").scrollIntoView({block:"start"});
     if (view === "prime-streams") $("prime-streams").scrollIntoView({block:"start"});

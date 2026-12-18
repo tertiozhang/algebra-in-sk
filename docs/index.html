@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=primes4">
-  <script defer src="actions.js?v=primes4"></script>
-  <script defer src="symbols.js?v=primes4"></script>
-  <script defer src="numbers.js?v=primes4"></script>
-  <script defer src="atlas.js?v=primes4"></script>
+  <link rel="stylesheet" href="lesson.css?v=primes5">
+  <script defer src="actions.js?v=primes5"></script>
+  <script defer src="symbols.js?v=primes5"></script>
+  <script defer src="numbers.js?v=primes5"></script>
+  <script defer src="atlas.js?v=primes5"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -2859,8 +2859,8 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/alternating_zeros.md">Why two fixed moves can run any supplied SK update</a>
         </section>
-        <section class="logicLab" id="mirror-space" aria-labelledby="msTitle">
-          <h2 id="msTitle">Two swaps can take less space than one</h2>
+        <section class="logicLab" id="mirror-space" aria-labelledby="mirrorSpaceTitle">
+          <h2 id="mirrorSpaceTitle">Two swaps can take less space than one</h2>
           <p>Keep the two erasing moves. Now the same reflection must turn U into V and V back into U. A single swap needs six extra places. Two swaps can share a route and use only four.</p>
           <div class="logicInputs">
             <label>Task <select id="msCase">
@@ -2881,7 +2881,7 @@ End reading = Ends d (L−d) R</div>
           <details><summary>What is being counted?</summary>
             <p>A prime mark means a mirror copy. The half step h means “do U, then reflect”. Two half steps give the target. A middle point outside the original set costs one place, and every distinct output of h needs a mirror copy. The shared empty state is free in both counts.</p>
             <p>The browser reduces the displayed SK terms. It checks both U then V and two half steps, and checks that repeating U or V clears the selected input. The proof establishes the minima.</p>
-            <pre id="msTerms" class="skline"></pre>
+            <pre id="mirrorSpaceTerms" class="skline"></pre>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/eraser_space.md">Minimum space for any table</a>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/eraser_saving.md">Why the first saving occurs at 17 points</a>
@@ -2994,6 +2994,28 @@ End reading = Ends d (L−d) R</div>
             <pre id="pbTerm" class="skline"></pre>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_branches.md">The optimal lists, an infinite tree and the seven-leaf SK term</a>
+        </section>
+        <section class="logicLab" id="prime-memory" aria-labelledby="primeMemTitle">
+          <h2 id="primeMemTitle">What must a product remember?</h2>
+          <p>Build k by multiplying primes. Will all five questions above miss the pair? Try ×337, then ×5, then ×3. Watch what changes even when the product grows.</p>
+          <div id="primeMemPanel" aria-live="polite">
+            <p id="primeMemProduct"></p>
+            <div id="primeMemFlags"></div>
+            <strong id="primeMemResult"></strong>
+          </div>
+          <div id="primeMemControls" role="group" aria-label="Multiply by a prime"></div>
+          <div id="primeMemEdit">
+            <button type="button" id="primeMemBack">Undo</button>
+            <button type="button" id="primeMemClear">Start at 1</button>
+            <button type="button" id="primeMemReset">Reset example</button>
+          </div>
+          <p id="primeMemHint"></p>
+          <p>2 turns its position on permanently. Each of 3, 7, 127 and 337 flips its own position. Other primes, including 5, leave the state alone. All 32 states are needed, regardless of the order of the factors.</p>
+          <details><summary>See the SK operators</summary>
+            <p>Each click appends a closed SK operator to the calculation. The reader selects the first unmet position or a sixth output when all are met. The displayed decimal product is calculated separately.</p>
+            <pre id="primeMemTerm" class="skline"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_memory.md">Why addition and ordinary digits need more memory</a>
         </section>
         <section class="logicLab" id="tower-hints" aria-labelledby="thTitle">
           <h2 id="thTitle">One hint, four different numbers</h2>

@@ -4400,7 +4400,7 @@
     }
     function draw(change) {
       const id=picker.selectedIndex, trace=el("msTrace"), note=el("msText");
-      for(const node of [trace,ledger,el("msWhy"),el("msGoal"),el("msTerms")]) node.replaceChildren();
+      for(const node of [trace,ledger,el("msWhy"),el("msGoal"),el("mirrorSpaceTerms")]) node.replaceChildren();
       try {
         const m=model(id);
         if(change) {
@@ -4436,7 +4436,7 @@
           "The targets stay the same on all 17 inputs. Borrow X for D5 and the copy count drops from twelve to ten. That saves one place overall."
         ][id];
         const data=SK_NUMBERS.eraserSpace;
-        el("msTerms").textContent=Object.entries({...data.terms,half:data.examples[id].half})
+        el("mirrorSpaceTerms").textContent=Object.entries({...data.terms,half:data.examples[id].half})
           .map(([k,v])=>k+" := "+v).join("\n");
       } catch(err) {
         note.textContent="Undecided. "+err.message;
@@ -4638,6 +4638,44 @@
     };
     el("pbMiss").onclick=()=>{ input.value="1797558"; draw(); };
     el("pbTerm").textContent=Object.entries(tool.terms).map(([k,t])=>k+" := "+t).join("\n");
+    draw();
+  })();
+
+  (() => {
+    const tool=Symbolic.primeMemoryTools(SK_NUMBERS);
+    const controls=el("primeMemControls"), flags=el("primeMemFlags");
+    const word=[2,3,7,127];
+    function draw() {
+      flags.replaceChildren();
+      el("primeMemProduct").textContent="";
+      el("primeMemBack").disabled=!word.length;
+      for(const btn of controls.children) btn.disabled=word.length>=12;
+      el("primeMemHint").textContent=word.length===12?"Display limit reached. Undo or start again.":word.length+" of 12 displayed factors";
+      try {
+        const r=tool.inspect(word);
+        el("primeMemProduct").textContent=word.length?"k = "+word.join(" × ")+" = "+r.k:"k = 1 (empty product)";
+        tool.probes.forEach((p,i)=>{
+          const tile=document.createElement("span"), label=document.createElement("b");
+          if(r.bits[i]) tile.className="primeMemMet";
+          label.textContent=p;
+          tile.append(label,p===2?(r.bits[i]?"present":"absent"):(r.bits[i]?"odd":"even"));
+          flags.append(tile);
+        });
+        el("primeMemResult").textContent=r.k===1n?"Initial state · pairs start at k = 2":
+          r.answer?"First difference at "+r.answer:"All five questions miss this pair";
+      } catch(err) { el("primeMemResult").textContent="Undecided. "+err.message; }
+    }
+    for(const p of tool.inputs) {
+      const btn=document.createElement("button");
+      btn.type="button";
+      btn.textContent="×"+p;
+      btn.onclick=()=>{ word.push(p); draw(); };
+      controls.append(btn);
+    }
+    el("primeMemBack").onclick=()=>{ word.pop(); draw(); };
+    el("primeMemClear").onclick=()=>{ word.length=0; draw(); };
+    el("primeMemReset").onclick=()=>{ word.splice(0,word.length,2,3,7,127); draw(); };
+    el("primeMemTerm").textContent=tool.inputs.map(p=>"×"+p+" := "+tool.actions[p]).join("\n")+"\nRead := "+tool.read;
     draw();
   })();
 

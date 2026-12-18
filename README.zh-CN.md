@@ -126,6 +126,8 @@
 
 [一个素数为什么能省下几万个问题](book/zh/natural-numbers.md#prime-branches) · [亲自试算](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-branches) · [无限分叉和最短翻转算子](research/prime_branches.md)
 
+[乘积需要记住什么](book/zh/natural-numbers.md#prime-memory) · [把素数当作指令](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-memory) · [状态数的紧界](research/prime_memory.md) · [翻转的代价](research/prime_flip_cost.md)
+
 [哪个动作都能当零吗](book/zh/natural-numbers.md#哪个动作都能当零吗) 一条恢复等式就能推出交换群的加法。同一个 SK 项怎样在四个动作上给出两种不同的加法？[切换七组表示](https://tertiozhang.github.io/algebra-in-sk/#numbers/one-law) · [证明与下界](研究日志.md#L5512)。
 
 [两个点会有两个中点吗](book/zh/natural-numbers.md#两个点会有两个中点吗) 比较钟面与有理数直线。为什么用二数平均算不出三数平均？[改变刻度与平均数](https://tertiozhang.github.io/algebra-in-sk/#numbers/midpoints) · [推导与证明](研究日志.md#L5590)。
@@ -583,7 +585,7 @@ python3 -B verify.py
 
 试运行 `python3 -B research/synthesize.py k 'k=K' --body 1 --all`。待求算子 `k` 和基本组合子 `K` 分属不同类型，只有 `k = K` 通过。若没有声明 `k` 待求，它就是自由变量。
 
-`verify.py` 运行 282 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 运行 284 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

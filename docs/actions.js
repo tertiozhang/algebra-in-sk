@@ -22658,6 +22658,33 @@ const SK_NUMBERS = {
       "ask": "((S ((S ((S K) K)) (K ((S ((S S) (K (K K)))) S)))) (K K))"
     }
   },
+  "primeMemory": {
+    "probes": [
+      2,
+      3,
+      7,
+      127,
+      337
+    ],
+    "inputs": [
+      2,
+      3,
+      5,
+      7,
+      127,
+      337
+    ],
+    "start": "((S ((S ((S ((S ((S ((S K) K)) (K K))) (K K))) (K K))) (K K))) (K K))",
+    "read": "((S ((S K) K)) (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S ((S K) K)) (K ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) K))))))))))))))) (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S ((S K) K)) (K (K ((S (K K)) ((S (K K)) ((S (K K)) K))))))))))))) (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S ((S K) K)) (K (K (K ((S (K K)) ((S (K K)) K))))))))))) (K ((S ((S (K S)) ((S (K K)) ((S ((S K) K)) (K (K (K (K ((S (K K)) K))))))))) (K ((S ((S ((S K) K)) (K (K (K (K (K K))))))) (K (K (K (K (K (K ((S K) K))))))))))))))))))",
+    "actions": {
+      "2": "((S ((S (K S)) K)) (K ((S (K K)) ((S ((S K) K)) (K (S K))))))",
+      "3": "((S ((S (K S)) K)) (K ((S ((S (K S)) ((S (K (S (K S)))) (S (K K))))) (K (K ((S ((S S) (K (K K)))) S))))))",
+      "7": "((S ((S (K S)) K)) (K ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) (S (K (S (K K)))))))) (K (K (K ((S ((S S) (K (K K)))) S)))))))",
+      "127": "((S ((S (K S)) K)) (K ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) (S (K (S (K (S (K K))))))))))) (K (K (K (K ((S ((S S) (K (K K)))) S))))))))",
+      "337": "((S ((S (K S)) K)) (K ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) ((S (K (S (K (S (K (S (K (S (K S)))))))))) (S (K (S (K (S (K (S (K K)))))))))))))) (K (K (K (K (K ((S ((S S) (K (K K)))) S)))))))))",
+      "5": "((S K) K)"
+    }
+  },
   "markovRoutes": {
     "triple": "((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K S)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K K)))",
     "left": "((S ((S K) K)) (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K S)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K K))))))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S (K ((S (K (S ((S ((S K) K)) (K ((S ((S ((S ((S K) K)) (K ((S (K ((S (K (S ((S K) K)))) K))) (((S (K (S ((S K) K)))) K) (S ((S (K S)) K))))))) (K (K (K ((S K) K)))))) (K ((S K) K)))))))) K))))) ((S (K (S (K (((S (K S)) K) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K)))))))) ((S (K S)) K))))))) (K K)))))",

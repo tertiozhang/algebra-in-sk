@@ -3081,6 +3081,34 @@ Here e counts how often the current prime divides **k**. For $k=42=2\cdot3\cdot7
 
 [Try 42, then 5,334 and the first miss](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-branches)
 
+<a id="prime-memory"></a>
+
+## What must a product remember?
+
+Keep the five questions from the previous lesson. This time we only want to know whether **all five miss**. They miss together precisely when 2 occurs at least once in k and each of 3, 7, 127, 337 occurs an odd number of times.
+
+Imagine five switches. All start off. Multiplying by 2 turns the first one on, even if it was on already. Multiplying by 3 flips the second. The other three odd primes flip their own switches. Multiplying by 5 does nothing to any switch.
+
+We can now read the primes as **instructions**. Use L, R and T from above for off, on and flip. A tuple is a program that gives its entries to a reader f. The brackets mean that the listed inputs will be supplied later. They expand to S and K by [the same abstraction rule](../../research/clock_bit.py).
+
+```text
+One = [f] f L L L L L
+M₂  = [s f] s ([a b c d e] f R b c d e)
+M₃  = [s f] s ([a b c d e] f a (T b) c d e)
+M₅  = S K K
+
+M₃ (M₂ One) f       →* f R R L L L
+M₃ (M₃ (M₂ One)) f  →* f R L L L L
+```
+
+Read the first calculation as $2\cdot3=6$ and the second as $6\cdot3=18$. These expressions retain exactly the information needed for this task under future multiplications. They cannot recover every integer. The 32 possible settings are all necessary. To tell two settings apart, turn one into all-on using only the primes at its off positions. If the two differ at 2, target the one with 2 already on.
+
+**Add one operation.** The numbers 1 and 5 have the same setting, and multiplying both by any integer keeps them together. Add 1,797,557 to both instead. The first becomes $2\cdot3\cdot7\cdot127\cdot337$, with all switches on. The second lacks 3. We suddenly need a distinction that every multiplication allowed us to forget.
+
+There is even a cost to the choice of flip. The seven-leaf T is shortest. On these two states the nine-leaf `S (S S (K (K K))) (K (S K))` gives the same answers. With 20 nested flips and a final choice it takes 121 ordinary leftmost outermost steps instead of 11,254.
+
+[Try the switches](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-memory) · [Why ordinary digits require more states](../../research/prime_memory.md) · [Where the steps go](../../research/prime_flip_cost.md)
+
 ## Can any move be zero?
 
 Start by composing three moves. The small letter m below can receive an operation. Add uses it for addition, Neg finds a partner that adds back to zero, and Move renames a point when we change zero. First try the specific M below.
