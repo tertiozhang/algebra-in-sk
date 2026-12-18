@@ -24,6 +24,20 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("prime-rotations"));
   assert.ok(ids.has("proof-pairs"));
   assert.ok(ids.has("multiple-questions"));
+  assert.ok(ids.has("gcd-sums"));
+}
+
+{
+  const {inspect,terms}=Symbolic.gcdSumTools(SK_NUMBERS);
+  const expected=[[1,1],[0,2,0],[1,0,1],[0,5,5,0],[1,4,4,1],[0,4,14,4,0],[1,0,20,0,1]];
+  assert.equal(terms.examples.length,expected.length);
+  terms.examples.forEach((ds,i)=>{
+    const {counts,mass,moment}=inspect(ds);
+    assert.deepEqual([...counts],expected[i]);
+    assert.equal(mass,[2,2,2,10,10,22,22][i]);
+    assert.equal(moment,[2,0,8,10,26,32,32][i]);
+  });
+  assert.throws(()=>inspect([1,6]),/divisors/);
 }
 
 {

@@ -1520,3 +1520,17 @@
 #mqVerdict{font-size:1.18rem}
 #mqWhy,#mqSize{color:#48556f}
 @media(max-width:540px){#mqHands{display:grid;grid-template-columns:1fr 1fr}#mqHands button{padding:8px 2px;font-size:.91rem}#mqReports{grid-template-columns:repeat(3,1fr)}#mqLive{padding:12px}}
+
+#gsButtons{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+#gsButtons button{font:inherit;font-weight:600;cursor:pointer;color:#423698;background:white;border:1px solid #d5d0f7;border-radius:9px;padding:9px 13px}
+#gsButtons button[aria-pressed=true]{background:#5143cb;color:white;border-color:#5143cb}
+#gsButtons button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#gsLive #gsWhy{margin:14px 0 0}
+#gsRows{display:grid;gap:10px;font-variant-numeric:tabular-nums}
+#gsRows>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:16px;background:#f5f6fb;border-radius:14px}
+#gsRows span{white-space:pre;color:#48556f}
+.gsCounts{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:6px;width:100%}
+.gsCounts div{text-align:center;font-size:.88rem;padding:9px 0;border-radius:8px;background:white;color:#48556f}
+.gsCounts div:first-child{background:#daf4eb;color:#125347}
+.gsCounts strong{display:block;font-size:1.35rem}
+@media(max-width:540px){#gsButtons{display:grid;grid-template-columns:1fr 1fr}#gsRows>div{padding:10px}.gsCounts{gap:4px}.gsCounts div{font-size:.76rem}}

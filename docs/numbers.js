@@ -4680,6 +4680,51 @@
   })();
 
   (() => {
+    const {terms,inspect}=Symbolic.gcdSumTools(SK_NUMBERS);
+    const buttons=Array.from(el("gsButtons").querySelectorAll("button"));
+    const explain=[
+      "Replace each pick x by 6 − x. This pairs every way to reach 6 with a way to reach 12. The first count is M / 2.",
+      "Both rows have two ways to reach a multiple of 6. Only the second reaches 6 itself, with 3 + 1 + 1 + 1. For four terms the first count is H / 8.",
+      "Both rows have ten ways to reach a multiple of 6. Only the second reaches 6, with 2 + 1 + 1 + 1 + 1. For five terms the first count is (H − M) / 16.",
+      "Even M and H agree. The first row needs at least 10, while the second can use six ones. These two statistics no longer tell us the first count."
+    ];
+    function show(i){
+      buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
+      const board=el("gsRows");
+      board.replaceChildren();
+      try {
+        for (const ds of terms.examples.filter(ds=>ds.length===i+3)){
+          const {counts,mass,moment}=inspect(ds);
+          const row=document.createElement("div");
+          const label=document.createElement("strong");
+          label.textContent="GCDs · "+ds.join(", ");
+          const totals=document.createElement("span");
+          totals.textContent="M = "+mass+"   H = "+moment;
+          const grid=document.createElement("div");
+          grid.className="gsCounts";
+          counts.forEach((c,j)=>{
+            const cell=document.createElement("div");
+            const value=document.createElement("strong");
+            value.textContent=String(c);
+            cell.append("Sum "+6*(j+1),value);
+            grid.append(cell);
+          });
+          row.append(label,totals,grid);
+          board.append(row);
+        }
+        el("gsWhy").textContent=explain[i];
+      } catch(e) {
+        board.replaceChildren();
+        el("gsWhy").textContent=e.message;
+      }
+    }
+    buttons.forEach((b,i)=>b.addEventListener("click",()=>show(i)));
+    el("gsCode").textContent=["Unit := "+terms.unit,"Pick := "+terms.pick,"At := "+terms.at,
+      ...Object.entries(terms.lists).map(([d,t])=>"Choices("+d+") := "+t)].join("\n");
+    show(1);
+  })();
+
+  (() => {
     const {terms,inspect,divisors}=Symbolic.multipleQuestionTools(SK_NUMBERS);
     const hands=[[6,10,15],[6,10,30],[1,6,10,15],[2,3,5,30]];
     const buttons=Array.from(el("mqHands").querySelectorAll("button"));

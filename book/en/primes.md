@@ -567,3 +567,80 @@ Only the last column distinguishes these hands, even if we allow questions beyon
 Make your own puzzle. Start from 12 and try dividing out one 2, one 3, both or neither. Put an even number of divisions on one side and an odd number on the other. We get 12, 2 against 6, 4. Only the question about 12 can distinguish them. Why not remove both copies of 2 at once? That would give 12, 1 against 3, 4. Asking about 6 would give the game away.
 
 [Try the hands](https://tertiozhang.github.io/algebra-in-sk/#numbers/multiple-questions) · [Which questions are essential for any hand size?](../../research/multiple_questions.md)
+
+<a id="gcd-sums"></a>
+## 19 · Which sums hit exactly 6?
+
+Pick a number between 1 and 5. If its greatest common divisor with 6 must be 1, you can pick 1 or 5. If it must be 2, you can pick 2 or 4. Now give each of six positions one such instruction. How many ways can you reach exactly 6?
+
+First build a counter. A prefix like `[t]` waits for a value to put in the place of `t`. These expressions [expand to S and K](../../research/clock_bit.py). Write `Next 1` as `2`, apply `Next` again for `3`, and so on.
+
+```text
+I = S K K             B = S (K S) K
+0 = K I               1 = I
+Next = S B            Plus = B S (B B)
+
+Right = S K           Tail = [t] t Right
+Pad = [t h] h 0 t     At = [n t] n Tail t K
+Z = [g h] h 0 (g g)   Unit = [h] h 1 (Z Z)
+J = [g a b h] h (Plus (a K) (b K)) (g g (a Right) (b Right))
+Add = J J
+
+Nil = [c h] h         Cons = [x t c h] c x t
+A = [g f l x t] f x (g g f l t)
+F = [g f l t] t (A g f l) l
+Fold = F F
+ShiftAdd = [r x t] Add (x Pad r) t
+Pick = [a r] Fold (ShiftAdd r) (Z Z) a
+```
+
+Picture a row of cells starting at zero. Cell number 5 tells us how many ways we can make 5. Before we pick anything, there is one way to reach zero. Just take nothing. This gives `Unit`. Its first cell holds 1, and `Z Z` supplies all the zeros we will ever need. `At` uses a number to walk along the row, then takes the first entry at that point.
+
+`Pad` puts a zero at the front, shifting the row one cell to the right. So `5 Pad` shifts by five places. `Add` adds matching cells. Write `Cons 1 (Cons 5 Nil)` as `[1,5]`. The comma tells us this is a list. `Fold` reads the list so that each allowed choice adds one shifted copy.
+
+```text
+Pick [1,5] Unit
+→* Add (1 Pad Unit) (Add (5 Pad Unit) (Z Z))
+
+Unit              1 0 0 0 0 0 0 …
+1 Pad Unit        0 1 0 0 0 0 0 …
+5 Pad Unit        0 0 0 0 0 1 0 …
+Pick [1,5] Unit   0 1 0 0 0 1 0 …
+```
+
+Make another pick. `At 6 (Pick [1,5] (Pick [1,5] Unit))` gives 2. Cell 5 moves one step and cell 1 moves five steps. Both land on cell 6. Picking 5 then 1 and picking 1 then 5 count separately.
+
+Back to six positions. On the left the first four picks must have greatest common divisor 2 with 6 and the last two must have greatest common divisor 1. On the right all six must have greatest common divisor 1.
+
+```text
+U = Pick [2,4]        V = Pick [1,5]
+L = V (V (U (U (U (U Unit)))))
+R = V (V (V (V (V (V Unit)))))
+
+At 6 L f x →* x
+At 6 R f x →* f x
+```
+
+Count the copies of `f` in the answers. We get zero and one. On the left even the smallest choices add up to 10. On the right we can use six ones. Now read cells 12, 18, 24 and 30 as well.
+
+| Cell | 6 | 12 | 18 | 24 | 30 |
+|---|---:|---:|---:|---:|---:|
+| L | 0 | 4 | 14 | 4 | 0 |
+| R | 1 | 0 | 20 | 0 | 1 |
+
+On the right start with six ones. Every swap of a 1 for a 5 adds four. To reach 18 we need exactly three swaps. There are 20 ways to choose those positions. On the left start at 10. To reach 12 we can change any one of the four twos into a four. To reach 18, change all four twos, both ones, or two twos and one one. That gives `1 + 1 + 6 × 2 = 14` ways. Replacing each pick by 6 minus that pick exchanges the two ends of the row.
+
+Both rows give 22 ways to make a multiple of 6. Now multiply the five cells by `16, 4, 0, 4, 16`, in that order. The left gives `4 × 4 + 4 × 4 = 32`. The right gives `16 + 16 = 32`. Both summaries miss the difference in the first cell.
+
+**Try it.** For four positions, give the three cells weights `4, 0, 4`. Why does dividing the weighted total by 8 recover the first cell? Think about what happens to the first and last cells when you replace each pick by 6 minus that pick.
+
+**One more example without listing the choices.** Change the target to 30 and write down the required greatest common divisors.
+
+| Requirements | Smallest total | Ways to hit 30 |
+|---|---:|---:|
+| 1, 1, 1, 5, 15, 15 | 38 | 0 |
+| 1, 1, 3, 5, 5, 15 | 30 | 1 |
+
+Why can we just add the requirements? If a position asks for a greatest common divisor of 5, the pick must be a multiple of 5, and 5 itself works. The same reasoning applies to every position. In the second row every pick must be as small as possible. If we read cells 30, 60, 90, 120 and 150, the two summaries again agree across rows, this time at 72 and 144. From those two numbers alone we can lose even the answer to the yes-or-no question.
+
+[Switch between three and six positions](https://tertiozhang.github.io/algebra-in-sk/#numbers/gcd-sums) · [Why every length from six on admits such a pair](../../research/gcd_sums.md)

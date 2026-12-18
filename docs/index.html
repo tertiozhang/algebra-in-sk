@@ -3017,6 +3017,25 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_memory.md">Why addition and ordinary digits need more memory</a>
         </section>
+        <section class="logicLab" id="gcd-sums" aria-labelledby="gsTitle">
+          <h2 id="gsTitle">Can these numbers add up to exactly 6?</h2>
+          <p>Each position has a required greatest common divisor (GCD) with 6. A GCD of 1 allows 1 or 5, a GCD of 2 allows 2 or 4, and a GCD of 3 forces 3. Pick one number per position. Order matters.</p>
+          <p>Each row counts ways to reach multiples of 6. Read the green cell for exactly 6. M adds up the row. H gives more weight to sums farther from the middle.</p>
+          <div id="gsButtons" role="group" aria-label="Number of positions">
+            <button type="button">3 terms</button><button type="button">4 terms</button>
+            <button type="button">5 terms</button><button type="button">6 terms</button>
+          </div>
+          <div id="gsLive" role="status">
+            <div id="gsRows"></div>
+            <p id="gsWhy"></p>
+          </div>
+          <details><summary>How the counts come from SK</summary>
+            <p>Start with one way to make zero. For each allowed number, shift the previous counts by that many places. Add the shifted copies. SK reads off the counts at totals 6, 12, 18 and so on.</p>
+            <p>The page adds up these counts to get M. For H it first weights each count at total 6j by (2j − k)², where k is the number of positions. Both statistics ignore totals that are not multiples of 6.</p>
+            <pre class="skline" id="gsCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/gcd_sums.md">Recovering the first count from M and H, and the limit at six terms</a>
+        </section>
         <section class="logicLab" id="multiple-questions" aria-labelledby="mqTitle">
           <h2 id="mqTitle">Can we skip the question about 30?</h2>
           <p>Choose a hand. The SK programs see only its size and six counts of multiples. Can they tell how many cards are divisible by 30?</p>

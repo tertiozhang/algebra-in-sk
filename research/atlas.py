@@ -136,6 +136,7 @@ from prime_checksum import build as prime_checksum_terms
 from prime_witness import FUSED as prime_witness_term
 from power_support import INCLUDED as power_support_term
 from multiple_questions import terms as multiple_question_terms
+from gcd_sums import terms as gcd_sum_terms
 from sk_verdict import web_terms as proof_pair_terms
 from prime_rotations import FAST, SHORT, compile_test, table as prime_rotation_table
 from markov_routes import build as markov_route_terms
@@ -518,6 +519,7 @@ if __name__ == "__main__":
     numbers["primeWitness"] = fmt(prime_witness_term).upper()
     numbers["powerSupport"] = fmt(power_support_term).upper()
     numbers["multipleQuestions"] = multiple_question_terms()
+    numbers["gcdSums"] = gcd_sum_terms()
     numbers["proofPairs"] = proof_pair_terms()
     bits = prime_rotation_table()
     numbers["primeRotations"] = {
