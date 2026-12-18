@@ -2,7 +2,7 @@
 
 [计算捷径和适用条件](shortcuts.md) · [验证入口](../verify.py) · [研究日志](../研究日志.md)
 
-按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-18 本次整理时 `verify.py` 列出的 310 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
+按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-18 本次整理时 `verify.py` 列出的 312 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
 
 在浏览器里查中文关键词或模块名。本地可在仓库根目录运行 `rg -i '进位|carry|kummer' research/{shortcuts,methods}.md`。特殊入口另见[通用合成](synthesize.py)、[联立方程](equation_holes.md)、[峰值项大小](reduction_peak.md)、[交替取整](alternating_rounds.md)、[盒子的分解长度](box_lengths.md)和[原生后端](../native/README.md)。
 
@@ -116,6 +116,8 @@
 | 允许任意次数，固定公式还能反复产生哪些素数同伴 | [prime_rigidity](prime_rigidity.py) | [素数位置分类、根的平方和与 SK 消元](prime_rigidity.md) |
 | 如何独立检查单边根的分类有没有漏项 | [prime_root_audit](prime_root_audit.py) | [有限域排除与特征零核查](prime_root_audit.md) |
 | 只给方程和要消去的符号，能否找回证明里的等式 | [prime_elimination](prime_elimination.py) | [有理数消元、一次因子的唯一性和 SK 逐项证书](prime_elimination.md) |
+| 能否把一行恒等式的证明交给另一个 SK 算子检查 | [sk_matching](sk_matching.py) | [配对证明、自动生成和三种成本](sk_matching.md) |
+| 不成立时，SK 能指出哪一项不相等吗 | [sk_verdict](sk_verdict.py) | [正反两面的证据和错误证书](sk_verdict.md) |
 | 素数只报缺席、奇数次、正偶数次，能恢复哪些间距的起点 | [prime_decode](prime_decode.py) | [三态最优与间距分类](prime_decode.md) |
 | 不还原邻数，直接用三态记录判素 | [prime_streams](prime_streams.py) | [两个 SK 读取器](prime_decode.md) |
 | 两个单独清空的动作能否交替计算 | [alternating_zeros](alternating_zeros.py) | [联立合成与开放等式](alternating_zeros.md) |

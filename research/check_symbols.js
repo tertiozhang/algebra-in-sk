@@ -22,6 +22,49 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("prime-witness"));
   assert.ok(ids.has("power-support"));
   assert.ok(ids.has("prime-rotations"));
+  assert.ok(ids.has("proof-pairs"));
+}
+
+{
+  const tool=Symbolic.proofPairTools(SK_NUMBERS);
+  const expected={
+    difference:[[2,0,0],4922,3038], square:[[0,1,1,0],8502,4905],
+    prime:[[2,4,0,0,0,0],12315,7550],
+    missing:["xy",3478,4761], binary:["xx",1475,1785]
+  };
+  for(const [key,[out,steps,read]] of Object.entries(expected)){
+    const {item,generate,check}=tool.lesson(key);
+    const proof=generate();
+    assert.equal(proof.steps,steps);
+    assert.equal(proof.readSteps,read);
+    assert.equal(proof.valid,Array.isArray(out));
+    if(proof.valid){
+      assert.deepEqual(Array.from(proof.ranks),out);
+      assert.ok(check(out).accepted);
+      assert.ok(!check(out.slice(1)).accepted);
+      assert.ok(!check([...out,0]).accepted);
+    }else{
+      assert.equal(proof.word,out);
+      assert.equal(proof.positive,item.plus.filter(x=>x===out).length);
+      assert.equal(proof.negative,item.minus.filter(x=>x===out).length);
+    }
+    // Check every continuation of each valid prefix against visible labels.
+    function visit(ranks,pool) {
+      const complete=ranks.length===item.plus.length&&!pool.length;
+      assert.equal(check(ranks).accepted,complete);
+      for(let i=0;i<=pool.length;i++){
+        const proposed=[...ranks,i];
+        const matches=i<pool.length && pool[i]===item.plus[ranks.length];
+        assert.equal(check(proposed,true).accepted,matches);
+        if(matches) visit(proposed,pool.filter((_,j)=>i!==j));
+      }
+    }
+    visit([],item.minus);
+    for(const invalid of [[-1],[0.5],[17],Array(17).fill(0),null])
+      assert.throws(()=>check(invalid));
+  }
+  assert.ok(tool.lesson("square").check([0,2,1,0]).accepted);
+  assert.throws(()=>tool.lesson("not-a-case"));
 }
 
 {

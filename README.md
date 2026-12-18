@@ -134,6 +134,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [A prime with a much larger partner](book/en/natural-numbers.md#prime-partners) · [21 pairs through two million](research/prime_partners.md) · [22 pairs through ten million](research/prime_census.md)
 
+[A proof as a program](book/en/primes.md#proof-pairs) · [Build a proof](https://tertiozhang.github.io/algebra-in-sk/#numbers/proof-pairs) · [Cost of finding and checking it](research/sk_matching.md) · [Evidence for unequal coefficients](research/sk_verdict.md)
+
 [Three cards and a prime](book/en/primes.md#prime-rigidity) · [Proof in arbitrary degree](research/prime_rigidity.md) · [SK checks a symbolic equation](book/en/primes.md#formal-equality) · [Discovering the elimination step](research/prime_elimination.md)
 
 [Two rotations replace factorization](book/en/primes.md#prime-rotations) · [Pair search and the prime obstruction](research/prime_formula_search.md) · [Finite or infinite?](research/prime_orbits.md) · [SK costs](research/prime_rotations.md) · [Turn the wheels](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-rotations)
@@ -607,7 +609,7 @@ In the [solver's notation](research/equation_holes.md#what-a-name-means), an **u
 
 Try `python3 -B research/synthesize.py k 'k=K' --body 1 --all`. Only `k = K` survives. Here `k` is an unknown operator and `K` is a primitive. In a query where `k` is undeclared, it is a free variable.
 
-`verify.py` runs 310 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 312 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

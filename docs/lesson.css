@@ -1476,3 +1476,32 @@
 #rotCompare :is(td,th){text-align:right;padding:7px;border-bottom:1px solid #e0e2ee}
 #rotCompare :is(td,th):first-child{text-align:left}
 @media(max-width:530px){#rotCards{grid-template-columns:1fr}#rotCases button{font-size:.88rem;padding:.5em .65em}#rotWheels{gap:4px;font-size:.88rem}#rotCases{gap:6px}}
+
+#pairBoard{padding:16px;background:#f5f6fb;border-radius:14px}
+#pairEquation{text-align:center;font:600 clamp(1.1rem,3.5vw,1.48rem)/1.45 Georgia,serif;margin-bottom:16px}
+.pairRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pairRows>div>span{font-size:.93rem;color:#495670;font-weight:600}
+#pairPlus,#pairMinus,#pairActions,#pairRanks{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#pairPlus,#pairMinus{margin:9px 0;min-height:44px}
+#pairPlus span,#pairMinus button{border:1px solid transparent;border-radius:9px;padding:7px 10px;font:600 1.12rem/1.4 Georgia,serif;min-width:44px;min-height:44px;text-align:center;box-sizing:border-box}
+#pairPlus span{background:#e6e9f2}
+#pairPlus .next{background:#d5f4e9;color:#126455;border-color:#5db69d}
+#pairPlus .used{text-decoration:line-through;color:#647087;opacity:.72}
+#pairMinus button{background:white;border-color:#c5bff6;color:#4533bd;cursor:pointer}
+#pairMinus button:hover:enabled{background:#e9e6ff;border-color:#7160d7}
+#pairStatus{margin-top:8px;font-weight:600}
+#pairActions{margin:14px 0}
+#pairActions button{border:none;border-radius:9px;background:#f0effd;font:inherit;font-size:.96rem;color:#43359b;padding:10px 14px;cursor:pointer}
+#pairActions #pairGenerate{color:white;background:#5041d8}
+#proof-pairs button:disabled{opacity:.52;cursor:default}
+#proof-pairs button:focus-visible{outline:3px solid #4d3ad8;outline-offset:2px}
+#pairEvidence{padding:2px 0 10px}
+#pairRanks{margin-top:7px;color:#47516b}
+#pairRanks span{border-radius:7px;padding:4px 12px;color:#372989;background:#edeaff;font:600 1.05rem/1.4 ui-monospace,monospace}
+#pairTrace{margin:10px 0;padding-left:1.6em}
+#pairTrace:empty{display:none}
+#pairCosts{font-size:.92rem;color:#4b5874;margin-top:9px}
+#proof-pairs select{max-width:100%}
+@media(max-width:540px){.pairRows{grid-template-columns:1fr;gap:2px}#pairBoard{padding:12px}#pairActions button{padding:9px 10px;font-size:.9rem}}
+
+#pairPlus .unmatched,#pairMinus .unmatched:disabled{background:#fff0dd;color:#8f4310;border-color:#e5a86c;opacity:1}

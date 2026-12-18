@@ -4680,6 +4680,103 @@
   })();
 
   (() => {
+    const tool=Symbolic.proofPairTools(SK_NUMBERS);
+    const select=el("pairCase"), program=el("pairProgram"), status=el("pairStatus");
+    for(const [key,item] of Object.entries(tool.cases)) select.add(new Option(item.name,key));
+    const fmt=n=>n.toLocaleString("en-US");
+    const word=s=>s.replace(/(.)\1\1/g,"$1³").replace(/(.)\1/g,"$1²")||"1";
+    let lesson, ranks=[], proof=null;
+    function term(){
+      const key=program.value;
+      el("pairTerm").textContent=key==="input"?lesson.item.input:lesson.code[key];
+    }
+    function render(){
+      const {plus,minus,label}=lesson.item, pool=minus.slice();
+      const trace=el("pairTrace"), tags=el("pairRanks"), result=el("pairLabel");
+      const costs=el("pairCosts"), pos=el("pairPlus"), neg=el("pairMinus");
+      for(const box of [trace,tags,pos,neg]) box.replaceChildren();
+      const done=ranks.length===plus.length, mismatch=proof&&!proof.valid;
+      el("pairInstruction").textContent=done||mismatch?"Negative terms":"Choose a negative term";
+      el("pairEquation").textContent=label;
+      el("pairUndo").disabled=!ranks.length;
+      el("pairReset").disabled=!ranks.length&&!proof;
+      for(const [j,u] of plus.entries()){
+        const chip=document.createElement("span");
+        chip.textContent="+"+word(u);
+        chip.className=mismatch ? (u===proof.word?"unmatched":"") :
+          j<ranks.length?"used":j===ranks.length?"next":"";
+        pos.append(chip);
+      }
+      for(const [j,i] of ranks.entries()){
+        const line=document.createElement("li"), tag=document.createElement("span");
+        const u=pool.splice(i,1)[0];
+        tag.textContent=i; tags.append(tag);
+        line.textContent="+"+word(plus[j])+" pairs with −"+word(u)+" at position "+i+".";
+        trace.append(line);
+      }
+      pool.forEach((u,i)=>{
+        const button=document.createElement("button");
+        button.type="button"; button.disabled=done||!!proof;
+        button.textContent="−"+word(u);
+        if(mismatch&&u===proof.word) button.className="unmatched";
+        button.setAttribute("aria-label","Position "+i+", minus "+word(u));
+        button.onclick=()=>safely(()=>{
+          const next=[...ranks,i], trial=lesson.check(next,true);
+          if(!trial.accepted) {
+            status.textContent="−"+word(u)+" cannot cancel +"+word(plus[ranks.length])+". Try another term.";
+            el("pairReset").disabled=false;
+            return;
+          }
+          proof=null; ranks=next;
+          render();
+          const nextButton=neg.querySelector("button:not(:disabled)");
+          (nextButton||el("pairUndo")).focus({preventScroll:true});
+        });
+        neg.append(button);
+      });
+      if(!pool.length) neg.textContent="Empty";
+      const complete=done&&!pool.length;
+      const checked=complete?lesson.check(ranks):null;
+      if(mismatch){
+        const u=word(proof.word);
+        status.textContent="Not an identity. The counts of "+u+" disagree.";
+        result.textContent="Evidence for "+u;
+        tags.textContent=proof.positive+" positive · "+proof.negative+" negative";
+        if(select.value==="binary") tags.append(" · Try x = 2. Then 4 ≠ 2.");
+      }else{
+        result.textContent=complete?"Verified proof":ranks.length?"Positions so far":"";
+        if(complete){
+          if(!checked.accepted) throw Error("Pairing rejected");
+          status.textContent="Identity verified. Every term has a partner.";
+        }else if(!pool.length||done) status.textContent="One list still has terms. Let SK find the imbalance.";
+        else status.textContent="Which term cancels +"+word(plus[ranks.length])+"?";
+      }
+      el("pairEvidence").hidden=!ranks.length&&!proof;
+      costs.textContent=proof?fmt(proof.steps)+" SK steps to find and check the evidence. Reading it for display takes "+fmt(proof.readSteps)+" separate steps.":
+        complete?fmt(checked.steps)+" SK steps to verify your proof.":
+        ranks.length?"Positions start at 0 and change after each removal.":"";
+    }
+    function safely(action){
+      try { action(); }
+      catch(error) {
+        status.textContent="Unknown. No verdict was verified. "+error.message;
+        el("pairEvidence").hidden=true;
+        el("pairReset").disabled=false;
+      }
+    }
+    function reset(){
+      lesson=tool.lesson(select.value); ranks=[]; proof=null; term(); render();
+    }
+    el("pairGenerate").onclick=()=>safely(()=>{
+      proof=lesson.generate(); ranks=proof.valid?proof.ranks.slice():[]; render();
+    });
+    el("pairUndo").onclick=()=>safely(()=>{ ranks.pop(); proof=null; render(); });
+    el("pairReset").onclick=select.onchange=()=>safely(reset);
+    program.onchange=term;
+    safely(reset);
+  })();
+
+  (() => {
     const tool=Symbolic.primeRotationTools(SK_NUMBERS);
     const input=el("rotInput"), select=el("rotWhich");
     const labels={direct:"36 slots",short:"4 then 9",fast:"9 then 4"};

@@ -440,3 +440,34 @@ Run p on a positive piece and n on a negative one. Use z for the empty list. To 
 Try $k^2=k$. Both zero and one pass a numerical test. But the positive $k^2$ has no negative partner, so the equation cannot hold for every number. Try $kp+1$ from lesson 13 next, replacing p with its definition. Can you pair up all the pieces?
 
 [Full SK definitions](../../research/sk_polynomial.md) · [Finding the next line from three equations](../../research/prime_elimination.md) · [Which steps still need an external proof?](../../research/prime_rigidity.md#which-parts-run-as-sk-proofs)
+
+<a id="proof-pairs"></a>
+
+## 15 · Give a proof to another operator
+
+[Try making a proof](https://tertiozhang.github.io/algebra-in-sk/#numbers/proof-pairs). Take the difference of squares from lesson 14. Line up the positive and negative pieces separately. Number positions starting at 0.
+
+| Positive piece | Remaining negative pieces | Position to take |
+|---|---|---:|
+| $+k^2$ | $-k,-1,-k^2$ | 2 |
+| $+k$ | $-k,-1$ | 0 |
+| $+1$ | $-1$ | 0 |
+
+Give someone the last column and they can check your work. Once you take $-k^2$ in the first step, you cannot use it again. Both lines must be empty at the end.
+
+Remember how a number can say how many times to repeat an action? Make a new operator out of these three numbers.
+
+```text
+End     = [f z] z
+Prepend = [h t f z] f h (t f z)
+Proof   = Prepend Two (Prepend Zero (Prepend Zero End))
+Proof f z →* f Two (f Zero (f Zero z))
+```
+
+**The proof is itself a program.** Give it an instruction to display each position and you can read 2, 0, 0. Give it an instruction to take a piece and compare it and you can check the equation. The checker needs the original equation too. The same positions might pick out different pieces in another problem.
+
+Choose “Two ways to pair”. Try 0, 1, 1, 0 and then 0, 2, 1, 0. In the second step there are two identical copies of $-xy$ to choose from. One conclusion can have two different proofs.
+
+What if we remove both copies of $xy$ from the right side? Choose “Find the missing term”. The program hands back $xy$. The checker only needs to confirm the counts of 2 and 0 for that one piece to disprove the identity. A bad pairing tells us much less. Trying to cancel $+k^2$ with $-k$ cannot disprove the difference of squares.
+
+[The matching operators](../../research/sk_matching.md) · [Evidence for a negative answer](../../research/sk_verdict.md)

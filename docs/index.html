@@ -3017,6 +3017,40 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_memory.md">Why addition and ordinary digits need more memory</a>
         </section>
+        <section class="logicLab" id="proof-pairs" aria-labelledby="pairTitle">
+          <h2 id="pairTitle">Can SK find a proof and check it?</h2>
+          <p>Subtract the right side and expand. Pair each positive term with an equal negative term. No values for the letters are needed.</p>
+          <div class="logicInputs"><label>Example <select id="pairCase"></select></label></div>
+          <div id="pairBoard">
+            <div id="pairEquation"></div>
+            <div class="pairRows">
+              <div><span>Positive terms</span><div id="pairPlus"></div></div>
+              <div><span id="pairInstruction">Choose a negative term</span><div id="pairMinus"></div></div>
+            </div>
+            <div id="pairStatus" role="status" aria-live="polite"></div>
+          </div>
+          <div id="pairActions">
+            <button id="pairGenerate" type="button">Let SK solve it</button>
+            <button id="pairUndo" type="button">Undo</button>
+            <button id="pairReset" type="button">Start over</button>
+          </div>
+          <div id="pairEvidence">
+            <strong id="pairLabel"></strong>
+            <div id="pairRanks"></div>
+            <ol id="pairTrace"></ol>
+            <div id="pairCosts"></div>
+          </div>
+          <details><summary>How does one program check another?</summary>
+            <p>For each positive term the first program names a position in the remaining negative list. Counting starts at 0. The checker removes exactly one term at that position and compares every exponent. Both lists must finish empty.</p>
+            <p>If no match exists, the first program returns an unmatched term. The checker counts it on both sides of the signed expansion. Try “Find the missing term”.</p>
+            <div class="logicInputs"><label>Show SK term <select id="pairProgram">
+              <option value="judge">Find and check evidence</option><option value="check">Check a pairing</option>
+              <option value="report">Read the evidence</option><option value="input">Input expression</option>
+            </select></label></div>
+            <pre id="pairTerm" class="skline"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/sk_matching.md">How the proof works and what it costs</a>
+        </section>
         <section class="logicLab" id="prime-rotations" aria-labelledby="rotTitle">
           <h2 id="rotTitle">Can two wheels predict a prime match?</h2>
           <p>Start both wheels at 0 and move <i>t</i> steps clockwise. When both hands land on green, the two formulas give whole numbers and their neighbor products have the same prime factors.</p>

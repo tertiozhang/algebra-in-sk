@@ -195,6 +195,7 @@ function select() {
     if (view === "identity-words") $("identity-words").scrollIntoView({block:"start"});
     if (view === "prime-colors") $("prime-colors").scrollIntoView({block:"start"});
     if (view === "prime-memory") $("prime-memory").scrollIntoView({block:"start"});
+    if (view === "proof-pairs") $("proof-pairs").scrollIntoView({block:"start"});
     if (view === "prime-rotations") $("prime-rotations").scrollIntoView({block:"start"});
     if (view === "power-support") $("power-support").scrollIntoView({block:"start"});
     if (view === "prime-witness") $("prime-witness").scrollIntoView({block:"start"});
