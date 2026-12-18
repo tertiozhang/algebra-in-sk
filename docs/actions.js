@@ -22243,6 +22243,130 @@ const SK_NUMBERS = {
       }
     ]
   },
+  "identityWords": [
+    {
+      "laws": [
+        "AB",
+        "BC"
+      ],
+      "alphabet": [
+        "A",
+        "B",
+        "C"
+      ],
+      "left": "B",
+      "right": "",
+      "note": "B has an inverse on each side. That forces B to leave every input alone. Then A and C must do so too.",
+      "erase": [
+        "A",
+        "B",
+        "C"
+      ],
+      "ops": {
+        "A": "((S K) K)",
+        "B": "((S K) K)",
+        "C": "((S K) K)"
+      },
+      "nil": "(K (K (K ((S K) K))))"
+    },
+    {
+      "laws": [
+        "AB",
+        "AC"
+      ],
+      "alphabet": [
+        "A",
+        "B",
+        "C"
+      ],
+      "left": "B",
+      "right": "C",
+      "note": "A can undo two different moves. The two moves need not be equal.",
+      "erase": [
+        "AB",
+        "AC"
+      ],
+      "ops": {
+        "A": "((S ((S ((S ((S ((S K) K)) ((S (K K)) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K))))))) (K ((S K) K)))) (K ((S K) K)))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))))",
+        "B": "((S (K K)) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K))))",
+        "C": "((S (K K)) ((S (K K)) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K))))"
+      },
+      "nil": "(K (K (K ((S K) K))))"
+    },
+    {
+      "laws": [
+        "ABC",
+        "BCD"
+      ],
+      "alphabet": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "left": "BC",
+      "right": "CB",
+      "note": "The shared block BC has an inverse on each side. The order inside the block matters.",
+      "erase": [
+        "A",
+        "BC",
+        "D"
+      ],
+      "ops": {
+        "A": "((S K) K)",
+        "B": "((S ((S ((S ((S ((S ((S K) K)) ((S (K K)) ((S (K K)) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))))))) ((S (K K)) ((S (K K)) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))))))) (K ((S K) K)))) ((S (K K)) ((S (K K)) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))))))) ((S (K K)) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K))))))",
+        "C": "((S (K K)) ((S (K K)) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))))",
+        "D": "((S K) K)"
+      },
+      "nil": "(K (K (K (K ((S K) K)))))"
+    },
+    {
+      "laws": [
+        "ABAB"
+      ],
+      "alphabet": [
+        "A",
+        "B"
+      ],
+      "left": "AB",
+      "right": "",
+      "note": "Treat AB as a single move. Repeating it twice restores every input. Try BA instead.",
+      "erase": [
+        "AB"
+      ],
+      "ops": {
+        "A": "((S ((S ((S ((S K) K)) ((S (K K)) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))))) (K ((S K) K)))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K))))",
+        "B": "((S (K K)) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))"
+      },
+      "nil": "(K (K ((S K) K)))"
+    },
+    {
+      "laws": [
+        "ABAC",
+        "ABAD"
+      ],
+      "alphabet": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "left": "C",
+      "right": "D",
+      "note": "These two words share a beginning. A common beginning alone does not allow cancellation.",
+      "erase": [
+        "ABAC",
+        "ABAD"
+      ],
+      "ops": {
+        "A": "((S ((S ((S ((S ((S ((S K) K)) ((S (K K)) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))))))) ((S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K K)) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))))))))) ((S (K K)) ((S (K K)) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))))))))) (K (K ((S K) K)))))) (K (K ((S K) K)))))) ((S (K K)) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K))))))))))) ((S (K K)) ((S (K K)) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))))))))) ((S (K K)) ((S (K K)) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))))))))) ((S (K K)) ((S (K K)) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))))))))) ((S (K K)) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K))))))))) ((S (K K)) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))))))) ((S (K K)) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))))))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K))))))",
+        "B": "((S (K K)) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))))",
+        "C": "((S (K K)) ((S (K K)) ((S (K (S (K K)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))))",
+        "D": "((S (K K)) ((S (K K)) ((S (K K)) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))))"
+      },
+      "nil": "(K (K (K (K ((S K) K)))))"
+    }
+  ],
   "markovRoutes": {
     "triple": "((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K S)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K K)))",
     "left": "((S ((S K) K)) (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K S)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K K))))))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S (K ((S (K (S ((S ((S K) K)) (K ((S ((S ((S ((S K) K)) (K ((S (K ((S (K (S ((S K) K)))) K))) (((S (K (S ((S K) K)))) K) (S ((S (K S)) K))))))) (K (K (K ((S K) K)))))) (K ((S K) K)))))))) K))))) ((S (K (S (K (((S (K S)) K) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K)))))))) ((S (K S)) K))))))) (K K)))))",

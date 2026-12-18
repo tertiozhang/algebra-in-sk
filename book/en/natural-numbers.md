@@ -2852,6 +2852,59 @@ Follow any two arrows. The second pair supplies the two missing stops for the fi
 
 [Pick a start](https://tertiozhang.github.io/algebra-in-sk/#numbers/mirror-space) · [All the SK definitions and the minimum](../../research/eraser_space.md) · [When can adding a stop save space?](../../research/eraser_saving.md)
 
+<a id="tower-numbers"></a>
+
+## Same zero, same step back. Can both add?
+
+```text
+I = S K K
+Z = I
+P = S I (K I)             P n   →* n I
+C = S (K (S I)) K         C x f →* f x
+
+        0       1       2           3
+T       I       K I     K (K I)     K (K (K I))
+R       I       C I     C (C I)     C (C (C I))
+```
+
+Moving one place to the right wraps the first number in K and the second in C. Use one key P to move back.
+
+```text
+P Z      →* Z
+P (K x)  →* (K x) I → x
+P (C x)  →* (C x) I →* I x →* x
+```
+
+Both rows let us undo one step and stop at zero. Those facts alone cannot tell the rows apart. [Try other cancellation rules](https://tertiozhang.github.io/algebra-in-sk/#numbers/identity-words).
+
+Give the number a new job. Choose t for zero and f otherwise. On the second row this takes one expression.
+
+```text
+Test n t f = n (K I) (K f) t
+Test I t f      →* t
+Test (C x) t f  →* f
+```
+
+With I we get `(K I) (K f) t`, which returns t. With `C x` we get `(K I) x (K f) t`, which returns f without reading x. Now we can step down one number to zero, putting one layer on the other number for each step.
+
+```text
+Step u n f a = Test n a (f (u u (P n) f a))
+Fold         = Step Step
+Add n m      = Fold n C m
+
+Add R₃ R₄ = C (C (C R₄)) = R₇
+```
+
+R₃ means the 3 in the second row. Three new layers around four layers give seven. Step receives itself as an argument so it can continue until the zero case discards the recursive call.
+
+**What goes wrong on the first row?** Give three layers two arguments. `K (K (K I)) a b →* K I` drops both arguments. When a program first needs to inspect a number it has prepared only finitely many arguments for that number. Choose a taller tower. Every argument disappears, including any information about the other number. Starting with the other number has the same problem.
+
+A specially built program gets all 256 sums from 0 through 15 right, then sends 16 + 0 to 0. Any finite test rectangle can be fitted this way. We want one program for all sizes, without supplying a separate height.
+
+The first row, including the absence of a zero test, occurs in [Theorem 2 of Nour’s paper](https://arxiv.org/pdf/0905.0755#page=4). Here we also characterize the numerical operations that remain possible.
+
+[Proof and complete classification](../../research/tower_numbers.md) · [Replay](../../research/tower_numbers.py) · [How return equations produce counterexamples](../../research/identity_words.md)
+
 ## Can any move be zero?
 
 Start by composing three moves. The small letter m below can receive an operation. Add uses it for addition, Neg finds a partner that adds back to zero, and Move renames a point when we change zero. First try the specific M below.

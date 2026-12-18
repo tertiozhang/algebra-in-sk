@@ -2852,6 +2852,59 @@ A → C → B → D → A
 
 [自己选起点](https://tertiozhang.github.io/algebra-in-sk/#numbers/mirror-space) · [全部 SK 定义与最小值证明](../../research/eraser_space.md) · [借一个位置，什么时候反而能省地方](../../research/eraser_saving.md)
 
+<a id="tower-numbers"></a>
+
+## 同一个零，同一个前驱，为什么只有一种能加
+
+```text
+I = S K K
+Z = I
+P = S I (K I)             P n   →* n I
+C = S (K (S I)) K         C x f →* f x
+
+        0       1       2           3
+T       I       K I     K (K I)     K (K (K I))
+R       I       C I     C (C I)     C (C (C I))
+```
+
+从左到右看，第一行每一步在数外面加一层 K，第二行每一步加一层 C。试着用同一把钥匙 P 往回走一步。
+
+```text
+P Z      →* Z
+P (K x)  →* (K x) I → x
+P (C x)  →* (C x) I →* I x →* x
+```
+
+不管哪一行，往前走再退回来都对，退到零再退也不动。只给你这两条规律，分不清这两行。[换几条规律试试](https://tertiozhang.github.io/algebra-in-sk/#numbers/identity-words)。
+
+现在给它一个新任务。若是零就选 t，否则就选 f。第二行只需下面一个式子。
+
+```text
+Test n t f = n (K I) (K f) t
+Test I t f      →* t
+Test (C x) t f  →* f
+```
+
+把 n 换成 I，第一步得到 `(K I) (K f) t`，于是返回 t。换成 `C x`，得到 `(K I) x (K f) t`，于是返回 f。连 x 是几都不用看。这样就能从一个数开始，一层层走回零，每退一次，在另一个数上加一层。
+
+```text
+Step u n f a = Test n a (f (u u (P n) f a))
+Fold         = Step Step
+Add n m      = Fold n C m
+
+Add R₃ R₄ = C (C (C R₄)) = R₇
+```
+
+这里 R₃ 是表中第二行的 3。把三层 C 加到四层外面，正好是七层。Step 拿到自己作为参数，下一次可以继续剥一层，遇到零就停。
+
+**为什么第一行做不到？** 比如把三层 K 的数作用到两个参数上，`K (K (K I)) a b →* K I`。两个参数都被丢了。程序第一次真正需要看这个数时，已经给它准备了有限个参数。给一个层数更多的数，它会把这些参数全丢掉。即使另一个加数藏在里面，也一起没了。如果先看另一个数，道理也一样。
+
+可以专门做一个程序，把 0 到 15 之间的所有加法都算对。我们的例子把 256 对输入全算对了，却把 16＋0 算成了 0。换成更大的测试范围也一样能发生。这里要求同一个程序能处理任意大小的数，输入时不另给层数。
+
+第一行有后继和前驱却不能判零，这个例子在 [Nour 的论文定理 2](https://arxiv.org/pdf/0905.0755#page=4) 里已经出现过。这里还给出了刻画它能做哪些数值运算的方法。
+
+[严格证明和可实现运算的完整分类](../../research/tower_numbers.md) · [重放](../../research/tower_numbers.py) · [怎样从还原等式构造反例](../../research/identity_words.md)
+
 ## 哪个动作都能当零吗
 
 先把三个动作连起来。下面的小写字母 m 可以接收一个算子。Add 用它做加法，Neg 找出相加后回到零的那个动作，Move 在换零点时给动作改名。先试具体的 M。

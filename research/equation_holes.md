@@ -138,3 +138,31 @@ Three sufficient disproofs are available after the ordinary comparison of instan
 * Write `I = S K K` and `Δ = S I I`. Consider wrappers `C ::= Δ | I C | K C u`, with arbitrary u. This class is closed under reduction, including `I C → K C (K C)`. With C₁ and C₂ in the class, `C₁ C₂` with any further arguments always retains a prefix of this kind. The only new contraction across the boundary is `Δ C₂ → I C₂ (I C₂)`. Thus it cannot meet an opposing rigid head. Look only along the function spine. For instance `K x (Δ Δ)` safely returns x.
 
 In the ordered pair example above, complete-candidate enumeration with refinement leaves zero unresolved assignments out of 16,350,750 and certifies the same two answers. Seven individual checks remained inconclusive, but other constraints eliminated their assignments. See [the two-slot experiment](alternating_zeros.md) for another example. These tests do not decide arbitrary SK convertibility.
+
+## Identity actions
+
+```sh
+python3 -B research/synthesize.py A,B,C,D 'A(B(C(x)))=x' 'B(C(D(x)))=x' --infer-units
+python3 -B research/check_equation_units.py --bench
+```
+
+`--infer-units` (`infer_units=True`) is optional. For implications among return laws without any length bound, see the [exact procedure](identity_words.md). The bounded solver can also contain other equations. It still checks every original condition.
+
+**Propagate in both directions.** On chains of unary unknowns ending at the same free input, a word whose letters all have right inverses has a right inverse. If another word equals it, that word's first letter has a right inverse too. Dually infer a left inverse for the last letter. Any letter with both acts as identity by the [head argument](action_monoids.md). Strip it from words and repeat. Overlaps of return laws can eliminate entire blocks before this step. Only names proved to act as identity receive the extra domain filter. For every distinct candidate, refute or retain its action on a fresh input. Keep unknowns and all different trees acting as identity. Never replace a bare operator with I.
+
+**Proving a loop.** An inconclusive return law may have a required word left after stripping identity actions. To exclude it we seek a repeated fully supplied head redex. We may first simplify its arguments with a small bounded probe. Count every attempted step. Keep a previous redex only while no head contraction has consumed any following arguments present at that checkpoint. Encountering the same redex now witnesses a reduction from that redex to itself with possibly more trailing arguments, including at least one head contraction.
+
+Why is this conclusive? For any term exposing a weak head in finitely many head steps, arbitrary reductions cannot increase this number. Induct on the number. At a rigid head the claim is immediate. Otherwise any step other than the head contraction reduces an argument. Performing the head contraction next gives a reduct of the original head contractum, possibly copying or dropping the argument step. Apply induction. The head contraction itself strictly decreases the number. Appending arguments cannot reduce the number required to expose the original head. The witnessed repetition would therefore both strictly decrease and not decrease that number, impossible. Merely seeing the same prefix twice would be unsound, as `I I I` illustrates. A timeout without a proof remains unknown.
+
+**Finite control.** For ABC and BCD returning their input the shared BC forces A and D individually, and BC as a block, to be identity actions. At the default size three there are 195 choices per name. Five act as identity. A separate head evaluator checks all 38,025 middle pairs, giving 123 successes, 37,854 head clashes, 41 losses of the free input and seven certified loops. Thus exactly `5 × 123 × 5 = 3,075` solutions. Both traversals recover precisely that set from 1,445,900,625 ordered quadruples. The default traversal leaves 35,490 assignments unresolved. With inference there are zero unresolved, 195 additional unary checks, seven loop probes and 1,265 original law checks. A separate stress test compares 60,402 heads, of which 217 remain unknown.
+
+**Local timings.** Nine interleaved warm runs with trace caches cleared before each solve, full adaptive traversal unless specified, including inference and excluding output formatting. These compare two versions of shared-hole search.
+
+| Return words | Before, ms | After, ms | Ratio |
+|---|---:|---:|---:|
+| ABC, BCD | 684.29 | 192.10 | 3.56× |
+| ABC, BCA, CAB | 49.06 | 6.41 | 7.66× |
+| AB, BC | 7.49 | 2.68 | 2.79× |
+| ABC, BCA, CAB, size four, first result | 126.60 | 24.77 | 5.11× |
+
+See [the implementation](equation_units.py) and [the controls](check_equation_units.py). Other inputs may gain nothing or pay for unnecessary tests.

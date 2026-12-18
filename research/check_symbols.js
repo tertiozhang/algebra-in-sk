@@ -11,6 +11,35 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   source + "\n;({Symbolic, SK_DATA, SK_NUMBERS})");
 
 {
+  const compare=Symbolic.identityWordTools(SK_NUMBERS);
+  const results=[true,false,false,true,false];
+  for(const [id,row] of SK_NUMBERS.identityWords.entries()) {
+    const r=compare(id,row.left,row.right);
+    assert.equal(r.forced,results[id]);
+    for(const law of row.laws) assert(compare(id,law,"").forced);
+    let words=[""];
+    for(let n=1;n<=4;n++){
+      words=words.flatMap(s=>row.alphabet.map(a=>s+a));
+      for(const w of words) {
+        const {left}=compare(id,w,"");
+        // Independent right-to-left deletion order.
+        let want="";
+        for(const k of [...w].reverse()) {
+          want=k+want;
+          const match=row.erase.find(a=>want.startsWith(a));
+          if(match) want=want.slice(match.length);
+        }
+        assert.equal(left.value,want);
+      }
+    }
+  }
+  assert(!compare(3,"BA","").forced);
+  assert(compare(2,"ADBCCD","CD").forced);
+  assert.throws(()=>compare(0,"S",""));
+  assert.throws(()=>compare(0,"AAAAAAAAA",""));
+}
+
+{
   const model=Symbolic.eraserSpaceTools(SK_NUMBERS);
   const task=[0,1,...Array(5).fill(1),...Array(5).fill(0),2,3,4,5,6];
   const goals=[[1,0],[1,0,3,2],task,task];

@@ -83,7 +83,7 @@ def candidates(arity, bound, extra):
 
 
 def solve(unknown, laws, bound=3, extra=1, fuel=64, limit=2, *, max_fuel=None,
-          strategy="adaptive", on_prune=None, refine_unknown=False):
+          strategy="adaptive", on_prune=None, refine_unknown=False, infer_units=False):
     """Return certified solutions, counts and parsed equations. None as limit
     exhausts the domain. The strategy changes traversal, never the laws.
     """
@@ -108,6 +108,19 @@ def solve(unknown, laws, bound=3, extra=1, fuel=64, limit=2, *, max_fuel=None,
     order = sorted(names,key=lambda n:(-sum(n in d for d in deps),len(domains[n]),n))
     stats = dict(strategy=strategy, product=prod(map(len,domains.values())), tested=0, order=order,
                  proved=0, refuted=0, unknown=0, excluded=0, unresolved=0)
+    if infer_units:
+        from equation_units import filter_units, head_loop, residual_word
+        from equation_terms import Free
+
+        def unit_test(law,binding):
+            return check_law(law,binding,fuel,max_fuel=max_fuel)
+
+        if not filter_units(eqs,domains,stats,unit_test):
+            stats.update(solutions=0, unvisited=0)
+            return [],stats,eqs
+        word_tests = [residual_word(eq,stats["forced_identities"]) for eq in eqs]
+        cycles = {}
+        stats.update(word_probes=0,word_loops=0)
     memo = {}
     if refine_unknown:
         stats.update(lost_input=0, incompatible=0, divergent_head=0)
@@ -131,6 +144,16 @@ def solve(unknown, laws, bound=3, extra=1, fuel=64, limit=2, *, max_fuel=None,
                 reason = separation(a, b, left, right)
                 if reason:
                     stats[reason] += 1
+                    status = "refuted"
+            if status == "unknown" and infer_units and word_tests[i]:
+                t = Free("input")
+                for name in reversed(word_tests[i]):
+                    t = env[name],t
+                if t not in cycles:
+                    cycles[t] = head_loop(t, max_fuel or fuel)
+                    stats["word_probes"] += 1
+                    stats["word_loops"] += int(cycles[t] is not None)
+                if cycles[t] is not None:
                     status = "refuted"
             memo[key] = status
             stats["tested"] += 1
@@ -197,6 +220,8 @@ if __name__ == "__main__":
     p.add_argument("--extra", type=int, default=1, help="additional parameters in candidate bodies")
     p.add_argument("--refine-unknown", action="store_true",
                    help="check lost inputs and keep testing other laws after an unknown")
+    p.add_argument("--infer-units", action="store_true",
+                   help="derive necessary identity actions from open word equations")
     p.add_argument("--trace", action="store_true")
     args = p.parse_args()
     if min(args.limit, args.body, args.steps) < 1:
@@ -217,7 +242,7 @@ if __name__ == "__main__":
                                  fuel=args.steps, limit=None if args.all else args.limit,
                                  max_fuel=args.max_steps, strategy=args.strategy,
                                  extra=args.extra, refine_unknown=args.refine_unknown,
-                                 on_prune=explain if args.trace else None)
+                                 infer_units=args.infer_units, on_prune=explain if args.trace else None)
     except (ValueError, SyntaxError) as err:
         p.error(str(err))
     switch = stats.pop("first_switch", None)

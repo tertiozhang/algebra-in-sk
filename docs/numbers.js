@@ -4447,6 +4447,44 @@
     draw(true);
   })();
 
+  (() => {
+    const compare=Symbolic.identityWordTools(SK_NUMBERS);
+    const menu=el("iwMenu"), a=el("iwA"), b=el("iwB");
+    SK_NUMBERS.identityWords.forEach(row=>menu.add(new Option(row.laws.join(" and "))));
+    const name=w=>w||"empty";
+    function draw(reset) {
+      const id=menu.selectedIndex, row=SK_NUMBERS.identityWords[id];
+      if(reset) {
+        a.value=row.left;
+        b.value=row.right;
+        el("iwTerms").textContent=Object.entries({...row.ops,emptyStack:row.nil})
+          .map(([k,v])=>k+" := "+v).join("\n");
+        el("iwHint").textContent="Use "+row.alphabet.join(", ")+". A blank means no move. You can erase "+row.erase.join(", ")+".";
+        el("iwNote").textContent=row.note;
+      }
+      const trace=el("iwTrace"), result=el("iwResult"), detail=el("iwDetail");
+      trace.replaceChildren();
+      detail.textContent="";
+      try {
+        const r=compare(id,a.value.toUpperCase(),b.value.toUpperCase());
+        result.textContent=r.forced?"Must agree":"Can differ";
+        for(const side of [r.left,r.right]){
+          const line=document.createElement("div");
+          line.textContent=side.trace.map(name).join(" → ");
+          trace.append(line);
+        }
+        detail.textContent=r.forced?"Both reduce to the same word. Every solution gives the same action for these two words."
+          :"A verified SK example returns two different stacks, "+name(r.left.value)+" and "+name(r.right.value)+".";
+      } catch(err) {
+        result.textContent="No verdict";
+        detail.textContent=err.message;
+      }
+    }
+    menu.onchange=()=>draw(true);
+    a.oninput=b.oninput=()=>draw(false);
+    draw(true);
+  })();
+
   const splitTool = Symbolic.idempotentTools(SK_NUMBERS);
   const splitFirst = el("splitFirst"), splitSecond = el("splitSecond");
   function drawSplits() {

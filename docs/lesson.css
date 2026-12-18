@@ -1336,3 +1336,14 @@
   #msTrace div{grid-template-columns:repeat(5,1fr)}
   #msTrace span{grid-column:1/-1;font-size:.88em}
 }
+
+#identity-words .logicInputs{display:flex;gap:.75em;flex-wrap:wrap}
+#identity-words label{display:grid;gap:.28em;max-width:100%}
+#identity-words input{color:inherit;text-transform:uppercase;padding:.45em;border:1px solid #c9cede;border-radius:.38em;width:9em;font:inherit}
+#identity-words select{max-width:100%;min-width:12em}
+#iwBox{background:#f5f6fb;padding:1em;border-radius:.65em}
+#iwResult{color:#433ab2;font-size:1.13em}
+#iwTrace{display:grid;gap:.6em;margin:.9em 0;overflow-wrap:anywhere;font:600 1.05em ui-monospace,monospace}
+#iwTrace div{border-left:3px solid #665bcc;padding-left:.72em}
+#iwTrace div+div{border-color:#207e75}
+#iwBox p{margin-bottom:0}

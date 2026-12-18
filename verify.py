@@ -23,6 +23,8 @@ EXPERIMENTS = (
     "permutation_roots", "subtraction_roots", "missing_step", "step_counts",
     "step_questions", "step_probes", "step_numerals", "step_shapes", "step_series", "step_forks", "alternating_zeros", "minimal_option",
     "eraser_space", "eraser_slots", "eraser_saving",
+    "action_monoids", "identity_words", "check_equation_units",
+    "tower_numbers",
     "one_law", "midpoints", "divisor_levels",
     "divisibility_product", "factorial_marks", "symmetric_card", "residue_pairs",
     "consecutive_runs", "coin_frontier", "zeckendorf", "addition_chains", "step_intervals", "schur_boxes", "schur_weights",

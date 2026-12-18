@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=mirror1">
-  <script defer src="actions.js?v=mirror1"></script>
-  <script defer src="symbols.js?v=mirror1"></script>
-  <script defer src="numbers.js?v=mirror1"></script>
-  <script defer src="atlas.js?v=mirror1"></script>
+  <link rel="stylesheet" href="lesson.css?v=words1">
+  <script defer src="actions.js?v=words1"></script>
+  <script defer src="symbols.js?v=words1"></script>
+  <script defer src="numbers.js?v=words1"></script>
+  <script defer src="atlas.js?v=words1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -2885,6 +2885,27 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/eraser_space.md">Minimum space for any table</a>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/eraser_saving.md">Why the first saving occurs at 17 points</a>
+        </section>
+        <section class="logicLab" id="identity-words" aria-labelledby="iwTitle">
+          <h2 id="iwTitle">Which moves must cancel?</h2>
+          <p>Read AB as “do B, then A”. Each word in the first menu must return every input unchanged. Which other words always agree?</p>
+          <div class="logicInputs">
+            <label>Must return the input <select id="iwMenu"></select></label>
+            <label>First word <input id="iwA" type="text" maxlength="8" autocomplete="off" spellcheck="false"></label>
+            <label>Second word <input id="iwB" type="text" maxlength="8" autocomplete="off" spellcheck="false"></label>
+          </div>
+          <p id="iwHint"></p>
+          <div id="iwBox" aria-live="polite">
+            <strong id="iwResult"></strong>
+            <div id="iwTrace"></div>
+            <p id="iwDetail"></p>
+          </div>
+          <p id="iwNote"></p>
+          <details><summary>How the answer was checked</summary>
+            <p>The deletion rules follow from the given equations. Equal remainders prove agreement for every solution. To separate different remainders, the browser tests a concrete SK solution on the same empty stack. It checks the given equations on a free input first.</p>
+            <pre id="iwTerms" class="skline"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/identity_words.md">Why this works for every finite list of return laws</a>
         </section>
         <section class="logicLab" id="idempotent-splits" aria-label="Idempotent residues">
           <h2>Which factors can two residues tell apart?</h2>
