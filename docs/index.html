@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=primes7">
-  <script defer src="actions.js?v=primes7"></script>
-  <script defer src="symbols.js?v=primes7"></script>
-  <script defer src="numbers.js?v=primes7"></script>
-  <script defer src="atlas.js?v=primes7"></script>
+  <link rel="stylesheet" href="lesson.css?v=primes8">
+  <script defer src="actions.js?v=primes8"></script>
+  <script defer src="symbols.js?v=primes8"></script>
+  <script defer src="numbers.js?v=primes8"></script>
+  <script defer src="atlas.js?v=primes8"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -3016,6 +3016,36 @@ End reading = Ends d (L−d) R</div>
             <pre id="primeMemTerm" class="skline"></pre>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_memory.md">Why addition and ordinary digits need more memory</a>
+        </section>
+        <section class="logicLab" id="prime-rotations" aria-labelledby="rotTitle">
+          <h2 id="rotTitle">Can two wheels predict a prime match?</h2>
+          <p>Start both wheels at 0 and move <i>t</i> steps clockwise. When both hands land on green, the two formulas give whole numbers and their neighbor products have the same prime factors.</p>
+          <div id="rotControl">
+            <label for="rotInput">t = <output id="rotValue" for="rotInput">7</output></label>
+            <input type="range" id="rotInput" min="7" max="144" value="7">
+            <button type="button" id="rotPeriod">+36</button>
+          </div>
+          <div id="rotCases" role="group" aria-label="Try an input">
+            <button type="button" id="rotYes">7 · Match</button>
+            <button type="button" id="rotNo">13 · Missing 3</button>
+            <button type="button" id="rotFraction">12 · Fractions</button>
+          </div>
+          <div id="rotReadout" role="status">
+            <div id="rotWheels">
+              <figure><svg id="rotFour" viewBox="0 0 200 200" aria-hidden="true"></svg><figcaption id="rotFourText"></figcaption></figure>
+              <figure><svg id="rotNine" viewBox="0 0 200 200" aria-hidden="true"></svg><figcaption id="rotNineText"></figcaption></figure>
+            </div>
+            <strong id="rotResult"></strong>
+            <div id="rotCards"></div>
+          </div>
+          <details id="rotCompare"><summary>Compare three SK programs</summary>
+            <p>All three receive only the numeral t. Each step uses one S or K rule. The factor lists above are calculated separately as a check.</p>
+            <table><thead><tr><th>Program</th><th>Leaves</th><th>Steps</th></tr></thead><tbody id="rotCosts"></tbody></table>
+            <p>The last two programs can stop as soon as the first wheel says no. Try adding 36. The hands return to the same positions, but the cost changes.</p>
+            <div class="logicInputs"><label>Show SK term <select id="rotWhich"><option value="fast">9 then 4</option><option value="short">4 then 9</option><option value="direct">Single wheel</option></select></label></div>
+            <pre id="rotTerm" class="skline"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_rotations.md">Why these wheels work · Zhang’s formulas and the SK test</a>
         </section>
         <section class="logicLab" id="power-support" aria-labelledby="powerNamesTitle">
           <h2 id="powerNamesTitle">Can a list of primes remember the exponent?</h2>

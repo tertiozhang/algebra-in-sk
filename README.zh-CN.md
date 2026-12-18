@@ -132,7 +132,7 @@
 
 [一个素数和它大得多的同伴](book/zh/natural-numbers.md#prime-partners) · [两百万内的 21 对](research/prime_partners.md) · [一千万内的 22 对](research/prime_census.md)
 
-[两个转盘代替分解](book/zh/primes.md#prime-rotations) · [搜索公式与素数限制](research/prime_formula_search.md) · [有限还是无穷](research/prime_orbits.md) · [SK 代价](research/prime_rotations.md)
+[两个转盘代替分解](book/zh/primes.md#prime-rotations) · [搜索公式与素数限制](research/prime_formula_search.md) · [有限还是无穷](research/prime_orbits.md) · [SK 代价](research/prime_rotations.md) · [转动两个转盘](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-rotations)
 
 [哪些公式能一直造出同伴？](book/zh/primes.md#partner-formulas) · [有理函数分类与 SK 整除证明](research/prime_polynomials.md)
 

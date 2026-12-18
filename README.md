@@ -134,7 +134,7 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [A prime with a much larger partner](book/en/natural-numbers.md#prime-partners) · [21 pairs through two million](research/prime_partners.md) · [22 pairs through ten million](research/prime_census.md)
 
-[Two rotations replace factorization](book/en/primes.md#prime-rotations) · [Pair search and the prime obstruction](research/prime_formula_search.md) · [Finite or infinite?](research/prime_orbits.md) · [SK costs](research/prime_rotations.md)
+[Two rotations replace factorization](book/en/primes.md#prime-rotations) · [Pair search and the prime obstruction](research/prime_formula_search.md) · [Finite or infinite?](research/prime_orbits.md) · [SK costs](research/prime_rotations.md) · [Turn the wheels](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-rotations)
 
 [Which formulas keep working?](book/en/primes.md#partner-formulas) · [Classification of rational functions and an SK proof](research/prime_polynomials.md)
 

@@ -4680,6 +4680,101 @@
   })();
 
   (() => {
+    const tool=Symbolic.primeRotationTools(SK_NUMBERS);
+    const input=el("rotInput"), select=el("rotWhich");
+    const labels={direct:"36 slots",short:"4 then 9",fast:"9 then 4"};
+    const format=n=>n.toLocaleString("en-US");
+    const svg=(tag,attributes,text="")=>{
+      const node=document.createElementNS("http://www.w3.org/2000/svg",tag);
+      for(const [name,value] of Object.entries(attributes)) node.setAttribute(name,value);
+      node.textContent=text;
+      return node;
+    };
+    function wheel(id,n,t,green){
+      const circle=el(id), at=t%n;
+      const point=(i,r)=>[100+r*Math.sin(i*2*Math.PI/n),100-r*Math.cos(i*2*Math.PI/n)];
+      const [x,y]=point(at,57);
+      circle.replaceChildren(svg("circle",{cx:100,cy:100,r:76,class:"rim"}),
+        svg("line",{x1:100,y1:100,x2:x,y2:y,class:"hand"}),
+        svg("circle",{cx:100,cy:100,r:6,class:"hub"}));
+      for(let i=0;i<n;i++){
+        const [cx,cy]=point(i,76);
+        const node=svg("g",{class:(green.includes(i)?"hit":"skip")+(i===at?" chosen":"")});
+        node.append(svg("circle",{cx,cy,r:17}),svg("text",{x:cx,y:cy,dy:"0.35em"},i));
+        circle.append(node);
+      }
+      const ok=green.includes(at);
+      el(id+"Text").textContent=n+" slots · "+at+" · "+(ok?"Yes":"No");
+      return ok;
+    }
+    function primes(n){
+      const result=[];
+      for(let p=2;p*p<=n;p++) if(n%p===0){
+        result.push(p);
+        while(n%p===0) n/=p;
+      }
+      if(n>1) result.push(n);
+      return result;
+    }
+    function card(formula,num,den){
+      const box=document.createElement("div"), title=document.createElement("b");
+      box.append(formula,title);
+      el("rotCards").append(box);
+      const x=num/den;
+      if(!Number.isInteger(x)){
+        title.textContent=format(num)+" / "+den;
+        box.append("Not a whole number");
+        return null;
+      }
+      title.textContent=format(x)+" × "+format(x+1);
+      const list=primes(x*(x+1));
+      list.forEach(p=>{
+        const token=document.createElement("span");
+        token.textContent=p;
+        token.dataset.prime=p;
+        box.append(token);
+      });
+      return list;
+    }
+    function draw(){
+      const t=Number(input.value);
+      el("rotValue").textContent=t;
+      el("rotPeriod").disabled=t+36>Number(input.max);
+      el("rotCards").replaceChildren();
+      el("rotCosts").replaceChildren();
+      el("rotTerm").textContent="";
+      const four=wheel("rotFour",4,t,[1,2,3]),nine=wheel("rotNine",9,t,[1,2,7,8]);
+      const left=card("x = (t² − 4) / 3",t*t-4,3);
+      const right=card("y = (t³ − 3t − 2) / 4",t**3-3*t-2,4);
+      const whole=left!==null&&right!==null;
+      const equal=whole&&left.join(",")===right.join(",");
+      if(whole&&!equal) el("rotCards").querySelectorAll("span").forEach(token=>{
+        const p=Number(token.dataset.prime);
+        if(!left.includes(p)||!right.includes(p)) token.className="missing";
+      });
+      try {
+        const readings=tool.inspect(t);
+        if(readings[0].accepted!==equal||equal!==(four&&nine))
+          throw Error("The calculation and the prime lists disagree.");
+        el("rotResult").textContent=equal?"Same prime list":
+          whole?"Only the second product contains 3":"Both starts must be whole numbers";
+        for(const {key,size,term,steps} of readings){
+          const row=el("rotCosts").insertRow();
+          for(const text of [labels[key],format(size),format(steps)]) row.insertCell().textContent=text;
+          if(key===select.value) el("rotTerm").textContent=term;
+        }
+      } catch(error) { el("rotResult").textContent="No verified result. "+error.message; }
+    }
+    function set(t){ input.value=t; draw(); }
+    input.oninput=select.onchange=draw;
+    el("rotPeriod").onclick=()=>set(Number(input.value)+36);
+    el("rotYes").onclick=()=>set(7);
+    el("rotNo").onclick=()=>set(13);
+    el("rotFraction").onclick=()=>set(12);
+    draw();
+  })();
+
+  (() => {
     const tool=Symbolic.powerSupportTools(SK_NUMBERS);
     const fields=["Base","First","Second"].map(id=>el("powerNames"+id));
     function row(b,n) {

@@ -1,6 +1,6 @@
 # Reading a pair of huge products with two small rotations
 
-[SK compiler and tests](prime_rotations.py) · [Root index](prime_formula_search.md) · [Eventual machines](prime_orbits.md)
+[Try the two wheels](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-rotations) · [SK compiler and tests](prime_rotations.py) · [Root index](prime_formula_search.md) · [Eventual machines](prime_orbits.md)
 
 The [search](prime_formula_search.py) recovered the quadratic and cubic given by [Ruiyi Zhang, Theorem 2](https://ryzfsu.github.io/papers/equal-radicals-consecutive-products.pdf#page=6). The family and the choice of twelve residue classes appear there. Here we also derive the converse, compile the test to SK and compare programs. For integer $t\ge7$, set
 

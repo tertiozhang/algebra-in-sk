@@ -378,4 +378,4 @@ $$
 
 When x and y are integers, both products are even because each multiplies two neighbors. Apart from 2 and 3, every prime comes from the same two factors. The question left is whether removing two copies of 3 on the left leaves another 3. At t = 13 the starts are 55 and 539. Only the right list contains 3. Try 13 steps on both wheels. Which one says no?
 
-[Cost of the two ways to turn](../../research/prime_rotations.md) · [How the formulas were found](../../research/prime_formula_search.md) · [Why frequent matches eventually give composites](../../research/prime_formula_search.md#a-fork-between-prime-entries-and-frequent-hits)
+[Try the wheels](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-rotations) · [Cost of the two ways to turn](../../research/prime_rotations.md) · [How the formulas were found](../../research/prime_formula_search.md) · [Why frequent matches eventually give composites](../../research/prime_formula_search.md#a-fork-between-prime-entries-and-frequent-hits)

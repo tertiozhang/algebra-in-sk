@@ -21,6 +21,35 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("prime-checksum"));
   assert.ok(ids.has("prime-witness"));
   assert.ok(ids.has("power-support"));
+  assert.ok(ids.has("prime-rotations"));
+}
+
+{
+  const tool=Symbolic.primeRotationTools(SK_NUMBERS);
+  const totals={direct:0,short:0,fast:0};
+  function list(n){
+    const names=[];
+    for(let p=2;p*p<=n;p++) if(n%p===0){
+      names.push(p);
+      while(n%p===0) n/=p;
+    }
+    if(n>1) names.push(n);
+    return names.join(",");
+  }
+  for(let t=0;t<=144;t++){
+    const rows=tool.inspect(t);
+    assert.equal(rows.length,3);
+    const a=(t*t-4)/3, b=(t**3-3*t-2)/4;
+    const match=t>=7 && Number.isInteger(a) && Number.isInteger(b)
+      && list(a*(a+1))===list(b*(b+1));
+    for(const {key,size,steps,accepted} of rows){
+      assert.equal(size,{direct:864,short:261,fast:277}[key]);
+      if(t<36) totals[key]+=steps;
+      if(t>=7) assert.equal(accepted,match);
+    }
+  }
+  assert.deepEqual(totals,{direct:356718,short:74826,fast:27414});
+  for(const t of [-1,1.5,145]) assert.throws(()=>tool.inspect(t));
 }
 
 {

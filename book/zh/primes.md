@@ -378,4 +378,4 @@ $$
 
 只要 x 和 y 是整数，两边都是相邻两数相乘，一定有 2。除了 2 和 3，别的素数从相同的两个因子来。剩下的问题是，左边除掉两个 3 以后，还留着 3 吗？比如 t 取 13 时，左边的起点是 55，右边是 539。左边没有 3，右边却有。把 13 分别在两个转盘上走一遍，看看是哪一个说了“否”。
 
-[两种转法的演算成本](../../research/prime_rotations.md) · [程序怎么从公式里发现规律](../../research/prime_formula_search.md) · [为什么频繁命中的公式最终给出合数](../../research/prime_formula_search.md#a-fork-between-prime-entries-and-frequent-hits)
+[转动两个转盘](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-rotations) · [两种转法的演算成本](../../research/prime_rotations.md) · [程序怎么从公式里发现规律](../../research/prime_formula_search.md) · [为什么频繁命中的公式最终给出合数](../../research/prime_formula_search.md#a-fork-between-prime-entries-and-frequent-hits)
