@@ -802,3 +802,45 @@ The same count with 3 black beads out of 9 gives (84 − 3) ÷ 9 = 9 necklaces. 
 `Layer` uses only the prime and how often it divides the ring length and the black bead count. Some larger primes need an extra check. At 16,843, whenever the prime divides the black bead count, the answer is one more than `Layer` predicts. See the [proof and correction](../../research/necklace_layers.md).
 
 [Change the black bead count](https://tertiozhang.github.io/algebra-in-sk/#numbers/necklace-layers) · [Source](../../research/necklace_layers.py)
+
+<a id="necklace-roots"></a>
+## 23 · Ten black beads and one more factor of five
+
+Keep the rules from the last stop. Fix 10 black beads and make the total length `10 × m` for a whole number `m` greater than 1. We want the count of full-period necklaces to be divisible by 5 exactly five times. How many white beads should we add?
+
+Start with two SK operators. `Match` counts equal digits until the first difference. `Depth` adds the three match counts to a starting value `e`. Here we start with two guaranteed factors. Reuse `B`, `Next`, `Add` and `Eq` from [the last stop](#necklace-layers).
+
+```text
+End = K
+Cons = [a t z c] c a t
+Loop = [g u v y z] u z ([a t] v z ([b r] Eq a b (g g t r (B y Next) z) (y 0)))
+Match = Loop Loop
+Depth = [e u v w m y z] Match m u ([a] Match m v ([b] Match m w ([c] y (Add e (Add a (Add b c)))) z) z) z
+```
+
+`Cons 4 t` puts 4 in front of a row `t`. `End` means we have run out of supplied digits. Write `(4,2)` for `Cons 4 (Cons 2 End)`. The last two inputs tell `Match` what to do next. `I` hands back a number, while `?` means we need more digits. Each time two digits match, `B y Next` arranges to add one to the eventual answer before passing it to `y`.
+
+**Try m = 14.** Pack groups of five. We have two full bags and four left over. Write the leftover 4 first, then the bag count 2. We have no bigger groups so we write zeros. In each row the leftmost digit counts single items. Each place to the right is worth five times as much.
+
+```text
+m       4 2 0 0
+0       0 0 0 0
+1       1 0 0 0
+R       4 2 0 4
+```
+
+Compare the top row with each of the three below it. Stop at the first difference. The rows for 0 and 1 stop immediately. The R row gives three matches. The zero in third place counts too.
+
+```text
+Match (4,2,0,0) (4,2,0,4) I ?   ⇒ 3
+Match (4,2,0)   (4,2,0)   I ?   ⇒ ?
+Depth 2 (0,0,0,0) (1,0,0,0) (4,2,0,4) (4,2,0,0) I ?   ⇒ 5
+```
+
+So **130 white beads** work. With 140 beads in total there are 4,097,564,087,500 full-period necklaces. Five divisions by 5 leave 1,311,220,508. Another division would leave a remainder.
+
+**Where does R come from?** Some rows repeat a block twice, some repeat a block five times. Subtract both groups and add back the overlap once. This gives a formula in `m`. Remove the two guaranteed factors of 5 and the factors `m` and `m−1`. For the remaining part to contain another factor of 5, the first digit must be 4. To gain one more, the next digit must be 2. Then comes 0. Each step gives just one choice. For example, start with 4. The [formula Q in the proof](../../research/necklace_roots.md#a-short-independent-proof-for-ten-black-beads) gives 320,409,810. Divide by 5 to get 64,081,962. Dividing again by 5 leaves remainder 2. That is our next digit, so we now have 4 + 2 × 5 = 14. The host calculates a prefix of R once. Every ring in this ten-black-bead family can use the same reference.
+
+For exactly two extra factors, copy the first two digits and deliberately change the third to 1. This gives `m = 4 + 2 × 5 + 1 × 25 = 39`. With 390 beads, the count has exactly four factors of 5. For more factors, copy more digits before changing one.
+
+[Compare digits](https://tertiozhang.github.io/algebra-in-sk/#numbers/necklace-roots) · [Code](../../research/necklace_roots.py)

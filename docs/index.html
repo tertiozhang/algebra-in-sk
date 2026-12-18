@@ -3017,6 +3017,23 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_memory.md">Why addition and ordinary digits need more memory</a>
         </section>
+        <section class="logicLab" id="necklace-roots" aria-labelledby="nrTitle">
+          <h2 id="nrTitle">How can ten black beads give so many factors of five?</h2>
+          <p>Keep 2p black beads in a ring of 2pm beads. Count rotations together and discard every necklace that repeats early. Try p = 5 and switch m from 4 to 14.</p>
+          <div class="logicInputs"><label>Prime p <select id="nrPrime"></select></label><label>Multiplier m <select id="nrMult"></select></label></div>
+          <div id="nrResult" role="status">
+            <strong id="nrAnswer"></strong>
+            <div id="nrRule"></div>
+            <div id="nrGrid"></div>
+            <div id="nrFormula"></div>
+          </div>
+          <details><summary>Independent count and SK terms</summary>
+            <p id="nrCheck"></p>
+            <p>The third row of reference digits comes from solving a modular equation one digit at a time. Python supplies it once per prime. SK compares the three prefixes and adds the matches to 2. JavaScript checks the result against the full integer count.</p>
+            <pre class="skline" id="nrCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/necklace_roots.md">Why there are three rows and how to force more matches</a>
+        </section>
         <section class="logicLab" id="necklace-layers" aria-labelledby="nlTitle">
           <h2 id="nlTitle">How many times does the prime divide the necklace count?</h2>
           <p>Keep only two-color necklaces that take a full turn to repeat. Rotations count as the same necklace. Reflections can differ. Pick the number of black beads below.</p>

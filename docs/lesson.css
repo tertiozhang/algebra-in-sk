@@ -1569,3 +1569,15 @@
 #nlAnswer{color:#145949}
 #nlKey{font-size:.88rem}
 @media(max-width:600px){#nlChart{grid-template-columns:repeat(auto-fit,minmax(31px,1fr))}#nlResult{padding:12px}}
+
+#nrResult{display:grid;gap:10px;padding:14px;background:#f5f6fb;border-radius:14px;color:#465572;line-height:1.45}
+#nrAnswer{color:#145949}
+#nrGrid{display:grid;grid-template-columns:auto repeat(6,minmax(0,1fr));gap:4px;max-width:420px;align-items:center;font-variant-numeric:tabular-nums}
+#nrGrid span{font-size:.9rem;padding-right:5px}
+#nrGrid b{text-align:center;background:white;color:#69738b;font-weight:500;border-radius:5px;padding:5px 0}
+#nrGrid .given{background:#e6e7f8;color:#272b54;font-weight:700}
+#nrGrid .hit{color:white;background:#5143cb}
+#nrGrid .stop{outline:1px solid #a75216;outline-offset:-1px;color:#984816}
+#nrCheck{overflow-wrap:anywhere}
+#nrCode{max-height:15rem;overflow:auto}
+#necklace-roots .logicInputs{display:flex;flex-wrap:wrap;gap:12px}

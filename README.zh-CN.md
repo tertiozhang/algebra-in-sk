@@ -140,6 +140,8 @@
 
 [让数字绕一圈，能省几格？](book/zh/primes.md#counting-cells) · [多项式计数需要的最少格数](research/counting_cells.md) · [同时运行两种 SK 写法](https://tertiozhang.github.io/algebra-in-sk/#numbers/counting-cells)
 
+[固定十颗黑珠，怎样多得到一个 5？](book/zh/primes.md#necklace-roots) · [三次比较与逐位提升证明](research/necklace_roots.md) · [逐位比较](https://tertiozhang.github.io/algebra-in-sk/#numbers/necklace-roots)
+
 [数一数不重复的项链](book/zh/primes.md#necklace-layers) · [素因子有几层，为什么 16,843 多一层](research/necklace_layers.md) · [改变黑珠数](https://tertiozhang.github.io/algebra-in-sk/#numbers/necklace-layers)
 
 [用一份证明解多道题](book/zh/primes.md#common-proof) · [在 SK 中联立求解](research/sk_shared_proof.md) · [证明的长度比可以没有上限](research/sk_proof_rotation.md) · [怎样配对最优](research/sk_proof_cost.md) · [压缩证明](research/sk_proof_compile.md)
@@ -623,7 +625,7 @@ python3 -B verify.py
 
 试运行 `python3 -B research/synthesize.py k 'k=K' --body 1 --all`。待求算子 `k` 和基本组合子 `K` 分属不同类型，只有 `k = K` 通过。若没有声明 `k` 待求，它就是自由变量。
 
-`verify.py` 运行 321 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 运行 322 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

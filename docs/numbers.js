@@ -4680,6 +4680,48 @@
   })();
 
   (() => {
+    const {terms,inspect,examples}=Symbolic.necklaceRootTools(SK_NUMBERS);
+    const prime=el("nrPrime"), mult=el("nrMult"), grid=el("nrGrid");
+    for(const p of Object.keys(examples)) prime.add(new Option(p,p));
+    function show(){
+      const p=Number(prime.value), m=Number(mult.value);
+      grid.replaceChildren();
+      try{
+        const {n,count,exponent,input,refs,hits}=inspect(p,m);
+        el("nrAnswer").textContent=n.toLocaleString("en-US")+" beads · "+(2*p)+" black · exactly "+exponent+" factors of "+p;
+        el("nrRule").textContent="Read base "+p+" from the smallest place on the left. Compare each row with m. Stop at the first mismatch.";
+        const labels=["m","Zero","One","Root"];
+        [input,...refs].forEach((digits,i)=>{
+          const label=document.createElement("span");
+          label.textContent=labels[i];
+          grid.append(label);
+          digits.forEach((d,j)=>{
+            const cell=document.createElement("b");
+            cell.textContent=String(d);
+            cell.className=!i?"given":j<hits[i-1]?"hit":j===hits[i-1]?"stop":"";
+            grid.append(cell);
+          });
+        });
+        el("nrFormula").textContent="SK adds 2 + "+hits.join(" + ")+" = "+exponent+" factors (base + Zero + One + Root).";
+        el("nrCheck").textContent="Full-period necklaces: "+count.toLocaleString("en-US")+". Dividing by "+p+" exactly "+exponent+" times leaves "+(count/BigInt(p)**BigInt(exponent)).toLocaleString("en-US")+".";
+      }catch(err){
+        el("nrAnswer").textContent=err.message;
+        el("nrRule").textContent=el("nrFormula").textContent=el("nrCheck").textContent="";
+      }
+    }
+    function setup(){
+      mult.replaceChildren();
+      for(const m of examples[prime.value]) mult.add(new Option(m,m));
+      mult.value=prime.value==="5"?"14":prime.value==="7"?"22":"114";
+      show();
+    }
+    el("nrCode").textContent="Cons := "+terms.cons+"\nDepth := "+terms.depth;
+    prime.onchange=setup;
+    mult.onchange=show;
+    setup();
+  })();
+
+  (() => {
     const {terms,inspect,lengths}=Symbolic.necklaceLayerTools(SK_NUMBERS);
     const menu=el("nlLength"), board=el("nlChart");
     const black=k=>k===1?"1 black bead":k+" black beads";

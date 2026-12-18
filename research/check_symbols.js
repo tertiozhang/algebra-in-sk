@@ -28,6 +28,16 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("product-stride"));
   assert.ok(ids.has("counting-cells"));
   assert.ok(ids.has("necklace-layers"));
+  assert.ok(ids.has("necklace-roots"));
+}
+
+{
+  const {inspect,examples}=Symbolic.necklaceRootTools(SK_NUMBERS);
+  for(const [p,list] of Object.entries(examples)) for(const m of list) inspect(+p,m);
+  assert.equal(inspect(5,4).count,21191125n);
+  assert.equal(inspect(5,14).exponent,5);
+  assert.equal(inspect(7,22).exponent,5);
+  assert.throws(()=>inspect(5,1),/listed/);
 }
 
 {

@@ -142,6 +142,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [Can a loop save two cells?](book/en/primes.md#counting-cells) · [Minimum dimensions for polynomial counts](research/counting_cells.md) · [Step through both SK programs](https://tertiozhang.github.io/algebra-in-sk/#numbers/counting-cells)
 
+[Ten black beads and one more factor of five](book/en/primes.md#necklace-roots) · [Three digit comparisons and a lifting proof](research/necklace_roots.md) · [Compare digits](https://tertiozhang.github.io/algebra-in-sk/#numbers/necklace-roots)
+
 [Full-period necklaces](book/en/primes.md#necklace-layers) · [Counting prime factors and a correction at 16,843](research/necklace_layers.md) · [Change the black bead count](https://tertiozhang.github.io/algebra-in-sk/#numbers/necklace-layers)
 
 [A single proof for many equations](book/en/primes.md#common-proof) · [Joint synthesis in SK](research/sk_shared_proof.md) · [An unbounded gap in proof descriptions](research/sk_proof_rotation.md) · [Optimal literal pairings](research/sk_proof_cost.md) · [Compiling a proof](research/sk_proof_compile.md)
@@ -621,7 +623,7 @@ In the [solver's notation](research/equation_holes.md#what-a-name-means), an **u
 
 Try `python3 -B research/synthesize.py k 'k=K' --body 1 --all`. Only `k = K` survives. Here `k` is an unknown operator and `K` is a primitive. In a query where `k` is undeclared, it is a free variable.
 
-`verify.py` runs 321 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 322 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

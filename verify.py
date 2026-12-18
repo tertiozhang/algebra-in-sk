@@ -32,7 +32,7 @@ EXPERIMENTS = (
     "prime_transport", "prime_reverse", "prime_euclid", "prime_witness",
     "prime_clauses", "prime_three", "prime_graph", "prime_blind",
     "prime_iterator", "prime_census", "power_support", "prime_polynomials",
-    "prime_orbits", "prime_formula_search", "prime_rotations", "sk_polynomial", "prime_rigidity", "prime_root_audit", "prime_elimination", "sk_matching", "sk_verdict", "sk_proof_cost", "sk_proof_compile", "sk_proof_rotation", "sk_shared_proof", "multiple_questions", "gcd_sums", "product_stride", "counting_cells", "necklace_layers",
+    "prime_orbits", "prime_formula_search", "prime_rotations", "sk_polynomial", "prime_rigidity", "prime_root_audit", "prime_elimination", "sk_matching", "sk_verdict", "sk_proof_cost", "sk_proof_compile", "sk_proof_rotation", "sk_shared_proof", "multiple_questions", "gcd_sums", "product_stride", "counting_cells", "necklace_layers", "necklace_roots",
     "one_law", "midpoints", "divisor_levels",
     "divisibility_product", "factorial_marks", "symmetric_card", "residue_pairs",
     "consecutive_runs", "coin_frontier", "zeckendorf", "addition_chains", "step_intervals", "schur_boxes", "schur_weights",
