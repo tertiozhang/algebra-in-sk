@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=primes12">
-  <script defer src="actions.js?v=primes12"></script>
-  <script defer src="symbols.js?v=primes12"></script>
-  <script defer src="numbers.js?v=primes12"></script>
-  <script defer src="atlas.js?v=primes12"></script>
+  <link rel="stylesheet" href="lesson.css?v=primes13">
+  <script defer src="actions.js?v=primes13"></script>
+  <script defer src="symbols.js?v=primes13"></script>
+  <script defer src="numbers.js?v=primes13"></script>
+  <script defer src="atlas.js?v=primes13"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -3144,11 +3144,16 @@ End reading = Ends d (L−d) R</div>
             <strong id="dn31Answer"></strong>
             <p id="dn31First"></p>
             <p id="dn31Next"></p>
+            <p id="dn31Value"></p>
             <small id="dn31Steps"></small>
           </div>
           <details><summary>Why look at neighbors?</summary>
             <p>Start with 0 just to the right of the low digit. At each step apply the SK term for a digit to the term on its right. Both checks must pass for the product to escape division. Each check below can be read independently.</p>
             <p>In base 13, try 1 next to 3 and swap them. Each digit alone passes, yet their order matters. In base 11 only 0, 2 and 4 are allowed, in any order. The same product needs different amounts of memory.</p>
+          </details>
+          <details><summary>Why does the remainder sometimes stay the same?</summary>
+            <p>Try high digit 4 and low digit 2 in base 11. Both orders leave remainder 7. A second SK term multiplies the contributions from neighboring digits and takes the remainder. In base 11 the factors can be regrouped into a symmetric product, so reversal works for any length. In base 13, swap 1 and 3 to see a failure.</p>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/digit_weights.md">Reversal and the distribution of remainders</a>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/digit_neighbors.md">The two reading directions and the SK terms</a>
         </section>

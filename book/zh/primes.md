@@ -4253,3 +4253,70 @@ $$
 如果改查 11，就按 11 个一组写数。只要每位都是 0、2、4 之一就能通过，顺序随意。这时把这三种数位都换成 `D0`，其余换成 `D6`，上面的 `Link` 仍然可用。
 
 [交换两个数位](https://tertiozhang.github.io/algebra-in-sk/#numbers/digit-neighbors) · [为什么这张表对任意长度都成立](../../research/digit_neighbors.md)
+
+<a id="digit-weights"></a>
+## 102 · 倒过来读，为什么余数不变？
+
+```text
+I = S K K
+B = S (K S) K
+N = S B
+0 = K I
+1 = I
+2 = N 1
+3 = N 2
+5 = N (N 3)
+7 = N (N 5)
+9 = N (N 7)
+11 = N (N 9)
+W = S (S I (K K)) I
+Fill = S (S (K S) (S B (K N))) (K W)
+Rem = [n m] m Fill (K (n (S I (K (m K I K))) (m K I K))) 0
+
+V0 = [a b c] a
+V2 = [a b c] b
+V4 = [a b c] c
+U0 = [g v t] v 1 1 1
+U2 = [g v t] v 2 3 7
+U4 = [g v t] v 1 9 5
+Ux = [g v t] v 0 0 0
+A0 = [f] f U0 V0
+A2 = [f] f U2 V2
+A4 = [f] f U4 V4
+Ax = [f] f Ux V0
+
+Roll = [d f e] B (d e) (f d)
+End = K I
+Finish = [z] Rem (z A0) 11
+```
+
+```text
+A2 A0 f x →* f (f x)
+A4 A2 f x →* f (f (f (f (f (f (f (f (f x))))))))
+A4 A0 f x →* f x
+A2 A4 f x →* f (f (f (f (f (f (f x))))))
+
+Finish (Roll A2 (Roll A4 End)) f x →* f (f (f (f (f (f (f x))))))
+Finish (Roll A4 (Roll A2 End)) f x →* f (f (f (f (f (f (f x))))))
+Finish (Roll Ax (Roll A2 End)) f x →* x
+```
+
+继续问上一节的 $Q(n)=C(12n,6n)\times C(2n,n)$，这里 $C(a,b)$ 仍表示从 $a$ 个里选 $b$ 个的选法数。这次想知道除以 11 **具体剩下多少**。数字仍表示重复做一件事的次数。`N` 加一，`B` 把两次重复套起来，次数就相乘。`Rem` 用[装袋的方法](natural-numbers.md#八颗豆子每三颗一组)取余数。
+
+每个数位都带一行数和一个挑选位置的动作。`A2` 带着 2、3、7，自己又会挑第二个位置。`A4` 带着 1、9、5，自己会挑第三个位置。
+
+- `A4 A2` 展开到 `U4 U2 V2 V4`，再到 `V2 1 9 5`。选第二个，得到 9。
+- `A2 A4` 反过来展开到 `V4 2 3 7`。选第三个，得到 7。
+
+**邻居交换后，局部答案明明变了。** 再算上个位右边垫的 `A0`，就能看见整个答案为什么相同。
+
+| 十一进制从左到右 | 平常写法 | 从个位开始取数 | 除以 11 的余数 |
+|---|---:|---|---:|
+| 4、2 | 46 | 2 × 9 = 18 | 7 |
+| 2、4 | 26 | 1 × 7 = 7 | 7 |
+
+`Roll` 把邻居给出的数乘起来，`End` 给最后一个乘数 1，`Finish` 取余数。碰到 0、2、4 以外的数位就用 `Ax`，它会给出乘数 0。
+
+任意长的十一进制串倒过来都成立。秘诀是重新分配乘数。可以把整个乘积写成每个数位各给一个数、每对邻居再按两者之和给一个数，两端各垫一个 0。倒过来，数位不变，相邻两数之和也只换了排列顺序。[完整推导](../../research/digit_weights.md#reversal-is-exact-at-just-one-prime)给出了每一项怎样算。
+
+换成 13 就试得出区别。用[网页](https://tertiozhang.github.io/algebra-in-sk/#numbers/digit-neighbors)选择 13 和数位 1、3，余数是 0。交换后是 10。换了素数，网页也会换掉相应的数位表。

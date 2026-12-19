@@ -24562,6 +24562,59 @@ const SK_NUMBERS = {
       ]
     ]
   },
+  "digitWeights": {
+    "roll": "((S ((S (K S)) ((S (K K)) ((S (K S)) (S (K ((S (K S)) K))))))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))",
+    "end": "(K ((S K) K))",
+    "11": {
+      "codes": [
+        0,
+        1,
+        2,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "digits": [
+        "((S ((S ((S K) K)) (K (K ((S (K K)) ((S ((S ((S ((S K) K)) (K ((S K) K)))) (K ((S K) K)))) (K ((S K) K)))))))) (K ((S (K K)) K)))",
+        "((S ((S ((S K) K)) (K (K ((S (K K)) ((S ((S ((S ((S K) K)) (K (K ((S K) K))))) (K (K ((S K) K))))) (K (K ((S K) K))))))))) (K ((S (K K)) K)))",
+        "((S ((S ((S K) K)) (K (K ((S (K K)) ((S ((S ((S ((S K) K)) (K ((S ((S (K S)) K)) ((S K) K))))) (K ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K)))))) (K ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K)))))))))))))) (K (K K)))",
+        "((S ((S ((S K) K)) (K (K ((S (K K)) ((S ((S ((S ((S K) K)) (K ((S K) K)))) (K ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K)))))))))))) (K ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K)))))))))))) (K (K (K ((S K) K)))))"
+      ],
+      "finish": "((S ((S (K ((S ((S (K S)) ((S (K (S ((S ((S K) K)) (K ((S ((S (K S)) ((S ((S (K S)) K)) (K (S ((S (K S)) K)))))) (K ((S ((S ((S K) K)) (K K))) ((S K) K))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S ((S (K S)) K)) (K ((S (K (S ((S K) K)))) ((S (K K)) ((S ((S ((S ((S K) K)) (K K))) (K ((S K) K)))) (K K)))))))) (K ((S ((S ((S ((S K) K)) (K K))) (K ((S K) K)))) (K K)))))))) (K (K (K ((S K) K))))))) ((S ((S K) K)) (K ((S ((S ((S K) K)) (K (K ((S (K K)) ((S ((S ((S ((S K) K)) (K ((S K) K)))) (K ((S K) K)))) (K ((S K) K)))))))) (K ((S (K K)) K))))))) (K ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K)))))))))))))"
+    },
+    "13": {
+      "codes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "digits": [
+        "((S ((S ((S K) K)) (K (K ((S (K K)) ((S ((S ((S ((S K) K)) (K ((S K) K)))) (K ((S K) K)))) (K ((S K) K)))))))) (K ((S (K K)) K)))",
+        "((S ((S ((S K) K)) (K (K ((S (K K)) ((S ((S ((S ((S K) K)) (K ((S ((S (K S)) K)) ((S K) K))))) (K (K ((S K) K))))) (K (K ((S K) K))))))))) (K ((S (K K)) K)))",
+        "((S ((S ((S K) K)) (K (K ((S (K K)) ((S ((S ((S ((S K) K)) (K (K ((S K) K))))) (K ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K))))))))) (K ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K))))))))))) (K (K K)))",
+        "((S ((S ((S K) K)) (K (K ((S (K K)) ((S ((S ((S ((S K) K)) (K ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K)))))))) (K ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K)))))))))) (K (K ((S K) K))))))))) (K (K K)))",
+        "((S ((S ((S K) K)) (K (K ((S (K K)) ((S ((S ((S ((S K) K)) (K (K ((S K) K))))) (K (K ((S K) K))))) (K ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K)))))))))))) (K (K (K ((S K) K)))))",
+        "((S ((S ((S K) K)) (K (K ((S (K K)) ((S ((S ((S ((S K) K)) (K ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K)))))))))) (K ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K))))))))))))) (K ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K)))))))))))) (K (K (K ((S K) K)))))",
+        "((S ((S ((S K) K)) (K (K ((S (K K)) ((S ((S ((S ((S K) K)) (K (K ((S K) K))))) (K (K ((S K) K))))) (K (K ((S K) K))))))))) (K ((S (K K)) K)))"
+      ],
+      "finish": "((S ((S (K ((S ((S (K S)) ((S (K (S ((S ((S K) K)) (K ((S ((S (K S)) ((S ((S (K S)) K)) (K (S ((S (K S)) K)))))) (K ((S ((S ((S K) K)) (K K))) ((S K) K))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S ((S (K S)) K)) (K ((S (K (S ((S K) K)))) ((S (K K)) ((S ((S ((S ((S K) K)) (K K))) (K ((S K) K)))) (K K)))))))) (K ((S ((S ((S ((S K) K)) (K K))) (K ((S K) K)))) (K K)))))))) (K (K (K ((S K) K))))))) ((S ((S K) K)) (K ((S ((S ((S K) K)) (K (K ((S (K K)) ((S ((S ((S ((S K) K)) (K ((S K) K)))) (K ((S K) K)))) (K ((S K) K)))))))) (K ((S (K K)) K))))))) (K ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K)))))))))))))))"
+    }
+  },
   "digitNeighbors": {
     "digits": [
       "((S ((S ((S K) K)) (K (K ((S (K K)) ((S ((S ((S ((S ((S K) K)) (K K))) (K K))) (K K))) (K K))))))) (K K))",

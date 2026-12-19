@@ -160,6 +160,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [Why can adding one take 36 states?](book/en/natural-numbers.md#prime-successor) · [Which prime observations survive addition?](research/prime_successor.md)
 
+[Reversing the digits](book/en/primes.md#digit-weights) · [The symmetry criterion and a proof of equidistribution among nonzero residues](research/digit_weights.md) · [Compare the remainders](https://tertiozhang.github.io/algebra-in-sk/#numbers/digit-neighbors)
+
 [Can one digit test another?](book/en/primes.md#digit-neighbors) · [Minimum states in two directions and a reversible digit code](research/digit_neighbors.md) · [Swap the digits](https://tertiozhang.github.io/algebra-in-sk/#numbers/digit-neighbors)
 
 [Eight whole answers. What happens on the ninth try?](book/en/primes.md#factorial-tests) · [Why one input at 30 or eleven fixed prime checks suffice](research/factorial_tests.md) · [Try prime 43](https://tertiozhang.github.io/algebra-in-sk/#numbers/factorial-tests)
@@ -779,7 +781,7 @@ In the [solver's notation](research/equation_holes.md#what-a-name-means), an **u
 
 Try `python3 -B research/synthesize.py k 'k=K' --body 1 --all`. Only `k = K` survives. Here `k` is an unknown operator and `K` is a primitive. In a query where `k` is undeclared, it is a free variable.
 
-`verify.py` runs 400 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 401 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

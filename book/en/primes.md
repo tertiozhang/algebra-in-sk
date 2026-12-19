@@ -4253,3 +4253,70 @@ Halve each option, rounding halves up. All three rows become exactly 0, 1, 2, 3!
 For 11, make groups of eleven instead. Any string using only 0, 2 and 4 passes, in any order. Encode those digits by `D0` and the rest by `D6`. The same `Link` still works.
 
 [Swap the digits](https://tertiozhang.github.io/algebra-in-sk/#numbers/digit-neighbors) · [Why the table works at any length](../../research/digit_neighbors.md)
+
+<a id="digit-weights"></a>
+## 102 · Why does reversal preserve the remainder?
+
+```text
+I = S K K
+B = S (K S) K
+N = S B
+0 = K I
+1 = I
+2 = N 1
+3 = N 2
+5 = N (N 3)
+7 = N (N 5)
+9 = N (N 7)
+11 = N (N 9)
+W = S (S I (K K)) I
+Fill = S (S (K S) (S B (K N))) (K W)
+Rem = [n m] m Fill (K (n (S I (K (m K I K))) (m K I K))) 0
+
+V0 = [a b c] a
+V2 = [a b c] b
+V4 = [a b c] c
+U0 = [g v t] v 1 1 1
+U2 = [g v t] v 2 3 7
+U4 = [g v t] v 1 9 5
+Ux = [g v t] v 0 0 0
+A0 = [f] f U0 V0
+A2 = [f] f U2 V2
+A4 = [f] f U4 V4
+Ax = [f] f Ux V0
+
+Roll = [d f e] B (d e) (f d)
+End = K I
+Finish = [z] Rem (z A0) 11
+```
+
+```text
+A2 A0 f x →* f (f x)
+A4 A2 f x →* f (f (f (f (f (f (f (f (f x))))))))
+A4 A0 f x →* f x
+A2 A4 f x →* f (f (f (f (f (f (f x))))))
+
+Finish (Roll A2 (Roll A4 End)) f x →* f (f (f (f (f (f (f x))))))
+Finish (Roll A4 (Roll A2 End)) f x →* f (f (f (f (f (f (f x))))))
+Finish (Roll Ax (Roll A2 End)) f x →* x
+```
+
+Keep $Q(n)=C(12n,6n)\times C(2n,n)$ from the last lesson. Here $C(a,b)$ still counts ways to choose $b$ objects from $a$. This time we want **the actual remainder after division by 11**. Numbers count repetitions. `N` adds one. `B` nests two repetitions, multiplying their counts. `Rem` uses the [bag method](natural-numbers.md#eight-beans-in-groups-of-three) to find the remainder.
+
+Each digit carries a row of numbers and a way to select a position. `A2` carries 2, 3, 7 and selects the second position. `A4` carries 1, 9, 5 and selects the third.
+
+- `A4 A2` expands to `U4 U2 V2 V4`, then `V2 1 9 5`. The second entry is 9.
+- `A2 A4` expands to `V4 2 3 7`. The third entry is 7.
+
+**Swapping the neighbors changed the local answer.** Include the extra `A0` just to the right of the units to see why the final answers agree.
+
+| Base 11, high digit first | Decimal | Factors from the units up | Remainder modulo 11 |
+|---|---:|---|---:|
+| 4, 2 | 46 | 2 × 9 = 18 | 7 |
+| 2, 4 | 26 | 1 × 7 = 7 | 7 |
+
+`Roll` multiplies the contributions. `End` supplies a final factor of 1 and `Finish` takes the remainder. Use `Ax` for any digit other than 0, 2 and 4. It gives a factor of zero.
+
+This works for a base-11 string of any length. Regroup the factors. Each digit contributes one factor, and each neighboring pair contributes another depending only on the sum of the two digits. Put a zero at both ends. Reversal keeps the same digits and the same adjacent sums in reverse order. [The proof](../../research/digit_weights.md#reversal-is-exact-at-just-one-prime) gives the individual factors.
+
+Try 13 with digits 1 and 3 on the [interactive page](https://tertiozhang.github.io/algebra-in-sk/#numbers/digit-neighbors). The remainder is 0. Swap them and it becomes 10. Changing the prime also changes the digit table.

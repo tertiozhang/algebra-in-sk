@@ -77,9 +77,13 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   }
   for(const p of [11,13]){
     for(let a=0;a<p;a++)for(let b=0;b<p;b++){
-      const {n,ok,steps}=run(p,a,b);
+      const {n,ok,steps,value,cost}=run(p,a,b);
       assert.equal(n,a*p+b);
-      assert.equal(ok,central(6*n)*central(n)%BigInt(p)!==0n);
+      const exact=central(6*n)*central(n)%BigInt(p);
+      assert.equal(ok,exact!==0n);
+      assert.equal(value,Number(exact));
+      assert.ok(cost>0&&cost<100000);
+      if(p===11)assert.equal(run(p,b,a).value,value);
       assert.ok(steps>0&&steps<5000);
     }
   }

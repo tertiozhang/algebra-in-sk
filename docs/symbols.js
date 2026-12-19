@@ -3117,6 +3117,23 @@ const Symbolic = (() => {
   }
 
   function digitNeighbors(data){
+    const weighted=data.digitWeights, roll=parse(weighted.roll), end=parse(weighted.end);
+    const tables=new Map([11,13].map(p=>{
+      const t=weighted[p];
+      return [p,{digits:t.digits.map(parse),codes:t.codes,finish:parse(t.finish)}];
+    }));
+    function residue(p,high,low){
+      const {digits,codes,finish}=tables.get(p),stats={};
+      const start=[[roll,digits[codes[high]]],end];
+      const word=[[roll,digits[codes[low]]],start];
+      let result=normalizeWithin([[[finish,word],"f"],"x"],100000,stats),value=0;
+      while(Array.isArray(result)&&result[0]==="f"){
+        value++;
+        result=result[1];
+      }
+      if(result!=="x"||value>=p)throw Error("Expected a canonical remainder");
+      return {value,cost:stats.steps};
+    }
     const src=data.digitNeighbors, ds=src.digits.map(parse);
     const link=parse(src.link),done=parse(src.done);
     function run(p,high,low){
@@ -3132,7 +3149,9 @@ const Symbolic = (() => {
       const first=read([b,ds[0]]), next=read([a,b]);
       const ok=read([[[link,b],[[link,a],done]],ds[0]],stats);
       if(ok!==(first&&next))throw Error("Inconsistent pair and word");
-      return {n:p*high+low,first,next,ok,steps:stats.steps};
+      const {value,cost}=residue(p,high,low);
+      if((value!==0)!==ok)throw Error("Remainder disagrees with divisibility");
+      return {n:p*high+low,first,next,ok,steps:stats.steps,value,cost};
     }
     return {run};
   }

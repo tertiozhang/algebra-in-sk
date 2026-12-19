@@ -4954,7 +4954,7 @@
     const prime=el("dn31Prime"),high=el("dn31High"),low=el("dn31Low");
     function show(){
       const p=+prime.value,a=+high.value,b=+low.value;
-      const {n,ok,first,next,steps}=run(p,a,b);
+      const {n,ok,first,next,steps,value,cost}=run(p,a,b);
       el("dn31Answer").textContent="n = "+a+" × "+p+" + "+b+" = "+n+" · "+
         (ok?"Not divisible by ":"Divisible by ")+p;
       function line(i,j,pass){
@@ -4962,7 +4962,8 @@
       }
       el("dn31First").textContent=line(b,0,first);
       el("dn31Next").textContent=line(a,b,next);
-      el("dn31Steps").textContent=steps+" SK steps for the combined test.";
+      el("dn31Value").textContent="Remainder modulo "+p+" · "+value;
+      el("dn31Steps").textContent=steps+" SK steps for divisibility and "+cost+" for the remainder.";
     }
     function reset(){
       for(const [sel,init] of [[high,1],[low,3]]){
