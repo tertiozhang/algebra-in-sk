@@ -2101,3 +2101,39 @@ Tally Demo f x →* f (f x)
 `Plan` 把选中的起点、长度和余下的结果交给另一个算子。`Tally` 每次加一，所以得到 2。也可以让接收者把起点和长度写成一张新表。比较第二、三行，空档出现得晚一些，却因为足够长而更值得跳过。
 
 在[演示](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-cover)里选 (6n, 7n)，先试第 49、144、216 行开头的三个空档，余量刚好为正。再跳过从 119 开始的空档，余量达到最大。这个选择配合一般推导和有限验证，可以证明每个整数 n ≥ 5 都有 6n < p < 7n 的素数 p。n = 4 时，24 和 28 之间只有 25、26、27，全是合数。
+
+<a id="linear-check"></a>
+## 49 · 把证明交给 SK 检查
+
+```text
+Pair   = [a b h] h a b
+Equal  = [a b y z] a T (S V (K (K (K z)))) (b T (K Zero)) (K y) z
+Check  = [l w] l ([c r] c ([u v] Equal (w u) (w v) r Zero)) K
+ColX   = Pair ([a b] B a 2) ([a b] 6)
+ColY   = Pair ([a b] a) ([a b] B b 3)
+ColZ   = Pair ([a b] b) ([a b] 1)
+Sheet  = Cons ColX (Cons ColY (Cons ColZ Zero))
+```
+
+`Equal` 沿用[第 39 节](#phase-windows)的比较方法。两个数相等时取 y，否则取 z。`Pair 3 1` 把 3 和 1 交给随后收到的算子。用这个办法，可以把一小段证明写成一对数。
+
+假设 2x ≤ y，3y ≤ z，想证明 6x ≤ z。第一个不等式用三次，就有 6x ≤ 3y。再用一次第二个不等式，得到 6x ≤ z。因此证明可以写成 `Pair 3 1`。为什么可以省去所有中间步骤？
+
+把第一个不等式用 a 次，第二个用 b 次。每个字母单独算一列。`B a 2` 表示 a 乘以 2。
+
+| 检查哪一列 | 两边要对上什么 | a = 3，b = 1 |
+|---|---|---|
+| x | 2a 和目标里的 6 | 6 = 6 |
+| y | 出现的 a 份和用掉的 3b 份 | 3 = 3 |
+| z | b 和目标里的 1 | 1 = 1 |
+
+```text
+Equal 3 3 1 0 f x →* f x
+Check Sheet (Pair 3 1) 1 0 f x →* f x
+Check Sheet (Pair 2 1) 1 0 f x →* x
+Check Sheet (Pair 0 0) 1 0 f x →* x
+```
+
+`Check` 逐列检查，任一列对不上就拒绝。把 3 改成 2，x 列就不够了。两个数都取 0，虽然中间的 y 恰好抵消，却得不到目标。整个过程都不用给 x、y、z 指定数值。结论对满足前提的所有数都成立。
+
+在[素数区间的证明](../../research/linear_check.md)里，把两条前提换成五条，`Pair` 换成一次送出五个数的算子。同一个 `Check` 可以核对 420、420、35、60、14 这五个倍数能否推出目标。[动手反转一个不等号](https://tertiozhang.github.io/algebra-in-sk/#numbers/linear-check)

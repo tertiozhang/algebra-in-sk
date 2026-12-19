@@ -1694,3 +1694,10 @@
 #coverResult{font-weight:650}
 #coverExact{overflow-wrap:anywhere}
 #coverCost{font-size:.92rem}
+
+#linearLines{font-variant-numeric:tabular-nums;padding:.75rem 1rem;background:#edf2fc;border-radius:.6rem;max-width:34rem}
+#linearLines strong{display:inline-block;width:4.5rem;color:#473ac1}
+#linearLines div{margin:.35rem 0}
+#linearDecision{font-weight:650}
+#linear-check button{padding:.7rem .9rem;border:0;border-radius:.5rem;background:#4338ca;color:white;font-weight:600;cursor:pointer;margin:.25rem 0}
+#linear-check #linearLess{background:#e8edfc;color:#203960}

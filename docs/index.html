@@ -3131,6 +3131,31 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="linear-check" aria-labelledby="linearTitle">
+          <h2 id="linearTitle">Can SK check a proof step?</h2>
+          <p>Multiply five inequalities by nonnegative integers, then add them. All four intermediate quantities must disappear. Try changing a coefficient or reversing a premise.</p>
+          <div class="logicInputs">
+            <label>Certificate <select id="linearCase">
+              <option value="correct">Original</option>
+              <option value="typo">Change 315 to 105</option>
+              <option value="reverse">Reverse the fourth premise</option>
+              <option value="short">Try a smaller multiplier</option>
+            </select></label>
+          </div>
+          <div id="linearLines"></div>
+          <p id="linearGoal"></p>
+          <p id="linearDecision" role="status"></p>
+          <h3>Search for the coefficients</h3>
+          <p>Try multiples of 30 in order. A valid multiplier must also be divisible by 7 and 12.</p>
+          <button id="linearLess" type="button">Try 13 candidates</button>
+          <button id="linearMore" type="button">Try 14 candidates</button>
+          <p id="linearResult" role="status"></p>
+          <details><summary>Inspect the checker</summary>
+            <p>Each column is a pair of expressions. Check calls both with the same weights and compares the two natural numbers. This verifies the weighted sum. The underlying prime estimates require separate arguments.</p>
+            <pre class="skline" id="linearCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/linear_check.md">How the coefficients improve a bound on prime powers</a>
+        </section>
         <section class="logicLab" id="prime-cover" aria-labelledby="coverTitle">
           <h2 id="coverTitle">Which gaps are worth using?</h2>
           <p>A gap contains no positive rows. Leaving it out saves part of the estimate, but each new boundary costs something. Can you make the margin positive?</p>

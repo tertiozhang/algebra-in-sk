@@ -4950,6 +4950,41 @@
   })();
 
   (() => {
+    const {code,test,search}=Symbolic.linearCheck(SK_NUMBERS);
+    const ui=id=>el("linear"+id),choice=ui("Case");
+    function draw(){
+      const kind=choice.value,short=kind==="short";
+      const weights=short?[390,390,32,55,13]:[420,420,35,60,14];
+      const rows=["p ≤ t + v − w + z","t ≤ X + 2Y","12v ≤ 2B + 5D",
+        kind==="reverse"?"7w ≤ X − 7Y":"7w ≥ X − 7Y","30z ≤ 3B + 10D"];
+      ui("Lines").replaceChildren(...rows.map((line,i)=>{
+        const row=document.createElement("div"),name=document.createElement("strong");
+        name.textContent=weights[i]+" ×";
+        row.append(name,document.createTextNode(line));
+        return row;
+      }));
+      ui("Goal").textContent="Goal · 420p ≤ 360X + 1260Y + 112B + "+(kind==="typo"?105:315)+"D";
+      const {value,steps}=test(kind);
+      const reason={typo:"The D terms add to 315.",reverse:"The w terms now add instead of canceling.",short:"The p coefficient is 390. The intermediate terms also fail to cancel."};
+      ui("Decision").textContent=(value?"Verified. Every column balances.":"Rejected. "+reason[kind])+
+        " SK used "+steps.toLocaleString("en-US")+" reductions.";
+    }
+    function find(h){
+      const {values,steps}=search(h);
+      const [a,b,c,d]=values;
+      ui("Result").textContent=(values.length?"The two ratios are "+a+"/"+b+" and "+c+"/"+d+
+        ". They reduce to 90/77 and 12. The second gives an error coefficient of 5 × 12 = 60.":
+        "No match through "+(30*h)+". A longer search may succeed.")+
+        " SK used "+steps.toLocaleString("en-US")+" reductions.";
+    }
+    ui("Less").onclick=()=>find(13);
+    ui("More").onclick=()=>find(14);
+    ui("Code").textContent="Check := "+code.check+"\nSolve := "+code.solve;
+    choice.onchange=draw;
+    draw();
+  })();
+
+  (() => {
     const {run,code}=Symbolic.primeCover(SK_NUMBERS);
     const ui=id=>el("cover"+id),choice=ui("Family");
     let view,chosen;

@@ -33,6 +33,7 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("prime-bridge"));
   assert.ok(ids.has("prime-affine"));
   assert.ok(ids.has("prime-monomials"));
+  assert.ok(ids.has("linear-check"));
   assert.ok(ids.has("prime-cover"));
   assert.ok(ids.has("prime-filter"));
   assert.ok(ids.has("interval-carries"));
@@ -51,6 +52,16 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("strict-means"));
   assert.ok(ids.has("proof-words"));
   assert.ok(ids.has("hidden-proof"));
+}
+
+{
+  const {test,search}=Symbolic.linearCheck(SK_NUMBERS);
+  assert.throws(()=>test("other"),/proof/);
+  assert.throws(()=>search(0),/budget/);
+  for(const kind of ["correct","typo","reverse","short"])
+    assert.equal(test(kind).value,Number(kind==="correct"));
+  assert.equal(search(13).values.length,0);
+  assert.equal(search(14).values.join(","),"360,308,1260,105");
 }
 
 {

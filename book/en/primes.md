@@ -2101,3 +2101,39 @@ Tally Demo f x →* f (f x)
 `Plan` passes each chosen start, width and remaining result to another operation. `Tally` adds one each time and gets 2. A different receiver can collect the actual pairs into a new list. Compare the last two rows. The later gap is long enough to be worth skipping.
 
 In the [demo](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-cover), choose (6n, 7n). Select the gaps starting at 49, 144 and 216. The margin is just positive. Add the gap at 119 to maximize it. Combined with estimates and a finite check, this proves there is a prime p with 6n < p < 7n for every integer n ≥ 5. At n = 4 the only candidates between 24 and 28 are 25, 26 and 27. All are composite.
+
+<a id="linear-check"></a>
+## 49 · Give SK a proof to check
+
+```text
+Pair   = [a b h] h a b
+Equal  = [a b y z] a T (S V (K (K (K z)))) (b T (K Zero)) (K y) z
+Check  = [l w] l ([c r] c ([u v] Equal (w u) (w v) r Zero)) K
+ColX   = Pair ([a b] B a 2) ([a b] 6)
+ColY   = Pair ([a b] a) ([a b] B b 3)
+ColZ   = Pair ([a b] b) ([a b] 1)
+Sheet  = Cons ColX (Cons ColY (Cons ColZ Zero))
+```
+
+`Equal` uses the comparison from [lesson 39](#phase-windows). It takes y on a tie and z otherwise. `Pair 3 1` hands 3 and 1 to the next operation it receives. This lets us write a short proof as a pair of numbers.
+
+Suppose 2x ≤ y and 3y ≤ z. We want 6x ≤ z. Take three copies of the first inequality to get 6x ≤ 3y. One copy of the second then gives 6x ≤ z. The proof can be written as `Pair 3 1`. Why can we leave out the intermediate steps?
+
+Use the first inequality a times and the second b times. Give each letter a column of its own. `B a 2` means a times 2.
+
+| Column | Quantities that must match | a = 3, b = 1 |
+|---|---|---|
+| x | 2a and the target's 6 | 6 = 6 |
+| y | a copies supplied and 3b used | 3 = 3 |
+| z | b and the target's 1 | 1 = 1 |
+
+```text
+Equal 3 3 1 0 f x →* f x
+Check Sheet (Pair 3 1) 1 0 f x →* f x
+Check Sheet (Pair 2 1) 1 0 f x →* x
+Check Sheet (Pair 0 0) 1 0 f x →* x
+```
+
+`Check` rejects the proof as soon as a column fails. Change 3 to 2 and the x column falls short. Using two zeros cancels y but misses the target. We never had to choose numerical values for x, y or z. The conclusion holds for every assignment satisfying the premises.
+
+The [prime interval proof](../../research/linear_check.md) has five premises. Replace `Pair` with an operation supplying five numbers at once. The same `Check` can verify whether 420, 420, 35, 60 and 14 copies yield the goal. [Try reversing an inequality](https://tertiozhang.github.io/algebra-in-sk/#numbers/linear-check)
