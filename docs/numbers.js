@@ -4950,6 +4950,73 @@
   })();
 
   (() => {
+    const {run,graft,read}=Symbolic.treeStates(SK_NUMBERS);
+    const ui=id=>el("ts"+id),row=ui("Row"),svg=ui("Graph");
+    const trees=[
+      ["C · Chain, root at end",[[[]]],[2,3,5]],
+      ["E · Chain, root in middle",[[],[]],[3,2,5]],
+      ["A · Single point",[],[2]],
+      ["B · One edge",[[]],[2,3]],
+      ["D · Fork with two parents",[[[[],[]]]],[2,3,5,7,11]],
+      ["F · Fork with one parent",[[[],[]]],[2,3,5,7]],
+      ["G · Unequal arms",[[],[[]]],[2,3,5,7]]
+    ];
+    trees.forEach(([name],i)=>row.add(new Option(name,String(i))));
+    let depth=0;
+    function draw(type,attrs,text){
+      const node=document.createElementNS(svg.namespaceURI,type);
+      for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);
+      if(text!==undefined)node.textContent=text;
+      svg.append(node);
+    }
+    function show(){
+      const [name,tree,labels]=trees[Number(row.value)],trail=[];
+      const primes=labels.slice();
+      let t=tree;
+      for(let i=0;i<=depth;i++){
+        if(i){
+          t=[t];
+          primes.unshift([2,3,5,7,11,13,17,19][primes.length]);
+        }
+        trail.push(run(t));
+      }
+      const points=[],edges=[];
+      let leaves=0;
+      function layout(branch,level){
+        const point={prime:primes[points.length],level};
+        points.push(point);
+        const kids=branch.map(x=>layout(x,level+1));
+        point.column=kids.length?kids.reduce((a,b)=>a+b.column,0)/kids.length:leaves++;
+        for(const child of kids)edges.push([point,child]);
+        return point;
+      }
+      layout(t,0);
+      const height=Math.max(...points.map(p=>p.level));
+      svg.replaceChildren();
+      svg.setAttribute("aria-label",name+" with "+depth+" added parents. Root "+primes[0]);
+      for(const p of points){
+        p.x=300*(p.column+.5)/leaves;
+        p.y=height?24+210*p.level/height:129;
+      }
+      for(const [a,b] of edges)draw("line",{x1:a.x,y1:a.y,x2:b.x,y2:b.y});
+      for(const p of points){
+        draw("circle",{cx:p.x,cy:p.y,r:15,fill:p.level?"#4942aa":"#ae4014"});
+        draw("text",{x:p.x,y:p.y+5,"text-anchor":"middle"},p.prime);
+      }
+      const {tag,value,steps}=trail[depth];
+      ui("Rules").textContent=edges.length?"Divisors · "+edges.map(([a,b])=>a.prime*b.prime).sort((a,b)=>a-b).join(", "):"No divisors yet";
+      ui("Result").textContent="State "+tag+" · Score "+value;
+      ui("Trail").textContent="Scores · "+trail.map(x=>x.value).join(" → ");
+      ui("Hint").textContent=depth===3?"Three parents restore the initial state.":steps+" S/K reductions to read state and score";
+      ui("Add").disabled=depth===3;
+    }
+    ui("Code").textContent="Graft := "+graft+"\nTreeRead := "+read;
+    ui("Add").onclick=()=>{if(depth<3){depth++;show();}};
+    row.onchange=ui("Reset").onclick=()=>{depth=0;show();};
+    show();
+  })();
+
+  (() => {
     const {run,cases}=Symbolic.edgeBound(SK_NUMBERS);
     const ui=id=>el("eb"+id),row=ui("Row"),svg=ui("Graph");
     cases.forEach(({name},i)=>row.add(new Option(name,String(i))));

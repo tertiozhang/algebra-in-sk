@@ -3137,3 +3137,55 @@ EdgeOne takes one step, EdgeNeg swaps directions, EdgeSub subtracts and EdgeTime
 Six edges allow magnitude four at most. Reconnect the same six dots in a ring and the magnitude drops to two. Switch graphs and see which dots you can now pick together.
 
 [Switch graphs](https://tertiozhang.github.io/algebra-in-sk/#numbers/edge-bound) · [Why this scoring rule works](../../research/edge_bound.md)
+
+<a id="tree-states"></a>
+## 77 · When can one branch replace another?
+
+```text
+TreeA = [a b c d e f g] a
+TreeB = [a b c d e f g] b
+TreeC = [a b c d e f g] c
+TreeD = [a b c d e f g] d
+TreeE = [a b c d e f g] e
+TreeF = [a b c d e f g] f
+TreeG = [a b c d e f g] g
+RowA = [y] y TreeB TreeC TreeA TreeE TreeF TreeD TreeG
+RowB = [y] y TreeE TreeG TreeB TreeB TreeG TreeE TreeG
+RowC = [y] y TreeG TreeF TreeC TreeG TreeC TreeF TreeG
+RowD = [y] y TreeE TreeF TreeD TreeB TreeC TreeA TreeG
+RowE = [y] y TreeB TreeG TreeE TreeE TreeG TreeB TreeG
+RowF = [y] y TreeG TreeC TreeF TreeG TreeF TreeC TreeG
+Graft    = [x y] x (RowA y) (RowB y) (RowC y) (RowD y) (RowE y) (RowF y) TreeG
+NewRoot  = Graft TreeA
+TreeRead = [x z p m] x z p m z m p z
+```
+
+Start with the last three definitions. TreeA stands for one dot. Choose one connection point on each tree, called its root. Graft x y joins the two roots with an edge and keeps the root of x. NewRoot attaches one new dot to the old root and makes the new dot the root. TreeRead gives the [coefficient from the last lesson](#edge-bound).
+
+Each Tree name picks one of seven positions. For example, TreeC takes the third position. So Graft with TreeC on the left uses RowC. Find the row, then let the right tree pick a position in that row.
+
+Join 2, 3 and 5 in a chain. The rules are 6 and 15. We subtract one copy of the multiples of 30, so the coefficient is −1. Now add a new prime, 7.
+
+| Root | Old rules | New rule | New coefficient at the full LCM |
+|---|---|---:|---:|
+| End 2 | 6, 15 | 14 | 0 |
+| Middle 3 | 6, 15 | 21 | +1 |
+
+In the first row, 15 and 14 already cover all four primes. They contribute a minus sign and the triple contributes a plus sign. They cancel. In the second row, dropping any rule loses a prime. Only the triple covers everything, giving a single plus sign.
+
+```text
+Graft TreeA (Graft TreeA TreeA) →* TreeC
+Graft (Graft TreeA TreeA) TreeA →* TreeE
+TreeRead TreeC zero plus minus →* minus
+TreeRead TreeE zero plus minus →* minus
+TreeRead (NewRoot TreeC) zero plus minus →* zero
+TreeRead (NewRoot TreeE) zero plus minus →* plus
+NewRoot (NewRoot (NewRoot TreeC)) →* TreeC
+Graft TreeG unfilled →* TreeG
+```
+
+The first two lines differ only in their parentheses. One chain connects at an end, the other in the middle. Looking only at −1 would hide the difference.
+
+To decide if two branches are interchangeable, remember two answers. Read the score now and again with one new parent. If both answers match, the scores will agree after every further graft. The last line gives a shortcut. When TreeG is on the left we can leave the right input open.
+
+[Add a parent](https://tertiozhang.github.io/algebra-in-sk/#numbers/tree-states) · [Why seven states suffice and are necessary](../../research/tree_states.md)

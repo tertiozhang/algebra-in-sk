@@ -1794,6 +1794,16 @@
 #mchainLines .chosen { color:white; background:#5045bd }
 #mchainLines .partner { color:white; background:#126953 }
 
+#tsDisplay { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:1rem; margin:1rem 0 }
+#tsGraph { display:block; width:100%; max-width:22rem; margin:auto; background:#f5f6fb; border-radius:.75rem }
+#tsGraph line { stroke:#8d89d6; stroke-width:2.5 }
+#tsGraph text { fill:white; font:600 14px system-ui }
+#tsResult { color:#373092; font-weight:700 }
+#tsRow, #tree-states .logicInputs label { max-width:100%; min-width:0 }
+#tsAdd, #tsReset { border:0; border-radius:.5rem; padding:.5rem .85rem; background:#4942aa; color:white; font:inherit; cursor:pointer }
+#tsAdd:disabled, #tsReset { color:#363481; background:#e8e8fa }
+#tsAdd:disabled { opacity:.6; cursor:default }
+@media(max-width:600px) { #tsDisplay { grid-template-columns:1fr; gap:.15rem } }
 #ebDisplay { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:1rem; margin:1rem 0 }
 #ebGraph { display:block; width:100%; background:#f5f6fb; border-radius:.75rem }
 #ebGraph line { stroke:#7d78ce; stroke-width:2.5 }

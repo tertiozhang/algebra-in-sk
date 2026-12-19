@@ -3131,6 +3131,22 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="tree-states" aria-labelledby="tsTitle">
+          <h2 id="tsTitle">When can one branch replace another?</h2>
+          <p>Start with the same two divisors, 6 and 15. Choose the end or the middle as the root. Both scores start at −1. Add a parent to the highlighted root and watch the answers separate.</p>
+          <div class="logicInputs"><label>Starting tree <select id="tsRow"></select></label>
+            <button id="tsAdd" type="button">Add parent</button><button id="tsReset" type="button">Reset</button></div>
+          <div id="tsDisplay">
+            <svg viewBox="0 0 300 258" id="tsGraph" role="img"></svg>
+            <div><p id="tsRules"></p><p id="tsResult" role="status"></p>
+              <p id="tsTrail"></p><p id="tsHint"></p></div>
+          </div>
+          <details><summary>Why keep seven states for three answers?</summary>
+            <p>The current score and the score after one new parent distinguish all seven states. Equal states survive every further attachment. Three new parents restore the state even though the tree has grown.</p>
+            <pre class="skline" id="tsCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/tree_states.md">Seven branch states and 25 ways to transform them</a>
+        </section>
         <section class="logicLab" id="edge-bound" aria-labelledby="ebTitle">
           <h2 id="ebTitle">How much can six rules overlap?</h2>
           <p>Each dot is a prime. Multiply the two ends of an edge to get a divisor. Take the union of all the lists of multiples. How many copies of their common intersection appear in the final formula?</p>

@@ -65,6 +65,20 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const {run}=Symbolic.treeStates(SK_NUMBERS);
+  const trees=[[],[[]],[[[]]],[[[[],[]]]],[[],[]],[[[],[]]],[[],[[]]]];
+  const scores=[0,1,-1,0,-1,1,0];
+  const table=["BCAEFDG","EGBBGEG","GFCGCFG","EFDBCAG","BGEEGBG","GCFGFCG","GGGGGGG"];
+  for(let i=0;i<7;i++){
+    const a=trees[i];
+    assert.equal(run(a).tag,"ABCDEFG"[i]);
+    assert.equal(run(a).value,scores[i]);
+    assert.equal(run([[[a]]]).tag,run(a).tag);
+    for(let j=0;j<7;j++)assert.equal(run([...a,trees[j]]).tag,table[i][j]);
+  }
+}
+
+{
   const {run,cases}=Symbolic.edgeBound(SK_NUMBERS);
   assert.equal(cases.length,7);
   cases.forEach(({edges,primes},i)=>{

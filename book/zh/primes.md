@@ -3137,3 +3137,55 @@ EdgeOne 走一步，EdgeNeg 把方向调换，EdgeSub 做减法，EdgeTimes 让�
 六条边能得到的最大绝对值是 4。把同样六个点改连成一圈，绝对值就降到 2。试着把图切换一下，看哪些点又可以同时选了。
 
 [切换图形](https://tertiozhang.github.io/algebra-in-sk/#numbers/edge-bound) · [为什么这个计分方法有效](../../research/edge_bound.md)
+
+<a id="tree-states"></a>
+## 77 · 两棵分枝能不能互换？
+
+```text
+TreeA = [a b c d e f g] a
+TreeB = [a b c d e f g] b
+TreeC = [a b c d e f g] c
+TreeD = [a b c d e f g] d
+TreeE = [a b c d e f g] e
+TreeF = [a b c d e f g] f
+TreeG = [a b c d e f g] g
+RowA = [y] y TreeB TreeC TreeA TreeE TreeF TreeD TreeG
+RowB = [y] y TreeE TreeG TreeB TreeB TreeG TreeE TreeG
+RowC = [y] y TreeG TreeF TreeC TreeG TreeC TreeF TreeG
+RowD = [y] y TreeE TreeF TreeD TreeB TreeC TreeA TreeG
+RowE = [y] y TreeB TreeG TreeE TreeE TreeG TreeB TreeG
+RowF = [y] y TreeG TreeC TreeF TreeG TreeF TreeC TreeG
+Graft    = [x y] x (RowA y) (RowB y) (RowC y) (RowD y) (RowE y) (RowF y) TreeG
+NewRoot  = Graft TreeA
+TreeRead = [x z p m] x z p m z m p z
+```
+
+先看最后三行。TreeA 代表一个点。每棵树指定一个连接点，叫作根。Graft x y 在两棵树的根之间画一条线，保留 x 的根。NewRoot 在原来的根上再接一个点，让这个新点当根。TreeRead 读出[上节课的系数](#edge-bound)。
+
+上面七个 Tree 符号各选七个位置中的一个。比如 TreeC 选第三格，所以 Graft 的左边是 TreeC 时，就用 RowC 决定结果。算的时候，只需找到对应的行和格。
+
+把 2、3、5 连成一条链。两条规则是 6 和 15。它们共有的 30 的倍数要减掉一份，系数是 −1。现在加一个新素数 7。
+
+| 根 | 原来的规则 | 新添的规则 | 新的公共交集系数 |
+|---|---|---:|---:|
+| 端点 2 | 6，15 | 14 | 0 |
+| 中点 3 | 6，15 | 21 | +1 |
+
+为什么会变？在第一行，15 和 14 已经包含了全部四种素因子。它们贡献一个减号，全选再贡献一个加号，互相抵消。在第二行，三条规则少一条都会漏掉一种素因子。只有全选时才凑齐，所以只写一个加号。
+
+```text
+Graft TreeA (Graft TreeA TreeA) →* TreeC
+Graft (Graft TreeA TreeA) TreeA →* TreeE
+TreeRead TreeC zero plus minus →* minus
+TreeRead TreeE zero plus minus →* minus
+TreeRead (NewRoot TreeC) zero plus minus →* zero
+TreeRead (NewRoot TreeE) zero plus minus →* plus
+NewRoot (NewRoot (NewRoot TreeC)) →* TreeC
+Graft TreeG unfilled →* TreeG
+```
+
+头两行只改变了括号。第一棵树从端点接出去，第二棵树从中点接出去。单看 −1 就会把它们认成一样。
+
+判断能不能互换，只要记住两个答案。一个是现在的系数，另一个是加一个新根后的系数。两个答案都一样，以后怎样接枝，系数都一样。最后一行还有个捷径。左边已经是 TreeG 时，右边可以先空着。
+
+[试着加一个新根](https://tertiozhang.github.io/algebra-in-sk/#numbers/tree-states) · [为什么七种状态刚好够用](../../research/tree_states.md)
