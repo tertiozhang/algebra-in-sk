@@ -146,6 +146,7 @@ from split_overlaps import terms as split_overlaps_terms
 from four_splits import terms as four_splits_terms
 from split_sums import terms as split_sums_terms
 from split_counts import terms as split_counts_terms
+from short_packs import terms as short_packs_terms
 from response_period import terms as response_period_terms
 from adaptive_probe import terms as adaptive_probe_terms
 from peak_probe import terms as peak_probe_terms
@@ -596,6 +597,7 @@ if __name__ == "__main__":
     numbers["fourSplits"] = four_splits_terms()
     numbers["splitSums"] = split_sums_terms()
     numbers["splitCounts"] = split_counts_terms()
+    numbers["shortPacks"] = short_packs_terms()
     numbers["responsePeriod"] = response_period_terms()
     numbers["adaptiveProbe"] = adaptive_probe_terms()
     numbers["peakProbe"] = peak_probe_terms()

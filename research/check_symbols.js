@@ -65,6 +65,23 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const {run}=Symbolic.shortPacks(SK_NUMBERS);
+  let repairs=0;
+  for(let i=0;i<7;i++)for(let j=0;j<7;j++){
+    const {values,groups,steps}=run(i,j);
+    assert.equal(new Set(values).size,6);
+    for(const a of values)for(let d=2;d*d<=a;d++)assert.notEqual(a%d,0);
+    const good=values.slice(2).some(x=>
+      values.slice(2).some(y=>x!==y&&(values[0]*x*y)%24===1));
+    assert.equal(groups.length,good?2:1);
+    repairs+=groups.length-1;
+    assert.ok(steps>0);
+  }
+  assert.equal(repairs,21);
+  assert.throws(()=>run(0,7),/packing example/);
+}
+
+{
   const {run}=Symbolic.splitCounts(SK_NUMBERS);
   for(const [i,pair] of [[2,2],[1,2],[4,4],[6,6],[3,4],[0,0]].entries()){
     for(const incl of [false,true]){

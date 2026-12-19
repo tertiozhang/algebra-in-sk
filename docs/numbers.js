@@ -4950,6 +4950,26 @@
   })();
 
   (() => {
+    const {run}=Symbolic.shortPacks(SK_NUMBERS),src=SK_NUMBERS.shortPacks;
+    const cap=el("pk24Cap"),pair=el("pk24Pair");
+    src.caps.forEach((row,i)=>cap.add(new Option(row.join(", "),String(i))));
+    src.points.forEach((p,i)=>pair.add(new Option(p+" and "+src.partners[i],String(i))));
+    function show(){
+      const {values,groups,products,steps}=run(+cap.value,+pair.value);
+      el("pk24Answer").textContent=groups.length===2?"Break the pair · two triples":"Keep the pair · one group";
+      el("pk24Input").textContent="Six primes · "+values.join(", ");
+      el("pk24Groups").replaceChildren(...groups.map((g,i)=>{
+        const cell=document.createElement("span");
+        cell.textContent=g.join(" × ")+" = 24 × "+((products[i]-1)/24)+" + 1";
+        return cell;
+      }));
+      el("pk24Cost").textContent="Rearrangement selected in "+steps+" SK steps.";
+    }
+    cap.onchange=pair.onchange=show;
+    show();
+  })();
+
+  (() => {
     const {run}=Symbolic.splitCounts(SK_NUMBERS);
     const menu=el("sctCase"),empty=el("sctEmpty");
     SK_NUMBERS.splitCounts.cases.forEach(({m,blocks},i)=>{

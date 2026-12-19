@@ -3847,3 +3847,51 @@ Count154 Dark f x     →* f x
 只问总数时，左、右互换会让比值互为倒数，可以合并计数。去掉空边，还要分清被去掉的那一份是否合格。在每一步都用固定线性运算更新计数、最后也用线性运算读数的模型中，模 5 的最低需求从 3 个计数器升到了 7 个。这个数描述一类算法，和上面 SK 项的长度是两回事。
 
 [切换开关](https://tertiozhang.github.io/algebra-in-sk/#numbers/split-counts) · [一般证明](../../research/split_counts.md)
+
+<a id="short-packs"></a>
+## 93 · 什么时候该拆开已经配好的一对？
+
+```text
+Pos1 = [a b c d e f g h] a
+Pos5 = [a b c d e f g h] b
+Pos7 = [a b c d e f g h] c
+Pos11 = [a b c d e f g h] d
+Pos13 = [a b c d e f g h] e
+Pos17 = [a b c d e f g h] f
+Pos19 = [a b c d e f g h] g
+Pos23 = [a b c d e f g h] h
+By5 = [i] i Pos5 Pos1 Pos11 Pos7 Pos17 Pos13 Pos23 Pos19
+By7 = [i] i Pos7 Pos11 Pos1 Pos5 Pos19 Pos23 Pos13 Pos17
+By11 = [i] i Pos11 Pos7 Pos5 Pos1 Pos23 Pos19 Pos17 Pos13
+By13 = [i] i Pos13 Pos17 Pos19 Pos23 Pos1 Pos5 Pos7 Pos11
+By17 = [i] i Pos17 Pos13 Pos23 Pos19 Pos5 Pos1 Pos11 Pos7
+By19 = [i] i Pos19 Pos23 Pos13 Pos17 Pos7 Pos11 Pos1 Pos5
+By23 = [i] i Pos23 Pos19 Pos17 Pos13 Pos11 Pos7 Pos5 Pos1
+Fits24 = [p a b] p (a (b Pos1)) Lit Dark Dark Dark Dark Dark Dark Dark
+ViaB   = [p q a b c d h g] h p a b q c d
+ViaC   = [p q a b c d h g] h p a c q b d
+ViaD   = [p q a b c d h g] h p a d q b c
+Stay24 = [p q a b c d h g] g p q a b c d
+Pick24 = [f b c d] f b ViaB (f c ViaC (f d ViaD Stay24))
+Deal24 = [p a] Pick24 (Fits24 p a)
+OnFour = [p] Deal24 p By13 By17 By19 By23
+```
+
+取大于 3 的素数，除以 24 只有八种可能的余数。`Pos5` 选出代表余数 5 的位置。`By5` 表示乘 5，它把这八个位置重新排列。比如 `By5 Pos5` 选中 `Pos1`，因为 5 × 5 = 24 + 1。`Lit = K` 选第一项，`Dark = S K` 选第二项。
+
+```text
+OnFour By5  p q a b c d two one →* two p a b q c d
+OnFour By7  p q a b c d two one →* two p a c q b d
+OnFour By11 p q a b c d two one →* two p a d q b c
+OnFour By13 p q a b c d two one →* one p q a b c d
+```
+
+每组用一至三个数，每个位置最多用一次。各组乘积除以 24 都要余 1，想分出尽可能多的组。看看六个数 5、29、13、17、19、23。5 和 29 已经合格，5 × 29 = 24 × 6 + 1。但余下四个数再怎么挑都凑不出合格的小组。
+
+把六个位置依次叫作 `p q a b c d`。第一行演算给出 `two p a b q c d`。读成两组，就得到 5 × 13 × 17 = 24 × 46 + 1，以及 29 × 19 × 23 = 24 × 528 + 1。
+
+为什么只试三次？先把 5 和 13 放在一起，第三个数只剩 17、19、23 三种选择。六数总积余 1，所以第一组合格，另一组也自动合格。5 和 29 余数相同，谁和 13 同组都行。
+
+`OnFour By5` 本身就是一个重排算子。输入换成六个名字、六个数或六个别的算子，它都照样重排。把开头一对换成 13 和 37，这时余下四个位置中余 13 的可以用 61。最后一行返回 `one`，保留开头那一对就已经最优。
+
+[试试另外六种余数组合](https://tertiozhang.github.io/algebra-in-sk/#numbers/short-packs) · [为什么 8 个数保证两组，9 个数就能保证三组](../../research/short_packs.md)

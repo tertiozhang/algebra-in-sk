@@ -3131,6 +3131,27 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="short-packs" aria-labelledby="pk24Title">
+          <h2 id="pk24Title">When should we break a winning pair?</h2>
+          <p>Choose disjoint groups of up to three primes. Each product must leave remainder 1 on division by 24. The first two primes already work together. Can we do better?</p>
+          <label>Four leftover remainders
+            <select id="pk24Cap"></select>
+          </label>
+          <label>Winning pair
+            <select id="pk24Pair"></select>
+          </label>
+          <div id="pk24Report" role="status">
+            <strong id="pk24Answer"></strong>
+            <p id="pk24Input"></p>
+            <div id="pk24Groups"></div>
+            <small id="pk24Cost"></small>
+          </div>
+          <details><summary>Why are three tests enough?</summary>
+            <p>The four leftovers multiply to 1 modulo 24 but contain no winning triple. To make two triples, put one prime from the pair with the first leftover. Try each of the three possible partners. If one triple works, the other works automatically because all six multiply to 1 modulo 24.</p>
+            <p>SK chooses a rearrangement and applies it to six position labels. The displayed products check the result. If a leftover repeats a remainder from the pair, a different prime represents it.</p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/short_packs.md">Why 8 primes above 3 guarantee two groups and 9 guarantee three</a>
+        </section>
         <section class="logicLab" id="split-counts" aria-labelledby="sctTitle">
           <h2 id="sctTitle">How many split sums pass?</h2>
           <p>Try 66 and 154 with divisor 5. Both give two hits if one side can be empty. The empty product is 1. Which number loses a hit when both groups must contain a prime?</p>

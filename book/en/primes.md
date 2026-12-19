@@ -3847,3 +3847,51 @@ Count154 Dark f x     →* f x
 When counting all choices we can group a ratio with its inverse by swapping sides. Removing the empty side requires remembering whether that particular split passes. In a model with fixed linear updates per input and linear readout, the minimum for divisor 5 rises from 3 counters to 7. These numbers describe a class of algorithms. The SK terms above have their own costs.
 
 [Toggle the switch](https://tertiozhang.github.io/algebra-in-sk/#numbers/split-counts) · [General proof](../../research/split_counts.md)
+
+<a id="short-packs"></a>
+## 93 · When should we break a winning pair?
+
+```text
+Pos1 = [a b c d e f g h] a
+Pos5 = [a b c d e f g h] b
+Pos7 = [a b c d e f g h] c
+Pos11 = [a b c d e f g h] d
+Pos13 = [a b c d e f g h] e
+Pos17 = [a b c d e f g h] f
+Pos19 = [a b c d e f g h] g
+Pos23 = [a b c d e f g h] h
+By5 = [i] i Pos5 Pos1 Pos11 Pos7 Pos17 Pos13 Pos23 Pos19
+By7 = [i] i Pos7 Pos11 Pos1 Pos5 Pos19 Pos23 Pos13 Pos17
+By11 = [i] i Pos11 Pos7 Pos5 Pos1 Pos23 Pos19 Pos17 Pos13
+By13 = [i] i Pos13 Pos17 Pos19 Pos23 Pos1 Pos5 Pos7 Pos11
+By17 = [i] i Pos17 Pos13 Pos23 Pos19 Pos5 Pos1 Pos11 Pos7
+By19 = [i] i Pos19 Pos23 Pos13 Pos17 Pos7 Pos11 Pos1 Pos5
+By23 = [i] i Pos23 Pos19 Pos17 Pos13 Pos11 Pos7 Pos5 Pos1
+Fits24 = [p a b] p (a (b Pos1)) Lit Dark Dark Dark Dark Dark Dark Dark
+ViaB   = [p q a b c d h g] h p a b q c d
+ViaC   = [p q a b c d h g] h p a c q b d
+ViaD   = [p q a b c d h g] h p a d q b c
+Stay24 = [p q a b c d h g] g p q a b c d
+Pick24 = [f b c d] f b ViaB (f c ViaC (f d ViaD Stay24))
+Deal24 = [p a] Pick24 (Fits24 p a)
+OnFour = [p] Deal24 p By13 By17 By19 By23
+```
+
+A prime above 3 can leave just eight possible remainders on division by 24. `Pos5` selects the position for remainder 5. `By5` multiplies by 5 by rearranging the eight positions. For instance `By5 Pos5` selects `Pos1` since 5 × 5 = 24 + 1. As before, `Lit = K` chooses the first argument and `Dark = S K` the second.
+
+```text
+OnFour By5  p q a b c d two one →* two p a b q c d
+OnFour By7  p q a b c d two one →* two p a c q b d
+OnFour By11 p q a b c d two one →* two p a d q b c
+OnFour By13 p q a b c d two one →* one p q a b c d
+```
+
+Make as many groups as possible. Use one to three entries per group and each position at most once. Each product must leave remainder 1 on division by 24. Try 5, 29, 13, 17, 19 and 23. The first two already work since 5 × 29 = 24 × 6 + 1. The four leftovers cannot form another winning group of the allowed size.
+
+Label the positions `p q a b c d`. The first calculation gives `two p a b q c d`. Reading off the two groups gives 5 × 13 × 17 = 24 × 46 + 1 and 29 × 19 × 23 = 24 × 528 + 1.
+
+Why only three tests? Put 5 with 13. The third entry must be 17, 19 or 23. All six together leave remainder 1, so success for the first triple guarantees success for the other. Since 5 and 29 have the same remainder, either can go with 13.
+
+`OnFour By5` is itself a rearrangement operator. It can rearrange six names, six numbers or six other operators. Replace the opening pair with 13 and 37, using 61 for the leftover of remainder 13. The last calculation returns `one`. Keeping the original pair is optimal here.
+
+[Try other leftovers](https://tertiozhang.github.io/algebra-in-sk/#numbers/short-packs) · [Why eight primes above 3 guarantee two groups and nine guarantee three](../../research/short_packs.md)
