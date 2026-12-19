@@ -4950,6 +4950,39 @@
   })();
 
   (() => {
+    const {run}=Symbolic.prefixMeet(SK_NUMBERS);
+    const menu=el("pm32Choice"),next=el("pm32Next"),reset=el("pm32Reset");
+    SK_NUMBERS.prefixMeet.cases.forEach(({p,q,x,y},i)=>{
+      menu.add(new Option("Bases "+p+" and "+q+" · "+x+" and "+y,String(i)));
+    });
+    menu.value="1";
+    let index,data;
+    function draw(){
+      const {p,q,frames,answer,cost}=data;
+      const frame=frames[index], done=index===frames.length-1;
+      el("pm32Step").textContent="Step "+index+" of "+(frames.length-1);
+      for(const [s,b] of [p,q].entries()){
+        const a=frame.lo[s],z=frame.hi[s];
+        el(s?"pm32Right":"pm32Left").textContent="Base "+b+" · "+a.toString(b)+" to "+z.toString(b)+
+          " (decimal "+a+" to "+z+")";
+      }
+      const {a,b,t,w,base,take}=frame;
+      el("pm32Why").textContent=index===0?
+        "Try the largest remaining place first. Some integers inside these ranges are forbidden.":
+        "Base "+base+" · "+(take?"Add ":"Skip ")+w+". Without it, "+a+" + "+t+
+        " = "+(a+t)+(take?" falls short of ":" reaches ")+b+".";
+      el("pm32Result").textContent=done?"First shared number · "+answer+
+        " · "+cost.toLocaleString("en")+" SK steps for the complete term.":"The two ranges still overlap.";
+      next.disabled=done;
+      reset.disabled=index===0;
+    }
+    menu.onchange=()=>{data=run(+menu.value);index=0;draw();};
+    next.onclick=()=>{index++;draw();};
+    reset.onclick=()=>{index=0;draw();};
+    menu.onchange();
+  })();
+
+  (() => {
     const {run}=Symbolic.digitNeighbors(SK_NUMBERS);
     const prime=el("dn31Prime"),high=el("dn31High"),low=el("dn31Low");
     function show(){

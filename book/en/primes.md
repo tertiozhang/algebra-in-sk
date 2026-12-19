@@ -4320,3 +4320,57 @@ Each digit carries a row of numbers and a way to select a position. `A2` carries
 This works for a base-11 string of any length. Regroup the factors. Each digit contributes one factor, and each neighboring pair contributes another depending only on the sum of the two digits. Put a zero at both ends. Reversal keeps the same digits and the same adjacent sums in reverse order. [The proof](../../research/digit_weights.md#reversal-is-exact-at-just-one-prime) gives the individual factors.
 
 Try 13 with digits 1 and 3 on the [interactive page](https://tertiozhang.github.io/algebra-in-sk/#numbers/digit-neighbors). The remainder is 0. Swap them and it becomes 10. Changing the prime also changes the digit table.
+
+<a id="prefix-meet"></a>
+## 103 · One number, two ways to fill the blanks
+
+```text
+I = S K K
+B = S (K S) K
+0 = K I
+1 = I
+N = S B
+Add = B S (B B)
+T = S (K (S I)) K
+D = K 0
+Le = [a b] a T 0 (b T D) (K K) 0
+C = [f x y] f y x
+Move = [w t f x y] Le y (Add x t) (f x y) (f (Add x w) y)
+
+Last = Move 1 0 K
+Third = C (Move 1 0 (C Last))
+Second = C (Move 1 1 (C Third))
+Meet = Move 3 1 Second
+```
+
+```text
+Move 3 1 K 9 10 f x →* f (f (f (f (f (f (f (f (f x))))))))
+Move 3 1 K 9 12 f x →* f (f (f (f (f (f (f (f (f (f (f (f x)))))))))))
+Meet 9 10 f x →* f (f (f (f (f (f (f (f (f (f x)))))))))
+```
+
+Write the larger numbers by applying `N` to 1 repeatedly. For instance, 3 means `N (N 1)`. `Add` adds, `Le` selects the first answer when the left side is at most the right, and `C` exchanges two inputs.
+
+- In base three, write `1□□`. Each blank can be 0 or 1. The first digit is worth 9. We may add a 3 and a 1.
+- In base five, write `2□`. The blank can be 0, 1 or 2. The first digit is worth 10. We may add two ones.
+
+Can we fill both rows to make the same number? What is the smallest possible answer?
+
+The first row can give 9, 10, 12 or 13. The second can give 10, 11 or 12. Both 10 and 12 work. Now try to reach 10 without listing all the possibilities.
+
+`Move w t f x y` makes one choice. The two rows start at `x` and `y`. The first row can add `w`. If we skip it, the most we can still add to that row is `t`. If `x + t` reaches `y`, skip. Otherwise we must add. Pass the two new starting numbers to the next step `f`. The first two calculations above use `K` to read just the new first number.
+
+| Choice | Farthest reach if skipped | New starting numbers |
+|---|---|---|
+| The 3 in base three | 9 + 1 = 10 reaches 10 | 9 and 10 |
+| First 1 in base five | 10 + 1 = 11 reaches 9 | 9 and 10 |
+| Second 1 in base five | 10 + 0 = 10 reaches 9 | 9 and 10 |
+| The 1 in base three | 9 + 0 = 9 falls short of 10 | 10 and 10 |
+
+When the second row takes a turn, `C` puts it first and then restores the order. We end up with `101` in base three and `20` in base five. Both mean ten. Count the copies of `f` in the last answer. There are ten.
+
+**Why trust the rule?** The first row cannot even make 11, although it lies between 9 and 13. The key is to process both rows together, largest place value first. At each choice, the remaining increments on the two sides together can cover the gap between taking and skipping. [The proof](../../research/prefix_meet.md#when-an-interval-test-is-exact) gives the precise conditions.
+
+**Where are the primes?** Adding ten to itself produces no carry in either base. Consequently the 184,756 ways to choose 10 objects out of 20 form a count divisible by neither 3 nor 5.
+
+[Try the four choices or a larger example](https://tertiozhang.github.io/algebra-in-sk/#numbers/prefix-meet)

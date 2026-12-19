@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=primes13">
-  <script defer src="actions.js?v=primes13"></script>
-  <script defer src="symbols.js?v=primes13"></script>
-  <script defer src="numbers.js?v=primes13"></script>
-  <script defer src="atlas.js?v=primes13"></script>
+  <link rel="stylesheet" href="lesson.css?v=primes14">
+  <script defer src="actions.js?v=primes14"></script>
+  <script defer src="symbols.js?v=primes14"></script>
+  <script defer src="numbers.js?v=primes14"></script>
+  <script defer src="atlas.js?v=primes14"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -3130,6 +3130,26 @@ End reading = Ends d (L−d) R</div>
             <pre class="skline" id="mqCode"></pre>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
+        </section>
+        <section class="logicLab" id="prefix-meet" aria-labelledby="pm32Title">
+          <h2 id="pm32Title">One number in two bases</h2>
+          <p>In each base, allow only digits below half the base. Fill the remaining places to find the smallest shared number. Its central binomial coefficient avoids both primes.</p>
+          <label>Starting ranges
+            <select id="pm32Choice"></select>
+          </label>
+          <div id="pm32Report" role="status">
+            <strong id="pm32Step"></strong>
+            <p id="pm32Left"></p>
+            <p id="pm32Right"></p>
+            <p id="pm32Why"></p>
+            <small id="pm32Result"></small>
+          </div>
+          <button type="button" id="pm32Next">Next place value</button>
+          <button type="button" id="pm32Reset">Start over</button>
+          <details><summary>Why can we skip a choice?</summary>
+            <p>A range may have holes. Here the remaining place values from both bases are processed together, largest first. A place can appear more than once. In this order any two overlapping ranges have a shared completion. Keep the smaller choice whenever it still reaches the other range.</p>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prefix_meet.md">The overlap proof and a three-base counterexample</a>
+          </details>
         </section>
         <section class="logicLab" id="digit-neighbors" aria-labelledby="dn31Title">
           <h2 id="dn31Title">When digits test each other</h2>

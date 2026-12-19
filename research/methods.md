@@ -2,7 +2,7 @@
 
 [计算捷径和适用条件](shortcuts.md) · [验证入口](../verify.py) · [研究日志](../研究日志.md)
 
-按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-20 本次整理时 `verify.py` 列出的 401 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
+按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-20 本次整理时 `verify.py` 列出的 402 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
 
 在浏览器里查中文关键词或模块名。本地可在仓库根目录运行 `rg -i '进位|carry|kummer' research/{shortcuts,methods}.md`。特殊入口另见[通用合成](synthesize.py)、[联立方程](equation_holes.md)、[峰值项大小](reduction_peak.md)、[交替取整](alternating_rounds.md)、[盒子的分解长度](box_lengths.md)和[原生后端](../native/README.md)。
 
@@ -132,6 +132,7 @@
 | 模 24 乘积余 1，怎样分出最多的短组 | [short_packs](short_packs.py) | [拆对规则与保证组数的精确门槛](short_packs.md) |
 | 因数和的最大缺口怎样用最少的牌填平 | [divisor_gaps](divisor_gaps.py) | [同时最小化张数与面值](divisor_gaps.md) |
 | 因数和的不同表示之间最少要进退位几次 | [divisor_moves](divisor_moves.py) | [整副换牌、最短路与中位点](divisor_moves.md) |
+| 两种进制填出最小共同解 | [prefix_meet](prefix_meet.py) | [重叠判据、下一个解与排除区间](prefix_meet.md) |
 | 交换数位后余数相同吗 | [digit_weights](digit_weights.py) | [倒序对称与非零余数分布](digit_weights.md) |
 | 相邻数位直接做整除检查 | [digit_neighbors](digit_neighbors.py) | [两种读法的状态下界与可逆编码](digit_neighbors.md) |
 | 平衡阶乘比要查几次 | [factorial_tests](factorial_tests.py) | [进位集合、最少素数检查与最小通用输入](factorial_tests.md) |

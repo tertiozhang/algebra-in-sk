@@ -152,6 +152,7 @@ from divisor_moves import terms as divisor_moves_terms
 from prime_reserve import terms as prime_reserve_terms
 from pair_clues import terms as pair_clues_terms
 from prime_spacing import terms as prime_spacing_terms
+from prefix_meet import terms as prefix_meet_terms
 from digit_weights import terms as digit_weights_terms
 from digit_neighbors import terms as digit_neighbors_terms
 from factorial_tests import terms as factorial_tests_terms
@@ -611,6 +612,7 @@ if __name__ == "__main__":
     numbers["primeReserve"] = prime_reserve_terms()
     numbers["pairClues"] = pair_clues_terms()
     numbers["primeSpacing"] = prime_spacing_terms()
+    numbers["prefixMeet"] = prefix_meet_terms()
     numbers["digitWeights"] = digit_weights_terms()
     numbers["digitNeighbors"] = digit_neighbors_terms()
     numbers["factorialTests"] = factorial_tests_terms()

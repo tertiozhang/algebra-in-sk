@@ -17,6 +17,7 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
     assert.ok(!ids.has(name),"Duplicated HTML id "+name);
     ids.add(name);
   }
+  assert.ok(ids.has("prefix-meet"));
   assert.ok(ids.has("digit-neighbors"));
   assert.ok(ids.has("prime-memory"));
   assert.ok(ids.has("prime-checksum"));
@@ -66,6 +67,23 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("strict-means"));
   assert.ok(ids.has("proof-words"));
   assert.ok(ids.has("hidden-proof"));
+}
+
+{
+  const {run}=Symbolic.prefixMeet(SK_NUMBERS);
+  for(const [index,want] of [10,108,120,150].entries()){
+    const {p,q,frames,answer,cost}=run(index);
+    const valid=(n,b)=>[...n.toString(b)].every(d=>+d<=Math.floor(b/2));
+    const {lo,hi}=frames[0];
+    const hits=[];
+    for(let n=Math.max(...lo);n<=Math.min(...hi);n++)
+      if(valid(n,p)&&valid(n,q))hits.push(n);
+    assert.equal(hits[0],want);
+    assert.equal(answer,want);
+    for(const f of frames)for(let i=0;i<2;i++)assert.ok(f.lo[i]<=answer&&answer<=f.hi[i]);
+    assert.ok(cost>0&&cost<300000);
+  }
+  assert.throws(()=>run(4),/Invalid pair/);
 }
 
 {
