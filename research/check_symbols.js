@@ -65,6 +65,22 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const {run}=Symbolic.unitaryLamps(SK_NUMBERS);
+  for(const [i,m] of [[0,4],[1,9],[2,36]]){
+    for(const z of [5,41,205,13,65,25,61]){
+      const {proxy,rows,records,steps}=run(i,z);
+      const wanted=[13,41].find(u=>u%m===5%m&&5*u%m===z%m);
+      assert.equal(proxy?.[0],wanted);
+      assert.equal(records.length,[1,5,6][i]);
+      assert.ok(steps>0&&steps<=100000);
+      for(const x of rows)for(const y of rows)
+        assert.equal(x.bits.join("")===y.bits.join(""),x.a%m===y.a%m);
+    }
+  }
+  assert.throws(()=>run(2,0),/coprime/);
+}
+
+{
   const {run}=Symbolic.finiteViews(SK_NUMBERS);
   for(let i=0;i<6;i++){
     const {cap,z,left,right,rows,ok,steps}=run(i);

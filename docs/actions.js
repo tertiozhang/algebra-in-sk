@@ -23442,6 +23442,233 @@ const SK_NUMBERS = {
       }
     ]
   },
+  "unitaryLamps": {
+    "values": [
+      5,
+      41,
+      205,
+      13,
+      65,
+      25,
+      61
+    ],
+    "pairs": [
+      [
+        13,
+        65
+      ],
+      [
+        41,
+        205
+      ]
+    ],
+    "choices": "((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))) ((S ((S ((S K) K)) (K (K (K (K ((S (K K)) ((S (K K)) K)))))))) (K (K (K (K (K ((S (K K)) K)))))))) ((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))) ((S ((S ((S K) K)) (K (K ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) K)))))))) (K (K (K ((S (K K)) ((S (K K)) ((S (K K)) K)))))))) (S K)))",
+    "find": "((S (K (S (K (S (K (S ((S K) K)))))))) ((S (K (S (K (S (K K)))))) ((S (K (S (K (S (K (S ((S (K S)) K)))))))) ((S (K (S (K (S (K K)))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) ((S (K (S (K (S (K (S (K (S (K S)))))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K K)))))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S ((S (K S)) ((S ((S (K S)) K)) (K ((S ((S (K S)) (S (K S)))) (K (K (K (S K))))))))) (K (K K)))))))) (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S (K ((S S) (K ((S ((S ((S K) K)) (K (S K)))) (K K)))))))) ((S (K (S ((S K) K)))) K)))))) (K ((S (K (S ((S K) K)))) K)))))))))))))) ((S (K K)) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K S)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S ((S (K S)) ((S ((S (K S)) K)) (K ((S ((S (K S)) (S (K S)))) (K (K (K (S K))))))))) (K (K K)))))))) (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S (K ((S S) (K ((S ((S ((S K) K)) (K (S K)))) (K K)))))))) ((S (K (S ((S K) K)))) K)))))) (K ((S (K (S ((S K) K)))) K)))))))))) (K (K K))))))))) (K (K ((S (K K)) K)))))))))))) (K (K (K ((S (K K)) K)))))))))",
+    "labels": [
+      "((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) K)))))",
+      "(K ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) K)))))",
+      "(K (K ((S (K K)) ((S (K K)) ((S (K K)) K)))))",
+      "(K (K (K ((S (K K)) ((S (K K)) K)))))",
+      "(K (K (K (K ((S (K K)) K)))))",
+      "(K (K (K (K (K K)))))",
+      "(K (K (K (K (K (K ((S K) K)))))))"
+    ],
+    "modes": [
+      {
+        "axes": [
+          2
+        ],
+        "probes": "((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))) ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K K))) (K K))) (K K))) (K K))) (K K))) (K K))) (S K))",
+        "records": [
+          {
+            "p": 2,
+            "tag": 17,
+            "t": 3,
+            "bits": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "axes": [
+          3
+        ],
+        "probes": "((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))) ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K (S K)))) (K (S K)))) (K (S K)))) (K (S K)))) (K (S K)))) (K (S K)))) (K (S K)))) ((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))) ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K (S K)))) (K (S K)))) (K (S K)))) (K (S K)))) (K K))) (K (S K)))) (K (S K)))) ((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))) ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K (S K)))) (K (S K)))) (K (S K)))) (K K))) (K (S K)))) (K (S K)))) (K (S K)))) ((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))) ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K K))) (K (S K)))) (K (S K)))) (K (S K)))) (K (S K)))) (K (S K)))) ((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))) ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K (S K)))) (K (S K)))) (K K))) (K (S K)))) (K (S K)))) (K K))) (K K))) (S K))))))",
+        "records": [
+          {
+            "p": 3,
+            "tag": 19,
+            "t": 8,
+            "bits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "p": 3,
+            "tag": 11,
+            "t": 58,
+            "bits": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "p": 3,
+            "tag": 31,
+            "t": 2,
+            "bits": [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "p": 3,
+            "tag": 23,
+            "t": 16,
+            "bits": [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "p": 3,
+            "tag": 7,
+            "t": 32,
+            "bits": [
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "axes": [
+          2,
+          3
+        ],
+        "probes": "((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))) ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K K))) (K K))) (K K))) (K K))) (K K))) (K K))) ((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))) ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K (S K)))) (K (S K)))) (K (S K)))) (K (S K)))) (K (S K)))) (K (S K)))) (K (S K)))) ((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))) ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K (S K)))) (K (S K)))) (K (S K)))) (K (S K)))) (K K))) (K (S K)))) (K (S K)))) ((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))) ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K (S K)))) (K (S K)))) (K (S K)))) (K K))) (K (S K)))) (K (S K)))) (K (S K)))) ((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))) ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K K))) (K (S K)))) (K (S K)))) (K (S K)))) (K (S K)))) (K (S K)))) ((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))) ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K (S K)))) (K (S K)))) (K K))) (K (S K)))) (K (S K)))) (K K))) (K K))) (S K)))))))",
+        "records": [
+          {
+            "p": 2,
+            "tag": 17,
+            "t": 3,
+            "bits": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "p": 3,
+            "tag": 19,
+            "t": 8,
+            "bits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "p": 3,
+            "tag": 11,
+            "t": 58,
+            "bits": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "p": 3,
+            "tag": 31,
+            "t": 2,
+            "bits": [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "p": 3,
+            "tag": 23,
+            "t": 16,
+            "bits": [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "p": 3,
+            "tag": 7,
+            "t": 32,
+            "bits": [
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    ]
+  },
   "responsePeriod": {
     "xor": "((S ((S (K S)) ((S ((S (K S)) K)) (K ((S ((S ((S K) K)) (K (K ((S K) K))))) (K K)))))) (K ((S K) K)))",
     "pair": "((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))",

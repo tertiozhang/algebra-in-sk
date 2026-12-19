@@ -3620,3 +3620,50 @@ ViewAll ViewEnd yes no →* yes
 **什么时候可以停？** 如果拿到三张卡各自的完整约数清单，就能算清每个素数的层数并判定乘法。如果只能一对一对问，后面可能还藏着约数。答案最终会稳定，但程序无法对所有可能的编号方式都保证在有限次询问后停下来并给出正确答案。[一般证明](../../research/finite_views.md)说明为什么换一种提问顺序也无法解决这个困难。
 
 **两个证人可能看了同一盏灯。** 还记得第 85 课的 t 和 3t 吗？只要 t 是奇数，两盏不可能都亮。假如 3 上的灯被人从灭改成亮，试 t = 1 看到 1 和 3 都亮，试 t = 3 又看到 3 和 9 都亮。两次成功只靠同一个错误。已知最多有一盏灯出错时，要找两次成功且用到的灯完全不重叠，才能排除这种解释。
+
+<a id="unitary-lamps"></a>
+## 88 · 只给互素的乘法，能算 5 × 5 吗？
+
+```text
+SameDot = [a b] a b (b Dark Lit)
+AgreeOn = [l x y] EveryLit l ([t] SameDot (t x) (t y))
+TryPair = [l y z g u v] AgreeOn l y u (AgreeOn l z v u g) g
+FindFit = [l y z h d] h ([r g] r (TryPair l y z g)) d
+Card5   = [a b c d e f g] a
+Card41  = [a b c d e f g] b
+Card205 = [a b c d e f g] c
+Card13  = [a b c d e f g] d
+Card65  = [a b c d e f g] e
+Card25  = [a b c d e f g] f
+Card61  = [a b c d e f g] g
+Offers  = LampPut ([f] f Card13 Card65) (LampPut ([f] f Card41 Card205) Dark)
+Dot3    = [b] b Lit Lit Lit Lit Lit Lit Lit
+Dot8    = [b] b Dark Dark Dark Dark Dark Dark Dark
+Dot58   = [b] b Dark Dark Dark Dark Lit Dark Dark
+Dot2    = [b] b Dark Dark Dark Lit Dark Dark Dark
+Dot16   = [b] b Lit Lit Dark Dark Dark Dark Dark
+Dot32   = [b] b Dark Dark Lit Dark Dark Lit Lit
+Only4   = LampPut Dot3 Dark
+Both49  = LampPut Dot3 (LampPut Dot8 (LampPut Dot58 (LampPut Dot2 (LampPut Dot16 (LampPut Dot32 Dark)))))
+ShowFit = [l z n x y] FindFit l Card5 z Offers ([a b c d e f g] n) n y n x n n n
+```
+
+这一次，只有两个数除了 1 以外没有共同约数时，才给出它们的乘积。这叫互素。例如，表里能读到 5 × 13 = 65、5 × 41 = 205。5 和 5 有共同约数 5，表里没有这一项。Offers 存着上面两组可用的替换。
+
+**先假装只看余数。** 5 和 13 除以 4 都余 1。用 13 暂时代替第二个 5，得到 65。它除以 4 余 1，和我们猜的 25 一样。可是 5 和 13 除以 9 分别余 5 和 4。这次得换成 41。它除以 4 余 1，除以 9 余 5，都与 5 相同。算出 205，除以 4、9 分别余 1、7，恰好也和 25 相同。
+
+**从哪里读余数？** 还用第 85 课的灯。这次只让它们告诉我们哪些数看起来一样。Card5 到 Card61 是七个选位置的动作，次序为 5、41、205、13、65、25、61。比如 Dot32 把每张卡的数乘上 32，看后一个数是否含有大于 1 的平方因子。七张卡都和 32 互素，乘积可以查表。25 × 32 + 1 = 801，205 × 32 + 1 = 6561，都能被 9 整除。两盏灯都灭。
+
+这里把“灯灭”记为命中，所以 Dot32 的第三、第六格都填 Lit，表示选第一个分支。Dark 选第二个分支。LampPut 和 EveryLit 沿用第 86 课。SameDot 对照一个位置，AgreeOn 对照全部位置。TryPair 先看替身是否像 5，再看相应乘积是否像候选答案。FindFit 按顺序试，全部不合适就返回给定的默认值。
+
+```text
+ShowFit Only4  Card25 none use13 use41 →* use13
+ShowFit Both49 Card25 none use13 use41 →* use41
+ShowFit Both49 Card13 none use13 use41 →* none
+ShowFit Both49 Card65 none use13 use41 →* none
+ShowFit Both49 Card61 none use13 use41 →* use41
+```
+
+[试一试 61](https://tertiozhang.github.io/algebra-in-sk/#numbers/unitary-lamps)。它也通过了，因为它比 25 多 36，而 36 正好能被 4 和 9 整除。65 却通不过，虽然它确实是表里的一项乘积，但给出它的 13 没能通过第二种余数检查。
+
+这里的六个位置专门为这七张卡选取。对其他数，直接照搬这些位置可能出错。[一般证明](../../research/unitary_lamps.md)说明怎样只用互素分拆和一类灯来表达余数相同。让所有适用的素数都参与检验，就能把完整乘法定义出来。

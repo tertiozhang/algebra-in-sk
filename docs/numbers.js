@@ -4950,6 +4950,35 @@
   })();
 
   (() => {
+    const {run}=Symbolic.unitaryLamps(SK_NUMBERS);
+    const menu=el("utyMode"),candidate=el("utyNumber");
+    function show(){
+      const z=+candidate.value;
+      const {rows,records,proxy,steps}=run(+menu.value,z);
+      const table=el("utyTable");
+      table.style.gridTemplateColumns="auto repeat("+records.length+",minmax(0,1fr))";
+      table.replaceChildren();
+      function cell(text,on=false){
+        const item=document.createElement("span");
+        item.textContent=text;
+        if(on)item.className="utyDark";
+        table.append(item);
+      }
+      cell("a");
+      records.forEach(({t})=>cell(t));
+      for(const {a,bits} of rows){
+        cell(a);
+        bits.forEach(b=>cell(b?"●":"○",b));
+      }
+      el("utyLegend").textContent="Columns show multipliers t. Each row is a number a. A filled dot means the lamp at a × t is off.";
+      el("utyStatus").textContent=(proxy?"Fits these tests · "+proxy[0]+" matches 5 and "+proxy[1]+" matches "+z+
+        ". Other answers may also fit.":"No match · Neither coprime pair works for "+z+".")+" · "+steps+" SK steps";
+    }
+    menu.onchange=candidate.onchange=show;
+    show();
+  })();
+
+  (() => {
     const {run}=Symbolic.finiteViews(SK_NUMBERS);
     const menu=el("vwsMenu");
     function show(){

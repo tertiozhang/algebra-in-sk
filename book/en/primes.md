@@ -3620,3 +3620,50 @@ Finally try the correct answer, label 784. We have 28 = 7 × 2 × 2 and 784 = 7 
 **When can we stop?** Complete divisor lists for the three cards let us count every prime level and decide the product. Pairwise questions can leave a divisor hidden. Guesses can eventually settle, yet no program using these questions and lamps can always stop with a correct answer for every labeling. The [general proof](../../research/finite_views.md) covers adaptive questions too.
 
 **Two witnesses can share a lamp.** Remember t and 3t from lesson 85? For odd t their lamps cannot both be on. Switch just the lamp at 3 from off to on. Now t = 1 sees lights at 1 and 3, and t = 3 sees lights at 3 and 9. One error explains both successes. If at most one lamp is wrong, two successes using disjoint sets of lamps rule out that explanation.
+
+<a id="unitary-lamps"></a>
+## 88 · How can we square 5 with only coprime products?
+
+```text
+SameDot = [a b] a b (b Dark Lit)
+AgreeOn = [l x y] EveryLit l ([t] SameDot (t x) (t y))
+TryPair = [l y z g u v] AgreeOn l y u (AgreeOn l z v u g) g
+FindFit = [l y z h d] h ([r g] r (TryPair l y z g)) d
+Card5   = [a b c d e f g] a
+Card41  = [a b c d e f g] b
+Card205 = [a b c d e f g] c
+Card13  = [a b c d e f g] d
+Card65  = [a b c d e f g] e
+Card25  = [a b c d e f g] f
+Card61  = [a b c d e f g] g
+Offers  = LampPut ([f] f Card13 Card65) (LampPut ([f] f Card41 Card205) Dark)
+Dot3    = [b] b Lit Lit Lit Lit Lit Lit Lit
+Dot8    = [b] b Dark Dark Dark Dark Dark Dark Dark
+Dot58   = [b] b Dark Dark Dark Dark Lit Dark Dark
+Dot2    = [b] b Dark Dark Dark Lit Dark Dark Dark
+Dot16   = [b] b Lit Lit Dark Dark Dark Dark Dark
+Dot32   = [b] b Dark Dark Lit Dark Dark Lit Lit
+Only4   = LampPut Dot3 Dark
+Both49  = LampPut Dot3 (LampPut Dot8 (LampPut Dot58 (LampPut Dot2 (LampPut Dot16 (LampPut Dot32 Dark)))))
+ShowFit = [l z n x y] FindFit l Card5 z Offers ([a b c d e f g] n) n y n x n n n
+```
+
+This table supplies a product when its two factors share no divisor greater than 1. Such factors are called coprime. We can read 5 × 13 = 65 and 5 × 41 = 205. Two copies of 5 share the divisor 5, so their product is missing. Offers stores the two available substitutions.
+
+**First imagine seeing only remainders.** Both 5 and 13 leave 1 on division by 4. Substitute 13 for the second 5 to get 65. That leaves 1 too, just like our guess 25. But 5 and 13 leave 5 and 4 on division by 9. Now try 41. Its remainders on division by 4 and 9 are 1 and 5, just like those of 5. Its product 205 leaves 1 and 7, just like 25.
+
+**Where do the comparisons come from?** Use the lamps of lesson 85 to tell which cards look alike. Card5 through Card61 are seven selectors in the order 5, 41, 205, 13, 65, 25, 61. Dot32 multiplies the card value by 32 and asks whether the successor has a square factor greater than 1. All seven values are coprime to 32, so these products are available. Both 25 × 32 + 1 = 801 and 205 × 32 + 1 = 6561 are divisible by 9. Both lamps go out.
+
+We count an unlit lamp as a hit. That is why positions three and six in Dot32 contain Lit, meaning take the first branch. Dark takes the second branch. Reuse LampPut and EveryLit from lesson 86. SameDot compares one position and AgreeOn compares every position. TryPair checks whether the substitute looks like 5 and whether its product looks like the proposed answer. FindFit tries the pairs in order and returns a supplied default if none fits.
+
+```text
+ShowFit Only4  Card25 none use13 use41 →* use13
+ShowFit Both49 Card25 none use13 use41 →* use41
+ShowFit Both49 Card13 none use13 use41 →* none
+ShowFit Both49 Card65 none use13 use41 →* none
+ShowFit Both49 Card61 none use13 use41 →* use41
+```
+
+[Try 61](https://tertiozhang.github.io/algebra-in-sk/#numbers/unitary-lamps). It passes too. The difference from 25 is 36, divisible by both 4 and 9. In contrast 65 fails even though it occurs in the product table. Its partner 13 failed the second remainder comparison.
+
+The six positions were chosen for these seven cards. Reusing them for arbitrary numbers can give wrong answers. The [general proof](../../research/unitary_lamps.md) expresses agreement of remainders using just coprime splits and one kind of lamp. Testing across all eligible primes defines the entire multiplication table.

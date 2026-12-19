@@ -3131,6 +3131,32 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="unitary-lamps" aria-labelledby="utyTitle">
+          <h2 id="utyTitle">How can we square 5 if only coprime products are given?</h2>
+          <p>The table gives 5 × 13 = 65 and 5 × 41 = 205. It hides 5 × 5. SK tries replacing the second 5 with 13, then 41. The replacement must look like 5 and its product must look like your proposed square.</p>
+          <div id="utyControls">
+            <label>Compare by
+              <select id="utyMode">
+                <option value="0">Remainders modulo 4</option>
+                <option value="1">Remainders modulo 9</option>
+                <option value="2" selected>Both tests</option>
+              </select>
+            </label>
+            <label>Proposed square
+              <select id="utyNumber">
+                <option>25</option><option>13</option><option>61</option><option>65</option>
+              </select>
+            </label>
+          </div>
+          <p id="utyStatus" role="status"></p>
+          <p id="utyLegend"></p>
+          <div id="utyTable"></div>
+          <details><summary>What does a dark lamp tell us?</summary>
+            <p>Each column uses one multiplier t. A lamp goes dark when the next number after a × t contains a square factor. For t = 32, the successors of 25 × 32 and 205 × 32 are 801 and 6561, both multiples of 9.</p>
+            <p>The chosen columns reproduce the remainder comparisons on these seven rows. The browser verifies the lamps and SK searches the two supplied pairs. Try 61. It passes both tests alongside 25, so agreement here cannot prove equality. The theorem ranges over all eligible primes.</p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/unitary_lamps.md">How to recover all products using only coprime splits and lamps</a>
+        </section>
         <section class="logicLab" id="finite-views" aria-labelledby="vwsTitle">
           <h2 id="vwsTitle">When does a square stop looking right?</h2>
           <p>These are labels. The first four could mean 1, 2, 3, 4 or 1, 28, 63, 112. Every divisibility test and every squarefree successor lamp on those labels agrees. Follow the second table as more labels appear.</p>
