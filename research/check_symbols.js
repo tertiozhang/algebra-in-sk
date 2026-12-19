@@ -33,6 +33,7 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("prime-bridge"));
   assert.ok(ids.has("prime-affine"));
   assert.ok(ids.has("prime-monomials"));
+  assert.ok(ids.has("prime-links"));
   assert.ok(ids.has("dual-goals"));
   assert.ok(ids.has("linear-check"));
   assert.ok(ids.has("prime-cover"));
@@ -53,6 +54,21 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("strict-means"));
   assert.ok(ids.has("proof-words"));
   assert.ok(ids.has("hidden-proof"));
+}
+
+{
+  const {run,test}=Symbolic.primeLinks(SK_NUMBERS);
+  const ranks=[37,131,137,229,233,337,367,379,563,599,601,607,757,811,853,881];
+  for(let k=1;k<=16;k++)for(const next of [true,false]){
+    const r=run(k,next);
+    assert.equal(r.ok,next);
+    assert.equal(r.threshold,ranks[k-1]);
+    assert.equal(r.previous.filter(p=>8*p>7*r.q&&p<r.q).length,k-1+Number(next));
+  }
+  for(const [p,q] of [[0,0],[7,8],[7*2**33,8*2**33],[29585310569,33811783493]])
+    assert.equal(test(p,q).ok,7*q<8*p);
+  assert.throws(()=>run(0,true),/rank/);
+  assert.throws(()=>test(-1,8),/endpoint/);
 }
 
 {

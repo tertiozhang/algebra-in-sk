@@ -2204,3 +2204,36 @@ Tally TrialGaps f x →* f (f x)
 In the [prime interval argument](../../research/prime_layers.md), the same prime power can occur in three positive and three negative tables. We need an upper bound on its contribution, so we can replace negative totals by zero after cancellation. Each layer now has just two possibilities, present or absent. The gap selector from Lesson 48 works unchanged.
 
 We can simplify the inputs too. Skip a gap if 77 times its width exceeds 13 times its start. Dividing both inputs by the same positive number preserves the answer. Thus (168,35), (248,40) and (536,232) shrink to the three pairs in `TrialGaps`. The first and third pass, so `Tally` returns 2.
+
+<a id="prime-links"></a>
+## 52 · The last time a prime is missing
+
+```text
+Link   = [p q] Pick (B 7 q) (B 8 p) K Zero
+Latest = [l] l ([c r] c ([p q] Link p q r q)) Zero
+Seen   = Cons (Pair 37 41) (Cons (Pair 31 37) (Cons (Pair 29 31) Zero))
+```
+
+Place the right edge of a window at q and its left edge at seven eighths of q. Count primes strictly inside. Suppose we want two. Find the two nearest primes below q and call the smaller one p. If p is still inside, the larger one must be inside too.
+
+Multiply both sides by 8. The `Pick` from [Lesson 48](#prime-cover) compares 7q with 8p. Only when 7q is strictly less than 8p does `Link p q` choose the first answer. Equality puts p exactly on the left edge.
+
+| q | Two preceding primes | 7q | 8p | Count inside |
+|---|---|---|---|---|
+| 131 | 113, 127 | 917 | 904 | 1 |
+| 137 | 127, 131 | 959 | 1016 | 2 |
+
+```text
+Link 7 8 1 0 f x →* x
+Link 31 37 1 0 f x →* x
+Link 37 41 1 0 f x →* f x
+Link 113 131 1 0 f x →* x
+Link 127 137 1 0 f x →* f x
+Equal (Latest Seen) 37 1 0 f x →* f x
+```
+
+`Latest` starts with the pair having the largest right endpoint. It keeps reading while there are enough primes and returns q at the first shortfall. If every pair passes, it returns zero. The sample `Seen` asks for just one prime, so each pair looks back one place. The test at 41 passes, the test at 37 fails, and the last line verifies that we get 37 back.
+
+As the window moves right, a prime enters just after the right edge passes it. Until the right edge reaches the next prime, primes can only leave on the left. We can therefore check the most difficult moments and supply a separate proof for the infinite tail. For two primes the last shortfall is at 131. For three it is at 137.
+
+[Change the required count](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-links) · [First 16 thresholds and proof for the infinite tail](../../research/prime_links.md). This lesson uses small numbers. The experiment compares larger ones by reading paired digits through 16 states.

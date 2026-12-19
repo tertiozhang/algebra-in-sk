@@ -138,6 +138,7 @@ from transfer_library import terms as transfer_library_terms
 from prime_bridge import terms as prime_bridge_terms
 from prime_affine import terms as prime_affine_terms
 from prime_monomials import terms as prime_monomial_terms
+from prime_links import terms as prime_link_terms
 from dual_goals import terms as dual_goal_terms
 from linear_check import terms as linear_check_terms
 from prime_cover import terms as prime_cover_terms
@@ -549,6 +550,7 @@ if __name__ == "__main__":
     numbers["primeBridge"] = prime_bridge_terms()
     numbers["primeAffine"] = prime_affine_terms()
     numbers["primeMonomials"] = prime_monomial_terms()
+    numbers["primeLinks"] = prime_link_terms()
     numbers["dualGoals"] = dual_goal_terms()
     numbers["linearCheck"] = linear_check_terms()
     numbers["primeCover"] = prime_cover_terms()

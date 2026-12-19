@@ -3131,6 +3131,26 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="prime-links" aria-labelledby="linkTitle">
+          <h2 id="linkTitle">How many primes can a moving interval guarantee?</h2>
+          <p>Move the open interval (7y/8, y) to the right. A new prime enters just after y passes it. Try the last shortfall, then the next prime.</p>
+          <div class="logicInputs">
+            <label>Primes required <select id="linkRank"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option></select></label>
+            <label>Right endpoint <select id="linkNext"><option value="0">Last shortfall</option><option value="1">Next prime</option></select></label>
+          </div>
+          <p id="linkClaim"></p>
+          <div id="linkResult" role="status">
+            <strong id="linkCount"></strong>
+            <div id="linkPrimes"></div>
+            <div id="linkCheck"></div>
+          </div>
+          <p id="linkCost"></p>
+          <details><summary>How does SK check the endpoint?</summary>
+            <p>Take p, the smallest of the required preceding primes. The test is 8p &gt; 7y. Each pair of binary digits updates one of 16 states. Equality fails because the interval is open. This page runs the local test. The full proof also checks primality, a chain of intervals and the infinite tail.</p>
+            <pre class="skline" id="linkCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_links.md">The first 16 thresholds and the proof for all real endpoints</a>
+        </section>
         <section class="logicLab" id="dual-goals" aria-labelledby="dualTitle">
           <h2 id="dualTitle">A proof or a counterexample?</h2>
           <p>Try raising the coefficient of D from 315 to 316. Does a larger coefficient always make an upper bound easier to prove?</p>

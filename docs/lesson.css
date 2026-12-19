@@ -1709,3 +1709,9 @@
 #dualSteps{font-size:.92rem}
 .dualAssumption{display:flex;align-items:center;gap:.45rem;cursor:pointer}
 #dualExtra{height:1.15rem;width:1.15rem;accent-color:#4338ca}
+
+#linkClaim{font-weight:650}
+#linkResult{padding:1rem 1.2rem;border-radius:.65rem;background:#fff1e5;color:#743514;max-width:40rem}
+#linkResult.enough{background:#e3f6ef;color:#104f40}
+#linkPrimes{margin:.6rem 0;font-variant-numeric:tabular-nums}
+#linkCost{font-size:.92rem}

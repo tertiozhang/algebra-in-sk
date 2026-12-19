@@ -4950,6 +4950,25 @@
   })();
 
   (() => {
+    const {run,link}=Symbolic.primeLinks(SK_NUMBERS);
+    const ui=id=>el("link"+id);
+    function draw(){
+      const k=Number(ui("Rank").value),next=ui("Next").value==="1";
+      const {ok,p,q,threshold,steps,previous}=run(k,next);
+      const inside=previous.filter(n=>8*n>7*q);
+      ui("Claim").textContent="Every y > "+threshold+" guarantees at least "+k+(k===1?" prime.":" primes.");
+      ui("Result").classList.toggle("enough",ok);
+      ui("Count").textContent=(ok?"Enough":"One short")+" · "+inside.length+" in ("+7*q/8+", "+q+")";
+      ui("Primes").textContent=inside.length?"Inside · "+inside.join(", "):"No primes inside.";
+      ui("Check").textContent="SK checks 8 × "+p+" > 7 × "+q+". The prime "+p+(ok?" is inside.":" falls outside.");
+      ui("Cost").textContent=steps.toLocaleString("en-US")+" S/K reductions. The endpoint "+q+" is excluded.";
+    }
+    ui("Rank").onchange=ui("Next").onchange=draw;
+    ui("Code").textContent="Link := "+link;
+    draw();
+  })();
+
+  (() => {
     const {run,solver}=Symbolic.dualGoals(SK_NUMBERS);
     const ui=id=>el("dual"+id),choice=ui("Coefficient"),extra=ui("Extra");
     function draw(){
