@@ -3131,6 +3131,24 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="sum-probes" aria-labelledby="probeSumTitle">
+          <h2 id="probeSumTitle">How much can a sum reveal?</h2>
+          <p>Choose a secret number x. The solver can only add a probe z and ask how many times the prime p divides x + z, up to a limit. Can it recover the missing amount that completes a multiple of the target?</p>
+          <div class="logicInputs">
+            <label>Target <select id="probeSumPower"></select></label>
+            <label>Secret x <select id="probeSumSecret"></select></label>
+            <label>Schedule <select id="probeSumMode"><option>All at once</option><option selected>Two batches</option><option>One at a time</option></select></label>
+          </div>
+          <p id="probeSumCosts"></p>
+          <p>Each pair below reads as probe → exponent. Probes in one batch are chosen together.</p>
+          <div id="probeSumLog"></div>
+          <div id="probeSumResult" role="status"></div>
+          <details><summary>Read the SK program</summary>
+            <p>Each reply shows the exponent. The SK operator returns p raised to that exponent, or zero when the target divides the sum. In sequential mode, add that return value to the last probe. Find repeats this step from zero, staying put on a hit. Cost computes the three worst-case counts above.</p>
+            <pre id="probeSumCode" class="skline"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/sum_probes.md">Why the worst-case probe counts are optimal</a>
+        </section>
         <section class="logicLab" id="wide-splits" aria-labelledby="wideTitle">
           <h2 id="wideTitle">How many factors must a proof compare?</h2>
           <p>Each entry counts the copies of one prime in a different number. Adding a row counts that prime in a product. Give one B entry an extra copy and watch the proof change branches.</p>

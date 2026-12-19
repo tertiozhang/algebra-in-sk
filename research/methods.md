@@ -2,7 +2,7 @@
 
 [计算捷径和适用条件](shortcuts.md) · [验证入口](../verify.py) · [研究日志](../研究日志.md)
 
-按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-19 本次整理时 `verify.py` 列出的 332 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
+按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-19 本次整理时 `verify.py` 列出的 333 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
 
 在浏览器里查中文关键词或模块名。本地可在仓库根目录运行 `rg -i '进位|carry|kummer' research/{shortcuts,methods}.md`。特殊入口另见[通用合成](synthesize.py)、[联立方程](equation_holes.md)、[峰值项大小](reduction_peak.md)、[交替取整](alternating_rounds.md)、[盒子的分解长度](box_lengths.md)和[原生后端](../native/README.md)。
 
@@ -97,6 +97,7 @@
 | 能否提前排除整组不合要求的相邻数 | [prime_screen](prime_screen.py) | [连分数分母的精确排除条件与 C 加速](prime_screen.md) |
 | 如何只用四种状态区分素数和合数同伴 | [prime_checksum](prime_checksum.py) | [四态最优性、两个压缩方法与大数反例](prime_checksum.md) |
 | 一个证明怎样成为可复用的 SK 表达式 | [prime_proof](prime_proof.py) | [检查素数整除正次幂的两个方向](prime_proof.md) |
+| 只问一个素数能除和几次，几批能读回完整余数 | [sum_probes](sum_probes.py) | [分批提问的精确代价和 SK 跳步](sum_probes.md) |
 | 一次分情况可能需要同时比较多少个因子 | [wide_splits](wide_splits.py) | [任意整系数比较的变量数下界与 SK 求和](wide_splits.md) |
 | 怎样自动找到该比较的量，什么时候一定要比较两个和 | [split_search](split_search.py) | [分数点消去整系数未知量，五个重数的完整分类](split_search.md) |
 | 一次分情况可以省掉多少轮取整证明 | [deep_cuts](deep_cuts.py) | [二元平均条件中精确的取整深度与 SK 证明迭代](deep_cuts.md) |

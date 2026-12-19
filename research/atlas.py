@@ -138,6 +138,7 @@ from transfer_library import terms as transfer_library_terms
 from prime_bridge import terms as prime_bridge_terms
 from prime_affine import terms as prime_affine_terms
 from prime_monomials import terms as prime_monomial_terms
+from sum_probes import terms as sum_probe_terms
 from wide_splits import terms as wide_split_terms
 from split_search import terms as split_search_terms
 from deep_cuts import terms as deep_cut_terms
@@ -535,6 +536,7 @@ if __name__ == "__main__":
     numbers["primeBridge"] = prime_bridge_terms()
     numbers["primeAffine"] = prime_affine_terms()
     numbers["primeMonomials"] = prime_monomial_terms()
+    numbers["sumProbes"] = sum_probe_terms()
     numbers["wideSplits"] = wide_split_terms()
     numbers["splitSearch"] = split_search_terms()
     numbers["deepCuts"] = deep_cut_terms()

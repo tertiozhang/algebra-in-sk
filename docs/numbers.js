@@ -4950,6 +4950,46 @@
   })();
 
   (() => {
+    const {run,cases,find,cost}=Symbolic.sumProbes(SK_NUMBERS);
+    const power=el("probeSumPower"),secret=el("probeSumSecret"),schedule=el("probeSumMode");
+    power.replaceChildren(...cases.map(({p,k},i)=>new Option(p+"^"+k+" = "+p**k,String(i))));
+    power.value=String(cases.findIndex(s=>s.p===3&&s.k===3));
+    function draw(){
+      const x=Number(secret.value),mode=schedule.selectedIndex;
+      const {p,k,size,w,log,costs}=run(Number(power.value),x,mode);
+      el("probeSumCosts").textContent="Minimum probes in the worst case  ·  "+
+        costs[0]+" all at once, "+costs[1]+" in two batches, "+costs[2]+" one at a time.";
+      const area=el("probeSumLog");
+      area.replaceChildren();
+      let count=0;
+      for(const [i,{q,replies,remaining}] of log.entries()){
+        const title=document.createElement("strong"),pairs=document.createElement("p");
+        title.textContent="Batch "+(i+1)+"  ·  "+remaining+(remaining===1?" possibility":" possibilities")+" left";
+        pairs.textContent=q.map((z,h)=>{
+          let s=replies[h],r=0;
+          if(s===0)return z+" → ≥"+k;
+          while(s>1){s/=p;r++;}
+          return z+" → "+r;
+        }).join("     ");
+        area.append(title,pairs);
+        count+=q.length;
+      }
+      el("probeSumResult").textContent=count+(count===1?" probe":" probes")+"  ·  x + "+w+" = "+size+"  ·  x = "+(size-w);
+    }
+    function reset(){
+      const {p,k}=cases[Number(power.value)];
+      secret.replaceChildren(...Array.from({length:p**k},(_,i)=>new Option(String(i+1),String(i+1))));
+      secret.value=String(Math.min(10,p**k-1));
+      draw();
+    }
+    el("probeSumCode").textContent="Find = "+find+"\n\nCost = "+cost;
+    power.addEventListener("change",reset);
+    secret.addEventListener("change",draw);
+    schedule.addEventListener("change",draw);
+    reset();
+  })();
+
+  (() => {
     const {run,branch}=Symbolic.wideSplits(SK_NUMBERS);
     const length=el("wideLength"),index=el("wideIndex"),grid=el("wideTable");
     function draw(){

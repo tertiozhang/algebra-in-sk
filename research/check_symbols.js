@@ -33,12 +33,42 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("prime-bridge"));
   assert.ok(ids.has("prime-affine"));
   assert.ok(ids.has("prime-monomials"));
+  assert.ok(ids.has("sum-probes"));
   assert.ok(ids.has("wide-splits"));
   assert.ok(ids.has("split-search"));
   assert.ok(ids.has("deep-cuts"));
   assert.ok(ids.has("strict-means"));
   assert.ok(ids.has("proof-words"));
   assert.ok(ids.has("hidden-proof"));
+}
+
+{
+  const {run,cases}=Symbolic.sumProbes(SK_NUMBERS);
+  assert.throws(()=>run(-1,1,1),/precision/);
+  assert.throws(()=>run(1,0,1),/input/);
+  assert.throws(()=>run(0,1,3),/schedule/);
+  const expected=[[4,3,3],[8,4,4],[16,6,5],[6,4,4],[18,7,6],[20,8,8]];
+  cases.forEach(({p,k,costs},id)=>{
+    const worst=[0,0,0];
+    assert.deepEqual([...costs],expected[id]);
+    for(let x=1;x<=p**k;x++)for(const mode of [0,1,2]){
+      const {w,size,log,costs:bill}=run(id,x,mode);
+      assert.deepEqual([...bill],expected[id]);
+      assert.equal(w,size-x);
+      assert.ok(log.length<=[1,2,k*(p-1)][mode]);
+      let count=0;
+      for(const {q,replies} of log){
+        count+=q.length;
+        q.forEach((z,i)=>{
+          let s=1;
+          while(s<size&&(x+z)%(p*s)===0)s*=p;
+          assert.equal(replies[i],s===size?0:s);
+        });
+      }
+      worst[mode]=Math.max(worst[mode],count);
+    }
+    assert.deepEqual(worst,expected[id]);
+  });
 }
 
 {

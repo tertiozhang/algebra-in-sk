@@ -1592,5 +1592,7 @@
 #wideTable th{text-align:left}
 #wideTable tr:first-child{color:#64708a;font-size:.85em}
 #wideTable .wideExtra{background:#dcf5ec;color:#066650;font-weight:700}
-#wideResult,#splitDecision,#cutResult,#meanRuleAnswer,#wordProofResult,#hiddenResult,#monoSteps,#affineSteps,#bridgeSteps,#tlRoutes,#tlCosts{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f6fb;color:#303964;padding:14px;border-radius:10px;font-variant-numeric:tabular-nums}
+#probeSumLog strong{font-size:.92em}
+#probeSumLog p{white-space:pre-wrap;font-variant-numeric:tabular-nums;margin:4px 0 12px}
+#probeSumResult,#wideResult,#splitDecision,#cutResult,#meanRuleAnswer,#wordProofResult,#hiddenResult,#monoSteps,#affineSteps,#bridgeSteps,#tlRoutes,#tlCosts{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f6fb;color:#303964;padding:14px;border-radius:10px;font-variant-numeric:tabular-nums}
 #cutTrace,#meanRuleTrace,#wordProofTerm,#hiddenTerms,#monoCode,#affineCode,#bridgeCode,#tlCode,#tlCompare{max-height:13rem;overflow:auto}

@@ -1446,3 +1446,72 @@ If B has the larger total, U is at least 1, so B₅ reaches 6. Choose d. Otherwi
 Allow the proof one decision based on a gap between consecutive integers. For everything else allow ordinary inequalities that also work with fractions. Here that single comparison must use at least eight different counts. Extending the construction can force more counts than any fixed limit. **The same program `Branch` works for every length.**
 
 [Add one prime factor](https://tertiozhang.github.io/algebra-in-sk/#numbers/wide-splits) · [Why no fixed limit works](../../research/wide_splits.md)
+
+<a id="sum-probes"></a>
+## 34 · How much can a sum reveal?
+
+```text
+I      = S K K
+B      = S (K S) K
+Zero   = K I
+Next   = S B
+Add    = B S (B B)
+Step   = [u g] g (u Next)
+Pred   = [n] n Step (K Zero) I
+Cell   = [a b h] h a b
+Send   = [a r] r a
+Carry  = [m q] m K (Send (Next q)) K
+Slot   = [i q] i K (Cell q i)
+Load   = [g i] g (Next i) (Slot i)
+Div    = [n m] m Load (K (n (Send (Carry m)) (m K (Send Zero) K))) Zero
+
+Lift   = [p g n] Div n p ([q d] d (K I) (B p (g q)))
+Stride = [p h] h (Lift p) (K Zero)
+Ask    = [p h x z] Stride p h (Add x z)
+Jump   = [f z] Add z (f z)
+Find   = [p h f] (B h (Pred p)) (Jump f) Zero
+```
+
+Start with the last five lines. The earlier names let you expand everything back into S and K. `Div` supplies a quotient and remainder together. `Pred` takes one off a positive number.
+
+**Guess my number.** I pick a whole number x from 1 through 27. You may name any nonnegative number z. I add it to x and tell you only how many times the sum can be divided exactly by 3, stopping after three divisions. How can you find x?
+
+Suppose I picked 10. You say 2. The sum is 12 so I answer “once”. Increasing your guess by 1 or 2 cannot complete 27. We would lose even divisibility by 3. Jump by 3 and say 5.
+
+**Turn each answer into a step.** In `Ask 3 3 x` the first 3 is the prime and the second limits the number of divisions. It encodes zero, one, two and at least three divisions as 1, 3, 9 and 0. The last value means we have arrived. `Jump` adds the step to the last guess. Its output is the next question.
+
+```text
+Ask 3 3 10 0 f t →* f t
+Ask 3 3 10 2 f t →* f (f (f t))
+Ask 3 3 10 17 f t →* t
+Jump (Ask 3 3 10) 2 f t →* f (f (f (f (f t))))
+Find 2 3 (Ask 2 3 5) f t →* f (f (f t))
+```
+
+Starting at 0, `Find 3 3 (Ask 3 3 10)` visits
+
+$$0\to1\to2\to5\to8\to17\to17.$$
+
+At 8 the sum is 18, allowing two divisions. Add 9. At 17 the sum is 27, so stay there. Now x is 27 minus 17, giving 10. The last example switches to 2. The target is $2^3=8$ and the answer is 3, exactly what 5 needs.
+
+**Why can we never jump too far?** When the sum is divisible by 9, the distance to 27 is divisible by 9 too. If positive, that distance is at least 9. The same reasoning works at every step.
+
+**What if we have to ask several questions together?** For 27, submitting everything at once requires 18 questions in the worst case. Two batches need only 7. Following the replies one at a time needs at most 6.
+
+First ask 0, 1, 2 together. In our example the replies are zero, zero and one. Of the 27 possible complements, only 5, 8, 14, 17, 23 and 26 remain. They differ from 2 by multiples of 3 but not of 9. In the second batch ask 5, 8, 14, 17. Even if none hits, we can separate 23 and 26. For 23 the probe 5 gives two divisions. For 26 the probe 8 gives two.
+
+**Can we beat seven?** Divide the 27 possible complements into nine triples spaced nine apart, such as 5, 14, 23. Reduce any probe modulo 27. A probe outside a triple gives the same reply for all three members. Testing just one member leaves the other two tied at two divisions. In a final batch, separating a whole triple needs at least two probes inside it. A single batch therefore needs at least 9 × 2 = 18 probes.
+
+Group the nine triples into three families by their remainders on division by 3. Consider the possible first batches.
+
+| First batch | What can happen | Second batch needs at least |
+|---|---|---:|
+| 1 or 2 probes | An untouched family still has three whole triples. | 6 |
+| 3 to 5 probes | A family tested at most once has at least two untouched triples. | 4 |
+| 6 probes | At least one of the nine triples is untouched. | 2 |
+
+In each row the correct complement can lie in the indicated untouched triples. All their members give identical first-batch replies. Adding the costs of the two batches always gives at least seven.
+
+**Back to addition.** Both 2 and 14 contain a single copy of 2. Their sum contains four. Storing just the counts in each input loses information. Our game also tells us how much we must keep. To predict the number of divisions by 3 up to three for every possible addition partner, we need at least 27 different states. Any two different remainders can be separated by adding the complement of one.
+
+[Choose a number and a schedule](https://tertiozhang.github.io/algebra-in-sk/#numbers/sum-probes) · [Formula and proof for any number of batches](../../research/sum_probes.md)
