@@ -1269,3 +1269,59 @@ Another round returns the same numbers. Why can we do no better? Every solution 
 **When should we round?** Change the last rule so Z must beat the average of Y and Y. For integers the answer stays the same. But if we allow fractions and require a margin of at least one in each doubled inequality, 3, 4.5 and 5 work. Rounding the answers up at the end gives 3, 5 and 5, violating the last rule. First use $2Z\ge2Y+1$ to deduce $Z\ge Y+1$. Carry that requirement back through the first two rules to prove Z must be at least seven.
 
 `Bound 3` also gives seven. For any solvable problem of this kind with three variables and two added copies, the largest of the least counts never exceeds seven. This example attains the bound. [Try four systems](https://tertiozhang.github.io/algebra-in-sk/#numbers/strict-means) · [Proof and rounding](../../research/strict_means.md) · [Program](../../research/strict_means.py)
+
+<a id="deep-cuts"></a>
+## 31 · How many steps can a different proof rule save?
+
+```text
+I      = S K K
+B      = S (K S) K
+Zero   = K I
+Next   = S B
+Add    = B S (B B)
+Length = [m] m ([u] Next (Add u u)) Zero
+Proof  = [m f z] (Length m) ([p u] f (Add u u) (p (Next u))) (K z) I
+
+Cell   = [a b h] h a b
+Send   = [a r] r a
+Carry  = [m q] m K (Send (Next q)) K
+Slot   = [i q] i K (Cell q i)
+Load   = [g i] g (Next i) (Slot i)
+Div    = [n m] m Load (K (n (Send (Carry m)) (m K (Send Zero) K))) Zero
+Round  = [w a b] Div (Add (B w a) (Add b w)) (Next w) K
+Both   = [w p] p ([a b] Cell (Round w a b) (Round w b a))
+```
+
+Start with `Length`, `Proof`, `Round` and `Both`. The middle lines expand [integer division](natural-numbers.md) for replay. `Round w a b` averages w copies of a with one copy of b, rounding up any fraction. `Both` also does the calculation with a and b exchanged and packs the two answers into a pair.
+
+```text
+Length 2 f t →* f (f (f t))
+Round 6 3 6 f t →* f (f (f (f t)))
+Proof 2 Both (Cell 3 6) K f t →* f (f (f (f (f (f t)))))
+Proof 2 (K Next) 3 f t →* f (f (f (f (f (f t)))))
+```
+
+**Why average these numbers?** Suppose X and Y count copies of a prime, and d is Y minus X. We know
+
+$$
+X-3d\ge3,\qquad X+4d\ge6.
+$$
+
+These conditions come from a divisibility question like the one in the previous lesson. Take them as clues for now. Our goal is to prove X is at least six.
+
+**First method. Combine and round.** Add six copies of the first inequality to one of the second and divide by seven. The left side becomes $X-2d$ and the right side is $24/7$. Counts and their differences are integers, so $X-2d$ is at least four. Reverse the weights and we learn $X+3d$ is at least six. Repeat twice more, replacing six copies by four and then two.
+
+| Round | First expression | At least | Second expression | At least |
+|---|---|---:|---|---:|
+| 0 | $X-3d$ | 3 | $X+4d$ | 6 |
+| 1 | $X-2d$ | 4 | $X+3d$ | 6 |
+| 2 | $X-d$ | 5 | $X+2d$ | 6 |
+| 3 | $X$ | 6 | $X+d$ | 6 |
+
+`Proof 2` nests three actions. The innermost uses six, followed by four and two. Give it `Both` to execute the table. Notice that the first bound increases by one each time. We can also have the same `Proof 2` ignore the weights and repeatedly add one to three. This gives the last calculation above.
+
+**Second method. Ask which count is larger.** If Y is no larger than X, then d is at most zero and the second clue forces X to be at least six. If Y is larger, d is at least one and the first clue does the job. That covers both cases.
+
+Suppose we may only combine and round. We may do as much as we like in parallel, but new results first become available in the next round. This example really takes three rounds. Increase the length of the two chains that generate the clues from two to three, four and five. The required rounds rise to seven, fifteen and thirty-one. The second method still asks only once which count is larger.
+
+[Move the slider to the next-to-last round](https://tertiozhang.github.io/algebra-in-sk/#numbers/deep-cuts) to see which fractional answer still survives. [Why can’t rounding alone go faster?](../../research/deep_cuts.md) · [Program](../../research/deep_cuts.py)

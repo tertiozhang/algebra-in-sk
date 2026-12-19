@@ -4950,6 +4950,32 @@
   })();
 
   (() => {
+    const {run}=Symbolic.deepCuts(SK_NUMBERS), pick=el("cutLength"), slider=el("cutRound");
+    let proof;
+    function draw(){
+      const {weights,layers,steps}=proof, L=weights.length, r=Number(slider.value), s=L-r;
+      const [a,b]=layers[r], height=layers.at(-1)[0]+1;
+      el("cutFormula").textContent=(2*Number(pick.value)+1)+" inputs. Let d = Y − X, the difference of two prime counts. The last count T must exceed X.";
+      el("cutResult").textContent="Round "+r+" of "+L+"\n"+
+        (s?"X − "+s+"d ≥ "+a+"     ·     X + "+(s+1)+"d ≥ "+b:"X ≥ "+a+"     ·     Y ≥ "+b+"\nMinimum largest input = 2^"+height+" = "+(2n**BigInt(height)).toLocaleString("en-US"));
+      el("cutWitness").textContent=s?
+        "A fractional assignment still survives with d = ½, X = "+((3*L+r)/2)+" and T = "+((3*L+r)/2+1)+". That is below "+height+". Next, mix "+weights[r]+" copies of one row with one copy of the other, then swap their roles.":
+        "The two rows now force T ≥ "+height+". Counts attaining this bound exist. Splitting on whether Y exceeds X gives a shorter proof under different rules.";
+      el("cutDetails").textContent="SK emits the multipliers and computes each rounded pair. The browser passes counts between rounds and formats the inequalities. "+steps.toLocaleString("en-US")+" S and K steps for the full schedule.";
+      el("cutTrace").textContent=layers.map(([u,v],j)=>"Round "+j+"    ("+u+", "+v+")"+(j?"    weight "+weights[j-1]:"")).join("\n");
+    }
+    function reset(){
+      proof=run(Number(pick.value));
+      slider.max=proof.weights.length;
+      slider.value=0;
+      draw();
+    }
+    pick.onchange=reset;
+    slider.oninput=draw;
+    reset();
+  })();
+
+  (() => {
     const {run}=Symbolic.strictMeans(SK_NUMBERS);
     const pick=el("meanRuleSet");
     function show(){

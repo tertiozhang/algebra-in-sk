@@ -33,9 +33,27 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("prime-bridge"));
   assert.ok(ids.has("prime-affine"));
   assert.ok(ids.has("prime-monomials"));
+  assert.ok(ids.has("deep-cuts"));
   assert.ok(ids.has("strict-means"));
   assert.ok(ids.has("proof-words"));
   assert.ok(ids.has("hidden-proof"));
+}
+
+{
+  const {run}=Symbolic.deepCuts(SK_NUMBERS);
+  assert.throws(()=>run(0),/depth/);
+  for(let m=1;m<=4;m++){
+    const {weights,layers,steps}=run(m), L=2**m-1;
+    assert.equal(steps,[966,6215,40425,284333][m-1]);
+    assert.equal(weights.length,L);
+    assert.equal(layers.length,L+1);
+    for(let r=0;r<=L;r++){
+      const [a,b]=layers[r];
+      assert.equal(a,L+r);
+      assert.equal(b,2*L);
+      if(r<L)assert.equal(weights[r],2*(L-r));
+    }
+  }
 }
 
 {

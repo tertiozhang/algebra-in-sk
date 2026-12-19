@@ -3131,6 +3131,22 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="deep-cuts" aria-labelledby="cutDepthTitle">
+          <h2 id="cutDepthTitle">How many rounds does a proof need?</h2>
+          <p>Two linked chains of prime counts use only strict averages. Each proof round can combine any previous inequalities, then round up once. Move the slider to see what even all such cuts cannot rule out yet.</p>
+          <div class="logicInputs">
+            <label>Chain length <select id="cutLength"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label>
+            <label>Round <input type="range" min="0" max="7" value="0" id="cutRound"></label>
+          </div>
+          <p id="cutFormula"></p>
+          <div id="cutResult" role="status"></div>
+          <p id="cutWitness"></p>
+          <details><summary>Read the SK proof schedule</summary>
+            <p id="cutDetails"></p>
+            <pre class="skline" id="cutTrace"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/deep_cuts.md">The lower bound and a one-split shortcut</a>
+        </section>
         <section class="logicLab" id="strict-means" aria-labelledby="meanRuleTitle">
           <h2 id="meanRuleTitle">Does a loop rule out a counterexample?</h2>
           <p>Let G = x²y²z². Each premise adds two copies of a variable to G and removes up to two factors. For a prime to occur more often in every premise than in G, each added variable’s count must beat the average of the two removed counts. A missing factor counts as zero.</p>

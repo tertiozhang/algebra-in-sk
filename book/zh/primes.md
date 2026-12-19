@@ -1269,3 +1269,59 @@ Bound 3 f t →* f (f (f (f (f (f (f t))))))
 **取整放在哪里？** 把第三条改成 Z 超过 Y 和 Y 的平均数。对整数来说答案不变。但如果先允许小数，把每个要求写成“两份比另一边至少多一份”，3、4.5、5 就能过关。最后分别向上取整得到 3、5、5，第三条失败。先从 $2Z\ge2Y+1$ 推出 $Z\ge Y+1$，再把这个要求传回前两条，就能推出 Z 至少为 7。
 
 `Bound 3` 也算出 7。它告诉我们，三个变量、每次添入两份的这类题，只要有解，最低次数中最大的那个就不会超过 7。这个上界恰好能达到。[试试四组规则](https://tertiozhang.github.io/algebra-in-sk/#numbers/strict-means) · [证明和取整方法](../../research/strict_means.md) · [程序](../../research/strict_means.py)
+
+<a id="deep-cuts"></a>
+## 第三十一站 · 换一种证明规则，能省多少步？
+
+```text
+I      = S K K
+B      = S (K S) K
+Zero   = K I
+Next   = S B
+Add    = B S (B B)
+Length = [m] m ([u] Next (Add u u)) Zero
+Proof  = [m f z] (Length m) ([p u] f (Add u u) (p (Next u))) (K z) I
+
+Cell   = [a b h] h a b
+Send   = [a r] r a
+Carry  = [m q] m K (Send (Next q)) K
+Slot   = [i q] i K (Cell q i)
+Load   = [g i] g (Next i) (Slot i)
+Div    = [n m] m Load (K (n (Send (Carry m)) (m K (Send Zero) K))) Zero
+Round  = [w a b] Div (Add (B w a) (Add b w)) (Next w) K
+Both   = [w p] p ([a b] Cell (Round w a b) (Round w b a))
+```
+
+这一站先读 `Length`、`Proof`、`Round` 和 `Both`。中间几行把[整数除法](natural-numbers.md)展开，方便自己核对。`Round w a b` 取 w 份 a 和一份 b 算平均数，有零头就向上取整。`Both` 再把 a 和 b 对调也算一次，把两个答案装回一对。
+
+```text
+Length 2 f t →* f (f (f t))
+Round 6 3 6 f t →* f (f (f (f t)))
+Proof 2 Both (Cell 3 6) K f t →* f (f (f (f (f (f t)))))
+Proof 2 (K Next) 3 f t →* f (f (f (f (f (f t)))))
+```
+
+**为什么要算这种平均数？** 假设 X、Y 是某个素数出现的次数，d 是 Y 减 X。我们知道
+
+$$
+X-3d\ge3,\qquad X+4d\ge6.
+$$
+
+这两个条件来自上一站那样的整除题。先把它们当作题目给的线索。要证明 X 至少是 6。
+
+**办法一，合并再取整。** 拿六份左边的条件和一份右边的条件，加起来除以七。左式刚好变成 $X-2d$，右边是 $24/7$。次数和它们的差都是整数，所以 $X-2d$ 至少是 4。反过来，取一份左边和六份右边，就有 $X+3d$ 至少是 6。用同样的办法再做两轮，份数从 6 换成 4，再换成 2。
+
+| 轮次 | 第一式 | 至少 | 第二式 | 至少 |
+|---|---|---:|---|---:|
+| 0 | $X-3d$ | 3 | $X+4d$ | 6 |
+| 1 | $X-2d$ | 4 | $X+3d$ | 6 |
+| 2 | $X-d$ | 5 | $X+2d$ | 6 |
+| 3 | $X$ | 6 | $X+d$ | 6 |
+
+`Proof 2` 把三个动作套起来，最里面用 6，然后是 4 和 2。给它 `Both` 就执行表中的运算。注意第一列下界每次只加一，所以也能让同一个 `Proof 2` 忽略份数，只把 3 连续加一。这就是最后一行演算。
+
+**办法二，先问谁大。** 如果 Y 不比 X 大，那么 d 至多为 0，第二式已经说明 X 至少是 6。如果 Y 更大，那么 d 至少是 1，第一式也说明 X 至少是 6。两种情况都答完了。
+
+如果只准合并、取整，每轮可以同时做任意多次，但下一轮才能用这些新结果，那么这道题确实需要三轮。把产生题目的两条链从长度 2 改成 3、4、5，轮数就变成 7、15、31。分情况的办法始终只问一次谁大。
+
+[把滑块移到倒数第二轮](https://tertiozhang.github.io/algebra-in-sk/#numbers/deep-cuts)，看看哪个小数答案还没被排除。[为什么没有更快的取整证明？](../../research/deep_cuts.md) · [程序](../../research/deep_cuts.py)
