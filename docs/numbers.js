@@ -4950,6 +4950,46 @@
   })();
 
   (() => {
+    const {run,plan}=Symbolic.rotationPaths(SK_NUMBERS);
+    const ui=id=>el("rp"+id),size=ui("Size"),slider=ui("Step"),ring=ui("Ring");
+    const six=[[],[0],[0,3],[0,2,4],[0,1,3,4],[0,1,2,3,4],[0,1,2,3,4,5]];
+    let shift=0;
+    function show(){
+      const n=Number(size.value),k=Number(slider.value),info=n===6?null:run(n);
+      const picked=info?info.order.slice(0,k):six[k];
+      const choices=new Set(Array.from({length:n},(_,t)=>picked.map(x=>(x+t)%n).sort().join(",")));
+      const selected=new Set(picked.map(x=>(x+shift)%n));
+      ui("Count").textContent=k+" of "+n;
+      ui("Result").textContent=choices.size+" distinct "+(choices.size===1?"set":"sets")+" · minimum";
+      ui("Reason").textContent=info?
+        "Moving the slider forward adds one position without losing any earlier choice.":
+        "Try 2 then 3. No opposite pair fits inside an alternating triple. These separate minima cannot form one path.";
+      ui("Order").textContent=info?
+        "Plan "+info.p+" "+info.e+" → "+info.order.join(", ")+" · "+info.steps.toLocaleString("en-US")+" S/K reductions before rotation":
+        "Six positions · individual examples only";
+      ui("Code").textContent="Plan := "+plan;
+      ring.replaceChildren();
+      function draw(tag,attrs){
+        const v=document.createElementNS("http://www.w3.org/2000/svg",tag);
+        for(const [a,b] of Object.entries(attrs))v.setAttribute(a,b);
+        ring.append(v);
+        return v;
+      }
+      draw("circle",{cx:140,cy:140,r:114,fill:"none",stroke:"#d6d9ed","stroke-width":2});
+      for(let i=0;i<n;i++){
+        const a=2*Math.PI*i/n,x=140+114*Math.sin(a),y=140-114*Math.cos(a);
+        draw("circle",{cx:x,cy:y,r:n>16?13:17,fill:selected.has(i)?"#5146c7":"#eef0fa"});
+        draw("text",{x,y:y+5,"text-anchor":"middle",fill:selected.has(i)?"white":"#30385b","font-size":n>16?12:15}).textContent=i;
+      }
+      ring.setAttribute("aria-label","Selected positions: "+([...selected].join(", ")||"none"));
+    }
+    size.onchange=()=>{slider.max=size.value;slider.value=Math.floor(Number(size.value)/2);shift=0;show();};
+    slider.oninput=show;
+    ui("Rotate").onclick=()=>{shift=(shift+1)%Number(size.value);show();};
+    show();
+  })();
+
+  (() => {
     const {run,shift,picks}=Symbolic.primeSymmetry(SK_NUMBERS);
     const primes=[2,3,5,7,11,13,17,19,23],ui=id=>el("sym"+id);
     const start=ui("Start"),prime=ui("Prime"),turns=ui("Turns");

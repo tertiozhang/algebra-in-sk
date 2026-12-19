@@ -3131,6 +3131,29 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="rotation-paths" aria-labelledby="ringPathTitle">
+          <h2 id="ringPathTitle">Fewest choices at every step</h2>
+          <p>Each position stands for a different prime. Add one prime at a time and keep every rotation of the selected set. Can you use the fewest possible sets at every step?</p>
+          <div class="logicInputs"><label>Positions <select id="rpSize">
+            <option>4</option><option>6</option><option selected>8</option><option>9</option><option>16</option><option>25</option>
+          </select></label></div>
+          <label for="rpStep">Selected · <output id="rpCount"></output></label>
+          <input type="range" id="rpStep" min="0" max="8" value="4">
+          <div class="rpLayout">
+            <svg viewBox="0 0 280 280" id="rpRing" role="img" aria-label="Selected positions on a ring"></svg>
+            <div>
+              <strong id="rpResult" role="status"></strong>
+              <p id="rpReason"></p>
+              <button type="button" id="rpRotate">Rotate one place</button>
+            </div>
+          </div>
+          <p id="rpOrder"></p>
+          <details><summary>How does SK build the order?</summary>
+            <p>Start with a single zero. Each round replaces the list by p runs. Run i replaces each x by p × x + i. The page draws the selected prefix and counts its rotations. The six-place comparison uses separate examples at each step.</p>
+            <pre class="skline" id="rpCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/rotation_paths.md">Why prime powers work</a>
+        </section>
         <section class="logicLab" id="prime-symmetry" aria-labelledby="symTitle">
           <h2 id="symTitle">When a choice breaks symmetry</h2>
           <p>Rotate seven prime names in a circle. Keep 2 and 3 fixed. Which choices still give the same answer after one turn?</p>

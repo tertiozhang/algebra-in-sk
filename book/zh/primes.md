@@ -2878,3 +2878,37 @@ SpinSeven PickLast a b c d e f g h i →* c
 反过来，把九种牌各拿一张，再多拿两张 2，就到了第 11 层。此时 2 还有剩余。继续乘 2，起点和终点都经得起轮换。研究程序把所有 52,488 个因数排成 5,981 条链，整套链在第 11 层和第 10 层出发的连接都经得起这次轮换。到了第 9 层，单看 1152 就知道做不到了。
 
 [试着转动七张牌](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-symmetry) · [一般证明](../../research/prime_symmetry.md)
+
+<a id="rotation-paths"></a>
+## 70 · 先保留所有转法，能一直用最少的答案吗？
+
+```text
+OneSeat  = [f z] f Zero z
+GrowRing = [p w f z] p ([g i] w ([x] f (Add (Mult p x) i)) (g (Next i))) (K z) Zero
+RingPlan = [p e] e (GrowRing p) OneSeat
+ShowRing = [cell f x end w] w ([u t] cell (u f x) t) end
+```
+
+把四个不同的素数放在圆环的 0、1、2、3 号位置。每拿一张牌，就把它乘进手里的数。每张牌只能拿一次。现在不急着定下唯一的答案。选了哪些位置，就把它们绕圆心转一圈，保留所有不同的结果。
+
+选一个位置时有四种结果。选两个相邻的位置，也有四种。要是选两个正对的位置，转来转去只有 {0,2} 和 {1,3} 两种。能不能一步步加牌，每一步都保留尽可能少的结果？
+
+`OneSeat` 只写下 0。`GrowRing` 在 p = 2 时把旧名单里的数全部乘二，再把这些数分别加一，接在后面。`RingPlan` 用自然数 e 把这件事做 e 次。这里沿用 `Mult` 做乘法，`Add` 做加法，`Next` 加一。
+
+```text
+ShowRing cell f x end (RingPlan 2 1) →* cell x (cell (f x) end)
+ShowRing cell f x end (RingPlan 2 2) →* cell x (cell (f (f x)) (cell (f x) (cell (f (f (f x))) end)))
+RingPlan 2 3 (K f) x →* f (f (f (f (f (f (f (f x)))))))
+```
+
+前两行数每个 `cell` 里有几个 `f`，先读出 0、1，再读出 0、2、1、3。这个顺序让我们先拿到正对的两张。第三行把接收名单的算子换成 `K f`，每读到一项只记一次，得到 8。若逐项读出，名单是 0、4、2、6、1、5、3、7。
+
+| 已拿张数 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| 不同转法 | 1 | 8 | 4 | 8 | 2 | 8 | 4 | 8 | 1 |
+
+如果把圆环换成六个位置，第二步必须拿正对的两张才能最省，第三步必须隔一个拿一个。两种三张的排法 {0,2,4} 和 {1,3,5} 都装不下一对正对的位置。除非允许把拿到的牌放回去，否则两步无法接上。
+
+一般地，至少两个位置时，恰好在位置数是同一个素数连乘若干次时，才能每一步都达到最少。比如 8 = 2 × 2 × 2，9 = 3 × 3 都可以。这里的“最少”数的是保留的不同答案，跟写出名单要用多少步是两个问题。
+
+[换一个圆环试试](https://tertiozhang.github.io/algebra-in-sk/#numbers/rotation-paths) · [证明与计数](../../research/rotation_paths.md)

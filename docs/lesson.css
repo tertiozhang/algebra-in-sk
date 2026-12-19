@@ -1794,6 +1794,12 @@
 #mchainLines .chosen { color:white; background:#5045bd }
 #mchainLines .partner { color:white; background:#126953 }
 
+.rpLayout { display:grid; grid-template-columns:minmax(12rem, 18rem) 1fr; gap:1rem; align-items:center }
+#rpRing { width:100%; max-width:18rem; margin:auto }
+#rpStep { width:100%; accent-color:#5146c7; margin:.7rem 0 }
+#rpRotate { background:#5146c7; color:white; border:0; border-radius:.45rem; padding:.6rem 1rem; cursor:pointer; font:inherit }
+#rpOrder { font-variant-numeric:tabular-nums; overflow-wrap:anywhere }
+@media (max-width:700px) { .rpLayout { grid-template-columns:minmax(0,1fr) } }
 #symCycle { display:grid; grid-template-columns:repeat(7,1fr); gap:.25rem; margin:1rem 0 }
 #symCycle span { text-align:center; padding:.5rem 0; border:1px solid #c7cbe7; border-radius:.35rem }
 #symCycle .currentPrime { background:#5146c7; color:white; font-weight:bold }

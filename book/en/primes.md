@@ -2878,3 +2878,37 @@ None of the moving cards occurs in 1152, so the starting point stays put. The ne
 Now take one of each card and two extra twos. This puts us at level 11 with twos to spare. Multiplying by 2 keeps both ends fixed. The research program arranged all 52,488 divisors in 5,981 chains. The sets of connections starting at levels 11 and 10 both survive one turn. At level 9, the single divisor 1152 shows why this cannot continue.
 
 [Turn the seven cards](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-symmetry) · [General proof](../../research/prime_symmetry.md)
+
+<a id="rotation-paths"></a>
+## 70 · Can every step keep the fewest possible answers?
+
+```text
+OneSeat  = [f z] f Zero z
+GrowRing = [p w f z] p ([g i] w ([x] f (Add (Mult p x) i)) (g (Next i))) (K z) Zero
+RingPlan = [p e] e (GrowRing p) OneSeat
+ShowRing = [cell f x end w] w ([u t] cell (u f x) t) end
+```
+
+Put four different primes at places 0, 1, 2, 3 on a ring. Multiply by one new prime at a time, using each card once. Keep every distinct rotation of the selected places as a possible answer.
+
+One card gives four answers. Two neighbours also give four. Two opposite cards give only {0,2} and {1,3}. Can we add cards one at a time and keep the fewest possible answers at every step?
+
+`OneSeat` writes just 0. With p = 2, `GrowRing` doubles each entry of the old list, then appends a copy of these doubled entries with one added to each. `RingPlan` uses the natural number e to repeat this operation e times. Here `Mult` multiplies, `Add` adds and `Next` adds one.
+
+```text
+ShowRing cell f x end (RingPlan 2 1) →* cell x (cell (f x) end)
+ShowRing cell f x end (RingPlan 2 2) →* cell x (cell (f (f x)) (cell (f x) (cell (f (f (f x))) end)))
+RingPlan 2 3 (K f) x →* f (f (f (f (f (f (f (f x)))))))
+```
+
+In the first two lines, count the copies of `f` in each `cell`. The first list reads 0, 1 and the second reads 0, 2, 1, 3. That puts opposite cards first. In the third line the reader `K f` counts each entry once. We get 8. Reading individual entries instead gives 0, 4, 2, 6, 1, 5, 3, 7.
+
+| Cards taken | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| Distinct rotations | 1 | 8 | 4 | 8 | 2 | 8 | 4 | 8 | 1 |
+
+On a ring of six, the second step requires an opposite pair for the minimum. The third requires alternate places. Neither {0,2,4} nor {1,3,5} contains an opposite pair. We cannot join the two steps without returning a card.
+
+For two or more places, all the minima can be met along one path exactly when the size is a power of a prime. Both 8 = 2 × 2 × 2 and 9 = 3 × 3 work. Here we count distinct answers. The cost of computing the list is a separate question.
+
+[Try a different ring](https://tertiozhang.github.io/algebra-in-sk/#numbers/rotation-paths) · [Proof and counts](../../research/rotation_paths.md)

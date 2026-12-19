@@ -65,6 +65,22 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const {run}=Symbolic.rotationPaths(SK_NUMBERS);
+  assert.equal(run(8).order.join(","),"0,4,2,6,1,5,3,7");
+  assert.equal(run(9).order.join(","),"0,3,6,1,4,7,2,5,8");
+  const gcd=(a,b)=>b?gcd(b,a%b):a;
+  for(const n of [4,8,9,16,25]){
+    const {order,steps}=run(n);
+    assert.ok(steps>0);
+    for(let k=0;k<=n;k++){
+      const images=new Set(order.map(t=>order.slice(0,k).map(v=>(t+v)%n).sort().join(",")));
+      assert.equal(images.size,n/gcd(n,k));
+    }
+  }
+  assert.throws(()=>run(6),/Unsupported/);
+}
+
+{
   const {run}=Symbolic.primeSymmetry(SK_NUMBERS);
   for(let i=0;i<9;i++)for(let n=0;n<=7;n++){
     const {index,steps}=run(i,n);
