@@ -2810,3 +2810,36 @@ ChainId OrderB 1 NoTwo 1 0 f x →* x
 换成 `OrderB`，长链变成 1 → 3 → 15 → 30 → 150 → 450，9 所在的链是 9 → 45。两种排法都用同一个 `ChainId`。如果 3 和 5 各有四张，纸条中间仍放 0，其余四个位置能有 4 × 3 × 2 × 1 = 24 种排法。每种都能用，而且恰好包括所有符合上节要求的排法。
 
 [换一张纸条](https://tertiozhang.github.io/algebra-in-sk/#numbers/chain-tickets) · [完整证明](../../research/chain_tickets.md)
+
+<a id="middle-pairs"></a>
+## 68 · 给 225 留一条出路
+
+```text
+CarryOn  = K
+StopHere = K (S K K)
+AnyDoor  = [a b c rest] a rest (b rest (c rest reject))
+```
+
+`CarryOn` 取左边，`StopHere` 取右边。`AnyDoor` 检查三次选择。只要有一次取左边，就把剩下的问题 `rest` 交回来。三次都取右边，才得到 `reject`，意思是这批选择已经走不通了。
+
+在 2³ × 3² × 5² × 7² × 11² 的因数里找 225。它用完了两张 3 和两张 5。再拿一张牌，只有三种走法。
+
+| 拿哪张牌 | 到哪里 |
+|---|---:|
+| 2 | 450 |
+| 7 | 1575 |
+| 11 | 2475 |
+
+从中间往下排链。如果把经过这三个位置的链都停在第 5 层，谁来接第 4 层的 225？它所在的链必须经过第 5 层。现在连一个出口都没有了。
+
+```text
+AnyDoor StopHere StopHere StopHere later →* reject
+AnyDoor StopHere CarryOn  StopHere later →* later
+AnyDoor CarryOn  u        v        later →* later
+```
+
+第一行可以直接否决。第二行给 225 留了 1575 这个可能的去处。第三行只看第一个选择就够了，`u` 和 `v` 都可以暂时不填。读到 `later` 还得检查别的因数是否也能接上，两个因数不能占用同一位置。
+
+上节只有三个不同的素数，每一步任选一对伙伴链停下都能完成。这里每一步可能要停下好几对。伙伴链一起停，所以同一对链出现在两个问题里时，两个位置要填同一个选择。
+
+[研究记录和证明](../../research/middle_pairs.md)

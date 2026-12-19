@@ -2810,3 +2810,36 @@ The first two lines ask about 9 and the last two ask about 3. Count the copies o
 With `OrderB` the long chain is 1 → 3 → 15 → 30 → 150 → 450 and the chain starting at 9 is 9 → 45. Both use the same `ChainId`. With four threes and four fives available, keep zero in the middle. The four remaining places can be filled in 4 × 3 × 2 × 1 = 24 ways. Every order works, and these give all the partitions satisfying the previous lesson’s rules.
 
 [Change the order](https://tertiozhang.github.io/algebra-in-sk/#numbers/chain-tickets) · [Proof](../../research/chain_tickets.md)
+
+<a id="middle-pairs"></a>
+## 68 · Leave a way out for 225
+
+```text
+CarryOn  = K
+StopHere = K (S K K)
+AnyDoor  = [a b c rest] a rest (b rest (c rest reject))
+```
+
+`CarryOn` takes the left argument and `StopHere` takes the right. `AnyDoor` checks three choices. A single left choice returns the remaining question `rest`. Three right choices give `reject`, which rules out the entire branch.
+
+Find 225 among the divisors of 2³ × 3² × 5² × 7² × 11². It uses both threes and both fives. There are just three ways to take one more prime.
+
+| Take | Reach |
+|---|---:|
+| 2 | 450 |
+| 7 | 1575 |
+| 11 | 2475 |
+
+Build the chains downwards from the middle. If the chains through all three places stop at level 5, who can reach 225 at level 4? Its chain must cross level 5. Now every exit is gone.
+
+```text
+AnyDoor StopHere StopHere StopHere later →* reject
+AnyDoor StopHere CarryOn  StopHere later →* later
+AnyDoor CarryOn  u        v        later →* later
+```
+
+The first line rules out a branch. The second leaves 1575 available. In the third line the first choice suffices, so `u` and `v` can remain unknown. A result of `later` leaves more work. Other divisors need exits too, and two divisors cannot use the same place.
+
+In the previous lesson the number had three distinct primes. At each step any one pair of partner chains could stop. Here several pairs may have to stop together. Since partners stop together, the same pair in two questions must share a single choice.
+
+[Research note and proof](../../research/middle_pairs.md)

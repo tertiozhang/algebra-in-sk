@@ -160,6 +160,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [Why can adding one take 36 states?](book/en/natural-numbers.md#prime-successor) · [Which prime observations survive addition?](research/prime_successor.md)
 
+[Leave a way out for 225](book/en/primes.md#middle-pairs) · [All 716,160 middle pairings extend in the smallest five-prime case](research/middle_pairs.md)
+
 [One permutation, a whole partition](book/en/primes.md#chain-tickets) · [Why the count is a factorial](research/chain_tickets.md) · [Change the order](https://tertiozhang.github.io/algebra-in-sk/#numbers/chain-tickets)
 
 [Divisor chains in a mirror](book/en/primes.md#mirror-chains) · [When a partition is preserved by complementation](research/mirror_chains.md) · [Reflect a divisor](https://tertiozhang.github.io/algebra-in-sk/#numbers/mirror-chains)
@@ -711,7 +713,7 @@ In the [solver's notation](research/equation_holes.md#what-a-name-means), an **u
 
 Try `python3 -B research/synthesize.py k 'k=K' --body 1 --all`. Only `k = K` survives. Here `k` is an unknown operator and `K` is a primitive. In a query where `k` is undeclared, it is a free variable.
 
-`verify.py` runs 366 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 367 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

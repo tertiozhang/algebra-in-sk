@@ -2,7 +2,7 @@
 
 [计算捷径和适用条件](shortcuts.md) · [验证入口](../verify.py) · [研究日志](../研究日志.md)
 
-按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-19 本次整理时 `verify.py` 列出的 366 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
+按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-19 本次整理时 `verify.py` 列出的 367 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
 
 在浏览器里查中文关键词或模块名。本地可在仓库根目录运行 `rg -i '进位|carry|kummer' research/{shortcuts,methods}.md`。特殊入口另见[通用合成](synthesize.py)、[联立方程](equation_holes.md)、[峰值项大小](reduction_peak.md)、[交替取整](alternating_rounds.md)、[盒子的分解长度](box_lengths.md)和[原生后端](../native/README.md)。
 
@@ -104,6 +104,7 @@
 | 表示次数的平均值有界，纪录却能无限增长吗 | [seam_counts](seam_counts.py) | [镜像恒等式、充要条件与增长界](seam_counts.md) |
 | 把每个因数换成配对因数后，整套对称链还能保持不变吗 | [mirror_chains](mirror_chains.py) | [重数限制、三素数分类和链标签](mirror_chains.md) |
 | 三个素因子时，怎样用一份排列列出所有符合翻转要求的对称链分解 | [chain_tickets](chain_tickets.py) | [阶乘计数、双射和逐点查询](chain_tickets.md) |
+| 五素因子最小情形的每种中央配对都能接完吗 | [middle_pairs](middle_pairs.py) | [全配对验证、对称性与共享占位符剪枝](middle_pairs.md) |
 | 还没选完，能否用单调性剪枝并证明最少需要几次失败测试 | [prime_prune](prime_prune.py) | [最短证据与成对检查的局限](prime_prune.md) |
 | 保留素数面额的最后缺口，至少要几种硬币 | [prime_coins](prime_coins.py) | [最少面额与单独删除的区别](prime_coins.md) |
 | 把 4/p 写成三个单位分数，最大分母最小能到哪里 | [three_reciprocals](three_reciprocals.py) | [靠近下界的完整分类](three_reciprocals.md) |
