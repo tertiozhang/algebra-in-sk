@@ -1825,3 +1825,37 @@ Only 4 leaves a single block of zeros or twos. Two trailing ones give a high dig
 Nine questions distinguish all 343 starts. Eight cannot, when all lengths are fixed in advance between 1 and 342.
 
 [General construction and the check that eight questions fail](../../research/three_carries.md)
+
+<a id="carry-bound"></a>
+## 42 · Two carries, but where?
+
+```text
+SmallStart = [t u l] Three 11 0 1 10 t u l
+LargeStart = [t u l] Three 11 10 2 0 t u l
+```
+
+Use `Three` from the previous lesson, now in base eleven. Each of the three places can hold 0 through 10. The smaller number is (0, 1, 10), or 11+10 = 21. The larger one is (10, 2, 0), or 10×121+2×11 = 1232.
+
+```text
+SmallStart 0 9 9 f x →* f (f x)
+LargeStart 0 9 9 f x →* f (f x)
+SmallStart 1 8 8 f x →* f x
+LargeStart 1 8 8 f x →* f x
+```
+
+First add 108, written (0, 9, 9). Work from right to left. Each time a sum reaches 11, carry 1 to the left.
+
+| Start | Right | Middle | Left | Total carries |
+|---|---|---|---|---|
+| 21 | 10+9 = 19, carry 1 | 1+9+1 = 11, carry 1 | 0+0+1 = 1 | 2 |
+| 1232 | 0+9 = 9 | 2+9 = 11, carry 1 | 10+0+1 = 11, carry 1 | 2 |
+
+The smaller number gets an extra 1 from the right. That makes up for the 1 missing in the middle. Both middle sums now agree. At the left the larger number gets an extra carry of its own, tying the totals. Try 217, written (1, 8, 8). Neither middle sum carries, and the totals still tie.
+
+How many questions could this fool? All fourteen of these lengths give the same answers for the two starts.
+
+`108, 112, 217, 221, 333, 444, 555, 666, 769, 777, 883, 994, 1105, 1216`
+
+These lengths give 1,322 different answer strings for 1,331 starts. Just nine more strings would do. Yet **no set of fourteen lengths is enough, and fifteen suffice**. The example rules out one choice. To rule out every choice we need to show how to find a pair of indistinguishable numbers for each list. The pair can change with the list.
+
+[How to find a counterexample for any list that is too short](../../research/carry_bound.md)
