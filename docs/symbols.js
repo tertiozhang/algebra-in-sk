@@ -3126,11 +3126,13 @@ const Symbolic = (() => {
       for(let i=1;i<n;i++)t=[succ,t];
       return t;
     }
-    function run(index,budget){
+    const {prune,blocks}=data.primePrune;
+    const guided=parse(prune);
+    function run(index,budget,useProbe=false){
       if(!Number.isInteger(index)||!cases[index]||!Number.isInteger(budget)||budget<0||budget>4)
         throw RangeError("Invalid coin search");
       const {p,f,core,slots,targets,pred}=cases[index],record={};
-      const term=ap(op,ap(print,"yes","no"),"end",nat(slots.length),parse(pred),nat(budget),id,"fail");
+      const term=ap(useProbe?guided:op,ap(print,"yes","no"),"end",nat(slots.length),parse(pred),nat(budget),id,"fail");
       let out=normalizeWithin(term,2000000,record);
       const steps=record.steps;
       if(out==="fail")return {p,f,core,slots,targets,steps,extra:null};
@@ -3150,7 +3152,24 @@ const Symbolic = (() => {
       for(let n=f+1;n<=f+p;n++)if(!bags[n])throw Error("Missing total");
       return {p,f,core,slots,targets,steps,extra,bags};
     }
-    return {run,find};
+    function proof(){
+      const {slots,core,pred}=cases.find(c=>c.p===29);
+      const rows=blocks.map(({target,omit})=>{
+        const switches=slots.map((q,i)=>omit.includes(i)?empty:"K");
+        if(normalizeWithin(ap(parse(pred),...switches,"ok","bad"),50000,{})!=="bad")
+          throw Error("Invalid negative query");
+        const coins=core.concat(slots.filter((q,i)=>!omit.includes(i)));
+        const sums=new Set([0]);
+        for(let i=1;i<=target;i++)if(coins.some(q=>sums.has(i-q)))sums.add(i);
+        if(sums.has(target))throw Error("Reachable target");
+        return {target,missing:omit.map(i=>slots[i])};
+      });
+      const triples=[];
+      for(let i=0;i<slots.length;i++)for(let j=i+1;j<slots.length;j++)
+        for(let k=j+1;k<slots.length;k++)triples.push([slots[i],slots[j],slots[k]]);
+      return {rows,triples};
+    }
+    return {run,find,prune,proof};
   }
 
   function threeReciprocals(data){

@@ -4950,14 +4950,15 @@
   })();
 
   (() => {
-    const {run,find}=Symbolic.primeCoins(SK_NUMBERS);
+    const {run,find,prune,proof}=Symbolic.primeCoins(SK_NUMBERS);
     const ui=id=>el("pcash"+id);
     function draw(){
       const {p,f,core,targets,steps,extra,bags}=run(Number(ui("Index").value),Number(ui("Cost").value));
       ui("Core").textContent="Last gap · "+f+". Required coins · "+core.join(", ")+".";
       ui("Answer").textContent=extra?"SK adds "+extra.join(", ")+" · "+(core.length+extra.length)+" denominations in all.":"No selection fits. Increase the allowance.";
       ui("Check").hidden=!extra;
-      ui("Steps").textContent=steps.toLocaleString("en-US")+" S/K reductions for "+targets.length+" remaining totals.";
+      const guided=run(Number(ui("Index").value),Number(ui("Cost").value),true);
+      ui("Steps").textContent="S/K reductions for "+targets.length+" totals · Plain "+steps.toLocaleString("en-US")+" · With pruning "+guided.steps.toLocaleString("en-US");
       ui("Rule").textContent="Make every amount from "+(f+1)+" to "+(f+p)+". Adding "+p+" repeatedly then covers every larger amount. Removing coins cannot fill the gap at "+f+".";
       if(!extra)return;
       const slider=ui("Amount");
@@ -4971,9 +4972,25 @@
       slider.oninput=show;
       show();
     }
-    ui("Code").textContent="Find := "+find;
+    ui("Code").textContent="Find := "+find+"\nPrune := "+prune;
     ui("Index").onchange=ui("Cost").onchange=draw;
     draw();
+    const {rows,triples}=proof();
+    const slider=ui("Triple");
+    slider.max=triples.length;
+    function selectTriple(){
+      const coins=triples[Number(slider.value)-1];
+      ui("Chosen").textContent=coins.join(", ");
+      ui("Objections").replaceChildren(...rows.map(({target,missing})=>{
+        const line=document.createElement("li");
+        const refuted=missing.every(q=>!coins.includes(q));
+        line.classList.toggle("refuted",refuted);
+        line.textContent=target+" needs one of "+missing.join(", ")+(refuted?" · None selected":"");
+        return line;
+      }));
+    }
+    slider.oninput=selectTriple;
+    selectTriple();
   })();
 
   (() => {

@@ -2514,3 +2514,47 @@ PickBag 4 Need19 3 →* skip (keep (keep (keep end)))
 No tickets means failure. One ticket buys 29, for a minimum of six denominations. With three tickets, the program first finds a route without 29. Once we have a feasible answer, trying a smaller budget can tell us whether it is optimal. We count denominations, so any number of copies of the same coin costs just one ticket.
 
 [Change the budget](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-coins) · [Why 83 matters when starting at 79](../../research/prime_coins.md)
+
+<a id="prime-prune"></a>
+## 60 · Can we rule out a choice before finishing?
+
+```text
+GuardPair = [g r h] h g r
+CanSkip  = [g p] g (p No)
+UseCoin   = [r p y z v] r (p Yes) v ([u] y (keep u)) z
+Guarded   = [g r p b y z] CanSkip g p (r (p No) b ([u] y (skip u)) (b z (UseCoin r p y z))) (b z (UseCoin r p y z))
+GrowGuard = [g r] GuardPair ([p] g (p Yes)) (Guarded g r)
+MoreGuard = [w] w GrowGuard
+ZeroGuard = GuardPair (S K K) Done
+SearchBag = [n p b] n MoreGuard ZeroGuard No p (b Ticket K) (S K K) fail
+```
+
+Use `Yes`, `No`, `Ticket`, `Done` and `Need19` from the [previous lesson](#prime-coins). We are deciding whether to take 29, 47, 67 and 71. Suppose we have already skipped 29. Can we also skip 47?
+
+Borrow every undecided denomination without spending tickets. If even this fails, returning some of them cannot help. This property is called **monotonicity**. It lets us discard every choice that skips both 29 and 47.
+
+```text
+Need19 No Yes Yes Yes y n →* y
+Need19 No No Yes Yes y n →* n
+SearchBag 4 Need19 0 →* fail
+SearchBag 4 Need19 1 →* keep (skip (skip (skip end)))
+SearchBag 4 Need19 3 →* skip (keep (keep (keep end)))
+```
+
+The first line says skipping 29 can work. The second says skipping 47 as well cannot work even if we get both 67 and 71. The final three lines agree with the previous lesson.
+
+`GuardPair` carries two operators. The first, g, gives every undecided slot a `Yes`. The second, r, looks for a real answer with the tickets available. `CanSkip` first asks g about skipping the current coin. If that fails, only `UseCoin` remains. Borrowed coins never count toward the actual answer.
+
+**Five questions rule out 165 triples.** Start at 29. Keep the required 29, 31, 37, 43 and 61. There are eleven optional denominations, hence 165 ways to choose three. Each row describes an experiment. Remove the coins on the right and give yourself every other option. The total on the left is still impossible.
+
+| Unreachable total | Coins removed |
+|---:|---|
+| 94 | 41, 47 |
+| 110 | 67, 73, 79 |
+| 106 | 53, 59 |
+| 112 | 59, 71, 83 |
+| 112 | 53, 71, 83 |
+
+The first two rows each require one coin and cannot share one. The last three need at least two coins because none occurs in all three rows. The two parts share no coins. This forces at least four denominations. The search from the previous lesson finds 47, 53, 59 and 79, which suffice.
+
+[Try the 165 triples](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-prune) · [Why monotonicity alone needs five tests](../../research/prime_prune.md)

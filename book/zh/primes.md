@@ -2514,3 +2514,47 @@ PickBag 4 Need19 3 →* skip (keep (keep (keep end)))
 没有票就失败。一张票时选 29，最少共用六种面额。给三张票时，程序先找到了不用 29 的那条路。可见，找到一个可行答案之后，还要试更小的预算，才能知道它是不是最省的。这里数的是面额种类，同一种硬币用再多枚也只算一种。
 
 [试试不同预算](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-coins) · [从 79 开始为什么 83 特别有用](../../research/prime_coins.md)
+
+<a id="prime-prune"></a>
+## 60 · 还没选完，怎样知道这条路走不通
+
+```text
+GuardPair = [g r h] h g r
+CanSkip  = [g p] g (p No)
+UseCoin   = [r p y z v] r (p Yes) v ([u] y (keep u)) z
+Guarded   = [g r p b y z] CanSkip g p (r (p No) b ([u] y (skip u)) (b z (UseCoin r p y z))) (b z (UseCoin r p y z))
+GrowGuard = [g r] GuardPair ([p] g (p Yes)) (Guarded g r)
+MoreGuard = [w] w GrowGuard
+ZeroGuard = GuardPair (S K K) Done
+SearchBag = [n p b] n MoreGuard ZeroGuard No p (b Ticket K) (S K K) fail
+```
+
+沿用[上一节](#prime-coins)的 `Yes`、`No`、`Ticket`、`Done` 和 `Need19`。我们正在选 29、47、67、71。假如已经决定不选 29，接下来能不能跳过 47？
+
+先把还没决定的面额全部借来，不扣票。若连这样都凑不齐，归还其中任何几种只会让办法更少。这就叫**单调性**。于是可以直接放弃“不选 29 也不选 47”的整条分支。
+
+```text
+Need19 No Yes Yes Yes y n →* y
+Need19 No No Yes Yes y n →* n
+SearchBag 4 Need19 0 →* fail
+SearchBag 4 Need19 1 →* keep (skip (skip (skip end)))
+SearchBag 4 Need19 3 →* skip (keep (keep (keep end)))
+```
+
+第一行说不选 29 仍有可能。第二行说再跳过 47，即使 67 和 71 都给你也不行。最后三行的答案和上一节一致。
+
+`GuardPair` 把两个算子装在一起。g 给所有未定位置填上 `Yes`，r 按票数找实际答案。`CanSkip` 先问 g 能不能跳过当前选择。失败就只剩 `UseCoin` 这条路。试借再多面额都不能充当最后的答案。
+
+**五个问题排除 165 种搭配。** 换成从 29 开始的硬币。必需的 29、31、37、43、61 都留着。另有 11 种可选面额，任选三种有 165 种搭配。每一行都是一次试验，把右边几种收起来，其余全给你，左边的总数就凑不出来。
+
+| 凑不出的总数 | 收起来的面额 |
+|---:|---|
+| 94 | 41、47 |
+| 110 | 67、73、79 |
+| 106 | 53、59 |
+| 112 | 59、71、83 |
+| 112 | 53、71、83 |
+
+前两行各要留一种，互相不能借用。后三行也得至少留两种，因为没有一个数同时出现在这三行中。两部分又没有共同面额，所以至少要四种。上节的搜索方法找到 47、53、59、79，刚好够。
+
+[逐个试这 165 种搭配](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-prune) · [为什么只知道单调性时四次试验不够](../../research/prime_prune.md)

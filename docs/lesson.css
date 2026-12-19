@@ -1757,3 +1757,8 @@
 #pcashCheck { margin-top:1rem }
 #pcashBag { font:1.2rem/1.5 Georgia,serif }
 #prime-coins .logicInputs label { flex-wrap:wrap; max-width:100% }
+
+#pcashTriple { width:100%; display:block; accent-color:#5146c7; margin:.75rem 0 }
+#pcashObjections { list-style:none; padding:0; display:grid; gap:.4rem }
+#pcashObjections li { padding:.65rem; border-radius:.5rem; background:#f5f6fa; color:#495673 }
+#pcashObjections .refuted { background:#fff0e4; color:#963d0c; font-weight:600 }

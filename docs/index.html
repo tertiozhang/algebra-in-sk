@@ -3131,6 +3131,15 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="prime-prune" aria-labelledby="pcashProof">
+          <h2 id="pcashProof">Five tests rule out 165 triples</h2>
+          <p>Starting at 29, five coins are required. Can three more denominations cover the remaining totals? Move through all triples from the eleven options.</p>
+          <label for="pcashTriple">Extra coins · <output id="pcashChosen"></output></label>
+          <input id="pcashTriple" type="range" min="1" max="165" value="1" step="1">
+          <ul id="pcashObjections"></ul>
+          <p>Each line is one failed test. SK tried every option except the coins on that line, and the indicated total was still impossible. A highlighted line rules out your triple. Meeting one line alone does not guarantee that total.</p>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_prune.md">Why four tests cannot suffice</a>
+        </section>
         <section class="logicLab" id="prime-coins" aria-labelledby="pcashTitle">
           <h2 id="pcashTitle">Which prime coins can we put away?</h2>
           <p>Start with every prime coin from p upwards. Keep the last unreachable amount unchanged. Each denomination can be used as often as you like.</p>
@@ -3148,7 +3157,7 @@ End reading = Ends d (L−d) R</div>
           <p id="pcashSteps"></p>
           <details><summary>Why is a short interval enough?</summary>
             <p id="pcashRule"></p>
-            <p>The host finds the required coins and compiles the remaining choices into a condition. SK searches for a selection within budget, trying omission first. The browser rebuilds the sums independently. Reduce the budget to test minimality.</p>
+            <p>The host finds the required coins and compiles the remaining choices into a condition. SK searches for a selection within budget, trying omission first. Pruning tries all remaining coins before it commits to an omission. If even that fails, the coin is necessary. The browser rebuilds the sums independently. Reduce the budget to test minimality.</p>
             <pre class="skline" id="pcashCode"></pre>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_coins.md">Why a dispensable coin can occur in every smallest set</a>
