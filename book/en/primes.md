@@ -1778,3 +1778,50 @@ Here `1 2 1` leaves a 2 with one 1 on each side. The high digit is 3−1−1 = 1
 **Where is the prime?** Take four numbers after 5. The product 6×7×8×9 contains three factors of 3. The product 1×2×3×4 contains one. The two extra factors match the two carries in the middle row. The correspondence holds for any prime in place of 3, so a list of products can reveal the starting number.
 
 [Try other lengths](https://tertiozhang.github.io/algebra-in-sk/#numbers/carry-queries) · [All optimal sets and why one fewer question cannot work](../../research/carry_queries.md)
+
+<a id="three-carries"></a>
+## 41 · Compare two carry counts
+
+```text
+Three   = [p a m b t u l] Digit p b l (Digit p m u (Digit p a t (K Zero))) Zero
+Larger  = [x y] Pick3 x y Zero Zero I
+Ask40   = [a m b] Three 7 a m b 0 5 5
+Ask43   = [a m b] Three 7 a m b 0 6 1
+Ask167  = [a m b] Three 7 a m b 3 2 6
+Ask172  = [a m b] Three 7 a m b 3 3 4
+```
+
+Reuse `Digit` and `Pick3` from the previous lesson. Chain three copies of `Digit` to count the carries in a three-digit sum. `Larger` gives 1 when the first number is larger and 0 otherwise.
+
+Your friend chose 234 in base seven, or 2×49+3×7+4 = 123. Add these nine lengths separately. The table uses decimal lengths. In the program 40 becomes 055 in base seven and 43 becomes 061.
+
+| 40 | 43 | 86 | 129 | 167 | 172 | 210 | 254 | 297 |
+|---|---|---|---|---|---|---|---|---|
+| 2 | 1 | 1 | 2 | 1 | 2 | 0 | 1 | 2 |
+
+```text
+Ask40 2 3 4 f x →* f (f x)
+Ask43 2 3 4 f x →* f x
+Larger (Ask40 2 3 4) (Ask43 2 3 4) f x →* f x
+Larger (Ask167 2 3 4) (Ask172 2 3 4) f x →* x
+Ask172 2 2 4 f x →* f x
+Ask172 2 3 4 f x →* f (f x)
+```
+
+**Listen to two pairs first.** Length 40 wins against 43, so the last digit is between 2 and 5. Why? Adding 055 makes a low carry starting at 2. Adding 061 needs a 6. When only the first sum carries, both additions send a total of 6 into the middle position. Everything above the low digit works identically. When both low carries agree, the first middle addend is smaller, so the first total cannot win.
+
+Likewise 167 beats 172 only for a last digit of 1 or 2. It lost here, leaving 3, 4 and 5.
+
+**Reuse the block rule.** For each pair keep its first answer minus one, using the answers to 40 and 167. With last digit 4, lengths 129 and 297 also get one carry each from the last digit. Subtract those contributions too. Here are the results for all three guesses.
+
+| Last digit | Remaining counts |
+|---|---|
+| 3 | `1 1 2 0 0 1 2` |
+| 4 | `1 1 1 0 0 1 1` |
+| 5 | `1 0 1 0 0 0 1` |
+
+Only 4 leaves a single block of zeros or twos. Two trailing ones give a high digit of 2. Three leading ones mean three middle carries. The middle digit could be 3 or it could be 2 helped by a low carry. The answer to 172 settles it. Only middle digit 3 gives two carries. We have recovered 234.
+
+Nine questions distinguish all 343 starts. Eight cannot, when all lengths are fixed in advance between 1 and 342.
+
+[General construction and the check that eight questions fail](../../research/three_carries.md)

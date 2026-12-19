@@ -158,6 +158,8 @@
 
 [加一为什么要记住 36 种状态？](book/zh/natural-numbers.md#prime-successor) · [哪些素因子信息能用有限状态保留](research/prime_successor.md)
 
+[把两个进位次数放在一起看](book/zh/primes.md#three-carries) · [三位数最少提问次数的上下界只差一](research/three_carries.md)
+
 [只听进位次数，能猜出一个数吗](book/zh/primes.md#carry-queries) · [两位数的全部最优问法](research/carry_queries.md) · [从进位还原数字](https://tertiozhang.github.io/algebra-in-sk/#numbers/carry-queries)
 
 [只看哪些数被筛掉，能找回起点吗](book/zh/primes.md#phase-windows) · [最短观察长度与不同序列数](research/phase_windows.md) · [比较两个起点](https://tertiozhang.github.io/algebra-in-sk/#numbers/phase-windows)
@@ -659,7 +661,7 @@ python3 -B verify.py
 
 试运行 `python3 -B research/synthesize.py k 'k=K' --body 1 --all`。待求算子 `k` 和基本组合子 `K` 分属不同类型，只有 `k = K` 通过。若没有声明 `k` 待求，它就是自由变量。
 
-`verify.py` 运行 339 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 运行 340 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

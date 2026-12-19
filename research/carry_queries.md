@@ -115,3 +115,5 @@ for p in range(2, 9):
             x,y = [d for d in range(p) if d != h][:2]
             assert row(x*p*p+y-(y>h)) == row(y*p*p+x-(x>h))
 ```
+
+[Follow-up for three digits](three_carries.md) narrows the two bounds to consecutive integers for every base at least 5 and establishes exact answers for bases 5 and 7.
