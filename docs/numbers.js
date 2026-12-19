@@ -4950,6 +4950,46 @@
   })();
 
   (() => {
+    const {solve}=Symbolic.treePairs(SK_NUMBERS);
+    const ui=id=>el("gx"+id),grid=ui("Grid"),cells=[];
+    let mask=273;
+    function show(){
+      cells.forEach((cell,i)=>{
+        const on=!!(mask&(1<<i));
+        cell.textContent=on?"On":"Off";
+        cell.setAttribute("aria-pressed",String(on));
+      });
+      const {reason,expr,cost,peak}=solve(mask);
+      ui("Expr").hidden=!!reason;
+      ui("Expr").textContent=expr||"";
+      ui("Result").textContent=reason?"Impossible for any graft expression":"Shortest graft · "+cost+" leaves";
+      ui("Check").textContent=reason==="collision"?
+        "The first meeting of X and Y must lose two cells on the same wrapping diagonal running down and left. The pattern forbids this.":
+        reason==="cross"?"A complete row and column force seven cells to stay on. This pattern removes at least one of the forced cells.":
+        "All 49 state pairs verified in SK · At most "+peak+" reductions per pair";
+    }
+    for(let r=-1;r<3;r++)for(let c=-1;c<3;c++){
+      if(r<0||c<0){
+        const label=document.createElement("span");
+        label.textContent=r<0&&c<0?"X / Y":"ABC"[Math.max(r,c)];
+        grid.append(label);
+        continue;
+      }
+      const i=3*r+c,button=document.createElement("button");
+      button.type="button";
+      button.setAttribute("aria-label","X "+"ABC"[r]+", Y "+"ABC"[c]);
+      button.onclick=()=>{mask^=1<<i;show();};
+      cells.push(button);
+      grid.append(button);
+    }
+    ui("Same").onclick=()=>{mask=273;show();};
+    ui("Flip").onclick=()=>{mask^=511;show();};
+    ui("Cross").onclick=()=>{mask=79;show();};
+    ui("Hard").onclick=()=>{mask=110;show();};
+    show();
+  })();
+
+  (() => {
     const {solve}=Symbolic.treeCopies(SK_NUMBERS);
     const ui=id=>el("tc"+id),labels=Array.from("ABCDEFG");
     const picks=labels.slice(0,3).map(x=>{

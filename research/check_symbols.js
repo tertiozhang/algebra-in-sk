@@ -65,6 +65,21 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const {solve}=Symbolic.treePairs(SK_NUMBERS);
+  const counts={collision:0,cross:0,ok:0};
+  for(let i=0;i<512;i++){
+    const result=solve(i);
+    counts[result.reason||"ok"]++;
+  }
+  assert.deepEqual(counts,{collision:58,cross:27,ok:427});
+  assert.equal(solve(110).cost,12);
+  assert.equal(solve(273).cost,9);
+  assert.equal(solve(238).reason,"collision");
+  assert.equal(solve(79).reason,"cross");
+  assert.throws(()=>solve(512),/pattern/);
+}
+
+{
   const {run,solve}=Symbolic.treeCopies(SK_NUMBERS);
   assert.equal(solve("ABC","even").k,4);
   assert.equal(solve("ABC","odd").k,1);

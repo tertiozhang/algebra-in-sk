@@ -3230,3 +3230,41 @@ KeepAxis TreeG →* TreeG
 一次不行，三次也不行。奇数次遇到相反输入，输出仍然互为相反。两次虽然能合并相反状态，却无法同时保留指定的三个代表。四次刚好够。这里数的是接枝式中输入出现的次数。整个计算只需提供一次 x。
 
 [试着指定另一组输出](https://tertiozhang.github.io/algebra-in-sk/#numbers/tree-copies) · [为什么四次足够](../../research/tree_copies.md)
+
+<a id="tree-pairs"></a>
+## 79 · 能认出相同，能认出不同吗？
+
+```text
+PairLeft  = [x y] NewRoot (Graft (NewRoot x) y)
+PairRight = [x y] NewRoot (Graft x (NewRoot (NewRoot y)))
+SameDir   = [x y] Graft (PairLeft x y) (PairRight x y)
+TreeAlive = [t u v] t u u u u u u v
+```
+
+上节把同一棵树用好几次。现在可以分别挑两棵树 x 和 y。仍用[七种状态](#tree-states)。把相反的状态放在一起，A 和 D 算一个方向，B 和 E 算一个方向，C 和 F 算一个方向。先不选 G。
+
+给接枝式出一道题。两棵树方向相同，结果要保留为 G 以外的状态。方向不同，就要变成 G。G 有一个特别的性质，接上任何其他分枝都还是 G。一次读数为零并不一定是 G，例如 A 的第一次读数也是零。
+
+| x 和 y | A 或 D | B 或 E | C 或 F |
+|---|---|---|---|
+| A 或 D | 留 | 消 | 消 |
+| B 或 E | 消 | 留 | 消 |
+| C 或 F | 消 | 消 | 留 |
+
+程序找到的 SameDir 恰好做到了。它把 x 和 y 分别交给两个接枝式，再把两个结果接起来。TreeAlive 在最后查看结果，遇到 G 就选第二个答案，其余情况选第一个。
+
+```text
+SameDir TreeA TreeD →* TreeC
+SameDir TreeB TreeE →* TreeA
+SameDir TreeC TreeC →* TreeB
+SameDir TreeA TreeB →* TreeG
+TreeAlive (SameDir TreeB TreeE) yes no →* yes
+TreeAlive (SameDir TreeA TreeB) yes no →* no
+TreeAlive (SameDir TreeA TreeB) no yes →* yes
+```
+
+如果把表里的“留”和“消”全部对调呢？只靠接枝，无论复制多少次都做不到。可以从右上向左下画三条斜线，出界就从另一边接着走。翻转后的三个“消”各在一条斜线上。两种输入第一次相遇时，如果每行每列都要留住至少一格，就一定会在同一条斜线上消掉两格。已经消掉的格子以后不能复原。
+
+最后一行演算提供了另一种选择。只想听到“不同”这个答案，交换两个答案的位置就行。这样能改变读数，树本身仍然是 G。以后还要不要继续接枝，决定了这两种要求能否互换。
+
+[试着反选九格表](https://tertiozhang.github.io/algebra-in-sk/#numbers/tree-pairs) · [完整判据与证明](../../research/tree_pairs.md)

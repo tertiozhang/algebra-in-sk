@@ -3230,3 +3230,41 @@ Now set a target. Merge each opposite pair, keeping A, B and C as the three repr
 One and three uses both fail. With an odd number of uses, opposite inputs still give opposite outputs. Two uses can merge opposites but cannot keep all three chosen representatives. Four uses suffice. We count occurrences in the graft expression. You still supply x only once.
 
 [Choose another target](https://tertiozhang.github.io/algebra-in-sk/#numbers/tree-copies) · [Why four uses suffice](../../research/tree_copies.md)
+
+<a id="tree-pairs"></a>
+## 79 · If we can recognize a match, can we recognize a mismatch?
+
+```text
+PairLeft  = [x y] NewRoot (Graft (NewRoot x) y)
+PairRight = [x y] NewRoot (Graft x (NewRoot (NewRoot y)))
+SameDir   = [x y] Graft (PairLeft x y) (PairRight x y)
+TreeAlive = [t u v] t u u u u u u v
+```
+
+Last time we used one tree several times. Now choose two trees x and y independently. Keep the [seven states](#tree-states). Group opposites into directions. A goes with D, B with E and C with F. For now leave G out of the inputs.
+
+Here is a puzzle. If the two directions match, keep a state other than G. Otherwise make the result G. Once a branch becomes G, it stays G however we graft it. One score of zero is insufficient to spot G, since A also starts with a zero score.
+
+| x and y | A or D | B or E | C or F |
+|---|---|---|---|
+| A or D | Keep | Lose | Lose |
+| B or E | Lose | Keep | Lose |
+| C or F | Lose | Lose | Keep |
+
+The solver found SameDir above. It passes x and y to two graft expressions and joins the results. TreeAlive reads the final state. G selects the second answer and all other states select the first.
+
+```text
+SameDir TreeA TreeD →* TreeC
+SameDir TreeB TreeE →* TreeA
+SameDir TreeC TreeC →* TreeB
+SameDir TreeA TreeB →* TreeG
+TreeAlive (SameDir TreeB TreeE) yes no →* yes
+TreeAlive (SameDir TreeA TreeB) yes no →* no
+TreeAlive (SameDir TreeA TreeB) no yes →* yes
+```
+
+What if we reverse every keep and lose in the grid? Grafting alone can never do it, however often we copy. Trace three diagonals down and left, wrapping around the grid. In the reversed pattern the three lost cells lie on separate diagonals. When the inputs first meet, if every row and column must keep at least one cell, two cells on the same diagonal must be lost. Lost cells cannot come back.
+
+The last reduction shows another option. If you only want a yes for a mismatch, swap the final answers. The reading changes and the tree is still G. The difference matters if we plan to graft again.
+
+[Invert the grid](https://tertiozhang.github.io/algebra-in-sk/#numbers/tree-pairs) · [Full criterion and proof](../../research/tree_pairs.md)

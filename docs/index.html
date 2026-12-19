@@ -3131,6 +3131,27 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="tree-pairs" aria-labelledby="gxTitle">
+          <h2 id="gxTitle">Can a graft recognize this pattern?</h2>
+          <p>Choose two branches independently. Each has three possible directions. Turn a cell on to require a nonzero tree state for that pair, or off to require G. Both inputs must be used.</p>
+          <div id="gxControls">
+            <button type="button" id="gxSame">Same direction</button>
+            <button type="button" id="gxFlip">Invert</button>
+            <button type="button" id="gxCross">Full cross</button>
+            <button type="button" id="gxHard">A twelve-leaf puzzle</button>
+          </div>
+          <div id="gxDisplay">
+            <div id="gxGrid" role="group" aria-label="Target pattern with X rows and Y columns"></div>
+            <div><p id="gxResult" role="status"></p>
+            <pre class="skline" id="gxExpr"></pre>
+            <p id="gxCheck"></p></div>
+          </div>
+          <details><summary>How to read the grid and the program</summary>
+            <p>A represents A or D, B represents B or E, and C represents C or F. G is the state that stays zero under every further graft. It differs from a single zero score. If either input is G, the result is always G.</p>
+            <p>Each pair (u v) joins the roots and keeps the left root. A dot is a fixed vertex. Repeated X or Y uses fresh copies of that input. Each dot or input occurrence costs one leaf. The solver discards partial programs that have already lost a required cell.</p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/tree_pairs.md">Why exactly 427 of the 512 patterns work</a>
+        </section>
         <section class="logicLab" id="tree-copies" aria-labelledby="tcTitle">
           <h2 id="tcTitle">Design a branch operator</h2>
           <p>Use the same input tree X in several places. Choose the outputs on A, B and C. Their opposites are D, E and F respectively. G is its own opposite and must map to G.</p>

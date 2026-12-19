@@ -1794,6 +1794,17 @@
 #mchainLines .chosen { color:white; background:#5045bd }
 #mchainLines .partner { color:white; background:#126953 }
 
+#gxDisplay { display:grid; grid-template-columns:minmax(0,16rem) minmax(0,1fr); gap:1.25rem; align-items:center; margin:1rem 0 }
+#gxControls { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1rem }
+#gxGrid { display:grid; grid-template-columns:3em repeat(3,minmax(0,1fr)); gap:.35em; align-items:center; text-align:center }
+#gxGrid span { font-weight:650; font-size:.9em }
+#gxControls button,#gxGrid button { background:#ecebff; color:#373092; padding:.5rem .75rem; border:0; border-radius:.5rem; font:inherit; cursor:pointer }
+#gxGrid button { background:#eef0f6; color:#525972; padding:.7rem 0 }
+#gxGrid button[aria-pressed="true"] { background:#4740b2; color:white }
+#gxControls button:hover,#gxGrid button:hover { outline:2px solid #8883dd }
+#gxResult { color:#373092; font-weight:700 }
+#gxExpr { white-space:pre-wrap; overflow-wrap:anywhere }
+@media(max-width:600px) { #gxDisplay { grid-template-columns:minmax(0,1fr); gap:.25rem } }
 #tcChoices, #tcPresets, #tcReplay { display:flex; flex-wrap:wrap; gap:.5rem; margin:1rem 0 }
 #tcChoices label { font-weight:650 }
 #tcChoices select { padding:.4em; font:inherit; background:#fff; color:#302896; border:1px solid #b7bbd4; border-radius:.4em }

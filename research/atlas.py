@@ -138,6 +138,7 @@ from transfer_library import terms as transfer_library_terms
 from prime_bridge import terms as prime_bridge_terms
 from prime_affine import terms as prime_affine_terms
 from prime_monomials import terms as prime_monomial_terms
+from tree_pairs import terms as tree_pairs_terms
 from tree_copies import terms as tree_copies_terms
 from tree_states import terms as tree_states_terms
 from edge_bound import terms as edge_bound_terms
@@ -574,6 +575,7 @@ if __name__ == "__main__":
     numbers["primeBridge"] = prime_bridge_terms()
     numbers["primeAffine"] = prime_affine_terms()
     numbers["primeMonomials"] = prime_monomial_terms()
+    numbers["treePairs"] = tree_pairs_terms()
     numbers["treeCopies"] = tree_copies_terms()
     numbers["treeStates"] = tree_states_terms()
     numbers["edgeBound"] = edge_bound_terms()
