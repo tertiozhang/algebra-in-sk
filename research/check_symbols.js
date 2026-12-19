@@ -65,12 +65,24 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
-  const {solve}=Symbolic.treePairs(SK_NUMBERS);
+  const {solve,guardPlan}=Symbolic.treePairs(SK_NUMBERS);
   const counts={collision:0,cross:0,ok:0};
+  const lengths=[0,0,0,0];
+  let either=0,right=0;
   for(let i=0;i<512;i++){
     const result=solve(i);
     counts[result.reason||"ok"]++;
+    const left=guardPlan(i),other=guardPlan(i,true);
+    assert.equal(!!left,!result.reason&&[7,56,448].every(r=>(r&i)!==r));
+    assert.equal(!!other,!result.reason&&[73,146,292].every(c=>(c&i)!==c));
+    for(const plan of [left,other])if(plan)assert.equal(plan.reduce((a,b)=>a&b),i);
+    if(left)lengths[left.length]++;
+    if(other)right++;
+    if(left&&other)either++;
   }
+  assert.deepEqual(lengths,[0,42,252,46]);
+  assert.equal(right,340);
+  assert.equal(either,262);
   assert.deepEqual(counts,{collision:58,cross:27,ok:427});
   assert.equal(solve(110).cost,12);
   assert.equal(solve(273).cost,9);

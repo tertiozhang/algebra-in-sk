@@ -3268,3 +3268,35 @@ TreeAlive (SameDir TreeA TreeB) no yes →* yes
 最后一行演算提供了另一种选择。只想听到“不同”这个答案，交换两个答案的位置就行。这样能改变读数，树本身仍然是 G。以后还要不要继续接枝，决定了这两种要求能否互换。
 
 [试着反选九格表](https://tertiozhang.github.io/algebra-in-sk/#numbers/tree-pairs) · [完整判据与证明](../../research/tree_pairs.md)
+
+<a id="tree-guards"></a>
+## 80 · 答对以后，把谁交给下一步？
+
+```text
+MatchDir  = [x y] NewRoot (SameDir x y)
+TreeMul   = [u v] Graft u (NewRoot (NewRoot v))
+TreePass  = [x t] TreeMul (TreeMul x t) t
+KeepMatch = [x y] TreePass x (MatchDir x y)
+```
+
+把 D 和 A 交给[上一节](#tree-pairs)的 SameDir。它返回 C，说明两棵树的方向相同。但如果下一步还要用第一棵树的状态 D，手里的 C 怎么办？
+
+先用 NewRoot 转一下，C 变成 A。这次方向对了，符号还不对。A 写成一对数是 (1, 1)，D 是 (−1, −1)。
+
+```text
+SameDir TreeD TreeA →* TreeC
+MatchDir TreeD TreeA →* TreeA
+TreeMul TreeA TreeA →* TreeA
+KeepMatch TreeD TreeA →* TreeD
+KeepMatch TreeD TreeB →* TreeG
+KeepMatch TreeB TreeE →* TreeB
+KeepMatch (KeepMatch TreeD TreeA) TreeD →* TreeD
+```
+
+TreeMul 把两对数的第一项相乘，再把第二项相乘。接枝本身已经会转动右边的状态，预先转两次，合起来转三次，恰好回到原位。
+
+TreePass 拿着原来的 x，把检验结果 t 连乘两次。为什么要两次？1 乘自己是 1，−1 乘自己也是 1，0 乘自己仍是 0。只要 t 和 x 方向相同，它们的零就在相同位置。于是 x 的每个非零分量都乘了 1，连符号也保留下来。如果 t 是 G，两个位置都乘了 0。
+
+最后一行把第一次留下的 D 直接交给第二次检验。这样可以接连问好几个问题。任何一次得到 G，后面都保持 G。这里保留的是树的七种状态之一，许多不同的树可以有同一个状态。
+
+[串联几个过滤器](https://tertiozhang.github.io/algebra-in-sk/#numbers/tree-guards) · [哪些表能保留输入](../../research/tree_guards.md)

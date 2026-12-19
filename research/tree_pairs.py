@@ -35,7 +35,7 @@ def graft(u, v):
 
 
 @lru_cache(None)
-def synthesize(mask):
+def synthesize(mask, *, keep_left=False):
     """Filter by required nonzero entries. No imposed depth or leaf limit."""
     levels = [[], SEEDS]
     seen = {(v, t) for v, t, _ in SEEDS}
@@ -50,7 +50,8 @@ def synthesize(mask):
                 hits = sum(v)
                 if hits & mask != mask or (v, s | t) in seen:
                     continue
-                if hits == mask and s | t == 3:
+                if (hits == mask and s | t == 3
+                        and (not keep_left or v == tuple(mask & r for r in ROWS))):
                     return "*"+x+y
                 seen.add((v, s | t))
                 new.append((v, s | t, "*"+x+y))

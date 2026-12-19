@@ -3268,3 +3268,35 @@ What if we reverse every keep and lose in the grid? Grafting alone can never do 
 The last reduction shows another option. If you only want a yes for a mismatch, swap the final answers. The reading changes and the tree is still G. The difference matters if we plan to graft again.
 
 [Invert the grid](https://tertiozhang.github.io/algebra-in-sk/#numbers/tree-pairs) · [Full criterion and proof](../../research/tree_pairs.md)
+
+<a id="tree-guards"></a>
+## 80 · What should the next test receive?
+
+```text
+MatchDir  = [x y] NewRoot (SameDir x y)
+TreeMul   = [u v] Graft u (NewRoot (NewRoot v))
+TreePass  = [x t] TreeMul (TreeMul x t) t
+KeepMatch = [x y] TreePass x (MatchDir x y)
+```
+
+Give D and A to [the previous lesson’s](#tree-pairs) SameDir. It returns C, so the directions agree. What if the next test needs the original state D?
+
+One turn with NewRoot takes C to A. The direction is right, but the sign has changed. A stands for (1, 1) and D for (−1, −1).
+
+```text
+SameDir TreeD TreeA →* TreeC
+MatchDir TreeD TreeA →* TreeA
+TreeMul TreeA TreeA →* TreeA
+KeepMatch TreeD TreeA →* TreeD
+KeepMatch TreeD TreeB →* TreeG
+KeepMatch TreeB TreeE →* TreeB
+KeepMatch (KeepMatch TreeD TreeA) TreeD →* TreeD
+```
+
+TreeMul multiplies the first entries of the two pairs and then the second entries. Graft already turns its right input once. Two extra turns make three, which brings the input back to its starting position.
+
+TreePass starts with the original x and multiplies by the test result t twice. Why twice? Both 1 and −1 give 1 when squared. Zero stays zero. When t and x have the same direction, their zeros are in the same places. Every nonzero entry of x gets multiplied by 1, keeping its sign. If t is G, both entries get multiplied by zero.
+
+The last line passes D straight to a second test. We can now ask several questions in a row. Once any test returns G, all later tests return G. We preserve the tree’s state. Many different trees can share that state.
+
+[Chain some filters](https://tertiozhang.github.io/algebra-in-sk/#numbers/tree-guards) · [Which patterns can pass an input through?](../../research/tree_guards.md)

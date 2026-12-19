@@ -4950,9 +4950,40 @@
   })();
 
   (() => {
-    const {solve}=Symbolic.treePairs(SK_NUMBERS);
+    const {solve,guardPlan}=Symbolic.treePairs(SK_NUMBERS);
     const ui=id=>el("gx"+id),grid=ui("Grid"),cells=[];
     let mask=273;
+    function showFilters(reason){
+      const keepY=ui("Keep").value==="y",side=keepY?"Y":"X";
+      const plan=guardPlan(mask,keepY),steps=ui("Steps");
+      steps.replaceChildren();
+      ui("Status").textContent=plan?
+        plan.length+(plan.length===1?" filter":" filters")+" from the 42 basic filters · All 49 outputs verified in SK":
+        "Cannot keep "+side+" for this pattern";
+      if(!plan){
+        ui("Note").textContent=reason?"The survival pattern itself is impossible.":
+          "A full "+(keepY?"column":"row")+" would have to return a fixed direction while the other input varies over all three directions. Grafting cannot do this.";
+        return;
+      }
+      let remaining=511;
+      plan.forEach((m,k)=>{
+        remaining&=m;
+        const stage=document.createElement("div"),label=document.createElement("strong");
+        label.textContent="Filter "+(k+1);
+        stage.append(label);
+        const grid=document.createElement("div");
+        grid.className="gxMini";
+        for(let i=0;i<9;i++){
+          const cell=document.createElement("span"),bit=1<<i;
+          cell.textContent=m&bit?side:"G";
+          cell.className=remaining&bit?"gxLive":m&bit?"gxLost":"";
+          grid.append(cell);
+        }
+        stage.append(grid);
+        steps.append(stage);
+      });
+      ui("Note").textContent="Read each grid with the same X rows and Y columns. "+side+" passes the state through, including its sign. G blocks it permanently. Purple cells survive so far.";
+    }
     function show(){
       cells.forEach((cell,i)=>{
         const on=!!(mask&(1<<i));
@@ -4960,6 +4991,7 @@
         cell.setAttribute("aria-pressed",String(on));
       });
       const {reason,expr,cost,peak}=solve(mask);
+      showFilters(reason);
       ui("Expr").hidden=!!reason;
       ui("Expr").textContent=expr||"";
       ui("Result").textContent=reason?"Impossible for any graft expression":"Shortest graft · "+cost+" leaves";
@@ -4982,6 +5014,9 @@
       cells.push(button);
       grid.append(button);
     }
+    ui("Keep").onchange=show;
+    ui("Left").onclick=()=>{mask=219;ui("Keep").value="x";show();};
+    ui("Three").onclick=()=>{mask=6;ui("Keep").value="x";show();};
     ui("Same").onclick=()=>{mask=273;show();};
     ui("Flip").onclick=()=>{mask^=511;show();};
     ui("Cross").onclick=()=>{mask=79;show();};

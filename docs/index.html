@@ -3138,6 +3138,8 @@ End reading = Ends d (L−d) R</div>
             <button type="button" id="gxSame">Same direction</button>
             <button type="button" id="gxFlip">Invert</button>
             <button type="button" id="gxCross">Full cross</button>
+            <button type="button" id="gxLeft">Keep X only</button>
+            <button type="button" id="gxThree">Three filters</button>
             <button type="button" id="gxHard">A twelve-leaf puzzle</button>
           </div>
           <div id="gxDisplay">
@@ -3145,6 +3147,15 @@ End reading = Ends d (L−d) R</div>
             <div><p id="gxResult" role="status"></p>
             <pre class="skline" id="gxExpr"></pre>
             <p id="gxCheck"></p></div>
+          </div>
+          <div id="tree-guards">
+            <label>After the test, keep
+              <select id="gxKeep"><option value="x">the exact X state</option><option value="y">the exact Y state</option></select>
+            </label>
+            <p id="gxStatus" role="status"></p>
+            <div id="gxSteps"></div>
+            <p id="gxNote"></p>
+            <a href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/tree_guards.md">Why 42 filters are necessary and sufficient</a>
           </div>
           <details><summary>How to read the grid and the program</summary>
             <p>A represents A or D, B represents B or E, and C represents C or F. G is the state that stays zero under every further graft. It differs from a single zero score. If either input is G, the result is always G.</p>

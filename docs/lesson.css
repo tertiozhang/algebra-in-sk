@@ -1805,6 +1805,13 @@
 #gxResult { color:#373092; font-weight:700 }
 #gxExpr { white-space:pre-wrap; overflow-wrap:anywhere }
 @media(max-width:600px) { #gxDisplay { grid-template-columns:minmax(0,1fr); gap:.25rem } }
+#tree-guards { padding:1rem; background:#f6f6fc; border-radius:.8rem; margin-bottom:1rem }
+#gxKeep { font:inherit; font-weight:600; max-width:100%; padding:.3rem; border:1px solid #c7c6dc; border-radius:.4rem; color:#383283; background:white }
+#gxSteps { display:flex; gap:1.4em; flex-wrap:wrap; text-align:center }
+.gxMini { display:grid; grid-template-columns:repeat(3,2em); gap:.18em; margin-top:.35em }
+.gxMini span { background:#e6e8f2; border-radius:.25em; line-height:1.8; color:#565d71 }
+.gxMini .gxLive { background:#4740b2; color:white }
+.gxMini .gxLost { text-decoration:line-through }
 #tcChoices, #tcPresets, #tcReplay { display:flex; flex-wrap:wrap; gap:.5rem; margin:1rem 0 }
 #tcChoices label { font-weight:650 }
 #tcChoices select { padding:.4em; font:inherit; background:#fff; color:#302896; border:1px solid #b7bbd4; border-radius:.4em }

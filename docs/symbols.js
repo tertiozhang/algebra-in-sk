@@ -3144,6 +3144,16 @@ const Symbolic = (() => {
       }
       return null;
     }
+    function build(code){
+      let i=0;
+      function compile(){
+        const ch=code[i++];
+        if(ch!=="*")return [leaves[ch],ch.toUpperCase()];
+        const [x,a]=compile(),[y,b]=compile();
+        return [[[branch,x],y],"("+a+" "+b+")"];
+      }
+      return compile();
+    }
     function solve(mask){
       if(!Number.isInteger(mask)||mask<0||mask>511)throw RangeError("Expected a nine-cell pattern");
       const code=find(mask);
@@ -3155,14 +3165,7 @@ const Symbolic = (() => {
         });
         return {reason:collision?"collision":"cross"};
       }
-      let i=0;
-      function compile(){
-        const ch=code[i++];
-        if(ch!=="*")return [leaves[ch],ch.toUpperCase()];
-        const [x,a]=compile(),[y,b]=compile();
-        return [[[branch,x],y],"("+a+" "+b+")"];
-      }
-      const [program,expr]=compile();
+      const [program,expr]=build(code);
       let peak=0;
       inputs.forEach((x,r)=>inputs.forEach((y,c)=>{
         const stats={};
@@ -3173,7 +3176,28 @@ const Symbolic = (() => {
       }));
       return {expr,cost:(code.length+1)/2,peak};
     }
-    return {solve};
+    const {guard,codes,plans}=data.treeGuards,pass=parse(guard);
+    const tags=inputs.map(t=>normalizeWithin(t,50000,{}));
+    function transpose(m){
+      let out=0;
+      for(let i=0;i<9;i++)if(m&(1<<i))out|=1<<(3*(i%3)+Math.floor(i/3));
+      return out;
+    }
+    function guardPlan(mask,keepY=false){
+      if(!Number.isInteger(mask)||mask<0||mask>511)throw RangeError("Expected a nine-cell pattern");
+      const plan=plans[keepY?transpose(mask):mask];
+      if(!plan)return null;
+      const stages=plan.map(m=>[pass,build(codes[m])[0]]);
+      for(let i=0;i<7;i++)for(let j=0;j<7;j++){
+        const source=keepY?j:i,other=tags[keepY?i:j];
+        let out=tags[source];
+        for(const stage of stages)out=normalizeWithin([[stage,out],other],50000,{});
+        const hit=i<6&&j<6&&(mask&(1<<(3*(i%3)+j%3)));
+        if(JSON.stringify(out)!==JSON.stringify(tags[hit?source:6]))throw Error("Incorrect signed state");
+      }
+      return keepY?plan.map(transpose):plan;
+    }
+    return {solve,guardPlan};
   }
 
   function treeCopies(data){
