@@ -3131,6 +3131,27 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="prime-filter" aria-labelledby="filterTitle">
+          <h2 id="filterTitle">A different way to count primes</h2>
+          <p>Compare two periodic filters. Each reads the same row at a different scale. A row counts positively when the first says 1 and the second says 0.</p>
+          <div class="logicInputs">
+            <label>Prime interval <select id="filterFamily"><option value="6">(5n, 6n)</option><option value="7">(6n, 7n)</option></select></label>
+            <label>Filter period <select id="filterPeriod"><option>30</option><option>12</option></select></label>
+          </div>
+          <p id="filterLegend"></p>
+          <div id="filterTrack" aria-hidden="true"></div>
+          <label for="filterRow">Inspect row <output id="filterNow"></output></label>
+          <input id="filterRow" type="range" step="1">
+          <p id="filterReadout"></p>
+          <p id="filterResult"></p>
+          <button type="button" id="filterRun">Find all three boundaries in SK</button>
+          <p id="filterCost" role="status"></p>
+          <details><summary>How the scan works</summary>
+            <p>For a prime power q, the row number is the whole part of d(d − 1)n / q. The two inputs are the row divided by d − 1 and by d, rounded down. After the target, Edge seeks a positive row, then a nonpositive one, then another positive one.</p>
+            <pre class="skline" id="filterCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_filter.md">Proof for (5n, 6n) and the finite witnesses</a>
+        </section>
         <section class="logicLab" id="interval-carries" aria-labelledby="intervalTitle">
           <h2 id="intervalTitle">Where does the prime argument stop?</h2>
           <p>Pick an interval. A proof using binomial coefficients has to account for contributions from smaller prime powers. Two smaller copies of the same calculation cover many of them.</p>

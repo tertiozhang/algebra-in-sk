@@ -4950,6 +4950,49 @@
   })();
 
   (() => {
+    const {run}=Symbolic.primeFilter(SK_NUMBERS);
+    const ui=id=>el("filter"+id),family=ui("Family"),period=ui("Period"),slider=ui("Row");
+    let view;
+    function draw(){
+      const row=view.rows[Number(slider.value)-Number(slider.min)];
+      ui("Now").textContent=row.j;
+      ui("Readout").textContent="Row "+row.j+" · "+row.left+" − "+row.right+" = "+(row.left-row.right)+". "+
+        (row.hit?"This row contributes positively.":"This row can be dropped from an upper bound.");
+      for(const cell of ui("Track").children)cell.classList.toggle("now",Number(cell.dataset.row)===row.j);
+    }
+    function reset(){
+      const d=Number(family.value);
+      view=run(Number(period.value),d);
+      const [a,b,e]=view.edges;
+      ui("Legend").textContent="Green · target row "+(d-1)+". Orange · positive rows "+a+"–"+(b-1)+
+        ". The next positive row is "+e+".";
+      ui("Track").replaceChildren(...view.rows.map(({j,hit})=>{
+        const cell=document.createElement("span");
+        cell.dataset.row=j;
+        cell.className=j===d-1?"target":hit?"extra":"";
+        return cell;
+      }));
+      slider.min=d-1;
+      slider.max=e;
+      slider.value=a;
+      ui("Result").textContent="Margin "+view.margin+". "+(view.positive?
+        "Enough for the proof, together with a finite check for small inputs.":
+        "This estimate is too weak to guarantee a prime.");
+      ui("Code").textContent="Edge := "+view.edge;
+      ui("Cost").textContent="";
+      draw();
+    }
+    ui("Run").onclick=()=>{
+      const steps=view.replay();
+      ui("Cost").textContent="SK returns "+view.edges.join(", ")+" in "+
+        steps.reduce((a,b)=>a+b,0).toLocaleString("en-US")+" reductions across three searches.";
+    };
+    family.onchange=period.onchange=reset;
+    slider.oninput=draw;
+    reset();
+  })();
+
+  (() => {
     const {run,terms}=Symbolic.intervalCarries(SK_NUMBERS);
     const ui=id=>el("interval"+id),choice=ui("Family");
     const interval=d=>"("+ (d===2?"n":(d-1)+"n")+", "+d+"n]";

@@ -2026,3 +2026,45 @@ Div (Limit 5 24) 5 Zero f x →* f (f (f x))
 `Limit 5 21` 从第 2 组查到第 22 组，返回 0 表示查到这里还没找到。多查一组就得到 23。最后一行让另一个除法直接使用它算出的 23，取出余数 3。
 
 从第 23 组开始，q 至多是 5n 的二十三分之一。这个上限足够小，结合[完整证明](../../research/interval_carries.md)中的估计和小范围的素数见证，可以证明每个 n ≥ 3 都有 4n < p < 5n 的素数 p。把 d 换成 6，分界点提前到 5，现有估计就不够了。[逐组试一试](https://tertiozhang.github.io/algebra-in-sk/#numbers/interval-carries)
+
+<a id="prime-filter"></a>
+## 47 · 让计算自己改变查找条件
+
+```text
+Quo   = [n d] Div n d K
+Flip  = [b y w] b w y
+Mask  = [j] j Flip (Quo j 2 Flip (Quo j 3 Flip (Quo j 5 Flip (Quo j 30 Flip Zero))))
+Pos   = [d j y w] Mask (Quo j (Pred d)) (Mask (Quo j d) w y) w
+Visit = [g r i b c] b (g i) (Flip (g i)) (c i (r (Next i) (Flip b))) (r (Next i) b c)
+End   = [i b c] Zero
+Walk  = [g h j] h (Visit g) End j K
+More  = [c j r] r c
+Edge  = [d h t] Walk (Pos d) h d (t More K)
+```
+
+[上一节](#interval-carries)要找 5n 和 6n 之间的素数，旧估计没能给出保证。换一种分组方式。先把 `Zero` 当作一盏关着的灯，`Flip` 按一下开关。`Mask j` 分五次按开关，每次的次数分别是 j 和它除以 2、3、5、30 的整数商。比如 6 要按 6+3+2+1+0 = 12 次，灯灭。7 多按一次，灯亮。
+
+对一个素数或素数幂 q，把 30n 除以 q 的整数商叫做行号 j。`Pos 6` 把 j 分别除以 5 和 6，取整数商，让两盏灯各算一次。只有第一盏亮、第二盏灭时才选中这一行。
+
+| 行号 | 两个整数商 | 灯 | 选中吗 |
+|---|---|---|---|
+| 5 | 1，0 | 亮、灭 | 是，目标行 |
+| 36 | 7，6 | 亮、灭 | 是 |
+| 42 | 8，7 | 亮、亮 | 否 |
+| 65 | 13，10 | 亮、灭 | 是 |
+
+目标行 5 表示 5n < q ≤ 6n。`Walk` 从第 6 行起，先找选中的行。找到后，`More` 可以接过余下的搜索，改找没有选中的行。再接一次，就又找选中的行。`Edge 6 70` 最多查看 70 行，最后一个参数 0、1、2 分别让它交出 36、42、65。下面把返回值直接交给除法，便于数出结果。
+
+```text
+Mask 6 1 0 f x →* x
+Mask 7 1 0 f x →* f x
+Pos 6 36 1 0 f x →* f x
+Pos 6 42 1 0 f x →* x
+Quo (Edge 6 70 0) 6 f x →* f (f (f (f (f (f x)))))
+Quo (Edge 6 70 1) 7 f x →* f (f (f (f (f (f x)))))
+Quo (Edge 6 70 2) 13 f x →* f (f (f (f (f x))))
+```
+
+**为什么这三个数有用？** 除了目标行，前 64 行里只有第 36 到 41 行会增加总数，所以只需估计这六行和第 65 行起的全部余项。证明中，灯的开关次数来自阶乘里每个素数幂的贡献。扣除这些额外贡献和高次幂后，大输入仍有正的余量。再用 71 个素数检查小输入，就能证明每个整数 n ≥ 2 都有 5n < p < 6n 的素数 p。
+
+[动手切换周期](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-filter) · [完整证明和见证表](../../research/prime_filter.md)

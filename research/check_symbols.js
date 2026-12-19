@@ -33,6 +33,7 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("prime-bridge"));
   assert.ok(ids.has("prime-affine"));
   assert.ok(ids.has("prime-monomials"));
+  assert.ok(ids.has("prime-filter"));
   assert.ok(ids.has("interval-carries"));
   assert.ok(ids.has("clock-chains"));
   assert.ok(ids.has("prime-clocks"));
@@ -49,6 +50,22 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("strict-means"));
   assert.ok(ids.has("proof-words"));
   assert.ok(ids.has("hidden-proof"));
+}
+
+{
+  const {run}=Symbolic.primeFilter(SK_NUMBERS);
+  assert.throws(()=>run(30,8),/interval/);
+  for(const [z,d,want,gap] of [[12,6,"25,30,36","-32/45"],[12,7,"30,35,42","-1/1"],
+                              [30,6,"36,42,65","73/455"],[30,7,"42,49,70","-11/175"]]){
+    const view=run(z,d);
+    assert.equal(view.edges.join(","),want);
+    assert.equal(view.margin,gap);
+    assert.equal(view.positive,z===30&&d===6);
+    assert.ok(view.replay().every(x=>x>0));
+    const [a,b,e]=view.edges;
+    for(const {j,hit} of view.rows)
+      assert.equal(hit,j===d-1||(j>=a&&j<b)||j===e);
+  }
 }
 
 {

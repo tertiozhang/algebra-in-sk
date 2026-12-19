@@ -1675,3 +1675,13 @@
 #intervalRows [aria-pressed=true]{outline:2px solid #4035c9;outline-offset:2px}
 #intervalRows button:focus-visible{box-shadow:inset 0 0 0 2px #19233b}
 #intervalReadout{font-weight:650}
+
+#filterTrack{display:flex;gap:1px;max-width:40rem;height:2rem;margin:1.25rem 0}
+#filterTrack span{flex:1;background:#e4e9f6}
+#filterTrack .target{background:#136c5e}
+#filterTrack .extra{background:#de8239}
+#filterTrack .now{outline:2px solid #4338ca;outline-offset:1px;z-index:1}
+#filterRow{width:100%;max-width:40rem;display:block;accent-color:#5046df;margin:.5rem 0}
+#filterResult{font-weight:650}
+#filterRun{background:#4338ca;color:white;padding:.7rem 1rem;border:0;border-radius:.5rem;font-weight:600;cursor:pointer}
+#filterCost{font-size:.9rem}

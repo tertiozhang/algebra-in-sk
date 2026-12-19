@@ -201,6 +201,7 @@ function select() {
     if (view === "product-stride") $("product-stride").scrollIntoView({block:"start"});
     if (view === "gcd-sums") $("gcd-sums").scrollIntoView({block:"start"});
     if (view === "multiple-questions") $("multiple-questions").scrollIntoView({block:"start"});
+    if (view === "prime-filter") $("prime-filter").scrollIntoView({block:"start"});
     if (view === "interval-carries") $("interval-carries").scrollIntoView({block:"start"});
     if (view === "clock-chains") $("clock-chains").scrollIntoView({block:"start"});
     if (view === "prime-clocks") $("prime-clocks").scrollIntoView({block:"start"});

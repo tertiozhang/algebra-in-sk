@@ -2026,3 +2026,45 @@ Div (Limit 5 24) 5 Zero f x →* f (f (f x))
 `Limit 5 21` checks rows 2 through 22. Zero means the scan has yet to find a gap. One more row gives 23. The last line feeds that answer directly into another division to obtain remainder 3.
 
 From row 23 onward q is at most one twenty-third of 5n. That bound is small enough. Together with estimates and a finite list of witnesses, the [full proof](../../research/interval_carries.md) gives a prime p with 4n < p < 5n for every n ≥ 3. With d equal to 6 the first gap comes as early as row 5 and the estimate runs out. [Try the rows](https://tertiozhang.github.io/algebra-in-sk/#numbers/interval-carries)
+
+<a id="prime-filter"></a>
+## 47 · A search that changes its own question
+
+```text
+Quo   = [n d] Div n d K
+Flip  = [b y w] b w y
+Mask  = [j] j Flip (Quo j 2 Flip (Quo j 3 Flip (Quo j 5 Flip (Quo j 30 Flip Zero))))
+Pos   = [d j y w] Mask (Quo j (Pred d)) (Mask (Quo j d) w y) w
+Visit = [g r i b c] b (g i) (Flip (g i)) (c i (r (Next i) (Flip b))) (r (Next i) b c)
+End   = [i b c] Zero
+Walk  = [g h j] h (Visit g) End j K
+More  = [c j r] r c
+Edge  = [d h t] Walk (Pos d) h d (t More K)
+```
+
+The [previous estimate](#interval-carries) could not guarantee a prime between 5n and 6n. Try a different grouping. Think of `Zero` as a light that starts off. `Flip` toggles the switch. `Mask j` toggles it in five batches. Use j, then the whole parts of j divided by 2, 3, 5 and 30. For 6 the total is 6+3+2+1+0 = 12 toggles, so the light is off. For 7 one more toggle turns it on.
+
+For a prime or prime power q, call the whole part of 30n divided by q the row j. `Pos 6` divides j by 5 and by 6 and feeds the whole parts into two lights. Select the row only when the first light is on and the second is off.
+
+| Row | Inputs | Lights | Selected? |
+|---|---|---|---|
+| 5 | 1, 0 | On, off | Yes, target |
+| 36 | 7, 6 | On, off | Yes |
+| 42 | 8, 7 | On, on | No |
+| 65 | 13, 10 | On, off | Yes |
+
+The target row 5 means 5n < q ≤ 6n. `Walk` starts at row 6 looking for a selected row. Once it finds one, `More` can take the rest of the search and look for an unselected row. A second handoff switches back to selected. `Edge 6 70` checks up to 70 rows. Final arguments 0, 1 and 2 give 36, 42 and 65. Feed the answers straight into division to keep the outputs easy to count.
+
+```text
+Mask 6 1 0 f x →* x
+Mask 7 1 0 f x →* f x
+Pos 6 36 1 0 f x →* f x
+Pos 6 42 1 0 f x →* x
+Quo (Edge 6 70 0) 6 f x →* f (f (f (f (f (f x)))))
+Quo (Edge 6 70 1) 7 f x →* f (f (f (f (f (f x)))))
+Quo (Edge 6 70 2) 13 f x →* f (f (f (f (f x))))
+```
+
+**Why do three numbers help?** Besides the target, only rows 36 through 41 can increase the total before row 65. It suffices to bound those six rows and the tail from 65 onward. The switches encode contributions of prime powers in factorials. For large inputs, a positive amount remains after accounting for the extra rows and higher powers. Another 71 prime witnesses handle small inputs. Together these prove there is a prime p with 5n < p < 6n for every integer n ≥ 2.
+
+[Change the period](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-filter) · [Proof and witness list](../../research/prime_filter.md)
