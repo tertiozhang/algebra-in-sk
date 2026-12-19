@@ -136,6 +136,7 @@ from prime_checksum import build as prime_checksum_terms
 from prime_witness import FUSED as prime_witness_term
 from transfer_library import terms as transfer_library_terms
 from prime_bridge import terms as prime_bridge_terms
+from prime_affine import terms as prime_affine_terms
 from power_support import INCLUDED as power_support_term
 from multiple_questions import terms as multiple_question_terms
 from gcd_sums import terms as gcd_sum_terms
@@ -525,6 +526,7 @@ if __name__ == "__main__":
     numbers["primeWitness"] = fmt(prime_witness_term).upper()
     numbers["transferLibrary"] = transfer_library_terms()
     numbers["primeBridge"] = prime_bridge_terms()
+    numbers["primeAffine"] = prime_affine_terms()
     numbers["powerSupport"] = fmt(power_support_term).upper()
     numbers["multipleQuestions"] = multiple_question_terms()
     numbers["gcdSums"] = gcd_sum_terms()

@@ -31,6 +31,19 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("necklace-roots"));
   assert.ok(ids.has("transfer-library"));
   assert.ok(ids.has("prime-bridge"));
+  assert.ok(ids.has("prime-affine"));
+}
+
+{
+  const {run}=Symbolic.primeAffineTools(SK_NUMBERS);
+  assert.throws(()=>run(0,2),/exponent/);
+  for(const m of [1,2,3]) for(const p of [2,3]){
+    const {x,y,a,d,result,steps}=run(m,p);
+    assert.equal(p*a,8*x+2**m);
+    assert.equal(p*d,8*y);
+    assert.equal(p*result,2*y);
+    assert.equal(steps,[[1000,1130],[3994,3019],[16201,14662]][m-1][p-2]);
+  }
 }
 
 {

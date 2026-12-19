@@ -3131,6 +3131,22 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="prime-affine" aria-labelledby="affineTitle">
+          <h2 id="affineTitle">One iterator, two jobs</h2>
+          <p>A prime p divides both 8x + c and 8y. Can we use the two quotients to find 2y/p? Change c to see how many copies of 2y the proof needs.</p>
+          <div class="logicInputs">
+            <label>Constant c <select id="affinePower"><option value="1">2</option><option value="2" selected>4</option><option value="3">8</option></select></label>
+            <label>Prime p <select id="affinePrime"><option>2</option><option selected>3</option></select></label>
+          </div>
+          <p id="affineLaw"></p>
+          <div id="affineSteps" role="status"></div>
+          <p id="affineBound"></p>
+          <details><summary>See the shared SK program</summary>
+            <p>The browser sends the iterator, 2, x, y and the two input quotients to one program. The intermediate numbers above explain the algebra. Only the final quotient is read from the SK output.</p>
+            <pre class="skline" id="affineCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_affine.md">Why a few inputs suffice for any affine system</a>
+        </section>
         <section class="logicLab" id="prime-bridge" aria-labelledby="bridgeTitle">
           <h2 id="bridgeTitle">Can a proof compute the quotient?</h2>
           <p>A prime p divides both F and H. Give SK the input x and the two quotients F/p and H/p. Can it return G/p without seeing p?</p>

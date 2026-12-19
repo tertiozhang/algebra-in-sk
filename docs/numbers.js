@@ -4950,6 +4950,28 @@
   })();
 
   (() => {
+    const {terms,run}=Symbolic.primeAffineTools(SK_NUMBERS);
+    const power=el("affinePower"), prime=el("affinePrime");
+    function show(){
+      const m=Number(power.value), p=Number(prime.value), c=2**m;
+      const {x,y,a,d,result,steps}=run(m,p);
+      const cross=y*a-x*d;
+      el("affineLaw").textContent="For p = "+p+" choose x = "+x+", y = "+y+
+        ". The input quotients are "+(8*x+c)+"/"+p+" = "+a+" and 24/"+p+" = "+d+".";
+      el("affineSteps").textContent="Cancel x     "+y+" × "+a+" − "+x+" × "+d+" = "+cross+
+        "\nBuild     "+[cross,...Array(m-1).fill(y)].join(" × ")+" = "+cross*y**(m-1)+" = 6^"+m+"/"+p+
+        "\nDescend     6^"+m+"/"+p+" → 6/"+p+" = "+result+
+        "\nSK output     "+result+" in "+steps.toLocaleString("en-US")+" steps";
+      el("affineBound").textContent="The same iterator runs "+(m-1)+" extra step"+(m===2?"":"s")+
+        " in each direction. "+(m===1?"The first power already works.":
+        "Why not fewer? At x = 0, y = 1 the common divisor "+c+" does not divide 2^"+(m-1)+".");
+      el("affineCode").textContent="Iterator = "+terms["n"+m]+"\nProgram = "+terms.bridge;
+    }
+    power.onchange=prime.onchange=show;
+    show();
+  })();
+
+  (() => {
     const {terms,cases,run}=Symbolic.primeBridgeTools(SK_NUMBERS);
     const proof=el("bridgeProof"), input=el("bridgeInput");
     function show() {

@@ -969,3 +969,64 @@ BridgeCube 2 4 4 f z →* f (f (f z))
 There is only one premise, so give both slots the same evidence, 4. The program uses the [earlier power proof](#endless-proof) to go from 108 to 3. This step needs a prime. The divisor 8 would fail.
 
 [Try other inputs](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-bridge) · [Finding the least power](../../research/prime_bridge.md) · [Code](../../research/prime_bridge.py)
+
+<a id="prime-affine"></a>
+## 26 · Can we use the same instruction card twice?
+
+Make three cards. Supply a starting point z and an action f. Each card tells us how often to apply f.
+
+```text
+I       = S K K
+B       = S (K S) K
+N₁      = K
+Nₘ₊₁    = S (K (S I)) Nₘ
+N₁ z f  →* z
+N₂ z f  →* f z
+N₃ z f  →* f (f z)
+```
+
+The labels start at 1. To build the first power we already have the number. A square takes one extra multiplication and a cube takes two. Card m asks for m−1 extra actions.
+
+**Now let two natural numbers x and y vary independently.** A prime p divides both F and H. Does it divide G? Multiply F by y and H by x. Both products contain 8xy. Subtract to make x disappear.
+
+```text
+F = 8x + c       H = 8y        G = 2y
+yF − xH = 8xy + cy − 8xy = cy
+
+c = 2       yF − xH       = 2y   = G
+c = 4     y(yF − xH)      = 4y²  = G²
+c = 8    y²(yF − xH)      = 8y³  = G³
+```
+
+All three lines imply that p divides G. A prime dividing a product divides at least one factor. In the second line both factors are G. In the third all three are G.
+
+**Why do we need a square in the second line?** Try x = 0 and y = 1. F is 4, H is 8 and G is 2. Adding and subtracting integer multiples of 4 and 8 can only give multiples of 4. We cannot make 2, but we can make its square. Similarly the third line only gives multiples of 8 at this input. We are comparing the least powers obtainable by combining integer multiples.
+
+**Put the card into a program.** Let a and d be the quotients of F and H by p. Reuse the [signed marks](#prime-bridge) and the [power descent program](#endless-proof). `B y a` multiplies two numbers represented as counts. `Cross` computes ya−xd. Here b is 2.
+
+```text
+Cross  = [x y a d] Cancel (Minus (Word (B y a)) (Word (B x d)))
+Bridge = [h b x y a d] E (Q (B b y)) h (h (Cross x y a d) (B y))
+```
+
+For the second line put the same card `h = N₂` in both places. Start on the inside.
+
+```text
+x = 1     y = 3     c = 4     p = 3
+a = (8 × 1 + 4)/3 = 4      d = (8 × 3)/3 = 8
+
+Cross 1 3 4 8 f z       →* f (f (f (f z)))
+N₂ 4 (B 3) f z          →* f (f (f (f (f (f (f (f (f (f (f (f z)))))))))))
+E (Q (B 2 3)) N₂ 12 f z →* f (f z)
+Bridge N₂ 2 1 3 4 8 f z →* f (f z)
+```
+
+1. `Cross` gives 3×4−1×8, which is 4.
+2. The inner `N₂` multiplies 4 by 3 once to get 12. This is the square of 6 divided by 3.
+3. The outer `N₂` tells E that there is one multiplication to handle. Using primality, the program goes from the square's quotient 12 to the original number's quotient 2.
+
+The first two lines count applications of f. The output of `Cross` acts like 4 here even though its normal form differs from our usual term for 4. The final line runs in one go without p as an input. **The same card directs two actions.** One multiplies a number and the other handles a proof.
+
+When c = 8, the degree search found a shortcut. Just use $y^2H=G^3$. The slightly longer route above lets all three examples share one program.
+
+[Change the card](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-affine) · [General test and proof](../../research/prime_affine.md) · [Code](../../research/prime_affine.py)

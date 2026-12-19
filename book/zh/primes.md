@@ -969,3 +969,64 @@ BridgeCube 2 4 4 f z →* f (f (f z))
 这里只有一个条件，把同一份证据 4 给两个位置。程序用[前面学过的幂次证明](#endless-proof)从 108 算出 3。这一步才需要 p 是素数。换成 8 就不行了。
 
 [动手换一组输入](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-bridge) · [怎样找到最小幂次](../../research/prime_bridge.md) · [代码](../../research/prime_bridge.py)
+
+<a id="prime-affine"></a>
+## 第二十六站 · 同一张指令卡，能用两次吗？
+
+先做三张卡。把卡交给起点 z 和动作 f，就知道 f 要做几次。
+
+```text
+I       = S K K
+B       = S (K S) K
+N₁      = K
+Nₘ₊₁    = S (K (S I)) Nₘ
+N₁ z f  →* z
+N₂ z f  →* f z
+N₃ z f  →* f (f z)
+```
+
+下标从 1 数起。搭出一个数的一次方，已经有这个数了，什么也不用做。搭出平方，多乘一次。搭出立方，多乘两次。所以第 m 张卡让动作多做 m−1 次。
+
+**现在看两个可以独立改变的自然数 x、y。** 有个素数 p 同时整除 F、H。它会整除 G 吗？先把 F 乘 y，把 H 乘 x，你会看到两份相同的 8xy。减掉它们，x 就消失了。
+
+```text
+F = 8x + c       H = 8y        G = 2y
+yF − xH = 8xy + cy − 8xy = cy
+
+c = 2       yF − xH       = 2y   = G
+c = 4     y(yF − xH)      = 4y²  = G²
+c = 8    y²(yF − xH)      = 8y³  = G³
+```
+
+三行都能推出 p 整除 G，因为素数整除一个乘积，就会整除其中至少一个因子。第二行的两个因子都是 G，第三行的三个因子也都是 G。
+
+**为什么第二行需要平方？** 取 x = 0，y = 1。F 是 4，H 是 8，G 是 2。无论拿多少整数份的 4 和 8 相加减，结果都是 4 的倍数，凑不出 2。却能凑出 2 的平方。同样，第三行里只能凑出 8 的倍数。这里比较的是用整数倍相加减能证明的最低幂次。
+
+**把卡放进程序。** 用 a、d 表示 F、H 除以 p 得到的商。沿用[上一站](#prime-bridge)的正负记号和[幂次下降程序](#endless-proof)。`B y a` 把两个表示次数的数相乘。`Cross` 算出 ya−xd。这里 b 取 2。
+
+```text
+Cross  = [x y a d] Cancel (Minus (Word (B y a)) (Word (B x d)))
+Bridge = [h b x y a d] E (Q (B b y)) h (h (Cross x y a d) (B y))
+```
+
+在第二行里放入同一张卡 `h = N₂`。先从里面读。
+
+```text
+x = 1     y = 3     c = 4     p = 3
+a = (8 × 1 + 4)/3 = 4      d = (8 × 3)/3 = 8
+
+Cross 1 3 4 8 f z       →* f (f (f (f z)))
+N₂ 4 (B 3) f z          →* f (f (f (f (f (f (f (f (f (f (f (f z)))))))))))
+E (Q (B 2 3)) N₂ 12 f z →* f (f z)
+Bridge N₂ 2 1 3 4 8 f z →* f (f z)
+```
+
+1. `Cross` 算出 3×4−1×8，即 4。
+2. 里面的 `N₂` 让 4 多乘一次 3，得到 12。这正是 6 的平方除以 3。
+3. 外面的 `N₂` 交给 E，告诉它有一次乘法需要处理。已知 p 是素数，程序从平方的商 12 算回原数的商 2。
+
+前两行通过数 f 的次数来读数。`Cross` 的输出与惯用的 4 有不同的正规形，在这里都把 f 用了四次。最后一行一次跑完，没传入 p。**卡片相同，动作不同。** 一次用来乘数，一次用来处理证明。
+
+还有个小发现。当 c = 8 时，直接用 $y^2H=G^3$ 就行。程序搜索最低次数的乘数时找到了这条捷径。前面那条稍长的路线则能让三个例子共用一个程序。
+
+[试着换卡](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-affine) · [一般判据和证明](../../research/prime_affine.md) · [代码](../../research/prime_affine.py)
