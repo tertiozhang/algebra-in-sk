@@ -59,10 +59,25 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("wide-splits"));
   assert.ok(ids.has("split-search"));
   assert.ok(ids.has("deep-cuts"));
+  assert.ok(ids.has("prime-spacing"));
   assert.ok(ids.has("pair-clues"));
   assert.ok(ids.has("strict-means"));
   assert.ok(ids.has("proof-words"));
   assert.ok(ids.has("hidden-proof"));
+}
+
+{
+  const {run}=Symbolic.primeSpacing(SK_NUMBERS);
+  for(const [i,base] of [5,17,23,36].entries()){
+    for(const t of [0,1,2]){
+      const {total,cuts,steps}=run(i,t);
+      const [a,b,c,d]=SK_NUMBERS.primeSpacing.choices[i];
+      assert.equal(cuts.join(),(t===1?[a,c,b,d]:[a,b,c,d]).join());
+      assert.equal(total,t===1?[5,41,72,36][i]:base);
+      assert.equal(steps,t*14);
+    }
+  }
+  assert.throws(()=>run(0,3),/Invalid cut/);
 }
 
 {

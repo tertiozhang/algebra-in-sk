@@ -24522,6 +24522,46 @@ const SK_NUMBERS = {
       }
     ]
   },
+  "primeSpacing": {
+    "turn": "(((S (K S)) K) ((S ((S (K S)) ((S (K K)) S))) (K K)))",
+    "primes": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23
+    ],
+    "choices": [
+      [
+        0,
+        2,
+        2,
+        3
+      ],
+      [
+        0,
+        4,
+        6,
+        7
+      ],
+      [
+        2,
+        5,
+        8,
+        9
+      ],
+      [
+        2,
+        6,
+        6,
+        8
+      ]
+    ]
+  },
   "responsePeriod": {
     "xor": "((S ((S (K S)) ((S ((S (K S)) K)) (K ((S ((S ((S K) K)) (K (K ((S K) K))))) (K K)))))) (K ((S K) K)))",
     "pair": "((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))",

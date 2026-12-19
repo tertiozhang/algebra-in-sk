@@ -4950,6 +4950,26 @@
   })();
 
   (() => {
+    const {run}=Symbolic.primeSpacing(SK_NUMBERS), menu=el("ps29Pair");
+    const primes=SK_NUMBERS.primeSpacing.primes;
+    let turns=0;
+    function show(){
+      const {left,right,total,cuts,steps}=run(+menu.value,turns);
+      const [,b,c]=cuts;
+      const middle=primes.slice(Math.min(b,c),Math.max(b,c));
+      el("ps29Total").textContent="Both sums equal "+total;
+      el("ps29Left").textContent=left.join(" + ")+" = "+total;
+      el("ps29Right").textContent=right.join(" + ")+" = "+total;
+      el("ps29Gap").textContent=b===c?"The blocks touch. Both inner cuts are "+b+".":
+        (b<c?"Between the blocks · ":"Shared by both blocks · ")+middle.join(" + ");
+      el("ps29Steps").textContent="Cuts ("+cuts.join(", ")+") · "+steps+" SK steps";
+    }
+    menu.onchange=()=>{turns=0;show();};
+    el("ps29Swap").onclick=()=>{turns=turns===1?2:1;show();};
+    show();
+  })();
+
+  (() => {
     const {run}=Symbolic.pairClues(SK_NUMBERS), menu=el("pc27Case");
     function show(){
       const i=+menu.value,{pairs,start,steps}=run(i);

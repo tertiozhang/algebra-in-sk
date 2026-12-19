@@ -70,6 +70,7 @@ function select() {
     document.title = "Natural numbers · Algebra in SK";
     document.querySelectorAll(".operator").forEach(a => a.setAttribute("aria-current", a.hash === "#numbers"));
     window.scrollTo(0, 0);
+    if (view === "prime-spacing") $("prime-spacing").scrollIntoView({block:"start"});
     if (view === "pair-clues") $("pair-clues").scrollIntoView({block:"start"});
     if (view === "compare") $("comparison").dispatchEvent(new Event("openExample"));
     if (view === "choose") $("threeWay").scrollIntoView({block:"start"});

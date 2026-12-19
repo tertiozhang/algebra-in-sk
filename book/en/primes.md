@@ -4098,3 +4098,43 @@ For comparison change only the last number from 13 to 15, which is composite. Ev
 When averaging the number of ways, include the targets with zero ways in the denominator. Both lists give 11 divided by 15. To count how many targets occur, we also need to know which sums coincide.
 
 [Proof and numerical checks](../../research/prime_blocks.md) · [Replay the calculations](../../research/prime_blocks.py)
+
+<a id="prime-spacing"></a>
+## 99 · What if we add the same block to both sides?
+
+```text
+B      = S (K S) K
+C      = [f u v] f v u
+Turn99 = B C
+```
+
+```text
+Turn99 read a b c d          →* read a c b d
+Turn99 (Turn99 read) a b c d →* read a b c d
+```
+
+`read` stands for any reader of four cuts. Here we take the first two as the start and end of one block, the last two as the start and end of another. `Turn99` takes a reader and returns a reader that exchanges the middle cuts. Apply it twice to get back the original order.
+
+Put cuts between the primes. Cut 0 comes before the first prime and cut 4 comes after the fourth.
+
+```text
+  | 2 | 3 | 5 | 7 | 11 | 13 | 17 |
+  ↑   ↑   ↑   ↑   ↑    ↑    ↑    ↑
+  0   1   2   3   4    5    6    7
+```
+
+```text
+read 0 4 6 7     2 + 3 + 5 + 7 = 17
+                            17 = 17
+
+read 0 6 4 7     2 + 3 + 5 + 7 + 11 + 13 = 41
+                            11 + 13 + 17 = 41
+```
+
+In the first reading, 11 and 13 are in the gap. In the second, both blocks include 11 and 13. Each side gains 24, preserving equality. Here SK moves the cuts. We get the totals by adding the primes in the selected blocks.
+
+Try `read 0 2 2 3`. One side is 2 plus 3 and the other is 5. The inner cuts coincide. Exchanging them gives nothing new.
+
+**Watch the cutoff.** If we count only up to 40, the pair at 17 counts and its partner at 41 falls outside the range. To count pairs of representations we must remember both the touching blocks and the exchanges that cross the cutoff.
+
+[Swap the cuts](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-spacing) · [Counting formula and a test for nearby matches](../../research/prime_spacing.md)

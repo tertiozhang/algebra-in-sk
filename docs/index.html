@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=primes9">
-  <script defer src="actions.js?v=primes9"></script>
-  <script defer src="symbols.js?v=primes9"></script>
-  <script defer src="numbers.js?v=primes9"></script>
-  <script defer src="atlas.js?v=primes9"></script>
+  <link rel="stylesheet" href="lesson.css?v=primes10">
+  <script defer src="actions.js?v=primes10"></script>
+  <script defer src="symbols.js?v=primes10"></script>
+  <script defer src="numbers.js?v=primes10"></script>
+  <script defer src="atlas.js?v=primes10"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -3130,6 +3130,31 @@ End reading = Ends d (L−d) R</div>
             <pre class="skline" id="mqCode"></pre>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
+        </section>
+        <section class="logicLab" id="prime-spacing" aria-labelledby="ps29Title">
+          <h2 id="ps29Title">Two ways to read the same four cuts</h2>
+          <p>Each row is a sum of consecutive primes. Swap the two inner cuts to include the gap in both sums. Swap again to undo it.</p>
+          <label>Starting pair
+            <select id="ps29Pair">
+              <option value="0">5 · touching</option>
+              <option value="1" selected>17 · two primes between</option>
+              <option value="2">23 · three primes between</option>
+              <option value="3">36 · touching</option>
+            </select>
+          </label>
+          <button type="button" id="ps29Swap">Swap inner cuts</button>
+          <div id="ps29Report" role="status">
+            <strong id="ps29Total"></strong>
+            <p id="ps29Left"></p>
+            <p id="ps29Right"></p>
+            <p id="ps29Gap"></p>
+            <small id="ps29Steps"></small>
+          </div>
+          <details><summary>What does the SK term change?</summary>
+            <p>Count cuts from zero, just before 2. The reader takes a start and an end for each block. The term B C turns the reader into one that exchanges its second and third inputs. SK moves the cuts, then the page adds the primes. Equal inner cuts stay put.</p>
+            <p>A cutoff matters. At 40 the two ways to make 17 count, but their partners at 41 fall outside the range.</p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_spacing.md">Counting pairs and ruling out nearby matches</a>
         </section>
         <section class="logicLab" id="pair-clues" aria-labelledby="pc27Title">
           <h2 id="pc27Title">Can all these pairs share a factor?</h2>
