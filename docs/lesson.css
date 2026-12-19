@@ -1794,6 +1794,17 @@
 #mchainLines .chosen { color:white; background:#5045bd }
 #mchainLines .partner { color:white; background:#126953 }
 
+#rcControls { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; margin:1rem 0 }
+#rcControls button,#rcSize { background:#efefff; color:#373092; border:0; padding:.45rem .6rem; border-radius:.5rem; font:inherit; cursor:pointer }
+#rcDemo { display:grid; grid-template-columns:minmax(0,16rem) minmax(0,1fr); gap:1.25rem; align-items:center; margin:1.25rem 0 }
+#rcBoard { position:relative; width:100%; max-width:16rem; aspect-ratio:1; margin:auto }
+#rcBoard svg { display:block; width:100% }
+#rcBoard button { position:absolute; transform:translate(-50%,-50%); width:17%; aspect-ratio:1; padding:0; border-radius:50%; background:#4940b7; color:white; font:inherit; font-weight:700; border:none; cursor:pointer }
+#rcBoard button[data-state="A"] { color:#373092; background:#eeedff; border:1px solid #bbb7ee }
+#rcControls button:hover,#rcBoard button:hover { outline:2px solid #8883dd }
+#rcScore { color:#373092; font-size:1.15em }
+#rcProbes { background:#f5f6fb; border-radius:.6rem; padding:.7rem 1rem; font-variant-numeric:tabular-nums; white-space:pre-line }
+@media(max-width:620px) { #rcDemo { grid-template-columns:minmax(0,1fr) } }
 #gxDisplay { display:grid; grid-template-columns:minmax(0,16rem) minmax(0,1fr); gap:1.25rem; align-items:center; margin:1rem 0 }
 #gxControls { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1rem }
 #gxGrid { display:grid; grid-template-columns:3em repeat(3,minmax(0,1fr)); gap:.35em; align-items:center; text-align:center }

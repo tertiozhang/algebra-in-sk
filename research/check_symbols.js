@@ -65,6 +65,25 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const {run}=Symbolic.branchRing(SK_NUMBERS);
+  const counts=[0,0,0];
+  for(const a of "ABCDEFG")for(const b of "ABCDEFG")for(const c of "ABCDEFG")for(const d of "ABCDEFG"){
+    const word=a+b+c+d;
+    const result=run(word);
+    counts[Math.abs(result.value)]++;
+    assert.equal(result.value,run(b+c+d+a).value);
+  }
+  assert.deepEqual(counts,[1857,544,0]);
+  assert.equal(run("BACA").value,1);
+  assert.equal(run("BCAA").value,0);
+  assert.equal(run("AAA").value,-2);
+  assert.equal(run("AAADAA").value,2);
+  assert.equal(run("AAAAAAAAA").value,-2);
+  assert.throws(()=>run("AB"),/branch/);
+  assert.throws(()=>run("AHB"),/branch/);
+}
+
+{
   const {solve,guardPlan}=Symbolic.treePairs(SK_NUMBERS);
   const counts={collision:0,cross:0,ok:0};
   const lengths=[0,0,0,0];

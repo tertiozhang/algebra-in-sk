@@ -3300,3 +3300,39 @@ TreePass starts with the original x and multiplies by the test result t twice. W
 The last line passes D straight to a second test. We can now ask several questions in a row. Once any test returns G, all later tests return G. We preserve the tree’s state. Many different trees can share that state.
 
 [Chain some filters](https://tertiozhang.github.io/algebra-in-sk/#numbers/tree-guards) · [Which patterns can pass an input through?](../../research/tree_guards.md)
+
+<a id="branch-ring"></a>
+## 81 · What changes when we add the last edge?
+
+```text
+RingFirst  = [t p d x] t (p x) x (d x) (d x) x (p x) x
+RingSecond = [t p d x] t (p x) (d x) x (d x) (p x) x x
+RingClose  = [h] EdgeSub (EdgeNeg (RingFirst (h TreeF))) (RingSecond (h TreeE))
+RingAAA    = [z] Graft TreeA (Graft TreeA (Graft TreeA z))
+RingABC    = [z] Graft TreeA (Graft TreeB (Graft TreeC z))
+Opposite   = [z] Graft TreeB (Graft TreeA (Graft TreeC (Graft TreeA z)))
+Adjacent   = [z] Graft TreeB (Graft TreeC (Graft TreeA (Graft TreeA z)))
+```
+
+Use the [triangle score](#edge-bound) and [seven tree states](#tree-states). Line up three points. Hang a leaf from the middle point and a two-edge path from the right end. This changes AAA into ABC. Viewed from the left, both open chains have state C.
+
+Now join the two ends. We need to know how the right end affects the left. Leave an input z at the right end. The whole chain becomes an operator that accepts a tree. Give this operator itself to RingClose.
+
+```text
+Graft TreeA (Graft TreeA TreeA) →* TreeC
+Graft TreeA (Graft TreeB TreeC) →* TreeC
+RingClose RingAAA plus minus stop →* minus (minus stop)
+RingClose RingABC plus minus stop →* minus stop
+Opposite TreeF →* TreeG
+Opposite TreeE →* TreeB
+EdgeRead (RingClose Opposite) a b c d e f g h i →* b
+EdgeRead (RingClose Adjacent) a b c d e f g h i →* a
+```
+
+The closed chains give −2 and −1. RingClose sends F through the chain and takes the first entry of the result. Then it sends E through and takes the second entry. It adds the two numbers and reverses the sign. F is (1, 0) and E is (0, 1). Each trial follows one of two choices around the ring. Closing requires the starting and ending choices to agree, so each trial reads back the position where it started.
+
+Arrange 2, 3, 5 and 7 around a square. The edges give 6, 15, 35 and 14. Join 2 to 11, then go from 5 through 13 to 17, adding 22, 65 and 221. This is Opposite. The probes return G and B, the pairs (0, 0) and (0, −1). Take 0 and −1, add them and reverse the sign to get +1.
+
+Replace 65 with 39. The path now starts at 3, next to the other branch. The LCM remains 510510, but its coefficient becomes zero. On the dial a means zero and b means +1. Cancellation removes the full-LCM term from the formula. The number 510510 itself still belongs to the union.
+
+[Move a branch](https://tertiozhang.github.io/algebra-in-sk/#numbers/branch-ring) · [Why two trials suffice](../../research/branch_ring.md)

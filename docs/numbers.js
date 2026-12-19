@@ -4950,6 +4950,57 @@
   })();
 
   (() => {
+    const {run}=Symbolic.branchRing(SK_NUMBERS);
+    const board=el("rcBoard"),size=el("rcSize"),buttons=[];
+    let word="BACA";
+    function show(){
+      const {value,probes,steps}=run(word);
+      buttons.forEach((b,i)=>{
+        b.dataset.state=b.textContent=word[i];
+        b.setAttribute("aria-label","Point "+(i+1)+", state "+word[i]+". Change state");
+      });
+      el("rcScore").textContent=word+" · Coefficient "+value;
+      el("rcStory").textContent=word==="BACA"?"The branches at 2 and 5 are opposite. Multiples of 510510 get one extra count.":
+        word==="BCAA"?"Move the same branch from 5 to 3. All terms for 510510 now cancel.":
+        word.includes("G")?"G erases every incoming state. Both readings vanish.":
+        /[^AD]/.test(word)?"A branch outside A and D limits the magnitude to one.":
+        word.length%3?"With only A and D, a ring of this length gives magnitude one.":
+        "Every three turns return to the same direction. Each D reverses the sign.";
+      el("rcProbes").textContent=probes.map(({tag,entry},i)=>
+        (i?"E":"F")+" → "+tag+"    ·    "+(i?"second":"first")+" entry "+entry).join("\n");
+      el("rcCheck").textContent="−("+probes[0].entry+") − ("+probes[1].entry+") = "+value+" · "+steps+" SK reductions";
+    }
+    function set(next){
+      word=next;
+      size.value=String(word.length);
+      for(const b of buttons)b.remove();
+      buttons.length=0;
+      const points=[];
+      for(let i=0;i<word.length;i++){
+        const a=2*Math.PI*i/word.length;
+        const x=50+40*Math.sin(a),y=50-40*Math.cos(a);
+        points.push(x+","+y);
+        const b=document.createElement("button");
+        b.type="button";
+        b.style.left=x+"%";
+        b.style.top=y+"%";
+        b.onclick=()=>{
+          word=word.slice(0,i)+"BCDEFGA"["ABCDEFG".indexOf(word[i])]+word.slice(i+1);
+          show();
+        };
+        board.append(b);
+        buttons.push(b);
+      }
+      el("rcEdges").setAttribute("points",points.join(" "));
+      show();
+    }
+    for(let i=3;i<=9;i++)size.add(new Option(String(i),String(i)));
+    size.onchange=()=>set(word.slice(0,+size.value).padEnd(+size.value,"A"));
+    el("rcControls").querySelectorAll("button").forEach(b=>b.onclick=()=>set(b.dataset.ring));
+    set(word);
+  })();
+
+  (() => {
     const {solve,guardPlan}=Symbolic.treePairs(SK_NUMBERS);
     const ui=id=>el("gx"+id),grid=ui("Grid"),cells=[];
     let mask=273;

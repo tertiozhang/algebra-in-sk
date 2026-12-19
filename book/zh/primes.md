@@ -3300,3 +3300,39 @@ TreePass 拿着原来的 x，把检验结果 t 连乘两次。为什么要两次
 最后一行把第一次留下的 D 直接交给第二次检验。这样可以接连问好几个问题。任何一次得到 G，后面都保持 G。这里保留的是树的七种状态之一，许多不同的树可以有同一个状态。
 
 [串联几个过滤器](https://tertiozhang.github.io/algebra-in-sk/#numbers/tree-guards) · [哪些表能保留输入](../../research/tree_guards.md)
+
+<a id="branch-ring"></a>
+## 81 · 接上最后一条边，会改变什么？
+
+```text
+RingFirst  = [t p d x] t (p x) x (d x) (d x) x (p x) x
+RingSecond = [t p d x] t (p x) (d x) x (d x) (p x) x x
+RingClose  = [h] EdgeSub (EdgeNeg (RingFirst (h TreeF))) (RingSecond (h TreeE))
+RingAAA    = [z] Graft TreeA (Graft TreeA (Graft TreeA z))
+RingABC    = [z] Graft TreeA (Graft TreeB (Graft TreeC z))
+Opposite   = [z] Graft TreeB (Graft TreeA (Graft TreeC (Graft TreeA z)))
+Adjacent   = [z] Graft TreeB (Graft TreeC (Graft TreeA (Graft TreeA z)))
+```
+
+沿用[三角形的计分法](#edge-bound)和[七种树状态](#tree-states)。把三个点排成一条线。给中间的点挂一片叶子，再给右端挂一条两步长的小路，就从 AAA 变成了 ABC。两条线都从左端读，得到的状态恰好都是 C。
+
+现在把左端和右端连起来。原来只需知道左端以后怎么接。现在得记住右端怎样影响左端，所以给右端留一个空位 z。整条链就成了能接收一棵树的算子。把这个算子本身交给 RingClose。
+
+```text
+Graft TreeA (Graft TreeA TreeA) →* TreeC
+Graft TreeA (Graft TreeB TreeC) →* TreeC
+RingClose RingAAA plus minus stop →* minus (minus stop)
+RingClose RingABC plus minus stop →* minus stop
+Opposite TreeF →* TreeG
+Opposite TreeE →* TreeB
+EdgeRead (RingClose Opposite) a b c d e f g h i →* b
+EdgeRead (RingClose Adjacent) a b c d e f g h i →* a
+```
+
+两条链闭合后，一个得 −2，另一个得 −1。RingClose 做了什么？先把 F 送入空位，记下输出的第一个数。再把 E 送入空位，记下输出的第二个数。把两个数相加，最后换个符号。F 是 (1, 0)，E 是 (0, 1)。这样就把两种选择分开走了一圈。闭合要求起点和终点的选择一致，所以各取回原来那个位置上的数。
+
+再把 2、3、5、7 围成一圈。四条边给出 6、15、35、14。接上 2 和 11，再从 5 经 13 走到 17，添上 22、65、221。这就是 Opposite。两次返回 G 和 B，也就是 (0, 0) 和 (0, −1)。取出 0 和 −1，相加再反号，得到 +1。
+
+只把 65 换成 39，就把小路从 5 移到了 3，两个分枝相邻了。最小公倍数仍是 510510。现在它的系数变成 0。读数盘上的 a 表示 0，b 表示 +1。系数为 0 只说明合并时这一项抵消了，510510 本身仍在名单上。
+
+[移动分枝](https://tertiozhang.github.io/algebra-in-sk/#numbers/branch-ring) · [为什么两次就够](../../research/branch_ring.md)
