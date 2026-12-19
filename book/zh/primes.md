@@ -2395,3 +2395,39 @@ PlusAt OddZero Other 5 f x →* f x
 **为什么不能随便除以 2？** 只看前四个素数，0 和 210 每次都余 0。把两数各减半，得到 0 和 105，问一次奇偶就能分开。再多问几个素数，也能用所有问过的素数的乘积造出同样的例子，记得把 2 算进去。有限次询问哪怕只想确定一半的奇偶，也可能不够。
 
 [自己增加问题](https://tertiozhang.github.io/algebra-in-sk/#numbers/sieve-limit) · [从上一节的尺子到无限多的回答](../../research/sieve_limit.md)
+
+<a id="sieve-cutoff"></a>
+## 57 · 同样只剩一个空位，填在哪里
+
+```text
+Hit     = K
+Miss    = K (S K K)
+Supply  = [r u a z] a r (u a z)
+Filled  = [b r] b r Miss
+Every   = [l] l Filled Hit
+TestRow = [a b c d h] a Miss (b (Every (c d h)) Miss)
+Got     = Supply Hit Miss
+Lack    = Supply Miss Miss
+```
+
+`Hit` 选第一个答案，`Miss` 选第二个。`Supply` 在清单前面添一条记录，末尾的 `Miss` 用作空清单。`Every` 问清单上每个空位是否都已经填到。`Got` 说唯一的空位填到了，`Lack` 说它还空着。
+
+给一个程序拍几张照片。第 0 张是原样，以后每做一次 S 或 K 的基本规约拍一张。每次都先处理最左最外的可规约部分。第一次没有地方可以再动，就算完成。
+
+给程序 `K K K` 的第 1 步分配素数 37。若它恰在这一步首次完成，就在 0 到 36 中空出一格，其余全占。甲空出 4，乙空出 36。现在两边都添一个点 4。
+
+```text
+K K K →* K
+TestRow Miss Hit Hit Got Lack y n →* y
+TestRow Miss Hit Miss Got Lack y n →* n
+TestRow Hit Hit Hit Got Lack y n →* n
+Every (Supply Hit Lack) y n →* n
+```
+
+第一行说明恰好一步完成。`TestRow` 的前两个输入问“之前完成了吗”和“现在完成了吗”。第三个输入选甲或乙，最后两个是各自的清单。第二、三行得到 y 和 n，只有甲在这一行被填满。第四行假设早就完成了，那就不能再算一次。最后一行检查两个空位，只填一个不够。
+
+**怎样知道何时可以停止检查素数？** 乙把空位放在末尾，总留出 p−1。假如你只添 4 和 16，超过 17 的素数就不用查了，因为最大的点也碰不到 p−1。没有发生首次完成的行只占了 0，也填不满。甲却能把 4 留在第 37 行，甚至更远处。每行留的空位数一样，位置却改变了我们能用的推理。
+
+在[完整构造](../../research/sieve_cutoff.md)中，甲给每个程序安排一组专属的点。那组点能填满某一行，当且仅当程序最终完成。若有办法对每组点都给出肯定或否定的答案，就能解决一般的停机问题。这个结论靠证明得到。演示只检查选中的一行。
+
+[换个程序，看看哪一行被填满](https://tertiozhang.github.io/algebra-in-sk/#numbers/sieve-cutoff)

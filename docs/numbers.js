@@ -4950,6 +4950,30 @@
   })();
 
   (() => {
+    const {run,block}=Symbolic.sieveCutoff(SK_NUMBERS);
+    const ui=id=>el("gap"+id);
+    function draw(){
+      const args=[Number(ui("Job").value),Number(ui("Time").value),ui("Query").value];
+      const a=run(...args,false),b=run(...args,true);
+      const live=a.now&&!a.before;
+      ui("Event").textContent="Prime "+a.p+" · "+(a.before?"Finished earlier":a.now?"First finish":"Still running at this step");
+      ui("Marks").textContent="Added marks · "+(a.xs.join(", ")||"none");
+      for(const [id,label,r] of [["Fixed","Assigned gaps",a],["Moving","Last gaps",b]]){
+        const line=ui(id);
+        const title=document.createElement("strong");
+        title.textContent=label+" · "+(r.blocked?"Full":"Open");
+        line.replaceChildren(title,document.createElement("br"),
+          live?r.holes.join(", "):"1 through "+(a.p-1));
+        line.classList.toggle("covered",r.blocked);
+      }
+      ui("Steps").textContent=(a.steps+b.steps)+" S/K reductions across the two local checks.";
+    }
+    ui("Code").textContent="Block := "+block;
+    for(const id of ["Job","Time","Query"])ui(id).onchange=draw;
+    draw();
+  })();
+
+  (() => {
     const {run,raw}=Symbolic.sieveLimit(SK_NUMBERS);
     const ui=id=>el("lim"+id);
     function draw(){

@@ -1744,3 +1744,7 @@
 #limRows { display:flex; flex-wrap:wrap; gap:.45rem }
 #limRows span { padding:.45rem .65rem; border-radius:.45rem; color:#383496; background:#eeedff; font-variant-numeric:tabular-nums }
 #limMatch { margin-top:.9rem; font-weight:650 }
+
+#gapRows { display:grid; gap:.6rem; grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr)) }
+#gapRows > div { padding:.8rem; border-radius:.5rem; color:#116654; background:#e4f6f1; font-variant-numeric:tabular-nums }
+#gapRows .covered { color:#963d0c; background:#fff0e4 }

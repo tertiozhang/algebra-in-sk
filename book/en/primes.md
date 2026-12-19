@@ -2395,3 +2395,39 @@ Say two answers agree if they agree at every prime. E and F each give 1 somewher
 **Why be careful with division by two?** At the first four primes, 0 and 210 both give all zeros. Their halves, 0 and 105, already disagree at 2. Ask about more primes and use their product, always including 2 once. No finite list of prime questions suffices in general even to tell whether the half is odd.
 
 [Ask more questions](https://tertiozhang.github.io/algebra-in-sk/#numbers/sieve-limit) · [From rulers to infinite answers](../../research/sieve_limit.md)
+
+<a id="sieve-cutoff"></a>
+## 57 · Where is the one remaining gap?
+
+```text
+Hit     = K
+Miss    = K (S K K)
+Supply  = [r u a z] a r (u a z)
+Filled  = [b r] b r Miss
+Every   = [l] l Filled Hit
+TestRow = [a b c d h] a Miss (b (Every (c d h)) Miss)
+Got     = Supply Hit Miss
+Lack    = Supply Miss Miss
+```
+
+`Hit` selects the first answer and `Miss` selects the second. `Supply` puts one record at the front of a list. At the end, `Miss` also serves as the empty list. `Every` asks whether all the gaps have been filled. `Got` records one hit. `Lack` records one miss.
+
+Take snapshots of a program. Snapshot 0 shows the initial term. Take another after each single S or K reduction, always choosing the leftmost outermost available step. The program finishes the first time no step remains.
+
+Assign the prime 37 to step 1 of `K K K`. If the program first finishes at this step, occupy all but one of the residues from 0 through 36. Rule A leaves 4 open. Rule B leaves 36 open. Now add the same mark 4 to both.
+
+```text
+K K K →* K
+TestRow Miss Hit Hit Got Lack y n →* y
+TestRow Miss Hit Miss Got Lack y n →* n
+TestRow Hit Hit Hit Got Lack y n →* n
+Every (Supply Hit Lack) y n →* n
+```
+
+The first line shows that one step suffices. The first two inputs to `TestRow` ask whether the program had already finished and whether it has finished by now. The third chooses rule A or B. The last two supply the lists. Lines two and three give y and n. Only rule A fills this row. Line four shows that a program that finished earlier cannot count again. The last line checks two gaps. One hit is insufficient.
+
+**When can we stop checking primes?** Rule B puts the gaps at the end, always leaving p−1 open. If you add only 4 and 16 you can stop after 17. For larger primes even the larger mark cannot reach p−1. Rows without a first finish contain only 0 before the additions, so those larger rows cannot fill either. Rule A can leave 4 open at 37 or even farther away. The positions of the gaps change what we can infer.
+
+In the [full construction](../../research/sieve_cutoff.md), rule A assigns each program its own set of marks. Adding them fills some row exactly when the program eventually finishes. A method answering yes or no for every set of marks would decide the general halting problem. This takes a proof. The demo checks only the selected row.
+
+[Change the program and see which row fills](https://tertiozhang.github.io/algebra-in-sk/#numbers/sieve-cutoff)

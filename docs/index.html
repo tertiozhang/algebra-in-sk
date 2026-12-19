@@ -3131,6 +3131,27 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="sieve-cutoff" aria-labelledby="cutoffTitle">
+          <h2 id="cutoffTitle">Same number of gaps, different verdict</h2>
+          <p>Each program and step count has its own prime. If the program first finishes at that step, the row leaves a few gaps. Try filling them with the same marks under two rules.</p>
+          <div class="logicInputs">
+            <label>Program <select id="gapJob"><option value="0">K K K</option><option value="1">I</option><option value="2">I K</option><option value="3">(S I I) (S I I)</option></select></label>
+            <label>Step <select id="gapTime"><option value="0">0</option><option value="1" selected>1</option><option value="2">2</option></select></label>
+            <label>Add <select id="gapQuery"><option value="fixed">Assigned marks</option><option value="moving">Last residues</option><option value="short">Omit the last mark</option></select></label>
+          </div>
+          <div role="status">
+            <p id="gapEvent"></p>
+            <p id="gapMarks"></p>
+            <div id="gapRows"><div id="gapFixed"></div><div id="gapMoving"></div></div>
+          </div>
+          <p id="gapSteps"></p>
+          <details><summary>What does the local test decide?</summary>
+            <p>Only this prime is tested. On a step with no first finish both rules occupy just residue 0. These small sample inputs cannot fill such a row. A pending program could still finish later.</p>
+            <p>The host supplies the prime, the two stopping flags and residue matches. The SK term checks the first finish and whether every chosen gap is filled. Here I means S K K.</p>
+            <pre class="skline" id="gapCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/sieve_cutoff.md">Why checking every prime can be undecidable</a>
+        </section>
         <section class="logicLab" id="sieve-limit" aria-labelledby="limTitle">
           <h2 id="limTitle">An odd multiple of every odd prime?</h2>
           <p>Ask E for a remainder. It answers 1 at 2 and 0 at every odd prime. F gives the opposite answers. Choose an expression and watch one integer match every answer on screen.</p>

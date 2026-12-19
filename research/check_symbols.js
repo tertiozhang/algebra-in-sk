@@ -33,6 +33,7 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("prime-bridge"));
   assert.ok(ids.has("prime-affine"));
   assert.ok(ids.has("prime-monomials"));
+  assert.ok(ids.has("sieve-cutoff"));
   assert.ok(ids.has("sieve-limit"));
   assert.ok(ids.has("tuple-extensions"));
   assert.ok(ids.has("nested-tuples"));
@@ -58,6 +59,22 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("strict-means"));
   assert.ok(ids.has("proof-words"));
   assert.ok(ids.has("hidden-proof"));
+}
+
+{
+  const {run}=Symbolic.sieveCutoff(SK_NUMBERS);
+  for(let e=0;e<4;e++)for(let t=0;t<3;t++){
+    for(const choice of ["fixed","moving","short"])for(const moving of [false,true]){
+      const r=run(e,t,choice,moving);
+      const first=[1,0,2,Infinity][e];
+      assert.equal(r.before,t>first);
+      assert.equal(r.now,t>=first);
+      assert.equal(r.blocked,t===first&&choice===(moving?"moving":"fixed"));
+      assert.ok(r.steps>0);
+    }
+  }
+  assert.equal(run(0,1,"fixed",false).p,37);
+  assert.throws(()=>run(4,0,"fixed",true),/event probe/);
 }
 
 {
