@@ -4950,6 +4950,45 @@
   })();
 
   (() => {
+    const {run,rank}=Symbolic.mirrorChains(SK_NUMBERS);
+    const ui=id=>el("mchain"+id),size=ui("N"),divisor=ui("D");
+    let grid;
+    for(let h=1;h<=3;h++)size.add(new Option((2*15**(2*h)).toLocaleString("en-US"),h));
+    function show(){
+      const {n,rows,groups}=grid,d=Number(divisor.value);
+      const {key,steps}=rows.find(r=>r.d===d);
+      const fmt=v=>v.toLocaleString("en-US");
+      ui("Summary").textContent=fmt(n)+" / "+fmt(d)+" = "+fmt(n/d)+(key?" · paired chains":" · one self-paired chain");
+      const lines=ui("Lines");
+      lines.replaceChildren();
+      for(const k of key?[key,-key]:[0]){
+        const line=document.createElement("div");
+        groups.get(k).forEach(({d:v},i)=>{
+          const item=document.createElement("span");
+          item.textContent=fmt(v);
+          if(v===d)item.className="chosen";
+          else if(v===n/d)item.className="partner";
+          if(i)line.append(" → ");
+          line.append(item);
+        });
+        lines.append(line);
+      }
+      ui("Steps").textContent=rows.length+" divisors in "+groups.size+" chains. This chain starts on level "+Math.abs(key)+". SK used "+fmt(steps)+" reductions for "+fmt(d)+".";
+    }
+    function choose(){
+      grid=run(Number(size.value));
+      divisor.replaceChildren();
+      grid.rows.forEach(({d})=>divisor.add(new Option(d.toLocaleString("en-US"),d)));
+      divisor.value="9";
+      show();
+    }
+    size.onchange=choose;
+    divisor.onchange=show;
+    ui("Code").textContent="StartLevel := "+rank;
+    choose();
+  })();
+
+  (() => {
     const {run,cases,mirror}=Symbolic.seamCounts(SK_NUMBERS);
     const ui=id=>el("seam"+id),select=ui("Case"),slider=ui("Index");
     let record,peak;

@@ -65,6 +65,25 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const {run}=Symbolic.mirrorChains(SK_NUMBERS);
+  for(const h of [1,2,3]){
+    const {n,rows,groups}=run(h);
+    assert.equal(new Set(rows.map(r=>r.d)).size,2*(2*h+1)**2);
+    assert.equal(groups.size,4*h+1);
+    for(const [key,chain] of groups){
+      assert.equal(chain[0].level,Math.abs(key));
+      assert.equal(chain.at(-1).level,4*h+1-Math.abs(key));
+      chain.forEach(({d,level,steps},i)=>{
+        assert.equal(n/d,groups.get(-key).at(-1-i).d);
+        assert.ok(steps>0);
+        if(i)assert.ok([2,3,5].includes(d/chain[i-1].d)&&level===chain[i-1].level+1);
+      });
+    }
+  }
+  assert.throws(()=>run(0),/grid/);
+}
+
+{
   const {run,cases}=Symbolic.seamCounts(SK_NUMBERS);
   assert.equal(cases.length,6);
   cases.forEach((c,i)=>{

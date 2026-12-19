@@ -2732,3 +2732,42 @@ Mirror Counts6 ShowRow end →* cell (f x) (cell (f (f x)) (cell (f x) (cell (f 
 每个 `cell` 读出一格，数数有几层 `f` 就知道有几种办法。例如第二格有两层，对应 12 = 5 + 7 = 2 + 3 + 7。比 11 小的数用不上新牌，比 17 大的数必须用新牌，所以只需要在表中这七个位置检查纪录有没有升高。
 
 [移动滑块，看正反两行怎样相加](https://tertiozhang.github.io/algebra-in-sk/#numbers/seam-counts) · [表示次数什么时候没有上限](../../research/seam_counts.md)
+
+<a id="mirror-chains"></a>
+## 66 · 把因数排成能翻转的链
+
+```text
+NoTwo    = K
+OneTwo   = K (S K K)
+CutBack  = [a b] b Pred a
+AtMostC  = [a b u v] a T (S V (K (K (K u)))) (b T (K Zero)) (K u) v
+ArmU     = [h y z] AtMostC z h (Lesser y (CutBack h z)) (Next (Add h y))
+ArmV     = [h y z] AtMostC h y (Next (Add h z)) (Lesser (Next z) (CutBack h y))
+FoldRank = [h b y z d] AtMostC (Add (Add y z) (b 0 1)) d (b ArmU ArmV h y z) (b ArmV ArmU h (CutBack d y) (CutBack d z))
+StartAt  = [h b y z] FoldRank h b y z (Add h h)
+```
+
+先看一行数，每次只乘一个素数。1 → 5 → 15 → 30 → 90 → 450。拿 450 去除每个数，会从右往左读出同一行。别的因数也能这样排吗？
+
+| 链 | 从第几层开始 |
+|---|---:|
+| 1 → 5 → 15 → 30 → 90 → 450 | 0 |
+| 3 → 9 → 45 → 225 | 1 |
+| 2 → 10 → 50 → 150 | 1 |
+| 25 → 75 | 2 |
+| 6 → 18 | 2 |
+
+把一个数拆成素数，有几张牌就在第几层，重复也要数。9 用了两张 3，所以在第 2 层。它所在的链却从 3 开始，起点在第 1 层。把第二行的数逐个换成 450 除以它的结果，就得到 150、50、10、2，正好是第三行倒过来。每一行起点和终点的层数加起来都是 5。
+
+`StartAt` 只算起点层数。450 = 2 × 3² × 5²，先取 h = 1。`NoTwo` 和 `OneTwo` 表示没拿 2 或拿了 2。最后两个输入分别是手里 3 和 5 的张数。`AtMostC` 在第一个数不大于第二个数时取左边，`CutBack` 做减法，减到 0 就停。用到了[第 34 节](#sum-probes)的加减法和[第 39 节](#phase-windows)的比较。
+
+```text
+StartAt 1 NoTwo  2 0 f x →* f x
+StartAt 1 OneTwo 0 2 f x →* f x
+StartAt 1 NoTwo  1 1 f x →* x
+StartAt 1 NoTwo  0 2 f x →* f (f x)
+```
+
+上面四次输入依次代表 9、50、15、25。读出 1、1、0、2。起点是 0 的只有一行。其余每个起点层数都有两行，看有没有 2 就能分开。把 h 改成 2，3 和 5 就各有四张可选，同一程序仍然适用。
+
+[选一个因数，看它翻到哪里](https://tertiozhang.github.io/algebra-in-sk/#numbers/mirror-chains) · [为什么 450 能这样排，36 却不能](../../research/mirror_chains.md)

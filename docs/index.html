@@ -3131,6 +3131,24 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="mirror-chains" aria-labelledby="mchainTitle">
+          <h2 id="mchainTitle">Divisor chains in a mirror</h2>
+          <p>Each step multiplies by one prime. Choose a divisor d to light up its chain, then follow N / d along the same chain or its partner in reverse.</p>
+          <div class="logicInputs">
+            <label>Number N <select id="mchainN"></select></label>
+            <label>Divisor d <select id="mchainD"></select></label>
+          </div>
+          <div id="mchainLive" role="status">
+            <strong id="mchainSummary"></strong>
+            <div id="mchainLines"></div>
+            <p id="mchainSteps"></p>
+          </div>
+          <details><summary>How is the chain found?</summary>
+            <p>The level counts prime factors with repetitions. For N = 2 × 3²ʰ × 5²ʰ, SK reads h and the three exponents of d and returns the starting level of its chain. Except for the long chain, the exponent of 2 distinguishes the two partners. The page groups and sorts the results.</p>
+            <pre class="skline" id="mchainCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/mirror_chains.md">Why 450 works and 36 cannot</a>
+        </section>
         <section class="logicLab" id="seam-counts" aria-labelledby="seamTitle">
           <h2 id="seamTitle">Where two lists of sums overlap</h2>
           <p>Adding a prime makes a shifted copy of every old sum. In the overlap, each target has two counts. One uses the new prime, the other skips it. Move along the row to see them trade places.</p>

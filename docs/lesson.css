@@ -1788,3 +1788,8 @@
 #seamCounts #seamSkipBar { background:#147561 }
 #seamCounts #seamTotalBar { background:#223255 }
 #seamCounts strong { font-variant-numeric:tabular-nums; text-align:right }
+
+#mchainLines > div { margin:.6rem 0; color:#616b84; line-height:2.5 }
+#mchainLines span { display:inline-block; padding:.15rem .5rem; background:#edf0f6; border-radius:.4rem; color:#253454; font:1.1rem/1.55 Georgia,serif }
+#mchainLines .chosen { color:white; background:#5045bd }
+#mchainLines .partner { color:white; background:#126953 }

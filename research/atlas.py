@@ -138,6 +138,7 @@ from transfer_library import terms as transfer_library_terms
 from prime_bridge import terms as prime_bridge_terms
 from prime_affine import terms as prime_affine_terms
 from prime_monomials import terms as prime_monomial_terms
+from mirror_chains import terms as mirror_chain_terms
 from seam_counts import terms as seam_count_terms
 from thin_palettes import terms as thin_palette_terms
 from two_palettes import terms as two_palette_terms
@@ -562,6 +563,7 @@ if __name__ == "__main__":
     numbers["primeBridge"] = prime_bridge_terms()
     numbers["primeAffine"] = prime_affine_terms()
     numbers["primeMonomials"] = prime_monomial_terms()
+    numbers["mirrorChains"] = mirror_chain_terms()
     numbers["seamCounts"] = seam_count_terms()
     numbers["thinPalettes"] = thin_palette_terms()
     numbers["twoPalettes"] = two_palette_terms()

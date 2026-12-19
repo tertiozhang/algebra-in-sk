@@ -2732,3 +2732,42 @@ Mirror Counts6 ShowRow end →* cell (f x) (cell (f (f x)) (cell (f x) (cell (f 
 Each `cell` holds one entry. Count the layers of `f` to read it. The second entry has two layers, for 12 = 5 + 7 = 2 + 3 + 7. Below 11 we cannot use the new card. Above 17 we must use it. Only the seven entries in the table can raise the old record.
 
 [Slide along the two rows](https://tertiozhang.github.io/algebra-in-sk/#numbers/seam-counts) · [When the number of representations grows without bound](../../research/seam_counts.md)
+
+<a id="mirror-chains"></a>
+## 66 · Divisor chains in a mirror
+
+```text
+NoTwo    = K
+OneTwo   = K (S K K)
+CutBack  = [a b] b Pred a
+AtMostC  = [a b u v] a T (S V (K (K (K u)))) (b T (K Zero)) (K u) v
+ArmU     = [h y z] AtMostC z h (Lesser y (CutBack h z)) (Next (Add h y))
+ArmV     = [h y z] AtMostC h y (Next (Add h z)) (Lesser (Next z) (CutBack h y))
+FoldRank = [h b y z d] AtMostC (Add (Add y z) (b 0 1)) d (b ArmU ArmV h y z) (b ArmV ArmU h (CutBack d y) (CutBack d z))
+StartAt  = [h b y z] FoldRank h b y z (Add h h)
+```
+
+Start with a row where each step multiplies by one prime. Try 1 → 5 → 15 → 30 → 90 → 450. Divide 450 by each number and you read the same row backwards. What happens to the other divisors?
+
+| Chain | Starting level |
+|---|---:|
+| 1 → 5 → 15 → 30 → 90 → 450 | 0 |
+| 3 → 9 → 45 → 225 | 1 |
+| 2 → 10 → 50 → 150 | 1 |
+| 25 → 75 | 2 |
+| 6 → 18 | 2 |
+
+Count the prime cards used, including repeats, to get the level. The number 9 uses two copies of 3, so it is on level 2. Its chain starts at 3 on level 1. Divide 450 by the entries in the second row. The results 150, 50, 10, 2 are precisely the third row backwards. On every row, the starting and ending levels add to 5.
+
+`StartAt` computes the starting level. For 450 = 2 × 3² × 5² take h = 1. `NoTwo` and `OneTwo` record whether the divisor lacks or contains 2. The last inputs count copies of 3 and 5. `AtMostC` takes the left choice if the first number is at most the second. `CutBack` subtracts, stopping at zero. See [Lesson 34](#sum-probes) for arithmetic and [Lesson 39](#phase-windows) for comparison.
+
+```text
+StartAt 1 NoTwo  2 0 f x →* f x
+StartAt 1 OneTwo 0 2 f x →* f x
+StartAt 1 NoTwo  1 1 f x →* x
+StartAt 1 NoTwo  0 2 f x →* f (f x)
+```
+
+The inputs represent 9, 50, 15 and 25. The outputs read 1, 1, 0 and 2. Only one chain starts at level 0. Each other starting level has two chains, distinguished by the presence of 2. Setting h to 2 gives four copies each of 3 and 5. The same program still works.
+
+[Pick a divisor to reflect](https://tertiozhang.github.io/algebra-in-sk/#numbers/mirror-chains) · [Why 450 works and 36 cannot](../../research/mirror_chains.md)
