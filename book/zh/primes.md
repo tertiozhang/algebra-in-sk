@@ -2700,3 +2700,35 @@ CountRow (NewBook (Slot 128)) →* f (f (f (f (f x))))
 四行对应 37、38、164、165，分别需要 3、4、4、5 张牌。这里只演示了四个输入。完整的右表从 37 到 164 有 128 行。添上 127，相当于把整张表平移 127 再接上，能一直凑到 291。交接处的 164 两种办法都行，程序优先拿新牌。
 
 只要新牌不大于旧表的行数，两段就不会断开。每次挑一张接近行数的素数牌，就能让一小叠牌覆盖很大一段数。[试凑 1000](https://tertiozhang.github.io/algebra-in-sk/#numbers/thin-palettes) · [为什么两边永远不会抢到同一张牌](../../research/thin_palettes.md)
+
+<a id="seam-counts"></a>
+## 65 · 数用掉的牌，也可以数剩下的牌
+
+```text
+PushRow = [x u h] h x u
+BackRow = [x g u] g (PushRow x u)
+ZipRow  = [x g u] u ([y r] Cons (SumNat x y) (g r))
+Mirror  = [l] l ZipRow (K Zero) (l BackRow (S K K) Zero)
+Counts6 = Cons 1 (Cons 0 (Cons 1 (Cons 1 (Cons 0 (Cons 2 (Cons 0 Zero))))))
+ShowRow = [a r] cell (a f x) r
+```
+
+`Cons` 把数字放在清单开头，`Zero` 表示空清单，`SumNat` 是[第 56 节](#sieve-limit)的加法。`BackRow` 逐个把数字压到最前面，于是得到一份倒序清单。`ZipRow` 同时读原清单和倒序清单，把同一位置的两个数相加。`Mirror` 把这两步接起来。
+
+拿出 2、3、5、7 四张牌，总共 17。每张只能用一次。凑出 0 有一种办法，就是一张也不拿。凑出 5 有两种，可以拿 5，也可以拿 2 和 3。`Counts6` 依次记录凑出 0 到 6 的办法数。
+
+添一张 11。凑 14 有几种办法？拿了 11 还要凑 3。没拿 11，旧牌总共 17，要拿走 14，就得留下 3。所以有 11 + 3 和 2 + 5 + 7 两种。
+
+| 目标 | 11 | 12 | 13 | 14 | 15 | 16 | 17 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 拿 11，再凑 0 到 6 | 1 | 0 | 1 | 1 | 0 | 2 | 0 |
+| 不拿 11，留下 6 到 0 | 0 | 2 | 0 | 1 | 1 | 0 | 1 |
+| 总计 | 1 | 2 | 1 | 2 | 1 | 2 | 1 |
+
+```text
+Mirror Counts6 ShowRow end →* cell (f x) (cell (f (f x)) (cell (f x) (cell (f (f x)) (cell (f x) (cell (f (f x)) (cell (f x) end))))))
+```
+
+每个 `cell` 读出一格，数数有几层 `f` 就知道有几种办法。例如第二格有两层，对应 12 = 5 + 7 = 2 + 3 + 7。比 11 小的数用不上新牌，比 17 大的数必须用新牌，所以只需要在表中这七个位置检查纪录有没有升高。
+
+[移动滑块，看正反两行怎样相加](https://tertiozhang.github.io/algebra-in-sk/#numbers/seam-counts) · [表示次数什么时候没有上限](../../research/seam_counts.md)

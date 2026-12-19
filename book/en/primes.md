@@ -2700,3 +2700,35 @@ CountRow (NewBook (Slot 128)) →* f (f (f (f (f x))))
 These inputs stand for 37, 38, 164 and 165. The rows have 3, 4, 4 and 5 cards. This tiny table illustrates only four inputs. The full right table covers 128 numbers from 37 through 164. Adding 127 shifts a copy of the table along by 127 and extends coverage through 291. Both methods work at 164. The program prefers taking the new card.
 
 There is no gap as long as the new prime is at most the number of old rows. Choosing a prime close to that number lets a small deck cover a long interval. [Try 1000](https://tertiozhang.github.io/algebra-in-sk/#numbers/thin-palettes) · [Why the two sides never choose the same card](../../research/thin_palettes.md)
+
+<a id="seam-counts"></a>
+## 65 · Count the cards left behind
+
+```text
+PushRow = [x u h] h x u
+BackRow = [x g u] g (PushRow x u)
+ZipRow  = [x g u] u ([y r] Cons (SumNat x y) (g r))
+Mirror  = [l] l ZipRow (K Zero) (l BackRow (S K K) Zero)
+Counts6 = Cons 1 (Cons 0 (Cons 1 (Cons 1 (Cons 0 (Cons 2 (Cons 0 Zero))))))
+ShowRow = [a r] cell (a f x) r
+```
+
+`Cons` puts a number at the front of a list. `Zero` is the empty list and `SumNat` adds two numbers as in [Lesson 56](#sieve-limit). `BackRow` pushes each number onto the front to make a reversed list. `ZipRow` reads the original and reversed lists together and adds matching entries. `Mirror` combines these operations.
+
+Take the cards 2, 3, 5 and 7. They total 17. Each card can be used once. There is one way to make 0, by taking nothing. There are two ways to make 5, by taking 5 alone or 2 and 3 together. `Counts6` lists the numbers of ways to make 0 through 6.
+
+Add an 11 card. How many ways can you make 14? Take 11 and you still need 3. Skip 11 and you must leave 3 behind from the old total of 17. The answers are 11 + 3 and 2 + 5 + 7.
+
+| Target | 11 | 12 | 13 | 14 | 15 | 16 | 17 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Take 11 and make 0 through 6 | 1 | 0 | 1 | 1 | 0 | 2 | 0 |
+| Skip 11 and leave 6 through 0 | 0 | 2 | 0 | 1 | 1 | 0 | 1 |
+| Total | 1 | 2 | 1 | 2 | 1 | 2 | 1 |
+
+```text
+Mirror Counts6 ShowRow end →* cell (f x) (cell (f (f x)) (cell (f x) (cell (f (f x)) (cell (f x) (cell (f (f x)) (cell (f x) end))))))
+```
+
+Each `cell` holds one entry. Count the layers of `f` to read it. The second entry has two layers, for 12 = 5 + 7 = 2 + 3 + 7. Below 11 we cannot use the new card. Above 17 we must use it. Only the seven entries in the table can raise the old record.
+
+[Slide along the two rows](https://tertiozhang.github.io/algebra-in-sk/#numbers/seam-counts) · [When the number of representations grows without bound](../../research/seam_counts.md)

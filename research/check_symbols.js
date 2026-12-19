@@ -65,6 +65,19 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const {run,cases}=Symbolic.seamCounts(SK_NUMBERS);
+  assert.equal(cases.length,6);
+  cases.forEach((c,i)=>{
+    const {counts,row,cost,steps,before}=run(i);
+    assert.equal(cost,steps);
+    assert.equal(counts.length,row.length);
+    assert.ok(counts.every((n,j)=>n===row[j]+row[row.length-1-j]));
+    assert.equal(Math.max(before,...counts),[9,9,17,4,5,7][i]);
+  });
+  assert.throws(()=>run(-1),/overlap/);
+}
+
+{
   const {run,sides}=Symbolic.thinPalettes(SK_NUMBERS);
   const decks=sides.map(({base,tail})=>base.concat(tail));
   assert.equal(new Set(decks.flat()).size,decks.flat().length);

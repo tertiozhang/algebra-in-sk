@@ -3131,6 +3131,25 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="seam-counts" aria-labelledby="seamTitle">
+          <h2 id="seamTitle">Where two lists of sums overlap</h2>
+          <p>Adding a prime makes a shifted copy of every old sum. In the overlap, each target has two counts. One uses the new prime, the other skips it. Move along the row to see them trade places.</p>
+          <div class="logicInputs"><label>New prime <select id="seamCase"></select></label></div>
+          <p id="seamSummary"></p>
+          <label for="seamIndex">Target · <output id="seamTarget"></output></label>
+          <input id="seamIndex" type="range" min="0" max="1" step="1" value="0">
+          <div id="seamCounts" role="status">
+            <div><span>Take</span><div><i id="seamTakeBar"></i></div><strong id="seamTake"></strong></div>
+            <div><span>Skip</span><div><i id="seamSkipBar"></i></div><strong id="seamSkip"></strong></div>
+            <div><span>Total</span><div><i id="seamTotalBar"></i></div><strong id="seamTotal"></strong></div>
+          </div>
+          <p id="seamExplain"></p>
+          <details><summary>How does the mirror work?</summary>
+            <p>The page supplies the old counts at the start of the list. Taking the complement of a subset reverses the order of those counts at the far end. One SK program reverses the input and adds matching entries. The two choices for round 13 show what changes when we leave extra overlap.</p>
+            <pre class="skline" id="seamCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/seam_counts.md">When the average stays small but the record grows without bound</a>
+        </section>
         <section class="logicLab" id="thin-palettes" aria-labelledby="thinPalTitle">
           <h2 id="thinPalTitle">Two sums from a handful of primes</h2>
           <p>Each side has its own fixed set of primes. The two sets share no cards. Move the target to see which cards the SK program uses, at most once each.</p>

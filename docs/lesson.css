@@ -1779,3 +1779,12 @@
 #thinPalHands span { display:inline-block; margin:.15rem .25rem .15rem 0; background:#edf0f6; color:#44516c; padding:.3rem .5rem; border-radius:.4rem }
 #thinPalHands .thinPalUsed { background:#5045bd; color:white; font-weight:700 }
 #thinPalHands > div + div .thinPalUsed { background:#106957 }
+
+#seamIndex { display:block; width:100%; accent-color:#5146c7; margin:.65rem 0 1rem }
+#seamCase { max-width:100% }
+#seamCounts > div { display:grid; grid-template-columns:3rem 1fr 2rem; gap:.65rem; align-items:center; margin:.5rem 0 }
+#seamCounts > div > div { border-radius:.35rem; background:#eef0fa; overflow:hidden }
+#seamCounts i { display:block; height:1rem; background:#5650bc }
+#seamCounts #seamSkipBar { background:#147561 }
+#seamCounts #seamTotalBar { background:#223255 }
+#seamCounts strong { font-variant-numeric:tabular-nums; text-align:right }

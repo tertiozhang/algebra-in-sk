@@ -4950,6 +4950,37 @@
   })();
 
   (() => {
+    const {run,cases,mirror}=Symbolic.seamCounts(SK_NUMBERS);
+    const ui=id=>el("seam"+id),select=ui("Case"),slider=ui("Index");
+    let record,peak;
+    cases.forEach(({side,j,p,slack},i)=>select.add(new Option(
+      side+" · "+p.toLocaleString("en-US")+" · "+(slack?"extra overlap":"greedy"),i)));
+    function show(){
+      const i=Number(slider.value),{p,row,counts}=record,j=row.length-1-i;
+      ui("Target").textContent=(p+i).toLocaleString("en-US");
+      for(const [key,value] of [["Take",row[i]],["Skip",row[j]],["Total",counts[i]]]){
+        ui(key).textContent=value;
+        ui(key+"Bar").style.width=(100*value/peak)+"%";
+      }
+      ui("Explain").textContent="Take the new prime and make "+i+" with old cards. Skip it and leave out old cards totaling "+j+".";
+    }
+    function change(){
+      record=run(Number(select.value));
+      const {counts,before,j,cost}=record;
+      peak=Math.max(...counts);
+      slider.max=counts.length-1;
+      slider.value=counts.indexOf(peak);
+      ui("Summary").textContent="Round "+j+" · "+counts.length+" overlap positions · record "+before+" → "+Math.max(before,peak)+" · "+cost.toLocaleString("en-US")+" S/K reductions";
+      show();
+    }
+    ui("Code").textContent="Mirror := "+mirror;
+    select.value="2";
+    select.onchange=change;
+    slider.oninput=show;
+    change();
+  })();
+
+  (() => {
     const {run,sides,extend}=Symbolic.thinPalettes(SK_NUMBERS);
     const n=el("thinPalN"),hands=el("thinPalHands");
     function show(){
