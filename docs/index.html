@@ -3131,6 +3131,27 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="divisor-gaps" aria-labelledby="dvg24Title">
+          <h2 id="dvg24Title">Where is the widest gap between divisor sums?</h2>
+          <p>Use each positive divisor once at most. For 5530 the first missing sum is 4. Much later, thirteen consecutive sums are missing. Can we fill every gap with two extra cards?</p>
+          <label>Number
+            <select id="dvg24Case"></select>
+          </label>
+          <label>Longest allowed run of missing sums
+            <select id="dvg24Miss"></select>
+          </label>
+          <div id="dvg24Report" role="status">
+            <strong id="dvg24Answer"></strong>
+            <p id="dvg24Proof"></p>
+            <p id="dvg24Extra"></p>
+            <small id="dvg24Cost"></small>
+          </div>
+          <details><summary>How does the repair work?</summary>
+            <p>Extra cards may be any positive integers, including repeats. The goal applies all the way to the new total. Both the number of new cards and their sum are as small as possible.</p>
+            <p>Read the divisors in increasing order. SK finds the largest difference between a divisor and the sum of all smaller ones. The page then uses that difference to plan the repair. At a gap that is too wide, add the largest usable card, capped by the total still needed.</p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/divisor_gaps.md">Why one plan minimizes both costs</a>
+        </section>
         <section class="logicLab" id="short-packs" aria-labelledby="pk24Title">
           <h2 id="pk24Title">When should we break a winning pair?</h2>
           <p>Choose disjoint groups of up to three primes. Each product must leave remainder 1 on division by 24. The first two primes already work together. Can we do better?</p>

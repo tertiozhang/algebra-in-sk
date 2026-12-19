@@ -3895,3 +3895,42 @@ Why only three tests? Put 5 with 13. The third entry must be 17, 19 or 23. All s
 `OnFour By5` is itself a rearrangement operator. It can rearrange six names, six numbers or six other operators. Replace the opening pair with 13 and 37, using 61 for the leftover of remainder 13. The last calculation returns `one`. Keeping the original pair is optimal here.
 
 [Try other leftovers](https://tertiozhang.github.io/algebra-in-sk/#numbers/short-packs) · [Why eight primes above 3 guarantee two groups and nine guarantee three](../../research/short_packs.md)
+
+<a id="divisor-gaps"></a>
+## 94 · Is the first gap the widest?
+
+```text
+GapT    = S (K (S I)) K
+GapV    = S (S S) (K (S K))
+GapOld  = [a b x y h] h a b
+GapNew  = [a b x y h] h x y
+GapStep = [d g u a b] (ViewAdd d a) GapT (S GapV (K (K (K GapOld)))) ((ViewAdd u b) GapT (K Zero)) (K GapOld) GapNew a b u d (g (ViewAdd u d))
+GapEnd  = [u a b h] h a b
+Widest  = [l] l GapStep GapEnd Zero Zero Zero
+Deck9   = LampPut 1 (LampPut 3 (LampPut 9 Dark))
+Deck15  = LampPut 1 (LampPut 3 (LampPut 5 (LampPut 15 Dark)))
+LowEnd  = [a b] a
+HighEnd = [a b] b
+```
+
+As before, `LampPut` and `Dark` build a deck, `ViewAdd` adds and `Zero = K I` stands for zero. `GapT` and `GapV` use the comparison from Lesson 33. `GapOld` keeps the previous endpoints and `GapNew` replaces them. Give `Widest` either `LowEnd` or `HighEnd` to read one endpoint after the scan.
+
+```text
+Widest Deck9 LowEnd f x   →* f (f (f (f x)))
+Widest Deck9 HighEnd f x  →* f (f (f (f (f (f (f (f (f x))))))))
+Widest Deck15 LowEnd f x  →* f (f (f (f (f (f (f (f (f x))))))))
+```
+
+The positive divisors of 9 are 1, 3 and 9. Take each card at most once. Taking none gives 0. Here are all reachable sums in order.
+
+**0, 1, 3, 4, 9, 10, 12, 13**
+
+The first missing sum is 2. The longest blank lies between 4 and 9, skipping 5, 6, 7 and 8. Count the copies of `f` in the first two calculations to read off 4 and 9.
+
+Can we skip the list? Read the cards in increasing order. Even taking every card below 9 gives only 1 + 3 = 4. Taking 9 gives at least 9. Make this comparison for every card and keep the widest interval. For 15 the third calculation gives the left endpoint 9, since 1 + 3 + 5 = 9 and the next card is 15.
+
+`GapStep` stores the sum `u` of all cards seen and the best endpoints `a,b`. For the next card `d`, compare `d − u` with `b − a`. Moving terms across gives a simple question. Is `d + a` greater than `u + b`? Every intermediate value can use our natural numbers.
+
+**How can we fill the gaps?** Allow any positive integer cards, including repeats. Add two 2s to 1, 3 and 9. The cards 1, 2, 2, 3 make every sum from 0 to 8. Adding 9 covers 9 through 17. A single new card must be at most 2 to make 2, so it cannot help us reach 8. A supplement worth less than 4 in total cannot reach 8 even with the original 1 and 3. Two 2s minimize both the count and the total value added.
+
+[Try the divisors of 5530](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-gaps) · [Proof of both minima](../../research/divisor_gaps.md)

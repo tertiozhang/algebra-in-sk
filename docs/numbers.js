@@ -4950,6 +4950,33 @@
   })();
 
   (() => {
+    const {run}=Symbolic.divisorGaps(SK_NUMBERS);
+    const menu=el("dvg24Case"),miss=el("dvg24Miss");
+    SK_NUMBERS.divisorGaps.examples.forEach(({n},i)=>menu.add(new Option(n,String(i))));
+    menu.value="7";
+    function show(){
+      const {a,b,prefix,extra,steps}=run(+menu.value,+miss.value+1);
+      const size=b-a-1;
+      el("dvg24Answer").textContent=!size?"No missing sums":size===1?"Only one sum per gap · first at "+(a+1):
+        "Widest gap · "+(a+1)+" to "+(b-1)+" ("+size+" missing)";
+      el("dvg24Proof").textContent=prefix.length?
+        prefix.join(" + ")+" = "+a+". The next divisor is "+b+".":"Every sum from zero to the total is reachable.";
+      el("dvg24Extra").textContent=extra.length?"Add "+extra.join(" + ")+" · "+extra.length+
+        (extra.length===1?" card":" cards")+" · total "+extra.reduce((s,d)=>s+d,0):"No extra cards needed.";
+      el("dvg24Cost").textContent="Original endpoints computed in "+steps+" SK steps.";
+    }
+    function reset(){
+      const {a,b}=run(+menu.value,1);
+      miss.replaceChildren();
+      for(let i=0;i<b-a;i++)miss.add(new Option(i?String(i):"0 (fill every gap)",String(i)));
+      show();
+    }
+    menu.onchange=reset;
+    miss.onchange=show;
+    reset();
+  })();
+
+  (() => {
     const {run}=Symbolic.shortPacks(SK_NUMBERS),src=SK_NUMBERS.shortPacks;
     const cap=el("pk24Cap"),pair=el("pk24Pair");
     src.caps.forEach((row,i)=>cap.add(new Option(row.join(", "),String(i))));

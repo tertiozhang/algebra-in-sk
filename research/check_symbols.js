@@ -65,6 +65,27 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const {run}=Symbolic.divisorGaps(SK_NUMBERS);
+  for(const [i,{row}] of SK_NUMBERS.divisorGaps.examples.entries()){
+    const {a,b,steps}=run(i,1);
+    assert.ok(steps>0);
+    for(const span of [1,2,3,5,8,13,21,34,55,73]){
+      const {extra}=run(i,span);
+      const added=extra.reduce((v,x)=>v+x,0);
+      assert.equal(added,Math.max(0,b-a-span));
+      const reachable=new Set([0]);
+      for(const x of row.concat(extra))for(const s of [...reachable])reachable.add(s+x);
+      const sums=[...reachable].sort((x,y)=>x-y);
+      let width=0;
+      for(let j=1;j<sums.length;j++)width=Math.max(width,sums[j]-sums[j-1]);
+      assert.equal(width,Math.min(span,b-a));
+    }
+  }
+  assert.equal(run(7,1).extra.join(","),"4,9");
+  assert.throws(()=>run(0,0),/gap example/);
+}
+
+{
   const {run}=Symbolic.shortPacks(SK_NUMBERS);
   let repairs=0;
   for(let i=0;i<7;i++)for(let j=0;j<7;j++){

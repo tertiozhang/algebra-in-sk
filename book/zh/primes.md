@@ -3895,3 +3895,42 @@ OnFour By13 p q a b c d two one →* one p q a b c d
 `OnFour By5` 本身就是一个重排算子。输入换成六个名字、六个数或六个别的算子，它都照样重排。把开头一对换成 13 和 37，这时余下四个位置中余 13 的可以用 61。最后一行返回 `one`，保留开头那一对就已经最优。
 
 [试试另外六种余数组合](https://tertiozhang.github.io/algebra-in-sk/#numbers/short-packs) · [为什么 8 个数保证两组，9 个数就能保证三组](../../research/short_packs.md)
+
+<a id="divisor-gaps"></a>
+## 94 · 第一个缺口有多大，最大的缺口又在哪里？
+
+```text
+GapT    = S (K (S I)) K
+GapV    = S (S S) (K (S K))
+GapOld  = [a b x y h] h a b
+GapNew  = [a b x y h] h x y
+GapStep = [d g u a b] (ViewAdd d a) GapT (S GapV (K (K (K GapOld)))) ((ViewAdd u b) GapT (K Zero)) (K GapOld) GapNew a b u d (g (ViewAdd u d))
+GapEnd  = [u a b h] h a b
+Widest  = [l] l GapStep GapEnd Zero Zero Zero
+Deck9   = LampPut 1 (LampPut 3 (LampPut 9 Dark))
+Deck15  = LampPut 1 (LampPut 3 (LampPut 5 (LampPut 15 Dark)))
+LowEnd  = [a b] a
+HighEnd = [a b] b
+```
+
+沿用 `LampPut` 和 `Dark` 排出一叠牌，`ViewAdd` 做加法，`Zero = K I` 表示零。`GapT`、`GapV` 沿用第 33 课的大小比较。`GapOld` 留下旧的两个端点，`GapNew` 换成新的一对。读到最后，给 `Widest` 传入 `LowEnd` 或 `HighEnd` 就能分别取出左端或右端。
+
+```text
+Widest Deck9 LowEnd f x   →* f (f (f (f x)))
+Widest Deck9 HighEnd f x  →* f (f (f (f (f (f (f (f (f x))))))))
+Widest Deck15 LowEnd f x  →* f (f (f (f (f (f (f (f (f x))))))))
+```
+
+9 的正因数是 1、3、9。每张牌最多拿一次，一张也不拿算 0。把所有能拼出的数排成一行。
+
+**0，1，3，4，9，10，12，13**
+
+最先缺的是 2。最长的空白在 4 和 9 之间，缺 5、6、7、8。前两行演算给出 4 和 9，数一数结果里有几个 `f` 就能读出来。
+
+怎样省去列举？从小到大看牌。比 9 小的牌即使全拿也只有 1 + 3 = 4。拿了 9 就至少有 9。对每一张牌都这样比较，保留距离最大的一对。换成 15，第三行得到左端 9，因为 1 + 3 + 5 = 9，下一张牌就是 15。
+
+`GapStep` 记住之前所有牌的总和 `u` 和目前最好的两个端点 `a,b`。读到新牌 `d` 时，要比较 `d − u` 与 `b − a`。移项后，只需判断 `d + a` 是否大于 `u + b`。这样所有中间量都能沿用自然数的表示。
+
+**怎样补牌？** 允许补任意正整数，可以重复。给 1、3、9 补上两张 2。用 1、2、2、3 恰好能拼出从 0 到 8 的每个数，再加 9 就覆盖了 9 到 17。若只补一张，为了拼出 2，它至多值 2，凑不到 8。若补牌总面值小于 4，即使把原来的 1 和 3 都用上，仍凑不到 8。两张 2 同时做到了张数最少、总面值最小。
+
+[试算 5530 的因数牌](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-gaps) · [最大间距与补牌证明](../../research/divisor_gaps.md)
