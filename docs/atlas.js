@@ -201,6 +201,7 @@ function select() {
     if (view === "product-stride") $("product-stride").scrollIntoView({block:"start"});
     if (view === "gcd-sums") $("gcd-sums").scrollIntoView({block:"start"});
     if (view === "multiple-questions") $("multiple-questions").scrollIntoView({block:"start"});
+    if (view === "chain-tickets") $("chain-tickets").scrollIntoView({block:"start"});
     if (view === "mirror-chains") $("mirror-chains").scrollIntoView({block:"start"});
     if (view === "seam-counts") $("seam-counts").scrollIntoView({block:"start"});
     if (view === "thin-palettes") $("thin-palettes").scrollIntoView({block:"start"});

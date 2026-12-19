@@ -4950,6 +4950,30 @@
   })();
 
   (() => {
+    const {run,label}=Symbolic.chainTickets(SK_NUMBERS);
+    const ui=id=>el("ticket"+id),size=ui("N"),slider=ui("Order");
+    for(let h=1;h<=3;h++)size.add(new Option((2*15**(2*h)).toLocaleString("en-US"),h));
+    function show(){
+      const {order,rows,steps,size:count}=run(Number(size.value),Number(slider.value));
+      slider.max=count;
+      ui("Index").textContent=slider.value+" of "+count;
+      ui("Word").textContent=order.join("   ");
+      ui("Rows").replaceChildren();
+      rows.forEach((chain,i)=>{
+        const row=document.createElement("div"),level=document.createElement("strong");
+        level.textContent=Math.ceil(i/2);
+        row.append(level,chain.map(d=>d.toLocaleString("en-US")).join(" → "));
+        ui("Rows").append(row);
+      });
+      ui("Info").textContent=rows.length+" chains · Each label on the left gives the starting level. "+steps.toLocaleString("en-US")+" S/K reductions.";
+    }
+    size.onchange=()=>{slider.value=1;show();};
+    slider.oninput=show;
+    ui("Code").textContent="Label := "+label;
+    show();
+  })();
+
+  (() => {
     const {run,rank}=Symbolic.mirrorChains(SK_NUMBERS);
     const ui=id=>el("mchain"+id),size=ui("N"),divisor=ui("D");
     let grid;

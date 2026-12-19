@@ -1793,3 +1793,10 @@
 #mchainLines span { display:inline-block; padding:.15rem .5rem; background:#edf0f6; border-radius:.4rem; color:#253454; font:1.1rem/1.55 Georgia,serif }
 #mchainLines .chosen { color:white; background:#5045bd }
 #mchainLines .partner { color:white; background:#126953 }
+
+#ticketOrder { display:block; width:100%; accent-color:#5146c7; margin:.65rem 0 1rem }
+#ticketWord { white-space:pre; text-align:center; font:600 1rem/2.4 monospace; color:#473eab; background:#eeedff; border-radius:.5rem }
+#ticketRows { margin:.65rem 0 }
+#ticketRows > div { display:grid; grid-template-columns:1.8rem 1fr; gap:.5rem; padding:.4rem 0; font:1rem/1.6 Georgia,serif }
+#ticketRows > div:nth-child(even) { border-top:1px solid #e2e3ec }
+#ticketRows strong { color:#4d44b6; text-align:center }

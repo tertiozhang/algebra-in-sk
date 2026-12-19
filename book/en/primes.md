@@ -2771,3 +2771,42 @@ StartAt 1 NoTwo  0 2 f x →* f (f x)
 The inputs represent 9, 50, 15 and 25. The outputs read 1, 1, 0 and 2. Only one chain starts at level 0. Each other starting level has two chains, distinguished by the presence of 2. Setting h to 2 gives four copies each of 3 and 5. The same program still works.
 
 [Pick a divisor to reflect](https://tertiozhang.github.io/algebra-in-sk/#numbers/mirror-chains) · [Why 450 works and 36 cannot](../../research/mirror_chains.md)
+
+<a id="chain-tickets"></a>
+## 67 · Change the order to change every chain
+
+```text
+TurnCard = [x g u] g (x (K (Cons x u)) u)
+OtherRow = [l] l TurnCard (S K K) Zero
+Seat     = [x r n] n x r
+KeepLow  = [a x r] AtMostC x a (Seat x r) r
+ReadSeat = [l a y] l (KeepLow a) (K Zero) (y Ticket K)
+OnLevel  = [l b y d a] AtMostC a d (ReadSeat (b l (OtherRow l)) a y) (ReadSeat (b (OtherRow l) l) (CutBack (Next (Add d d)) a) (CutBack d y))
+ChainId  = [l h b y z] OnLevel l b y (Add h h) (Add (Add y z) (b 0 1))
+OrderA   = Cons 2 (Cons 0 (Cons 1 Zero))
+OrderB   = Cons 1 (Cons 0 (Cons 2 Zero))
+```
+
+In the [previous lesson](#mirror-chains) we arranged the divisors of 450 in five chains. Could 9 start a chain of its own? Try changing just three numbers on a slip of paper.
+
+At level 2 the divisors without a 2 are 25, 15 and 9, in order of how many threes they use. Under each divisor write the starting level of its chain.
+
+| Slip | 25 | 15 | 9 |
+|---|---:|---:|---:|
+| `OrderA` from the previous lesson | 2 | 0 | 1 |
+| `OrderB` | 1 | 0 | 2 |
+
+Now find 3. It sits at level 1, so cross out every number greater than 1. The two remaining places belong to 5 and 3, in that order. The first slip reads 0, 1 and the second reads 1, 0. On the second slip, 3 joins the long chain from 1 and 9 can start its own chain.
+
+```text
+ChainId OrderA 1 NoTwo 2 0 f x →* f x
+ChainId OrderB 1 NoTwo 2 0 f x →* f (f x)
+ChainId OrderA 1 NoTwo 1 0 f x →* f x
+ChainId OrderB 1 NoTwo 1 0 f x →* x
+```
+
+The first two lines ask about 9 and the last two ask about 3. Count the copies of `f` to read the starting level. Use `NoTwo` if there is no 2 and `OneTwo` otherwise. `OtherRow` uses `TurnCard` to skip zero and reverse the rest for divisors with a 2. `AtMostC` compares two numbers. `ReadSeat` keeps the entries at most as large as the current level and uses `y Ticket K` to skip y places. `K` reads the first place and each `Ticket` skips one more. Past the middle, `CutBack` finds the level and position of the complementary divisor. We read the opposite slip there.
+
+With `OrderB` the long chain is 1 → 3 → 15 → 30 → 150 → 450 and the chain starting at 9 is 9 → 45. Both use the same `ChainId`. With four threes and four fives available, keep zero in the middle. The four remaining places can be filled in 4 × 3 × 2 × 1 = 24 ways. Every order works, and these give all the partitions satisfying the previous lesson’s rules.
+
+[Change the order](https://tertiozhang.github.io/algebra-in-sk/#numbers/chain-tickets) · [Proof](../../research/chain_tickets.md)

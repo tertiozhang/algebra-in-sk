@@ -65,6 +65,32 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const {run}=Symbolic.chainTickets(SK_NUMBERS);
+  for(const [h,size] of [[1,2],[2,24],[3,720]]){
+    const seen=new Set(),sample=h===3?[1,273,720]:Array.from({length:size},(_,i)=>i+1);
+    for(const i of sample){
+      const {order,rows,n}=run(h,i);
+      seen.add(JSON.stringify(rows));
+      assert.equal(new Set(rows.flat()).size,2*(2*h+1)**2);
+      rows.forEach((c,j)=>{
+        const r=Math.ceil(j/2),other=rows[j===0?0:j%2?j+1:j-1];
+        assert.equal(c.length,4*h+2-2*r);
+        if(!j||j%2){
+          const y=order.indexOf(r);
+          assert.equal(c[2*h-r],3**y*5**(2*h-y));
+        }
+        c.forEach((v,k)=>{
+          assert.equal(n/v,other.at(-1-k));
+          if(k)assert.ok([2,3,5].includes(v/c[k-1]));
+        });
+      });
+    }
+    assert.equal(seen.size,sample.length);
+  }
+  assert.throws(()=>run(2,25),/order/);
+}
+
+{
   const {run}=Symbolic.mirrorChains(SK_NUMBERS);
   for(const h of [1,2,3]){
     const {n,rows,groups}=run(h);

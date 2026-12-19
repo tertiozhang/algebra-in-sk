@@ -2771,3 +2771,42 @@ StartAt 1 NoTwo  0 2 f x →* f (f x)
 上面四次输入依次代表 9、50、15、25。读出 1、1、0、2。起点是 0 的只有一行。其余每个起点层数都有两行，看有没有 2 就能分开。把 h 改成 2，3 和 5 就各有四张可选，同一程序仍然适用。
 
 [选一个因数，看它翻到哪里](https://tertiozhang.github.io/algebra-in-sk/#numbers/mirror-chains) · [为什么 450 能这样排，36 却不能](../../research/mirror_chains.md)
+
+<a id="chain-tickets"></a>
+## 67 · 换一个排列就换一整套链
+
+```text
+TurnCard = [x g u] g (x (K (Cons x u)) u)
+OtherRow = [l] l TurnCard (S K K) Zero
+Seat     = [x r n] n x r
+KeepLow  = [a x r] AtMostC x a (Seat x r) r
+ReadSeat = [l a y] l (KeepLow a) (K Zero) (y Ticket K)
+OnLevel  = [l b y d a] AtMostC a d (ReadSeat (b l (OtherRow l)) a y) (ReadSeat (b (OtherRow l) l) (CutBack (Next (Add d d)) a) (CutBack d y))
+ChainId  = [l h b y z] OnLevel l b y (Add h h) (Add (Add y z) (b 0 1))
+OrderA   = Cons 2 (Cons 0 (Cons 1 Zero))
+OrderB   = Cons 1 (Cons 0 (Cons 2 Zero))
+```
+
+[上节](#mirror-chains)把 450 的因数排成了五条链。能不能让 9 自己当起点？试试只换一张写着三个数的纸条。
+
+第 2 层里没拿 2 的因数，按 3 的张数从少到多排好，依次是 25、15、9。在它们下方写出各自的链从第几层开始。
+
+| 纸条 | 25 | 15 | 9 |
+|---|---:|---:|---:|
+| `OrderA`，上节的排法 | 2 | 0 | 1 |
+| `OrderB`，另一种排法 | 1 | 0 | 2 |
+
+现在找 3。它在第 1 层，纸条上大于 1 的数都要划去。剩下的两个位置依次属于 5 和 3。第一张纸条剩下 0、1，第二张剩下 1、0。于是换成第二张纸条，3 就进入了从 1 出发的长链，9 可以自己当起点了。
+
+```text
+ChainId OrderA 1 NoTwo 2 0 f x →* f x
+ChainId OrderB 1 NoTwo 2 0 f x →* f (f x)
+ChainId OrderA 1 NoTwo 1 0 f x →* f x
+ChainId OrderB 1 NoTwo 1 0 f x →* x
+```
+
+前两行问 9，后两行问 3。数一数结果里有几个 `f`，就知道起点在第几层。`NoTwo` 表示没拿 2，拿了 2 就用 `OneTwo`。`OtherRow` 用 `TurnCard` 跳过 0，把其余数倒过来，得到拿了 2 的那张纸条。`AtMostC` 比大小，`ReadSeat` 保留不超过当前层数的数字，用 `y Ticket K` 从左边跳过 y 个位置。`K` 从第一个位置读，`Ticket` 每次让它多跳过一个位置。越过中间后，`CutBack` 算出配对因数的层数和位置，再去另一张纸条读。
+
+换成 `OrderB`，长链变成 1 → 3 → 15 → 30 → 150 → 450，9 所在的链是 9 → 45。两种排法都用同一个 `ChainId`。如果 3 和 5 各有四张，纸条中间仍放 0，其余四个位置能有 4 × 3 × 2 × 1 = 24 种排法。每种都能用，而且恰好包括所有符合上节要求的排法。
+
+[换一张纸条](https://tertiozhang.github.io/algebra-in-sk/#numbers/chain-tickets) · [完整证明](../../research/chain_tickets.md)

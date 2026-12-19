@@ -3131,6 +3131,21 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="chain-tickets" aria-labelledby="ticketTitle">
+          <h2 id="ticketTitle">One permutation, a whole partition</h2>
+          <p>Each row is a chain of divisors. Change the order of the starting levels to rearrange the chains. The zero in the middle belongs to the long chain.</p>
+          <div class="logicInputs"><label>Number N <select id="ticketN"></select></label></div>
+          <label for="ticketOrder">Partition · <output id="ticketIndex"></output></label>
+          <input id="ticketOrder" type="range" min="1" max="2" step="1" value="1">
+          <div id="ticketWord" aria-label="Starting levels across the middle"></div>
+          <div id="ticketRows"></div>
+          <p id="ticketInfo" role="status"></p>
+          <details><summary>How does SK read the order?</summary>
+            <p>The first middle row includes zero. The other row reads backwards and omits zero. At each lower level, discard labels larger than that level. SK looks up the label at each divisor. The page groups the answers and sorts each chain.</p>
+            <pre class="skline" id="ticketCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/chain_tickets.md">Why the count is exactly a factorial</a>
+        </section>
         <section class="logicLab" id="mirror-chains" aria-labelledby="mchainTitle">
           <h2 id="mchainTitle">Divisor chains in a mirror</h2>
           <p>Each step multiplies by one prime. Choose a divisor d to light up its chain, then follow N / d along the same chain or its partner in reverse.</p>
