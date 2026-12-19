@@ -2,7 +2,7 @@
 
 [计算捷径和适用条件](shortcuts.md) · [验证入口](../verify.py) · [研究日志](../研究日志.md)
 
-按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-20 本次整理时 `verify.py` 列出的 385 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
+按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-20 本次整理时 `verify.py` 列出的 386 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
 
 在浏览器里查中文关键词或模块名。本地可在仓库根目录运行 `rg -i '进位|carry|kummer' research/{shortcuts,methods}.md`。特殊入口另见[通用合成](synthesize.py)、[联立方程](equation_holes.md)、[峰值项大小](reduction_peak.md)、[交替取整](alternating_rounds.md)、[盒子的分解长度](box_lengths.md)和[原生后端](../native/README.md)。
 
@@ -123,6 +123,7 @@
 | 只看奇偶能否恢复变化中的最小公倍数和系数 | [response_period](response_period.py) | [最小周期、完整恢复与撤回下界](response_period.md) |
 | 只给每个数一盏后继灯能否认出所有素数 | [successor_lamps](successor_lamps.py) | [最小冲突、素数命名与有限见证](successor_lamps.md) |
 | 只用整除和后继灯能否统一定义加法和乘法 | [lamp_matching](lamp_matching.py) | [配对、有限误标与一阶定义](lamp_matching.md) |
+| 知道答案唯一，能否保证有限次询问后停机 | [finite_views](finite_views.py) | [有限反例、完整约数与稳定猜测](finite_views.md) |
 | 还没选完，能否用单调性剪枝并证明最少需要几次失败测试 | [prime_prune](prime_prune.py) | [最短证据与成对检查的局限](prime_prune.md) |
 | 保留素数面额的最后缺口，至少要几种硬币 | [prime_coins](prime_coins.py) | [最少面额与单独删除的区别](prime_coins.md) |
 | 把 4/p 写成三个单位分数，最大分母最小能到哪里 | [three_reciprocals](three_reciprocals.py) | [靠近下界的完整分类](three_reciprocals.md) |

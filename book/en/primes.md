@@ -3574,3 +3574,49 @@ The first bag uses c = 4. Its first row reads lamps 28 and 44. Their successors 
 Each bag starts with one light. How can we check the final count? All three numbers here are prime. Their minimum obstruction sizes from the last lesson are 2, 6 and 20. Choose two different lit tags in order from each final row. The counts of ordered pairs are precisely 2, 6 and 20. This checks each bag size.
 
 Copy the tags from the first two bags onto cards of different colors. Even the two copies of 7 are now separate cards. Pair them with the tags in the third bag. None are left over. This is addition.
+
+<a id="finite-views"></a>
+## 87 · Why did the square change?
+
+```text
+ViewB   = S (K S) K
+ViewAdd = ViewB S (ViewB ViewB)
+ViewT   = S (K (S (S K K))) K
+ViewD   = K (K (S K K))
+ViewV   = S (S S) (K (S K))
+SumOK   = [a b c] ViewAdd a b ViewT (S ViewV (K (K (K Dark)))) (c ViewT ViewD) (K Lit) Dark
+ViewRow = [a b c f] f a b c
+ViewAll = [l] l ([r t] r SumOK t Dark) Lit
+View4   = LampPut (ViewRow 1 1 2) Dark
+View7   = LampPut (ViewRow 2 2 3) Dark
+ViewEnd = LampPut (ViewRow 1 1 2) (LampPut (ViewRow 2 2 4) Dark)
+```
+
+Reuse Lit, Dark and LampPut from the previous lesson. ViewAdd joins two runs of repeated actions. SumOK uses a [comparator](natural-numbers.md) to check whether their combined length equals the third length. ViewRow passes three numbers to the checker. ViewAll requires every row to pass.
+
+Four cards have labels for calling them by name. Their actual values are hidden. You can ask which card divides which and see the lamps from the last lesson.
+
+| Label | Table A | Table B | Lamp on both tables |
+|---|---|---|---|
+| 1 | 1 | 1 | On |
+| 2 | 2 | 28 | On |
+| 3 | 3 | 63 | Off |
+| 4 | 4 | 112 | On |
+
+On both tables label 1 divides everything and label 2 divides label 4. Each card divides itself. There are no other links. The lamp at label 3 is off on both tables. The successors of 3 and 63 are 4 and 64, both multiples of 4.
+
+**Is label 4 the square of label 2?** Yes on table A. On table B we have 28 × 28 = 784. The four cards and all their lights leave the two possibilities open.
+
+[Reveal more of table B](https://tertiozhang.github.io/algebra-in-sk/#numbers/finite-views). Among the first four cards there is one step from label 1 to label 2 and two steps to label 4 along divisibility links. We check 1 + 1 = 2. Label 7 then appears between labels 1 and 2. Now we compare 2 + 2 with 3.
+
+```text
+ViewAll View4   yes no →* yes
+ViewAll View7   yes no →* no
+ViewAll ViewEnd yes no →* yes
+```
+
+Finally try the correct answer, label 784. We have 28 = 7 × 2 × 2 and 784 = 7 × 7 × 2 × 2 × 2 × 2. For the prime 7 we see 1 + 1 = 2. For the prime 2 we see 2 + 2 = 4. Both rows pass.
+
+**When can we stop?** Complete divisor lists for the three cards let us count every prime level and decide the product. Pairwise questions can leave a divisor hidden. Guesses can eventually settle, yet no program using these questions and lamps can always stop with a correct answer for every labeling. The [general proof](../../research/finite_views.md) covers adaptive questions too.
+
+**Two witnesses can share a lamp.** Remember t and 3t from lesson 85? For odd t their lamps cannot both be on. Switch just the lamp at 3 from off to on. Now t = 1 sees lights at 1 and 3, and t = 3 sees lights at 3 and 9. One error explains both successes. If at most one lamp is wrong, two successes using disjoint sets of lamps rule out that explanation.

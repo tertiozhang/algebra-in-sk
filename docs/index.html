@@ -3131,6 +3131,32 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="finite-views" aria-labelledby="vwsTitle">
+          <h2 id="vwsTitle">When does a square stop looking right?</h2>
+          <p>These are labels. The first four could mean 1, 2, 3, 4 or 1, 28, 63, 112. Every divisibility test and every squarefree successor lamp on those labels agrees. Follow the second table as more labels appear.</p>
+          <label>Visible labels and proposed square of label 2
+            <select id="vwsMenu">
+              <option value="0">1–4 · try label 4</option>
+              <option value="1">1–7 · try label 4</option>
+              <option value="2">1–28 · try label 4</option>
+              <option value="3">1–112 · try label 4</option>
+              <option value="4">1–784 · try label 4</option>
+              <option value="5">1–784 · try label 784</option>
+            </select>
+          </label>
+          <div id="vwsReport" role="status">
+            <p id="vwsX"></p>
+            <p id="vwsZ"></p>
+            <div id="vwsRows"></div>
+            <strong id="vwsGuess"></strong>
+            <p id="vwsHint"></p>
+          </div>
+          <details><summary>Why can a correct SK test change its answer?</summary>
+            <p>The second labeling swaps 2 with 28, 3 with 63 and 4 with 112, leaving every other label fixed. Label 7 reveals a hidden divisor. The first apparent prime was composite.</p>
+            <p>The host counts visible prime-power levels. SK checks that the counts add in every row. With complete divisor lists this decides multiplication. A finite view alone gives a guess. In this example the true square is 28 × 28 = 784.</p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/finite_views.md">When guesses stabilize and when a program can stop</a>
+        </section>
         <section class="logicLab" id="lamp-matching" aria-labelledby="lmtTitle">
           <h2 id="lmtTitle">Can one number store a matching?</h2>
           <p>Try pairing the two powers 2 and 4 with the tags 11 and 13. Toggle any cell. The number c changes to store the entire pattern. A cell lights up when the least common multiple of its row, column and c has a squarefree successor.</p>

@@ -1794,6 +1794,11 @@
 #mchainLines .chosen { color:white; background:#5045bd }
 #mchainLines .partner { color:white; background:#126953 }
 
+#vwsMenu { max-width:100%; padding:.55em; font:inherit; background:#efeeff; color:#413989; border:none; border-radius:.5em }
+#vwsReport { margin:1rem 0; background:#f4f5fb; padding:.8rem 1rem; border-radius:.8rem }
+#vwsRows { display:flex; flex-wrap:wrap; gap:.5rem; margin:1rem 0 }
+#vwsRows span { background:#def5ed; color:#116652; padding:.35rem .6rem; border-radius:.45rem }
+#vwsRows .vwsBad { background:#ffead7; color:#90380a }
 #lmtGrid { display:grid; grid-template-columns:auto 1fr 1fr; align-items:center; text-align:center; gap:.5rem; max-width:28rem }
 #lmtGrid button,#lmtControls button { border:none; border-radius:.6rem; padding:.55rem .65rem; font:inherit; color:#413989; background:#efeeff; cursor:pointer }
 #lmtGrid button { min-width:0; overflow-wrap:anywhere; color:#803e22; background:#ffeddb; font-variant-numeric:tabular-nums }

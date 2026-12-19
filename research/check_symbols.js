@@ -65,6 +65,22 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const {run}=Symbolic.finiteViews(SK_NUMBERS);
+  for(let i=0;i<6;i++){
+    const {cap,z,left,right,rows,ok,steps}=run(i);
+    assert.equal(ok,i===0||i===5);
+    assert.equal(ok,rows.every(([a,b,c])=>a+b===c));
+    assert.ok(steps>0&&steps<=100000);
+    for(const [id,list] of [[2,left],[z,right]]){
+      const actual=n=>({2:28,3:63,4:112,28:2,63:3,112:4})[n]||n;
+      const names=Array.from({length:cap},(_,k)=>k+1);
+      assert.deepEqual([...list],names.filter(n=>actual(id)%actual(n)===0));
+    }
+  }
+  assert.throws(()=>run(-1),/divisor/);
+}
+
+{
   const {run}=Symbolic.lampMatching(SK_NUMBERS);
   const seen=new Set();
   for(let mask=0;mask<16;mask++){

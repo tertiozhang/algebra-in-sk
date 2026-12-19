@@ -4950,6 +4950,30 @@
   })();
 
   (() => {
+    const {run}=Symbolic.finiteViews(SK_NUMBERS);
+    const menu=el("vwsMenu");
+    function show(){
+      const {cap,z,left,right,rows,ok,steps}=run(+menu.value);
+      el("vwsX").textContent="Visible divisors of label 2 · "+left.join(", ");
+      el("vwsZ").textContent="Visible divisors of label "+z+" · "+right.join(", ");
+      el("vwsRows").replaceChildren(...rows.map(([a,b,c])=>{
+        const chip=document.createElement("span");
+        chip.textContent=a+" + "+b+(a+b===c?" = ":" ≠ ")+c;
+        if(a+b!==c)chip.className="vwsBad";
+        return chip;
+      }));
+      el("vwsGuess").textContent=(ok?"Fits this view":"Fails in this view")+" · "+steps+" SK steps";
+      el("vwsHint").textContent=cap===4?"Try revealing label 7. A divisor is still hidden.":
+        cap===7?"Now 7 divides label 2. One apparent level has split into two.":
+        cap<112?"The visible counts can still change.":
+        z===4?"The two lists are complete here. Try the actual square, label 784.":
+        "Both lists are complete. Each count doubles, as required for a square.";
+    }
+    menu.onchange=show;
+    show();
+  })();
+
+  (() => {
     const {run}=Symbolic.lampMatching(SK_NUMBERS);
     const buttons=Array.from(el("lmtGrid").querySelectorAll("button"));
     let mask;
