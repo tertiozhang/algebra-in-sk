@@ -1794,6 +1794,14 @@
 #mchainLines .chosen { color:white; background:#5045bd }
 #mchainLines .partner { color:white; background:#126953 }
 
+#adpOptions,#adpActions { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin:1rem 0 }
+#adpActions button,#adpOptions button,#adpCase { border:0; padding:.55rem .7rem; border-radius:.55rem; color:#3e359d; background:#eeedff; font:inherit; cursor:pointer; max-width:100% }
+#adpActions #adpNext { color:white; background:#4840b5 }
+#adpActions button:disabled { opacity:.48; cursor:default }
+#adpPanel { background:#f4f5fc; border-radius:.8rem; padding:1rem }
+#adpBar { margin-top:.65rem; border-radius:8px; height:.5rem; background:linear-gradient(to right,#5148c9 var(--remaining),#dedff2 var(--remaining)) }
+#adpQuestion { font-weight:650; color:#33316c }
+#adpHistory { line-height:1.8; padding-left:1.6rem; font-variant-numeric:tabular-nums }
 #ppControls { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin:1rem 0 }
 #ppControls button,#ppTop,#ppGrid button { border:0; padding:.6rem; border-radius:.6rem; color:#3e359d; background:#eeedff; font:inherit; cursor:pointer; max-width:100% }
 #ppGrid { display:grid; gap:.45rem; grid-template-columns:repeat(3,minmax(0,1fr)) }

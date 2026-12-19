@@ -65,6 +65,30 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const {run,count,depth,fixed}=Symbolic.adaptiveProbe(SK_NUMBERS);
+  assert.equal(count,38);
+  assert.equal(depth,7);
+  assert.equal(fixed.length,10);
+  const lengths=Array(8).fill(0),prefixes=new Map();
+  for(let i=0;i<count;i++){
+    const {trace}=run(i);
+    let key="",left=count;
+    for(const step of trace){
+      assert.equal(step.before,left);
+      assert.ok(step.left<left);
+      if(prefixes.has(key))assert.equal(prefixes.get(key),step.divisor);
+      prefixes.set(key,step.divisor);
+      key+=","+step.delta;
+      left=step.left;
+    }
+    assert.equal(left,1);
+    lengths[trace.length]++;
+  }
+  assert.deepEqual(lengths,[0,0,2,6,7,9,6,8]);
+  assert.throws(()=>run(-1),/list/);
+}
+
+{
   const {check}=Symbolic.peakProbe(SK_NUMBERS);
   for(const [m,total,expected] of [[30,9,14],[60,11,14],[180,14,4],[900,16,1]]){
     let count=0;

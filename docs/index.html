@@ -3131,6 +3131,32 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="adaptive-probe" aria-labelledby="adpTitle">
+          <h2 id="adpTitle">Let the last answer choose the next test</h2>
+          <p>One of 38 hidden lists has LCM 210 and coefficient +1. Each question adds a divisor to the original list and reads the change in that coefficient. Try two lists and watch the second question change.</p>
+          <div id="adpOptions">
+            <label>Hidden list <select id="adpCase"></select></label>
+            <button type="button" id="adpFast">Short path</button>
+            <button type="button" id="adpLong">Long path</button>
+          </div>
+          <div id="adpPanel" role="status">
+            <strong id="adpCount"></strong>
+            <div id="adpBar" aria-hidden="true"></div>
+            <p id="adpQuestion"></p>
+            <div id="adpSplit"></div>
+          </div>
+          <div id="adpActions">
+            <button type="button" id="adpBack">Back</button>
+            <button type="button" id="adpNext">Read answer</button>
+            <button type="button" id="adpReset">Restart</button>
+          </div>
+          <ol id="adpHistory" aria-label="Answers so far"></ol>
+          <details><summary>Why compare 7 with 10?</summary>
+            <p id="adpFixed"></p>
+            <p>Both strategies start with the same coefficient. Every question starts from the untouched list. The SK program receives a function that answers questions. Its output is the sequence of tests. The page replays this sequence one answer at a time.</p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/adaptive_probe.md">Why six adaptive tests cannot always suffice</a>
+        </section>
         <section class="logicLab" id="peak-probe" aria-labelledby="ppTitle">
           <h2 id="ppTitle">Which tests can we skip?</h2>
           <p>We know the full LCM and its coefficient. Each test adds one divisor to the original lists and measures the change in that coefficient. Switch tests off to see which lists become indistinguishable.</p>

@@ -201,6 +201,7 @@ function select() {
     if (view === "product-stride") $("product-stride").scrollIntoView({block:"start"});
     if (view === "gcd-sums") $("gcd-sums").scrollIntoView({block:"start"});
     if (view === "multiple-questions") $("multiple-questions").scrollIntoView({block:"start"});
+    if (view === "adaptive-probe") $("adaptive-probe").scrollIntoView({block:"start"});
     if (view === "peak-probe") $("peak-probe").scrollIntoView({block:"start"});
     if (view === "branch-ring") $("branch-ring").scrollIntoView({block:"start"});
     if (view === "tree-pairs" || view === "tree-guards") $("tree-pairs").scrollIntoView({block:"start"});

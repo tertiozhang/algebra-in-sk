@@ -4950,6 +4950,47 @@
   })();
 
   (() => {
+    const {run,count,depth,fixed}=Symbolic.adaptiveProbe(SK_NUMBERS);
+    const ui=name=>el("adp"+name),menu=ui("Case"),sign=n=>n>0?"+"+n:String(n);
+    let result,pos;
+    function show(){
+      const {trace,xs,steps}=result,step=trace[pos],left=step?step.before:1;
+      ui("Count").textContent=(left===1?"One matching list":left+" of "+count+" lists remain")+
+        " · "+pos+(pos===1?" test used":" tests used");
+      ui("Bar").style.setProperty("--remaining",(100*left/count)+"%");
+      ui("Question").textContent=step?
+        "Test "+(pos+1)+" · Add "+step.divisor+". How much does the coefficient change?":
+        "Identified the divisors {"+xs.join(", ")+"} in "+pos+" tests.";
+      ui("Split").textContent=step?
+        "Possible changes · "+step.sizes.map((n,i)=>n?sign(i-1)+" ("+n+(n===1?" list)":" lists)"):"").filter(Boolean).join(" · "):
+        "SK replay verified · "+steps+" reductions";
+      ui("Next").disabled=!step;
+      ui("Back").disabled=ui("Reset").disabled=pos===0;
+      ui("History").replaceChildren(...trace.slice(0,pos).map(s=>{
+        const li=document.createElement("li");
+        li.textContent="Add "+s.divisor+" · Change "+sign(s.delta)+" · "+s.before+" → "+s.left;
+        return li;
+      }));
+    }
+    function select(i){
+      menu.value=String(i);
+      result=run(i);
+      pos=0;
+      show();
+    }
+    for(let i=0;i<count;i++)menu.add(new Option("List "+(i+1),String(i)));
+    menu.onchange=()=>select(+menu.value);
+    ui("Fast").onclick=()=>select(22);
+    ui("Long").onclick=()=>select(1);
+    ui("Next").onclick=()=>{pos++;show();};
+    ui("Back").onclick=()=>{pos--;show();};
+    ui("Reset").onclick=()=>{pos=0;show();};
+    ui("Fixed").textContent="One optimal fixed list adds each of "+fixed.join(", ")+
+      " separately. No smaller fixed set works for all 38 cases. Choosing each question after the previous answer needs at most "+depth+" tests.";
+    select(1);
+  })();
+
+  (() => {
     const {check}=Symbolic.peakProbe(SK_NUMBERS);
     const top=el("ppTop"),grid=el("ppGrid"),buttons=[],primes=[2,3,5];
     const missing=a=>primes.filter((_,i)=>a&(1<<i));

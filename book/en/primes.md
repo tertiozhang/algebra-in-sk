@@ -3376,3 +3376,51 @@ PeakTurn takes a whole table of misses and returns a table of **changes in the c
 The last two lines use 12, 15, 20. Lowering all three powers gives 2. Adding the multiples of 2 takes the coefficient from −2 to zero, a change of 2. A second turn reads back 1 because 2 misses all three original lists. The integer values return even when the action words differ.
 
 [Switch off a test](https://tertiozhang.github.io/algebra-in-sk/#numbers/peak-probe) · [Which tests are essential?](../../research/peak_probe.md)
+
+<a id="adaptive-probe"></a>
+## 83 · Let the answer choose the next question
+
+```text
+Probe7   = [a b c d] a
+Probe15  = [a b c d] b
+Probe5   = [a b c d] c
+Probe35  = [a b c d] d
+DropOne  = [m z p d] m
+NoChange = [m z p d] z
+RiseOne  = [m z p d] p
+RiseTwo  = [m z p d] d
+TestStop = [o t x] x
+TestAsk  = [q m z p d o t x] t q (o q (m o) (z o) (p o) (d o) t x)
+LastTest = [q] TestAsk q TestStop TestStop TestStop TestStop
+TwoTests = TestAsk Probe7 (LastTest Probe15) (LastTest Probe5) (LastTest Probe35) TestStop
+ListA    = [q] q DropOne NoChange NoChange NoChange
+ListB    = [q] q NoChange NoChange DropOne NoChange
+ListC    = [q] q RiseOne NoChange DropOne NoChange
+```
+
+As in the [previous lesson](#peak-probe), every test starts with the original lists. We know the LCM is 210 and its coefficient in the combined formula is +1. There are 38 possible lists of divisors. Can we find the hidden one in a few questions?
+
+Try adding the multiples of 7. A change from +1 to zero gives DropOne. Staying at +1 gives NoChange. Going up to +2 gives RiseOne. The program also allows a rise of two, which cannot occur on this first test.
+
+| List | Original divisors | Add 7 | Add 15 | Add 5 | Add 35 |
+|---|---|---:|---:|---:|---:|
+| ListA | 2, 5, 21 | −1 | 0 | 0 | 0 |
+| ListB | 2, 7, 15 | 0 | 0 | −1 | 0 |
+| ListC | 6, 10, 15, 35 | +1 | 0 | −1 | 0 |
+
+The entries are changes. In ListA, adding 7 covers every multiple of 21. The remaining divisors 2, 5 and 7 need only 70, so the term for 210 disappears. ListB already includes 7 and stays unchanged.
+
+```text
+ListA Probe7 →* DropOne
+ListB Probe7 →* NoChange
+ListC Probe7 →* RiseOne
+TwoTests ListA ask end →* ask Probe7 (ask Probe15 end)
+TwoTests ListB ask end →* ask Probe7 (ask Probe5 end)
+TwoTests ListC ask end →* ask Probe7 (ask Probe35 end)
+```
+
+Compare the first two groups of definitions. Probe7 and DropOne expand to the same SK term. As a question it selects the first answer in a list. As an answer it selects the first of four possible continuations. A question and an answer can have the very same form.
+
+The first question splits the 38 lists into groups of 11, 24 and 3. If the answer is RiseOne, only three remain. Try adding 35. Only ListC gives zero in that group. We have identified it in two questions. Other lists may take longer. TwoTests shows the first two levels. The full program needs seven tests in the worst case. Choosing all tests in advance requires at least ten.
+
+[Follow the answers](https://tertiozhang.github.io/algebra-in-sk/#numbers/adaptive-probe) · [Why six cannot suffice](../../research/adaptive_probe.md)

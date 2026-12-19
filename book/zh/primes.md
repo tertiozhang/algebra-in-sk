@@ -3376,3 +3376,51 @@ PeakTurn 接收一整张这样的表，返回加一条规则后 **60 前面系�
 最后两行换成 12、15、20。三个开关都选 Lower，得到 2。原来的系数是 −2，加上 2 的倍数后变成 0，变化量为 2。再用一次同样的算子就读回 1，因为 2 确实没有上过原来的任何一张名单。还原的是每格代表的整数，执行时走过的步骤可以不同。
 
 [关掉几项测试试试](https://tertiozhang.github.io/algebra-in-sk/#numbers/peak-probe) · [哪些测试不能省](../../research/peak_probe.md)
+
+<a id="adaptive-probe"></a>
+## 83 · 先听回答，再决定第二个问题
+
+```text
+Probe7   = [a b c d] a
+Probe15  = [a b c d] b
+Probe5   = [a b c d] c
+Probe35  = [a b c d] d
+DropOne  = [m z p d] m
+NoChange = [m z p d] z
+RiseOne  = [m z p d] p
+RiseTwo  = [m z p d] d
+TestStop = [o t x] x
+TestAsk  = [q m z p d o t x] t q (o q (m o) (z o) (p o) (d o) t x)
+LastTest = [q] TestAsk q TestStop TestStop TestStop TestStop
+TwoTests = TestAsk Probe7 (LastTest Probe15) (LastTest Probe5) (LastTest Probe35) TestStop
+ListA    = [q] q DropOne NoChange NoChange NoChange
+ListB    = [q] q NoChange NoChange DropOne NoChange
+ListC    = [q] q RiseOne NoChange DropOne NoChange
+```
+
+[上节课](#peak-probe)的测试每次都从原始名单开始。现在只知道最小公倍数是 210，合并倍数名单时 210 前面的系数是 +1。可能的原始名单有 38 组。能不能问几次就找出藏起来的那一组？
+
+先试着加上 7 的倍数。若系数从 +1 变成 0，回答就是 DropOne。若仍是 +1，回答是 NoChange。若变成 +2，回答是 RiseOne。程序还给增加 2 留了位置，这一问用不到。
+
+| 名单 | 原始除数 | 加 7 | 加 15 | 加 5 | 加 35 |
+|---|---|---:|---:|---:|---:|
+| ListA | 2、5、21 | −1 | 0 | 0 | 0 |
+| ListB | 2、7、15 | 0 | 0 | −1 | 0 |
+| ListC | 6、10、15、35 | +1 | 0 | −1 | 0 |
+
+表里写的是变化量。比如 ListA 加 7 以后，21 的倍数已经被 7 包含。剩下 2、5、7 只用到 70，210 那一项就消失了。ListB 本来就有 7，所以不变。
+
+```text
+ListA Probe7 →* DropOne
+ListB Probe7 →* NoChange
+ListC Probe7 →* RiseOne
+TwoTests ListA ask end →* ask Probe7 (ask Probe15 end)
+TwoTests ListB ask end →* ask Probe7 (ask Probe5 end)
+TwoTests ListC ask end →* ask Probe7 (ask Probe35 end)
+```
+
+看看开头的两组定义。Probe7 和 DropOne 展开后是同一个 SK 项。送给名单时，它取出第一个回答。把它当作回答再送上四条后续路线，它就选第一条路线。问题和回答在这里可以共用一种写法。
+
+第一问把 38 组分成 11、24、3 组。若收到 RiseOne，就只剩三组。再试加 35，只有 ListC 回答 0。两问就找到了它。其他组可能还要继续问。上面的 TwoTests 只展示前两层，完整程序在最坏情况下要问七次。若必须事先把题目全部定好，最少要十次。
+
+[跟着回答走一遍](https://tertiozhang.github.io/algebra-in-sk/#numbers/adaptive-probe) · [为什么六次不够](../../research/adaptive_probe.md)
