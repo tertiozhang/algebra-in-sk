@@ -24562,6 +24562,58 @@ const SK_NUMBERS = {
       ]
     ]
   },
+  "factorialTests": {
+    "probe": "((S ((S (K S)) ((S (K (S (K ((S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) ((S (K K)) ((S ((S ((S K) K)) (K ((S (K (S ((S K) K)))) K)))) (K (K ((S K) K))))))) (K ((S ((S ((S K) K)) (K ((S (K (S ((S K) K)))) K)))) (K (K (K ((S K) K))))))))) (K (K (K K)))))) (K (K (K ((S K) K))))))))) ((S ((S (K S)) ((S (K (S (K ((((S (K S)) K) S) (((S (K S)) K) ((S (K S)) K))))))) ((S ((S (K S)) ((S (K ((S ((S (K S)) ((S (K (S ((S ((S K) K)) (K ((S ((S (K S)) ((S ((S (K S)) K)) (K (S ((S (K S)) K)))))) (K ((S ((S (K S)) ((S (K K)) ((S ((S K) K)) (K K))))) ((S (K (S ((S (K S)) ((S (K (S ((S K) K)))) K))))) ((S (K K)) K)))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S ((S (K S)) K)) (K ((S (K (S ((S K) K)))) ((S (K K)) ((S ((S (K S)) ((S ((S (K S)) ((S (K K)) ((S ((S K) K)) (K K))))) (K ((S (K ((S (K (S ((S K) K)))) K))) (S ((S (K S)) K))))))) (K (K K))))))))) (K ((S ((S ((S ((S K) K)) (K K))) (K ((S ((S K) K)) (K (K ((S K) K))))))) (K K)))))))) (K (K (K ((S K) K))))))) (((S (K S)) K) ((S ((S (K S)) K)) ((S K) K)))))) (K (K K)))))) ((S (K (S (K (((S (K S)) K) ((S ((S (K S)) K)) ((S K) K))))))) ((S ((S (K S)) ((S (K ((S ((S (K S)) ((S (K (S ((S ((S K) K)) (K ((S ((S (K S)) ((S ((S (K S)) K)) (K (S ((S (K S)) K)))))) (K ((S ((S (K S)) ((S (K K)) ((S ((S K) K)) (K K))))) ((S (K (S ((S (K S)) ((S (K (S ((S K) K)))) K))))) ((S (K K)) K)))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S ((S (K S)) K)) (K ((S (K (S ((S K) K)))) ((S (K K)) ((S ((S (K S)) ((S ((S (K S)) ((S (K K)) ((S ((S K) K)) (K K))))) (K ((S (K ((S (K (S ((S K) K)))) K))) (S ((S (K S)) K))))))) (K (K K))))))))) (K ((S ((S ((S ((S K) K)) (K K))) (K ((S ((S K) K)) (K (K ((S K) K))))))) (K K)))))))) (K (K (K ((S K) K))))))) (((S (K S)) K) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K))))))) (K (K K)))))))) ((S ((S (K S)) ((S (K ((S ((S (K S)) ((S (K (S ((S ((S K) K)) (K ((S ((S (K S)) ((S ((S (K S)) K)) (K (S ((S (K S)) K)))))) (K ((S ((S (K S)) ((S (K K)) ((S ((S K) K)) (K K))))) ((S (K (S ((S (K S)) ((S (K (S ((S K) K)))) K))))) ((S (K K)) K)))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S ((S (K S)) K)) (K ((S (K (S ((S K) K)))) ((S (K K)) ((S ((S (K S)) ((S ((S (K S)) ((S (K K)) ((S ((S K) K)) (K K))))) (K ((S (K ((S (K (S ((S K) K)))) K))) (S ((S (K S)) K))))))) (K (K K))))))))) (K ((S ((S ((S ((S K) K)) (K K))) (K ((S ((S K) K)) (K (K ((S K) K))))))) (K K)))))))) (K (K (K ((S K) K))))))) (((S (K S)) K) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K))))))))))) (K (K K))))",
+    "one": "((S K) K)",
+    "next": "(S ((S (K S)) K))",
+    "prime": 43,
+    "tests": [
+      {
+        "label": "1/7",
+        "n": 7
+      },
+      {
+        "label": "1/6",
+        "n": 8
+      },
+      {
+        "label": "1/5",
+        "n": 9
+      },
+      {
+        "label": "1/4",
+        "n": 11
+      },
+      {
+        "label": "1/3",
+        "n": 15
+      },
+      {
+        "label": "2/5",
+        "n": 18
+      },
+      {
+        "label": "1/2",
+        "n": 22
+      },
+      {
+        "label": "3/5",
+        "n": 26
+      },
+      {
+        "label": "2/3",
+        "n": 29
+      },
+      {
+        "label": "3/4",
+        "n": 33
+      },
+      {
+        "label": "4/5",
+        "n": 35
+      }
+    ]
+  },
   "responsePeriod": {
     "xor": "((S ((S (K S)) ((S ((S (K S)) K)) (K ((S ((S ((S K) K)) (K (K ((S K) K))))) (K K)))))) (K ((S K) K)))",
     "pair": "((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))",

@@ -59,11 +59,28 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("wide-splits"));
   assert.ok(ids.has("split-search"));
   assert.ok(ids.has("deep-cuts"));
+  assert.ok(ids.has("factorial-tests"));
   assert.ok(ids.has("prime-spacing"));
   assert.ok(ids.has("pair-clues"));
   assert.ok(ids.has("strict-means"));
   assert.ok(ids.has("proof-words"));
   assert.ok(ids.has("hidden-proof"));
+}
+
+{
+  const {run}=Symbolic.factorialTests(SK_NUMBERS);
+  const bad=[];
+  for(let i=0;i<11;i++){
+    const {n,p,excess,steps}=run(i);
+    assert.equal(p,43);
+    const fac=k=>{let z=1n;for(let j=2;j<=k;j++)z*=BigInt(j);return z;};
+    const order=z=>{let k=0;while(z%43n===0n){z/=43n;k++;}return k;};
+    assert.equal(order(fac(n)*fac(7*n))-order(fac(2*n)*fac(3*n)**2n),excess);
+    if(excess<0)bad.push(n);
+    assert.ok(steps>0&&steps<100000);
+  }
+  assert.deepEqual(bad,[29]);
+  assert.throws(()=>run(11),/Invalid factorial test/);
 }
 
 {

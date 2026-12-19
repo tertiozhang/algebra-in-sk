@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=primes10">
-  <script defer src="actions.js?v=primes10"></script>
-  <script defer src="symbols.js?v=primes10"></script>
-  <script defer src="numbers.js?v=primes10"></script>
-  <script defer src="atlas.js?v=primes10"></script>
+  <link rel="stylesheet" href="lesson.css?v=primes11">
+  <script defer src="actions.js?v=primes11"></script>
+  <script defer src="symbols.js?v=primes11"></script>
+  <script defer src="numbers.js?v=primes11"></script>
+  <script defer src="atlas.js?v=primes11"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -3130,6 +3130,24 @@ End reading = Ends d (L−d) R</div>
             <pre class="skline" id="mqCode"></pre>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
+        </section>
+        <section class="logicLab" id="factorial-tests" aria-labelledby="ft30Title">
+          <h2 id="ft30Title">Eight integers and a surprise</h2>
+          <p>For n = 1 through 8, the ratio n! (7n)! / ((2n)! (3n)!²) is an integer. Can one prime expose a failure?</p>
+          <label>Test at prime 43
+            <select id="ft30Test"></select>
+          </label>
+          <div id="ft30Report" role="status">
+            <strong id="ft30Answer"></strong>
+            <p id="ft30Floor"></p>
+            <p id="ft30Why"></p>
+            <small id="ft30Steps"></small>
+          </div>
+          <details><summary>What makes eleven tests enough?</summary>
+            <p>Here n is below 43. The number of factors of 43 in (kn)! is the whole part of kn / 43 for k up to 7. The SK term compares the two totals. One shortfall rules out the formula. Passing one test says nothing about other primes at that input.</p>
+            <p>Across all balanced ratios with multipliers up to 7, there are 17 nonzero rows of whole parts. Six are sums of other rows. The remaining eleven tests suffice together. At n = 9 the smaller prime 13 already shows the first failure of this example.</p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/factorial_tests.md">The minimum number of fixed prime checks</a>
         </section>
         <section class="logicLab" id="prime-spacing" aria-labelledby="ps29Title">
           <h2 id="ps29Title">Two ways to read the same four cuts</h2>

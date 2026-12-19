@@ -4950,6 +4950,25 @@
   })();
 
   (() => {
+    const {run}=Symbolic.factorialTests(SK_NUMBERS), menu=el("ft30Test");
+    SK_NUMBERS.factorialTests.tests.forEach(({label,n},i)=>{
+      menu.add(new Option("Row "+label+" · n = "+n,String(i)));
+    });
+    menu.value="8";
+    function show(){
+      const {n,p,row,excess,steps}=run(+menu.value);
+      el("ft30Answer").textContent=excess<0?"Rejected · 43 remains in the denominator":
+        "This row passes · the formula still fails at n = 29";
+      el("ft30Floor").textContent="Whole parts of k × "+n+" / "+p+" for k = 1 to 7 · "+row.join(", ");
+      el("ft30Why").textContent="Factors of 43 above · "+row[6]+
+        ". Below · "+row[1]+" + 2 × "+row[2]+" = "+(row[1]+2*row[2])+".";
+      el("ft30Steps").textContent=steps.toLocaleString("en")+" SK steps for this row.";
+    }
+    menu.onchange=show;
+    show();
+  })();
+
+  (() => {
     const {run}=Symbolic.primeSpacing(SK_NUMBERS), menu=el("ps29Pair");
     const primes=SK_NUMBERS.primeSpacing.primes;
     let turns=0;

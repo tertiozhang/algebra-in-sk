@@ -4138,3 +4138,54 @@ Try `read 0 2 2 3`. One side is 2 plus 3 and the other is 5. The inner cuts coin
 **Watch the cutoff.** If we count only up to 40, the pair at 17 counts and its partner at 41 falls outside the range. To count pairs of representations we must remember both the touching blocks and the exchanges that cross the cutoff.
 
 [Swap the cuts](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-spacing) · [Counting formula and a test for nearby matches](../../research/prime_spacing.md)
+
+<a id="factorial-tests"></a>
+
+## 100 · Eight whole answers. What happens on the ninth try?
+
+```text
+I = S K K
+B = S (K S) K
+0 = K I
+1 = I
+Next = S B
+Add = B S (B B)
+T = S (K (S I)) K
+D = K 0
+Le = [a b] a T 0 (b T D) (K K) 0
+Mul = B
+2 = Next 1
+3 = Next 2
+7 = Next (Next (Next (Next 3)))
+Probe100 = [n p] Le (Add (Div (Mul 2 n) p K)
+                          (Mul 2 (Div (Mul 3 n) p K)))
+                     (Div (Mul 7 n) p K)
+```
+
+`Div` is `DivMod` from [How many full bags?](natural-numbers.md#how-many-full-bags). The final `K` keeps just the number of full bags. For example, `Div 7 3 K` gives 2. `Next` adds one, `Mul` multiplies, `Add` adds and `Le` selects the first answer when the left side is at most the right. Keep using `Next` for larger numbers. `[n p]` compiles the two input slots into S and K.
+
+```text
+Probe100 9  43 ok bad →* ok
+Probe100 9  13 ok bad →* bad
+Probe100 29 43 ok bad →* bad
+Probe100 30 43 ok bad →* bad
+```
+
+Why does 9 get two different answers? Look at this division.
+
+$$
+\frac{n!(7n)!}{(2n)!(3n)!(3n)!}
+$$
+
+The exclamation mark tells us to multiply from 1 up to that number. For instance, $4!=1\times2\times3\times4=24$. For 1 through 8 everything downstairs cancels. At 9 we have $9!$ and $63!$ upstairs, with $18!$ and two copies of $27!$ downstairs.
+
+- Count 43s. There is one upstairs and none downstairs. This check passes.
+- Count 13s. Upstairs, 13, 26, 39 and 52 each give one. Downstairs we get $1+2+2=5$. One 13 remains in the denominator.
+
+The largest factor is 63, below $13\times13$. Every multiple of 13 here supplies exactly one 13. `Probe100` counts multiples by counting full bags. `ok` clears one row. Here `bad` rules out the claim that we always get a whole number. For smaller primes take care. Counting multiples of 3 only once misses the second 3 in 9.
+
+**Can one division settle every input?** Take any number of copies of the factorials from $n!$ through $(7n)!$ on either side. Require the multipliers on the two sides to have the same total, as in $1+7=2+3+3$. For this whole family, **if everything cancels downstairs at 30, it will cancel at every positive integer**. The smallest input with that guarantee is 30.
+
+The choice of 30 matters. Even 31 will not do. The example above gives a whole number at 31 despite leaving a 13 downstairs at 9. Why might one well-chosen input tell us more than several small ones?
+
+One division lets us count many primes at once. At 30, for example, we get four 43s upstairs and $1+2+2=5$ downstairs. Another prime checks another pattern. [Eleven primes in this table](../../research/factorial_tests.md#the-certificate-for-seven) cover every possibility. Or [keep 43 and change the input eleven times](https://tertiozhang.github.io/algebra-in-sk/#numbers/factorial-tests). Mathematics explains why the table suffices. SK runs the individual checks.
