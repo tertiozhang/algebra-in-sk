@@ -1586,5 +1586,11 @@
 #tlRows button{font:inherit;color:#485371;background:white;border:1px solid #aeb5cd;border-radius:9px;padding:9px 14px;cursor:pointer}
 #tlRows button[aria-pressed=true]{background:#5143cb;color:white;border-color:#5143cb}
 #hiddenExplain{overflow-wrap:anywhere}
-#splitDecision,#cutResult,#meanRuleAnswer,#wordProofResult,#hiddenResult,#monoSteps,#affineSteps,#bridgeSteps,#tlRoutes,#tlCosts{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f6fb;color:#303964;padding:14px;border-radius:10px;font-variant-numeric:tabular-nums}
+#wideTable{overflow-x:auto;margin:12px 0 16px}
+#wideTable table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse}
+#wideTable th,#wideTable td{padding:6px 2px;text-align:center;border-bottom:1px solid #e4e8f1}
+#wideTable th{text-align:left}
+#wideTable tr:first-child{color:#64708a;font-size:.85em}
+#wideTable .wideExtra{background:#dcf5ec;color:#066650;font-weight:700}
+#wideResult,#splitDecision,#cutResult,#meanRuleAnswer,#wordProofResult,#hiddenResult,#monoSteps,#affineSteps,#bridgeSteps,#tlRoutes,#tlCosts{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f6fb;color:#303964;padding:14px;border-radius:10px;font-variant-numeric:tabular-nums}
 #cutTrace,#meanRuleTrace,#wordProofTerm,#hiddenTerms,#monoCode,#affineCode,#bridgeCode,#tlCode,#tlCompare{max-height:13rem;overflow:auto}

@@ -33,11 +33,35 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("prime-bridge"));
   assert.ok(ids.has("prime-affine"));
   assert.ok(ids.has("prime-monomials"));
+  assert.ok(ids.has("wide-splits"));
   assert.ok(ids.has("split-search"));
   assert.ok(ids.has("deep-cuts"));
   assert.ok(ids.has("strict-means"));
   assert.ok(ids.has("proof-words"));
   assert.ok(ids.has("hidden-proof"));
+}
+
+{
+  const {run}=Symbolic.wideSplits(SK_NUMBERS);
+  assert.throws(()=>run(3,0),/pairs/);
+  assert.throws(()=>run(4,1),/index/);
+  assert.throws(()=>run(4,6),/index/);
+  for(let m=4;m<=10;m++){
+    for(let j=0;j<=m+1;j++){
+      if(j===1)continue;
+      const {cells,a,b,head,steps}=run(m,j);
+      assert.equal(cells.length,m);
+      cells.forEach(([i,x,y],p)=>{
+        assert.equal(i,p+2);
+        assert.equal(x,2*i+2);
+        assert.equal(y,2*i+2+Number(i===j));
+      });
+      assert.equal(a,m*(m+5));
+      assert.equal(b,a+Number(j!==0));
+      assert.equal(head,j?"right":"left");
+      assert.ok(steps>0);
+    }
+  }
 }
 
 {

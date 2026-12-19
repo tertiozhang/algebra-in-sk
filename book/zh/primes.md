@@ -1385,3 +1385,64 @@ $$U=(B+D)-(A+C),\qquad V'=(A+C)-(B+E).$$
 无论你选哪一张卡片或哪两张卡片的差，总有一行让它恰好是整数。只用这一个量的整数性质，排除不了这一行。这就是为什么要改选两个和的差。
 
 [换一个比较式试试](https://tertiozhang.github.io/algebra-in-sk/#numbers/split-search) · [六个分数点如何限制所有整数系数](../../research/split_search.md)
+
+<a id="wide-splits"></a>
+## 第三十三站 · 一个证明必须同时看多少个因子？
+
+```text
+I      = S K K
+B      = S (K S) K
+Zero   = K I
+Next   = S B
+Two    = Next I
+Add    = B S (B B)
+T      = S (K (S I)) K
+V      = S (S S) (K (S K))
+Pick   = [m n a b c] m T (S V (K (K (K a)))) (n T (K Zero)) (K b) c
+
+Range  = [n h z] n ([p i] h i (p (Next i))) (K z) Two
+Sum    = [n a] Range n ([i] Add (a i)) Zero
+Branch = [n a b c d] Pick (Sum n a) (Sum n b) d c c
+Base   = [i] B Two (Next i)
+Raise  = [j i] Pick i j (Base i) (Next (Base i)) (Base i)
+```
+
+只看 `Range`、`Sum`、`Branch` 这三行。`Range n` 依次访问 n 个位置，从编号 2 开始。`Sum` 在这些位置上做加法。`Branch` 把两行的总数作比较，第二行较大就选 d，否则选 c。`Base` 和 `Raise` 用来造例子。
+
+```text
+Range 2 ([i r] put (i f x) r) end →* put (f (f x)) (put (f (f (f x))) end)
+Sum 2 I f x →* f (f (f (f (f x))))
+Branch 4 Base Base c d →* c
+Branch 4 Base (Raise 3) c d →* d
+```
+
+第一行演算列出 2 和 3。第二行用同样的访问顺序算出 2 加 3 得 5。后两行用四对数，给每个位置写上「编号加一，再乘二」。
+
+| 编号 | 2 | 3 | 4 | 5 | 合计 |
+|---|---:|---:|---:|---:|---:|
+| 第一行 | 6 | 8 | 10 | 12 | 36 |
+| 第二行 | 6 | 8 | 10 | 12 | 36 |
+| 第二行在编号 3 加一后 | 6 | 9 | 10 | 12 | 37 |
+
+把每个数看成一个袋子里装了多少个 2。第一行代表四个数 $2^6,2^8,2^{10},2^{12}$。把它们相乘，所有的 2 就装进了同一个袋子。总数是 36。第二行多放一个 2，乘积就翻倍了。
+
+**这样的比较能证明什么？** 称两行的数为 A 和 B，另有一个数 E。下面是四对数的规则。每行都要求左边的数乘二，至少比右边两项之和多一。表中的 0 表示空袋子。
+
+| 左边 | 右边两项 | 左边 | 右边两项 |
+|---|---|---|---|
+| A₂ | 0，B₃ | B₂ | 0，A₄ |
+| A₃ | B₂，B₂ | B₃ | A₂，A₃ |
+| A₄ | B₃，B₄ | B₄ | A₂，A₅ |
+| A₅ | B₄，B₅ | E | A₃，A₄ |
+
+还有一条，B₅ 至少比 E 多一。上面的两种摆法取 E 为 10 都符合规则。我们想知道，对**所有**符合规则的摆法，能否保证 A₅ 或 B₅ 至少是 6？
+
+用 U 表示 B 行合计减 A 行合计。用 W 表示 A 行合计减去把 B₅ 换成 E 后的 B 行合计。左半表四条规则相加，右边 B₂、B₃、B₄ 各出现两次，B₅ 只出现一次。右半表也有这样的规律。整理后得到
+
+$$B_5\ge4+2U,\qquad A_5\ge4+2W,\qquad U+W=B_5-E\ge1.$$
+
+如果第二行总数更大，U 至少是 1，B₅ 至少是 6，选 d。否则 W 至少是 1，A₅ 至少是 6，选 c。两行都填 3、4、5、6，再填 E 为 5，正好能取到 6。
+
+有意思的是，只让证明用一次「相邻两个整数之间没有别的整数」来分情况，其余都用允许分数的普通不等式，那么这里的比较至少要用到八个不同的数。沿着同一构造增加袋子，所需的数目可以超过任何预先给定的上限。**把 `Branch 4` 换成 `Branch n`，表达比较方法的那条程序却可以一直沿用。**
+
+[移动一个素因子](https://tertiozhang.github.io/algebra-in-sk/#numbers/wide-splits) · [为什么不存在固定上限](../../research/wide_splits.md)

@@ -4950,6 +4950,43 @@
   })();
 
   (() => {
+    const {run,branch}=Symbolic.wideSplits(SK_NUMBERS);
+    const length=el("wideLength"),index=el("wideIndex"),grid=el("wideTable");
+    function draw(){
+      const m=Number(length.value),j=Number(index.value),{cells,a,b,head,steps}=run(m,j);
+      const table=document.createElement("table");
+      for(const [r,label] of ["i","A","B"].entries()){
+        const row=table.insertRow();
+        const th=document.createElement("th");
+        th.scope="row";th.textContent=label;row.append(th);
+        for(const values of cells){
+          const td=row.insertCell();
+          td.textContent=values[r];
+          if(r===2&&values[0]===j)td.className="wideExtra";
+        }
+      }
+      grid.replaceChildren(table);
+      const name=(head==="left"?"A":"B")+(m+1);
+      el("wideResult").textContent="A total "+a+"    ·    B total "+b+"\n"+
+        (head==="left"?"B does not exceed A":"B exceeds A")+"    →    "+name+" ≥ "+(m+2);
+      el("wideReason").textContent="Branch used "+steps.toLocaleString("en-US")+
+        " SK steps. The same program reads every row length.";
+      el("wideProof").textContent="Write U for B total minus A total. Replace the last B entry by E = "+
+        (2*m+2)+" and take A total minus that modified sum to get V. The rules imply U + V ≥ 1, "+
+        "B"+(m+1)+" ≥ "+m+" + 2U and A"+(m+1)+" ≥ "+m+" + 2V. Either U or V must be at least 1.";
+    }
+    function reset(){
+      const m=Number(length.value);
+      index.replaceChildren(new Option("None","0"),...Array.from({length:m},(_,i)=>new Option("B"+(i+2),String(i+2))));
+      draw();
+    }
+    el("wideCode").textContent="Branch = "+branch;
+    index.addEventListener("change",draw);
+    length.addEventListener("change",reset);
+    reset();
+  })();
+
+  (() => {
     const {run,sums,filter}=Symbolic.splitSearch(SK_NUMBERS);
     const length=el("splitLength"), pair=el("splitPair");
     let tests;

@@ -1385,3 +1385,64 @@ We allow one decision by cases followed by ordinary real inequalities. No indivi
 Whichever card or pair difference you pick, one row already makes it a whole number. Using just that fact cannot eliminate this row. This is why the proof needs a different choice.
 
 [Try another comparison](https://tertiozhang.github.io/algebra-in-sk/#numbers/split-search) · [How six points constrain every integer coefficient](../../research/split_search.md)
+
+<a id="wide-splits"></a>
+## 33 · How many factors must a proof compare?
+
+```text
+I      = S K K
+B      = S (K S) K
+Zero   = K I
+Next   = S B
+Two    = Next I
+Add    = B S (B B)
+T      = S (K (S I)) K
+V      = S (S S) (K (S K))
+Pick   = [m n a b c] m T (S V (K (K (K a)))) (n T (K Zero)) (K b) c
+
+Range  = [n h z] n ([p i] h i (p (Next i))) (K z) Two
+Sum    = [n a] Range n ([i] Add (a i)) Zero
+Branch = [n a b c d] Pick (Sum n a) (Sum n b) d c c
+Base   = [i] B Two (Next i)
+Raise  = [j i] Pick i j (Base i) (Next (Base i)) (Base i)
+```
+
+Start with `Range`, `Sum` and `Branch`. `Range n` visits n positions starting at index 2. `Sum` adds the entries in those positions. `Branch` selects d when the second row has the larger total and c otherwise. `Base` and `Raise` supply examples.
+
+```text
+Range 2 ([i r] put (i f x) r) end →* put (f (f x)) (put (f (f (f x))) end)
+Sum 2 I f x →* f (f (f (f (f x))))
+Branch 4 Base Base c d →* c
+Branch 4 Base (Raise 3) c d →* d
+```
+
+The first calculation lists 2 and 3. The second visits the same positions and adds 2 and 3 to make 5. The last two use four pairs of entries. Start by adding one to each index and doubling the result.
+
+| Index | 2 | 3 | 4 | 5 | Total |
+|---|---:|---:|---:|---:|---:|
+| First row | 6 | 8 | 10 | 12 | 36 |
+| Second row | 6 | 8 | 10 | 12 | 36 |
+| Second row after adding one at index 3 | 6 | 9 | 10 | 12 | 37 |
+
+Imagine bags of twos. An entry says how many twos are in the bag. The first row represents $2^6,2^8,2^{10},2^{12}$. Multiplying those four numbers puts all 36 twos in one bag. Adding just one more two to the second row doubles its product.
+
+**What can this comparison prove?** Call the rows A and B and add one more count E. Each rule below requires twice the left entry to exceed the sum of the two right entries by at least one. A zero means an empty bag.
+
+| Left | Two entries | Left | Two entries |
+|---|---|---|---|
+| A₂ | 0, B₃ | B₂ | 0, A₄ |
+| A₃ | B₂, B₂ | B₃ | A₂, A₃ |
+| A₄ | B₃, B₄ | B₄ | A₂, A₅ |
+| A₅ | B₄, B₅ | E | A₃, A₄ |
+
+Also require B₅ to exceed E by at least one. Both examples above work with E set to 10. For **every** assignment that obeys the rules, can we guarantee that A₅ or B₅ reaches 6?
+
+Let U be the B total minus the A total. To get W, take the A total and subtract the B total with E in place of B₅. Add up the four rules on the left. The slots use B₂, B₃ and B₄ twice each but B₅ only once. The four rules on the right have a similar pattern. Rearranging gives
+
+$$B_5\ge4+2U,\qquad A_5\ge4+2W,\qquad U+W=B_5-E\ge1.$$
+
+If B has the larger total, U is at least 1, so B₅ reaches 6. Choose d. Otherwise W is at least 1, so A₅ reaches 6. Choose c. Both rows can be 3, 4, 5, 6 with E set to 5, attaining the bound.
+
+Allow the proof one decision based on a gap between consecutive integers. For everything else allow ordinary inequalities that also work with fractions. Here that single comparison must use at least eight different counts. Extending the construction can force more counts than any fixed limit. **The same program `Branch` works for every length.**
+
+[Add one prime factor](https://tertiozhang.github.io/algebra-in-sk/#numbers/wide-splits) · [Why no fixed limit works](../../research/wide_splits.md)

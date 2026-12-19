@@ -3131,6 +3131,24 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="wide-splits" aria-labelledby="wideTitle">
+          <h2 id="wideTitle">How many factors must a proof compare?</h2>
+          <p>Each entry counts the copies of one prime in a different number. Adding a row counts that prime in a product. Give one B entry an extra copy and watch the proof change branches.</p>
+          <div class="logicInputs">
+            <label>Pairs <select id="wideLength"><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
+            <label>Extra copy <select id="wideIndex"></select></label>
+          </div>
+          <div id="wideTable"></div>
+          <div id="wideResult" role="status"></div>
+          <p id="wideReason"></p>
+          <details><summary>Why this comparison works</summary>
+            <p id="wideProof"></p>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/book/en/primes.md#wide-splits">Work through the four-pair example</a>
+            <p>These inputs illustrate the choice of branch. Both final entries can already meet the bound. With four pairs, any proof using a single integer split needs at least eight distinct counts. The general lower bound grows with the number of pairs.</p>
+            <pre id="wideCode" class="skline"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/wide_splits.md">The rules and the proof for arbitrarily many factors</a>
+        </section>
         <section class="logicLab" id="split-search" aria-labelledby="splitTitle">
           <h2 id="splitTitle">When do we need to compare sums?</h2>
           <p>A count of prime factors must be a whole number. If a calculation forces a difference strictly between two consecutive integers, we have ruled out every smaller height.</p>
