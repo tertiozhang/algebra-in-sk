@@ -3131,6 +3131,21 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="strict-means" aria-labelledby="meanRuleTitle">
+          <h2 id="meanRuleTitle">Does a loop rule out a counterexample?</h2>
+          <p>Let G = x²y²z². Each premise adds two copies of a variable to G and removes up to two factors. For a prime to occur more often in every premise than in G, each added variable’s count must beat the average of the two removed counts. A missing factor counts as zero.</p>
+          <div class="logicInputs">
+            <label>System <select id="meanRuleSet"><option>Short loop</option><option selected>Return to Z</option><option>Round at the last rule</option><option>Closed loop</option></select></label>
+          </div>
+          <p id="meanRuleRows"></p>
+          <div id="meanRuleAnswer" role="status"></div>
+          <p id="meanRuleReason"></p>
+          <details><summary>See the SK rounds</summary>
+            <p id="meanRuleSteps"></p>
+            <pre class="skline" id="meanRuleTrace"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/strict_means.md">Why seven is sharp for three variables</a>
+        </section>
         <section class="logicLab" id="proof-words" aria-labelledby="wordProofTitle">
           <h2 id="wordProofTitle">Can a proof double as a number?</h2>
           <p>Let G = x²y²z². A positive integer divides every selected expression. Can it fail to divide G? If so, how small can the largest input be?</p>

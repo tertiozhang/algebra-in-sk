@@ -33,8 +33,31 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("prime-bridge"));
   assert.ok(ids.has("prime-affine"));
   assert.ok(ids.has("prime-monomials"));
+  assert.ok(ids.has("strict-means"));
   assert.ok(ids.has("proof-words"));
   assert.ok(ids.has("hidden-proof"));
+}
+
+{
+  const {run}=Symbolic.strictMeans(SK_NUMBERS);
+  assert.throws(()=>run(-1),/Unknown/);
+  for(let i=0;i<4;i++){
+    const {history,steps,bound,mask}=run(i);
+    assert.equal(steps,[7722,20916,20763,3129][i]);
+    assert.equal(bound,7);
+    assert.equal(mask.join(""),i===3?"111":"000");
+    assert.equal(history.length,[6,13,13,0][i]);
+    if(i===3)continue;
+    let w=[0,0,0];
+    for(const v of history){
+      assert.equal(w.join(),v.join());
+      const [x,y,z]=w;
+      w=[i===0?1:1+Math.floor(z/2),1+Math.floor((x+z)/2),
+         i===2?y+1:1+Math.floor((y+z)/2)];
+    }
+    assert.equal(w.join(),history.at(-1).join());
+    assert.equal(w.join(),i===0?"1,3,4":"4,6,7");
+  }
 }
 
 {

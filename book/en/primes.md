@@ -1214,3 +1214,58 @@ Z ([r] Cost r f) t →* f (f (f (f (f (f (f (f t)))))))
 **What if we add a fifth card?** With $E=x^3y^2z$, the count in x must exceed that in z. Yet C demands more in z than in x. All counterexamples disappear. We can also check $E\times C\times y=G^2$ directly.
 
 Here we used four-way selectors as cards and wrote out three stages by hand. The online program numbers the cards and chooses the proof or finds a path back to its starting point. [Change the cards](https://tertiozhang.github.io/algebra-in-sk/#numbers/proof-words) · [General argument](../../research/proof_words.md) · [Program](../../research/proof_words.py)
+
+<a id="strict-means"></a>
+## 30 · Why can a loop have a solution this time?
+
+```text
+I     = S K K
+B     = S (K S) K
+Zero  = K I
+Next  = S B
+Add   = B S (B B)
+Pair  = [x y h] h x y
+Shift = [p] p ([x y] Pair y (Next x))
+Half  = [t] t Shift (Pair Zero Zero) K
+Above = [x y] Next (Half (Add x y))
+Bound = [n] n ([w] Next (Add w w)) Zero
+```
+
+`Pair` puts two numbers together. `Shift` moves the right number to the left and puts the old left number plus one on the right. Starting at (0,0) we get (0,1), (1,1), (1,2), (2,2). Use K to read the left entry. This gives `Half`, division by two with the remainder dropped.
+
+`Above` finds the smallest integer strictly above the average of two numbers. The average of 2 and 3 is 2.5, so the answer is 3. The average of 2 and 2 is exactly 2, so we still need to move up to 3.
+
+```text
+Above 2 2 f t →* f (f (f t))
+Above 2 3 f t →* f (f (f t))
+Above 4 7 f t →* f (f (f (f (f (f t)))))
+Bound 3 f t →* f (f (f (f (f (f (f t))))))
+```
+
+In the last lesson a prime count in x had to exceed the count in z, and the count in z had to exceed the count in x. That was impossible. Today we can add two factors at once. In $G=x^2y^2z^2$ replace one z with two copies of x. To increase the count of a prime, two copies of x together need only beat one z.
+
+Call the counts of this prime in x, y and z X, Y and Z. Try three requirements.
+
+- X must beat the average of zero and Z.
+- Y must beat the average of X and Z.
+- Z must beat the average of Y and Z. This means Z must beat Y.
+
+Start at zero in all three places. Each round reads only the previous row and applies `Above 0 Z`, `Above X Z` and `Above Y Z`. The first column counts rounds.
+
+|  | X | Y | Z |
+|---|---:|---:|---:|
+| 0 | 0 | 0 | 0 |
+| 1 | 1 | 1 | 1 |
+| 2 | 1 | 2 | 2 |
+| 3 | 2 | 2 | 3 |
+| 6 | 3 | 4 | 4 |
+| 9 | 3 | 5 | 6 |
+| 12 | 4 | 6 | 7 |
+
+Another round returns the same numbers. Why can we do no better? Every solution starts at least as high as zero. Increasing either input of `Above` can never lower the output. So every row lies below or at every solution. The final row itself meets all the requirements. Choosing the prime two gives the least inputs 16, 64 and 128.
+
+**When is it really impossible?** Add a requirement that X must beat the average of Y and Z. Now take the smallest of the three counts. It too must beat an average of two counts each at least as large as itself. It cannot.
+
+**When should we round?** Change the last rule so Z must beat the average of Y and Y. For integers the answer stays the same. But if we allow fractions and require a margin of at least one in each doubled inequality, 3, 4.5 and 5 work. Rounding the answers up at the end gives 3, 5 and 5, violating the last rule. First use $2Z\ge2Y+1$ to deduce $Z\ge Y+1$. Carry that requirement back through the first two rules to prove Z must be at least seven.
+
+`Bound 3` also gives seven. For any solvable problem of this kind with three variables and two added copies, the largest of the least counts never exceeds seven. This example attains the bound. [Try four systems](https://tertiozhang.github.io/algebra-in-sk/#numbers/strict-means) · [Proof and rounding](../../research/strict_means.md) · [Program](../../research/strict_means.py)

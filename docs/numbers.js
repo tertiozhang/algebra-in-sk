@@ -4950,6 +4950,31 @@
   })();
 
   (() => {
+    const {run}=Symbolic.strictMeans(SK_NUMBERS);
+    const pick=el("meanRuleSet");
+    function show(){
+      const i=pick.selectedIndex,{history,steps,bound,mask}=run(i);
+      const rows=[i===0?"2X > 0":"2X > Z","2Y > X + Z",i===2?"2Z > Y + Y":"2Z > Y + Z"];
+      if(i===3)rows.push("2X > Y + Z");
+      el("meanRuleRows").textContent="Required prime counts    "+rows.join("    ·    ");
+      const w=history[history.length-1];
+      el("meanRuleAnswer").textContent=w?
+        "Least counts     "+w.join(", ")+"\nLeast inputs     "+w.map(a=>2**a).join(", "):
+        "No counterexample     ·     trapped counts "+[..."XYZ"].filter((_,j)=>mask[j]).join(", ");
+      el("meanRuleReason").textContent=[
+        "X can start at one. The loop between Y and Z survives, but both counts can rise until all three conditions hold.",
+        "The largest count reaches "+bound+", the sharp upper bound for three variables and two slots. Use twice G as the common divisor at these inputs.",
+        "The last rule says Z must beat Y. Over the reals, a margin of one in each doubled inequality allows (3, 4.5, 5). For integer counts it forces Z ≥ Y + 1. This pushes the other two counts up too.",
+        "Choose the smallest of X, Y and Z. One of its rules requires it to beat the average of two counts at least as large. This is impossible."
+      ][i];
+      el("meanRuleSteps").textContent=steps.toLocaleString("en-US")+" S and K steps. SK tests for a trapped set first. The browser passes the output counts back into the next SK round.";
+      el("meanRuleTrace").textContent=history.length?history.map((v,j)=>j+"    ( "+v.join(", ")+" )").join("\n"):"Trap membership    "+mask.join(", ");
+    }
+    pick.onchange=show;
+    show();
+  })();
+
+  (() => {
     const {run}=Symbolic.proofWords(SK_NUMBERS);
     const pick=el("wordProofCount"), letters="ABCDE", vars="xyz";
     const rules=["A = Gx","B = y³z²","C = xyz³","D = x²z³","E = x³y²z"];
