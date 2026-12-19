@@ -2,7 +2,7 @@
 
 [计算捷径和适用条件](shortcuts.md) · [验证入口](../verify.py) · [研究日志](../研究日志.md)
 
-按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-20 本次整理时 `verify.py` 列出的 390 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
+按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-20 本次整理时 `verify.py` 列出的 391 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
 
 在浏览器里查中文关键词或模块名。本地可在仓库根目录运行 `rg -i '进位|carry|kummer' research/{shortcuts,methods}.md`。特殊入口另见[通用合成](synthesize.py)、[联立方程](equation_holes.md)、[峰值项大小](reduction_peak.md)、[交替取整](alternating_rounds.md)、[盒子的分解长度](box_lengths.md)和[原生后端](../native/README.md)。
 
@@ -128,6 +128,7 @@
 | 多少阶重叠足以还原互素分拆 | [split_overlaps](split_overlaps.py) | [精确阶数、固定提问与自适应上下界](split_overlaps.md) |
 | 四份分拆哪些整数重叠表只能用分数实现 | [four_splits](four_splits.py) | [唯一例外、整数构造与局部限制](four_splits.md) |
 | 哪些互素分拆足以确定全部和的最大公约数 | [split_sums](split_sums.py) | [最少分拆数、判据与有限状态](split_sums.md) |
+| 有多少个分拆和能被整除 | [split_counts](split_counts.py) | [比例缺口与线性计数下界](split_counts.md) |
 | 还没选完，能否用单调性剪枝并证明最少需要几次失败测试 | [prime_prune](prime_prune.py) | [最短证据与成对检查的局限](prime_prune.md) |
 | 保留素数面额的最后缺口，至少要几种硬币 | [prime_coins](prime_coins.py) | [最少面额与单独删除的区别](prime_coins.md) |
 | 把 4/p 写成三个单位分数，最大分母最小能到哪里 | [three_reciprocals](three_reciprocals.py) | [靠近下界的完整分类](three_reciprocals.md) |

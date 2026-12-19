@@ -3804,3 +3804,46 @@ Check3 Deck546 yes no     →* no
 一般地，有至少三块且各块两两互素时，依次单独留出除最后一块以外的每一块，再把头两块放到同一边，其余全放另一边。这些和的最大公约数就是全部和的最大公约数。上面的 SK 项只回答 3 能否整除，网页还能试其他除数。
 
 [试一试](https://tertiozhang.github.io/algebra-in-sk/#numbers/split-sums) · [一般证明](../../research/split_sums.md)
+
+<a id="split-counts"></a>
+## 92 · 去掉一个选择，为什么反而要多记东西？
+
+```text
+Rem1     = [a b c d] a
+Rem2     = [a b c d] b
+Rem3     = [a b c d] c
+Rem4     = [a b c d] d
+Twice5   = [i] i Rem2 Rem4 Rem1 Rem3
+Thrice5  = [i] i Rem3 Rem1 Rem4 Rem2
+Finish5  = [x t] t (x Zero Zero Zero I) Zero
+ForkSum  = [a b g x t] ViewAdd (g (a x) t) (g (b x) Lit)
+Block2   = ForkSum Twice5 Thrice5
+Block3   = ForkSum Thrice5 Twice5
+Count66  = Block2 (Block3 Finish5) Rem1
+Count154 = Block2 (Block2 Finish5) Rem1
+```
+
+`Rem1` 到 `Rem4` 各选出四个位置中的一个。这里只用除以 5 余数不为 0 的数。`Twice5` 把余数乘 2，`Thrice5` 把它乘 3。两次连做等于乘 6，除以 5 后又回到原位。所以乘 3 可以撤销乘 2。沿用 `Zero = K I`、`I = S K K`、`ViewAdd` 表示零、一次和加法。
+
+```text
+Twice5 (Thrice5 Rem1) →* Rem1
+Count66 Lit   f x     →* f (f x)
+Count154 Lit  f x     →* f (f x)
+Count66 Dark  f x     →* f (f x)
+Count154 Dark f x     →* f x
+```
+
+66 = 2 × 3 × 11，154 = 2 × 7 × 11。固定 11 在右边，每个余下的块都可以放到左边或右边。我们想数一数，有多少种放法使左右两个积的和能被 5 整除。
+
+| 数 | 合格的和 | 去掉左边空着的情形 |
+| --- | --- | --- |
+| 66 | 2 + 33，3 + 22 | 还剩 2 个 |
+| 154 | 1 + 154，7 + 22 | 只剩 1 个 |
+
+`x` 记住右积除以左积的余数。11 除以 5 余 1，所以从 `Rem1` 开始。把 2 放到右边，就乘 2。放到左边，就要撤销乘 2 的作用，因此乘 3。7 和 2 的余数一样，直接复用 `Block2`。
+
+`ForkSum` 把两种放法交给同一个后续算子 `g`，再把答案相加。`Finish5` 在比值余 4 时给出一次，因为 4 加 1 就是 5。还有一个条件，开关 `t` 必须亮着。开始就点亮，允许左边空着。开始熄灭，就得等到某个块放进左边才会亮。数一数结果里有几个 `f`，就读出了答案。
+
+只问总数时，左、右互换会让比值互为倒数，可以合并计数。去掉空边，还要分清被去掉的那一份是否合格。在每一步都用固定线性运算更新计数、最后也用线性运算读数的模型中，模 5 的最低需求从 3 个计数器升到了 7 个。这个数描述一类算法，和上面 SK 项的长度是两回事。
+
+[切换开关](https://tertiozhang.github.io/algebra-in-sk/#numbers/split-counts) · [一般证明](../../research/split_counts.md)

@@ -3804,3 +3804,46 @@ Now try 546 = 2 × 3 × 7 × 13. Leaving one block alone gives 275, 185, 85 and 
 With three or more pairwise coprime blocks, leave each block except the last alone once. Then put the first two together against all the others. The greatest common divisor of these sums equals that of all the sums. The SK instance above checks divisibility by 3. The page lets you try other divisors too.
 
 [Try it](https://tertiozhang.github.io/algebra-in-sk/#numbers/split-sums) · [General proof](../../research/split_sums.md)
+
+<a id="split-counts"></a>
+## 92 · Why can removing one choice require more memory?
+
+```text
+Rem1     = [a b c d] a
+Rem2     = [a b c d] b
+Rem3     = [a b c d] c
+Rem4     = [a b c d] d
+Twice5   = [i] i Rem2 Rem4 Rem1 Rem3
+Thrice5  = [i] i Rem3 Rem1 Rem4 Rem2
+Finish5  = [x t] t (x Zero Zero Zero I) Zero
+ForkSum  = [a b g x t] ViewAdd (g (a x) t) (g (b x) Lit)
+Block2   = ForkSum Twice5 Thrice5
+Block3   = ForkSum Thrice5 Twice5
+Count66  = Block2 (Block3 Finish5) Rem1
+Count154 = Block2 (Block2 Finish5) Rem1
+```
+
+`Rem1` through `Rem4` each pick one of four positions. We only use numbers with a nonzero remainder on division by 5. `Twice5` multiplies by 2 and `Thrice5` multiplies by 3. Together they multiply by 6, returning to the same remainder. Multiplication by 3 can undo multiplication by 2. As before, `Zero = K I`, `I = S K K` and `ViewAdd` give zero, one iteration and addition.
+
+```text
+Twice5 (Thrice5 Rem1) →* Rem1
+Count66 Lit   f x     →* f (f x)
+Count154 Lit  f x     →* f (f x)
+Count66 Dark  f x     →* f (f x)
+Count154 Dark f x     →* f x
+```
+
+66 = 2 × 3 × 11 and 154 = 2 × 7 × 11. Keep 11 on the right. Put each remaining block on either side. How many choices give a sum of the two products divisible by 5?
+
+| Number | Sums that pass | After excluding an empty left side |
+| --- | --- | --- |
+| 66 | 2 + 33, 3 + 22 | 2 remain |
+| 154 | 1 + 154, 7 + 22 | 1 remains |
+
+`x` tracks the right product divided by the left, using remainder arithmetic. Start at `Rem1` because 11 leaves remainder 1. Putting 2 on the right multiplies by 2. Putting it on the left undoes that action, so multiply by 3. Since 7 has the same remainder as 2, use `Block2` again.
+
+`ForkSum` gives both choices to the same continuation `g` and adds its answers. `Finish5` awards one hit for remainder 4 because 4 plus 1 is 5. The switch `t` must also be on. Start with it on to allow an empty left side. Start with it off to require a block to go left and turn it on. Count the copies of `f` in each result.
+
+When counting all choices we can group a ratio with its inverse by swapping sides. Removing the empty side requires remembering whether that particular split passes. In a model with fixed linear updates per input and linear readout, the minimum for divisor 5 rises from 3 counters to 7. These numbers describe a class of algorithms. The SK terms above have their own costs.
+
+[Toggle the switch](https://tertiozhang.github.io/algebra-in-sk/#numbers/split-counts) · [General proof](../../research/split_counts.md)

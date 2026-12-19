@@ -158,6 +158,8 @@
 
 [加一为什么要记住 36 种状态？](book/zh/natural-numbers.md#prime-successor) · [哪些素因子信息能用有限状态保留](research/prime_successor.md)
 
+[少一种选择为什么反而需要更多记忆](book/zh/primes.md#split-counts) · [计数与 3/8 以上的缺口](research/split_counts.md) · [试算命中数](https://tertiozhang.github.io/algebra-in-sk/#numbers/split-counts)
+
 [分拆和的共同约数](book/zh/primes.md#split-sums) · [最少分拆与有限状态](research/split_sums.md) · [试算分拆和](https://tertiozhang.github.io/algebra-in-sk/#numbers/split-sums)
 
 [三份都能做，第四份为什么放不下](book/zh/primes.md#four-splits) · [四份分拆的唯一分数例外](research/four_splits.md) · [重新安排整块](https://tertiozhang.github.io/algebra-in-sk/#numbers/four-splits)
@@ -761,7 +763,7 @@ python3 -B verify.py
 
 试运行 `python3 -B research/synthesize.py k 'k=K' --body 1 --all`。待求算子 `k` 和基本组合子 `K` 分属不同类型，只有 `k = K` 通过。若没有声明 `k` 待求，它就是自由变量。
 
-`verify.py` 运行 390 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 运行 391 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

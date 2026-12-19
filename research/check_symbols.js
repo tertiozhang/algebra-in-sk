@@ -65,6 +65,20 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const {run}=Symbolic.splitCounts(SK_NUMBERS);
+  for(const [i,pair] of [[2,2],[1,2],[4,4],[6,6],[3,4],[0,0]].entries()){
+    for(const incl of [false,true]){
+      const {k,dimension,total,steps}=run(i,incl);
+      assert.equal(k,pair[+incl]);
+      assert.equal(dimension,(incl?[3,3,3,4,4,4]:[7,7,7,10,8,10])[i]);
+      assert.equal(total,2**(SK_NUMBERS.splitCounts.cases[i].blocks.length-1)-1+Number(incl));
+      assert.ok(steps>0);
+    }
+  }
+  assert.throws(()=>run(0,2),/split count/);
+}
+
+{
   const {run}=Symbolic.splitSums(SK_NUMBERS);
   for(const [i,g] of [1,3,8,3,1].entries())for(const m of [2,3,5,8]){
     const {all,single,probes,last,steps,answer}=run(i,m);

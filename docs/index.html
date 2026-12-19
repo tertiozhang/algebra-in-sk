@@ -3131,6 +3131,26 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="split-counts" aria-labelledby="sctTitle">
+          <h2 id="sctTitle">How many split sums pass?</h2>
+          <p>Try 66 and 154 with divisor 5. Both give two hits if one side can be empty. The empty product is 1. Which number loses a hit when both groups must contain a prime?</p>
+          <label>Blocks and divisor
+            <select id="sctCase"></select>
+          </label>
+          <label><input type="checkbox" id="sctEmpty" checked> Include 1 + N</label>
+          <div id="sctReport" role="status">
+            <strong id="sctAnswer"></strong>
+            <div id="sctHits"></div>
+            <p id="sctSpace"></p>
+            <small id="sctCost"></small>
+          </div>
+          <p>Keep 1 + N and try the fourth example. Exactly 6 of 16 sums pass. Above this fraction, the only possible shares are one half and all.</p>
+          <details><summary>Why does excluding one split cost memory?</summary>
+            <p>Each block multiplies the ratio of the two products or divides it. SK adds the counts from the two choices. The last block stays on the right so we count a split only once.</p>
+            <p>A separate linear algorithm can group each ratio with its inverse. Excluding the empty side also requires tracking the ordinary product. The displayed minimum refers to rational linear counters with a linear output, for all lengths at the selected divisor. It does not measure the memory used by the SK reducer.</p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/split_counts.md">The memory bound and a gap in the possible counts</a>
+        </section>
         <section class="logicLab" id="split-sums" aria-labelledby="ssmTitle">
           <h2 id="ssmTitle">Which number divides every split sum?</h2>
           <p>Put the prime factors into two nonempty groups. Multiply within each group, then add the two products. Try 546 and 5. Leaving one prime alone always gives a multiple of 5. What happens when you group 2 with 3?</p>

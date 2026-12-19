@@ -4950,6 +4950,29 @@
   })();
 
   (() => {
+    const {run}=Symbolic.splitCounts(SK_NUMBERS);
+    const menu=el("sctCase"),empty=el("sctEmpty");
+    SK_NUMBERS.splitCounts.cases.forEach(({m,blocks},i)=>{
+      const n=blocks.reduce((x,y)=>x*y);
+      menu.add(new Option(n+" · divisor "+m,String(i)));
+    });
+    function show(){
+      const {k,hits,steps,total,m,dimension}=run(+menu.value,empty.checked);
+      el("sctAnswer").textContent=k+" of "+total+" sums divisible by "+m;
+      el("sctHits").replaceChildren(...hits.map(s=>{
+        const cell=document.createElement("span");
+        cell.textContent=s;
+        return cell;
+      }));
+      el("sctSpace").textContent="Minimum linear counters for divisor "+m+" · "+dimension;
+      const blocks=SK_NUMBERS.splitCounts.cases[+menu.value].blocks;
+      el("sctCost").textContent=blocks.join(" × ")+" · "+steps+" SK steps";
+    }
+    menu.onchange=empty.onchange=show;
+    show();
+  })();
+
+  (() => {
     const {run}=Symbolic.splitSums(SK_NUMBERS);
     const menu=el("ssmCase"),mod=el("ssmMod");
     function show(){
