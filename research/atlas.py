@@ -138,6 +138,7 @@ from transfer_library import terms as transfer_library_terms
 from prime_bridge import terms as prime_bridge_terms
 from prime_affine import terms as prime_affine_terms
 from prime_monomials import terms as prime_monomial_terms
+from interval_carries import terms as interval_carry_terms
 from clock_chains import terms as clock_chain_terms
 from prime_clocks import terms as prime_clock_terms
 from adaptive_carries import terms as adaptive_carry_terms
@@ -544,6 +545,7 @@ if __name__ == "__main__":
     numbers["primeBridge"] = prime_bridge_terms()
     numbers["primeAffine"] = prime_affine_terms()
     numbers["primeMonomials"] = prime_monomial_terms()
+    numbers["intervalCarries"] = interval_carry_terms()
     numbers["clockChains"] = clock_chain_terms()
     numbers["primeClocks"] = prime_clock_terms()
     numbers["adaptiveCarries"] = adaptive_carry_terms()

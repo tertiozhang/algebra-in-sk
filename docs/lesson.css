@@ -1666,3 +1666,12 @@
 #chainDecision{font-weight:650}
 #chainCost{font-size:.9rem}
 @media(max-width:500px){#chainStrip{font-size:.78rem}#chainStrip strong{width:2.4rem}}
+
+#intervalRows{display:flex;gap:.45rem;flex-wrap:wrap;max-width:35rem;margin:1rem 0}
+#intervalRows button{min-width:2.45rem;min-height:2.45rem;padding:.3rem;border:0;border-radius:.4rem;font-weight:650;cursor:pointer}
+#intervalRows .covered{color:#224f94;background:#dfebff}
+#intervalRows .empty{color:#525d71;background:#eef0f4}
+#intervalRows .uncovered{color:#913c0d;background:#ffe2c8}
+#intervalRows [aria-pressed=true]{outline:2px solid #4035c9;outline-offset:2px}
+#intervalRows button:focus-visible{box-shadow:inset 0 0 0 2px #19233b}
+#intervalReadout{font-weight:650}

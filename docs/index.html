@@ -3131,6 +3131,24 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="interval-carries" aria-labelledby="intervalTitle">
+          <h2 id="intervalTitle">Where does the prime argument stop?</h2>
+          <p>Pick an interval. A proof using binomial coefficients has to account for contributions from smaller prime powers. Two smaller copies of the same calculation cover many of them.</p>
+          <div class="logicInputs">
+            <label>Prime interval <select id="intervalFamily"></select></label>
+          </div>
+          <p id="intervalSample"></p>
+          <p>Each row groups prime powers q by the whole part of dn / q. Row 1 is the target. Select a later row to see what happens.</p>
+          <div id="intervalRows" role="group" aria-label="Rows of the carry calculation"></div>
+          <p id="intervalReadout" role="status"></p>
+          <p id="intervalResult"></p>
+          <details><summary>Check the two smaller copies</summary>
+            <p>Divide row j by d to get quotient a and remainder r. If r is zero, the row contributes nothing. Otherwise scale m covers the row when j mod m ≤ a mod m.</p>
+            <p id="intervalRule"></p>
+            <pre class="skline" id="intervalCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/interval_carries.md">From a finite scan to a proof for every n ≥ 3</a>
+        </section>
         <section class="logicLab" id="clock-chains" aria-labelledby="chainTitle">
           <h2 id="chainTitle">A shortcut that needs the whole chain</h2>
           <p>Each stage skips one tick per block. Can a single clock reproduce every running total? Try shortening the selection by just one stage.</p>

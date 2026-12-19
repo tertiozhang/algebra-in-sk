@@ -33,6 +33,7 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("prime-bridge"));
   assert.ok(ids.has("prime-affine"));
   assert.ok(ids.has("prime-monomials"));
+  assert.ok(ids.has("interval-carries"));
   assert.ok(ids.has("clock-chains"));
   assert.ok(ids.has("prime-clocks"));
   assert.ok(ids.has("adaptive-carries"));
@@ -48,6 +49,23 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("strict-means"));
   assert.ok(ids.has("proof-words"));
   assert.ok(ids.has("hidden-proof"));
+}
+
+{
+  const {run}=Symbolic.intervalCarries(SK_NUMBERS);
+  assert.throws(()=>run(1),/family/);
+  for(let d=2;d<=6;d++){
+    const {first,at}=run(d);
+    assert.equal(first,[13,19,17,23,5][d-2]);
+    assert.throws(()=>at(first+1),/row/);
+    for(let j=2;j<=first;j++){
+      const row=at(j);
+      const carry=m=>Math.floor(j/m)-Math.floor(j/(m*d))-Math.floor((d-1)*j/(m*d));
+      assert.equal(Number(row.r!==0),carry(1));
+      if(row.r)for(const m of [2,3])assert.equal(row.scales.includes(m),!!carry(m));
+      assert.equal(row.decision,Number(carry(1)>carry(2)+carry(3)));
+    }
+  }
 }
 
 {

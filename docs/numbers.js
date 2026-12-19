@@ -4950,6 +4950,49 @@
   })();
 
   (() => {
+    const {run,terms}=Symbolic.intervalCarries(SK_NUMBERS);
+    const ui=id=>el("interval"+id),choice=ui("Family");
+    const interval=d=>"("+ (d===2?"n":(d-1)+"n")+", "+d+"n]";
+    function reset(){
+      const d=Number(choice.value),{first,steps,at}=run(d);
+      const primes=[];
+      for(let n=10*(d-1)+1;n<=10*d;n++){
+        let p=2;
+        while(p*p<=n&&n%p)p++;
+        if(p*p>n)primes.push(n);
+      }
+      ui("Sample").textContent="At n = 10 the primes in ("+10*(d-1)+", "+10*d+"] are "+primes.join(", ")+".";
+      const group=ui("Rows");
+      function select(btn,row){
+        for(const b of group.children)b.setAttribute("aria-pressed",String(b===btn));
+        const {j,a,r,scales}=row;
+        ui("Readout").textContent="Row "+j+" · "+(!r?"No contribution here.":
+          scales.length?"Covered by "+scales.map(m=>"the 1/"+m+" copy").join(" and ")+".":"Neither copy covers this row.");
+        ui("Rule").textContent=j+" = "+d+" × "+a+" + "+r+". "+
+          (r?[2,3].map(m=>"Modulo "+m+", compare "+j%m+" with "+a%m+".").join(" "):"Skip this row.");
+      }
+      group.replaceChildren();
+      for(let j=2;j<=first;j++){
+        const row=at(j),btn=document.createElement("button");
+        btn.type="button";
+        btn.textContent=j;
+        btn.className=row.decision?"uncovered":row.r?"covered":"empty";
+        btn.setAttribute("aria-label","Row "+j+", "+btn.className);
+        btn.onclick=()=>select(btn,row);
+        group.append(btn);
+        if(j===first)select(btn,row);
+      }
+      ui("Result").textContent="SK finds the first uncovered row at "+first+" in "+steps.toLocaleString("en-US")+
+        " reductions. "+(d===6?"The estimate stops too early. This leaves the prime question open for this method.":
+        "That leaves a small enough remainder to prove the interval contains a prime for every n ≥ 3, with a finite check for small n.");
+    }
+    choice.replaceChildren(...[5,2,3,4,6].map(d=>new Option(interval(d),d)));
+    choice.onchange=reset;
+    ui("Code").textContent="Limit := "+terms.limit+"\nOpen := "+terms.open;
+    reset();
+  })();
+
+  (() => {
     const {run,cases,drop}=Symbolic.clockChains(SK_NUMBERS);
     const ui=id=>el("chain"+id),choice=ui("Case"),part=ui("Part");
     function draw(){

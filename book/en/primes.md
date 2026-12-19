@@ -1989,3 +1989,40 @@ Try another stretch in the [demo](https://tertiozhang.github.io/algebra-in-sk/#n
 **What makes primes special?** Keep b ticks out of p, dropping one per stage. Take p at least 8 and b from 2 to p−3. Can we arrange the drops so the full chain fits one clock and every shorter stretch of two or more stages fails? `CanHide` answers yes (1) or no (0). It asks `Div` for quotient q and remainder r and uses just r. Zero applications of `K 1` leave zero. One or more give 1.
 
 To keep 3 out of 11, the remainder is 2, so we can. Keeping 3 out of 12 always leaves a shorter shortcut because 3 divides 12 exactly. Keeping 5 out of 12 works again. **In this range, exactly the prime periods answer yes for every allowed b.** The program uses the theorem linked above to decide existence. Checking a particular order takes a separate test.
+
+<a id="interval-carries"></a>
+## 46 · One prime can cover several inputs
+
+```text
+Rem   = [n d] Div n d Zero
+Out   = [m a j y w] Rem a m Pred (Rem j m) (K y) w
+Open  = [d j y w] Div j d ([a r] r (K (Out 2 a j (Out 3 a j y w) w)) w)
+Seek  = [d g j] Open d j j (g (Next j))
+Limit = [d h] h (Seek d) (K Zero) 2
+```
+
+Use division from [lesson 34](#sum-probes). We want a prime bigger than 4n and at most 5n. For n equal to 9, 10 and 11 the ranges run from 37 to 45, 41 to 50 and 45 to 55. The prime 43 covers the first two. The prime 47 covers the last two. Two primes settle three inputs.
+
+**What if the inputs never end?** Count the ways to choose n objects from 5n distinct objects. Break this count into prime factors. Each prime above 4n and at most 5n occurs exactly once because it appears in the numerator and is absent from the denominator. Smaller primes also contribute. The hard part is showing that the product they supply is too small to explain the count.
+
+Group these contributions by dividing 5n by a prime or prime power q. Keep the whole part j of the quotient. In row 1 the contributing q are exactly those with 4n < q ≤ 5n. For later rows we can bound many contributions with two smaller copies of the calculation, at half and one third of the scale.
+
+**The program finds the first later row that neither copy covers.** Here d is 5. `Open` divides j by d to get quotient a and remainder r. Skip the row if r is zero. Otherwise divide j and a by 2, then by 3. If the remainder for j is at most the one for a in either comparison, that copy covers the row.
+
+| j | a | r | Modulo 2 | Modulo 3 | Result |
+|---|---|---|---|---|---|
+| 22 | 4 | 2 | 0 ≤ 0 | 1 ≤ 1 | Covered |
+| 23 | 4 | 3 | 1 > 0 | 2 > 1 | Neither |
+
+```text
+Rem 23 5 f x →* f (f (f x))
+Open 5 22 1 0 f x →* x
+Open 5 23 1 0 f x →* f x
+Limit 5 21 f x →* x
+Limit 6 24 f x →* f (f (f (f (f x))))
+Div (Limit 5 24) 5 Zero f x →* f (f (f x))
+```
+
+`Limit 5 21` checks rows 2 through 22. Zero means the scan has yet to find a gap. One more row gives 23. The last line feeds that answer directly into another division to obtain remainder 3.
+
+From row 23 onward q is at most one twenty-third of 5n. That bound is small enough. Together with estimates and a finite list of witnesses, the [full proof](../../research/interval_carries.md) gives a prime p with 4n < p < 5n for every n ≥ 3. With d equal to 6 the first gap comes as early as row 5 and the estimate runs out. [Try the rows](https://tertiozhang.github.io/algebra-in-sk/#numbers/interval-carries)
