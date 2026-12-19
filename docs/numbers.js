@@ -4950,6 +4950,37 @@
   })();
 
   (() => {
+    const {run,shift,picks}=Symbolic.primeSymmetry(SK_NUMBERS);
+    const primes=[2,3,5,7,11,13,17,19,23],ui=id=>el("sym"+id);
+    const start=ui("Start"),prime=ui("Prime"),turns=ui("Turns");
+    function show(){
+      const i=Number(prime.value),n=Number(turns.value),{index,steps}=run(i,n);
+      ui("Cycle").replaceChildren(...primes.slice(2).map((p,j)=>{
+        const tile=document.createElement("span");
+        tile.textContent=p;
+        if(index===j+2)tile.className="currentPrime";
+        return tile;
+      }));
+      ui("Count").textContent=n;
+      ui("Answer").textContent=primes[i]+" → "+primes[index]+" · "+
+        (index===i?"Same choice":"Different choice")+" · "+steps+" S/K reductions";
+      ui("Explain").textContent=start.value==="9"?
+        "1,152 = 2⁷ × 3² has used every 2 and 3. All seven legal moves change under one turn. The original choice returns after seven turns.":
+        "Here the divisor itself stays fixed. Multiplying by 2 or 3 keeps the choice fixed under one turn. The central edge of the long chain must use 2.";
+      ui("Code").textContent="Pick "+primes[i]+" := "+picks[i]+"\nTurn := "+shift;
+    }
+    function reset(){
+      prime.replaceChildren();
+      primes.forEach((p,i)=>{if(start.value==="11"||i>=2)prime.add(new Option(p,i));});
+      turns.value=1;
+      show();
+    }
+    start.onchange=reset;
+    prime.onchange=turns.oninput=show;
+    reset();
+  })();
+
+  (() => {
     const {run,label}=Symbolic.chainTickets(SK_NUMBERS);
     const ui=id=>el("ticket"+id),size=ui("N"),slider=ui("Order");
     for(let h=1;h<=3;h++)size.add(new Option((2*15**(2*h)).toLocaleString("en-US"),h));

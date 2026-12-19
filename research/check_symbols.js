@@ -65,6 +65,17 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const {run}=Symbolic.primeSymmetry(SK_NUMBERS);
+  for(let i=0;i<9;i++)for(let n=0;n<=7;n++){
+    const {index,steps}=run(i,n);
+    assert.equal(index,i<2?i:2+(i-2+n)%7);
+    assert.ok(steps>0);
+  }
+  assert.throws(()=>run(9,1),/rotation/);
+  assert.throws(()=>run(2,8),/rotation/);
+}
+
+{
   const {run}=Symbolic.chainTickets(SK_NUMBERS);
   for(const [h,size] of [[1,2],[2,24],[3,720]]){
     const seen=new Set(),sample=h===3?[1,273,720]:Array.from({length:size},(_,i)=>i+1);

@@ -2843,3 +2843,38 @@ AnyDoor CarryOn  u        v        later →* later
 上节只有三个不同的素数，每一步任选一对伙伴链停下都能完成。这里每一步可能要停下好几对。伙伴链一起停，所以同一对链出现在两个问题里时，两个位置要填同一个选择。
 
 [研究记录和证明](../../research/middle_pairs.md)
+
+<a id="prime-symmetry"></a>
+## 69 · 输入没变，选出来的素数能变吗？
+
+```text
+PickTwo   = [a b c d e f g h i] a
+PickFive  = [a b c d e f g h i] c
+PickLast  = [a b c d e f g h i] i
+SpinSeven = [p a b c d e f g h i] p a b d e f g h i c
+```
+
+把九张素数牌按顺序交给一个选择算子。
+
+| 位置 | a | b | c | d | e | f | g | h | i |
+|---|---|---|---|---|---|---|---|---|---|
+| 素数 | 2 | 3 | 5 | 7 | 11 | 13 | 17 | 19 | 23 |
+
+`PickFive` 拿第三张。`SpinSeven` 保留前两张，把其余七张轮换一个位置。看看这个动作对选择算子做了什么。
+
+```text
+SpinSeven PickTwo  a b c d e f g h i →* a
+SpinSeven PickFive a b c d e f g h i →* d
+SpinSeven PickLast a b c d e f g h i →* c
+7 SpinSeven PickFive a b c d e f g h i →* c
+```
+
+选 2 的仍选 2。选 5 的改选 7，选 23 的回到 5。最后一行里的自然数 7 把同一个动作做了七次，这时又选到 5 了。
+
+现在有七张 2，其余每种牌各两张。用完 2 和 3，得到 2⁷ × 3² = 1152。它用了九张牌，在第 9 层。再乘一个素数，能不能让这一步在轮换一次后保持原样？
+
+1152 没用到任何正在轮换的牌，所以起点没变。下一张只能在正在轮换的七张牌里选，没一张会留在原位。**从这里出发的任何一步都会打破对称性。** 即使还没决定选哪张，已经能证明这个要求无法满足。
+
+反过来，把九种牌各拿一张，再多拿两张 2，就到了第 11 层。此时 2 还有剩余。继续乘 2，起点和终点都经得起轮换。研究程序把所有 52,488 个因数排成 5,981 条链，整套链在第 11 层和第 10 层出发的连接都经得起这次轮换。到了第 9 层，单看 1152 就知道做不到了。
+
+[试着转动七张牌](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-symmetry) · [一般证明](../../research/prime_symmetry.md)

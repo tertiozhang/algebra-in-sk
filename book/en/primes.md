@@ -2843,3 +2843,38 @@ The first line rules out a branch. The second leaves 1575 available. In the thir
 In the previous lesson the number had three distinct primes. At each step any one pair of partner chains could stop. Here several pairs may have to stop together. Since partners stop together, the same pair in two questions must share a single choice.
 
 [Research note and proof](../../research/middle_pairs.md)
+
+<a id="prime-symmetry"></a>
+## 69 · Can the chosen prime change when the input stays put?
+
+```text
+PickTwo   = [a b c d e f g h i] a
+PickFive  = [a b c d e f g h i] c
+PickLast  = [a b c d e f g h i] i
+SpinSeven = [p a b c d e f g h i] p a b d e f g h i c
+```
+
+Give a selector nine prime cards in this order.
+
+| Place | a | b | c | d | e | f | g | h | i |
+|---|---|---|---|---|---|---|---|---|---|
+| Prime | 2 | 3 | 5 | 7 | 11 | 13 | 17 | 19 | 23 |
+
+`PickFive` takes the third card. `SpinSeven` keeps the first two in place and moves the other seven around by one place. Watch what happens to the selector.
+
+```text
+SpinSeven PickTwo  a b c d e f g h i →* a
+SpinSeven PickFive a b c d e f g h i →* d
+SpinSeven PickLast a b c d e f g h i →* c
+7 SpinSeven PickFive a b c d e f g h i →* c
+```
+
+Choosing 2 still gives 2. Choosing 5 now gives 7, and choosing 23 wraps around to 5. In the last line the natural number 7 repeats the action seven times, bringing us back to 5.
+
+Suppose we have seven copies of 2 and two copies of every other prime. Use up the twos and threes to get 2⁷ × 3² = 1152. It takes nine cards, so it sits at level 9. Can we multiply it by one more prime in a way that survives a single turn?
+
+None of the moving cards occurs in 1152, so the starting point stays put. The next card must come from the seven moving cards. Every one of them changes. **Every step from here breaks the symmetry.** We know the request is impossible before we even choose a card.
+
+Now take one of each card and two extra twos. This puts us at level 11 with twos to spare. Multiplying by 2 keeps both ends fixed. The research program arranged all 52,488 divisors in 5,981 chains. The sets of connections starting at levels 11 and 10 both survive one turn. At level 9, the single divisor 1152 shows why this cannot continue.
+
+[Turn the seven cards](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-symmetry) · [General proof](../../research/prime_symmetry.md)

@@ -3131,6 +3131,27 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="prime-symmetry" aria-labelledby="symTitle">
+          <h2 id="symTitle">When a choice breaks symmetry</h2>
+          <p>Rotate seven prime names in a circle. Keep 2 and 3 fixed. Which choices still give the same answer after one turn?</p>
+          <div class="logicInputs">
+            <label>Starting divisor <select id="symStart">
+              <option value="9">1,152 · level 9</option>
+              <option value="11">2³ × 3 × 5 × … × 23 · level 11</option>
+            </select></label>
+            <label>Multiply by <select id="symPrime"></select></label>
+          </div>
+          <div id="symCycle" aria-label="Seven rotating primes"></div>
+          <label for="symTurns">Turns · <output id="symCount"></output></label>
+          <input id="symTurns" type="range" min="0" max="7" step="1" value="1">
+          <p id="symAnswer" role="status"></p>
+          <p id="symExplain"></p>
+          <details><summary>How does SK turn a selector?</summary>
+            <p>The selector takes nine inputs in prime order. Turn keeps the first two arguments and shifts the other seven. SK reduces the resulting expression to one of the nine names.</p>
+            <pre class="skline" id="symCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_symmetry.md">Why the symmetry must break at level 9</a>
+        </section>
         <section class="logicLab" id="chain-tickets" aria-labelledby="ticketTitle">
           <h2 id="ticketTitle">One permutation, a whole partition</h2>
           <p>Each row is a chain of divisors. Change the order of the starting levels to rearrange the chains. The zero in the middle belongs to the long chain.</p>

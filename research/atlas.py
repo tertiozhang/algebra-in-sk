@@ -138,6 +138,7 @@ from transfer_library import terms as transfer_library_terms
 from prime_bridge import terms as prime_bridge_terms
 from prime_affine import terms as prime_affine_terms
 from prime_monomials import terms as prime_monomial_terms
+from prime_symmetry import terms as symmetry_terms
 from chain_tickets import terms as chain_ticket_terms
 from mirror_chains import terms as mirror_chain_terms
 from seam_counts import terms as seam_count_terms
@@ -564,6 +565,7 @@ if __name__ == "__main__":
     numbers["primeBridge"] = prime_bridge_terms()
     numbers["primeAffine"] = prime_affine_terms()
     numbers["primeMonomials"] = prime_monomial_terms()
+    numbers["primeSymmetry"] = symmetry_terms()
     numbers["chainTickets"] = chain_ticket_terms()
     numbers["mirrorChains"] = mirror_chain_terms()
     numbers["seamCounts"] = seam_count_terms()
