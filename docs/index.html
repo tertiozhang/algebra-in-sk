@@ -3131,6 +3131,25 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="prime-clocks" aria-labelledby="clockFuseTitle">
+          <h2 id="clockFuseTitle">Can two clocks become one?</h2>
+          <p>The first clock counts d ticks in p steps. The second counts b ticks in d steps of the first. A single clock can have the same rate and still tick at the wrong moment.</p>
+          <div class="logicInputs">
+            <label>Steps → first ticks → final ticks <select id="clockFuseCase"></select></label>
+          </div>
+          <p id="clockFuseRule"></p>
+          <label for="clockFuseStep">Steps elapsed <output id="clockFuseNow"></output></label>
+          <input type="range" min="0" step="1" id="clockFuseStep">
+          <div id="clockFuseRows"></div>
+          <p id="clockFuseDecision" role="status"></p>
+          <p id="clockFuseCost"></p>
+          <details><summary>Check the SK programs and the phase test</summary>
+            <p id="clockFuseMath"></p>
+            <p>For this test the phase is b − 1 on both the second and single clocks. A phase is added to the numerator before division. Costs include reading the output, and Compile pays for its test on every run.</p>
+            <pre class="skline" id="clockFuseCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_clocks.md">The sharp period bound and why zero phase fails</a>
+        </section>
         <section class="logicLab" id="adaptive-carries" aria-labelledby="carryTreeTitle">
           <h2 id="carryTreeTitle">Let an answer choose the next question</h2>
           <p>Hide a number with up to three digits in base p. The program adds a length to the original number and hears only the carry count. Change the start to watch the next length change.</p>

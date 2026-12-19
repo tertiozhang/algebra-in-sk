@@ -1645,3 +1645,15 @@
 #carryTreeButtons button:last-child{color:white;background:#5046df}
 #carryTreeButtons button:disabled{opacity:.48;cursor:default}
 @media(max-width:550px){#carryTreeForks{grid-template-columns:repeat(2,minmax(0,1fr))}#carryTreeButtons button{font-size:.88rem}}
+
+#clockFuseStep{width:100%;max-width:39rem;display:block;accent-color:#5046df;margin:.65rem 0 1rem}
+#clockFuseNow,#clockFuseDecision{font-weight:650}
+#clockFuseRows{max-width:39rem;font-variant-numeric:tabular-nums}
+#clockFuseRows div{display:grid;grid-template-columns:8rem minmax(0,1fr);align-items:center;margin:.5rem 0;font-size:.9rem}
+#clockFuseRows span{display:flex;gap:1px;height:1.5rem}
+#clockFuseRows i{flex:1;background:#e7ebf7}
+#clockFuseRows .pulse{background:#19816b}
+#clockFuseRows .apart{box-shadow:inset 0 -4px #d47936}
+#clockFuseRows .now{outline:2px solid #4637d0;outline-offset:1px;z-index:1}
+#clockFuseCost{font-size:.9rem}
+@media(max-width:550px){#clockFuseRows div{display:block}#clockFuseRows span{margin:.25rem 0 .75rem}}

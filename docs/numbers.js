@@ -4950,6 +4950,54 @@
   })();
 
   (() => {
+    const {run,cases,terms}=Symbolic.primeClocks(SK_NUMBERS);
+    const ui=id=>el("clockFuse"+id),choice=ui("Case"),slider=ui("Step");
+    let view;
+    function draw(){
+      const n=Number(slider.value),{table,p,at,total,mismatch}=view;
+      const {two,result}=at(n);
+      ui("Now").textContent=n;
+      function strip(label,key){
+        const line=document.createElement("div"),name=document.createElement("strong");
+        name.textContent=label+" · "+table[n][key];
+        const track=document.createElement("span");
+        track.setAttribute("aria-hidden","true");
+        for(let i=1;i<=p;i++){
+          const tick=document.createElement("i");
+          if(table[i][key]!==table[i-1][key])tick.classList.add("pulse");
+          if(i===n)tick.classList.add("now");
+          if(key!=="first"&&table[i].two!==table[i].one)tick.classList.add("apart");
+          track.append(tick);
+        }
+        line.append(name,track);
+        return line;
+      }
+      ui("Rows").replaceChildren(strip("First","first"),strip("Two clocks","two"),strip("One clock","one"));
+      ui("Decision").textContent=(total?"Use one clock. The totals agree at every step.":
+        "Keep both clocks. The first mismatch is at step "+mismatch+".")+" SK returns "+result.value+".";
+      ui("Cost").textContent="S/K steps at this input · original "+two.steps.toLocaleString("en-US")+
+        " · with test "+result.steps.toLocaleString("en-US")+".";
+    }
+    function reset(){
+      view=run(Number(choice.value));
+      const {p,d,b,total,mismatch}=view;
+      slider.max=p;
+      slider.value=mismatch<0?p-1:mismatch;
+      ui("Rule").textContent="Compare floor(("+b+" × floor("+d+"n / "+p+") + "+(b-1)+") / "+d+
+        ") with floor(("+b+"n + "+(b-1)+") / "+p+"). Green marks show ticks. Orange marks a mismatch.";
+      ui("Math").textContent="The number of valid phase pairs is "+total+". "+
+        ((p-d)%b?"The difference p − d is not divisible by b.":
+          "Here c = (p − d) / b = "+((p-d)/b)+". Count returns max(0, d − (b − 1)c).");
+      draw();
+    }
+    choice.replaceChildren(...cases.map((xs,i)=>new Option(xs.join(" → "),i)));
+    choice.onchange=reset;
+    slider.oninput=draw;
+    ui("Code").textContent=["Rate","Count","Chain","Compile"].map(key=>key+" := "+terms[key.toLowerCase()]).join("\n");
+    reset();
+  })();
+
+  (() => {
     const {run,terms}=Symbolic.adaptiveCarries(SK_NUMBERS);
     const ui=id=>el("carryTree"+id);
     const prime=ui("Prime"),hidden=ui("Start");

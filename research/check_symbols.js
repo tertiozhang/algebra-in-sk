@@ -33,6 +33,7 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("prime-bridge"));
   assert.ok(ids.has("prime-affine"));
   assert.ok(ids.has("prime-monomials"));
+  assert.ok(ids.has("prime-clocks"));
   assert.ok(ids.has("adaptive-carries"));
   assert.ok(ids.has("carry-queries"));
   assert.ok(ids.has("phase-windows"));
@@ -46,6 +47,29 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("strict-means"));
   assert.ok(ids.has("proof-words"));
   assert.ok(ids.has("hidden-proof"));
+}
+
+{
+  const {run,cases}=Symbolic.primeClocks(SK_NUMBERS);
+  assert.throws(()=>run(-1),/clock/);
+  cases.forEach(([p,d,b],id)=>{
+    const {at,total,table,mismatch}=run(id);
+    assert.throws(()=>at(p+1),/tick/);
+    const direct=new Set();
+    for(let h=0;h<p;h++)
+      direct.add(Array.from({length:p},(_,n)=>Math.floor((b*n+h)/p)).join(","));
+    let valid=0;
+    for(let e=0;e<d;e++)
+      valid+=Number(direct.has(Array.from({length:p},(_,n)=>Math.floor((b*Math.floor(d*n/p)+e)/d)).join(",")));
+    assert.equal(total,valid);
+    for(let n=0;n<=p;n++){
+      const {result,two,one}=at(n);
+      assert.equal(result.value,table[n].two);
+      assert.equal(two.value,Math.floor((b*Math.floor(d*n/p)+b-1)/d));
+      assert.equal(one.value,Math.floor((b*n+b-1)/p));
+    }
+    if(id===2)assert.equal(mismatch,10);
+  });
 }
 
 {

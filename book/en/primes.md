@@ -1903,3 +1903,47 @@ Your friend chose 5, written 101. Adding 011 gives 1000 with three carries. `Nod
 **Could we fix both questions in advance?** Eight starts need three fixed questions. Let the first answer choose the next question and two suffice in the worst case. One question has only four answers, so two are optimal.
 
 [Follow the branches](https://tertiozhang.github.io/algebra-in-sk/#numbers/adaptive-carries) · [Decision tree search and a general bound](../../research/adaptive_carries.md)
+
+<a id="prime-clocks"></a>
+## 44 · Can two clocks become one?
+
+```text
+Rate      = [d p h n] Div (Add (B d n) h) p K
+Ways      = [p d b] Div (d Pred p) b ([c r] r (K Zero) (B (Pred b) c Pred d))
+TwoClocks = [p d b] B (Rate b d (Pred b)) (Rate d p Zero)
+OneClock  = [p b] Rate b p (Pred b)
+Compile   = [p d b] Ways p d b (K (OneClock p b)) (TwoClocks p d b)
+```
+
+Imagine a clock with a box. Put in 5 beans per step. Whenever there are at least 13 beans, take out 13 and let the clock tick. `Rate 5 13 0 n` counts ticks after n steps. The third number, 0, means the box starts empty. `Div` from [lesson 34](#sum-probes) gives both quotient and remainder. `K` takes the quotient.
+
+Give a second clock a box starting with 1 bean. Add 2 beans each time the first clock ticks. Take out 5 beans for each tick of the second clock.
+
+| Steps | First clock | Second clock | One clock starting with 1, adding 2, removing 13 |
+|---|---|---|---|
+| 5 | 1 | 0 | 0 |
+| 6 | 2 | 1 | 1 |
+| 12 | 4 | 1 | 1 |
+| 13 | 5 | 2 | 2 |
+
+The last two columns agree at every step. After step 13 all boxes are back to their starting levels and everything repeats.
+
+```text
+Rate 5 13 0 6 f x →* f (f x)
+Rate 2 5 1 2 f x →* f x
+Ways 13 5 2 f x →* f x
+TwoClocks 13 5 2 6 f x →* f x
+Compile 13 5 2 6 f x →* f x
+Ways 17 7 3 f x →* x
+OneClock 17 3 10 f x →* f x
+TwoClocks 17 7 3 10 f x →* f (f x)
+Compile 17 7 3 10 f x →* f (f x)
+```
+
+**Equal rates can still miss a beat.** Now take 7 ticks in 17 steps and keep 3 ticks out of those 7. Start both the second and the single clock with 2 beans. At step 10 the first clock has ticked 4 times. The second box has received 2+3×4 = 14 beans in total, enough for two ticks. The single box has received 2+3×10 = 32, only enough to remove 17 once. At step 17 both totals are 3 again. Checking only the endpoint would miss the error.
+
+**A number chooses a clock.** Here p is prime, 1 < b < d, b and d have no common divisor greater than 1, and 2d ≤ p. `Ways` counts pairs of initial bean amounts for the second clock and the single clock that make them agree at every step. Each initial amount must be below its box’s tick threshold. The first clock still starts empty. If any pair works, giving both boxes b−1 beans always works.
+
+`Compile 13 5 2` finds one pair and returns a single clock. `Compile 17 7 3` finds zero and keeps the two clocks. The result is itself an operator waiting for the number of steps.
+
+[Move the clock](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-clocks) · [Why a single choice of starting amounts works](../../research/prime_clocks.md)

@@ -1903,3 +1903,47 @@ Guess (Hide 0 1 0) f x →* f (f x)
 **提前写死两问够吗？** 这八个数需要三道固定的问题。让第一问的回答选下一问，最多两问就能猜中。一问只有四种回答，分不开八个数，所以两问已经最少了。
 
 [逐步查看分支](https://tertiozhang.github.io/algebra-in-sk/#numbers/adaptive-carries) · [决策树的搜索和一般上界](../../research/adaptive_carries.md)
+
+<a id="prime-clocks"></a>
+## 44 · 两只钟能合成一只吗？
+
+```text
+Rate      = [d p h n] Div (Add (B d n) h) p K
+Ways      = [p d b] Div (d Pred p) b ([c r] r (K Zero) (B (Pred b) c Pred d))
+TwoClocks = [p d b] B (Rate b d (Pred b)) (Rate d p Zero)
+OneClock  = [p b] Rate b p (Pred b)
+Compile   = [p d b] Ways p d b (K (OneClock p b)) (TwoClocks p d b)
+```
+
+想象一只钟，每走一步往盒子里放 5 颗豆子。凑够 13 颗就拿走 13 颗，响一声。`Rate 5 13 0 n` 数走了 n 步响过几次。第三个数 0 表示盒子起初是空的。[第 34 节](#sum-probes)的 `Div` 同时算出商和余数，`K` 取走商。
+
+现在给第二只钟一个盒子，先放好 1 颗豆子。第一只每响一次，就往第二个盒子里放 2 颗。凑够 5 颗，第二只钟响一次并拿走 5 颗。
+
+| 走了几步 | 第一只响过几次 | 第二只响过几次 | 从 1 颗开始，每步放 2 颗，满 13 颗就响 |
+|---|---|---|---|
+| 5 | 1 | 0 | 0 |
+| 6 | 2 | 1 | 1 |
+| 12 | 4 | 1 | 1 |
+| 13 | 5 | 2 | 2 |
+
+最后两列在每一步都相同。到第 13 步，每个盒子又回到初始状态，以后就这样重复。
+
+```text
+Rate 5 13 0 6 f x →* f (f x)
+Rate 2 5 1 2 f x →* f x
+Ways 13 5 2 f x →* f x
+TwoClocks 13 5 2 6 f x →* f x
+Compile 13 5 2 6 f x →* f x
+Ways 17 7 3 f x →* x
+OneClock 17 3 10 f x →* f x
+TwoClocks 17 7 3 10 f x →* f (f x)
+Compile 17 7 3 10 f x →* f (f x)
+```
+
+**同样的快慢也可能错拍。** 换成 17 步响 7 次，再从这 7 次中取 3 次。第二只钟和单独的钟都从 2 颗开始。到第 10 步，第一只响了 4 次。第二个盒子一共收到 2+3×4 = 14 颗，已经响了两次。单独的盒子一共收到 2+3×10 = 32 颗，只够拿走一份 17。到第 17 步两边又都是 3 次，光检查最后一步就会漏掉错误。
+
+**让一个数选出一只钟。** 这里 p 是素数，1 < b < d，b 和 d 没有大于 1 的公因数，且 2d ≤ p。`Ways` 计算第二只钟和单独的钟有几对初始放法能让它们每步都一致。每个盒子里起初的豆子都不能多到让钟响。第一只钟仍从空盒开始。只要存在一对，两边都放 b−1 颗就一定可行。
+
+`Compile 13 5 2` 算出一种放法，于是返回单独的钟。`Compile 17 7 3` 算出零种，保留两只钟。此时程序返回的是一个还在等你告诉它走多少步的算子。
+
+[试着移动时间](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-clocks) · [为什么这一种放法总能用](../../research/prime_clocks.md)
