@@ -23669,6 +23669,163 @@ const SK_NUMBERS = {
       }
     ]
   },
+  "splitOverlaps": {
+    "reader": "((S ((S (K S)) ((S (K (S ((S K) K)))) ((S (K K)) ((S ((S (K S)) ((S (K (S (K S)))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S ((S (K S)) ((S ((S (K S)) K)) (K ((S ((S (K S)) (S (K S)))) (K (K (K (S K))))))))) (K (K K))))))) (K (K (S ((S (K S)) K)))))))) (K (K ((S K) K)))))))) (K (K (K ((S K) K)))))",
+    "lists": [
+      "((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))) ((S ((S ((S ((S K) K)) (K (S K)))) (K (S K)))) (K (S K)))) ((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))) ((S ((S ((S ((S K) K)) (K (S K)))) (K K))) (K K))) ((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))) ((S ((S ((S ((S K) K)) (K K))) (K (S K)))) (K K))) (S K))))",
+      "((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))) ((S ((S ((S ((S K) K)) (K (S K)))) (K (S K)))) (K (S K)))) ((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))) ((S ((S ((S ((S K) K)) (K (S K)))) (K K))) (K K))) ((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))) ((S ((S ((S ((S K) K)) (K K))) (K (S K)))) (K K))) ((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))) ((S ((S ((S ((S K) K)) (K K))) (K K))) (K (S K)))) (S K)))))",
+      "((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))) ((S ((S ((S ((S K) K)) (K K))) (K K))) (K K))) ((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))) ((S ((S ((S ((S K) K)) (K K))) (K (S K)))) (K (S K)))) ((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))) ((S ((S ((S ((S K) K)) (K (S K)))) (K K))) (K (S K)))) ((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))) ((S ((S ((S ((S K) K)) (K (S K)))) (K (S K)))) (K K))) (S K)))))"
+    ],
+    "words": [
+      [
+        "000",
+        "011",
+        "101"
+      ],
+      [
+        "000",
+        "011",
+        "101",
+        "110"
+      ],
+      [
+        "111",
+        "100",
+        "010",
+        "001"
+      ]
+    ],
+    "queries": [
+      {
+        "q": [
+          0
+        ],
+        "term": "((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))) ((S (K K)) K)) (S K))"
+      },
+      {
+        "q": [
+          1
+        ],
+        "term": "((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))) (K K)) (S K))"
+      },
+      {
+        "q": [
+          2
+        ],
+        "term": "((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))) (K (K ((S K) K)))) (S K))"
+      },
+      {
+        "q": [
+          0,
+          1
+        ],
+        "term": "((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))) ((S (K K)) K)) ((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))) (K K)) (S K)))"
+      },
+      {
+        "q": [
+          0,
+          2
+        ],
+        "term": "((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))) ((S (K K)) K)) ((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))) (K (K ((S K) K)))) (S K)))"
+      },
+      {
+        "q": [
+          1,
+          2
+        ],
+        "term": "((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))) (K K)) ((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))) (K (K ((S K) K)))) (S K)))"
+      },
+      {
+        "q": [
+          0,
+          1,
+          2
+        ],
+        "term": "((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))) ((S (K K)) K)) ((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))) (K K)) ((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))) (K (K ((S K) K)))) (S K))))"
+      }
+    ],
+    "paths": [
+      [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ]
+    ]
+  },
   "responsePeriod": {
     "xor": "((S ((S (K S)) ((S ((S (K S)) K)) (K ((S ((S ((S K) K)) (K (K ((S K) K))))) (K K)))))) (K ((S K) K)))",
     "pair": "((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))",

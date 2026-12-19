@@ -3667,3 +3667,55 @@ ShowFit Both49 Card61 none use13 use41 →* use41
 [Try 61](https://tertiozhang.github.io/algebra-in-sk/#numbers/unitary-lamps). It passes too. The difference from 25 is 36, divisible by both 4 and 9. In contrast 65 fails even though it occurs in the product table. Its partner 13 failed the second remainder comparison.
 
 The six positions were chosen for these seven cards. Reusing them for arbitrary numbers can give wrong answers. The [general proof](../../research/unitary_lamps.md) expresses agreement of remainders using just coprime splits and one kind of lamp. Testing across all eligible primes defines the entire multiplication table.
+
+<a id="split-overlaps"></a>
+## 89 · If each pair shares one block, do all three share one?
+
+```text
+SideA   = [a b c] a
+SideB   = [a b c] b
+SideC   = [a b c] c
+AskAB   = LampPut SideA (LampPut SideB Dark)
+AskABC  = LampPut SideA (LampPut SideB (LampPut SideC Dark))
+MoreOne = S (S (K S) K)
+HitPlus = [q x n] EveryLit q x (MoreOne n) n
+Shared  = [q l] l (HitPlus q) (K (S K K))
+RRR     = [i] i Dark Dark Dark
+RLL     = [i] i Dark Lit Lit
+LRL     = [i] i Lit Dark Lit
+LLR     = [i] i Lit Lit Dark
+LLL     = [i] i Lit Lit Lit
+LRR     = [i] i Lit Dark Dark
+RLR     = [i] i Dark Lit Dark
+RRL     = [i] i Dark Dark Lit
+DeckA   = LampPut RRR (LampPut RLL (LampPut LRL (LampPut LLR Dark)))
+DeckB   = LampPut LLL (LampPut LRR (LampPut RLR (LampPut RRL Dark)))
+```
+
+Break 210 into the four blocks 2, 3, 5 and 7. Put each block on the left or right and multiply the numbers on each side. The two products are coprime. For 60 the two copies of 2 in 2 × 2 × 3 × 5 must travel together, so there are only three blocks, 4, 3 and 5.
+
+Make three splits A, B and C of 210. Each cell below shows the product on the left. The remaining blocks go on the right.
+
+| Plan | A | B | C |
+|---|---|---|---|
+| DeckA | 35 = 5 × 7 | 21 = 3 × 7 | 15 = 3 × 5 |
+| DeckB | 6 = 2 × 3 | 10 = 2 × 5 | 14 = 2 × 7 |
+
+Suppose you hear only how many blocks each split takes on the left and how many each pair takes together. Can you distinguish the two plans? Every split takes two blocks and every pair shares one. Ask instead how many blocks all three take together.
+
+Each block has a record. L means left and R means right. In DeckA the block 3 goes right in A and left in B and C, giving RLL. Lit and Dark from lesson 86 now stand for left and right. AskAB selects the first two positions and AskABC selects all three. EveryLit checks whether all selected positions say L. HitPlus adds one action per matching record.
+
+```text
+Shared AskAB  DeckA f x →* f x
+Shared AskAB  DeckB f x →* f x
+Shared AskABC DeckA f x →* x
+Shared AskABC DeckB f x →* f x
+```
+
+Count the occurrences of f in the result. Both plans share one block across the first two splits. Across all three, one returns zero and the other returns one. In the second plan the shared block is 2.
+
+**Can we save the last question?** [Switch to 30](https://tertiozhang.github.io/algebra-in-sk/#numbers/split-overlaps). The left factors are 5, 3 and 15. The first two have no shared block, so all three cannot share one. This time the pair counts settle the question.
+
+More generally, if we know the total number of blocks and there are at most three different records, single and pair counts recover the multiplicity of every record, however many splits we make. Allow four records and 210 gives a counterexample. Naming a particular block as 2 still takes other information.
+
+The [proof and query strategy](../../research/split_overlaps.md) explain how earlier answers let us skip many later questions.

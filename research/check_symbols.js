@@ -65,6 +65,23 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const {read,run}=Symbolic.splitOverlaps(SK_NUMBERS),src=SK_NUMBERS.splitOverlaps;
+  for(let i=0;i<3;i++){
+    for(const [j,{q}] of src.queries.entries()){
+      const n=src.words[i].filter(w=>q.every(k=>w[k]==="1")).length;
+      assert.equal(read(i,j).n,n);
+    }
+    const result=run(i,true);
+    assert.equal(result.triple,[0,0,1][i]);
+    assert.equal(run(i,false).triple,i?null:0);
+    result.bins.forEach((n,j)=>assert.equal(n,src.words[i].filter(w=>parseInt(w,2)===j).length));
+    assert.equal(src.paths[i].length,i?7:6);
+  }
+  assert.deepEqual(run(1,false).counts,run(2,false).counts);
+  assert.throws(()=>read(0,7),/query/);
+}
+
+{
   const {run}=Symbolic.unitaryLamps(SK_NUMBERS);
   for(const [i,m] of [[0,4],[1,9],[2,36]]){
     for(const z of [5,41,205,13,65,25,61]){

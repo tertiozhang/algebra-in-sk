@@ -3131,6 +3131,30 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="split-overlaps" aria-labelledby="sovTitle">
+          <h2 id="sovTitle">When do pairwise overlaps tell the whole story?</h2>
+          <p>Split a number into two coprime factors in three ways, A, B and C. Each prime power stays together. We count how many whole blocks occur on the left in every selected split. Compare the two ways of splitting 210.</p>
+          <label>Number and left factors
+            <select id="sovChoice">
+              <option value="1">210 · 35, 21, 15</option>
+              <option value="2">210 · 6, 10, 14</option>
+              <option value="0">30 · 5, 3, 15</option>
+            </select>
+          </label>
+          <div id="sovPair"></div>
+          <button type="button" id="sovAsk">Ask about A, B and C together</button>
+          <div id="sovResult" role="status">
+            <strong id="sovVerdict"></strong>
+            <p id="sovWords"></p>
+            <small id="sovSteps"></small>
+          </div>
+          <details><summary>What did the questions recover?</summary>
+            <p>Each block gets a record in the order A, B, C. LRR means left only in A. The records do not name the primes. Both examples for 210 have two blocks in each left factor and one in each pair. Only the second example has a block shared by all three.</p>
+            <p>SK counts overlaps. The browser tests which triple counts keep all eight record counts nonnegative. Try 30. It needs no triple question.</p>
+            <p>For eight blocks and 32 arbitrary splits, a fixed list needs 41,448 questions to cover every input. Choosing the next questions from earlier answers needs at most 239. Both counts assume the total number of blocks is known.</p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/split_overlaps.md">Proof of the threshold and the adaptive strategy</a>
+        </section>
         <section class="logicLab" id="unitary-lamps" aria-labelledby="utyTitle">
           <h2 id="utyTitle">How can we square 5 if only coprime products are given?</h2>
           <p>The table gives 5 × 13 = 65 and 5 × 41 = 205. It hides 5 × 5. SK tries replacing the second 5 with 13, then 41. The replacement must look like 5 and its product must look like your proposed square.</p>

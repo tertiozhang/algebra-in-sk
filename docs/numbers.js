@@ -4950,6 +4950,31 @@
   })();
 
   (() => {
+    const {run}=Symbolic.splitOverlaps(SK_NUMBERS);
+    const menu=el("sovChoice"),ask=el("sovAsk");
+    function show(reveal){
+      const {counts,lo,hi,triple,bins,steps}=run(+menu.value,reveal);
+      el("sovPair").replaceChildren(...counts.map((n,j)=>{
+        const cell=document.createElement("span");
+        cell.textContent=["A","B","C","AB","AC","BC"][j]+" · "+n;
+        return cell;
+      }));
+      const forced=lo===hi;
+      ask.disabled=forced;
+      ask.textContent=forced?"No extra question needed":reveal?"Hide the triple answer":"Ask about A, B and C together";
+      el("sovVerdict").textContent=triple===null?"Two possible triple counts · 0 or 1":
+        (forced?"Forced by the first six answers":"Measured by SK")+" · ABC = "+triple;
+      el("sovWords").textContent=bins?"Recovered records · "+bins.flatMap((n,j)=>
+        Array(n).fill(j.toString(2).padStart(3,"0").replaceAll("0","R").replaceAll("1","L"))).join(", "):
+        "Try the other split of 210. All six answers stay the same.";
+      el("sovSteps").textContent=(reveal&&!forced?7:6)+" questions · "+steps+" SK steps";
+      ask.onclick=()=>show(!reveal);
+    }
+    menu.onchange=()=>show(false);
+    show(false);
+  })();
+
+  (() => {
     const {run}=Symbolic.unitaryLamps(SK_NUMBERS);
     const menu=el("utyMode"),candidate=el("utyNumber");
     function show(){

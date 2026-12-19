@@ -3667,3 +3667,55 @@ ShowFit Both49 Card61 none use13 use41 →* use41
 [试一试 61](https://tertiozhang.github.io/algebra-in-sk/#numbers/unitary-lamps)。它也通过了，因为它比 25 多 36，而 36 正好能被 4 和 9 整除。65 却通不过，虽然它确实是表里的一项乘积，但给出它的 13 没能通过第二种余数检查。
 
 这里的六个位置专门为这七张卡选取。对其他数，直接照搬这些位置可能出错。[一般证明](../../research/unitary_lamps.md)说明怎样只用互素分拆和一类灯来表达余数相同。让所有适用的素数都参与检验，就能把完整乘法定义出来。
+
+<a id="split-overlaps"></a>
+## 89 · 两两都有一个，三个也有吗？
+
+```text
+SideA   = [a b c] a
+SideB   = [a b c] b
+SideC   = [a b c] c
+AskAB   = LampPut SideA (LampPut SideB Dark)
+AskABC  = LampPut SideA (LampPut SideB (LampPut SideC Dark))
+MoreOne = S (S (K S) K)
+HitPlus = [q x n] EveryLit q x (MoreOne n) n
+Shared  = [q l] l (HitPlus q) (K (S K K))
+RRR     = [i] i Dark Dark Dark
+RLL     = [i] i Dark Lit Lit
+LRL     = [i] i Lit Dark Lit
+LLR     = [i] i Lit Lit Dark
+LLL     = [i] i Lit Lit Lit
+LRR     = [i] i Lit Dark Dark
+RLR     = [i] i Dark Lit Dark
+RRL     = [i] i Dark Dark Lit
+DeckA   = LampPut RRR (LampPut RLL (LampPut LRL (LampPut LLR Dark)))
+DeckB   = LampPut LLL (LampPut LRR (LampPut RLR (LampPut RRL Dark)))
+```
+
+把 210 拆成 2、3、5、7 四块。每次把这些块分成左右两堆，各堆里的数乘起来。左右两边自然互素。换成 60 时，在分解 2 × 2 × 3 × 5 中，两个 2 必须一起走，所以只有 4、3、5 三块。
+
+在 210 上做 A、B、C 三次分拆。下面每个格子只写左边的乘积，右边由剩下的块组成。
+
+| 方案 | A | B | C |
+|---|---|---|---|
+| DeckA | 35 = 5 × 7 | 21 = 3 × 7 | 15 = 3 × 5 |
+| DeckB | 6 = 2 × 3 | 10 = 2 × 5 | 14 = 2 × 7 |
+
+如果有人只告诉你每次左边有几块，以及每两次共同选到了几块，你能分辨这两种方案吗？每次都是两块，每对都恰好重叠一块。再问三次共同选中的有几块，差别就出来了。
+
+每块都有一条记录。L 表示去了左边，R 表示去了右边。例如，DeckA 中的 3 在 A 的右边、B 和 C 的左边，记成 RLL。第 86 课的 Lit 和 Dark 在这里分别代表左和右。AskAB 选前两个位置，AskABC 选全部三个。EveryLit 检查选中的位置是否全是 L。每遇到一条符合的记录，HitPlus 就增加一次动作。
+
+```text
+Shared AskAB  DeckA f x →* f x
+Shared AskAB  DeckB f x →* f x
+Shared AskABC DeckA f x →* x
+Shared AskABC DeckB f x →* f x
+```
+
+结果里 f 出现几次，就有几块符合。两个方案在前两次分拆中都重叠一块。问到全部三次时，一个返回零，另一个返回一。后一种方案中，共同的那一块是 2。
+
+**能省掉最后一问吗？** [切换到 30](https://tertiozhang.github.io/algebra-in-sk/#numbers/split-overlaps)。左边依次为 5、3、15。前两次没有共同的块，所以三次也不可能有。这次只靠两两比较就能确定结果。
+
+更一般地，假如已知块的总数，且最多只有三种不同的左右记录，无论做多少次分拆，单项和两两重叠都能还原每种记录出现几次。允许四种，210 就给出了反例。能恢复的是记录和次数，哪一块叫 2 仍需要别的信息。
+
+[一般证明和选题方法](../../research/split_overlaps.md)解释了为什么前面的回答能帮助我们跳过许多后面的问题。

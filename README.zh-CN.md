@@ -158,6 +158,8 @@
 
 [加一为什么要记住 36 种状态？](book/zh/natural-numbers.md#prime-successor) · [哪些素因子信息能用有限状态保留](research/prime_successor.md)
 
+[两两都有一个，三个也有吗](book/zh/primes.md#split-overlaps) · [互素分拆的还原与提问次数](research/split_overlaps.md) · [比较 210 的两种方案](https://tertiozhang.github.io/algebra-in-sk/#numbers/split-overlaps)
+
 [只给互素的乘法，能算 5 × 5 吗](book/zh/primes.md#unitary-lamps) · [互素分拆与后继灯如何定义算术](research/unitary_lamps.md) · [试着替换第二个 5](https://tertiozhang.github.io/algebra-in-sk/#numbers/unitary-lamps)
 
 [看起来是平方，为什么后来又变了](book/zh/primes.md#finite-views) · [稳定猜测与保证停机](research/finite_views.md) · [揭开隐藏的约数](https://tertiozhang.github.io/algebra-in-sk/#numbers/finite-views)
@@ -755,7 +757,7 @@ python3 -B verify.py
 
 试运行 `python3 -B research/synthesize.py k 'k=K' --body 1 --all`。待求算子 `k` 和基本组合子 `K` 分属不同类型，只有 `k = K` 通过。若没有声明 `k` 待求，它就是自由变量。
 
-`verify.py` 运行 387 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 运行 388 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 
