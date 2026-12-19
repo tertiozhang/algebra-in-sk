@@ -2603,3 +2603,31 @@ Uniqueness is relative to the numbers in your hand. For example 22 also equals 3
 **Why start with ordinary numbers?** In an equally spaced row of primes, number the positions from 0. The value at each position is the start plus the position times the step. Adding two values counts the start twice. The rest depends only on the sum of the positions. Two pairs of positions give the same sum exactly when the corresponding prime pairs do. In our small example the four primes are 7 + 2 × position at positions 0, 2, 5 and 6. Here only the selected positions need to be prime.
 
 [Add 179 at stop 5](https://tertiozhang.github.io/algebra-in-sk/#numbers/unique-sums) · [Why eight numbers stop at twenty](../../research/unique_sums.md)
+
+<a id="inside-sums"></a>
+## 62 · Why look back after filling a gap?
+
+```text
+HasPair  = [l t] ScanSum l t empty ([a b] once) twiceOrMore
+WithFour = Cons (Pair 0 4) (Cons (Pair 2 4) (Cons (Pair 4 4) Pairs02))
+WithSix  = Cons (Pair 0 6) (Cons (Pair 2 6) (Cons (Pair 6 6) Pairs02))
+```
+
+Use the lists and `ScanSum` from [Lesson 61](#unique-sums). `HasPair` reports only the number of matches, stopping the count at two. `WithFour` and `WithSix` extend the pair list for 0 and 2 with all pairs involving the new number.
+
+Here is an extra rule for this game. Choose nonnegative integers. The targets run from 0 in steps of 2 up to twice the largest number chosen. Each target must have exactly one pair. With 0 and 2 in place, we have 0, 2 and 4. To go further we need 6.
+
+```text
+HasPair Pairs02 4  →* once
+HasPair Pairs02 6  →* empty
+HasPair WithFour 6 →* once
+HasPair WithFour 4 →* twiceOrMore
+HasPair WithSix 6  →* once
+HasPair WithSix 4  →* once
+```
+
+Adding 4 makes 6 as 2 + 4. Look back at 4, though. Both 2 + 2 and 0 + 4 now work. No later addition can fix this. Adding 6 keeps the old pair for 4 and also gives 8 and 12. The gap at 10 can now be filled by adding 5 for 5 + 5. We have recovered 0, 2, 5 and 6, the positions of the four primes in the previous lesson.
+
+**Why try only 3, 4 and 6?** The smaller number in a pair for 6 can only be 0, 1, 2 or 3. Adding 1 would make 1 + 1 compete with 0 + 2. This leaves 0 + 6, 2 + 4 and 3 + 3.
+
+There is no need to set a largest allowed number in advance. At the first gap, earlier pairs restrict our next move. Following every branch gives exactly 15 complete arrangements. Allowing marks between grid points requires a separate argument. [Classification and proof](../../research/inside_sums.md)

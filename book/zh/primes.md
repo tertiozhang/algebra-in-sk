@@ -2603,3 +2603,31 @@ ScanSum WithOne 2 none FirstNum many →* many
 **为什么可以先玩普通数的游戏？** 在一排等间距的素数中，挑对应位置的数。位置从 0 数起，每个数都是起点加上位置乘步长。两个数相加，起点算了两次，剩下的只看位置之和。所以位置的两种配对碰到一起，对应的素数也会碰到一起，反过来也成立。上面的四个素数正是 7 + 2 × 位置，所选位置是 0、2、5、6。这一小例只要求选中的位置落在素数上。
 
 [试试第 5 站添上 179](https://tertiozhang.github.io/algebra-in-sk/#numbers/unique-sums) · [为什么八个数最多走二十站](../../research/unique_sums.md)
+
+<a id="inside-sums"></a>
+## 62 · 补了一个空，为什么还得回头看？
+
+```text
+HasPair  = [l t] ScanSum l t empty ([a b] once) twiceOrMore
+WithFour = Cons (Pair 0 4) (Cons (Pair 2 4) (Cons (Pair 4 4) Pairs02))
+WithSix  = Cons (Pair 0 6) (Cons (Pair 2 6) (Cons (Pair 6 6) Pairs02))
+```
+
+沿用[上一节](#unique-sums)的清单和 `ScanSum`。`HasPair` 只读出没有、恰好一种、至少两种。`WithFour` 和 `WithSix` 分别把 4 或 6 加进原来的 0、2，清单里要补齐所有新配对。
+
+这次先玩一个有额外要求的游戏。只能放非负整数，目标从 0 开始，每次加 2，一直到最大数的两倍。每站都得恰好有一种配对。放好 0 和 2 后，0、2、4 都有了。要继续就得凑 6。
+
+```text
+HasPair Pairs02 4  →* once
+HasPair Pairs02 6  →* empty
+HasPair WithFour 6 →* once
+HasPair WithFour 4 →* twiceOrMore
+HasPair WithSix 6  →* once
+HasPair WithSix 4  →* once
+```
+
+添 4 可以用 2 + 4 凑出 6。可是回头一看，原来的 4 既能用 2 + 2，又能用 0 + 4。以后再添多少数也救不了这一支。添 6 则保住了 4，还顺手得到了 8 和 12。现在缺 10，添 5 就能用 5 + 5 补上。拿到的 0、2、5、6 正是上一节四个素数的位置。
+
+**为什么只用试添 3、4、6？** 凑 6 的小头只能是 0、1、2、3。如果以前没有 1，现在再放，1 + 1 就会和 0 + 2 冲突。剩下三种配对是 0 + 6、2 + 4、3 + 3。
+
+这个办法不用先规定最多能放多大的数。每次找第一个空位，已经填好的地方会限制下一步。把所有分支走完，恰好有 15 组完整摆法。要是还允许把数放在格子之间，就得另算。[分类和证明](../../research/inside_sums.md)
