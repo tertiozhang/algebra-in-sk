@@ -2172,3 +2172,35 @@ Sign 7 K f x →* f x
 ```
 
 We wrote the two rows and branches by hand for this lesson. For the [nine variables in the prime interval argument](../../research/dual_goals.md), a program computes the test points from the assumptions. [Try 316](https://tertiozhang.github.io/algebra-in-sk/#numbers/dual-goals), then check D ≥ 0 to see a proof take the place of the counterexample.
+
+<a id="prime-layers"></a>
+## 51 · Counting repeated contributions in layers
+
+```text
+Vote = [a b h] Pick (Add b h) a 1 Zero
+Stack = [a b] Add (Vote a b 0) (Add (Vote a b 1) (Vote a b 2))
+TrialGaps = Cons (Item 24 5) (Cons (Item 31 5) (Cons (Item 67 29) Zero))
+```
+
+Imagine three votes for and three votes against. Each voter may abstain. Let a count the votes cast for and b the votes cast against. Cancel one vote of each kind at a time. To count the votes for that remain, we only need three questions.
+
+| Three votes for, one against | Question | Answer |
+|---|---|---|
+| First layer | Is 1 less than 3? | Yes |
+| Second layer | Is 1 + 1 less than 3? | Yes |
+| Third layer | Is 1 + 2 less than 3? | No |
+
+Using `Pick` from [Lesson 48](#prime-cover), `Vote a b h` returns 1 if b + h is less than a and 0 otherwise. `Stack` adds the three answers.
+
+```text
+Vote 3 1 0 f x →* f x
+Vote 3 1 1 f x →* f x
+Vote 3 1 2 f x →* x
+Stack 3 1 f x →* f (f x)
+Stack 1 2 f x →* x
+Tally TrialGaps f x →* f (f x)
+```
+
+In the [prime interval argument](../../research/prime_layers.md), the same prime power can occur in three positive and three negative tables. We need an upper bound on its contribution, so we can replace negative totals by zero after cancellation. Each layer now has just two possibilities, present or absent. The gap selector from Lesson 48 works unchanged.
+
+We can simplify the inputs too. Skip a gap if 77 times its width exceeds 13 times its start. Dividing both inputs by the same positive number preserves the answer. Thus (168,35), (248,40) and (536,232) shrink to the three pairs in `TrialGaps`. The first and third pass, so `Tally` returns 2.

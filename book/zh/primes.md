@@ -2172,3 +2172,35 @@ Sign 7 K f x →* f x
 ```
 
 这里我们手工写出了这道题的两个反例和分支。换成[素数区间证明里的九个变量](../../research/dual_goals.md)，程序可以从前提算出要试哪些数。[打开演示](https://tertiozhang.github.io/algebra-in-sk/#numbers/dual-goals)，选 316，再勾选 D ≥ 0，看看反例怎样换成一份证明。
+
+<a id="prime-layers"></a>
+## 51 · 把重复计数拆成几层
+
+```text
+Vote = [a b h] Pick (Add b h) a 1 Zero
+Stack = [a b] Add (Vote a b 0) (Add (Vote a b 1) (Vote a b 2))
+TrialGaps = Cons (Item 24 5) (Cons (Item 31 5) (Cons (Item 67 29) Zero))
+```
+
+设有三张加分票和三张减分票，每张票可以投一次，也可以弃权。a 是投出的加分票数，b 是投出的减分票数。先让一张减分票抵掉一张加分票。只关心还剩几张加分票时，最多需要问三个问题。
+
+| 投出 3 张加分票、1 张减分票 | 要问的问题 | 答案 |
+|---|---|---|
+| 第一层 | 1 小于 3 吗 | 是 |
+| 第二层 | 1 + 1 小于 3 吗 | 是 |
+| 第三层 | 1 + 2 小于 3 吗 | 否 |
+
+沿用[第 48 节](#prime-cover)的 `Pick`，`Vote a b h` 在 b + h 小于 a 时给出 1，否则给出 0。`Stack` 把三层的结果相加。
+
+```text
+Vote 3 1 0 f x →* f x
+Vote 3 1 1 f x →* f x
+Vote 3 1 2 f x →* x
+Stack 3 1 f x →* f (f x)
+Stack 1 2 f x →* x
+Tally TrialGaps f x →* f (f x)
+```
+
+在[这次素数证明](../../research/prime_layers.md)里，同一个素数幂可能在三张加分表和三张减分表里重复出现。我们要估计它最多贡献多少，所以可以在抵消后把负分当成零。逐层看，每一层又只有出现和缺席两种情况。第 48 节挑选空档的算子可以原样再用。
+
+还有一个简化。空档值得跳过的条件是 77 乘以长度大于 13 乘以起点。把两项同时除以同一个正数，答案不变。于是 (168,35)、(248,40)、(536,232) 可以缩成上面 `TrialGaps` 的三对数。第一对和第三对通过，所以 `Tally` 得到 2。
