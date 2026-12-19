@@ -2558,3 +2558,48 @@ The first line says skipping 29 can work. The second says skipping 47 as well ca
 The first two rows each require one coin and cannot share one. The last three need at least two coins because none occurs in all three rows. The two parts share no coins. This forces at least four denominations. The search from the previous lesson finds 47, 53, 59 and 79, which suffice.
 
 [Try the 165 triples](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-prune) · [Why monotonicity alone needs five tests](../../research/prime_prune.md)
+
+<a id="unique-sums"></a>
+## 61 · One pair at every stop
+
+```text
+NoSum    = [z u m] z
+AddHit   = [a b r z u m] r (u a b) (K (K m)) m
+CheckSum = [t q r] q ([a b] Equal (SumNat a b) t (AddHit a b r) r)
+ScanSum  = [l t] l (CheckSum t) NoSum
+Pairs02  = Cons (Pair 0 0) (Cons (Pair 0 2) (Cons (Pair 2 2) Zero))
+WithOne  = Cons (Pair 1 1) (Cons (Pair 0 1) (Cons (Pair 1 2) Pairs02))
+FirstNum = [a b] a f x
+LastNum  = [a b] b f x
+```
+
+Use `Pair` and `Equal` from [Lesson 49](#linear-check) and `SumNat` from [Lesson 56](#sieve-limit). `Cons` puts an item at the front of a list. Here `Zero` is the empty list.
+
+Take just 0 and 2. Choose two numbers to add, allowing the same number twice. Swapping them gives the same pair. `Pairs02` lists the three possibilities. `ScanSum` adds each pair and compares the result with the target. `NoSum` starts with no matches. `AddHit` remembers the first match and switches to “many” at the second. The last three inputs tell it what to do with no match, one match or many.
+
+```text
+ScanSum Pairs02 2 none FirstNum many →* x
+ScanSum Pairs02 2 none LastNum many →* f (f x)
+ScanSum Pairs02 1 none FirstNum many →* none
+ScanSum WithOne 2 none FirstNum many →* many
+```
+
+The first two lines read out 0 and 2. The only way to make 2 is 0 + 2. The third line says we cannot make 1. In the fourth line we allow 1 as well. Now 2 has another representation, 1 + 1. This is why the [previous lesson](#prime-prune) cannot simply try every option at once here.
+
+Play the same game with the primes 7, 11, 17 and 19. Start at 14 and move forward by 4 each time. How many stops can we visit?
+
+| Target | Only pair |
+|---:|---|
+| 14 | 7 + 7 |
+| 18 | 7 + 11 |
+| 22 | 11 + 11 |
+| 26 | 7 + 19 |
+| 30 | 11 + 19 |
+| 34 | 17 + 17 |
+| 38 | 19 + 19 |
+
+Uniqueness is relative to the numbers in your hand. For example 22 also equals 3 + 19, but we have no 3. These four numbers give seven stops. Even changing all four numbers, the start and the step cannot give eight.
+
+**Why start with ordinary numbers?** In an equally spaced row of primes, number the positions from 0. The value at each position is the start plus the position times the step. Adding two values counts the start twice. The rest depends only on the sum of the positions. Two pairs of positions give the same sum exactly when the corresponding prime pairs do. In our small example the four primes are 7 + 2 × position at positions 0, 2, 5 and 6. Here only the selected positions need to be prime.
+
+[Add 179 at stop 5](https://tertiozhang.github.io/algebra-in-sk/#numbers/unique-sums) · [Why eight numbers stop at twenty](../../research/unique_sums.md)

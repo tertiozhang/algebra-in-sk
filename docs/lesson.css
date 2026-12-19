@@ -1762,3 +1762,6 @@
 #pcashObjections { list-style:none; padding:0; display:grid; gap:.4rem }
 #pcashObjections li { padding:.65rem; border-radius:.5rem; background:#f5f6fa; color:#495673 }
 #pcashObjections .refuted { background:#fff0e4; color:#963d0c; font-weight:600 }
+
+#uqsumPos { display:block; width:100%; accent-color:#5146c7; margin:.65rem 0 }
+#uqsumAnswer { padding:.9rem; border-radius:.55rem; background:#eeedff; color:#383496; font:1.2rem/1.6 Georgia,serif }

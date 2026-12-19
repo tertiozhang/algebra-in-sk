@@ -33,6 +33,7 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("prime-bridge"));
   assert.ok(ids.has("prime-affine"));
   assert.ok(ids.has("prime-monomials"));
+  assert.ok(ids.has("unique-sums"));
   assert.ok(ids.has("prime-coins"));
   assert.ok(ids.has("three-reciprocals"));
   assert.ok(ids.has("sieve-cutoff"));
@@ -61,6 +62,23 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("strict-means"));
   assert.ok(ids.has("proof-words"));
   assert.ok(ids.has("hidden-proof"));
+}
+
+{
+  const {run}=Symbolic.uniqueSums(SK_NUMBERS);
+  const lengths=[1,3,5,7,9,12,15,20];
+  for(let k=1;k<=8;k++)for(const add of (k===8?[false,true]:[false])){
+    for(let i=0;i<lengths[k-1];i++){
+      const r=run(k,i,add);
+      const pairs=r.primes.flatMap((x,j)=>r.primes.slice(j).filter(y=>x+y===r.target).map(y=>[x,y]));
+      assert.equal(r.length,lengths[k-1]);
+      assert.equal(r.kind,pairs.length===1?"unique":"many");
+      if(!add)assert.equal(r.kind,"unique");
+      if(r.kind==="unique")assert.equal(r.pair.join(","),pairs[0].join(","));
+    }
+  }
+  assert.equal(run(8,4,true).kind,"many");
+  assert.throws(()=>run(4,7,false),/position/);
 }
 
 {

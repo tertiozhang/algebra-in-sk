@@ -2558,3 +2558,48 @@ SearchBag 4 Need19 3 →* skip (keep (keep (keep end)))
 前两行各要留一种，互相不能借用。后三行也得至少留两种，因为没有一个数同时出现在这三行中。两部分又没有共同面额，所以至少要四种。上节的搜索方法找到 47、53、59、79，刚好够。
 
 [逐个试这 165 种搭配](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-prune) · [为什么只知道单调性时四次试验不够](../../research/prime_prune.md)
+
+<a id="unique-sums"></a>
+## 61 · 每一站恰好有一种配对
+
+```text
+NoSum    = [z u m] z
+AddHit   = [a b r z u m] r (u a b) (K (K m)) m
+CheckSum = [t q r] q ([a b] Equal (SumNat a b) t (AddHit a b r) r)
+ScanSum  = [l t] l (CheckSum t) NoSum
+Pairs02  = Cons (Pair 0 0) (Cons (Pair 0 2) (Cons (Pair 2 2) Zero))
+WithOne  = Cons (Pair 1 1) (Cons (Pair 0 1) (Cons (Pair 1 2) Pairs02))
+FirstNum = [a b] a f x
+LastNum  = [a b] b f x
+```
+
+沿用[第 49 节](#linear-check)的 `Pair`、`Equal` 和[第 56 节](#sieve-limit)的加法 `SumNat`。`Cons` 把一项放到清单最前面，`Zero` 在这里表示空清单。
+
+只给你 0 和 2。取两个数相加，可以取两次同一个数，交换次序只算一种。`Pairs02` 把三种配对全列出来了。`ScanSum` 给每对做加法，与目标比较。`NoSum` 先记为没有。`AddHit` 第一次遇到相等就记下这一对，第二次就改记为有多种。最后给它三个出口，依次处理没有、恰好一种、有多种。
+
+```text
+ScanSum Pairs02 2 none FirstNum many →* x
+ScanSum Pairs02 2 none LastNum many →* f (f x)
+ScanSum Pairs02 1 none FirstNum many →* none
+ScanSum WithOne 2 none FirstNum many →* many
+```
+
+前两行分别读出 0 和 2，所以凑成 2 的唯一办法是 0 + 2。第三行说凑不出 1。第四行把 1 也放进来，结果 2 有了新办法 1 + 1。可见[上一节](#prime-prune)的“全选试试看”不能直接用在这里。
+
+现在玩一个素数游戏。从 7、11、17、19 中挑两个，规则相同。从 14 开始每次加 4，看看能走几站。
+
+| 目标 | 唯一配对 |
+|---:|---|
+| 14 | 7 + 7 |
+| 18 | 7 + 11 |
+| 22 | 11 + 11 |
+| 26 | 7 + 19 |
+| 30 | 11 + 19 |
+| 34 | 17 + 17 |
+| 38 | 19 + 19 |
+
+这里的“唯一”只在手上的数里判断。比如 22 还可以写成 3 + 19，可手上没有 3。这四个数做到了七站。即使随意换四个数，改变起点和步长，也到不了八站。
+
+**为什么可以先玩普通数的游戏？** 在一排等间距的素数中，挑对应位置的数。位置从 0 数起，每个数都是起点加上位置乘步长。两个数相加，起点算了两次，剩下的只看位置之和。所以位置的两种配对碰到一起，对应的素数也会碰到一起，反过来也成立。上面的四个素数正是 7 + 2 × 位置，所选位置是 0、2、5、6。这一小例只要求选中的位置落在素数上。
+
+[试试第 5 站添上 179](https://tertiozhang.github.io/algebra-in-sk/#numbers/unique-sums) · [为什么八个数最多走二十站](../../research/unique_sums.md)

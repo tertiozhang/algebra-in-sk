@@ -4950,6 +4950,37 @@
   })();
 
   (() => {
+    const {run,cases,scan}=Symbolic.uniqueSums(SK_NUMBERS);
+    const ui=id=>el("uqsum"+id),size=ui("Size"),pos=ui("Pos"),add=ui("Add");
+    cases.forEach((c,i)=>size.add(new Option(i+1,i+1)));
+    function show(){
+      const r=run(Number(size.value),Number(pos.value)-1,add.checked);
+      ui("Count").textContent=pos.value+" of "+r.length;
+      ui("List").textContent=r.primes.join(", ");
+      const sums=[];
+      if(r.kind==="unique")sums.push(r.pair.join(" + "));
+      else r.primes.forEach((x,j)=>r.primes.slice(j).forEach(y=>{
+        if(x+y===r.target)sums.push(x+" + "+y);
+      }));
+      ui("Answer").textContent=(r.kind==="unique"?"Unique":r.kind==="many"?"Collision":"Missing")+" · "+[r.target,...sums].join(" = ");
+      ui("Steps").textContent=r.steps.toLocaleString("en-US")+" S/K reductions. "+(size.value==="8"?"Toggle 179 at stop 5.":"This is a longest progression for this set size.");
+    }
+    function choose(){
+      pos.max=cases[Number(size.value)-1][0];
+      pos.value=size.value==="8"?5:1;
+      pos.disabled=size.value==="1";
+      add.checked=false;
+      add.disabled=size.value!=="8";
+      show();
+    }
+    ui("Code").textContent="Scan := "+scan;
+    size.onchange=choose;
+    pos.oninput=add.onchange=show;
+    size.value="8";
+    choose();
+  })();
+
+  (() => {
     const {run,find,prune,proof}=Symbolic.primeCoins(SK_NUMBERS);
     const ui=id=>el("pcash"+id);
     function draw(){

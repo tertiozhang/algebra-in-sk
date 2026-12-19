@@ -3131,6 +3131,24 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="unique-sums" aria-labelledby="uqsumTitle">
+          <h2 id="uqsumTitle">One prime pair at every stop</h2>
+          <p>Choose a set of primes. Every stop in this progression has exactly one unordered pair from the set. A prime may pair with itself.</p>
+          <div class="logicInputs">
+            <label>Set size <select id="uqsumSize"></select></label>
+            <label id="uqsumEdit"><input type="checkbox" id="uqsumAdd"> Add 179</label>
+          </div>
+          <p id="uqsumList"></p>
+          <label for="uqsumPos">Stop · <output id="uqsumCount"></output></label>
+          <input id="uqsumPos" type="range" min="1" max="20" value="5" step="1">
+          <div role="status" id="uqsumAnswer"></div>
+          <p id="uqsumSteps"></p>
+          <details><summary>How does the check work?</summary>
+            <p>The browser lists all unordered pairs, shifting and scaling the numbers to keep them small. SK adds, compares and returns the only pair or reports a collision. On a collision the browser lists the matching pairs for inspection.</p>
+            <pre class="skline" id="uqsumCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/unique_sums.md">Why eight primes cannot cover 21 stops uniquely</a>
+        </section>
         <section class="logicLab" id="prime-prune" aria-labelledby="pcashProof">
           <h2 id="pcashProof">Five tests rule out 165 triples</h2>
           <p>Starting at 29, five coins are required. Can three more denominations cover the remaining totals? Move through all triples from the eleven options.</p>
