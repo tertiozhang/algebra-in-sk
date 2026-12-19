@@ -3131,6 +3131,27 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="tree-copies" aria-labelledby="tcTitle">
+          <h2 id="tcTitle">Design a branch operator</h2>
+          <p>Use the same input tree X in several places. Choose the outputs on A, B and C. Their opposites are D, E and F respectively. G is its own opposite and must map to G.</p>
+          <div class="logicInputs"><label>Uses of X <select id="tcSign">
+            <option value="even">Even · Same output on opposites</option><option value="odd">Odd · Opposite outputs</option>
+          </select></label></div>
+          <div id="tcChoices"></div>
+          <div id="tcPresets">
+            <button type="button" id="tcFold">Forget signs</button>
+            <button type="button" id="tcDouble">Graft X to X</button>
+            <button type="button" id="tcSwap">Swap B and C</button>
+          </div>
+          <p id="tcResult" role="status"></p>
+          <div id="tcSolution">
+            <pre id="tcExpr" class="skline"></pre>
+            <p>Each pair (u v) joins the roots and keeps the root of u. A dot is a new vertex. Each X stands for a fresh copy of the same input.</p>
+            <div id="tcReplay" aria-label="Seven SK reductions"></div>
+            <p id="tcSteps"></p>
+          </div>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/tree_copies.md">Why four uses suffice and some requests are impossible</a>
+        </section>
         <section class="logicLab" id="tree-states" aria-labelledby="tsTitle">
           <h2 id="tsTitle">When can one branch replace another?</h2>
           <p>Start with the same two divisors, 6 and 15. Choose the end or the middle as the root. Both scores start at −1. Add a parent to the highlighted root and watch the answers separate.</p>

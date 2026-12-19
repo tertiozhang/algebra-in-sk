@@ -3189,3 +3189,44 @@ The first two lines differ only in their parentheses. One chain connects at an e
 To decide if two branches are interchangeable, remember two answers. Read the score now and again with one new parent. If both answers match, the scores will agree after every further graft. The last line gives a shortcut. When TreeG is on the left we can leave the right input open.
 
 [Add a parent](https://tertiozhang.github.io/algebra-in-sk/#numbers/tree-states) · [Why seven states suffice and are necessary](../../research/tree_states.md)
+
+<a id="tree-copies"></a>
+## 78 · Using a branch twice
+
+```text
+TwiceTree = [x] Graft x x
+KeepAxis  = [x] Graft x (Graft (NewRoot (Graft (NewRoot x) x)) (NewRoot x))
+```
+
+Keep the [seven states from the last lesson](#tree-states). Graft joins the two roots and keeps the left one. NewRoot adds a parent. Now write the same x in two places. You choose the input once. Both places get branches of the same shape. Give the second copy fresh prime names so the result is still a tree.
+
+Read a state twice, first as it stands and then after adding a parent. Call two states opposites if both readings have opposite signs with the same magnitude. Zero is its own opposite.
+
+| State | Readings | Opposite | Its readings |
+|---|---|---|---|
+| A | 0, +1 | D | 0, −1 |
+| B | +1, −1 | E | −1, +1 |
+| C | −1, 0 | F | +1, 0 |
+| G | 0, 0 | G | 0, 0 |
+
+TwiceTree grafts a copy of a tree onto itself. A and D start out different, yet both become B. Check the graft table in the previous lesson. The first entry of the first row and the fourth entry of the fourth row both give B.
+
+```text
+TwiceTree TreeA →* TreeB
+TwiceTree TreeD →* TreeB
+TwiceTree TreeB →* TreeG
+TwiceTree TreeC →* TreeC
+KeepAxis TreeA →* TreeA
+KeepAxis TreeD →* TreeA
+KeepAxis TreeB →* TreeB
+KeepAxis TreeE →* TreeB
+KeepAxis TreeC →* TreeC
+KeepAxis TreeF →* TreeC
+KeepAxis TreeG →* TreeG
+```
+
+Now set a target. Merge each opposite pair, keeping A, B and C as the three representatives. Leave G alone. The program found KeepAxis above. Count the occurrences of x in its body.
+
+One and three uses both fail. With an odd number of uses, opposite inputs still give opposite outputs. Two uses can merge opposites but cannot keep all three chosen representatives. Four uses suffice. We count occurrences in the graft expression. You still supply x only once.
+
+[Choose another target](https://tertiozhang.github.io/algebra-in-sk/#numbers/tree-copies) · [Why four uses suffice](../../research/tree_copies.md)

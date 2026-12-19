@@ -1794,6 +1794,14 @@
 #mchainLines .chosen { color:white; background:#5045bd }
 #mchainLines .partner { color:white; background:#126953 }
 
+#tcChoices, #tcPresets, #tcReplay { display:flex; flex-wrap:wrap; gap:.5rem; margin:1rem 0 }
+#tcChoices label { font-weight:650 }
+#tcChoices select { padding:.4em; font:inherit; background:#fff; color:#302896; border:1px solid #b7bbd4; border-radius:.4em }
+#tcPresets button { background:#ecebff; color:#373092; padding:.5rem .75rem; border:0; border-radius:.5rem; font:inherit; cursor:pointer }
+#tcPresets button:hover { background:#dcd9ff }
+#tcReplay span { background:#e1f6ef; color:#145744; border-radius:.4rem; padding:.35rem .55rem; white-space:nowrap }
+#tcResult { color:#373092; font-weight:700 }
+#tcSign, #tree-copies .logicInputs label { max-width:100%; min-width:0 }
 #tsDisplay { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:1rem; margin:1rem 0 }
 #tsGraph { display:block; width:100%; max-width:22rem; margin:auto; background:#f5f6fb; border-radius:.75rem }
 #tsGraph line { stroke:#8d89d6; stroke-width:2.5 }

@@ -65,6 +65,23 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const {run,solve}=Symbolic.treeCopies(SK_NUMBERS);
+  assert.equal(solve("ABC","even").k,4);
+  assert.equal(solve("ABC","odd").k,1);
+  assert.equal(solve("BGC","even").expr,"(X X)");
+  assert.equal(solve("ACB","odd"),null);
+  assert.equal(solve("GGA","odd").k,3);
+  const seen=new Set();
+  [25,109,151,151].forEach((n,i)=>{
+    const keys=Object.keys(SK_NUMBERS.treeCopies.levels[i+1]);
+    assert.equal(keys.length,n);
+    for(const key of keys)seen.add(run(key,i+1).outputs);
+  });
+  assert.equal(seen.size,301);
+  assert.throws(()=>run("ABC",0),/target/);
+}
+
+{
   const {run}=Symbolic.treeStates(SK_NUMBERS);
   const trees=[[],[[]],[[[]]],[[[[],[]]]],[[],[]],[[[],[]]],[[],[[]]]];
   const scores=[0,1,-1,0,-1,1,0];

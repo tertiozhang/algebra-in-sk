@@ -4950,6 +4950,47 @@
   })();
 
   (() => {
+    const {solve}=Symbolic.treeCopies(SK_NUMBERS);
+    const ui=id=>el("tc"+id),labels=Array.from("ABCDEFG");
+    const picks=labels.slice(0,3).map(x=>{
+      const label=document.createElement("label"),pick=document.createElement("select");
+      label.textContent=x+" → ";
+      pick.setAttribute("aria-label","Output for "+x);
+      labels.forEach(y=>pick.add(new Option(y,y)));
+      pick.onchange=show;
+      label.append(pick);
+      ui("Choices").append(label);
+      return pick;
+    });
+    function show(){
+      const res=solve(picks.map(p=>p.value).join(""),ui("Sign").value);
+      ui("Solution").hidden=!res;
+      if(!res){
+        ui("Result").textContent="Impossible at every copy count. Without a G output on A, B or C, the three pairs must rotate together. They cannot be swapped or merged.";
+        return;
+      }
+      ui("Result").textContent="Fewest uses with this parity · "+res.k;
+      ui("Expr").textContent=res.expr;
+      ui("Replay").replaceChildren(...labels.map((s,i)=>{
+        const mark=document.createElement("span");
+        mark.textContent=s+" → "+res.outputs[i];
+        return mark;
+      }));
+      ui("Steps").textContent="All seven inputs verified · "+res.steps+" S/K reductions";
+    }
+    function preset(key,sign){
+      picks.forEach((p,i)=>{p.value=key[i];});
+      ui("Sign").value=sign;
+      show();
+    }
+    ui("Sign").onchange=show;
+    ui("Fold").onclick=()=>preset("ABC","even");
+    ui("Double").onclick=()=>preset("BGC","even");
+    ui("Swap").onclick=()=>preset("ACB","odd");
+    preset("ABC","even");
+  })();
+
+  (() => {
     const {run,graft,read}=Symbolic.treeStates(SK_NUMBERS);
     const ui=id=>el("ts"+id),row=ui("Row"),svg=ui("Graph");
     const trees=[

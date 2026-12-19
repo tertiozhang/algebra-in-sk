@@ -3189,3 +3189,44 @@ Graft TreeG unfilled →* TreeG
 判断能不能互换，只要记住两个答案。一个是现在的系数，另一个是加一个新根后的系数。两个答案都一样，以后怎样接枝，系数都一样。最后一行还有个捷径。左边已经是 TreeG 时，右边可以先空着。
 
 [试着加一个新根](https://tertiozhang.github.io/algebra-in-sk/#numbers/tree-states) · [为什么七种状态刚好够用](../../research/tree_states.md)
+
+<a id="tree-copies"></a>
+## 78 · 同一个分枝用两次
+
+```text
+TwiceTree = [x] Graft x x
+KeepAxis  = [x] Graft x (Graft (NewRoot (Graft (NewRoot x) x)) (NewRoot x))
+```
+
+沿用[上节课的七种状态](#tree-states)。Graft 把两棵树的根连起来，保留左边的根。NewRoot 加一个新根。现在把同一个 x 写在两个位置。你只选一次输入，两处就有了相同形状的分枝。为了让结果仍然是一棵树，第二份用新的素数标记。
+
+试着看一个状态的两次读数。第一次直接读，第二次加一个新根再读。如果两次读数都正负相反，我们称这两个状态互为相反状态。零的相反数还是零。
+
+| 状态 | 两次读数 | 相反状态 | 它的两次读数 |
+|---|---|---|---|
+| A | 0，+1 | D | 0，−1 |
+| B | +1，−1 | E | −1，+1 |
+| C | −1，0 | F | +1，0 |
+| G | 0，0 | G | 0，0 |
+
+TwiceTree 只做一件事，把一棵树接到它的一份副本上。A 和 D 本来不同，这样接好以后却同样变成 B。可以直接翻看上节的接枝表，第一行选第一格，第四行选第四格，得到的都是 B。
+
+```text
+TwiceTree TreeA →* TreeB
+TwiceTree TreeD →* TreeB
+TwiceTree TreeB →* TreeG
+TwiceTree TreeC →* TreeC
+KeepAxis TreeA →* TreeA
+KeepAxis TreeD →* TreeA
+KeepAxis TreeB →* TreeB
+KeepAxis TreeE →* TreeB
+KeepAxis TreeC →* TreeC
+KeepAxis TreeF →* TreeC
+KeepAxis TreeG →* TreeG
+```
+
+现在反过来出题。我们想把每对相反状态都合成一类，保留 A、B、C 作为三类的代表，G 仍然是 G。上面的 KeepAxis 是程序找到的一个解。数一数右边出现了几个 x。
+
+一次不行，三次也不行。奇数次遇到相反输入，输出仍然互为相反。两次虽然能合并相反状态，却无法同时保留指定的三个代表。四次刚好够。这里数的是接枝式中输入出现的次数。整个计算只需提供一次 x。
+
+[试着指定另一组输出](https://tertiozhang.github.io/algebra-in-sk/#numbers/tree-copies) · [为什么四次足够](../../research/tree_copies.md)
