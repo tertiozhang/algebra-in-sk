@@ -138,6 +138,7 @@ from transfer_library import terms as transfer_library_terms
 from prime_bridge import terms as prime_bridge_terms
 from prime_affine import terms as prime_affine_terms
 from prime_monomials import terms as prime_monomial_terms
+from known_degree import terms as known_degree_terms
 from lost_grid import terms as lost_grid_terms
 from rotation_paths import terms as rotation_path_terms
 from prime_symmetry import terms as symmetry_terms
@@ -567,6 +568,7 @@ if __name__ == "__main__":
     numbers["primeBridge"] = prime_bridge_terms()
     numbers["primeAffine"] = prime_affine_terms()
     numbers["primeMonomials"] = prime_monomial_terms()
+    numbers["knownDegree"] = known_degree_terms()
     numbers["lostGrid"] = lost_grid_terms()
     numbers["rotationPaths"] = rotation_path_terms()
     numbers["primeSymmetry"] = symmetry_terms()

@@ -2951,3 +2951,37 @@ Feed in the actual counts 120, 508, 623 to get the last two columns of the table
 With exactly three distinct primes, whenever one missing card leaves genuine ambiguity, this question always separates the two possibilities. `FixGrid` handles that ambiguous case. A separate program checks which repairs fit a given table.
 
 [Put back a card](https://tertiozhang.github.io/algebra-in-sk/#numbers/lost-grid) · [Proof](../../research/lost_grid.md)
+
+<a id="known-degree"></a>
+## 72 · Why do five checks suffice?
+
+```text
+WasSeven  = K
+WasEight  = K (S K K)
+CheckFive = [a b c d e] a K (b K (c K (d K (e K (K (S K K))))))
+```
+
+In the [previous lesson](#lost-grid) we removed one divisor and counted the neighbours of the surviving cards. Now the keeper also records the original number of neighbours of the missing card. Do these data tell us how many copies of each prime we had?
+
+Only four distinct primes can leave room for doubt. Each of the following boxes has 20,736 cards. The missing card in each box had eight neighbours.
+
+| Original prime multiplicities | Cards with 4 neighbours after loss | 5 | 6 | 7 | 8 |
+|---|---:|---:|---:|---:|---:|
+| 8, 8, 15, 15 | 16 | 336 | 2548 | 8240 | 9595 |
+| 7, 11, 11, 17 | 16 | 336 | 2548 | 8240 | 9595 |
+
+Look at the eight former neighbours of the missing card. In the first box all eight originally had eight neighbours each. In the second box four had seven and four had eight. Suppose the keeper writes these original counts on eight slips, shuffles them and places them face down.
+
+One 7 tells us there are four sevens. Five eights tell us there are none. Why can four checks fall short? All four eights in the second box could come first.
+
+```text
+CheckFive WasSeven u v w z four none →* four
+CheckFive WasEight WasEight WasEight WasEight WasSeven four none →* four
+CheckFive WasEight WasEight WasEight WasEight WasEight four none →* none
+```
+
+`WasSeven` selects `K`, which eventually takes the left answer `four`. `WasEight` leaves the choice to the next slip. In the first line u, v, w and z can all remain unknown. The other two lines need the fifth slip.
+
+This game works for every ambiguous table under these rules. The proof explains how to recognize ambiguity and why it can occur only for four primes.
+
+[Turn over the cards](https://tertiozhang.github.io/algebra-in-sk/#numbers/known-degree) · [Proof](../../research/known_degree.md)

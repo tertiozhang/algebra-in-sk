@@ -65,6 +65,20 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const {run}=Symbolic.knownDegree(SK_NUMBERS);
+  for(let i=0;i<256;i++){
+    const row=Array.from({length:8},(_,j)=>(i>>j)&1?7:8);
+    const count=row.filter(x=>x===7).length;
+    if(count!==0&&count!==4)continue;
+    for(let j=0;j<=5;j++){
+      const prefix=row.slice(0,j);
+      assert.equal(run(prefix).result,prefix.includes(7)?4:j===5?0:null);
+    }
+  }
+  assert.throws(()=>run([9]),/neighbour/);
+}
+
+{
   const {run}=Symbolic.lostGrid(SK_NUMBERS);
   assert.equal(run(false).row.join(","),"116,512,624");
   assert.equal(run(true).row.join(","),"120,502,630");

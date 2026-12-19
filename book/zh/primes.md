@@ -2951,3 +2951,37 @@ FixGrid HadSix  6 6 1 (ReadGrid row f x) →* row (f (f (f (f (f (f x)))))) x (f
 只要原数恰有三种素因子，删一张后真有歧义时，这个问题总能把两种答案分开。`FixGrid` 专门修补这种歧义。其他表格先由程序检查哪些修补方式可能成立。
 
 [试着放回一张卡](https://tertiozhang.github.io/algebra-in-sk/#numbers/lost-grid) · [完整证明](../../research/lost_grid.md)
+
+<a id="known-degree"></a>
+## 72 · 为什么看五张就够？
+
+```text
+WasSeven  = K
+WasEight  = K (S K K)
+CheckFive = [a b c d e] a K (b K (c K (d K (e K (K (S K K))))))
+```
+
+[上节](#lost-grid)拿走一个因数，再统计每张卡有几个邻居。现在保管员记下了被拿走的卡原来有几个邻居。只看这条记录和剩下的统计表，能还原每种素数有多少份吗？
+
+只有恰好四种不同素数时，才有可能分不清。下面两盒卡各有 20,736 张。拿走的卡都有八个邻居。
+
+| 原来每种素数有多少份 | 拿走后有 4 个邻居 | 5 个 | 6 个 | 7 个 | 8 个 |
+|---|---:|---:|---:|---:|---:|
+| 8、8、15、15 | 16 | 336 | 2548 | 8240 | 9595 |
+| 7、11、11、17 | 16 | 336 | 2548 | 8240 | 9595 |
+
+再看被拿走的卡原来的八个邻居。第一盒中，它们原来各有八个邻居。第二盒中，有四张原来有七个邻居，另外四张有八个。假设保管员把这八个数字写在八张小纸条上，打乱顺序，背面朝上。
+
+只要翻到一个 7，就知道有四个 7。连续翻到五个 8，就知道没有 7。为什么不能只翻四张？第二盒仅有的四个 8 可能都排在前面。
+
+```text
+CheckFive WasSeven u v w z four none →* four
+CheckFive WasEight WasEight WasEight WasEight WasSeven four none →* four
+CheckFive WasEight WasEight WasEight WasEight WasEight four none →* none
+```
+
+`WasSeven` 直接选中 `K`，最后取左边的 `four`。`WasEight` 让下一张继续决定。第一行里的 u、v、w、z 根本不用知道。后两行直到第五张才分出结果。
+
+这个玩法适用于所有还存在歧义的表。判断是否有歧义和证明为什么只有四种素数会出现例外，见下方证明。
+
+[自己翻牌](https://tertiozhang.github.io/algebra-in-sk/#numbers/known-degree) · [完整证明](../../research/known_degree.md)

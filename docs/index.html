@@ -3131,6 +3131,21 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="known-degree" aria-labelledby="kdTitle">
+          <h2 id="kdTitle">Why five checks are enough</h2>
+          <p>Two four-prime grids give the same counts after losing a divisor with eight neighbours. Either four neighbours originally had degree seven, or none did. Reveal any cards until SK can tell which.</p>
+          <div class="logicInputs"><label>Hidden row <select id="kdRow">
+            <option value="88887777">Example A</option><option value="88888888">Example B</option><option value="78787878">Example C</option>
+          </select></label><button type="button" id="kdReset">Start over</button></div>
+          <div id="kdCards" aria-label="Original neighbour degrees"></div>
+          <p id="kdStatus" role="status"></p>
+          <p id="kdResult"></p>
+          <details><summary>What happens to unread cards?</summary>
+            <p>Each 7 selects the answer four. An 8 passes control to the next card. Five eights rule out four sevens. Each unread input is a distinct free name during reduction.</p>
+            <pre class="skline" id="kdCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/known_degree.md">Why only dimension four can still be ambiguous</a>
+        </section>
         <section class="logicLab" id="lost-grid" aria-labelledby="lostGridTitle">
           <h2 id="lostGridTitle">One missing divisor, two possible grids</h2>
           <p>Connect divisors one prime step apart. Remove one divisor before counting neighbours. Two different three-prime grids now give exactly the same counts.</p>

@@ -4950,6 +4950,41 @@
   })();
 
   (() => {
+    const {run,five}=Symbolic.knownDegree(SK_NUMBERS);
+    const ui=id=>el("kd"+id),cards=ui("Cards"),row=ui("Row");
+    function reset(){
+      const seen=[];
+      cards.replaceChildren();
+      function update(){
+        const {result,steps}=run(seen);
+        ui("Status").textContent=(seen.length?seen.join(" → "):"No cards read")+" · "+steps+" S/K reductions";
+        ui("Result").textContent=result===null?"Both grids still fit. Choose another card.":
+          result===4?"Four sevens · Prime exponents (7, 11, 11, 17)":"No sevens · Prime exponents (8, 8, 15, 15)";
+        if(result!==null)for(const button of cards.children)button.disabled=true;
+      }
+      Array.from(row.value).forEach((v,i)=>{
+        const b=document.createElement("button");
+        b.type="button";
+        b.textContent="?";
+        b.setAttribute("aria-label","Card "+(i+1));
+        b.onclick=()=>{
+          b.textContent=v;
+          b.className="kdRead";
+          b.setAttribute("aria-label","Card "+(i+1)+": "+v);
+          b.disabled=true;
+          seen.push(Number(v));
+          update();
+        };
+        cards.append(b);
+      });
+      update();
+    }
+    ui("Code").textContent="CheckFive := "+five;
+    row.onchange=ui("Reset").onclick=reset;
+    reset();
+  })();
+
+  (() => {
     const {run,repair}=Symbolic.lostGrid(SK_NUMBERS);
     const ui=id=>el("lostGrid"+id);
     function show(){
