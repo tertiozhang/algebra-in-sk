@@ -2985,3 +2985,38 @@ CheckFive WasEight WasEight WasEight WasEight WasEight four none →* none
 这个玩法适用于所有还存在歧义的表。判断是否有歧义和证明为什么只有四种素数会出现例外，见下方证明。
 
 [自己翻牌](https://tertiozhang.github.io/algebra-in-sk/#numbers/known-degree) · [完整证明](../../research/known_degree.md)
+
+<a id="moment-gate"></a>
+## 73 · 不看名单，能知道有几个数是 4 的倍数吗？
+
+```text
+StartFour = [a b c d] a
+TurnFour  = [u a b c d] u b c d a
+TwoTurns  = [u] TurnFour (TurnFour u)
+MoveFour  = [n r t u] n TwoTurns (r TurnFour (t TurnFour u))
+GateFour  = [n r t] MoveFour n r t StartFour
+```
+
+把四张卡片排成一圈。StartFour 选第一张，TurnFour 把第一张挪到最后。数字告诉我们重复多少次。转四次就回到原位。
+
+有人藏起两份名单，只告诉你每份都有四个数，加起来都是 22，分别平方再加起来都是 124。能猜出里面有奇数个还是偶数个 4 的倍数吗？现在揭开名单。
+
+| 名单 | 各数的立方相加 | 4 的倍数 |
+|---|---:|---:|
+| 5，5，5，7 | 718 | 0 个 |
+| 4，6，6，6 | 712 | 1 个 |
+
+立方就是把同一个数连乘三次。对每个数 x，转过 2 + x + x³ 格。试试 0、1、2、3，分别转了 2、4、12、32 格。只有 0 把卡片转到对面。给 x 加上 4，走过的格数只会增加整圈。所以每遇到一个 4 的倍数，答案就在偶数和奇数之间切换一次。
+
+把整份名单的转动合在一起，只用三个数就够了。n、r、t 分别是个数、总和、立方和除以 4 的余数。两份名单给出 (0, 2, 2) 和 (0, 2, 0)。
+
+```text
+MoveFour 1 0 0 u a b c d →* u c d a b
+MoveFour 1 2 0 u a b c d →* u a b c d
+GateFour 0 2 2 even badA odd badB →* even
+GateFour 0 2 0 even badA odd badB →* odd
+```
+
+前两行让 u 保持未知，展示遇到 0 和 2 时怎样移动任意四张卡片。后两行读出答案。真实名单只会停在第一或第三张，另外两张留给不相容的输入。这里算出的是个数的奇偶性，无法区分零个和两个。
+
+[自己试试](https://tertiozhang.github.io/algebra-in-sk/#numbers/moment-gate) · [为什么精度也有下限](../../research/moment_gate.md)

@@ -2985,3 +2985,38 @@ CheckFive WasEight WasEight WasEight WasEight WasEight four none →* none
 This game works for every ambiguous table under these rules. The proof explains how to recognize ambiguity and why it can occur only for four primes.
 
 [Turn over the cards](https://tertiozhang.github.io/algebra-in-sk/#numbers/known-degree) · [Proof](../../research/known_degree.md)
+
+<a id="moment-gate"></a>
+## 73 · Counting without seeing the list
+
+```text
+StartFour = [a b c d] a
+TurnFour  = [u a b c d] u b c d a
+TwoTurns  = [u] TurnFour (TurnFour u)
+MoveFour  = [n r t u] n TwoTurns (r TurnFour (t TurnFour u))
+GateFour  = [n r t] MoveFour n r t StartFour
+```
+
+Set four cards in a circle. StartFour selects the first. TurnFour moves the first card to the end. A number tells us how often to repeat a move. Four turns bring us back to the start.
+
+Someone hides two lists. Both have four entries, sum to 22 and have squares adding up to 124. Can we tell whether each list has an odd or even number of multiples of four? Here are the lists.
+
+| List | Sum of cubes | Multiples of four |
+|---|---:|---:|
+| 5, 5, 5, 7 | 718 | 0 |
+| 4, 6, 6, 6 | 712 | 1 |
+
+The cube of x is x × x × x. For each entry x, move 2 + x + x³ places. Try 0, 1, 2 and 3. You get 2, 4, 12 and 32 moves. Only 0 takes you to the opposite card. Adding four to x adds only whole laps. So each multiple of four switches the answer between even and odd.
+
+Combine all moves. Keep just the remainders on division by four of the length n, sum r and sum of cubes t. The two lists give (0, 2, 2) and (0, 2, 0).
+
+```text
+MoveFour 1 0 0 u a b c d →* u c d a b
+MoveFour 1 2 0 u a b c d →* u a b c d
+GateFour 0 2 2 even badA odd badB →* even
+GateFour 0 2 0 even badA odd badB →* odd
+```
+
+The first two lines leave u open to show how entries 0 and 2 move any four cards. The last two lines read the answers. Valid lists reach only the first or third card. The other two flag inconsistent inputs. We learn the parity of the count. Zero and two still look alike.
+
+[Try the lists](https://tertiozhang.github.io/algebra-in-sk/#numbers/moment-gate) · [Why precision matters](../../research/moment_gate.md)

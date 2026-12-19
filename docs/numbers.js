@@ -4950,6 +4950,30 @@
   })();
 
   (() => {
+    const {run,check}=Symbolic.momentGate(SK_NUMBERS);
+    const ui=id=>el("mg"+id),row=ui("Row");
+    function show(){
+      const xs=row.value.split(",").map(Number);
+      const sums=[0,1,2,3].map(j=>xs.reduce((total,x)=>total+x**j,0));
+      ui("Sums").replaceChildren(...["Length","Sum","Squares","Cubes"].map((label,i)=>{
+        const box=document.createElement("div"),dt=document.createElement("dt"),dd=document.createElement("dd");
+        dt.textContent=label;
+        dd.textContent=sums[i];
+        box.append(dt,dd);
+        return box;
+      }));
+      const args=[0,1,3].map(i=>sums[i]%4);
+      const {result,steps}=run(...args);
+      if(!["odd","even"].includes(result))throw Error("Inconsistent moments");
+      ui("Status").textContent="SK receives remainders only · GateFour "+args.join(" ")+" → "+result+" · "+steps+" S/K reductions";
+      ui("Result").textContent="SK predicts an "+result+" count. Direct count: "+xs.filter(x=>x%4===0).length+".";
+    }
+    ui("Code").textContent="GateFour := "+check;
+    row.onchange=show;
+    show();
+  })();
+
+  (() => {
     const {run,five}=Symbolic.knownDegree(SK_NUMBERS);
     const ui=id=>el("kd"+id),cards=ui("Cards"),row=ui("Row");
     function reset(){

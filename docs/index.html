@@ -3131,6 +3131,23 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="moment-gate" aria-labelledby="mgTitle">
+          <h2 id="mgTitle">Counting without seeing the list</h2>
+          <p>How many entries are multiples of four? Compare lists A and B. They have the same length, sum and sum of squares. Their cubes give away whether the count is odd or even.</p>
+          <div class="logicInputs"><label>List <select id="mgRow">
+            <option value="5,5,5,7">A · 5, 5, 5, 7</option>
+            <option value="4,6,6,6">B · 4, 6, 6, 6</option>
+            <option value="0,4,5">C · 0, 4, 5</option>
+          </select></label></div>
+          <dl id="mgSums"></dl>
+          <p id="mgStatus"></p>
+          <p id="mgResult" role="status"></p>
+          <details><summary>Why skip the squares?</summary>
+            <p>Each entry x contributes 2 + x + x³. Divide this by four. The remainder is two for a multiple of four and zero otherwise. Each pair of multiples therefore makes one full turn. SK rotates four slots using only the remainders of the length, sum and sum of cubes.</p>
+            <pre class="skline" id="mgCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/moment_gate.md">Which powers and how much precision suffice?</a>
+        </section>
         <section class="logicLab" id="known-degree" aria-labelledby="kdTitle">
           <h2 id="kdTitle">Why five checks are enough</h2>
           <p>Two four-prime grids give the same counts after losing a divisor with eight neighbours. Either four neighbours originally had degree seven, or none did. Reveal any cards until SK can tell which.</p>

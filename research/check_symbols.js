@@ -65,6 +65,14 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const {run}=Symbolic.momentGate(SK_NUMBERS);
+  for(let n=0;n<4;n++)for(let r=0;r<4;r++)for(let t=0;t<4;t++){
+    assert.equal(run(n,r,t).result,["even","badA","odd","badB"][(2*n+r+t)%4]);
+  }
+  for(const x of [-1,4,1.5,"0"])assert.throws(()=>run(1,x,2),/residues/);
+}
+
+{
   const {run}=Symbolic.knownDegree(SK_NUMBERS);
   for(let i=0;i<256;i++){
     const row=Array.from({length:8},(_,j)=>(i>>j)&1?7:8);

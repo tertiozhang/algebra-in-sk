@@ -1794,6 +1794,11 @@
 #mchainLines .chosen { color:white; background:#5045bd }
 #mchainLines .partner { color:white; background:#126953 }
 
+#mgSums { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.45rem }
+#mgSums div { background:#f4f5fb; padding:.65rem .25rem; border-radius:.55rem; text-align:center }
+#mgSums div:last-child { background:#e3e1ff; color:#342b95 }
+#mgSums dd { margin:0; font-size:1.3rem; font-weight:650 }
+@media(max-width:540px) { #mgSums { grid-template-columns:repeat(2,minmax(0,1fr)) } }
 #kdCards { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:.45rem; margin:1rem 0 }
 #kdCards button, #kdReset { background:#5146c7; color:#fff; font:inherit; font-weight:600; border:0; border-radius:.5rem; padding:.65rem 0; cursor:pointer }
 #kdReset { padding:.45rem .85rem }
