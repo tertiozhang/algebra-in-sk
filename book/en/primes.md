@@ -3506,3 +3506,71 @@ Could fewer than six multipliers work by enlisting other prime squares? The [pro
 The statement concerns all permitted t. Stopping at 15 would have missed the solution.
 
 [Remove a lamp](https://tertiozhang.github.io/algebra-in-sk/#numbers/successor-lamps)
+
+<a id="lamp-matching"></a>
+## 86 · Store an entire matching in one number
+
+```text
+Lit      = K
+Dark     = S K
+LampPut  = [x t f z] f x (t f z)
+HitStep  = [f x g u v] f x (g v Dark) (g u v)
+JustOne  = [z f] z (HitStep f) K Dark Lit
+EveryLit = [z f] z ([x g] f x g Dark) Lit
+RowTest  = [r c] EveryLit r ([x] JustOne c x)
+ColTest  = [r c] EveryLit c ([y] JustOne r ([x] x y))
+LampPair = [r c] RowTest r c (ColTest r c) Dark
+Tags     = LampPut K (LampPut (S K) Dark)
+LeftOn   = [b] b Lit Dark
+RightOn  = [b] b Dark Lit
+BothOn   = [b] b Lit Lit
+Diag     = LampPut LeftOn (LampPut RightOn Dark)
+CrossLit = LampPut RightOn (LampPut LeftOn Dark)
+SameSide = LampPut LeftOn (LampPut LeftOn Dark)
+Flood    = LampPut BothOn (LampPut BothOn Dark)
+```
+
+Pair two keys with two doors. Each key must open exactly one door and each door must have exactly one key. Give each key a row and each door a column. Light a cell if the key opens the door.
+
+Use the lamps from the previous lesson. Call the rows 2 and 4 and the columns 11 and 13. Pick one more number c. Read the lamp at the least common multiple of the row, the column and c. For c = 1 we get this table.
+
+| Row | 11 | 13 |
+|---|---|---|
+| 2 | 22 is followed by 23, on | 26 is followed by 27, off |
+| 4 | 44 is followed by 45, off | 52 is followed by 53, on |
+
+Both 27 and 45 are multiples of 9. Only the diagonal lights up. Change c to 23 and the opposite diagonal lights up. Change c to 3 and all four lights come on, spoiling the match. [Try it](https://tertiozhang.github.io/algebra-in-sk/#numbers/lamp-matching). All 16 patterns have codes.
+
+**How do we check?** Lit takes the first choice and Dark takes the second. Dark also serves as the empty list. LampPut places one item at the front. Tags holds two column selectors. Give the row LeftOn the first selector to see a light, the second to see darkness. JustOne requires exactly one light. It starts waiting for a light. After one light it can finish successfully. A second light forces failure. EveryLit requires each item to pass.
+
+```text
+RowTest SameSide Tags yes no →* yes
+ColTest SameSide Tags yes no →* no
+LampPair SameSide Tags yes no →* no
+LampPair Flood Tags yes no →* no
+LampPair Diag Tags yes no →* yes
+LampPair CrossLit Tags yes no →* yes
+```
+
+In SameSide both keys open the left door. Checking rows alone would accept it. LampPair also checks every column. The same program works for larger tables.
+
+**Where is multiplication?** Look only at powers of 2 with positive exponents. Among the divisors of 2 there is just 2. Among the divisors of 4 there are 2 and 4. Give two copies of 2 different tags, 11 and 13. The table pairs their combined tags with exactly the two levels in 4. This checks 2 × 2 = 4 at the prime 2. Every other prime has zero levels in all three numbers.
+
+The [general proof](../../research/lamp_matching.md) defines multiplication and addition by fixed logical formulas using only divisibility and these lamps. The SK program checks the supplied table. It does not search all possible integers.
+
+**Now try 2 + 3 = 5.** Give each number n a bag of tags. Here are three worked examples. Let d run through the divisors of n. The last column lists the tags r for which the lamp at c × d × r is on. The available tags for each bag are those shown in its final row.
+
+| n | c | d | { r } |
+|---|---|---|---|
+| 2 | 4 | 1 | 7 |
+| 2 | 4 | 2 | 7, 11 |
+| 3 | 48 | 1 | 7 |
+| 3 | 48 | 3 | 7, 11, 13 |
+| 5 | 12072 | 1 | 7 |
+| 5 | 12072 | 5 | 7, 11, 13, 17, 19 |
+
+The first bag uses c = 4. Its first row reads lamps 28 and 44. Their successors are 29 and 45, so only one lamp is on. The next row reads 56 and 88. Their successors are 57 and 89, so both lamps are on.
+
+Each bag starts with one light. How can we check the final count? All three numbers here are prime. Their minimum obstruction sizes from the last lesson are 2, 6 and 20. Choose two different lit tags in order from each final row. The counts of ordered pairs are precisely 2, 6 and 20. This checks each bag size.
+
+Copy the tags from the first two bags onto cards of different colors. Even the two copies of 7 are now separate cards. Pair them with the tags in the third bag. None are left over. This is addition.

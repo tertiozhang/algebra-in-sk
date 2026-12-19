@@ -3506,3 +3506,71 @@ t 是奇数，在四格转盘上只能停在 1 或 3。停在 1 时，3t 停在 
 这里讨论的是所有允许的 t。只试到 15，还不能说没有答案。
 
 [试着拿掉一盏灯](https://tertiozhang.github.io/algebra-in-sk/#numbers/successor-lamps)
+
+<a id="lamp-matching"></a>
+## 86 · 把一张配对表存进一个数
+
+```text
+Lit      = K
+Dark     = S K
+LampPut  = [x t f z] f x (t f z)
+HitStep  = [f x g u v] f x (g v Dark) (g u v)
+JustOne  = [z f] z (HitStep f) K Dark Lit
+EveryLit = [z f] z ([x g] f x g Dark) Lit
+RowTest  = [r c] EveryLit r ([x] JustOne c x)
+ColTest  = [r c] EveryLit c ([y] JustOne r ([x] x y))
+LampPair = [r c] RowTest r c (ColTest r c) Dark
+Tags     = LampPut K (LampPut (S K) Dark)
+LeftOn   = [b] b Lit Dark
+RightOn  = [b] b Dark Lit
+BothOn   = [b] b Lit Lit
+Diag     = LampPut LeftOn (LampPut RightOn Dark)
+CrossLit = LampPut RightOn (LampPut LeftOn Dark)
+SameSide = LampPut LeftOn (LampPut LeftOn Dark)
+Flood    = LampPut BothOn (LampPut BothOn Dark)
+```
+
+把两把钥匙和两扇门配起来。每把钥匙恰好开一扇门，每扇门也恰好由一把钥匙打开。用一行代表一把钥匙，一列代表一扇门。能打开就点亮交叉的格子。
+
+这里用上一课的灯做一张真表。两行叫 2 和 4，两列叫 11 和 13。另选一个数 c。找出行、列和 c 的最小公倍数，读它上面的灯。取 c = 1，四个格子如下。
+
+| 行 | 11 | 13 |
+|---|---|---|
+| 2 | 22 后面是 23，亮 | 26 后面是 27，灭 |
+| 4 | 44 后面是 45，灭 | 52 后面是 53，亮 |
+
+27 含 9，45 也含 9。两盏亮灯恰好在对角线上。把 c 改成 23，另一条对角线亮。改成 3，四盏全亮，配对反而失败。[动手试一试](https://tertiozhang.github.io/algebra-in-sk/#numbers/lamp-matching)，这四盏灯的 16 种图案都有对应的 c。
+
+**怎样检查？** Lit 选第一个，Dark 选第二个。Dark 也用作空列表，LampPut 把一项放在列表开头。Tags 存两个选列的动作。LeftOn 是一行，给它第一个动作就读到亮，第二个就读到灭。JustOne 要求恰好亮一次。它从左向右读，起初等着第一次亮，第一次亮后允许结束，第二次亮就失败。EveryLit 要求每项都通过。
+
+```text
+RowTest SameSide Tags yes no →* yes
+ColTest SameSide Tags yes no →* no
+LampPair SameSide Tags yes no →* no
+LampPair Flood Tags yes no →* no
+LampPair Diag Tags yes no →* yes
+LampPair CrossLit Tags yes no →* yes
+```
+
+SameSide 的两把钥匙都开左门。只看行会误收它。LampPair 再检查每一列，同一个程序能检查更大的表。
+
+**这和乘法有什么关系？** 只看 2 的幂。2 的约数中这样的正幂只有 2，4 的约数中有 2 和 4。给两份 2 各发一个不同的标签，第一份用 11，第二份用 13。表中的配对说明两个标签合在一起，正好配完 4 里的两层。这就是 2 × 2 = 4 在素数 2 上的检查。其他素数在这三个数中都是零层。
+
+[一般证明](../../research/lamp_matching.md)说明，仅凭整除和这些灯，就能用固定的逻辑公式说清乘法和加法。上面的 SK 程序负责核对收到的表。它没有替我们搜索所有可能的数。
+
+**再看 2 + 3 = 5。** 把每个数 n 换成一袋标签。下面是三份已经选好的例子。d 遍历 n 的约数，最后一列列出使 c × d × r 上的灯亮起的标签 r。每袋的候选标签取该袋末行列出的全部标签。
+
+| n | c | d | { r } |
+|---|---|---|---|
+| 2 | 4 | 1 | 7 |
+| 2 | 4 | 2 | 7, 11 |
+| 3 | 48 | 1 | 7 |
+| 3 | 48 | 3 | 7, 11, 13 |
+| 5 | 12072 | 1 | 7 |
+| 5 | 12072 | 5 | 7, 11, 13, 17, 19 |
+
+第一袋用 c = 4。第一行读 28 和 44 上的灯，后面的数分别是 29 和 45，所以只亮一盏。第二行改读 56 和 88，后面的数是 57 和 89，两盏都亮。
+
+每袋都从一盏开始。为什么末行该有这么多盏？这三个 n 都是素数，上一课的最小冲突数分别是 2、6、20。拿末行亮起的标签配成有先后的两张，不能重复拿同一张，配法数正好分别是 2、6、20。这样就能核对每袋的大小。
+
+把前两袋的标签各自抄在不同颜色的纸上，即使都写着 7 也算两张。把它们逐一配给第三袋，恰好用完。这就是加法。

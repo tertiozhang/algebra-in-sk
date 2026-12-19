@@ -65,6 +65,23 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const {run}=Symbolic.lampMatching(SK_NUMBERS);
+  const seen=new Set();
+  for(let mask=0;mask<16;mask++){
+    const {c,cells,ok,steps}=run(mask);
+    assert.equal(ok,mask===9||mask===6);
+    assert.equal(cells.reduce((v,x)=>v*2+Number(x.on),0),mask);
+    assert.ok(steps>0&&steps<=100000);
+    seen.add(c);
+  }
+  assert.equal(seen.size,16);
+  assert.equal(run(9).c,1);
+  assert.equal(run(6).c,23);
+  assert.equal(run(15).c,3);
+  assert.throws(()=>run(16),/mask/);
+}
+
+{
   const {cover,trial}=Symbolic.successorLamps(SK_NUMBERS);
   let checks=0;
   for(let i=0;i<5;i++){

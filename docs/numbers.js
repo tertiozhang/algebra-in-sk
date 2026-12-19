@@ -4950,6 +4950,31 @@
   })();
 
   (() => {
+    const {run}=Symbolic.lampMatching(SK_NUMBERS);
+    const buttons=Array.from(el("lmtGrid").querySelectorAll("button"));
+    let mask;
+    function show(value){
+      mask=value;
+      const {c,cells,ok,steps}=run(mask);
+      buttons.forEach((b,i)=>{
+        const {on,factor,value}=cells[i];
+        const why=document.createElement("small");
+        why.textContent=on?"On · squarefree":"Off · multiple of "+factor+"²";
+        b.replaceChildren(String(value),why);
+        b.setAttribute("aria-pressed",String(on));
+        b.setAttribute("aria-label","Row "+(i<2?2:4)+", tag "+(i%2?13:11)+", "+value+" · "+why.textContent);
+      });
+      el("lmtCode").textContent="c = "+c+(ok?" · Perfect matching":" · Not a matching")+
+        " · "+steps+" SK steps. Each row and column needs exactly one light.";
+    }
+    buttons.forEach((b,i)=>{b.onclick=()=>show(mask^(8>>i));});
+    el("lmtDiag").onclick=()=>show(9);
+    el("lmtFlip").onclick=()=>show(6);
+    el("lmtAll").onclick=()=>show(15);
+    show(9);
+  })();
+
+  (() => {
     const {cover,trial}=Symbolic.successorLamps(SK_NUMBERS);
     const ui=name=>el("slp"+name),menu=ui("Case"),grid=ui("Grid");
     let index,model,chosen;

@@ -3131,6 +3131,27 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="lamp-matching" aria-labelledby="lmtTitle">
+          <h2 id="lmtTitle">Can one number store a matching?</h2>
+          <p>Try pairing the two powers 2 and 4 with the tags 11 and 13. Toggle any cell. The number c changes to store the entire pattern. A cell lights up when the least common multiple of its row, column and c has a squarefree successor.</p>
+          <div id="lmtGrid" role="group" aria-label="Toggle a lamp">
+            <span></span><strong>11</strong><strong>13</strong>
+            <strong>2</strong><button type="button"></button><button type="button"></button>
+            <strong>4</strong><button type="button"></button><button type="button"></button>
+          </div>
+          <div id="lmtControls">
+            <button type="button" id="lmtDiag">Diagonal</button>
+            <button type="button" id="lmtFlip">Other matching</button>
+            <button type="button" id="lmtAll">All on</button>
+          </div>
+          <p id="lmtCode" role="status"></p>
+          <details><summary>How can this recover multiplication?</summary>
+            <p>Each cell shows the successor tested. For c = 1 the values are 23, 27, 45 and 53. Only the diagonal lights up. SK accepts exactly one light per row and per column. Try switching every light on. Every row has a partner, but the partners are no longer unique.</p>
+            <p>In the divisibility order, 2 contributes one power of 2 and 4 contributes two. Give each copy of 2 a separate tag. Pairing their combined tags with the powers in 4 checks that the two counts add up. Doing this for every prime characterizes the product.</p>
+            <p>The browser checks all four lamps from c. SK checks the matching. All 16 patterns have witnesses here. The proof allows a fresh choice of tags for larger tables.</p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/lamp_matching.md">How divisibility and a single predicate define multiplication and addition</a>
+        </section>
         <section class="logicLab" id="successor-lamps" aria-labelledby="slpTitle">
           <h2 id="slpTitle">Can one bit per number tell primes apart?</h2>
           <p>Every number n has a lamp. It lights up when n + 1 has no square factor above one. Pick a prime p and ask whether all the lamps at a × t can light together for some t not divisible by p.</p>
