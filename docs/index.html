@@ -3131,6 +3131,32 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="response-period" aria-labelledby="rpdTitle">
+          <h2 id="rpdTitle">Can odd and even reveal the hidden LCM?</h2>
+          <p>Start with a list whose LCM is at most 120. Each test adds one new divisor to the original list. Read only the parity of the coefficient at the new LCM.</p>
+          <div id="rpdControls">
+            <label>Original divisors <select id="rpdCase"></select></label>
+            <button type="button" id="rpdUndo">Remove 8</button>
+          </div>
+          <div id="rpdPlots">
+            <strong>Observed answers · Purple means odd</strong>
+            <div id="rpdBits" class="rpdGrid" role="img"></div>
+            <strong>After cancelling smaller divisors</strong>
+            <div id="rpdMarks" class="rpdGrid" role="img"></div>
+            <p id="rpdNote"></p>
+          </div>
+          <div id="rpdResult" role="status">
+            <strong id="rpdTop"></strong>
+            <p id="rpdDetail"></p>
+            <label>Try adding <input id="rpdAdd" type="number" min="1" max="20000" value="25"></label>
+            <p id="rpdForecast"></p>
+          </div>
+          <details><summary>Why multiply each test by 127?</summary>
+            <p>At position j we add 127 × j. The factor 127 exceeds the bound and shares no prime with the original LCM. This removes the contribution of selections that skip the added rule. The answers now repeat with the original LCM as their shortest period, unless every answer stays zero forever.</p>
+            <p>Try the two lists starting with 8. They give the same answers to all additions. Remove 8 from each and compare the recovered coefficients. The removal uses a new set of observations.</p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/response_period.md">Why parity determines all future coefficients</a>
+        </section>
         <section class="logicLab" id="adaptive-probe" aria-labelledby="adpTitle">
           <h2 id="adpTitle">Let the last answer choose the next test</h2>
           <p>One of 38 hidden lists has LCM 210 and coefficient +1. Each question adds a divisor to the original list and reads the change in that coefficient. Try two lists and watch the second question change.</p>

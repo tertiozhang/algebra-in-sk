@@ -3424,3 +3424,45 @@ TwoTests ListC ask end →* ask Probe7 (ask Probe35 end)
 第一问把 38 组分成 11、24、3 组。若收到 RiseOne，就只剩三组。再试加 35，只有 ListC 回答 0。两问就找到了它。其他组可能还要继续问。上面的 TwoTests 只展示前两层，完整程序在最坏情况下要问七次。若必须事先把题目全部定好，最少要十次。
 
 [跟着回答走一遍](https://tertiozhang.github.io/algebra-in-sk/#numbers/adaptive-probe) · [为什么六次不够](../../research/adaptive_probe.md)
+
+<a id="response-period"></a>
+## 84 · 只告诉你奇偶，能找回 −2 吗？
+
+```text
+OddLamp   = CoverYes
+EvenLamp  = CoverNo
+LampXor   = [a b] a (b EvenLamp OddLamp) b
+LampOne   = Axis LampXor (S K K)
+LampTwo   = Axis (UpSub LampXor) LampOne
+LampTurn  = Axis (UpSub (UpSub LampXor)) LampTwo
+LampInt   = [b] b EdgeOne PeakZero
+MapSwitch = [r h b] r (h b)
+AsNumbers = MapSwitch (MapSwitch (MapSwitch LampInt))
+ReadExact = [h] PeakTurn (AsNumbers (LampTurn h))
+Lamps30   = [a b c] a (b EvenLamp (c EvenLamp OddLamp)) (b (c EvenLamp OddLamp) (c OddLamp EvenLamp))
+```
+
+把[三角形](#edge-bound)的 6、10、15 藏起来。只告诉你原来的最小公倍数不超过 120。可以往原名单中试加一个除数，观察新的最小公倍数前面的系数。奇数亮灯，偶数灭灯。每次试完，都回到原来的名单。
+
+第 j 次试加 127 × j。为什么多乘一个 127？它比 120 大，又和原来的最小公倍数没有共同的素因子。要凑到新的最小公倍数，必然得用这条新规则。原来的名单只负责补齐剩下的部分。
+
+从 1 走到 120。遇到亮灯的位置，就记下它，再把它和它的所有倍数处的灯翻转。这样，前面记过的数对后面各格的影响都消去了。这个例子依次记下 2、3、5、30。最后记下的 30 就是原来的最小公倍数。
+
+接下来读**翻转以前**的八盏灯。沿用[第 82 课](#peak-probe)的三个开关，从 30 开始，按 2、3、5 的顺序选择保留还是降低。比如前两个都降低就读第 5 盏。Lamps30 把八盏灯存成一个算子。
+
+```text
+LampXor OddLamp OddLamp →* EvenLamp
+Lamps30 Lower Lower Lower →* EvenLamp
+Lamps30 Lower Lower PeakKeep →* OddLamp
+LampTurn Lamps30 Lower Lower Lower →* OddLamp
+EdgeRead (ReadExact Lamps30 Lower Lower Lower) a b c d e f g h i →* c
+EdgeRead (EdgeNeg (ReadExact Lamps30 Lower Lower Lower)) a b c d e f g h i →* h
+```
+
+只看奇偶，1 − 1 和 1 + 1 都是偶数。LampTurn 就是把第 82 课的减法换成这种奇偶运算。它先找回一张只含 0 和 1 的表，表示哪些数没上过任何一张原名单。此时一个格子只可能是 0 或 1，知道奇偶就知道了整个数。再把它交给真正做整数减法的 PeakTurn。
+
+[九格读数盘](#edge-bound)的 c 是 +2。这是新加一条与 30 互素的规则后得到的系数。原来的每种合格选法都多选了一条规则，符号反过来了。所以最后一行再反号，读到 h，也就是 −2。
+
+如果所有灯都灭呢？比如 4、6、9，原来的 6 既没有提供 4，也没有提供 9。凡是凑齐最高幂的选法，加上或去掉 6 都不影响结果，两种符号正好抵消。以后只追加规则也改变不了这一点。这时灯光不能告诉你原来的最小公倍数。
+
+[看灯光与消去结果](https://tertiozhang.github.io/algebra-in-sk/#numbers/response-period) · [为什么最后一格可靠](../../research/response_period.md)

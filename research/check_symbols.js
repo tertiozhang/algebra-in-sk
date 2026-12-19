@@ -65,6 +65,37 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const {run,cases,scale,bound}=Symbolic.responsePeriod(SK_NUMBERS);
+  const gcd=(x,y)=>y?gcd(y,x%y):x;
+  const lcm=(x,y)=>x/gcd(x,y)*y;
+  function direct(xs){
+    const top=xs.reduce(lcm);
+    let result=0;
+    for(let subset=1;subset<(1<<xs.length);subset++){
+      let sign=-1,d=1;
+      xs.forEach((v,i)=>{if(subset&(1<<i)){sign=-sign;d=lcm(d,v);}});
+      if(d===top)result+=sign;
+    }
+    return result;
+  }
+  cases.forEach(({xs,base,top,bits},i)=>{
+    const model=run(i,1);
+    assert.equal(model.base,base);
+    assert.equal(model.m,i===2?0:top);
+    assert.equal(run(i,20000).value,direct([...xs,20000]));
+    for(let j=1;j<=bound;j++){
+      assert.equal(run(i,j).value,direct([...xs,j]));
+      assert.equal(run(i,scale*j).value,direct([...xs,scale*j]));
+      assert.equal(bits[j-1],Math.abs(run(i,scale*j).value)%2);
+    }
+  });
+  assert.deepEqual(cases[3].bits,cases[4].bits);
+  assert.equal(run(5,7).base,-1);
+  assert.equal(run(6,7).base,-2);
+  assert.throws(()=>run(0,0),/input/);
+}
+
+{
   const {run,count,depth,fixed}=Symbolic.adaptiveProbe(SK_NUMBERS);
   assert.equal(count,38);
   assert.equal(depth,7);

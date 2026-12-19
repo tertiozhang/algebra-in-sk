@@ -1794,6 +1794,18 @@
 #mchainLines .chosen { color:white; background:#5045bd }
 #mchainLines .partner { color:white; background:#126953 }
 
+#rpdControls { display:flex; align-items:center; flex-wrap:wrap; gap:.6rem; margin:1rem 0 }
+#rpdControls button,#rpdCase,#rpdAdd { max-width:100%; border:0; padding:.5rem .7rem; border-radius:.55rem; font:inherit; color:#3e359d; background:#eeedff }
+#rpdControls button,#rpdCase { cursor:pointer }
+#rpdPlots,#rpdResult { padding:1rem; border-radius:.8rem; background:#f5f6fc; margin-bottom:.7rem }
+#rpdResult { background:#ecf7f4 }
+#rpdAdd { background:white; width:7em }
+#rpdPlots p:last-child,#rpdResult p:last-child { margin-bottom:0 }
+.rpdGrid { display:grid; grid-template-columns:repeat(30,minmax(0,1fr)); gap:.22rem; margin:.6rem 0 1rem }
+.rpdGrid span { background:#e1e3ef; height:.8rem; border-radius:.16rem }
+.rpdGrid .rpdOn { background:#5146c3 }
+#rpdMarks .rpdOn { background:#087e73 }
+@media(max-width:560px) { .rpdGrid { grid-template-columns:repeat(15,minmax(0,1fr)) } }
 #adpOptions,#adpActions { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin:1rem 0 }
 #adpActions button,#adpOptions button,#adpCase { border:0; padding:.55rem .7rem; border-radius:.55rem; color:#3e359d; background:#eeedff; font:inherit; cursor:pointer; max-width:100% }
 #adpActions #adpNext { color:white; background:#4840b5 }

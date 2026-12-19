@@ -3424,3 +3424,45 @@ Compare the first two groups of definitions. Probe7 and DropOne expand to the sa
 The first question splits the 38 lists into groups of 11, 24 and 3. If the answer is RiseOne, only three remain. Try adding 35. Only ListC gives zero in that group. We have identified it in two questions. Other lists may take longer. TwoTests shows the first two levels. The full program needs seven tests in the worst case. Choosing all tests in advance requires at least ten.
 
 [Follow the answers](https://tertiozhang.github.io/algebra-in-sk/#numbers/adaptive-probe) · [Why six cannot suffice](../../research/adaptive_probe.md)
+
+<a id="response-period"></a>
+## 84 · Can odd and even give us back −2?
+
+```text
+OddLamp   = CoverYes
+EvenLamp  = CoverNo
+LampXor   = [a b] a (b EvenLamp OddLamp) b
+LampOne   = Axis LampXor (S K K)
+LampTwo   = Axis (UpSub LampXor) LampOne
+LampTurn  = Axis (UpSub (UpSub LampXor)) LampTwo
+LampInt   = [b] b EdgeOne PeakZero
+MapSwitch = [r h b] r (h b)
+AsNumbers = MapSwitch (MapSwitch (MapSwitch LampInt))
+ReadExact = [h] PeakTurn (AsNumbers (LampTurn h))
+Lamps30   = [a b c] a (b EvenLamp (c EvenLamp OddLamp)) (b (c EvenLamp OddLamp) (c OddLamp EvenLamp))
+```
+
+Hide the [triangle](#edge-bound) with divisors 6, 10 and 15. All we know is that the old LCM is at most 120. Try adding one divisor and read the coefficient at the new LCM. An odd answer turns a lamp on. An even answer leaves it off. Start over after every trial.
+
+At position j, add 127 × j. The extra factor 127 exceeds 120 and shares no prime with the old LCM. Every selection reaching the new LCM has to include this new rule. The original list fills in the missing powers.
+
+Walk from position 1 to 120. Whenever a lamp is on, record its position and flip that lamp and all its multiples. This removes the effect of the recorded position on later lamps. Here we record 2, 3, 5 and 30. The last recorded number, 30, is the original LCM.
+
+Read eight lamps **before the flips**. Start at 30 and use the three switches from [Lesson 82](#peak-probe) to keep or lower the powers of 2, 3 and 5. Lowering the first two directs us to lamp 5. Lamps30 stores these eight readings as one operator.
+
+```text
+LampXor OddLamp OddLamp →* EvenLamp
+Lamps30 Lower Lower Lower →* EvenLamp
+Lamps30 Lower Lower PeakKeep →* OddLamp
+LampTurn Lamps30 Lower Lower Lower →* OddLamp
+EdgeRead (ReadExact Lamps30 Lower Lower Lower) a b c d e f g h i →* c
+EdgeRead (EdgeNeg (ReadExact Lamps30 Lower Lower Lower)) a b c d e f g h i →* h
+```
+
+With parity alone, both 1 − 1 and 1 + 1 are even. LampTurn replaces the subtraction in Lesson 82 with this parity calculation. It recovers a table indicating which numbers miss every original list. Each entry can only be 0 or 1. Its parity gives the entire value. Now PeakTurn can use ordinary integer subtraction.
+
+On the [nine-position dial](#edge-bound), c means +2. This is the coefficient after adding a new rule coprime to 30. Each old selection reaching 30 now needs one more rule, reversing its sign. Reverse the sign again to get h, or −2.
+
+What if every lamp stays off? In 4, 6, 9 the rule 6 supplies neither 4 nor 9. Every selection reaching the full powers can be paired with the selection that toggles 6. Their signs cancel. Further additions preserve this cancellation. The lamps cannot reveal the old LCM in this case.
+
+[See the lamps](https://tertiozhang.github.io/algebra-in-sk/#numbers/response-period) · [Why the last position works](../../research/response_period.md)

@@ -4950,6 +4950,47 @@
   })();
 
   (() => {
+    const {run,cases,bound}=Symbolic.responsePeriod(SK_NUMBERS);
+    const ui=name=>el("rpd"+name),menu=ui("Case");
+    cases.forEach((c,i)=>menu.add(new Option(c.xs.join(", "),String(i))));
+    function draw(id,positions){
+      const area=ui(id);
+      area.replaceChildren();
+      area.setAttribute("aria-label",positions.length?"Marked positions "+positions.join(", "):"No marked positions");
+      for(let i=1;i<=bound;i++){
+        const cell=document.createElement("span");
+        cell.title=String(i);
+        if(positions.includes(i))cell.className="rpdOn";
+        area.append(cell);
+      }
+    }
+    function forecast(){
+      const y=+ui("Add").value;
+      ui("Forecast").textContent=Number.isInteger(y)&&y>=1&&y<=20000?
+        "Predicted coefficient at the new LCM = "+run(+menu.value,y).value:
+        "Enter an integer from 1 to 20000.";
+    }
+    function show(){
+      const i=+menu.value,{marked,m,base}=run(i,1);
+      ui("Undo").hidden=i<3;
+      ui("Undo").textContent=i<5?"Remove 8":"Restore 8";
+      draw("Bits",cases[i].bits.flatMap((b,j)=>b?[j+1]:[]));
+      draw("Marks",marked);
+      ui("Note").textContent="Read each row from left to right. "+(marked.length?
+        "Remaining positions · "+marked.join(", "):"No positions remain.");
+      ui("Top").textContent=m?"Recovered LCM "+m+" · Coefficient "+base:"All future coefficients are zero";
+      ui("Detail").textContent=!m?"The observations cannot identify the LCM in this case.":
+        (i===3||i===4)?"Both lists starting with 8 give this same pattern. Try removing 8.":
+        "The last remaining position gives the LCM. SK recovers the signed coefficient from parity alone.";
+      forecast();
+    }
+    ui("Undo").onclick=()=>{menu.value=String(+menu.value+(+menu.value<5?2:-2));show();};
+    menu.onchange=show;
+    ui("Add").oninput=forecast;
+    show();
+  })();
+
+  (() => {
     const {run,count,depth,fixed}=Symbolic.adaptiveProbe(SK_NUMBERS);
     const ui=name=>el("adp"+name),menu=ui("Case"),sign=n=>n>0?"+"+n:String(n);
     let result,pos;
