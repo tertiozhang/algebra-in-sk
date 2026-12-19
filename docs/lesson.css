@@ -1724,3 +1724,11 @@
 #wheelAnswer{border-radius:.6rem;padding:.85rem;background:#fff1e5;color:#743514;font-weight:600}
 #wheelAnswer.pass{background:#e3f6ef;color:#104f40}
 #wheelTrace,#wheelRead{overflow-wrap:anywhere}
+
+#growLine{display:flex;max-width:33rem;gap:3px;margin:1rem 0}
+#growLine span{flex:1;text-align:center;padding:.42rem 0;font-size:.85rem;background:#f1f3f8;color:#55627b;border-radius:.34rem;font-variant-numeric:tabular-nums}
+#growLine .placed{background:#4338ca;color:white}
+#growLine .later{outline:1px dashed #534ac7;outline-offset:-1px;background:#f3f2ff;color:#4338ca}
+#growStep{display:block;width:min(100%,33rem);margin:1rem 0;accent-color:#4338ca}
+#growAnswer{border-radius:.6rem;padding:.85rem;background:#fff1e5;color:#743514;font-weight:600}
+#growAnswer.pass{background:#e3f6ef;color:#104f40}

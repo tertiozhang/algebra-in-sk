@@ -4950,6 +4950,43 @@
   })();
 
   (() => {
+    const {run,cases,fork}=Symbolic.nestedTuples(SK_NUMBERS);
+    const ui=id=>el("grow"+id);
+    cases.forEach(({xs},i)=>ui("Case").add(new Option(xs.length+" points"+([" · A"," · B",""," · A"," · B"][i]),i)));
+    ui("Case").value="3";
+    function draw(){
+      const {xs,order,steps,excess}=run(Number(ui("Case").value),Number(ui("Slack").value));
+      const slider=ui("Step");
+      slider.max=xs.length;
+      slider.value=xs.length-1;
+      ui("Controls").hidden=!order;
+      ui("Answer").classList.toggle("pass",!!order);
+      ui("Answer").textContent=order?"Add in order · "+order.join(" → "):
+        "No order fits. Try allowing 2 extra units of span.";
+      ui("Cost").textContent=steps.toLocaleString("en-US")+" S/K reductions for this final pattern.";
+      function frame(){
+        const count=Number(slider.value),seen=order?order.slice(0,count):xs;
+        ui("Count").textContent=count;
+        ui("Line").replaceChildren();
+        for(let i=0;i<=xs[xs.length-1];i+=2){
+          const mark=document.createElement("span");
+          mark.textContent=i;
+          if(xs.includes(i))mark.className=seen.includes(i)?"placed":"later";
+          ui("Line").append(mark);
+        }
+        const span=Math.max(...seen)-Math.min(...seen);
+        ui("Span").textContent=order?"Span "+span+" · Minimum "+(span-excess[count-1])+" · Extra "+excess[count-1]:
+          "Final span "+span+". Every six-point subset spans at least "+Math.min(xs[6]-xs[1],xs[5]-xs[0])+" units. Six points can fit in 16.";
+      }
+      slider.oninput=frame;
+      frame();
+    }
+    ui("Case").onchange=ui("Slack").onchange=draw;
+    ui("Code").textContent="Fork := "+fork;
+    draw();
+  })();
+
+  (() => {
     const {run,cases}=Symbolic.sieveStates(SK_NUMBERS);
     const ui=id=>el("wheel"+id);
     cases.forEach(({offsets},i)=>ui("Case").add(new Option(offsets.map(x=>x?"n + "+x:"n").join(", "),i)));

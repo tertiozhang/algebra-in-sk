@@ -2273,3 +2273,39 @@ StartBit K (ReadBit K (ReadBit K (ReadBit K (ReadBit K Close)))) 1 0 f x →* f 
 Why these positions? Add 5 to n and take the remainder after dividing by 7. All three original numbers avoid multiples of 7 exactly when that remainder is among 0, 1, 2 and 4. Double these four numbers and take remainders again. We get 0, 2, 4 and 1, the same set. This lets us reuse seven positions at every digit. [Derive the transitions](../../research/sieve_states.md#seven-positions-for-the-lesson).
 
 Including the start and rejection states gives nine states. Checking just n and n + 2 in this reading order takes at least 23. [Switch between the tests](https://tertiozhang.github.io/algebra-in-sk/#numbers/sieve-states). Passing still allows composite numbers such as 33, which is divisible by 3.
+
+<a id="nested-tuples"></a>
+## 54 · Can we add just one point at a time?
+
+```text
+Dead = [l r z y f] f
+Tip  = [l r z y f] y z
+Fork = [a b l r z y f] a l r z ([p] y (l p)) (b l r z ([p] y (r p)) f)
+Duo  = Fork Tip Tip
+Trio = Fork Dead Duo
+```
+
+Mark integer positions on a ruler. Slide the pair 0, 2 to the right by 11 and both marks land on primes, 11 and 13. What if we add 4? The three remainders on division by 3 are 0, 2 and 1. Every shift lands one mark on a multiple of 3. If that number happens to be 3 itself, we can still succeed, as in 3, 5, 7.
+
+For repeated opportunities, we require at least one missing remainder for every prime. A pattern meeting this condition is **admissible**. This alone gives no guarantee that all the marks can land on primes together. The **span** is the largest position minus the smallest.
+
+Try the admissible triple 0, 4, 6. Can we place one point at a time and keep the span as small as possible at every stage? Work backwards and see what could have been there one step earlier.
+
+| Keep | Points left | Span | Smallest span for two |
+|---|---|---|---|
+| Left | 0, 4 | 4 | 2, too wide |
+| Right | 4, 6 | 2 | 2, just right |
+
+`Dead` means the span is too large. `Tip` means only one point remains. `Fork` tries the left branch first and tries the right if the left fails. It gives a successful path to y or returns f on failure. Below, `I` returns the path unchanged, x means failure and z ends the path.
+
+```text
+Duo l r z I x →* l z
+Trio l r z I x →* r (l z)
+Fork Dead Dead l r z I x →* x
+```
+
+Read `r (l z)` as keeping the right pair 4, 6 and then the left point 4. Reverse these steps to place 4, 6 and 0 in order without moving an earlier mark.
+
+At seven points something changes. One tightest pattern is 0, 2, 6, 8, 12, 18, 20. Remove any one point and the six remaining marks span at least 18. Yet six points can fit in a span of 16. The only other tightest seven-point pattern is its reflection and has the same problem.
+
+[Open the demo](https://tertiozhang.github.io/algebra-in-sk/#numbers/nested-tuples), change the extra span from 0 to 2 and place the points in sequence. [Why do two branches suffice, and how much room do we need through 50 points?](../../research/nested_tuples.md)

@@ -138,6 +138,7 @@ from transfer_library import terms as transfer_library_terms
 from prime_bridge import terms as prime_bridge_terms
 from prime_affine import terms as prime_affine_terms
 from prime_monomials import terms as prime_monomial_terms
+from nested_tuples import terms as nested_tuple_terms
 from sieve_states import terms as sieve_state_terms
 from prime_links import terms as prime_link_terms
 from dual_goals import terms as dual_goal_terms
@@ -551,6 +552,7 @@ if __name__ == "__main__":
     numbers["primeBridge"] = prime_bridge_terms()
     numbers["primeAffine"] = prime_affine_terms()
     numbers["primeMonomials"] = prime_monomial_terms()
+    numbers["nestedTuples"] = nested_tuple_terms()
     numbers["sieveStates"] = sieve_state_terms()
     numbers["primeLinks"] = prime_link_terms()
     numbers["dualGoals"] = dual_goal_terms()

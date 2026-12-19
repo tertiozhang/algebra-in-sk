@@ -3131,6 +3131,26 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="nested-tuples" aria-labelledby="growTitle">
+          <h2 id="growTitle">Can an optimal pattern grow one point at a time?</h2>
+          <p>These patterns leave at least one residue unused for every prime. Each has the smallest possible final span for its size. Can every earlier stage be just as tight?</p>
+          <div class="logicInputs">
+            <label>Final pattern <select id="growCase"></select></label>
+            <label>Extra span allowed <select id="growSlack"><option>0</option><option>2</option><option>4</option></select></label>
+          </div>
+          <div id="growLine" aria-label="Even positions from zero to the final endpoint"></div>
+          <div id="growControls"><label for="growStep">Points placed · <output id="growCount"></output></label>
+            <input type="range" id="growStep" min="1" max="7" step="1" value="6">
+          </div>
+          <p id="growSpan"></p>
+          <div id="growAnswer" role="status"></div>
+          <p id="growCost"></p>
+          <details><summary>Why is trying both ends enough?</summary>
+            <p>Work backwards. One branch removes the rightmost point, the other removes the leftmost. If an order exists, the points can be added in contiguous blocks of the final pattern without increasing any span. The host cuts blocks over budget. SK chooses a successful path or exhausts both branches.</p>
+            <pre class="skline" id="growCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/nested_tuples.md">The exact cost of growing to 50 points</a>
+        </section>
         <section class="logicLab" id="sieve-states" aria-labelledby="wheelTitle">
           <h2 id="wheelTitle">Can an extra test reduce memory?</h2>
           <p>Reject multiples of 2 or 7. Start with n and n + 2, then add n + 6. Watch how many states each reading order needs.</p>

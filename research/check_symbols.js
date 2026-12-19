@@ -33,6 +33,7 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("prime-bridge"));
   assert.ok(ids.has("prime-affine"));
   assert.ok(ids.has("prime-monomials"));
+  assert.ok(ids.has("nested-tuples"));
   assert.ok(ids.has("sieve-states"));
   assert.ok(ids.has("prime-links"));
   assert.ok(ids.has("dual-goals"));
@@ -55,6 +56,18 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("strict-means"));
   assert.ok(ids.has("proof-words"));
   assert.ok(ids.has("hidden-proof"));
+}
+
+{
+  const {run,cases}=Symbolic.nestedTuples(SK_NUMBERS);
+  assert.equal(cases.length,5);
+  for(let i=0;i<5;i++)for(const s of [0,2,4]){
+    const r=run(i,s);
+    assert.equal(!!r.order,i<3||s>=2);
+    if(r.order)assert.equal([...r.order].sort((a,b)=>a-b).join(","),r.xs.join(","));
+  }
+  assert.equal(run(2,0).order.join(","),"4,6,10,12,0,16");
+  assert.throws(()=>run(0,-1),/tuple/);
 }
 
 {
