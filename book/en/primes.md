@@ -2666,3 +2666,37 @@ Change the target to 5. The left player has 3, the right player has 5, and the r
 | 32 | 2 + 7 + 23 | 13 + 19 |
 
 Add 34 and no deal works for all four questions. Drop any one question and a deal exists again. Larger targets allow a surprising shortcut. One fixed deal works for every integer from 37 onward. [Pick the targets](https://tertiozhang.github.io/algebra-in-sk/#numbers/two-palettes) · [Proof of three thresholds](../../research/two_palettes.md)
+
+<a id="thin-palettes"></a>
+## 64 · Keep 37 in reserve
+
+```text
+TickCard = [g n z] n z ([m] g m z)
+TakeCard = [p r n z] Cons p (r n)
+Extend   = [p r n] p TickCard (TakeCard p r) n (r n)
+AtSlot   = [v u n] n v u
+MoreSlot = [u z v] v u
+Slot     = [i] i MoreSlot K
+Row37    = Cons 5 (Cons 13 (Cons 19 Zero))
+Row38    = Cons 3 (Cons 5 (Cons 13 (Cons 17 Zero)))
+TinyBook = AtSlot Row37 (AtSlot Row38 (K Zero))
+NewBook  = Extend 127 TinyBook
+CountRow = [r] r ([p t] f t) x
+```
+
+Keep [the rule of one card per prime](#two-palettes). We may leave some cards in the box. Start with two answers on the right. For 37 use 5 + 13 + 19. For 38 use 3 + 5 + 13 + 17. `Cons` puts a card at the front of a list. `TinyBook` holds only these two rows, numbered from 0. `Slot` turns a row number into instructions. `Slot 0` takes the current row and `Slot 1` moves to the next one.
+
+Add a card worth 127. To make 164, keep 37 in reserve. That leaves 127, just enough for the new card. Read row 0 to get 127 + 5 + 13 + 19. For 38 we have only 1 left after reserving 37. Skip the new card and read row 1.
+
+In `Extend` the number 127 itself controls how many steps to try. Each `TickCard` removes one step from the row number. Running out early restores the original number. Only after all steps succeed does `TakeCard` add the card and look up the remaining row. `CountRow` adds one layer of `f` per card.
+
+```text
+CountRow (NewBook (Slot 0))   →* f (f (f x))
+CountRow (NewBook (Slot 1))   →* f (f (f (f x)))
+CountRow (NewBook (Slot 127)) →* f (f (f (f x)))
+CountRow (NewBook (Slot 128)) →* f (f (f (f (f x))))
+```
+
+These inputs stand for 37, 38, 164 and 165. The rows have 3, 4, 4 and 5 cards. This tiny table illustrates only four inputs. The full right table covers 128 numbers from 37 through 164. Adding 127 shifts a copy of the table along by 127 and extends coverage through 291. Both methods work at 164. The program prefers taking the new card.
+
+There is no gap as long as the new prime is at most the number of old rows. Choosing a prime close to that number lets a small deck cover a long interval. [Try 1000](https://tertiozhang.github.io/algebra-in-sk/#numbers/thin-palettes) · [Why the two sides never choose the same card](../../research/thin_palettes.md)

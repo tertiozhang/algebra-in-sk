@@ -2,7 +2,7 @@
 
 [计算捷径和适用条件](shortcuts.md) · [验证入口](../verify.py) · [研究日志](../研究日志.md)
 
-按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-19 本次整理时 `verify.py` 列出的 362 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
+按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-19 本次整理时 `verify.py` 列出的 363 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
 
 在浏览器里查中文关键词或模块名。本地可在仓库根目录运行 `rg -i '进位|carry|kummer' research/{shortcuts,methods}.md`。特殊入口另见[通用合成](synthesize.py)、[联立方程](equation_holes.md)、[峰值项大小](reduction_peak.md)、[交替取整](alternating_rounds.md)、[盒子的分解长度](box_lengths.md)和[原生后端](../native/README.md)。
 
@@ -100,6 +100,7 @@
 | 选 k 个素数，让每项都只有一种两数表示的等差数列最长能有几项 | [unique_sums](unique_sums.py) | [从实数搬到素数与八个数的上界](unique_sums.md) |
 | 最长唯一和数列什么时候必须用到区间外的位置 | [inside_sums](inside_sums.py) | [首个空位、15 种完整摆法与长度损失下界](inside_sums.md) |
 | 素数各用一次，避开一张、同时凑两套和提前分组的门槛相同吗 | [two_palettes](two_palettes.py) | [13、28、37 和所有最优分组的必选部分](two_palettes.md) |
+| 两个互不相交的素数集合各自凑出从 37 开始的所有数，需要多少张牌 | [thin_palettes](thin_palettes.py) | [同时达到两个最优计数常数](thin_palettes.md) |
 | 还没选完，能否用单调性剪枝并证明最少需要几次失败测试 | [prime_prune](prime_prune.py) | [最短证据与成对检查的局限](prime_prune.md) |
 | 保留素数面额的最后缺口，至少要几种硬币 | [prime_coins](prime_coins.py) | [最少面额与单独删除的区别](prime_coins.md) |
 | 把 4/p 写成三个单位分数，最大分母最小能到哪里 | [three_reciprocals](three_reciprocals.py) | [靠近下界的完整分类](three_reciprocals.md) |

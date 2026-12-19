@@ -1772,3 +1772,10 @@
 #palWitness { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:.75rem }
 #palWitness > div { padding:.8rem; border-radius:.55rem; background:#eeedff; line-height:1.7 }
 #palWitness > div + div { background:#ddf5ed }
+
+#thinPalN { display:block; width:100%; accent-color:#5146c7; margin:.65rem 0 }
+#thinPalHands > div { margin:.8rem 0 }
+#thinPalHands strong { display:block; margin-bottom:.35rem; font:1.1rem/1.6 Georgia,serif }
+#thinPalHands span { display:inline-block; margin:.15rem .25rem .15rem 0; background:#edf0f6; color:#44516c; padding:.3rem .5rem; border-radius:.4rem }
+#thinPalHands .thinPalUsed { background:#5045bd; color:white; font-weight:700 }
+#thinPalHands > div + div .thinPalUsed { background:#106957 }

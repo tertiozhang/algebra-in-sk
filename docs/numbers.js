@@ -4950,6 +4950,32 @@
   })();
 
   (() => {
+    const {run,sides,extend}=Symbolic.thinPalettes(SK_NUMBERS);
+    const n=el("thinPalN"),hands=el("thinPalHands");
+    function show(){
+      const target=Number(n.value),result=run(target);
+      el("thinPalValue").textContent=target;
+      hands.replaceChildren();
+      result.forEach(({cards},i)=>{
+        const box=document.createElement("div"),sum=document.createElement("strong");
+        sum.textContent=(i?"B":"A")+" · "+cards.join(" + ")+" = "+target;
+        box.append(sum);
+        for(const p of sides[i].base.concat(sides[i].tail)){
+          const item=document.createElement("span");
+          item.textContent=p;
+          if(cards.includes(p))item.className="thinPalUsed";
+          box.append(item);
+        }
+        hands.append(box);
+      });
+      el("thinPalSteps").textContent=result.map(r=>r.steps.toLocaleString("en-US")).join(" and ")+" S/K reductions. Highlighted primes appear in the sums.";
+    }
+    el("thinPalCode").textContent="Extend := "+extend;
+    n.oninput=show;
+    show();
+  })();
+
+  (() => {
     const {run,targets,both}=Symbolic.twoPalettes(SK_NUMBERS);
     const boxes=targets.map(t=>{
       const label=document.createElement("label"),box=document.createElement("input");

@@ -2666,3 +2666,37 @@ Assign Enough NeedCard    →* right
 | 32 | 2 + 7 + 23 | 13 + 19 |
 
 再加一道 34，就连重新分牌也无法同时应付四道题。删掉任意一道又可以。更大的数反倒能一直用同一种分法，从 37 开始，一次分好就能应付往后的每个整数。[自己选题试试](https://tertiozhang.github.io/algebra-in-sk/#numbers/two-palettes) · [三个门槛的证明](../../research/two_palettes.md)
+
+<a id="thin-palettes"></a>
+## 64 · 留下 37，再决定要不要拿这张牌
+
+```text
+TickCard = [g n z] n z ([m] g m z)
+TakeCard = [p r n z] Cons p (r n)
+Extend   = [p r n] p TickCard (TakeCard p r) n (r n)
+AtSlot   = [v u n] n v u
+MoreSlot = [u z v] v u
+Slot     = [i] i MoreSlot K
+Row37    = Cons 5 (Cons 13 (Cons 19 Zero))
+Row38    = Cons 3 (Cons 5 (Cons 13 (Cons 17 Zero)))
+TinyBook = AtSlot Row37 (AtSlot Row38 (K Zero))
+NewBook  = Extend 127 TinyBook
+CountRow = [r] r ([p t] f t) x
+```
+
+沿用[上一节](#two-palettes)每种素数只有一张牌的规则。这次可以把一些牌放回盒子里。先看右边的两行答案。37 可以用 5 + 13 + 19，38 可以用 3 + 5 + 13 + 17。`Cons` 把一张牌放到清单最前面。`TinyBook` 只存这两行，编号从 0 开始。`Slot` 把编号变成翻页指令，`Slot 0` 取当前行，`Slot 1` 去下一行。
+
+现在添一张 127。想凑 164，先留下 37，还剩 127。刚好够拿新牌，翻回第 0 行就得到了 127 + 5 + 13 + 19。想凑 38，留下 37 只剩 1，用不上新牌，仍取第 1 行。
+
+`Extend` 让 127 自己决定试着翻过多少页。每次 `TickCard` 消去编号的一步。中途耗尽就交回原编号。全部消完才由 `TakeCard` 取新牌，按剩下的编号读旧表。`CountRow` 每读一张牌就套一层 `f`。
+
+```text
+CountRow (NewBook (Slot 0))   →* f (f (f x))
+CountRow (NewBook (Slot 1))   →* f (f (f (f x)))
+CountRow (NewBook (Slot 127)) →* f (f (f (f x)))
+CountRow (NewBook (Slot 128)) →* f (f (f (f (f x))))
+```
+
+四行对应 37、38、164、165，分别需要 3、4、4、5 张牌。这里只演示了四个输入。完整的右表从 37 到 164 有 128 行。添上 127，相当于把整张表平移 127 再接上，能一直凑到 291。交接处的 164 两种办法都行，程序优先拿新牌。
+
+只要新牌不大于旧表的行数，两段就不会断开。每次挑一张接近行数的素数牌，就能让一小叠牌覆盖很大一段数。[试凑 1000](https://tertiozhang.github.io/algebra-in-sk/#numbers/thin-palettes) · [为什么两边永远不会抢到同一张牌](../../research/thin_palettes.md)

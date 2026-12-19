@@ -65,6 +65,22 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const {run,sides}=Symbolic.thinPalettes(SK_NUMBERS);
+  const decks=sides.map(({base,tail})=>base.concat(tail));
+  assert.equal(new Set(decks.flat()).size,decks.flat().length);
+  for(const n of [37,38,80,163,164,165,288,299,300,301,303,470,777,1000,2000]){
+    run(n).forEach(({cards,steps},i)=>{
+      assert.equal(new Set(cards).size,cards.length);
+      assert.ok(cards.every(p=>decks[i].includes(p)));
+      assert.equal(cards.reduce((a,b)=>a+b),n);
+      if(n===1000)assert.equal(steps,[110853,75550][i]);
+    });
+  }
+  assert.throws(()=>run(36),/outside/);
+  assert.throws(()=>run(2001),/outside/);
+}
+
+{
   const {run,targets}=Symbolic.twoPalettes(SK_NUMBERS);
   for(let mask=1;mask<16;mask++){
     const {split,steps}=run(mask);

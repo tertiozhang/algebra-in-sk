@@ -3131,6 +3131,19 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="thin-palettes" aria-labelledby="thinPalTitle">
+          <h2 id="thinPalTitle">Two sums from a handful of primes</h2>
+          <p>Each side has its own fixed set of primes. The two sets share no cards. Move the target to see which cards the SK program uses, at most once each.</p>
+          <label for="thinPalN">Target · <output id="thinPalValue"></output></label>
+          <input id="thinPalN" type="range" min="37" max="2000" value="1000" step="1">
+          <div id="thinPalHands" role="status"></div>
+          <p id="thinPalSteps"></p>
+          <details><summary>How does the program choose?</summary>
+            <p>Keep 37 in reserve. Try each extension prime from largest to smallest, taking it if the remainder stays at least 37. A short table then supplies a sum of distinct starter cards. The page prepares the tables and SK performs the choices and lookup.</p>
+            <pre class="skline" id="thinPalCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/thin_palettes.md">Why the two sets stay separate forever</a>
+        </section>
         <section class="logicLab" id="two-palettes" aria-labelledby="palTitle">
           <h2 id="palTitle">One split for every target?</h2>
           <p>Split the primes up to 34 into two groups. Each group must make every checked total using its own primes. Use a prime at most once per sum. Try removing any one target.</p>
