@@ -3131,6 +3131,27 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="prime-tables" aria-labelledby="primeTableTitle">
+          <h2 id="primeTableTitle">One number selects a logic gate</h2>
+          <p>Change any output in the last column. A single starting number n will make your four answers true. Add the same four offsets each time. A prime sum gives 1 and a composite sum gives 0.</p>
+          <div id="ptPresets" role="group" aria-label="Examples">
+            <button type="button" data-table="1">AND</button>
+            <button type="button" data-table="6">XOR</button>
+            <button type="button" data-table="7">OR</button>
+            <button type="button" data-table="9">Equal</button>
+          </div>
+          <p id="ptResult" role="status"></p>
+          <table id="ptGrid">
+            <thead><tr><th>A</th><th>B</th><th>n + offset</th><th>Sum</th><th>Output</th></tr></thead>
+            <tbody id="ptRows"></tbody>
+          </table>
+          <p id="ptCost"></p>
+          <details><summary>How the SK program works</summary>
+            <p>Logic n A B adds 12 if A is true and 4 if B is true. It tests divisors from 2 up to the number just before the sum. A divisor immediately returns false. The table search supplied n. The browser checks each result using only S and K.</p>
+            <pre id="ptCode" class="skline"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_tables.md">Why prime sums can realize every finite truth table</a>
+        </section>
         <section class="logicLab" id="goldbach-words" aria-labelledby="goldTitle">
           <h2 id="goldTitle">Which prime comes first?</h2>
           <p>Write each even number as a sum of two primes. Label it with the smallest possible first prime. Can five equally spaced even numbers, starting at 16 or above, carry the labels you choose?</p>

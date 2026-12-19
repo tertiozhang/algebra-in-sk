@@ -4950,6 +4950,43 @@
   })();
 
   (() => {
+    const {run,logic}=Symbolic.primeTables(SK_NUMBERS);
+    const body=el("ptRows"), presets=el("ptPresets");
+    let id=6;
+    const buttons=[];
+    for(let i=0;i<4;i++){
+      const row=body.insertRow();
+      for(let col=0;col<4;col++)row.insertCell();
+      const button=document.createElement("button");
+      button.type="button";
+      button.setAttribute("aria-label","Toggle output for A = "+(i>>1)+" and B = "+(i%2));
+      button.addEventListener("click",()=>draw(id^(8>>i)));
+      row.insertCell().append(button);
+      buttons.push(button);
+    }
+    function draw(next){
+      const {n,rows,name}=run(next);
+      id=next;
+      for(const button of presets.querySelectorAll("button"))
+        button.setAttribute("aria-pressed",String(Number(button.dataset.table)===id));
+      el("ptResult").textContent=name+"   ·   n = "+n;
+      rows.forEach(({a,b,x,sum,yes},i)=>{
+        const cells=body.rows[i].cells;
+        [a,b,n+" + "+x].forEach((s,j)=>{cells[j].textContent=s;});
+        cells[3].textContent=sum+(yes?" prime":" composite");
+        buttons[i].textContent=Number(yes);
+        buttons[i].setAttribute("aria-pressed",String(yes));
+      });
+      const steps=rows.reduce((s,r)=>s+r.steps,0);
+      el("ptCost").textContent="Four SK checks  ·  "+steps.toLocaleString("en-US")+" reduction steps";
+    }
+    for(const button of presets.querySelectorAll("button"))
+      button.addEventListener("click",()=>draw(Number(button.dataset.table)));
+    el("ptCode").textContent="Logic = "+logic;
+    draw(id);
+  })();
+
+  (() => {
     const {solve,local}=Symbolic.goldbachWords(SK_NUMBERS);
     const inputs=[3,3,3,7,5].map((p,i)=>{
       const label=document.createElement("label"),select=document.createElement("select");

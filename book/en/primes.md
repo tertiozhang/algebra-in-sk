@@ -1598,3 +1598,44 @@ Why not pick any step? Try 2. If subtracting 3 from the first number gives a pri
 **Can every pattern recur infinitely often?** Set any finite upper bound on the primes to try, and choose any finite number of places. Some single even step lets any one odd prime within the bound succeed alone at the chosen one or two places, with no success elsewhere. The empty pattern works too. Every request has infinitely many starts. The finite example leaves open whether 14 itself works infinitely often.
 
 [All 21 starts and the general proof](../../research/shared_step.md)
+
+<a id="prime-tables"></a>
+## 37 · Choose a logic gate with one natural number
+
+```text
+Yes    = K
+No     = K I
+Trial  = [n g d] Gate n No d (g (Next d))
+Prime  = [n] Pred (Pred n) (Trial n) (K Yes) 2
+Row    = [n x] Prime (Add n x)
+Logic  = [n a b] Row n (Add (a 12 0) (b 4 0))
+```
+
+`Yes u v` selects u and `No u v` selects v. Use `Gate` from [lesson 35](#goldbach-words). On an input n of at least 2, `Prime` tries divisors from 2 to one less than n. A single divisor gives an immediate no. `Pred` subtracts one, so `Pred (Pred n)` gives exactly the number of trials available.
+
+Take two answers a and b. Add 12 for a first yes and 4 for a second yes. Is the sum prime?
+
+| a | b | Starting at 49 | Prime? |
+|---|---|---:|---|
+| No | No | 49 | No, 7 × 7 |
+| No | Yes | 53 | Yes |
+| Yes | No | 61 | Yes |
+| Yes | Yes | 65 | No, 5 × 13 |
+
+So `Logic 49` tests whether the answers differ. This is **exclusive OR**, or **XOR**. Start at 21 instead. The sums are 21, 25, 33 and 37. Only the last is prime. `Logic 21` asks whether both answers are yes. This is **AND**. Starting at 25 gives **OR**.
+
+```text
+Logic 49 No  No  u v →* v
+Logic 49 No  Yes u v →* u
+Logic 49 Yes No  u v →* u
+Logic 49 Yes Yes u v →* v
+Logic 49 (Logic 21 Yes No) Yes u v →* u
+```
+
+The last line feeds one answer directly into another operation. The inner AND returns no. The outer XOR sees one no and one yes and returns yes. Nobody has to read the intermediate answer.
+
+**Fill the four places any way you like.** Two choices per place give 16 possible tables. The search found the offsets 0, 4, 12 and 16. Keep them fixed and change only the start to get all 16. Try 0, 2 and 4 instead. Above a start of 3 one sum is always a multiple of 3, so three yes answers are impossible.
+
+Can we ask for more places? For any finite number of places there is a fixed list of offsets that realizes each possible table infinitely often as we change the start. The proof leaves the offsets unspecified. Our four-place calculation only asks for one example per table.
+
+[Toggle an output and watch the start change](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-tables) · [Proof and optimal bounds](../../research/prime_tables.md)
