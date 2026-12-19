@@ -4950,6 +4950,40 @@
   })();
 
   (() => {
+    const {solve,local}=Symbolic.goldbachWords(SK_NUMBERS);
+    const inputs=[3,3,3,7,5].map((p,i)=>{
+      const label=document.createElement("label"),select=document.createElement("select");
+      for(const q of [3,5,7])select.add(new Option(q,q,false,q===p));
+      label.append("Place "+(i+1),select);
+      el("goldInputs").append(label);
+      select.addEventListener("change",draw);
+      return select;
+    });
+    function draw(){
+      const ps=inputs.map(s=>Number(s.value)), {grid,example,ok,steps}=solve(ps);
+      el("goldVerdict").textContent=(ok?"Possible.":"Impossible from 16 onward. Try changing one label.")+
+        "  ·  Local returned "+Number(ok)+" in "+steps.toLocaleString("en-US")+" SK steps.";
+      el("goldRows").replaceChildren(...grid.map((row,d)=>{
+        const tr=document.createElement("tr"),th=document.createElement("th");
+        th.scope="row";th.textContent=d;tr.append(th);
+        for(const i of row){
+          const cell=tr.insertCell();
+          cell.textContent=i<0?"Pass":i+1;
+          if(i<0)cell.className="pass";
+        }
+        return tr;
+      }));
+      const panel=el("goldExample");
+      if(!ok){panel.textContent="Every start and step fails somewhere.";return;}
+      const [a,d]=example;
+      panel.textContent="Start at "+a+" and add "+d+" each time.\n"+
+        ps.map((p,i)=>(a+i*d)+" = "+p+" + "+(a+i*d-p)).join("\n");
+    }
+    el("goldCode").textContent="Local = "+local;
+    draw();
+  })();
+
+  (() => {
     const {run,cases,find,cost}=Symbolic.sumProbes(SK_NUMBERS);
     const power=el("probeSumPower"),secret=el("probeSumSecret"),schedule=el("probeSumMode");
     power.replaceChildren(...cases.map(({p,k},i)=>new Option(p+"^"+k+" = "+p**k,String(i))));

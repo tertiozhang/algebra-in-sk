@@ -3131,6 +3131,23 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="goldbach-words" aria-labelledby="goldTitle">
+          <h2 id="goldTitle">Which prime comes first?</h2>
+          <p>Write each even number as a sum of two primes. Label it with the smallest possible first prime. Can five equally spaced even numbers, starting at 16 or above, carry the labels you choose?</p>
+          <div class="logicInputs" id="goldInputs"></div>
+          <p id="goldVerdict" role="status"></p>
+          <p>Each square tries a start and a step modulo 3. A number in a square gives the first position where the other summand would be divisible by 3. Here it would exceed 3, so it could not be prime.</p>
+          <table id="goldGrid"><caption>Start residue across · step residue down</caption>
+            <thead><tr><th scope="col">Step</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th></tr></thead>
+            <tbody id="goldRows"></tbody>
+          </table>
+          <div id="goldExample"></div>
+          <details><summary>How the test works</summary>
+            <p>Local reads a list of five labels. It tries steps 0, 1, 2 and starts 9, 10, 11 to keep subtraction positive. It returns 1 if any pair works modulo 3 and 0 otherwise. The grid expands all nine checks. A separate finite search supplied an example for every passing list.</p>
+            <pre id="goldCode" class="skline"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/goldbach_words.md">Why the test works for arbitrarily long lists with more moduli</a>
+        </section>
         <section class="logicLab" id="sum-probes" aria-labelledby="probeSumTitle">
           <h2 id="probeSumTitle">How much can a sum reveal?</h2>
           <p>Choose a secret number x. The solver can only add a probe z and ask how many times the prime p divides x + z, up to a limit. Can it recover the missing amount that completes a multiple of the target?</p>

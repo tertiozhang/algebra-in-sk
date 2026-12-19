@@ -33,6 +33,7 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("prime-bridge"));
   assert.ok(ids.has("prime-affine"));
   assert.ok(ids.has("prime-monomials"));
+  assert.ok(ids.has("goldbach-words"));
   assert.ok(ids.has("sum-probes"));
   assert.ok(ids.has("wide-splits"));
   assert.ok(ids.has("split-search"));
@@ -40,6 +41,30 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("strict-means"));
   assert.ok(ids.has("proof-words"));
   assert.ok(ids.has("hidden-proof"));
+}
+
+{
+  const {solve}=Symbolic.goldbachWords(SK_NUMBERS);
+  assert.throws(()=>solve([3,3,3,3,2]),/labels/);
+  function prime(n){
+    for(let r=2;r*r<=n;r++)if(n%r===0)return false;
+    return n>=2;
+  }
+  let passed=0;
+  for(let i=0;i<243;i++){
+    const ps=Array.from({length:5},(_,j)=>[3,5,7][Math.floor(i/3**j)%3]);
+    const {ok,example,grid}=solve(ps);
+    grid.forEach((row,d)=>row.forEach((fail,a)=>{
+      for(let j=0;j<(fail<0?5:fail);j++)assert.notEqual((a+j*d+9-ps[j])%3,0);
+      if(fail>=0)assert.equal((a+fail*d+9-ps[fail])%3,0);
+    }));
+    if(!ok)continue;
+    passed++;
+    const [a,d]=example;
+    assert.ok(a>=16&&d>0&&(a+d*4)<=1540&&a%2===0&&d%2===0);
+    ps.forEach((p,j)=>assert.equal([3,5,7].find(q=>prime(a+j*d-q)),p));
+  }
+  assert.equal(passed,207);
 }
 
 {

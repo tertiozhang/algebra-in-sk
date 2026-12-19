@@ -1515,3 +1515,50 @@ In each row the correct complement can lie in the indicated untouched triples. A
 **Back to addition.** Both 2 and 14 contain a single copy of 2. Their sum contains four. Storing just the counts in each input loses information. Our game also tells us how much we must keep. To predict the number of divisions by 3 up to three for every possible addition partner, we need at least 27 different states. Any two different remainders can be separated by adding the complement of one.
 
 [Choose a number and a schedule](https://tertiozhang.github.io/algebra-in-sk/#numbers/sum-probes) · [Formula and proof for any number of batches](../../research/sum_probes.md)
+
+<a id="goldbach-words"></a>
+## 35 · Can we prescribe the first prime in each sum?
+
+```text
+Cons   = [p u a z] a p (u a z)
+Gate   = [x g r y] Div x r ([q t] t (K y) g)
+Follow = [r d p g n] Gate (p Pred n) Zero r (g (Add n d))
+Clear  = [r u d] u (Follow r d) (K I)
+Any    = [w f] w ([a g] f a (K I) g) Zero
+Local  = [r u v w] Any v ([d] Any w (Clear r u d))
+
+Try    = [b w n p g] w (Gate (Add n (p Pred b)) g) p
+First  = [b w u n] u (Try b w n) Zero
+```
+
+Use `Div`, `Pred` and `Add` from [the previous lesson](#sum-probes). `Zero` also serves as the empty list. `Cons 3 (Cons 5 Zero)` puts 3 in front of a list containing just 5. We write this as ⟨3,5⟩. `Gate x g r y` chooses g when r divides x and y otherwise.
+
+Write 68 as a sum of two primes. Try the primes in increasing order. Subtracting 2, 3 and 5 leaves 66, 65 and 63. Each has a smaller factor. Subtracting 7 leaves the prime 61. Write **7** beside 68.
+
+| Add 12 each time | First successful sum | Label |
+|---:|---|---:|
+| 32 | 3 + 29 | 3 |
+| 44 | 3 + 41 | 3 |
+| 56 | 3 + 53 | 3 |
+| 68 | 7 + 61 | 7 |
+| 80 | 7 + 73 | 7 |
+
+Change the last 7 to 5. Could another start and step give **3, 3, 3, 7, 5**? Take even numbers above 14 so the other summand always exceeds 3.
+
+1. If the step leaves a remainder on division by 3, the first three numbers visit remainders 0, 1 and 2 in some order. Subtract 3 from the multiple of 3 and it is still a multiple of 3. Its label cannot be 3.
+2. The step must therefore be a multiple of 3. All five numbers now have the same remainder. The first three positions have already ruled out 0.
+3. Remainder 1 fails at position four since 7 also leaves 1. Remainder 2 fails at position five since 5 leaves 2. No choice remains.
+
+**Let SK try the nine choices.** Use ⟨3,3,3,7,5⟩ for `Bad` and ⟨3,3,3,7,7⟩ for `Good`. Take `Steps` to be ⟨0,1,2⟩ and `Starts` to be ⟨9,10,11⟩. These starts represent all three remainders and are large enough for the subtractions. Use ⟨3,5,7⟩ for both `Small` and `Trial`.
+
+```text
+Local 3 Bad Steps Starts f x →* x
+Local 3 Good Steps Starts f x →* f x
+First 7 Trial Small 61 f x →* f (f (f (f (f (f (f x))))))
+```
+
+The first two lines ask whether any start and step pass the remainder test. `Follow` adds the step after each success. `Any` returns 1 as soon as one choice passes. The third line tests 68 itself. Write it as 7 + 61 so we can subtract p by adding 7 minus p to 61. Trial division by 3, 5 and 7 suffices since all the complements are odd and 9 × 9 already exceeds 68. The result is 7. If `First` returns zero, a prime beyond our list might still work.
+
+**How far does this go?** Write any finite string of 3s and 5s. Some equally spaced even numbers carry those labels. With 7 available too, the first impossible requests appear at length five. Of the 243 lists, 207 occur arbitrarily far out and 36 fail the nine checks above. We can choose both the start and the step. If the step is fixed at 2, even finding two labels of 3 arbitrarily far out is already the twin prime conjecture.
+
+[Change one label](https://tertiozhang.github.io/algebra-in-sk/#numbers/goldbach-words) · [The general criterion and proof using a theorem on linear forms in primes](../../research/goldbach_words.md)
