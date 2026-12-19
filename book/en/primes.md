@@ -3719,3 +3719,50 @@ Count the occurrences of f in the result. Both plans share one block across the 
 More generally, if we know the total number of blocks and there are at most three different records, single and pair counts recover the multiplicity of every record, however many splits we make. Allow four records and 210 gives a counterexample. Naming a particular block as 2 still takes other information.
 
 The [proof and query strategy](../../research/split_overlaps.md) explain how earlier answers let us skip many later questions.
+
+<a id="four-splits"></a>
+## 90 · Any three splits work. Why does the fourth fail?
+
+```text
+SideD    = [a b c d] d
+PickA4   = [a b c d] a
+PickB4   = [a b c d] b
+CheckA4  = LampPut PickA4 Dark
+CheckAB4 = LampPut PickA4 (LampPut PickB4 Dark)
+CheckCD4 = LampPut ([a b c d] c) (LampPut SideD Dark)
+TurnBits = [v x i] v i (x i Dark Lit) (x i)
+TurnDeck = [v l] l ([x t] LampPut (TurnBits v x) t) Dark
+RRRR     = [i] i Dark Dark Dark Dark
+LRRR     = [i] i Lit Dark Dark Dark
+RLRR     = [i] i Dark Lit Dark Dark
+RRLR     = [i] i Dark Dark Lit Dark
+RRRL     = [i] i Dark Dark Dark Lit
+LLLL     = [i] i Lit Lit Lit Lit
+LLRR     = [i] i Lit Lit Dark Dark
+FivePlan = LampPut LRRR (LampPut RLRR (LampPut RRLR (LampPut RRRL (LampPut LLLL Dark))))
+NewPlan  = TurnDeck LLRR FivePlan
+```
+
+Continue using Shared from the last lesson to count common blocks. We have four splits A, B, C and D on four blocks. Each left side must contain two blocks. Each pair of left sides must share exactly one.
+
+Try the four blocks 2, 3, 5 and 7 of 210. The first three left factors can be 6, 10 and 14. They all take 2, with partners 3, 5 and 7. What is left for the fourth split?
+
+**Reverse a split to see the obstacle.** Whenever a left side omits 2, exchange its left and right sides. It used to share one block with any other left side. Now it shares that other side’s remaining block. Repeat until all four take 2. We need four different partners, but only 3, 5 and 7 remain. This rules out every starting arrangement.
+
+What if we could cut a block into pieces? Each of four positions has two choices, giving 16 records. Give each record a quarter of a block. That makes four blocks in total. Eight records take the left side at each position, giving two blocks. Four records take it at both positions in any pair, giving one block. Every count works, yet a prime-power block must stay whole.
+
+**One extra block helps.** Keep the individual and pair counts and raise the total to five. This adds the counts of RRRR. Surprisingly FivePlan contains no RRRR at all. It uses LLLL and the four records with just one L. Take the five blocks 2, 3, 5, 7 and 11 of 2310. Put 11 on the left every time. The left factors are 22, 33, 55 and 77.
+
+What if we add the counts of LLRR instead? TurnBits switches sides at each L in the instruction and leaves each R position alone. TurnDeck applies the same change to every record. The first two left factors become their partners 105 and 70. The other two stay 55 and 77.
+
+```text
+Shared CheckA4  FivePlan f x →* f (f x)
+Shared CheckAB4 FivePlan f x →* f x
+Shared CheckA4  NewPlan  f x →* f (f (f x))
+Shared CheckAB4 NewPlan  f x →* f (f x)
+Shared CheckCD4 NewPlan  f x →* f x
+```
+
+Now A has three blocks, A and B share two, and C and D still share just one. [Try any record](https://tertiozhang.github.io/algebra-in-sk/#numbers/four-splits). The targets change and all blocks may be rearranged.
+
+For four splits suppose the total, the four left counts and all six pair counts are integers. If nonnegative fractions can meet them but whole blocks cannot, the table at the beginning of this lesson is the only possibility. The [proof](../../research/four_splits.md) gives a derivation of this known result.

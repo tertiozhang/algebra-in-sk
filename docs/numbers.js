@@ -4950,6 +4950,37 @@
   })();
 
   (() => {
+    const {run}=Symbolic.fourSplits(SK_NUMBERS);
+    const menu=el("fspMode"),bits=el("fspBits");
+    const name=n=>[0,1,2,3].map(i=>n&(1<<i)?"L":"R").join("");
+    let mask=0;
+    function show(){
+      const {totals,records,steps}=run(+menu.value,mask);
+      Array.from(bits.children).forEach((b,i)=>{
+        const left=Boolean(mask&(1<<i));
+        b.setAttribute("aria-pressed",String(left));
+        b.textContent="ABCD"[i]+" · "+(left?"Left":"Right");
+      });
+      el("fspTotal").textContent=(+menu.value===0?"Add ":"Double, then subtract ")+name(mask)+" · "+totals[0]+" whole blocks";
+      el("fspOut").textContent="One solution · "+records.map(name).join(", ");
+      el("fspCounts").replaceChildren(...totals.slice(1).map((n,i)=>{
+        const cell=document.createElement("span");
+        cell.textContent=["A","B","C","D","AB","AC","AD","BC","BD","CD"][i]+" · "+n;
+        return cell;
+      }));
+      el("fspCost").textContent="SK verified all 11 counts in "+steps+" steps.";
+    }
+    for(let i=0;i<4;i++){
+      const b=document.createElement("button");
+      b.type="button";
+      b.onclick=()=>{mask^=1<<i;show();};
+      bits.append(b);
+    }
+    menu.onchange=show;
+    show();
+  })();
+
+  (() => {
     const {run}=Symbolic.splitOverlaps(SK_NUMBERS);
     const menu=el("sovChoice"),ask=el("sovAsk");
     function show(reveal){

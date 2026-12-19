@@ -3719,3 +3719,50 @@ Shared AskABC DeckB f x →* f x
 更一般地，假如已知块的总数，且最多只有三种不同的左右记录，无论做多少次分拆，单项和两两重叠都能还原每种记录出现几次。允许四种，210 就给出了反例。能恢复的是记录和次数，哪一块叫 2 仍需要别的信息。
 
 [一般证明和选题方法](../../research/split_overlaps.md)解释了为什么前面的回答能帮助我们跳过许多后面的问题。
+
+<a id="four-splits"></a>
+## 90 · 三份都能做，第四份为什么放不下？
+
+```text
+SideD    = [a b c d] d
+PickA4   = [a b c d] a
+PickB4   = [a b c d] b
+CheckA4  = LampPut PickA4 Dark
+CheckAB4 = LampPut PickA4 (LampPut PickB4 Dark)
+CheckCD4 = LampPut ([a b c d] c) (LampPut SideD Dark)
+TurnBits = [v x i] v i (x i Dark Lit) (x i)
+TurnDeck = [v l] l ([x t] LampPut (TurnBits v x) t) Dark
+RRRR     = [i] i Dark Dark Dark Dark
+LRRR     = [i] i Lit Dark Dark Dark
+RLRR     = [i] i Dark Lit Dark Dark
+RRLR     = [i] i Dark Dark Lit Dark
+RRRL     = [i] i Dark Dark Dark Lit
+LLLL     = [i] i Lit Lit Lit Lit
+LLRR     = [i] i Lit Lit Dark Dark
+FivePlan = LampPut LRRR (LampPut RLRR (LampPut RRLR (LampPut RRRL (LampPut LLLL Dark))))
+NewPlan  = TurnDeck LLRR FivePlan
+```
+
+继续用上一课的 Shared 统计共同选到的块。现在有 A、B、C、D 四份分拆。总共四块，每份的左边都要放两块，每两份的左边恰好有一块相同。
+
+先试 210 的四块 2、3、5、7。前三份左边可以取 6、10、14。每份都拿了 2，另外分别拿了 3、5、7。第四份还能怎么选？
+
+**换个方向就看清楚了。** 如果有一份没拿 2，就把它的左右两边交换。它原来和另一份共用一块，交换后会拿到另一份剩下的那一块，所以重叠数仍为一。这样可以保证每份都拿了 2。现在四份需要四个不同的搭档，却只剩 3、5、7 三个。无论最初怎么选都不行。
+
+如果允许把一块切碎呢？四个位置各有左、右两种选择，一共 16 种记录。给每种记录四分之一块。总共四块，每个位置有八种记录选左，共两块。每两个位置有四种记录同时选左，共一块。所有数字都对，可惜素数幂不能这样切开。
+
+**多一块就有办法了。** 保留原来各份和各对的要求，把总数改为五。这就相当于给目标数据加一条 RRRR。FivePlan 的解里却连一条 RRRR 都没有！它用一条 LLLL 和四条各有一个 L 的记录。取 2310 的五块 2、3、5、7、11，让 11 每次都在左边，左因子依次就是 22、33、55、77。
+
+改成加一条 LLRR 会怎样？TurnBits 看到 L 就交换这个位置的左右，看到 R 就保留。TurnDeck 对每条记录执行相同的交换。于是前两个左因子换成它们的搭档 105、70，后两个仍是 55、77。
+
+```text
+Shared CheckA4  FivePlan f x →* f (f x)
+Shared CheckAB4 FivePlan f x →* f x
+Shared CheckA4  NewPlan  f x →* f (f (f x))
+Shared CheckAB4 NewPlan  f x →* f (f x)
+Shared CheckCD4 NewPlan  f x →* f x
+```
+
+现在 A 有三块，A 和 B 共有两块，C 和 D 仍只共有一块。你可以[换任意一条记录](https://tertiozhang.github.io/algebra-in-sk/#numbers/four-splits)试试。改变的是目标计数，允许重新安排所有块。
+
+在四份分拆中，给出总块数、每份选左的块数和每一对的重叠数，且这些数据都是整数。假如用非负分数能满足要求，却无法用整块实现，那么只能是本课开头这一张表。[证明](../../research/four_splits.md)给出这个已知结论的一种推导。

@@ -65,6 +65,19 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const {run}=Symbolic.fourSplits(SK_NUMBERS);
+  for(let mode=0;mode<2;mode++)for(let i=0;i<16;i++){
+    const {totals,records,steps}=run(mode,i);
+    assert.equal(totals.length,11);
+    assert.equal(totals[0],mode===0?5:7);
+    assert.ok(!records.includes(i));
+    assert.equal(new Set(records).size,totals[0]);
+    assert.ok(steps>0);
+  }
+  assert.throws(()=>run(0,16),/repair/);
+}
+
+{
   const {read,run}=Symbolic.splitOverlaps(SK_NUMBERS),src=SK_NUMBERS.splitOverlaps;
   for(let i=0;i<3;i++){
     for(const [j,{q}] of src.queries.entries()){

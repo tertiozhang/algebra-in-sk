@@ -143,6 +143,7 @@ from lamp_matching import terms as lamp_matching_terms
 from finite_views import terms as finite_views_terms
 from unitary_lamps import terms as unitary_lamps_terms
 from split_overlaps import terms as split_overlaps_terms
+from four_splits import terms as four_splits_terms
 from response_period import terms as response_period_terms
 from adaptive_probe import terms as adaptive_probe_terms
 from peak_probe import terms as peak_probe_terms
@@ -590,6 +591,7 @@ if __name__ == "__main__":
     numbers["finiteViews"] = finite_views_terms()
     numbers["unitaryLamps"] = unitary_lamps_terms()
     numbers["splitOverlaps"] = split_overlaps_terms()
+    numbers["fourSplits"] = four_splits_terms()
     numbers["responsePeriod"] = response_period_terms()
     numbers["adaptiveProbe"] = adaptive_probe_terms()
     numbers["peakProbe"] = peak_probe_terms()

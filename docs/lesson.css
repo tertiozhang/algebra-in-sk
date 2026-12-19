@@ -1794,6 +1794,11 @@
 #mchainLines .chosen { color:white; background:#5045bd }
 #mchainLines .partner { color:white; background:#126953 }
 
+#fspMode,#fspBits button { max-width:100%; padding:.5rem .65rem; font:inherit; background:#efeeff; color:#413989; border:none; border-radius:.55rem; cursor:pointer }
+#fspBits,#fspCounts { display:flex; flex-wrap:wrap; gap:.45rem; margin:1rem 0 }
+#fspBits button[aria-pressed=true] { background:#4940b7; color:white }
+#fspCounts span { padding:.25rem .5rem; background:#fff; border-radius:.45rem; font-variant-numeric:tabular-nums }
+#fspReport { margin:1rem 0; padding:1rem; background:#f4f5fb; border-radius:.8rem }
 #sovChoice,#sovAsk { max-width:100%; padding:.55rem .7rem; font:inherit; background:#efeeff; color:#413989; border:none; border-radius:.55rem; cursor:pointer }
 #sovAsk { background:#4940b7; color:white }
 #sovAsk:disabled { background:#e0eee8; color:#165948; cursor:default }

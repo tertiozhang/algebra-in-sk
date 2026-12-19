@@ -3131,6 +3131,30 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="four-splits" aria-labelledby="fspTitle">
+          <h2 id="fspTitle">Four splits that cannot fit together</h2>
+          <p>Start with four prime-power blocks. Each split A, B, C, D takes two blocks on the left. Each pair of splits must share exactly one. Any three splits can do it. All four cannot.</p>
+          <details><summary>Why does the fourth split fail?</summary>
+            <p>Reverse any split that leaves the first block on the right. Pair counts stay at one. Now every split must pair the first block with a different partner. Four splits need four partners, but only three remain.</p>
+            <p>Give each of the 16 possible records weight ¼. That matches the totals if fractions are allowed. The challenge is to meet the counts with whole blocks.</p>
+          </details>
+          <p>Change the target counts by a single record. Toggle left or right in each position. Try to build the new totals using whole blocks.</p>
+          <label>Change to the counts
+            <select id="fspMode">
+              <option value="0">Add one record</option>
+              <option value="1">Double, then subtract one record</option>
+            </select>
+          </label>
+          <div id="fspBits" role="group" aria-label="Choose record positions"></div>
+          <div id="fspReport" role="status">
+            <strong id="fspTotal"></strong>
+            <p id="fspOut"></p>
+            <div id="fspCounts"></div>
+            <small id="fspCost"></small>
+          </div>
+          <p>The selected record changes the targets. It need not appear in the new arrangement. Each L means left and each R means right, in the order A, B, C, D.</p>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/four_splits.md">A hand proof of the unique fractional exception for four splits</a>
+        </section>
         <section class="logicLab" id="split-overlaps" aria-labelledby="sovTitle">
           <h2 id="sovTitle">When do pairwise overlaps tell the whole story?</h2>
           <p>Split a number into two coprime factors in three ways, A, B and C. Each prime power stays together. We count how many whole blocks occur on the left in every selected split. Compare the two ways of splitting 210.</p>
