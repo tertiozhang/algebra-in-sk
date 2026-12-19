@@ -3131,6 +3131,20 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="edge-bound" aria-labelledby="ebTitle">
+          <h2 id="ebTitle">How much can six rules overlap?</h2>
+          <p>Each dot is a prime. Multiply the two ends of an edge to get a divisor. Take the union of all the lists of multiples. How many copies of their common intersection appear in the final formula?</p>
+          <div class="logicInputs"><label>Graph <select id="ebRow"></select></label></div>
+          <div id="ebDisplay">
+            <svg viewBox="0 0 320 180" id="ebGraph" role="img"></svg>
+            <div><p id="ebRules"></p><p id="ebResult" role="status"></p><p id="ebGap"></p></div>
+          </div>
+          <details><summary>How does SK read the coefficient?</summary>
+            <p>The graph supplies a program of additions, sign changes and multiplications. SK runs it on a nine-position dial, one place per unit. For these graphs the answer lies between −4 and 4, so every answer has a different position. A zero coefficient means other terms already account for the common multiples.</p>
+            <pre class="skline" id="ebCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/edge_bound.md">Why nine rules allow magnitude eight but never seven</a>
+        </section>
         <section class="logicLab" id="overlap-weight" aria-labelledby="owTitle">
           <h2 id="owTitle">Count each multiple once</h2>
           <p>Keep a number if any rule divides it. Adding the hits for each rule counts some numbers several times. Add odd-sized intersections and subtract even-sized ones.</p>

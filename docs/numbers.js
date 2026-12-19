@@ -4950,6 +4950,43 @@
   })();
 
   (() => {
+    const {run,cases}=Symbolic.edgeBound(SK_NUMBERS);
+    const ui=id=>el("eb"+id),row=ui("Row"),svg=ui("Graph");
+    cases.forEach(({name},i)=>row.add(new Option(name,String(i))));
+    const triangles=[[35,35],[35,145],[117,90],[203,90],[285,35],[285,145]];
+    const ring=Array.from({length:6},(_,i)=>[160+112*Math.cos(i*Math.PI/3),90+73*Math.sin(i*Math.PI/3)]);
+    const layouts=[triangles,[[92,29],[228,29],[228,151],[92,151]],ring,[[160,90],...ring],
+      Array.from({length:7},(_,i)=>[25+45*i,i%2?125:55]),triangles,
+      [[160,25],[160,155],[52,90],[268,90]]];
+    function draw(type,attrs,label){
+      const node=document.createElementNS(svg.namespaceURI,type);
+      for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);
+      if(label!==undefined)node.textContent=label;
+      svg.append(node);
+    }
+    function show(){
+      const i=Number(row.value),{name,primes,edges,program}=cases[i],points=layouts[i];
+      const {value,bound,steps}=run(i);
+      svg.replaceChildren();
+      svg.setAttribute("aria-label",name+" on primes "+primes.join(", "));
+      for(const [a,b] of edges){
+        const [x1,y1]=points[a],[x2,y2]=points[b];
+        draw("line",{x1,y1,x2,y2});
+      }
+      points.forEach(([x,y],j)=>{
+        draw("circle",{cx:x,cy:y,r:16});
+        draw("text",{x,y:y+5,"text-anchor":"middle"},primes[j]);
+      });
+      ui("Rules").textContent=edges.length+" divisors · "+edges.map(([a,b])=>primes[a]*primes[b]).join(", ");
+      ui("Result").textContent="Coefficient at "+primes.reduce((a,b)=>a*b,1)+" · "+value;
+      ui("Gap").textContent="Magnitude "+Math.abs(value)+" of a possible "+bound+" · "+steps+" S/K reductions";
+      ui("Code").textContent="Coefficient := "+program;
+    }
+    row.onchange=show;
+    show();
+  })();
+
+  (() => {
     const {run,cases,leaf,fork}=Symbolic.overlapWeight(SK_NUMBERS);
     const ui=id=>el("ow"+id),row=ui("Row");
     cases.forEach(({xs},i)=>row.add(new Option(xs.join(", "),String(i))));

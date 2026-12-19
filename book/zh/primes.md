@@ -3100,3 +3100,40 @@ OverlapWord 3 MeetAll minus plus stop →* plus stop
 读到 stop 就停。三行的符号合计为 −2、0、+1。第二行中，36 的倍数仍然在结果里，其他项已经把它们算对了，所以不需要再单独调整。
 
 [查看每一组](https://tertiozhang.github.io/algebra-in-sk/#numbers/overlap-weight) · [调整量可以多大](../../research/overlap_weight.md)
+
+<a id="edge-bound"></a>
+## 76 · 把素数连成三角形
+
+```text
+EdgeOne   = [p d x] p x
+EdgeNeg   = [u p d] u d p
+EdgeSub   = [u v p d x] u p d (v d p x)
+EdgeTimes = [u v p d] u (v p d) (v d p)
+EdgeTri   = EdgeSub (EdgeNeg EdgeOne) EdgeOne
+EdgePair  = EdgeNeg (EdgeTimes EdgeTri EdgeTri)
+EdgeHome  = [a b c d e f g h i] a
+EdgeUp    = [u a b c d e f g h i] u b c d e f g h i a
+EdgeDown  = [u a b c d e f g h i] u i a b c d e f g h
+EdgeRead  = [w] w EdgeUp EdgeDown EdgeHome
+```
+
+把 2、3、5 写在三个点旁，两两连线。把每条线两端的数相乘，得到 6、10、15。又回到了[上节课](#overlap-weight)的三张名单。我们想知道合并时，30 的倍数前面应当写几。
+
+这次试着挑点。唯一的限制是不能把一条线的两个端点都挑走。挑偶数个点记 +1，挑奇数个点记 −1。一个点都不挑也算一种选择。最后，若图的总点数是偶数，把总分的符号翻转一次。
+
+三角形能选空集，或单独选三个点中的一个。总分为 1 − 3 = −2。也可以先看两个相连的点，它们得 1 − 2 = −1。再加入第三个点，新增的选法只有单独选它，总分再减 1。这就是 EdgeTri。
+
+再画一个三角形，三个点分别写 7、11、13。两个三角形之间不连线。现在共有六张名单。可以分别选点，两边都选奇数个时合起来就是偶数个，所以两边的分数可以直接相乘。得到 (−2) × (−2) = 4。全图有六个点，最后翻转符号，得到 −4。
+
+```text
+EdgeTri plus minus stop →* minus (minus stop)
+EdgePair plus minus stop →* minus (minus (minus (minus stop)))
+EdgeRead EdgeTri zero one two three four neg4 neg3 neg2 neg1 →* neg2
+EdgeRead EdgePair zero one two three four neg4 neg3 neg2 neg1 →* neg4
+```
+
+EdgeOne 走一步，EdgeNeg 把方向调换，EdgeSub 做减法，EdgeTimes 让一段动作重复另一段动作指定的次数。把同一段程序交给 EdgeRead，就能在九格转盘上直接读出结果。九格依次表示 0、1、2、3、4、−4、−3、−2、−1。只有已知答案在 −4 到 4 之间，才可以直接这样读。
+
+六条边能得到的最大绝对值是 4。把同样六个点改连成一圈，绝对值就降到 2。试着把图切换一下，看哪些点又可以同时选了。
+
+[切换图形](https://tertiozhang.github.io/algebra-in-sk/#numbers/edge-bound) · [为什么这个计分方法有效](../../research/edge_bound.md)

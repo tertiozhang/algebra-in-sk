@@ -3100,3 +3100,40 @@ OverlapWord 3 MeetAll minus plus stop →* plus stop
 Read up to stop. The totals are −2, 0 and +1. In the second line, multiples of 36 still belong to the answer. The other terms already count them correctly, so no further adjustment is needed.
 
 [Inspect the groups](https://tertiozhang.github.io/algebra-in-sk/#numbers/overlap-weight) · [How large can the correction be?](../../research/overlap_weight.md)
+
+<a id="edge-bound"></a>
+## 76 · A triangle of primes
+
+```text
+EdgeOne   = [p d x] p x
+EdgeNeg   = [u p d] u d p
+EdgeSub   = [u v p d x] u p d (v d p x)
+EdgeTimes = [u v p d] u (v p d) (v d p)
+EdgeTri   = EdgeSub (EdgeNeg EdgeOne) EdgeOne
+EdgePair  = EdgeNeg (EdgeTimes EdgeTri EdgeTri)
+EdgeHome  = [a b c d e f g h i] a
+EdgeUp    = [u a b c d e f g h i] u b c d e f g h i a
+EdgeDown  = [u a b c d e f g h i] u i a b c d e f g h
+EdgeRead  = [w] w EdgeUp EdgeDown EdgeHome
+```
+
+Label three dots 2, 3 and 5. Join each pair. Multiply the ends of each edge to get 6, 10 and 15. These are the three lists from the [previous lesson](#overlap-weight). What coefficient belongs to the multiples of 30?
+
+Try picking dots. The only restriction is that you cannot pick both ends of an edge. Give each even-sized choice a score of +1 and each odd-sized choice a score of −1. Picking nothing counts as one choice. At the very end, if the whole graph has an even number of dots, reverse the sign of the total.
+
+In a triangle we can pick nothing or any one of the three dots. That gives 1 − 3 = −2. Another way to see it starts with two joined dots, worth 1 − 2 = −1. Adding the third dot gives just one new choice, that dot alone. Subtract 1 more. This is EdgeTri.
+
+Draw a separate triangle labelled 7, 11 and 13. Now there are six lists. Choose dots independently in each triangle. Two odd choices make an even choice together, so we can multiply the scores. We get (−2) × (−2) = 4. There are six dots in total, so reverse the sign to get −4.
+
+```text
+EdgeTri plus minus stop →* minus (minus stop)
+EdgePair plus minus stop →* minus (minus (minus (minus stop)))
+EdgeRead EdgeTri zero one two three four neg4 neg3 neg2 neg1 →* neg2
+EdgeRead EdgePair zero one two three four neg4 neg3 neg2 neg1 →* neg4
+```
+
+EdgeOne takes one step, EdgeNeg swaps directions, EdgeSub subtracts and EdgeTimes uses one sequence of moves to repeat another. Give the same program to EdgeRead to read it on a dial. The positions are 0, 1, 2, 3, 4, −4, −3, −2 and −1 in order. This reading is unambiguous only when the answer is known to lie between −4 and 4.
+
+Six edges allow magnitude four at most. Reconnect the same six dots in a ring and the magnitude drops to two. Switch graphs and see which dots you can now pick together.
+
+[Switch graphs](https://tertiozhang.github.io/algebra-in-sk/#numbers/edge-bound) · [Why this scoring rule works](../../research/edge_bound.md)

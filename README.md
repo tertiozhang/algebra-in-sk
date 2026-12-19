@@ -160,6 +160,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [Why can adding one take 36 states?](book/en/natural-numbers.md#prime-successor) · [Which prime observations survive addition?](research/prime_successor.md)
 
+[A triangle of primes](book/en/primes.md#edge-bound) · [The edge bound and its gap](research/edge_bound.md) · [Compare seven graphs](https://tertiozhang.github.io/algebra-in-sk/#numbers/edge-bound)
+
 [Count each multiple once](book/en/primes.md#overlap-weight) · [All possible overlap coefficients](research/overlap_weight.md) · [Inspect the groups](https://tertiozhang.github.io/algebra-in-sk/#numbers/overlap-weight)
 
 [Seven digits saved, four read](book/en/primes.md#mixed-moments) · [Power order versus storage](research/mixed_moments.md) · [Cover three digits](https://tertiozhang.github.io/algebra-in-sk/#numbers/mixed-moments)
@@ -727,7 +729,7 @@ In the [solver's notation](research/equation_holes.md#what-a-name-means), an **u
 
 Try `python3 -B research/synthesize.py k 'k=K' --body 1 --all`. Only `k = K` survives. Here `k` is an unknown operator and `K` is a primitive. In a query where `k` is undeclared, it is a free variable.
 
-`verify.py` runs 374 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 375 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

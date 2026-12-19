@@ -22935,6 +22935,277 @@ const SK_NUMBERS = {
     "root": "((S ((S (K S)) ((S (K (S ((S ((S K) K)) (K ((S ((S K) K)) (K (K ((S K) K))))))))) ((S (K K)) ((S (((S (K (S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) K)) (K ((S (K (S ((S K) K)))) ((S (K K)) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)))))) ((S (K ((S (K S)) K))) (S ((S (K S)) K)))))))) ((S (K (S ((S (K S)) ((S (K K)) ((((S (K S)) K) S) (((S (K S)) K) ((S (K S)) K)))))))) ((S (K K)) ((S (K S)) K)))))))))) (K (K ((((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)) ((S K) K)) (K ((S K) K)))))))) (K (K (K ((S K) K))))))) (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S ((S K) K)) ((S K) K)))))) (K (K (S ((S (K S)) K)))))) ((S (K (S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) K)) (K ((S (K (S ((S K) K)))) ((S (K K)) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)))))) ((S (K ((S (K S)) K))) (S ((S (K S)) K)))))))) ((S (K (S ((S (K S)) ((S (K K)) ((((S (K S)) K) S) (((S (K S)) K) ((S (K S)) K)))))))) ((S (K K)) ((S (K S)) K)))))))))) (K (K ((((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)) ((S K) K)) (K ((S K) K)))))))) (K (K (K ((S K) K))))))) (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S ((S K) K)) ((S K) K)))))) (K (K (S ((S (K S)) K)))))))) (K (K ((S K) K)))))))) (K (K K)))",
     "mix": "((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K ((S ((S (K S)) ((S (K (S ((S ((S K) K)) (K ((S ((S K) K)) (K (K ((S K) K))))))))) ((S (K K)) ((S (((S (K (S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) K)) (K ((S (K (S ((S K) K)))) ((S (K K)) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)))))) ((S (K ((S (K S)) K))) (S ((S (K S)) K)))))))) ((S (K (S ((S (K S)) ((S (K K)) ((((S (K S)) K) S) (((S (K S)) K) ((S (K S)) K)))))))) ((S (K K)) ((S (K S)) K)))))))))) (K (K ((((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)) ((S K) K)) (K ((S K) K)))))))) (K (K (K ((S K) K))))))) (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S ((S K) K)) ((S K) K)))))) (K (K (S ((S (K S)) K)))))) ((S (K (S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) K)) (K ((S (K (S ((S K) K)))) ((S (K K)) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)))))) ((S (K ((S (K S)) K))) (S ((S (K S)) K)))))))) ((S (K (S ((S (K S)) ((S (K K)) ((((S (K S)) K) S) (((S (K S)) K) ((S (K S)) K)))))))) ((S (K K)) ((S (K S)) K)))))))))) (K (K ((((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)) ((S K) K)) (K ((S K) K)))))))) (K (K (K ((S K) K))))))) (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S ((S K) K)) ((S K) K)))))) (K (K (S ((S (K S)) K)))))))) (K (K ((S K) K)))))))) (K (K K))))) (S ((S (K S)) K)))))))) (S (K ((S (K S)) K))))"
   },
+  "edgeBound": {
+    "cases": [
+      {
+        "name": "Two triangles",
+        "primes": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "program": "(((S ((S (K S)) ((S (K K)) S))) (K K)) ((((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K S)) ((S (K K)) ((S (K S)) K))))))) (K ((S ((S (K S)) ((S (K K)) S))) (K K)))) ((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) (S (K (S (K K))))))) (((S ((S (K S)) ((S (K K)) S))) (K K)) K)) (((S ((S (K S)) ((S (K K)) S))) (K K)) K))) ((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) (S (K (S (K K))))))) (((S ((S (K S)) ((S (K K)) S))) (K K)) K)) (((S ((S (K S)) ((S (K K)) S))) (K K)) K))))"
+      },
+      {
+        "name": "Complete graph on four primes",
+        "primes": [
+          2,
+          3,
+          5,
+          7
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "program": "(((S ((S (K S)) ((S (K K)) S))) (K K)) ((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) (S (K (S (K K))))))) ((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) (S (K (S (K K))))))) (((S ((S (K S)) ((S (K K)) S))) (K K)) K)) (((S ((S (K S)) ((S (K K)) S))) (K K)) K))) (((S ((S (K S)) ((S (K K)) S))) (K K)) K)))"
+      },
+      {
+        "name": "Six-cycle",
+        "primes": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            0
+          ]
+        ],
+        "program": "(((S ((S (K S)) ((S (K K)) S))) (K K)) ((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) (S (K (S (K K))))))) (((S ((S (K S)) ((S (K K)) S))) (K K)) (((S ((S (K S)) ((S (K K)) S))) (K K)) K))) (((S ((S (K S)) ((S (K K)) S))) (K K)) (((S ((S (K S)) ((S (K K)) S))) (K K)) K))))"
+      },
+      {
+        "name": "Six-edge star",
+        "primes": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            6
+          ]
+        ],
+        "program": "(((S ((S (K S)) ((S (K K)) S))) (K K)) K)"
+      },
+      {
+        "name": "Six-edge path",
+        "primes": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "program": "(((S ((S (K S)) ((S (K K)) S))) (K K)) (((S ((S (K S)) ((S (K K)) S))) (K K)) (K (K ((S K) K)))))"
+      },
+      {
+        "name": "Two triangles with a bridge",
+        "primes": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "program": "(((S ((S (K S)) ((S (K K)) S))) (K K)) ((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) (S (K (S (K K))))))) ((((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K S)) ((S (K K)) ((S (K S)) K))))))) (K ((S ((S (K S)) ((S (K K)) S))) (K K)))) (((S ((S (K S)) ((S (K K)) S))) (K K)) K)) ((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) (S (K (S (K K))))))) (((S ((S (K S)) ((S (K K)) S))) (K K)) K)) (((S ((S (K S)) ((S (K K)) S))) (K K)) K)))) (((S ((S (K S)) ((S (K K)) S))) (K K)) (((S ((S (K S)) ((S (K K)) S))) (K K)) K))))"
+      },
+      {
+        "name": "Diamond",
+        "primes": [
+          2,
+          3,
+          5,
+          7
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "program": "(((S ((S (K S)) ((S (K K)) S))) (K K)) ((((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) (S (K (S (K K))))))) (((S ((S (K S)) ((S (K K)) S))) (K K)) K)) (((S ((S (K S)) ((S (K K)) S))) (K K)) K)))"
+      }
+    ],
+    "up": "((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) ((S (K (S (K (S (K (S (K (S (K S)))))))))) ((S (K (S (K (S (K (S (K (S (K (S (K S)))))))))))) ((S (K (S (K (S (K (S (K (S (K (S (K (S (K S)))))))))))))) (S (K (S (K (S (K (S (K (S (K (S (K (S (K S)))))))))))))))))))))))) (K ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) K)))))))))",
+    "down": "((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) ((S (K (S (K (S (K (S (K (S (K S)))))))))) ((S (K (S (K (S (K (S (K (S (K (S (K S)))))))))))) ((S (K (S (K (S (K (S (K (S (K (S (K (S (K S)))))))))))))) ((S (K (S (K (S (K (S (K (S (K (S (K (S (K (S (K S)))))))))))))))) ((S (K (S (K (S (K (S (K (S (K (S (K (S (K (S (K K)))))))))))))))) ((S (K (S (K (S (K (S (K (S (K (S (K (S (K (S (K S)))))))))))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) ((S (K (S (K (S (K (S (K (S (K S)))))))))) ((S (K (S (K (S (K (S (K (S (K (S (K S)))))))))))) ((S (K (S (K (S (K (S (K (S (K (S (K (S (K S)))))))))))))) ((S (K (S (K (S (K (S (K (S (K (S (K (S (K K)))))))))))))) ((S (K (S (K (S (K (S (K (S (K (S (K (S (K S)))))))))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) ((S (K (S (K (S (K (S (K (S (K S)))))))))) ((S (K (S (K (S (K (S (K (S (K (S (K S)))))))))))) ((S (K (S (K (S (K (S (K (S (K (S (K K)))))))))))) ((S (K (S (K (S (K (S (K (S (K (S (K S)))))))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) ((S (K (S (K (S (K (S (K (S (K S)))))))))) ((S (K (S (K (S (K (S (K (S (K K)))))))))) ((S (K (S (K (S (K (S (K (S (K S)))))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) ((S (K (S (K (S (K (S (K K)))))))) ((S (K (S (K (S (K (S (K S)))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K K)))))) ((S (K (S (K (S (K S)))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K S)))) ((S ((S (K S)) ((S (K K)) S))) (K K))))))) (K (K K))))))))) (K (K (K K))))))))))) (K (K (K (K K))))))))))))) (K (K (K (K (K K))))))))))))))) (K (K (K (K (K (K K))))))))))))))))) (K (K (K (K (K (K (K K))))))))))))))))))) (K (K (K (K (K (K (K (K K)))))))))",
+    "home": "((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) ((S (K K)) K)))))))"
+  },
   "overlapWeight": {
     "leaf": "((S (K (S (K K)))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K S)) K)))) (K (K ((S K) K)))))",
     "fork": "((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) ((S (K (S (K (S (K (S (K K)))))))) ((S ((S (K S)) K)) (K ((S ((S K) K)) (K (K ((S K) K)))))))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K S)))) ((S ((S (K S)) K)) (K ((S ((S K) K)) (K K))))))))) (K (K K))))",

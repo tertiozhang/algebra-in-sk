@@ -65,6 +65,20 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const {run,cases}=Symbolic.edgeBound(SK_NUMBERS);
+  assert.equal(cases.length,7);
+  cases.forEach(({edges,primes},i)=>{
+    let direct=0;
+    for(let bits=1;bits<2**edges.length;bits++){
+      const group=edges.filter((_,j)=>bits&(1<<j));
+      if(new Set(group.flat()).size===primes.length)direct+=group.length%2?1:-1;
+    }
+    assert.equal(run(i).value,direct);
+  });
+  assert.throws(()=>run(-1),/prime graph/);
+}
+
+{
   const {run}=Symbolic.overlapWeight(SK_NUMBERS);
   [[30,-2,4],[36,0,2],[30,1,1],[210,-3,11],[30030,3,5]].forEach(([lcm,c,n],i)=>{
     const {target,total,groups}=run(i);

@@ -138,6 +138,7 @@ from transfer_library import terms as transfer_library_terms
 from prime_bridge import terms as prime_bridge_terms
 from prime_affine import terms as prime_affine_terms
 from prime_monomials import terms as prime_monomial_terms
+from edge_bound import terms as edge_bound_terms
 from overlap_weight import terms as overlap_weight_terms
 from mixed_moments import terms as mixed_moments_terms
 from moment_gate import terms as moment_gate_terms
@@ -571,6 +572,7 @@ if __name__ == "__main__":
     numbers["primeBridge"] = prime_bridge_terms()
     numbers["primeAffine"] = prime_affine_terms()
     numbers["primeMonomials"] = prime_monomial_terms()
+    numbers["edgeBound"] = edge_bound_terms()
     numbers["overlapWeight"] = overlap_weight_terms()
     numbers["mixedMoments"] = mixed_moments_terms()
     numbers["momentGate"] = moment_gate_terms()
