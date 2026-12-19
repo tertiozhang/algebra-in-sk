@@ -3976,3 +3976,43 @@ Steps95 Trip40 f x      →* f (f x)
 所以输出的顺序是从低到高读出每处需要做什么。真正动手的顺序还得看哪一层有空位。这套简短的读法要求每处至多进退一次，下面的证明说明了它何时成立。
 
 [正反向试算](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-moves) · [最短路径与整副换牌](../../research/divisor_moves.md)
+
+<a id="prime-reserve"></a>
+## 96 · 一个素数不能用了，谁需要换？
+
+```text
+Bare96  = [p h] h Dark I
+Or96    = [a b] a Lit b
+Join96  = [l x d v h p] h (Or96 l d) (ViewB (l p x) v)
+Close96 = [l x u p h d v] Join96 l x d (ViewB u v) h p
+Merge96 = [a x r p h b u] r p (Close96 (Or96 a b) x u p h)
+Node96  = [a x c r p h] c x (Merge96 a x r p h)
+Line96  = [a b] Node96 a five (Node96 b thirteen Bare96 Bare96) Bare96 two Dark end
+```
+
+沿用 `Lit = K`、`Dark = S K`，它们分别选第一项和第二项。`ViewB = S (K S) K` 把两个操作接起来。这里 `two`、`five`、`thirteen` 是 2、5、13 三个名字，分别把自己放在答案前面。`end` 表示到此为止。
+
+```text
+Line96 Dark Dark →* five (thirteen end)
+Line96 Lit Dark  →* two (thirteen end)
+Line96 Dark Lit  →* two (five end)
+```
+
+给 320 和 325 各挑一个能整除它的素数，两个答案要不同。候选如下。
+
+| 数 | 可以挑的素数 |
+| --- | --- |
+| 320 = 2 × 2 × 2 × 2 × 2 × 2 × 5 | 2 或 5 |
+| 325 = 5 × 5 × 13 | 5 或 13 |
+
+把两个候选用线连起来，在线上写出对应的整数。
+
+**2 —— 320 —— 5 —— 325 —— 13**
+
+`Line96` 的两个开关分别表示 5 和 13 能不能用。亮起表示禁用。两个都灭时，320 用 5，325 用 13，留着 2 备用。若禁用 5，只要让 320 改用 2。若禁用 13，先把 320 改成 2，再把腾出来的 5 给 325。这就是三行演算的结果。
+
+为什么 320 要知道远处的 13 不能用？每个 `Node96` 都看自己以及向外延伸的分支。只要这一支里有一个禁用标记，就选靠近备用点的那个素数。没有标记就选远离备用点的素数。`Or96` 负责把消息向回传。
+
+把 321、322、323、324 也加进来，变成连续六个数。可以给它们依次分配 107、7、17、3。试试在网页上禁用 107，看看谁会换。页面只显示受影响的那棵树，323 可以独立选 17 或 19。
+
+[试算改派](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-reserve) · [最多两次改派的条件与证明](../../research/prime_reserve.md)

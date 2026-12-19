@@ -65,6 +65,21 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const {run}=Symbolic.primeReserve(SK_NUMBERS);
+  for(const [i,{labels,parents}] of SK_NUMBERS.primeReserve.examples.entries()){
+    for(const ban of labels){
+      const {assignments,changed,steps}=run(i,ban);
+      const path=[];
+      for(let j=labels.indexOf(ban);j;j=parents[j-1])path.unshift(labels[j]);
+      assert.equal(changed.map(a=>a.old).join(","),path.join(","));
+      assert.ok(steps>0&&assignments.every(a=>a.now!==ban&&a.number%a.now===0));
+    }
+  }
+  assert.equal(run(0,13).changed.map(a=>a.number).join(","),"320,325");
+  assert.throws(()=>run(0,4),/forbidden prime/);
+}
+
+{
   const {run}=Symbolic.divisorMoves(SK_NUMBERS);
   for(const [i,d] of [1,2,3,2,1,1].entries())for(const reverse of [false,true]){
     const {n,distance,cards,total,steps,moves}=run(i,reverse);

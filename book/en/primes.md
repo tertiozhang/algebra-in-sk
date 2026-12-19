@@ -3976,3 +3976,43 @@ Add a third row of 25, 50 and 100 to get all divisors of 100. Try changing 40 fr
 The output lists what each boundary needs from low to high. The order of execution depends on which layer has room. This short reading assumes at most one move per boundary. The proof below shows when that holds.
 
 [Try both directions](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-moves) · [Shortest routes and full-deck exchanges](../../research/divisor_moves.md)
+
+<a id="prime-reserve"></a>
+## 96 · If a prime becomes unavailable, who has to switch?
+
+```text
+Bare96  = [p h] h Dark I
+Or96    = [a b] a Lit b
+Join96  = [l x d v h p] h (Or96 l d) (ViewB (l p x) v)
+Close96 = [l x u p h d v] Join96 l x d (ViewB u v) h p
+Merge96 = [a x r p h b u] r p (Close96 (Or96 a b) x u p h)
+Node96  = [a x c r p h] c x (Merge96 a x r p h)
+Line96  = [a b] Node96 a five (Node96 b thirteen Bare96 Bare96) Bare96 two Dark end
+```
+
+As before, `Lit = K` selects the first argument and `Dark = S K` the second. `ViewB = S (K S) K` composes two operations. Here `two`, `five` and `thirteen` are names for 2, 5 and 13. Each puts itself at the front of the answer. `end` marks the end.
+
+```text
+Line96 Dark Dark →* five (thirteen end)
+Line96 Lit Dark  →* two (thirteen end)
+Line96 Dark Lit  →* two (five end)
+```
+
+Give 320 and 325 different prime divisors. Here are the choices.
+
+| Number | Available primes |
+| --- | --- |
+| 320 = 2 × 2 × 2 × 2 × 2 × 2 × 5 | 2 or 5 |
+| 325 = 5 × 5 × 13 | 5 or 13 |
+
+Join the two choices for each number. Write that number on the link.
+
+**2 —— 320 —— 5 —— 325 —— 13**
+
+The two switches of `Line96` mark 5 and 13. A lit switch means the prime is unavailable. With both off, 320 gets 5 and 325 gets 13, leaving 2 in reserve. If 5 is unavailable, only 320 has to switch to 2. If 13 is unavailable, first switch 320 to 2, then give the released 5 to 325. These are the three calculations above.
+
+Why should 320 hear about 13? Each `Node96` looks at its own mark and the branch beyond it. If there is a mark anywhere in that branch, choose the prime closer to the spare one. Otherwise choose the farther prime. `Or96` passes the news back.
+
+Add 321, 322, 323 and 324 to form a run of six consecutive numbers. We can assign them 107, 7, 17 and 3 respectively. Try blocking 107 on the page. The panel shows just one tree. On a separate link, 323 can independently take 17 or 19.
+
+[Try rerouting](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-reserve) · [Conditions and proof of the two-change bound](../../research/prime_reserve.md)

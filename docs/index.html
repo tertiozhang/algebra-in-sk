@@ -3131,6 +3131,31 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="prime-reserve" aria-labelledby="prv26Title">
+          <h2 id="prv26Title">What if one prime becomes unavailable?</h2>
+          <p>Give each number a different prime divisor. Start with 13 unavailable. Giving 5 to 325 means 320 must release it. Luckily, 2 is in reserve.</p>
+          <label>One tree from a consecutive run
+            <select id="prv26Run">
+              <option value="0">320 to 325</option>
+              <option value="1">182 to 190</option>
+              <option value="2">3740 to 3760</option>
+            </select>
+          </label>
+          <label>Unavailable prime
+            <select id="prv26Ban"></select>
+          </label>
+          <div id="prv26Report" role="status">
+            <strong id="prv26Answer"></strong>
+            <p id="prv26Path"></p>
+            <div id="prv26List"></div>
+            <small id="prv26Cost"></small>
+          </div>
+          <details><summary>Why does the change stop?</summary>
+            <p>Each number joins two prime divisors by an edge. Start at the spare prime and give each edge the prime farther away. When a prime becomes unavailable, start there instead. Only edges on the path between the two starting points change.</p>
+            <p>This panel shows one connected tree. Other trees keep their assignments. For example, 323 has its own pair, 17 and 19, outside the first tree.</p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_reserve.md">Why two changes suffice up to length 32 and endpoint 10¹²</a>
+        </section>
         <section class="logicLab" id="divisor-moves" aria-labelledby="dvm25Title">
           <h2 id="dvm25Title">One carry can change every card</h2>
           <p>Use each divisor at most once. For 20, exactly two choices give 21. Moving from one to the other replaces every selected card with every unselected card.</p>

@@ -4950,6 +4950,33 @@
   })();
 
   (() => {
+    const {run}=Symbolic.primeReserve(SK_NUMBERS);
+    const menu=el("prv26Run"),ban=el("prv26Ban");
+    function show(){
+      const {assignments,changed,steps}=run(+menu.value,+ban.value);
+      const root=SK_NUMBERS.primeReserve.examples[+menu.value].labels[0];
+      el("prv26Answer").textContent=changed.length+" changed · "+root+" initially in reserve";
+      el("prv26Path").textContent=changed.length?"Path · "+[root,...changed.map(x=>x.old)].join(" → "):
+        "The unavailable prime was already unused.";
+      el("prv26List").replaceChildren(...assignments.map(({number,old,now})=>{
+        const cell=document.createElement(old===now?"span":"strong");
+        cell.textContent=number+" · "+old+(old===now?"":" → "+now);
+        return cell;
+      }));
+      el("prv26Cost").textContent="Reassigned in "+steps+" SK steps.";
+    }
+    function reset(){
+      const labels=SK_NUMBERS.primeReserve.examples[+menu.value].labels;
+      ban.replaceChildren(...labels.map(p=>new Option(String(p),String(p))));
+      ban.value=String(+menu.value===0?13:labels[2]);
+      show();
+    }
+    menu.onchange=reset;
+    ban.onchange=show;
+    reset();
+  })();
+
+  (() => {
     const {run}=Symbolic.divisorMoves(SK_NUMBERS);
     const menu=el("dvm25Case"),reverse=el("dvm25Reverse");
     SK_NUMBERS.divisorMoves.examples.forEach((_,i)=>{
