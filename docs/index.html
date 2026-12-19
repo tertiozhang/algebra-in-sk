@@ -3131,6 +3131,25 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="three-reciprocals" aria-labelledby="threeTitle">
+          <h2 id="threeTitle">How small can the largest denominator be?</h2>
+          <p>Write 4/p as three unit fractions. Pick a band of primes and see which ones can reach its first few possible denominator sizes.</p>
+          <div class="logicInputs">
+            <label>Band <select id="recipBand"></select></label>
+            <label>Largest denominator <select id="recipSize"></select></label>
+          </div>
+          <div role="status">
+            <p id="recipRule"></p>
+            <div id="recipSum"></div>
+            <p id="recipResult"></p>
+          </div>
+          <details><summary>How does SK build the fractions?</summary>
+            <p id="recipCalc"></p>
+            <p>SK builds the candidate and first denominator from the two multipliers. The browser selects the range, checks primality and multiplies out the other denominators. Larger sizes may give more solutions.</p>
+            <pre class="skline" id="recipCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/three_reciprocals.md">Why the list near the lower bound is complete</a>
+        </section>
         <section class="logicLab" id="sieve-cutoff" aria-labelledby="cutoffTitle">
           <h2 id="cutoffTitle">Same number of gaps, different verdict</h2>
           <p>Each program and step count has its own prime. If the program first finishes at that step, the row leaves a few gaps. Try filling them with the same marks under two rules.</p>

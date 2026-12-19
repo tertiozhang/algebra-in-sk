@@ -2431,3 +2431,46 @@ Every (Supply Hit Lack) y n →* n
 在[完整构造](../../research/sieve_cutoff.md)中，甲给每个程序安排一组专属的点。那组点能填满某一行，当且仅当程序最终完成。若有办法对每组点都给出肯定或否定的答案，就能解决一般的停机问题。这个结论靠证明得到。演示只检查选中的一行。
 
 [换个程序，看看哪一行被填满](https://tertiozhang.github.io/algebra-in-sk/#numbers/sieve-cutoff)
+
+<a id="three-reciprocals"></a>
+## 58 · 要把一块饼切得多细
+
+```text
+Ident   = S K K
+Mult    = S (K S) K
+Up      = S Mult
+AddNat  = Mult S (Mult Mult)
+Top     = [u v] AddNat (Mult 4 (Mult u v)) (AddNat (Mult 3 (AddNat u v)) 2)
+Bottom  = [u v] Mult (Up u) (Up v)
+Build   = [u v c] c (Top u v) (Bottom u v)
+```
+
+一块饼均分成 5 份，取其中 4 份，写成 4/5。能否改成从三块一样大的饼上各取一片？每块饼都要均分，三块的切法可以不同。每片的大小都写成 1 除以一个正整数，叫作单位分数。
+
+上面的 `Up` 加一，`Mult` 做乘法，`AddNat` 做加法。`Build` 接受 u、v 和一个选择器。`K` 取第一个结果，`K Ident` 取第二个结果。先拿 0 和 1 试试。
+
+```text
+Build 0 1 K f x →* f (f (f (f (f x))))
+Build 0 1 (K Ident) f x →* f (f x)
+```
+
+数一数 f 出现几次，得到 5 和 2。下面是使用这两个结果的方法。
+
+1. 先给输入各加一，得到 a = 1、b = 2。
+2. 叫第一个结果 p，第二个结果 x。这里 p = 5，x = 2。
+3. 把 x、a × p、b × p 当成三块饼各自切出的片数。
+
+于是 4/5 = 1/2 + 1/5 + 1/10。把每片都换算成十分之一，正好是 5 份加 2 份加 1 份。
+
+**为什么会凑得正好？** 把上面的短名字展开，x = ab，p = 4ab − a − b。把三片都换算成大小为 1/(abp) 的小份，分别有 p、b、a 份。合起来就是 4ab 份。
+
+**如果希望最细的那块饼也尽量少切呢？** 取素数 p，范围是 71 < p ≤ 109。只看三块饼中切得最细的那块，[证明](../../research/three_reciprocals.md)给出的前两个可能片数如下。
+
+| 最大片数 | a、b | 唯一合适的 p | 三块饼的片数 |
+|---|---|---:|---|
+| 6p | 5、6 | 109 | 30、545、654 |
+| 7p | 4、7 | 101 | 28、404、707 |
+
+把 5 和 6 各往外移一步，和没变，乘积从 30 变为 28，p 就少了 8。例如 4/101 = 1/28 + 1/404 + 1/707。无论怎么选三片，最大片数都不能低于 707。表里没有 103，只说明它用这两档都办不到。放宽限制就能写成 4/103 = 1/28 + 1/412 + 1/1442。
+
+[换个区间试试](https://tertiozhang.github.io/algebra-in-sk/#numbers/three-reciprocals)

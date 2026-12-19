@@ -4950,6 +4950,33 @@
   })();
 
   (() => {
+    const {run,width,limit,build}=Symbolic.threeReciprocals(SK_NUMBERS);
+    const ui=id=>el("recip"+id),band=ui("Band"),size=ui("Size");
+    for(let m=4;m<=12;m++)band.add(new Option(limit(m-1)+" < p ≤ "+limit(m),String(m)));
+    function draw(){
+      const m=Number(band.value),j=Number(size.value);
+      const {a,b,p,x,y,z,prime,steps}=run(m,j);
+      ui("Rule").textContent="Lower bound · "+m+"p. At "+b+"p the only candidate is "+limit(m)+" − "+4*j*(j+1)+" = "+p+".";
+      ui("Sum").textContent="4/"+p+" = 1/"+x+" + 1/"+y+" + 1/"+z;
+      ui("Result").textContent=prime?p+" is prime. This is its unique solution with the smallest possible largest denominator.":p+" is composite. The identity holds, but no prime in this band reaches this size.";
+      ui("Calc").textContent="With a = "+a+" and b = "+b+", the term returns 4ab − a − b = "+p+" and ab = "+x+" in "+steps+" S/K reductions.";
+    }
+    function change(){
+      const m=Number(band.value);
+      size.replaceChildren();
+      for(let j=0;j<=width(m);j++)size.add(new Option((m+j)+"p",String(j)));
+      draw();
+    }
+    ui("Code").textContent="Build := "+build;
+    band.onchange=change;
+    size.onchange=draw;
+    band.value="6";
+    change();
+    size.value="1";
+    draw();
+  })();
+
+  (() => {
     const {run,block}=Symbolic.sieveCutoff(SK_NUMBERS);
     const ui=id=>el("gap"+id);
     function draw(){

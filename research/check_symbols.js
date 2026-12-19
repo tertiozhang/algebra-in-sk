@@ -33,6 +33,7 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("prime-bridge"));
   assert.ok(ids.has("prime-affine"));
   assert.ok(ids.has("prime-monomials"));
+  assert.ok(ids.has("three-reciprocals"));
   assert.ok(ids.has("sieve-cutoff"));
   assert.ok(ids.has("sieve-limit"));
   assert.ok(ids.has("tuple-extensions"));
@@ -59,6 +60,25 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("strict-means"));
   assert.ok(ids.has("proof-words"));
   assert.ok(ids.has("hidden-proof"));
+}
+
+{
+  const {run,width,limit}=Symbolic.threeReciprocals(SK_NUMBERS);
+  const hits=[];
+  for(let m=4;m<=12;m++){
+    assert.equal(width(m),[0,0,1,1,2,2,2,3,3][m-4]);
+    for(let j=0;j<=width(m);j++){
+      const {p,x,y,z,prime,steps}=run(m,j);
+      assert.equal(p,limit(m)-4*j*(j+1));
+      assert.ok(limit(m-1)<p&&p<=limit(m)&&steps>0);
+      assert.equal(4*x*y*z,p*(x*y+x*z+y*z));
+      assert.equal(z,(m+j)*p);
+      if(prime)hits.push(p);
+    }
+  }
+  assert.equal(hits.join(","),"41,71,109,101,271,263,317,419,457");
+  assert.throws(()=>run(6,2),/offset/);
+  assert.throws(()=>run(13,0),/band/);
 }
 
 {

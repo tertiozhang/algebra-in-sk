@@ -1748,3 +1748,6 @@
 #gapRows { display:grid; gap:.6rem; grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr)) }
 #gapRows > div { padding:.8rem; border-radius:.5rem; color:#116654; background:#e4f6f1; font-variant-numeric:tabular-nums }
 #gapRows .covered { color:#963d0c; background:#fff0e4 }
+
+#recipSum { padding:.9rem; border-radius:.55rem; background:#eeedff; color:#383496; font:1.2rem/1.65 Georgia,serif; overflow-wrap:anywhere }
+#three-reciprocals .logicInputs label { flex-wrap:wrap; max-width:100% }

@@ -138,6 +138,7 @@ from transfer_library import terms as transfer_library_terms
 from prime_bridge import terms as prime_bridge_terms
 from prime_affine import terms as prime_affine_terms
 from prime_monomials import terms as prime_monomial_terms
+from three_reciprocals import terms as three_reciprocal_terms
 from sieve_cutoff import terms as sieve_cutoff_terms
 from sieve_limit import terms as sieve_limit_terms
 from tuple_extensions import terms as tuple_extension_terms
@@ -555,6 +556,7 @@ if __name__ == "__main__":
     numbers["primeBridge"] = prime_bridge_terms()
     numbers["primeAffine"] = prime_affine_terms()
     numbers["primeMonomials"] = prime_monomial_terms()
+    numbers["threeReciprocals"] = three_reciprocal_terms()
     numbers["sieveCutoff"] = sieve_cutoff_terms()
     numbers["sieveLimit"] = sieve_limit_terms()
     numbers["tupleExtensions"] = tuple_extension_terms()

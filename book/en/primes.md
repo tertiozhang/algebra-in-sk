@@ -2431,3 +2431,46 @@ The first line shows that one step suffices. The first two inputs to `TestRow` a
 In the [full construction](../../research/sieve_cutoff.md), rule A assigns each program its own set of marks. Adding them fills some row exactly when the program eventually finishes. A method answering yes or no for every set of marks would decide the general halting problem. This takes a proof. The demo checks only the selected row.
 
 [Change the program and see which row fills](https://tertiozhang.github.io/algebra-in-sk/#numbers/sieve-cutoff)
+
+<a id="three-reciprocals"></a>
+## 58 · How thin must the slices be?
+
+```text
+Ident   = S K K
+Mult    = S (K S) K
+Up      = S Mult
+AddNat  = Mult S (Mult Mult)
+Top     = [u v] AddNat (Mult 4 (Mult u v)) (AddNat (Mult 3 (AddNat u v)) 2)
+Bottom  = [u v] Mult (Up u) (Up v)
+Build   = [u v c] c (Top u v) (Bottom u v)
+```
+
+Cut a cake into five equal slices and take four. That gives 4/5 of a cake. Can you get the same amount by taking one slice from each of three identical cakes? Each cake must have equal slices, but different cakes may have different cuts. Each piece is a **unit fraction**, 1 divided by a positive integer.
+
+`Up` adds one, `Mult` multiplies and `AddNat` adds. Give `Build` two inputs u and v, then a selector. `K` takes the first result and `K Ident` takes the second. Try inputs 0 and 1.
+
+```text
+Build 0 1 K f x →* f (f (f (f (f x))))
+Build 0 1 (K Ident) f x →* f (f x)
+```
+
+Count the uses of f. We get 5 and 2. Here is how to use those answers.
+
+1. Add one to each input to obtain a = 1 and b = 2.
+2. Call the first result p and the second x. Here p = 5 and x = 2.
+3. Cut the three cakes into x, a × p and b × p slices respectively.
+
+So 4/5 = 1/2 + 1/5 + 1/10. In tenths of a cake, the pieces give 5 plus 2 plus 1.
+
+**Why does this work?** Expanding the short names gives x = ab and p = 4ab − a − b. In units of 1/(abp), the three pieces contribute p, b and a units. They add up to 4ab units.
+
+**Can we make even the thinnest slice as thick as possible?** Take a prime p with 71 < p ≤ 109. Look at the cake with the most slices. The [proof](../../research/three_reciprocals.md) gives the first two possible slice counts across this band.
+
+| Largest count | a and b | Only possible p | The three counts |
+|---|---|---:|---|
+| 6p | 5 and 6 | 109 | 30, 545, 654 |
+| 7p | 4 and 7 | 101 | 28, 404, 707 |
+
+Move 5 and 6 one step farther apart on each side. Their sum stays the same. Their product falls from 30 to 28, so p drops by 8. For example, 4/101 = 1/28 + 1/404 + 1/707. No choice of slices can bring the largest count below 707. The absence of 103 only rules out these first two sizes. A larger choice works, since 4/103 = 1/28 + 1/412 + 1/1442.
+
+[Try another band](https://tertiozhang.github.io/algebra-in-sk/#numbers/three-reciprocals)
