@@ -4950,6 +4950,44 @@
   })();
 
   (() => {
+    const {run,code}=Symbolic.primeCover(SK_NUMBERS);
+    const ui=id=>el("cover"+id),choice=ui("Family");
+    let view,chosen;
+    function draw(message=""){
+      const score=view.score([...chosen]);
+      for(const btn of ui("Gaps").children)btn.setAttribute("aria-pressed",String(chosen.has(Number(btn.value))));
+      ui("Result").textContent="Margin "+score.value.toFixed(6)+" · "+
+        (score.positive?"Positive. A linear term survives for large inputs.":"Too low to guarantee a prime with this estimate.");
+      ui("Cost").textContent=message;
+      ui("Exact").textContent="Exact margin: "+score.fraction;
+    }
+    function reset(){
+      view=run(Number(choice.value));
+      chosen=new Set();
+      ui("Legend").textContent="Select ranges to leave out. Of "+view.total+" gaps in a period, "+
+        view.gaps.length+" remain after a width bound. The labels include both endpoints.";
+      ui("Gaps").replaceChildren(...view.gaps.map(([b,w])=>{
+        const btn=document.createElement("button");
+        btn.type="button";
+        btn.value=b;
+        btn.textContent=b+"–"+(b+w-1);
+        btn.onclick=()=>{if(chosen.has(b))chosen.delete(b);else chosen.add(b);draw();};
+        return btn;
+      }));
+      draw();
+    }
+    ui("Run").onclick=()=>{
+      const {selected,steps}=view.solve();
+      chosen=new Set(selected);
+      draw("SK selected "+chosen.size+" gaps in "+steps.toLocaleString("en-US")+" reductions.");
+    };
+    ui("Clear").onclick=()=>{chosen.clear();draw();};
+    ui("Code").textContent="Plan := "+code.plan;
+    choice.onchange=reset;
+    reset();
+  })();
+
+  (() => {
     const {run}=Symbolic.primeFilter(SK_NUMBERS);
     const ui=id=>el("filter"+id),family=ui("Family"),period=ui("Period"),slider=ui("Row");
     let view;

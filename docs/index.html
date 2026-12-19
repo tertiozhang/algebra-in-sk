@@ -3131,6 +3131,25 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="prime-cover" aria-labelledby="coverTitle">
+          <h2 id="coverTitle">Which gaps are worth using?</h2>
+          <p>A gap contains no positive rows. Leaving it out saves part of the estimate, but each new boundary costs something. Can you make the margin positive?</p>
+          <div class="logicInputs">
+            <label>Prime interval <select id="coverFamily"><option value="7">(6n, 7n)</option><option value="6">(5n, 6n)</option><option value="8">(7n, 8n)</option></select></label>
+          </div>
+          <p id="coverLegend"></p>
+          <div id="coverGaps" role="group" aria-label="Gaps to leave out"></div>
+          <p id="coverResult" role="status"></p>
+          <button type="button" id="coverRun">Find the best selection in SK</button>
+          <button type="button" id="coverClear">Clear</button>
+          <p id="coverCost"></p>
+          <details><summary>Check the selection rule</summary>
+            <p>For a gap starting at b and containing w rows, the saving has the sign of 77w − 13b. Plan compares the products and returns the selected pairs as a list.</p>
+            <p id="coverExact"></p>
+            <pre class="skline" id="coverCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_cover.md">Optimality, the error bound and the exception at n = 4</a>
+        </section>
         <section class="logicLab" id="prime-filter" aria-labelledby="filterTitle">
           <h2 id="filterTitle">A different way to count primes</h2>
           <p>Compare two periodic filters. Each reads the same row at a different scale. A row counts positively when the first says 1 and the second says 0.</p>

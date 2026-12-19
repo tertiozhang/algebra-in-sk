@@ -2068,3 +2068,36 @@ Quo (Edge 6 70 2) 13 f x →* f (f (f (f (f x))))
 **Why do three numbers help?** Besides the target, only rows 36 through 41 can increase the total before row 65. It suffices to bound those six rows and the tail from 65 onward. The switches encode contributions of prime powers in factorials. For large inputs, a positive amount remains after accounting for the extra rows and higher powers. Another 71 prime witnesses handle small inputs. Together these prove there is a prime p with 5n < p < 6n for every integer n ≥ 2.
 
 [Change the period](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-filter) · [Proof and witness list](../../research/prime_filter.md)
+
+<a id="prime-cover"></a>
+## 48 · Which gaps are worth skipping?
+
+```text
+Pick  = [a b y z] a T (S V (K (K (K y)))) (b T (K Zero)) (K z) z
+Split = [b w y z] Pick (B 13 b) (B 77 w) y z
+Item  = [b w h] h b w
+Plan  = [l p n] l ([c r] c ([b w] Split b w (p b w r) r)) n
+Tally = [l] Plan l ([b w r] Next r) Zero
+Demo  = Cons (Item 49 21) (Cons (Item 72 12) (Cons (Item 119 21) Zero))
+```
+
+Reuse `T` and `V` from [lesson 39](#phase-windows). `Pick a b y z` returns y when a is smaller than b and z otherwise. In the [previous lesson](#prime-filter) we estimated groups of consecutive rows together. Let SK decide where to split them.
+
+Write `Item b w` for a gap between two stretches of positive rows. It begins at b and has width w. Counting the entire gap overestimates the total. Splitting avoids that cost but adds two boundaries. In this estimate the split pays exactly when **77 times the width exceeds 13 times the starting row**. [Where the two numbers come from](../../research/prime_cover.md)
+
+| Rows | Width | 77 times width | 13 times start | Skip? |
+|---|---|---|---|---|
+| 49 to 69 | 21 | 1617 | 637 | Yes |
+| 72 to 83 | 12 | 924 | 936 | No |
+| 119 to 139 | 21 | 1617 | 1547 | Yes |
+
+```text
+Split 49 21 1 0 f x →* f x
+Split 72 12 1 0 f x →* x
+Split 119 21 1 0 f x →* f x
+Tally Demo f x →* f (f x)
+```
+
+`Plan` passes each chosen start, width and remaining result to another operation. `Tally` adds one each time and gets 2. A different receiver can collect the actual pairs into a new list. Compare the last two rows. The later gap is long enough to be worth skipping.
+
+In the [demo](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-cover), choose (6n, 7n). Select the gaps starting at 49, 144 and 216. The margin is just positive. Add the gap at 119 to maximize it. Combined with estimates and a finite check, this proves there is a prime p with 6n < p < 7n for every integer n ≥ 5. At n = 4 the only candidates between 24 and 28 are 25, 26 and 27. All are composite.

@@ -33,6 +33,7 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("prime-bridge"));
   assert.ok(ids.has("prime-affine"));
   assert.ok(ids.has("prime-monomials"));
+  assert.ok(ids.has("prime-cover"));
   assert.ok(ids.has("prime-filter"));
   assert.ok(ids.has("interval-carries"));
   assert.ok(ids.has("clock-chains"));
@@ -50,6 +51,27 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("strict-means"));
   assert.ok(ids.has("proof-words"));
   assert.ok(ids.has("hidden-proof"));
+}
+
+{
+  const {run}=Symbolic.primeCover(SK_NUMBERS);
+  assert.throws(()=>run(5),/family/);
+  for(const [d,s] of [[6,"4094858617/13794290510"],[7,"50527/16789608"],[8,"-12604705588/92830930269"]]){
+    const {gaps,score,solve}=run(d);
+    const {selected}=solve();
+    assert.equal(score(selected).fraction,s);
+    assert.equal(score(selected).positive,d<8);
+    assert.throws(()=>score([1]),/gap/);
+    assert.throws(()=>score([selected[0],selected[0]]),/gap/);
+    for(const [b] of gaps){
+      const alt=selected.includes(b)?selected.filter(x=>x!==b):[...selected,b];
+      assert.ok(score(alt).value<score(selected).value);
+    }
+    if(d===7){
+      assert.equal(score([49,144,216]).fraction,"451/628488");
+      assert.equal(score([49,119,144]).positive,false);
+    }
+  }
 }
 
 {

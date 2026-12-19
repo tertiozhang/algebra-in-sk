@@ -1685,3 +1685,12 @@
 #filterResult{font-weight:650}
 #filterRun{background:#4338ca;color:white;padding:.7rem 1rem;border:0;border-radius:.5rem;font-weight:600;cursor:pointer}
 #filterCost{font-size:.9rem}
+
+#coverGaps{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.4rem,1fr));gap:.45rem;max-width:38rem}
+#prime-cover button{background:#e8edfc;color:#203960;padding:.7rem .3rem;border:none;font-size:.92rem;border-radius:.45rem;cursor:pointer;font-variant-numeric:tabular-nums}
+#coverGaps [aria-pressed=true]{background:#106a56;color:#fff;font-weight:700}
+#prime-cover #coverRun{background:#4338ca;color:white;padding:.75rem;font-weight:600}
+#prime-cover #coverClear{padding:.75rem;margin-top:.25rem}
+#coverResult{font-weight:650}
+#coverExact{overflow-wrap:anywhere}
+#coverCost{font-size:.92rem}

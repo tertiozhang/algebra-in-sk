@@ -2068,3 +2068,36 @@ Quo (Edge 6 70 2) 13 f x →* f (f (f (f (f x))))
 **为什么这三个数有用？** 除了目标行，前 64 行里只有第 36 到 41 行会增加总数，所以只需估计这六行和第 65 行起的全部余项。证明中，灯的开关次数来自阶乘里每个素数幂的贡献。扣除这些额外贡献和高次幂后，大输入仍有正的余量。再用 71 个素数检查小输入，就能证明每个整数 n ≥ 2 都有 5n < p < 6n 的素数 p。
 
 [动手切换周期](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-filter) · [完整证明和见证表](../../research/prime_filter.md)
+
+<a id="prime-cover"></a>
+## 48 · 为什么有些空档值得跳过？
+
+```text
+Pick  = [a b y z] a T (S V (K (K (K y)))) (b T (K Zero)) (K z) z
+Split = [b w y z] Pick (B 13 b) (B 77 w) y z
+Item  = [b w h] h b w
+Plan  = [l p n] l ([c r] c ([b w] Split b w (p b w r) r)) n
+Tally = [l] Plan l ([b w r] Next r) Zero
+Demo  = Cons (Item 49 21) (Cons (Item 72 12) (Cons (Item 119 21) Zero))
+```
+
+沿用[第 39 节](#phase-windows)的 `T` 和 `V`。`Pick a b y z` 在 a 小于 b 时返回 y，否则返回 z。[上一节](#prime-filter)我们把一些连续的行放在一起估计。现在让 SK 自己决定哪些地方值得分开。
+
+把相邻两段有贡献的行之间的空档记作 `Item b w`。b 是起点，w 是长度。把整个空档也算进去，会高估总量。分开算能避开它，却要为新的边界付出代价。按照这次的估计，只有 **77 乘以长度大于 13 乘以起点** 才划算。[这两个数的来历](../../research/prime_cover.md)
+
+| 行号 | 长度 | 77 乘以长度 | 13 乘以起点 | 跳过吗 |
+|---|---|---|---|---|
+| 49 到 69 | 21 | 1617 | 637 | 跳过 |
+| 72 到 83 | 12 | 924 | 936 | 保留在估计里 |
+| 119 到 139 | 21 | 1617 | 1547 | 跳过 |
+
+```text
+Split 49 21 1 0 f x →* f x
+Split 72 12 1 0 f x →* x
+Split 119 21 1 0 f x →* f x
+Tally Demo f x →* f (f x)
+```
+
+`Plan` 把选中的起点、长度和余下的结果交给另一个算子。`Tally` 每次加一，所以得到 2。也可以让接收者把起点和长度写成一张新表。比较第二、三行，空档出现得晚一些，却因为足够长而更值得跳过。
+
+在[演示](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-cover)里选 (6n, 7n)，先试第 49、144、216 行开头的三个空档，余量刚好为正。再跳过从 119 开始的空档，余量达到最大。这个选择配合一般推导和有限验证，可以证明每个整数 n ≥ 5 都有 6n < p < 7n 的素数 p。n = 4 时，24 和 28 之间只有 25、26、27，全是合数。
