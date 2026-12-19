@@ -1562,3 +1562,39 @@ The first two lines ask whether any start and step pass the remainder test. `Fol
 **How far does this go?** Write any finite string of 3s and 5s. Some equally spaced even numbers carry those labels. With 7 available too, the first impossible requests appear at length five. Of the 243 lists, 207 occur arbitrarily far out and 36 fail the nine checks above. We can choose both the start and the step. If the step is fixed at 2, even finding two labels of 3 arbitrarily far out is already the twin prime conjecture.
 
 [Change one label](https://tertiozhang.github.io/algebra-in-sk/#numbers/goldbach-words) · [The general criterion and proof using a theorem on linear forms in primes](../../research/goldbach_words.md)
+
+<a id="shared-step"></a>
+## 36 · Lock the step
+
+```text
+Trial7 = Cons 3 (Cons 5 (Cons 7 Zero))
+Only3  = Cons 3 Zero
+Only5  = Cons 5 Zero
+```
+
+Use `First` from [the previous lesson](#goldbach-words). Try 3 and 5 separately so we can tell when both succeed. For instance 16 equals both 3 + 13 and 5 + 11. Keeping just the first success would hide the second.
+
+```text
+First 5 Trial7 Only3 35 f x →* f (f (f x))
+First 5 Trial7 Only5 35 f x →* x
+First 5 Trial7 Only3 49 f x →* x
+First 5 Trial7 Only5 49 f x →* x
+```
+
+The first two lines test 40 since 5 + 35 = 40. Subtracting 3 leaves the prime 37. Subtracting 5 leaves 35. Only 3 succeeds. The next two lines test 54 since 5 + 49 = 54. The complements 51 and 49 are both composite. Write 0. **Zero means only that 3 and 5 both failed.** In fact 54 = 7 + 47.
+
+Lock the step at 14 and move only the start.
+
+| Four even numbers | Results for 3 and 5 |
+|---|---|
+| 40, 54, 68, 82 | 3, 0, 0, 3 |
+| 136, 150, 164, 178 | 5, 0, 0, 5 |
+| 38, 52, 66, 80 | 0, 5, 5, 0 |
+
+Choose one symbol, 3 or 5. Put it in at most two places and put 0 in the rest. There is one empty pattern, four choices of one place and six choices of two. This gives 1 + 2 × (4 + 6) = 21 patterns. A place where both primes succeed fits none of them. With starts at least 12, step 14 shows all 21 by the time we reach 336. No common positive even step suffices through 334.
+
+Why not pick any step? Try 2. If subtracting 3 from the first number gives a prime, subtracting 5 from the next number gives **the very same prime**. So 3 cannot be followed by 0.
+
+**Can every pattern recur infinitely often?** Set any finite upper bound on the primes to try, and choose any finite number of places. Some single even step lets any one odd prime within the bound succeed alone at the chosen one or two places, with no success elsewhere. The empty pattern works too. Every request has infinitely many starts. The finite example leaves open whether 14 itself works infinitely often.
+
+[All 21 starts and the general proof](../../research/shared_step.md)

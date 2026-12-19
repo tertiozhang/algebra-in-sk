@@ -2,7 +2,7 @@
 
 [计算捷径和适用条件](shortcuts.md) · [验证入口](../verify.py) · [研究日志](../研究日志.md)
 
-按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-19 本次整理时 `verify.py` 列出的 334 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
+按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-19 本次整理时 `verify.py` 列出的 335 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
 
 在浏览器里查中文关键词或模块名。本地可在仓库根目录运行 `rg -i '进位|carry|kummer' research/{shortcuts,methods}.md`。特殊入口另见[通用合成](synthesize.py)、[联立方程](equation_holes.md)、[峰值项大小](reduction_peak.md)、[交替取整](alternating_rounds.md)、[盒子的分解长度](box_lengths.md)和[原生后端](../native/README.md)。
 
@@ -97,6 +97,7 @@
 | 能否提前排除整组不合要求的相邻数 | [prime_screen](prime_screen.py) | [连分数分母的精确排除条件与 C 加速](prime_screen.md) |
 | 如何只用四种状态区分素数和合数同伴 | [prime_checksum](prime_checksum.py) | [四态最优性、两个压缩方法与大数反例](prime_checksum.md) |
 | 一个证明怎样成为可复用的 SK 表达式 | [prime_proof](prime_proof.py) | [检查素数整除正次幂的两个方向](prime_proof.md) |
+| 固定一个步长，哪些位置可以单独出现指定的素数加数 | [shared_step](shared_step.py) | [共同步长的存在性与有限覆盖搜索](shared_step.md) |
 | 等差数列上的最小哥德巴赫加数能排成什么序列 | [goldbach_words](goldbach_words.py) | [SK 局部判定、实际分解和任意长度的证明](goldbach_words.md) |
 | 只问一个素数能除和几次，几批能读回完整余数 | [sum_probes](sum_probes.py) | [分批提问的精确代价和 SK 跳步](sum_probes.md) |
 | 一次分情况可能需要同时比较多少个因子 | [wide_splits](wide_splits.py) | [任意整系数比较的变量数下界与 SK 求和](wide_splits.md) |
