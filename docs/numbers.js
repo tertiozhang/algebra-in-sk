@@ -4950,6 +4950,53 @@
   })();
 
   (() => {
+    const {run,cases,drop}=Symbolic.clockChains(SK_NUMBERS);
+    const ui=id=>el("chain"+id),choice=ui("Case"),part=ui("Part");
+    function draw(){
+      const id=Number(choice.value),{es}=cases[id];
+      const [i,j]=part.value.split("-").map(Number);
+      const {m,k,counts,lo,hi,at}=run(id,i,j);
+      ui("Rule").textContent="Skip these positions in turn, counting from 1 each time: "+
+        es.slice(i,j).map((e,r)=>(e+1)+" of "+(m-r)).join(" → ")+".";
+      function row(name,values){
+        const line=document.createElement("div"),title=document.createElement("strong");
+        title.textContent=name;
+        line.append(title);
+        values.forEach((v,n)=>{
+          const cell=document.createElement("span");
+          cell.textContent=v;
+          if(n&&counts[n]>counts[n-1])cell.classList.add("pulse");
+          line.append(cell);
+        });
+        return line;
+      }
+      ui("Strip").replaceChildren(row("Input",counts.map((_,n)=>n)),row("Total",counts));
+      ui("Decision").textContent=lo<=hi?
+        "One clock fits. Use floor(("+k+"n + "+lo+") / "+m+").":
+        "No phase fits. It would need to be at least "+lo+" and at most "+hi+".";
+      const n=counts.indexOf(1),result=at(n);
+      ui("Cost").textContent="Green columns mark ticks. The chain in SK reaches its first tick at input "+
+        n+" ("+result.steps.toLocaleString("en-US")+" reductions at this input).";
+      const error=counts.map((y,x)=>m*y-k*x);
+      ui("Bounds").textContent="Input "+error.indexOf(lo)+" requires h ≥ "+lo+
+        ". Input "+error.indexOf(hi-m+1)+" requires h ≤ "+hi+".";
+    }
+    function reset(){
+      const len=cases[Number(choice.value)].es.length;
+      const options=[];
+      for(let r=len;r>=2;r--)for(let i=0;i+r<=len;i++)
+        options.push(new Option((r===len?"All · ":"")+(i+1)+"–"+(i+r),i+"-"+(i+r)));
+      part.replaceChildren(...options);
+      draw();
+    }
+    choice.replaceChildren(...cases.map(({p,b},i)=>new Option(p+" → "+b,i)));
+    choice.onchange=reset;
+    part.onchange=draw;
+    ui("Code").textContent="Drop m e = Rate (Pred m) m e\nDrop := "+drop;
+    reset();
+  })();
+
+  (() => {
     const {run,cases,terms}=Symbolic.primeClocks(SK_NUMBERS);
     const ui=id=>el("clockFuse"+id),choice=ui("Case"),slider=ui("Step");
     let view;

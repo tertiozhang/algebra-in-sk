@@ -3131,6 +3131,24 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="clock-chains" aria-labelledby="chainTitle">
+          <h2 id="chainTitle">A shortcut that needs the whole chain</h2>
+          <p>Each stage skips one tick per block. Can a single clock reproduce every running total? Try shortening the selection by just one stage.</p>
+          <div class="logicInputs">
+            <label>Input → output ticks <select id="chainCase"></select></label>
+            <label>Stages to combine <select id="chainPart"></select></label>
+          </div>
+          <p id="chainRule"></p>
+          <div id="chainStrip" aria-label="Running totals"></div>
+          <p id="chainDecision" role="status"></p>
+          <p id="chainCost"></p>
+          <details><summary>Why the phase test works</summary>
+            <p>At input n the chain returns y. A clock keeping k ticks out of m needs an initial phase h between my − kn and my − kn + m − 1, inclusive. Intersect these ranges for all columns. After m inputs the pattern repeats.</p>
+            <p id="chainBounds"></p>
+            <pre class="skline" id="chainCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/clock_chains.md">Which periods allow this? Read the proof</a>
+        </section>
         <section class="logicLab" id="prime-clocks" aria-labelledby="clockFuseTitle">
           <h2 id="clockFuseTitle">Can two clocks become one?</h2>
           <p>The first clock counts d ticks in p steps. The second counts b ticks in d steps of the first. A single clock can have the same rate and still tick at the wrong moment.</p>

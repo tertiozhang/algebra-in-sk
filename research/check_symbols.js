@@ -33,6 +33,7 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("prime-bridge"));
   assert.ok(ids.has("prime-affine"));
   assert.ok(ids.has("prime-monomials"));
+  assert.ok(ids.has("clock-chains"));
   assert.ok(ids.has("prime-clocks"));
   assert.ok(ids.has("adaptive-carries"));
   assert.ok(ids.has("carry-queries"));
@@ -47,6 +48,27 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("strict-means"));
   assert.ok(ids.has("proof-words"));
   assert.ok(ids.has("hidden-proof"));
+}
+
+{
+  const {run,cases}=Symbolic.clockChains(SK_NUMBERS);
+  assert.throws(()=>run(-1,0,2),/chain/);
+  assert.throws(()=>run(0,1,2),/consecutive/);
+  cases.forEach(({p,b,order,es},id)=>{
+    for(let i=0;i<es.length-1;i++)for(let j=i+2;j<=es.length;j++){
+      const {m,k,counts,lo,hi,at}=run(id,i,j);
+      const live=Array.from({length:p},(_,n)=>n+1).filter(n=>!order.slice(0,i).includes(n));
+      assert.throws(()=>at(m+1),/step/);
+      for(let n=0;n<=m;n++){
+        const expected=live.slice(0,n).filter(x=>!order.slice(i,j).includes(x)).length;
+        assert.equal(counts[n],expected);
+        assert.equal(at(n).value,expected);
+      }
+      for(let h=0;h<m;h++)
+        assert.equal(lo<=h&&h<=hi,counts.every((y,n)=>y===Math.floor((k*n+h)/m)));
+      assert.equal(lo<=hi,m===p&&k===b);
+    }
+  });
 }
 
 {

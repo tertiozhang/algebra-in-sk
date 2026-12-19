@@ -1657,3 +1657,12 @@
 #clockFuseRows .now{outline:2px solid #4637d0;outline-offset:1px;z-index:1}
 #clockFuseCost{font-size:.9rem}
 @media(max-width:550px){#clockFuseRows div{display:block}#clockFuseRows span{margin:.25rem 0 .75rem}}
+
+#chainStrip{max-width:39rem;font-variant-numeric:tabular-nums}
+#chainStrip div{display:flex;gap:2px;align-items:center;margin:.2rem 0}
+#chainStrip strong{width:4rem}
+#chainStrip span{flex:1;text-align:center;background:#ecf0fa;padding:.35rem 0}
+#chainStrip .pulse{background:#136c5e;color:white}
+#chainDecision{font-weight:650}
+#chainCost{font-size:.9rem}
+@media(max-width:500px){#chainStrip{font-size:.78rem}#chainStrip strong{width:2.4rem}}

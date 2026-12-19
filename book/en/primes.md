@@ -1947,3 +1947,45 @@ Compile 17 7 3 10 f x →* f (f x)
 `Compile 13 5 2` finds one pair and returns a single clock. `Compile 17 7 3` finds zero and keeps the two clocks. The result is itself an operator waiting for the number of steps.
 
 [Move the clock](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-clocks) · [Why a single choice of starting amounts works](../../research/prime_clocks.md)
+
+<a id="clock-chains"></a>
+## 45 · Why can five clocks become one when two cannot?
+
+```text
+Drop  = [m e] Rate (Pred m) m e
+Five  = [n] Drop 3 1 (Drop 4 1 (Drop 5 1 (Drop 6 0 (Drop 7 0 n))))
+Short = Rate 2 7 1
+CanHide = [p b] Div p b ([q r] r (K 1) Zero)
+```
+
+Use the [previous lesson's clock](#prime-clocks) to filter ticks. `Drop 7 0` skips the first tick in each group of seven. In general `Drop m e` skips tick e+1 in each group of m. Read `Five` from the inside out. After every stage, start counting the remaining ticks from 1 again.
+
+| Tick skipped at this stage | Ticks left, using the original labels |
+|---|---|
+| First of seven | 2 3 4 5 6 7 |
+| First of six | 3 4 5 6 7 |
+| Second of five | 3 5 6 7 |
+| Second of four | 3 6 7 |
+| Second of three | 3 7 |
+
+`Short` starts with 1 bean, adds 2 per step, and takes out 7 per tick. It ticks at steps 3 and 7, ending with 1 bean again. Both patterns repeat every seven steps, so the totals agree however far we go.
+
+```text
+Drop 7 0 3 f x →* f (f x)
+Five 2 f x →* x
+Five 3 f x →* f x
+Short 3 f x →* f x
+Five 7 f x →* f (f x)
+Short 7 f x →* f (f x)
+CanHide 11 3 f x →* f x
+CanHide 12 3 f x →* x
+CanHide 12 5 f x →* f x
+```
+
+**Try combining just the first two.** To keep five ticks in seven steps, a single clock must add 5 beans per step and take out 7 per tick. Even starting empty, it receives 10 beans in two steps and ticks at least once. The first two stages skip both of those ticks! No initial supply of beans can fix that.
+
+Try another stretch in the [demo](https://tertiozhang.github.io/algebra-in-sk/#numbers/clock-chains). There are nine ways to pick two, three or four consecutive stages here. None fits one clock. Seeing all five together reveals the shortcut. [Which lengths and periods work?](../../research/clock_chains.md)
+
+**What makes primes special?** Keep b ticks out of p, dropping one per stage. Take p at least 8 and b from 2 to p−3. Can we arrange the drops so the full chain fits one clock and every shorter stretch of two or more stages fails? `CanHide` answers yes (1) or no (0). It asks `Div` for quotient q and remainder r and uses just r. Zero applications of `K 1` leave zero. One or more give 1.
+
+To keep 3 out of 11, the remainder is 2, so we can. Keeping 3 out of 12 always leaves a shorter shortcut because 3 divides 12 exactly. Keeping 5 out of 12 works again. **In this range, exactly the prime periods answer yes for every allowed b.** The program uses the theorem linked above to decide existence. Checking a particular order takes a separate test.
