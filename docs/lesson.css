@@ -1701,3 +1701,11 @@
 #linearDecision{font-weight:650}
 #linear-check button{padding:.7rem .9rem;border:0;border-radius:.5rem;background:#4338ca;color:white;font-weight:600;cursor:pointer;margin:.25rem 0}
 #linear-check #linearLess{background:#e8edfc;color:#203960}
+
+#dualAnswer{padding:1rem 1.2rem;border-radius:.65rem;background:#fff1e5;color:#743514;max-width:40rem}
+#dualAnswer.proof{background:#e3f6ef;color:#104f40}
+#dualValues{margin:.55rem 0;font-variant-numeric:tabular-nums}
+#dualGoal{font-weight:650}
+#dualSteps{font-size:.92rem}
+.dualAssumption{display:flex;align-items:center;gap:.45rem;cursor:pointer}
+#dualExtra{height:1.15rem;width:1.15rem;accent-color:#4338ca}

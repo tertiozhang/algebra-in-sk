@@ -2137,3 +2137,38 @@ Check Sheet (Pair 0 0) 1 0 f x →* x
 `Check` 逐列检查，任一列对不上就拒绝。把 3 改成 2，x 列就不够了。两个数都取 0，虽然中间的 y 恰好抵消，却得不到目标。整个过程都不用给 x、y、z 指定数值。结论对满足前提的所有数都成立。
 
 在[素数区间的证明](../../research/linear_check.md)里，把两条前提换成五条，`Pair` 换成一次送出五个数的算子。同一个 `Check` 可以核对 420、420、35、60、14 这五个倍数能否推出目标。[动手反转一个不等号](https://tertiozhang.github.io/algebra-in-sk/#numbers/linear-check)
+
+<a id="dual-goals"></a>
+## 50 · 证明还是反例
+
+```text
+Decide = [n a p q] Pick 6 n (q K) (Equal n 6 (p 3 1 Zero) (a (p 3 1 (n Pred 6)) (q Zero)))
+Kind   = [n a] Decide n a ([u v w] 1) ([b] Zero)
+Spare  = [n a] Decide n a ([u v w] w) ([b] Zero)
+Sign   = [n a] Decide n a ([u v w] Zero) ([b] b 1 2)
+```
+
+沿用[上一节](#linear-check)的条件 2x ≤ y、3y ≤ z。现在把问题改成「nx ≤ z 一定成立吗？」n 是自然数。第二个输入 a 决定我们还知道什么。传入 `K` 表示已知 x ≥ 0，传入 `Zero` 表示 x 可正可负。
+
+明明已经证明 6x ≤ z，把 6 换成 5 还用证明吗？试把下面两行的数分别代进去。
+
+| x | y | z | 5x ≤ z | 7x ≤ z |
+|---|---|---|---|---|
+| 1 | 2 | 6 | 成立 | 7 > 6 |
+| −1 | −2 | −6 | −5 > −6 | 成立 |
+
+两行都满足原来的条件。只要 n 大于 6，第一行就推翻目标。只要 n 小于 6，第二行就推翻目标。加上 x ≥ 0 后，第二行不能再用。这时从 6x ≤ z 出发，每次用一次 x ≥ 0，就能把左边减去一个 x。
+
+`Decide` 把证明交给 p，三个数依次是两条原条件和新增条件各用几次。沿用前面的减一算子 `Pred`，`n Pred 6` 从 6 开始减一共 n 次。找到反例时就把选哪一行交给 q。`Kind` 用 1 表示收到证明，0 表示收到反例。拿到证明时可以用 `Spare` 读出新增条件的使用次数，拿到反例时用 `Sign` 读出行号。
+
+```text
+Kind 6 Zero f x →* f x
+Kind 5 Zero f x →* x
+Sign 5 Zero f x →* f (f x)
+Kind 5 K f x →* f x
+Spare 5 K f x →* f x
+Kind 7 K f x →* x
+Sign 7 K f x →* f x
+```
+
+这里我们手工写出了这道题的两个反例和分支。换成[素数区间证明里的九个变量](../../research/dual_goals.md)，程序可以从前提算出要试哪些数。[打开演示](https://tertiozhang.github.io/algebra-in-sk/#numbers/dual-goals)，选 316，再勾选 D ≥ 0，看看反例怎样换成一份证明。

@@ -2137,3 +2137,38 @@ Check Sheet (Pair 0 0) 1 0 f x →* x
 `Check` rejects the proof as soon as a column fails. Change 3 to 2 and the x column falls short. Using two zeros cancels y but misses the target. We never had to choose numerical values for x, y or z. The conclusion holds for every assignment satisfying the premises.
 
 The [prime interval proof](../../research/linear_check.md) has five premises. Replace `Pair` with an operation supplying five numbers at once. The same `Check` can verify whether 420, 420, 35, 60 and 14 copies yield the goal. [Try reversing an inequality](https://tertiozhang.github.io/algebra-in-sk/#numbers/linear-check)
+
+<a id="dual-goals"></a>
+## 50 · A proof or a counterexample?
+
+```text
+Decide = [n a p q] Pick 6 n (q K) (Equal n 6 (p 3 1 Zero) (a (p 3 1 (n Pred 6)) (q Zero)))
+Kind   = [n a] Decide n a ([u v w] 1) ([b] Zero)
+Spare  = [n a] Decide n a ([u v w] w) ([b] Zero)
+Sign   = [n a] Decide n a ([u v w] Zero) ([b] b 1 2)
+```
+
+Keep the two assumptions from [the previous lesson](#linear-check), 2x ≤ y and 3y ≤ z. Does nx ≤ z follow for a given natural number n? The second input a determines what else we know. Pass `K` if x ≥ 0 is given. Pass `Zero` if x may have either sign.
+
+We already proved 6x ≤ z. Can we simply replace 6 by 5? Try both rows.
+
+| x | y | z | 5x ≤ z | 7x ≤ z |
+|---|---|---|---|---|
+| 1 | 2 | 6 | Holds | 7 > 6 |
+| −1 | −2 | −6 | −5 > −6 | Holds |
+
+Both rows satisfy the original assumptions. The first defeats every n above 6. The second defeats every n below 6. Adding x ≥ 0 rules out the second row. Starting from 6x ≤ z, each use of x ≥ 0 now lets us subtract one x from the left side.
+
+`Decide` sends a proof to p as three numbers counting uses of the first, second and extra assumptions. The predecessor `Pred` takes one away, so `n Pred 6` starts at six and takes one away n times. For a counterexample, q receives a choice between the two rows. `Kind` returns 1 for a proof and 0 for a counterexample. For a proof, read the number of uses of the extra assumption with `Spare`. For a counterexample, read the row number with `Sign`.
+
+```text
+Kind 6 Zero f x →* f x
+Kind 5 Zero f x →* x
+Sign 5 Zero f x →* f (f x)
+Kind 5 K f x →* f x
+Spare 5 K f x →* f x
+Kind 7 K f x →* x
+Sign 7 K f x →* f x
+```
+
+We wrote the two rows and branches by hand for this lesson. For the [nine variables in the prime interval argument](../../research/dual_goals.md), a program computes the test points from the assumptions. [Try 316](https://tertiozhang.github.io/algebra-in-sk/#numbers/dual-goals), then check D ≥ 0 to see a proof take the place of the counterexample.

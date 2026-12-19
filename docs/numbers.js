@@ -4950,6 +4950,30 @@
   })();
 
   (() => {
+    const {run,solver}=Symbolic.dualGoals(SK_NUMBERS);
+    const ui=id=>el("dual"+id),choice=ui("Coefficient"),extra=ui("Extra");
+    function draw(){
+      const k=Number(choice.value),result=run(k,extra.checked);
+      ui("Goal").textContent="420p ≤ 360X + 1260Y + 112B + "+k+"D";
+      ui("Six").hidden=!extra.checked;
+      const proof=result.kind==="proof";
+      ui("Answer").classList.toggle("proof",proof);
+      ui("Kind").textContent=proof?"Proof found":"Counterexample found";
+      if(proof){
+        ui("Values").textContent="Multipliers · "+result.weights.join(", ");
+        ui("Why").textContent="Multiply the premises in order and add. The intermediate terms cancel and every coefficient matches.";
+      }else{
+        ui("Values").textContent=["p","t","v","w","z","X","Y","B","D"].map((name,i)=>name+" = "+result.point[i]).join(", ");
+        ui("Why").textContent="All premises hold. The left side exceeds the right by "+result.deficit.toLocaleString("en-US")+".";
+      }
+      ui("Steps").textContent=result.steps.toLocaleString("en-US")+" S/K reductions. The result was checked against the original inequalities.";
+    }
+    ui("Code").textContent="Solver := "+solver;
+    choice.onchange=extra.onchange=draw;
+    draw();
+  })();
+
+  (() => {
     const {code,test,search}=Symbolic.linearCheck(SK_NUMBERS);
     const ui=id=>el("linear"+id),choice=ui("Case");
     function draw(){

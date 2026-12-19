@@ -33,6 +33,7 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("prime-bridge"));
   assert.ok(ids.has("prime-affine"));
   assert.ok(ids.has("prime-monomials"));
+  assert.ok(ids.has("dual-goals"));
   assert.ok(ids.has("linear-check"));
   assert.ok(ids.has("prime-cover"));
   assert.ok(ids.has("prime-filter"));
@@ -52,6 +53,21 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("strict-means"));
   assert.ok(ids.has("proof-words"));
   assert.ok(ids.has("hidden-proof"));
+}
+
+{
+  const {run}=Symbolic.dualGoals(SK_NUMBERS);
+  assert.throws(()=>run(-1,false),/goal/);
+  for(const extra of [false,true])for(const k of [0,105,314,315,316,330,420]){
+    const r=run(k,extra);
+    assert.equal(r.kind,(k===315||(extra&&k>315))?"proof":"point");
+    if(r.kind==="proof")
+      assert.equal(r.weights.join(","),"420,420,35,60,14"+(extra?","+(k-315):""));
+    else{
+      assert.equal(r.deficit,12*Math.abs(315-k));
+      assert.equal(r.point[8],k<315?12:-12);
+    }
+  }
 }
 
 {

@@ -3131,6 +3131,36 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="dual-goals" aria-labelledby="dualTitle">
+          <h2 id="dualTitle">A proof or a counterexample?</h2>
+          <p>Try raising the coefficient of D from 315 to 316. Does a larger coefficient always make an upper bound easier to prove?</p>
+          <div class="logicInputs">
+            <label>Coefficient of D <select id="dualCoefficient">
+              <option>105</option><option>314</option><option>315</option><option selected>316</option><option>330</option>
+            </select></label>
+          </div>
+          <label class="dualAssumption"><input id="dualExtra" type="checkbox"> Add the premise D ≥ 0</label>
+          <p id="dualGoal"></p>
+          <div id="dualAnswer" role="status">
+            <strong id="dualKind"></strong>
+            <div id="dualValues"></div>
+            <div id="dualWhy"></div>
+          </div>
+          <p id="dualSteps"></p>
+          <details><summary>Read the premises and SK solver</summary>
+            <p>Use independent real variables. The prime application has additional information about their signs. The counterexamples here concern only the displayed premises.</p>
+            <ol>
+              <li>p ≤ t + v − w + z</li>
+              <li>t ≤ X + 2Y</li>
+              <li>12v ≤ 2B + 5D</li>
+              <li>7w ≥ X − 7Y</li>
+              <li>30z ≤ 3B + 10D</li>
+              <li id="dualSix">D ≥ 0</li>
+            </ol>
+            <pre class="skline" id="dualCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/dual_goals.md">Why a finite set of tests settles every linear goal here</a>
+        </section>
         <section class="logicLab" id="linear-check" aria-labelledby="linearTitle">
           <h2 id="linearTitle">Can SK check a proof step?</h2>
           <p>Multiply five inequalities by nonnegative integers, then add them. All four intermediate quantities must disappear. Try changing a coefficient or reversing a premise.</p>
