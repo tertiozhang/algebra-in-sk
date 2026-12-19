@@ -3054,3 +3054,49 @@ These lines use (3,9,10), (1,2,3) and (9,10,27) in order. The inputs b, d and e 
 Why go up to twenty? Saving whole remainders of the second, fourth and eighth power sums takes nine base-three digits including the length. Switching to the second and twentieth powers takes seven. Both methods work for lists of any length. This comparison measures storage. Computing higher powers can take extra work.
 
 [Cover three digits](https://tertiozhang.github.io/algebra-in-sk/#numbers/mixed-moments) · [Why seven digits require order twenty](../../research/mixed_moments.md)
+
+<a id="overlap-weight"></a>
+## 75 · Count each multiple once
+
+```text
+CoverYes = K
+CoverNo  = K (S K K)
+SignLeaf = [b u v z] b (u z) z
+SignFork = [g h u v z] g (h CoverNo) u v (g (h CoverYes) v u z)
+OverlapWord = [n h u v z] n SignFork SignLeaf h u v z
+MeetTwo  = [a b c] a (b CoverYes c) (b c CoverNo)
+MeetEnds = [a b c] a c CoverNo
+MeetAll  = [a b c] a (b c CoverNo) CoverNo
+```
+
+Keep the numbers from 1 to 30 divisible by at least one of 6, 10 and 15. Make three lists.
+
+| Rule | Hits |
+|---|---|
+| 6 | 6, 12, 18, 24, 30 |
+| 10 | 10, 20, 30 |
+| 15 | 15, 30 |
+
+We have 5 + 3 + 2 = 10 records. The number 30 occurs three times. Subtract two copies to get eight distinct numbers.
+
+What about longer lists? Add the three lengths, subtract the length of each pairwise intersection and add back the length of the triple intersection. This is inclusion and exclusion. Each pair gives the multiples of 30. So does the triple. Three minus signs and one plus sign give a coefficient of −2 for multiples of 30.
+
+The inputs a, b and c say whether we took the first, second and third rules. CoverYes takes a rule and CoverNo skips it. We want the groups whose least common multiple (LCM) already equals that of the whole list. The LCM is the smallest positive multiple common to all the chosen numbers.
+
+| Rules | Full LCM | Which groups reach it? |
+|---|---:|---|
+| 6, 10, 15 | 30 | MeetTwo takes at least two |
+| 4, 6, 9 | 36 | MeetEnds takes the first and last |
+| 2, 3, 5 | 30 | MeetAll takes all three |
+
+SignFork tries skipping a rule, then taking it. Each take swaps the signs. Once all choices are made, SignLeaf writes a sign only for groups reaching the target. The number 3 repeats the same operator three times.
+
+```text
+OverlapWord 3 MeetTwo minus plus stop →* minus (minus (minus (plus stop)))
+OverlapWord 3 MeetEnds minus plus stop →* minus (plus stop)
+OverlapWord 3 MeetAll minus plus stop →* plus stop
+```
+
+Read up to stop. The totals are −2, 0 and +1. In the second line, multiples of 36 still belong to the answer. The other terms already count them correctly, so no further adjustment is needed.
+
+[Inspect the groups](https://tertiozhang.github.io/algebra-in-sk/#numbers/overlap-weight) · [How large can the correction be?](../../research/overlap_weight.md)

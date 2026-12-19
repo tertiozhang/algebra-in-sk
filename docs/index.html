@@ -3131,6 +3131,19 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="overlap-weight" aria-labelledby="owTitle">
+          <h2 id="owTitle">Count each multiple once</h2>
+          <p>Keep a number if any rule divides it. Adding the hits for each rule counts some numbers several times. Add odd-sized intersections and subtract even-sized ones.</p>
+          <div class="logicInputs"><label>Divisors <select id="owRow"></select></label></div>
+          <p id="owTarget"></p>
+          <div id="owWord" aria-label="Signed groups of divisors"></div>
+          <p id="owResult" role="status"></p>
+          <details><summary>Where do the signs come from?</summary>
+            <p>Each group represents multiples of its least common multiple (LCM). Only groups reaching the full LCM appear here. SK tries skipping and taking each rule. Taking a rule swaps the two signs. The final coefficient belongs to this one LCM. The complete sum over all LCMs gives one for every accepted number.</p>
+            <pre class="skline" id="owCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/overlap_weight.md">Why four rules allow every coefficient from −3 to +3</a>
+        </section>
         <section class="logicLab" id="mixed-moments" aria-labelledby="mixTitle">
           <h2 id="mixTitle">Seven digits saved, four read</h2>
           <p>Count the multiples of nine and take the remainder after division by three. Why raise entries to the twentieth power? It lets us save fewer digits than stopping at the eighth power.</p>

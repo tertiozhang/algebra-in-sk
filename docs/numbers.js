@@ -4950,6 +4950,27 @@
   })();
 
   (() => {
+    const {run,cases,leaf,fork}=Symbolic.overlapWeight(SK_NUMBERS);
+    const ui=id=>el("ow"+id),row=ui("Row");
+    cases.forEach(({xs},i)=>row.add(new Option(xs.join(", "),String(i))));
+    function show(){
+      const i=Number(row.value),{groups,target,total,steps}=run(i);
+      ui("Target").textContent="Groups with LCM "+target+" · "+groups.length+" matching "+(groups.length===1?"group":"groups");
+      ui("Word").replaceChildren(...groups.map(({sign,values})=>{
+        const mark=document.createElement("span");
+        mark.textContent=(sign>0?"+":"−")+" ("+values.join(", ")+")";
+        if(sign<0)mark.className="owMinus";
+        return mark;
+      }));
+      const add=groups.filter(g=>g.sign>0).length;
+      ui("Result").textContent="Coefficient of multiples of "+target+" · "+add+" − "+(groups.length-add)+" = "+total+" · "+steps+" S/K reductions";
+      ui("Code").textContent="SignLeaf := "+leaf+"\nSignFork := "+fork+"\nHit := "+cases[i].hit;
+    }
+    row.onchange=show;
+    show();
+  })();
+
+  (() => {
     const {run,reader}=Symbolic.mixedMoments(SK_NUMBERS);
     const ui=id=>el("mix"+id),row=ui("Row");
     function show(){

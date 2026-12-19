@@ -3054,3 +3054,49 @@ ReadNine 0 1 b 2 d e 2 zero one two →* two
 为什么选二十次幂？如果每次都保存完整的幂和余数，可以用二次、四次和八次幂，连长度共需九格。换成二次和二十次幂，七格就够。两种方案都允许名单任意长。这里比较的是保存余数占多少格，二十次幂本身还要花力气计算。
 
 [遮住三格再试](https://tertiozhang.github.io/algebra-in-sk/#numbers/mixed-moments) · [为什么七格时必须到二十次](../../research/mixed_moments.md)
+
+<a id="overlap-weight"></a>
+## 75 · 同一个数只算一次
+
+```text
+CoverYes = K
+CoverNo  = K (S K K)
+SignLeaf = [b u v z] b (u z) z
+SignFork = [g h u v z] g (h CoverNo) u v (g (h CoverYes) v u z)
+OverlapWord = [n h u v z] n SignFork SignLeaf h u v z
+MeetTwo  = [a b c] a (b CoverYes c) (b c CoverNo)
+MeetEnds = [a b c] a c CoverNo
+MeetAll  = [a b c] a (b c CoverNo) CoverNo
+```
+
+找出 1 到 30 中能被 6、10、15 中任意一个整除的数。有三张名单。
+
+| 规则 | 命中的数 |
+|---|---|
+| 6 | 6，12，18，24，30 |
+| 10 | 10，20，30 |
+| 15 | 15，30 |
+
+合起来有 5 + 3 + 2 = 10 条记录，30 出现了三次。只想算它一次，就要减去两份，得到 8 个不同的数。
+
+换成长名单怎么办？先把各张名单的长度加起来，再减去每两张名单共有的数的个数，最后加回三张名单共有的个数。这个办法叫容斥。每两张的交集都是 30 的倍数，三张的交集也是。于是 30 的倍数前面有三个减号、一个加号，合计 −2。
+
+上面的 a、b、c 记录是否选了第一、第二、第三条规则。CoverYes 表示选，CoverNo 表示不选。我们只关心哪些组选出来以后，最小公倍数已经和全选时一样。最小公倍数就是这些数共同拥有的最小正倍数。
+
+| 规则 | 全选时的最小公倍数 | 哪些组能达到它 |
+|---|---:|---|
+| 6，10，15 | 30 | MeetTwo，至少选两条 |
+| 4，6，9 | 36 | MeetEnds，选了首尾两条 |
+| 2，3，5 | 30 | MeetAll，必须全选 |
+
+SignFork 先试不选，再试选。每选一次就互换正负号。试完所有规则后，SignLeaf 只给达到目标的组写下符号。数字 3 让同一个算子重复三次。
+
+```text
+OverlapWord 3 MeetTwo minus plus stop →* minus (minus (minus (plus stop)))
+OverlapWord 3 MeetEnds minus plus stop →* minus (plus stop)
+OverlapWord 3 MeetAll minus plus stop →* plus stop
+```
+
+读到 stop 就停。三行的符号合计为 −2、0、+1。第二行中，36 的倍数仍然在结果里，其他项已经把它们算对了，所以不需要再单独调整。
+
+[查看每一组](https://tertiozhang.github.io/algebra-in-sk/#numbers/overlap-weight) · [调整量可以多大](../../research/overlap_weight.md)

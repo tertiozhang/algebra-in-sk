@@ -1794,6 +1794,10 @@
 #mchainLines .chosen { color:white; background:#5045bd }
 #mchainLines .partner { color:white; background:#126953 }
 
+#owWord { display:flex; flex-wrap:wrap; gap:.45em }
+#owWord span { padding:.45em .65em; color:#075d42; background:#daf5e8; border-radius:.45em; overflow-wrap:anywhere }
+#owWord .owMinus { color:#983914; background:#ffefe2 }
+#owRow { max-width:100% }
 #mixDigits div { display:grid; grid-template-columns:minmax(0,1fr) repeat(3,2.4em); gap:.35em; align-items:center; margin:.4em 0 }
 #mixDigits b { padding:.4em 0; border-radius:.45em; text-align:center; color:#302896; background:#e7e6ff }
 #mixDigits .mixOpen { background:#f2f3f7; color:#606680 }

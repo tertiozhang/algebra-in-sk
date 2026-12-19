@@ -22935,6 +22935,54 @@ const SK_NUMBERS = {
     "root": "((S ((S (K S)) ((S (K (S ((S ((S K) K)) (K ((S ((S K) K)) (K (K ((S K) K))))))))) ((S (K K)) ((S (((S (K (S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) K)) (K ((S (K (S ((S K) K)))) ((S (K K)) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)))))) ((S (K ((S (K S)) K))) (S ((S (K S)) K)))))))) ((S (K (S ((S (K S)) ((S (K K)) ((((S (K S)) K) S) (((S (K S)) K) ((S (K S)) K)))))))) ((S (K K)) ((S (K S)) K)))))))))) (K (K ((((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)) ((S K) K)) (K ((S K) K)))))))) (K (K (K ((S K) K))))))) (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S ((S K) K)) ((S K) K)))))) (K (K (S ((S (K S)) K)))))) ((S (K (S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) K)) (K ((S (K (S ((S K) K)))) ((S (K K)) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)))))) ((S (K ((S (K S)) K))) (S ((S (K S)) K)))))))) ((S (K (S ((S (K S)) ((S (K K)) ((((S (K S)) K) S) (((S (K S)) K) ((S (K S)) K)))))))) ((S (K K)) ((S (K S)) K)))))))))) (K (K ((((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)) ((S K) K)) (K ((S K) K)))))))) (K (K (K ((S K) K))))))) (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S ((S K) K)) ((S K) K)))))) (K (K (S ((S (K S)) K)))))))) (K (K ((S K) K)))))))) (K (K K)))",
     "mix": "((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K ((S ((S (K S)) ((S (K (S ((S ((S K) K)) (K ((S ((S K) K)) (K (K ((S K) K))))))))) ((S (K K)) ((S (((S (K (S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) K)) (K ((S (K (S ((S K) K)))) ((S (K K)) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)))))) ((S (K ((S (K S)) K))) (S ((S (K S)) K)))))))) ((S (K (S ((S (K S)) ((S (K K)) ((((S (K S)) K) S) (((S (K S)) K) ((S (K S)) K)))))))) ((S (K K)) ((S (K S)) K)))))))))) (K (K ((((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)) ((S K) K)) (K ((S K) K)))))))) (K (K (K ((S K) K))))))) (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S ((S K) K)) ((S K) K)))))) (K (K (S ((S (K S)) K)))))) ((S (K (S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) K)) (K ((S (K (S ((S K) K)))) ((S (K K)) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)))))) ((S (K ((S (K S)) K))) (S ((S (K S)) K)))))))) ((S (K (S ((S (K S)) ((S (K K)) ((((S (K S)) K) S) (((S (K S)) K) ((S (K S)) K)))))))) ((S (K K)) ((S (K S)) K)))))))))) (K (K ((((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)) ((S K) K)) (K ((S K) K)))))))) (K (K (K ((S K) K))))))) (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S ((S K) K)) ((S K) K)))))) (K (K (S ((S (K S)) K)))))))) (K (K ((S K) K)))))))) (K (K K))))) (S ((S (K S)) K)))))))) (S (K ((S (K S)) K))))"
   },
+  "overlapWeight": {
+    "leaf": "((S (K (S (K K)))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K S)) K)))) (K (K ((S K) K)))))",
+    "fork": "((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S (K (S (K (S (K (S (K S)))))))) ((S (K (S (K (S (K (S (K K)))))))) ((S ((S (K S)) K)) (K ((S ((S K) K)) (K (K ((S K) K)))))))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K S)))) ((S ((S (K S)) K)) (K ((S ((S K) K)) (K K))))))))) (K (K K))))",
+    "cases": [
+      {
+        "xs": [
+          6,
+          10,
+          15
+        ],
+        "hit": "((S ((S ((S K) K)) (K ((S ((S ((S K) K)) (K (K K)))) (K ((S ((S ((S K) K)) (K K))) (K (K ((S K) K))))))))) (K ((S ((S ((S K) K)) (K ((S ((S ((S K) K)) (K K))) (K (K ((S K) K))))))) (K (K (K ((S K) K)))))))"
+      },
+      {
+        "xs": [
+          4,
+          6,
+          9
+        ],
+        "hit": "((S ((S ((S K) K)) (K (K ((S ((S ((S K) K)) (K K))) (K (K ((S K) K)))))))) (K (K (K (K ((S K) K))))))"
+      },
+      {
+        "xs": [
+          2,
+          3,
+          5
+        ],
+        "hit": "((S ((S ((S K) K)) (K ((S ((S ((S K) K)) (K ((S ((S ((S K) K)) (K K))) (K (K ((S K) K))))))) (K (K (K ((S K) K)))))))) (K (K (K (K ((S K) K))))))"
+      },
+      {
+        "xs": [
+          105,
+          70,
+          42,
+          30
+        ],
+        "hit": "((S ((S ((S K) K)) (K ((S ((S ((S K) K)) (K (K (K K))))) (K ((S ((S ((S K) K)) (K (K K)))) (K ((S ((S ((S K) K)) (K K))) (K (K ((S K) K))))))))))) (K ((S ((S ((S K) K)) (K ((S ((S ((S K) K)) (K (K K)))) (K ((S ((S ((S K) K)) (K K))) (K (K ((S K) K))))))))) (K ((S ((S ((S K) K)) (K ((S ((S ((S K) K)) (K K))) (K (K ((S K) K))))))) (K (K (K ((S K) K)))))))))"
+      },
+      {
+        "xs": [
+          1001,
+          195,
+          110,
+          42
+        ],
+        "hit": "((S ((S ((S K) K)) (K ((S ((S ((S K) K)) (K ((S ((S ((S K) K)) (K (K K)))) (K ((S ((S ((S K) K)) (K K))) (K (K ((S K) K))))))))) (K ((S ((S ((S K) K)) (K ((S ((S ((S K) K)) (K K))) (K (K ((S K) K))))))) (K (K (K ((S K) K)))))))))) (K ((S ((S ((S K) K)) (K ((S ((S ((S K) K)) (K ((S ((S ((S K) K)) (K K))) (K (K ((S K) K))))))) (K (K (K ((S K) K)))))))) (K (K (K (K ((S K) K))))))))"
+      }
+    ]
+  },
   "mixedMoments": {
     "reader": "((S (K (S (K K)))) ((S (K (S (K (S (K K)))))) ((S (K (S (K (S (K K)))))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S ((S K) K)) (K ((S ((S (K S)) ((S (K K)) ((S (K S)) (S (K S)))))) (K ((S (K K)) K)))))))))))) (K ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S ((S K) K)) (K ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K S)))) ((S ((S (K S)) ((S (K K)) S))) (K K))))))) (K (K K)))))))))) (K ((S ((S (K S)) ((S (K K)) ((S ((S K) K)) (K ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K S)))) ((S ((S (K S)) ((S (K K)) S))) (K K))))))) (K (K K)))))))) (K ((S ((S ((S K) K)) (K ((S ((S (K S)) ((S (K K)) ((S (K S)) (S (K S)))))) (K ((S (K K)) K)))))) (K ((S (K K)) K))))))))))))"
   },

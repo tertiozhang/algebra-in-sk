@@ -65,6 +65,17 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const {run}=Symbolic.overlapWeight(SK_NUMBERS);
+  [[30,-2,4],[36,0,2],[30,1,1],[210,-3,11],[30030,3,5]].forEach(([lcm,c,n],i)=>{
+    const {target,total,groups}=run(i);
+    assert.equal(target,lcm);
+    assert.equal(total,c);
+    assert.equal(groups.length,n);
+  });
+  assert.throws(()=>run(-1),/overlap/);
+}
+
+{
   const {run}=Symbolic.mixedMoments(SK_NUMBERS);
   for(let n=0;n<3;n++)for(let r=0;r<27;r++)for(let j=0;j<3;j++){
     const t=(r+9*j)%27;
