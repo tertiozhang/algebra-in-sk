@@ -1030,3 +1030,85 @@ The first two lines count applications of f. The output of `Cross` acts like 4 h
 When c = 8, the degree search found a shortcut. Just use $y^2H=G^3$. The slightly longer route above lets all three examples share one program.
 
 [Change the card](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-affine) · [General test and proof](../../research/prime_affine.md) · [Code](../../research/prime_affine.py)
+
+<a id="prime-monomials"></a>
+## 27 · Can two quotients give a third?
+
+First build a ruler for reading square and cube roots. Each name below expands into S and K. `I` also represents 1, and `B` multiplies two numerals. Letters in brackets name inputs.
+
+```text
+I      = S K K
+B      = S (K S) K
+Zero   = K I
+Next   = S B
+Add    = B S (B B)
+Cell   = [x t f] f x t
+Tail   = [t] t Zero
+Seed   = Cell I Zero
+Step   = [j t] t ([a b] Cell (B (Next j) a) (Add a (B j b)))
+Gap    = [r j] r (Step j) Seed Zero
+Run    = [g r j] Gap r j (Cell j) (g g r (Next j))
+Root   = [r n] n Tail (Run Run r Zero) K
+Mix    = [h a b] Root (Next h) (B (h a) b)
+```
+
+**Read square roots first.** The squares are 0, 1, 4, 9, 16, … Their successive gaps are 1, 3, 5, 7, … Write 0 once, 1 three times, 2 five times and 3 seven times to get this ruler.
+
+```text
+j       0   1   2   3
+Gap 2 j 1   3   5   7
+n       0 | 1 2 3 | 4 5 6 7 8 | 9 10 11 12 13 14 15 | …
+Root 2 n
+        0 | 1 1 1 | 2 2 2 2 2 | 3  3  3  3  3  3  3 | …
+```
+
+`Cell` stores one number and the rest of the ruler. `Tail` skips a cell. Skip eight cells to read 2, or nine to read 3. This gives the square root rounded down.
+
+How many copies do we need? Look at `Gap 2 2`. Begin with the pair (1,0). The action `Step 2` changes (a,b) into (3a,a+2b). Two steps give (3,1) and (9,5). The second entry 5 is $3^2-2^2$. Another step gives (27,19), and 19 is $3^3-2^3$. Running the same action once more switches from gaps between squares to gaps between cubes.
+
+`Run` can keep writing forever. To read a particular cell, we never need to finish the ruler.
+
+**Now apply the ruler to divisibility.** A positive integer d divides both $x^2$ and $y^2$. Keep just the two quotients a and b. Hide x, y and d. Can we still compute $xy/d$?
+
+```text
+x = 4     y = 6     d = 4
+a = x²/d = 4         b = y²/d = 9
+a × b = 36           (xy/d)² = 36
+
+Mix 1 4 9 f z →* f (f (f (f (f (f z)))))
+```
+
+Count six applications of f. Multiply 6 by 4 to check that we get 24. The divisor 4 is composite. Why is the square root exact? Write $xy/d$ in lowest terms. If the denominator were greater than 1, squaring would leave a denominator because the squared numbers still have no common prime factor. But the square equals the integer ab, so the denominator must be 1.
+
+**Change the first argument from 1 to 2.** This time take the quotients of two cubes.
+
+```text
+x = 2     y = 4     d = 4
+a = x³/d = 2         b = y³/d = 16
+a × a × b = 64       (x²y/d)³ = 64
+
+Mix 2 2 16 f z →* f (f (f (f z)))
+```
+
+In `Mix h a b`, the expression `h a` raises a to power h, and `Next h` tells us which root to take. The first example uses h = 1 and the second uses h = 2. Both calls receive only h and the two quotients.
+
+**Why can't we just add and subtract multiples?** Multiply any polynomial by $x^2$ and every expanded term contains at least two copies of x. The same goes for $y^2$ and y. Terms can cancel, but no term can supply $xy$, with just one copy of each letter. Divisibility at every input and a polynomial combination identity are different questions. Root extraction gives us another computation.
+
+**When does hiding the original numbers lose information?** Suppose we keep only $x^2/d$ and want $x^3/d$. For x = 1 and d = 1 the given quotient is 1 and the answer is 1. For x = 2 and d = 4 the given quotient is still 1 but the answer is 2. Any program sees the same input.
+
+Give it both $a=x/d$ and $b=x^2/d$ and it can recover the answer. Return zero if a is zero. Otherwise divide $b^2$ by a. For example a = 2 and b = 8 give 32. [Run this division in SK](../../research/prime_monomials.md#when-can-the-original-inputs-be-forgotten)
+
+**Try finding a counterexample.** Suppose d divides $y^2$ and $x^4y$. Must d divide $x^3y$? Every pair from 0, 1, 2, 4, 8 passes. Try x = 2 and y = 16. Both premises are 256, yet the target is only 128. Taking d = 256 refutes the guess.
+
+In another family of problems the least possible largest input of a counterexample grows through 2, 8, 128, 32,768 and 2,147,483,648. Repeatedly double the exponent and add one. Then apply it to the numeral 2.
+
+```text
+Tick = [w] Next (Add w w)
+W    = [n] n Tick Zero
+W 3 f z →* f (f (f (f (f (f (f z))))))
+(W 5) 2 (K u) v →* u
+```
+
+`W 5` represents 31. The last line asks only whether $2^{31}$ is nonzero. One application of `K u` already returns u, while zero applications leave v. We can ask a small question of a very large number. [How is this family constructed?](../../research/prime_monomials.md#how-far-away-can-the-first-counterexample-be)
+
+[Try two quotients](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-monomials) · [General proof](../../research/prime_monomials.md) · [Code](../../research/prime_monomials.py)

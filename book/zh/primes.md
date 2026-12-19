@@ -1030,3 +1030,85 @@ Bridge N₂ 2 1 3 4 8 f z →* f (f z)
 还有个小发现。当 c = 8 时，直接用 $y^2H=G^3$ 就行。程序搜索最低次数的乘数时找到了这条捷径。前面那条稍长的路线则能让三个例子共用一个程序。
 
 [试着换卡](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-affine) · [一般判据和证明](../../research/prime_affine.md) · [代码](../../research/prime_affine.py)
+
+<a id="prime-monomials"></a>
+## 第二十七站 · 两个商能算出第三个商吗？
+
+先造一把读平方根、立方根的尺子。下列名字都能展开为 S、K。`I` 也表示 1，`B` 作用在两个数上就做乘法。方括号里的字母是输入。
+
+```text
+I      = S K K
+B      = S (K S) K
+Zero   = K I
+Next   = S B
+Add    = B S (B B)
+Cell   = [x t f] f x t
+Tail   = [t] t Zero
+Seed   = Cell I Zero
+Step   = [j t] t ([a b] Cell (B (Next j) a) (Add a (B j b)))
+Gap    = [r j] r (Step j) Seed Zero
+Run    = [g r j] Gap r j (Cell j) (g g r (Next j))
+Root   = [r n] n Tail (Run Run r Zero) K
+Mix    = [h a b] Root (Next h) (B (h a) b)
+```
+
+**先读平方根。** 平方数是 0、1、4、9、16……相邻两个平方数分别相差 1、3、5、7……把 0 写一次，1 写三次，2 写五次，3 写七次，就得到这把尺子。
+
+```text
+j       0   1   2   3
+Gap 2 j 1   3   5   7
+n       0 | 1 2 3 | 4 5 6 7 8 | 9 10 11 12 13 14 15 | …
+Root 2 n
+        0 | 1 1 1 | 2 2 2 2 2 | 3  3  3  3  3  3  3 | …
+```
+
+`Cell` 存下一个数和余下的尺子，`Tail` 跳过一格。跳过八格读到 2，跳过九格读到 3。这就是向下取整的平方根。
+
+每个数该写几次？看 `Gap 2 2`。从一对数 (1,0) 出发，`Step 2` 把 (a,b) 换成 (3a,a+2b)。走两次得到 (3,1)、(9,5)。第二格的 5 就是 $3^2-2^2$。再走一次得到 (27,19)，19 正是 $3^3-2^3$。让同一个动作多走一次，就从平方数的间距改成了立方数的间距。
+
+`Run` 可以一直往下写。我们只读指定的一格，余下的部分不用写完。
+
+**现在把尺子用在整除题上。** 已知一个正整数 d 同时整除 $x^2$ 和 $y^2$。只给两个商 a、b，遮住 x、y 和 d，还能算出 $xy/d$ 吗？
+
+```text
+x = 4     y = 6     d = 4
+a = x²/d = 4         b = y²/d = 9
+a × b = 36           (xy/d)² = 36
+
+Mix 1 4 9 f z →* f (f (f (f (f (f z)))))
+```
+
+数一数 f，共六次。用 6 乘回 4，果然得到 24。这里的 4 是合数。为什么开平方总能开得整？把 $xy/d$ 约成最简分数。假如分母还大于 1，平方后分子和分母依然没有共同的素因子，分母去不掉。可是平方已经等于整数 ab，所以分母只能是 1。
+
+**把第一个参数从 1 换成 2。** 现在取两个立方的商。
+
+```text
+x = 2     y = 4     d = 4
+a = x³/d = 2         b = y³/d = 16
+a × a × b = 64       (x²y/d)³ = 64
+
+Mix 2 2 16 f z →* f (f (f (f z)))
+```
+
+在 `Mix h a b` 里，`h a` 表示 a 的 h 次方，`Next h` 指定开几次方。上一题的 h 是 1，这次是 2。两次都只传入 h 和两个商。
+
+**为什么光靠加减凑不出来？** 任意多项式乘 $x^2$，展开后每一项至少有两个 x。乘 $y^2$ 也是一样。加减可以消掉项，却造不出只有一个 x 和一个 y 的 $xy$。因此“每次代入都能整除”和“有一条多项式组合恒等式”是两个不同的问题。开方给了我们另一条计算路线。
+
+**什么时候遮住原数会丢信息？** 假设只保留 $x^2/d$，还想知道 $x^3/d$。取 x=1、d=1，已知商是 1，答案为 1。换成 x=2、d=4，已知商仍是 1，答案却是 2。再聪明的程序看到的输入都一样。
+
+如果同时给出 $a=x/d$ 和 $b=x^2/d$，就能恢复答案。a 等于零时返回零，否则用 $b^2$ 除以 a。例如 a=2、b=8，结果就是 32。[这个除法的 SK 程序](../../research/prime_monomials.md#when-can-the-original-inputs-be-forgotten)
+
+**留一道找反例的题。** 假设 d 同时整除 $y^2$ 和 $x^4y$。它一定整除 $x^3y$ 吗？试过 0、1、2、4、8 的全部配对，都找不到反例。再试 x=2、y=16，两个已知数都等于 256，目标却只有 128。取 d=256 就推翻了猜想。
+
+还有一族题，最小反例里最大的数会从 2、8、128 一路长到 32,768 和 2,147,483,648。先把指数连续翻倍加一，再把它作用到数字 2 上。
+
+```text
+Tick = [w] Next (Add w w)
+W    = [n] n Tick Zero
+W 3 f z →* f (f (f (f (f (f (f z))))))
+(W 5) 2 (K u) v →* u
+```
+
+`W 5` 表示 31。最后一行只问 $2^{31}$ 是否非零。动作 `K u` 一旦执行就返回 u，若一次也没执行就保留 v。这样可以对很大的数提一个小问题。[这族题是怎样构造的？](../../research/prime_monomials.md#how-far-away-can-the-first-counterexample-be)
+
+[试一试两个商](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-monomials) · [一般证明](../../research/prime_monomials.md) · [程序](../../research/prime_monomials.py)

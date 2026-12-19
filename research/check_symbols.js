@@ -32,6 +32,20 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("transfer-library"));
   assert.ok(ids.has("prime-bridge"));
   assert.ok(ids.has("prime-affine"));
+  assert.ok(ids.has("prime-monomials"));
+}
+
+{
+  const {run}=Symbolic.primeMonomialTools(SK_NUMBERS);
+  assert.throws(()=>run(0,4),/power/);
+  for(const r of [2,3,4,5]) for(const y of [4,6]){
+    const {d,a,b,result,steps}=run(r,y);
+    assert.equal(d*a,2**r);
+    assert.equal(d*b,y**r);
+    assert.equal(d*result,2**(r-1)*y);
+    assert.equal(result**r,a**(r-1)*b);
+    assert.equal(steps,[[2099,1387],[5339,2699],[16516,5963],[57973,14895]][r-2][y===4?0:1]);
+  }
 }
 
 {

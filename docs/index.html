@@ -3131,6 +3131,22 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="prime-monomials" aria-labelledby="monoTitle">
+          <h2 id="monoTitle">Can two quotients give a third?</h2>
+          <p>A common divisor d divides both xʳ and yʳ. Keep just the quotients a and b. Can SK recover the quotient of xʳ⁻¹y by d?</p>
+          <div class="logicInputs">
+            <label>Power r <select id="monoPower"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+            <label>Inputs <select id="monoPoint"><option value="4">x = 2, y = 4</option><option value="6">x = 2, y = 6</option></select></label>
+          </div>
+          <p id="monoGiven"></p>
+          <div id="monoSteps" role="status"></div>
+          <p id="monoWhy"></p>
+          <details><summary>Inspect the SK terms</summary>
+            <p>Root r n counts complete blocks of lengths 1, 2ʳ − 1, 3ʳ − 2ʳ and so on. Mix contains Root. The browser reduces Mix on three Church numerals and reads only the final output.</p>
+            <pre class="skline" id="monoCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_monomials.md">How exponent vectors determine the proof</a>
+        </section>
         <section class="logicLab" id="prime-affine" aria-labelledby="affineTitle">
           <h2 id="affineTitle">One iterator, two jobs</h2>
           <p>A prime p divides both 8x + c and 8y. Can we use the two quotients to find 2y/p? Change c to see how many copies of 2y the proof needs.</p>

@@ -4950,6 +4950,27 @@
   })();
 
   (() => {
+    const {terms,run}=Symbolic.primeMonomialTools(SK_NUMBERS);
+    const power=el("monoPower"), point=el("monoPoint");
+    function show(){
+      const r=Number(power.value), y=Number(point.value);
+      const {d,a,b,result,steps}=run(r,y);
+      const product=a**(r-1)*b, target=2**(r-1)*y;
+      el("monoGiven").textContent="With d = "+d+", the quotients are a = "+2**r+"/"+d+" = "+a+
+        " and b = "+y**r+"/"+d+" = "+b+".";
+      el("monoSteps").textContent="SK inputs   r − 1 = "+(r-1)+", a = "+a+", b = "+b+
+        "\nProduct   "+[...Array(r-1).fill(a),b].join(" × ")+" = "+product+
+        "\nSK output   "+result+"     Check   "+result+"^"+r+" = "+product+
+        "\n"+steps.toLocaleString("en-US")+" S and K steps";
+      el("monoWhy").textContent="Multiply back by d to check the target. "+d+" × "+result+" = "+target+
+        ". The program never sees x, y or d. The product is an exact power because the two quotients have the same divisor.";
+    }
+    power.onchange=point.onchange=show;
+    el("monoCode").textContent="Root = "+terms.root+"\nMix = "+terms.mix;
+    show();
+  })();
+
+  (() => {
     const {terms,run}=Symbolic.primeAffineTools(SK_NUMBERS);
     const power=el("affinePower"), prime=el("affinePrime");
     function show(){
