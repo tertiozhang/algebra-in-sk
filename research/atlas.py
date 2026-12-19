@@ -138,6 +138,7 @@ from transfer_library import terms as transfer_library_terms
 from prime_bridge import terms as prime_bridge_terms
 from prime_affine import terms as prime_affine_terms
 from prime_monomials import terms as prime_monomial_terms
+from prime_steps import terms as prime_step_terms
 from prime_tables import terms as prime_table_terms
 from goldbach_words import terms as goldbach_word_terms
 from sum_probes import terms as sum_probe_terms
@@ -538,6 +539,7 @@ if __name__ == "__main__":
     numbers["primeBridge"] = prime_bridge_terms()
     numbers["primeAffine"] = prime_affine_terms()
     numbers["primeMonomials"] = prime_monomial_terms()
+    numbers["primeSteps"] = prime_step_terms()
     numbers["primeTables"] = prime_table_terms()
     numbers["goldbachWords"] = goldbach_word_terms()
     numbers["sumProbes"] = sum_probe_terms()

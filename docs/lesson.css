@@ -1608,14 +1608,14 @@
 #goldExample{white-space:pre-line;font-variant-numeric:tabular-nums;line-height:1.6}
 #goldVerdict{font-weight:600}
 
-#ptGrid{border-collapse:collapse;width:100%;max-width:35rem;font-variant-numeric:tabular-nums}
-#ptGrid :is(td,th){text-align:center;padding:.4rem .18rem;border-bottom:1px solid #dce1ef}
-#ptGrid th{background:#f4f6fc}
-#ptGrid td:nth-child(3){white-space:nowrap}
-#ptGrid button,#ptPresets button{cursor:pointer;color:#333e67;background:white;border:1px solid #ccd1e3;border-radius:8px;font:inherit;padding:.45em .75em}
-#ptGrid button{min-width:3rem;font-weight:650}
-#ptGrid button[aria-pressed=true],#ptPresets button[aria-pressed=true]{color:white;background:#5046df;border-color:#5046df}
-#ptPresets{display:flex;flex-wrap:wrap;gap:.4rem}
-#ptResult{font-weight:650}
-#ptCost{font-size:.9rem}
-@media(max-width:480px){#ptGrid,#ptPresets{font-size:.85rem}#ptPresets button{padding:.42em .6em}}
+:is(#ptGrid,#psGrid){border-collapse:collapse;width:100%;max-width:35rem;font-variant-numeric:tabular-nums}
+:is(#ptGrid,#psGrid) :is(td,th){text-align:center;padding:.4rem .18rem;border-bottom:1px solid #dce1ef}
+:is(#ptGrid,#psGrid) th{background:#f4f6fc}
+#ptGrid td:nth-child(3),#psGrid td:first-child{white-space:nowrap}
+:is(#ptGrid,#psGrid) button,:is(#ptPresets,#psPresets) button{cursor:pointer;color:#333e67;background:white;border:1px solid #ccd1e3;border-radius:8px;font:inherit;padding:.45em .75em}
+:is(#ptGrid,#psGrid) button{min-width:3rem;font-weight:650}
+:is(#ptGrid,#psGrid) button[aria-pressed=true],:is(#ptPresets,#psPresets) button[aria-pressed=true]{color:white;background:#5046df;border-color:#5046df}
+:is(#ptPresets,#psPresets){display:flex;flex-wrap:wrap;gap:.4rem}
+#ptResult,#psResult{font-weight:650}
+#ptCost,#psCost{font-size:.9rem}
+@media(max-width:480px){:is(#ptGrid,#psGrid),:is(#ptPresets,#psPresets){font-size:.85rem}:is(#ptPresets,#psPresets) button{padding:.42em .6em}}

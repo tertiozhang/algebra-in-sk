@@ -4949,42 +4949,46 @@
     show(0);
   })();
 
-  (() => {
-    const {run,logic}=Symbolic.primeTables(SK_NUMBERS);
-    const body=el("ptRows"), presets=el("ptPresets");
-    let id=6;
+  function primeGate(prefix,initial,{run,logic}){
+    const body=el(prefix+"Rows"),presets=el(prefix+"Presets");
+    let id=initial;
     const buttons=[];
-    for(let i=0;i<4;i++){
+    const size=run(initial).rows.length;
+    for(let i=0;i<size;i++){
       const row=body.insertRow();
-      for(let col=0;col<4;col++)row.insertCell();
+      for(let col=0;col<(size===8?3:4);col++)row.insertCell();
       const button=document.createElement("button");
       button.type="button";
-      button.setAttribute("aria-label","Toggle output for A = "+(i>>1)+" and B = "+(i%2));
-      button.addEventListener("click",()=>draw(id^(8>>i)));
+      const inputs=i.toString(2).padStart(Math.log2(size),"0").split("").join(" ");
+      button.setAttribute("aria-label","Toggle output for inputs "+inputs);
+      button.addEventListener("click",()=>draw(id^(1<<(size-1-i))));
       row.insertCell().append(button);
       buttons.push(button);
     }
     function draw(next){
-      const {n,rows,name}=run(next);
+      const {n,rows,name,d}=run(next);
       id=next;
       for(const button of presets.querySelectorAll("button"))
         button.setAttribute("aria-pressed",String(Number(button.dataset.table)===id));
-      el("ptResult").textContent=name+"   ·   n = "+n;
-      rows.forEach(({a,b,x,sum,yes},i)=>{
-        const cells=body.rows[i].cells;
-        [a,b,n+" + "+x].forEach((s,j)=>{cells[j].textContent=s;});
-        cells[3].textContent=sum+(yes?" prime":" composite");
+      el(prefix+"Result").textContent=size===8?"Start at "+n+"   ·   Step "+d:name+"   ·   n = "+n;
+      rows.forEach(({a,b,c,x,sum,yes},i)=>{
+        const label=yes?"prime":"composite";
+        const values=size===8?[[a,b,c].join(" "),sum,label]:[a,b,n+" + "+x,sum+" "+label];
+        values.forEach((s,j)=>{body.rows[i].cells[j].textContent=s;});
         buttons[i].textContent=Number(yes);
         buttons[i].setAttribute("aria-pressed",String(yes));
       });
       const steps=rows.reduce((s,r)=>s+r.steps,0);
-      el("ptCost").textContent="Four SK checks  ·  "+steps.toLocaleString("en-US")+" reduction steps";
+      el(prefix+"Cost").textContent=(size===8?"Eight":"Four")+" SK checks  ·  "+
+        steps.toLocaleString("en-US")+" reduction steps";
     }
     for(const button of presets.querySelectorAll("button"))
       button.addEventListener("click",()=>draw(Number(button.dataset.table)));
-    el("ptCode").textContent="Logic = "+logic;
+    el(prefix+"Code").textContent=(size===8?"Logic3":"Logic")+" = "+logic;
     draw(id);
-  })();
+  }
+  primeGate("ps",23,Symbolic.primeSteps(SK_NUMBERS));
+  primeGate("pt",6,Symbolic.primeTables(SK_NUMBERS));
 
   (() => {
     const {solve,local}=Symbolic.goldbachWords(SK_NUMBERS);

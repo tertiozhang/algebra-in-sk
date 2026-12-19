@@ -3131,6 +3131,28 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="prime-steps" aria-labelledby="primeStepTitle">
+          <h2 id="primeStepTitle">Eight answers, one step</h2>
+          <p>Toggle any output. The start changes, but the step stays at 210. A, B and C add 840, 420 and 210 when true. Each sum gives 1 if prime and 0 otherwise.</p>
+          <div id="psPresets" role="group" aria-label="Three-input gates">
+            <button type="button" data-table="23">Majority</button>
+            <button type="button" data-table="105">Odd parity</button>
+            <button type="button" data-table="1">All</button>
+            <button type="button" data-table="127">Any</button>
+          </div>
+          <p id="psResult" role="status"></p>
+          <table id="psGrid">
+            <thead><tr><th>A B C</th><th>Sum</th><th>Test</th><th>Output</th></tr></thead>
+            <tbody id="psRows"></tbody>
+          </table>
+          <p id="psCost"></p>
+          <details><summary>Why 210? How does SK check the rows?</summary>
+            <p>A prime run of eight above 7 must avoid multiples of 2, 3, 5 and 7. The step must contain all four factors. Their product is 210.</p>
+            <p>Each start is encoded by its remainders, alongside the remainders of 210, at every prime through 103. The SK gate combines those remainders and tests divisibility. Every displayed sum is greater than 104 and at most 10,961, so this covers every possible smallest prime factor of a composite sum.</p>
+            <pre id="psCode" class="skline"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_steps.md">How frequently can one step produce every truth table?</a>
+        </section>
         <section class="logicLab" id="prime-tables" aria-labelledby="primeTableTitle">
           <h2 id="primeTableTitle">One number selects a logic gate</h2>
           <p>Change any output in the last column. A single starting number n will make your four answers true. Add the same four offsets each time. A prime sum gives 1 and a composite sum gives 0.</p>

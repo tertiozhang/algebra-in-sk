@@ -1639,3 +1639,47 @@ The last line feeds one answer directly into another operation. The inner AND re
 Can we ask for more places? For any finite number of places there is a fixed list of offsets that realizes each possible table infinitely often as we change the start. The proof leaves the offsets unspecified. Our four-place calculation only asks for one example per table.
 
 [Toggle an output and watch the start change](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-tables) · [Proof and optimal bounds](../../research/prime_tables.md)
+
+<a id="prime-steps"></a>
+## 38 · Can primes count a majority of three votes?
+
+```text
+Pack   = [r n d f] f r n d
+Check  = [i c g] c ([r n d] Gate (Add n (B i d)) No r g)
+Read8  = [w i] w (Check i) Yes
+Index  = [a b c] Add (a 4 0) (Add (b 2 0) (c 1 0))
+Logic3 = [w a b c] Read8 w (Index a b c)
+```
+
+Take `Gate` from [lesson 35](#goldbach-words) and `Yes` and `No` from [the previous lesson](#prime-tables). `Index` converts three votes into a row number from 0 to 7. The first yes adds 4, the second adds 2 and the third adds 1. Each voter controls just one contribution.
+
+Start at 3827 and add 210 each time you move down a row. Is the resulting number prime?
+
+| Votes, with 1 for yes | Number | Prime? |
+|---|---:|---|
+| 000 | 3827 | No, divisible by 43 |
+| 001 | 4037 | No, divisible by 11 |
+| 010 | 4247 | No, divisible by 31 |
+| 011 | 4457 | Yes |
+| 100 | 4667 | No, divisible by 13 |
+| 101 | 4877 | Yes |
+| 110 | 5087 | Yes |
+| 111 | 5297 | Yes |
+
+Exactly two or three yes votes give a prime. Start at 3091 instead and the same additions tell you whether the number of yes votes is odd.
+
+**How does SK read these numbers?** Represent the start by a list of remainders. For each prime r through 104, use `Pack` to store r and the remainders of the start and 210 on division by r. Join the cells with `Cons` and end with `Zero`. Call the list for 3827 W. For example, 3827 leaves 10 on division by 11, and 210 leaves 1. On row 1 these add up to 11, so 4037 is divisible by 11. `Check` works through the cells this way. `B i d` means multiplication.
+
+```text
+Logic3 W No  Yes No  u v →* v
+Logic3 W No  Yes Yes u v →* u
+Logic3 W Yes No  Yes u v →* u
+```
+
+Every number tested here exceeds 104 and is below 105 × 105. If two integers greater than 1 multiply to such a number, at least one must be below 105. So the list of trial primes suffices.
+
+**Why 210?** For eight primes above 7 the step must be divisible by 2, 3, 5 and 7. For example, if 5 does not divide the step, the first five terms visit all five remainders and one is divisible by 5. The product of the four primes is 210.
+
+All 256 ways to fill the eight outputs work with step 210. Longer tables also have suitable common steps. This does not imply that 210 works at every length.
+
+[Toggle an output](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-steps) · [How common are suitable steps?](../../research/prime_steps.md)

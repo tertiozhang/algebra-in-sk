@@ -33,6 +33,7 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("prime-bridge"));
   assert.ok(ids.has("prime-affine"));
   assert.ok(ids.has("prime-monomials"));
+  assert.ok(ids.has("prime-steps"));
   assert.ok(ids.has("prime-tables"));
   assert.ok(ids.has("goldbach-words"));
   assert.ok(ids.has("sum-probes"));
@@ -42,6 +43,33 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("strict-means"));
   assert.ok(ids.has("proof-words"));
   assert.ok(ids.has("hidden-proof"));
+}
+
+{
+  const {run}=Symbolic.primeSteps(SK_NUMBERS);
+  assert.throws(()=>run(256),/outputs/);
+  const primes=[];
+  function prime(n){
+    for(let i=2;i*i<=n;i++)if(n%i===0)return false;
+    return n>=2;
+  }
+  for(let r=2;r*r<=10961;r++)if(prime(r))primes.push(r);
+  assert.deepEqual([...SK_NUMBERS.primeSteps.primes],primes);
+  for(let j=0;j<256;j++){
+    const {n,d,rows}=run(j);
+    assert.equal(d,210);
+    assert.ok(n>=105&&n+7*d<=10961&&n%2===1);
+    assert.equal(rows.length,8);
+    rows.forEach(({a,b,c,sum,yes,steps},i)=>{
+      assert.equal(4*a+2*b+c,i);
+      assert.equal(sum,n+210*i);
+      assert.equal(yes,prime(sum));
+      assert.equal(yes,Boolean(j&(128>>i)));
+      assert.ok(steps>0);
+    });
+  }
+  assert.equal(run(23).n,3827);
+  assert.equal(run(105).n,3091);
 }
 
 {
