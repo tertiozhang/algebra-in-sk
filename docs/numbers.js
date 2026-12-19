@@ -4950,6 +4950,26 @@
   })();
 
   (() => {
+    const {run,raw}=Symbolic.sieveLimit(SK_NUMBERS);
+    const ui=id=>el("lim"+id);
+    function draw(){
+      const {rows,witness,period,d,steps}=run(Number(ui("Depth").value),Number(ui("Op").value));
+      ui("Size").textContent=rows.length;
+      ui("Rows").replaceChildren(...rows.map(({p,value})=>{
+        const cell=document.createElement("span");
+        cell.textContent="mod "+p+" → "+value;
+        return cell;
+      }));
+      ui("Match").textContent="One match · "+witness+" modulo "+period;
+      ui("Cost").textContent=steps+" S/K reductions. Compare E with E × E, then try E × F.";
+      ui("Half").textContent="Both 0 and "+period+" leave remainder 0 at every prime shown. Their halves are 0 and "+d+". One is even and the other is odd.";
+    }
+    ui("Code").textContent=["e","f","add","mul"].map(k=>k.toUpperCase()+" := "+raw[k]).join("\n");
+    ui("Depth").oninput=ui("Op").onchange=draw;
+    draw();
+  })();
+
+  (() => {
     const {run,search,mods}=Symbolic.tupleExtensions(SK_NUMBERS);
     const ui=id=>el("ext"+id);
     function draw(){

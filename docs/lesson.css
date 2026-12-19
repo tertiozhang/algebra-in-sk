@@ -1739,3 +1739,8 @@
 #extAnswer{display:grid;gap:.55rem;line-height:1.5}
 #extFirst,#extSecond{background:#e3f6ef;color:#104f40;padding:.8rem;border-radius:.6rem}
 #extFirst.blocked{background:#fff1e5;color:#743514}
+
+#limDepth { display:block; width:100%; margin:1rem 0; accent-color:#5347d8 }
+#limRows { display:flex; flex-wrap:wrap; gap:.45rem }
+#limRows span { padding:.45rem .65rem; border-radius:.45rem; color:#383496; background:#eeedff; font-variant-numeric:tabular-nums }
+#limMatch { margin-top:.9rem; font-weight:650 }

@@ -201,6 +201,7 @@ function select() {
     if (view === "product-stride") $("product-stride").scrollIntoView({block:"start"});
     if (view === "gcd-sums") $("gcd-sums").scrollIntoView({block:"start"});
     if (view === "multiple-questions") $("multiple-questions").scrollIntoView({block:"start"});
+    if (view === "sieve-limit") $("sieve-limit").scrollIntoView({block:"start"});
     if (view === "tuple-extensions") $("tuple-extensions").scrollIntoView({block:"start"});
     if (view === "nested-tuples") $("nested-tuples").scrollIntoView({block:"start"});
     if (view === "sieve-states") $("sieve-states").scrollIntoView({block:"start"});

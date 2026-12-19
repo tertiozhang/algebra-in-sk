@@ -3131,6 +3131,24 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="sieve-limit" aria-labelledby="limTitle">
+          <h2 id="limTitle">An odd multiple of every odd prime?</h2>
+          <p>Ask E for a remainder. It answers 1 at 2 and 0 at every odd prime. F gives the opposite answers. Choose an expression and watch one integer match every answer on screen.</p>
+          <div class="logicInputs">
+            <label>Expression <select id="limOp"><option value="0">E</option><option value="1">F</option><option value="2">E × E</option><option value="3">E × F</option><option value="4">E + F</option></select></label>
+          </div>
+          <label for="limDepth">Primes tested · <output id="limSize"></output></label>
+          <input type="range" id="limDepth" min="1" max="8" value="4" step="1">
+          <div id="limRows"></div>
+          <div role="status" id="limMatch"></div>
+          <p id="limCost"></p>
+          <details><summary>Why can halving fail?</summary>
+            <p id="limHalf"></p>
+            <p>The browser selects the primes and computes the matching integer. SK evaluates the expression separately at each prime. No single integer matches E forever. Every nonzero integer has only finitely many prime divisors, and zero is even.</p>
+            <pre class="skline" id="limCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/sieve_limit.md">What finite tests preserve and what they lose</a>
+        </section>
         <section class="logicLab" id="tuple-extensions" aria-labelledby="extTitle">
           <h2 id="extTitle">When do two patterns part ways?</h2>
           <p>Add the same new positions to both patterns. Make the first cover every remainder for some prime while the second still misses at least one for every prime.</p>

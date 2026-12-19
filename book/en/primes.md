@@ -2349,3 +2349,49 @@ The first line returns 1. Add 16. Its remainder is 1, so the first ruler covers 
 Swap the rulers. The second line says that 3 cannot help. Try 5. The original second ruler covers 0, 1, 2 and the original first covers only 0, 2. The third line returns 2. Adding 18 and 24 fills remainders 3 and 4, leaving the original first ruler short of 1. One new mark cannot suffice. Neither 2 nor 3 can block the original second ruler alone, and four marks cannot cover five remainders.
 
 [Swap the rulers](https://tertiozhang.github.io/algebra-in-sk/#numbers/tuple-extensions) · [How to keep every other prime safe](../../research/tuple_extensions.md)
+
+<a id="sieve-limit"></a>
+## 56 · Every finite quiz has an answer. Which number is it?
+
+```text
+Unit    = S K K
+Empty   = K Unit
+Compose = S (K S) K
+SumNat  = Compose S (Compose Compose)
+Toggle  = [b] b Empty K
+EvenAt  = [p] p Toggle K
+OddZero = [p] EvenAt p Unit Empty
+Other   = [p] EvenAt p Empty Unit
+PlusAt  = [a b p] SumNat (a p) (b p)
+TimesAt = [a b p] Compose (a p) (b p)
+```
+
+`Unit` stands for 1 and `Empty` for 0. Think of `K` and `Empty` as two sides of a card. `Toggle` turns it over. Start at `K` and let the number p flip it p times. After an even number of flips, `K` picks the first answer. After an odd number, `Empty` picks the second.
+
+Ask only about prime divisors. Call `OddZero` E and `Other` F. What remainder does E give on division by 2? It gives 1. At 3, 5, 7 and every other odd prime it gives 0. F gives the opposite answers. `TimesAt` and `PlusAt` ask both terms the same question, then multiply or add their answers. Read `f x` as one use of f and `x` as zero uses.
+
+```text
+OddZero 2 f x →* f x
+OddZero 3 f x →* x
+TimesAt OddZero OddZero 2 f x →* f x
+TimesAt OddZero Other 2 f x →* x
+TimesAt OddZero Other 3 f x →* x
+PlusAt OddZero Other 5 f x →* f x
+```
+
+Try to find a single ordinary number that can stand in for E.
+
+| Primes asked so far | One match for E | One match for F |
+|---|---:|---:|
+| 2 and 3 | 3 | 4 |
+| Add 5 | 15 | 16 |
+| Add 7 | 105 | 106 |
+| Add 11 | 1155 | 1156 |
+
+For any finite quiz, multiply the distinct odd primes on the list. The product is odd and leaves remainder zero at every odd prime on the list. Can any integer keep answering correctly forever? For any nonzero integer, an odd prime larger than its absolute value rules it out. Zero is even.
+
+Say two answers agree if they agree at every prime. E and F each give 1 somewhere, so each is nonzero. Yet at each prime one gives 0 and the other 1. Thus **E × F = 0 and E + F = 1**. Squaring E also leaves it unchanged. These equations compare entire lists of answers.
+
+**Why be careful with division by two?** At the first four primes, 0 and 210 both give all zeros. Their halves, 0 and 105, already disagree at 2. Ask about more primes and use their product, always including 2 once. No finite list of prime questions suffices in general even to tell whether the half is odd.
+
+[Ask more questions](https://tertiozhang.github.io/algebra-in-sk/#numbers/sieve-limit) · [From rulers to infinite answers](../../research/sieve_limit.md)

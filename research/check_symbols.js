@@ -33,6 +33,7 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("prime-bridge"));
   assert.ok(ids.has("prime-affine"));
   assert.ok(ids.has("prime-monomials"));
+  assert.ok(ids.has("sieve-limit"));
   assert.ok(ids.has("tuple-extensions"));
   assert.ok(ids.has("nested-tuples"));
   assert.ok(ids.has("sieve-states"));
@@ -57,6 +58,23 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("strict-means"));
   assert.ok(ids.has("proof-words"));
   assert.ok(ids.has("hidden-proof"));
+}
+
+{
+  const {run}=Symbolic.sieveLimit(SK_NUMBERS);
+  for(let n=1;n<=8;n++)for(let i=0;i<5;i++){
+    const {rows,witness,period,d,steps}=run(n,i);
+    assert.equal(rows.length,n);
+    assert.equal(period,[2,6,30,210,2310,30030,510510,9699690][n-1]);
+    assert.ok(steps>0&&d%2===1);
+    for(const {p,value} of rows){
+      assert.equal(value,[+(p===2),+(p!==2),+(p===2),0,1][i]);
+      assert.equal(value,witness%p);
+      assert.equal((2*d)%p,0);
+    }
+  }
+  assert.throws(()=>run(9,0),/prime query/);
+  assert.throws(()=>run(3,-1),/prime query/);
 }
 
 {

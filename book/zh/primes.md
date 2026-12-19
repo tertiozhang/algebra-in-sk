@@ -2349,3 +2349,49 @@ HoleCost Back5 f x →* f (f x)
 反过来，第二行说 3 这个素数帮不上忙。换成 5，原来第二把占了 0、1、2，第一把只占了 0、2。第三行得到 2。给两边都添 18、24，分别补上余数 3、4，原来第一把仍缺 1。只添一个点不行，因为除以 2 或 3 都不能单独淘汰原来第二把，四个点也占不满五种余数。
 
 [交换两把尺子](https://tertiozhang.github.io/algebra-in-sk/#numbers/tuple-extensions) · [为什么能保证其他素数不会捣乱](../../research/tuple_extensions.md)
+
+<a id="sieve-limit"></a>
+## 56 · 每次都能找到一个数，它到底是几
+
+```text
+Unit    = S K K
+Empty   = K Unit
+Compose = S (K S) K
+SumNat  = Compose S (Compose Compose)
+Toggle  = [b] b Empty K
+EvenAt  = [p] p Toggle K
+OddZero = [p] EvenAt p Unit Empty
+Other   = [p] EvenAt p Empty Unit
+PlusAt  = [a b p] SumNat (a p) (b p)
+TimesAt = [a b p] Compose (a p) (b p)
+```
+
+`Unit` 表示 1，`Empty` 表示 0。把 `K` 和 `Empty` 当作两面，`Toggle` 每用一次就翻一面。数字 p 让它翻 p 次，从 `K` 开始。偶数次回到 `K`，选第一个答案。奇数次停在 `Empty`，选第二个答案。
+
+现在只许拿素数来问。把 `OddZero` 简写成 E，`Other` 简写成 F。问 E 除以 2 余几，它回答 1。问它除以 3、5、7 等奇素数余几，它一律回答 0。F 恰好反过来。`TimesAt` 和 `PlusAt` 把同一个问题交给两位回答者，再把回答相乘或相加。读数时，`f x` 算一次，`x` 算零次。
+
+```text
+OddZero 2 f x →* f x
+OddZero 3 f x →* x
+TimesAt OddZero OddZero 2 f x →* f x
+TimesAt OddZero Other 2 f x →* x
+TimesAt OddZero Other 3 f x →* x
+PlusAt OddZero Other 5 f x →* f x
+```
+
+试着找一个普通数替 E 回答。
+
+| 问过哪些素数 | 一个能替 E 回答的数 | 一个能替 F 回答的数 |
+|---|---:|---:|
+| 2、3 | 3 | 4 |
+| 再问 5 | 15 | 16 |
+| 再问 7 | 105 | 106 |
+| 再问 11 | 1155 | 1156 |
+
+无论问多少个，把问过的奇素数乘起来，就得到了一个奇数，除以每个问过的奇素数都余 0。可要它一直答对，任何非零整数都不行，总有比它的绝对值还大的奇素数。0 也不行，它是偶数。
+
+把“每个素数上回答相同”当作相等。E 和 F 都有地方回答 1，所以都不等于零。但每次必有一方回答 0，另一方回答 1，所以 **E × F = 0，E + F = 1**。E 的答案只有 0 和 1，自己乘自己仍是自己。这些等式说的是整套余数答案。
+
+**为什么不能随便除以 2？** 只看前四个素数，0 和 210 每次都余 0。把两数各减半，得到 0 和 105，问一次奇偶就能分开。再多问几个素数，也能用所有问过的素数的乘积造出同样的例子，记得把 2 算进去。有限次询问哪怕只想确定一半的奇偶，也可能不够。
+
+[自己增加问题](https://tertiozhang.github.io/algebra-in-sk/#numbers/sieve-limit) · [从上一节的尺子到无限多的回答](../../research/sieve_limit.md)
