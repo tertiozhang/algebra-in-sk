@@ -1794,6 +1794,17 @@
 #mchainLines .chosen { color:white; background:#5045bd }
 #mchainLines .partner { color:white; background:#126953 }
 
+#ppControls { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin:1rem 0 }
+#ppControls button,#ppTop,#ppGrid button { border:0; padding:.6rem; border-radius:.6rem; color:#3e359d; background:#eeedff; font:inherit; cursor:pointer; max-width:100% }
+#ppGrid { display:grid; gap:.45rem; grid-template-columns:repeat(3,minmax(0,1fr)) }
+#ppGrid button { color:#54586d; background:#f1f3f8; display:grid; gap:.3em }
+#ppGrid span { font-size:.85em }
+#ppGrid button[aria-pressed=true] { background:#4840b5; color:white }
+#ppGrid button:hover,#ppControls button:hover { outline:2px solid #8883dd }
+#ppReport { margin:1rem 0; padding:1rem; background:#eaf7f4; border-radius:.7rem }
+#ppReport.ppCollision { background:#fff1e5 }
+#ppReport p:last-child { margin-bottom:0 }
+@media(max-width:580px) { #ppGrid { grid-template-columns:repeat(2,minmax(0,1fr)) } }
 #rcControls { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; margin:1rem 0 }
 #rcControls button,#rcSize { background:#efefff; color:#373092; border:0; padding:.45rem .6rem; border-radius:.5rem; font:inherit; cursor:pointer }
 #rcDemo { display:grid; grid-template-columns:minmax(0,16rem) minmax(0,1fr); gap:1.25rem; align-items:center; margin:1.25rem 0 }

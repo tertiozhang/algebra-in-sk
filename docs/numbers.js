@@ -4950,6 +4950,49 @@
   })();
 
   (() => {
+    const {check}=Symbolic.peakProbe(SK_NUMBERS);
+    const top=el("ppTop"),grid=el("ppGrid"),buttons=[],primes=[2,3,5];
+    const missing=a=>primes.filter((_,i)=>a&(1<<i));
+    const divisor=a=>missing(a).reduce((d,p)=>d/p,+top.value);
+    let hidden=[1,2,4];
+    function show(){
+      const m=+top.value;
+      buttons.forEach((b,i)=>{
+        const a=i+1,on=!hidden.includes(a);
+        b.setAttribute("aria-pressed",String(on));
+        b.firstChild.textContent=(on?"On":"Off")+" · Add "+divisor(a);
+        b.lastChild.textContent="Misses "+missing(a).join(" and ");
+      });
+      const {total,seen,witness}=check(m,hidden);
+      el("ppScore").textContent=(6-hidden.length)+" of 6 tests · "+seen+" of "+total+" distinct outcomes";
+      el("ppWhy").textContent=m===900?"All three primes occur squared. Every test is necessary.":
+        m===180?"Two primes occur squared. Only the tests missing just 2 or just 3 can be skipped.":
+        "The skipped tests must have disjoint sets of missing primes. A prime can appear in at most one skipped test.";
+      let story="All classes are distinguished. Every SK result also passed the reverse calculation.";
+      if(witness){
+        const {a,prev,row}=witness;
+        story="The lists {"+prev.xs.join(", ")+"} and {"+row.xs.join(", ")+"} both start at "+row.base+
+          " and agree on all active tests. Adding "+divisor(a)+" gives final coefficients "+
+          (prev.base+prev.results[a])+" and "+(row.base+row.results[a])+".";
+      }
+      el("ppWitness").textContent=story;
+      el("ppReport").classList.toggle("ppCollision",!!witness);
+    }
+    for(let a=1;a<=6;a++){
+      const b=document.createElement("button");
+      b.type="button";
+      b.append(document.createElement("strong"),document.createElement("span"));
+      b.onclick=()=>{hidden=hidden.includes(a)?hidden.filter(x=>x!==a):[...hidden,a];show();};
+      grid.append(b);
+      buttons.push(b);
+    }
+    el("ppBest").onclick=()=>{hidden=+top.value===900?[]:+top.value===180?[1,2]:[1,2,4];show();};
+    el("ppAll").onclick=()=>{hidden=[];show();};
+    top.onchange=show;
+    show();
+  })();
+
+  (() => {
     const {run}=Symbolic.branchRing(SK_NUMBERS);
     const board=el("rcBoard"),size=el("rcSize"),buttons=[];
     let word="BACA";

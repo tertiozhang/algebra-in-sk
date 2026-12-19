@@ -65,6 +65,28 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const {check}=Symbolic.peakProbe(SK_NUMBERS);
+  for(const [m,total,expected] of [[30,9,14],[60,11,14],[180,14,4],[900,16,1]]){
+    let count=0;
+    for(let mask=0;mask<64;mask++){
+      const omitted=[1,2,3,4,5,6].filter(i=>mask&(1<<(i-1)));
+      const r=check(m,omitted);
+      assert.equal(r.total,total);
+      if(!r.witness)count++;
+      else{
+        const {a,prev,row}=r.witness;
+        assert.ok(omitted.includes(a));
+        assert.equal(prev.base,row.base);
+        assert.notEqual(prev.results[a],row.results[a]);
+        for(let j=1;j<7;j++)if(!omitted.includes(j))assert.equal(prev.results[j],row.results[j]);
+      }
+    }
+    assert.equal(count,expected);
+  }
+  assert.throws(()=>check(90,[]),/LCM/);
+}
+
+{
   const {run}=Symbolic.branchRing(SK_NUMBERS);
   const counts=[0,0,0];
   for(const a of "ABCDEFG")for(const b of "ABCDEFG")for(const c of "ABCDEFG")for(const d of "ABCDEFG"){

@@ -3336,3 +3336,43 @@ EdgeRead (RingClose Adjacent) a b c d e f g h i →* a
 只把 65 换成 39，就把小路从 5 移到了 3，两个分枝相邻了。最小公倍数仍是 510510。现在它的系数变成 0。读数盘上的 a 表示 0，b 表示 +1。系数为 0 只说明合并时这一项抵消了，510510 本身仍在名单上。
 
 [移动分枝](https://tertiozhang.github.io/algebra-in-sk/#numbers/branch-ring) · [为什么两次就够](../../research/branch_ring.md)
+
+<a id="peak-probe"></a>
+## 82 · 同一个算子，算两次又回来了
+
+```text
+PeakZero = [p d x] x
+PeakKeep = CoverYes
+Lower    = CoverNo
+UpSub    = [d f g b] d (f b) (g b)
+Axis     = [d r h b] b (r (h PeakKeep)) (d (r (h PeakKeep)) (r (h Lower)))
+TurnOne  = Axis EdgeSub (S K K)
+TurnTwo  = Axis (UpSub EdgeSub) TurnOne
+PeakTurn = Axis (UpSub (UpSub EdgeSub)) TurnTwo
+MissL    = [a b c] b PeakZero (a (c PeakZero EdgeOne) EdgeOne)
+MissR    = [a b c] c PeakZero (a (b PeakZero EdgeOne) EdgeOne)
+MissTri  = [a b c] a (b PeakZero (c PeakZero EdgeOne)) (b (c PeakZero EdgeOne) EdgeOne)
+```
+
+看两组除数。左边是 6、15、20，右边是 10、12、15。两边的最小公倍数都是 60，合并倍数名单时，60 的倍数前面都写 −1。
+
+给两边都加一条规则，接受 10 的倍数。右边本来就有 10，当然没有变化。左边的 20 可以省掉了，因为 20 的倍数一定也是 10 的倍数。剩下的 6、15、10 只需用到 30，原来 60 前面的 −1 变成了 0。变化量是 +1。
+
+**怎么提前看见这个差别？** 把 60 写成 4 × 3 × 5。三个开关依次管 2、3、5。PeakKeep 保持原样，Lower 只除掉一次这个素数。前两个开关选 Lower，就得到 60 ÷ 2 ÷ 3 = 10。
+
+MissL 问这个数是否一张左边的名单也没上。是就写 1，否则写 0。去掉 3 就能同时避开 6 和 15 的倍数。要避开 20 的倍数，还要从 4 或 5 中去掉一个素因子。这里 6 只需要一个 2，从 4 中去掉一个 2 仍然够它用。MissR 对右边做同样的检查。沿用[九格读数盘](#edge-bound)，a、b、c 依次表示 0、1、2。
+
+```text
+EdgeRead (MissL Lower Lower PeakKeep) a b c d e f g h i →* b
+EdgeRead (MissR Lower Lower PeakKeep) a b c d e f g h i →* a
+EdgeRead (PeakTurn MissL Lower Lower PeakKeep) a b c d e f g h i →* b
+EdgeRead (PeakTurn MissR Lower Lower PeakKeep) a b c d e f g h i →* a
+EdgeRead (PeakTurn MissTri Lower Lower Lower) a b c d e f g h i →* c
+EdgeRead (PeakTurn (PeakTurn MissTri) Lower Lower Lower) a b c d e f g h i →* b
+```
+
+PeakTurn 接收一整张这样的表，返回加一条规则后 **60 前面系数的变化量**。每次都从原始名单开始。看它最小的一步。把一个开关的两格记成 u、v，保留第一格，第二格写 u − v。再做一次，第二格就是 u − (u − v) = v。三个开关各做一次，先后次序不影响读数。
+
+最后两行换成 12、15、20。三个开关都选 Lower，得到 2。原来的系数是 −2，加上 2 的倍数后变成 0，变化量为 2。再用一次同样的算子就读回 1，因为 2 确实没有上过原来的任何一张名单。还原的是每格代表的整数，执行时走过的步骤可以不同。
+
+[关掉几项测试试试](https://tertiozhang.github.io/algebra-in-sk/#numbers/peak-probe) · [哪些测试不能省](../../research/peak_probe.md)

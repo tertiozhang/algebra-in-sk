@@ -3131,6 +3131,31 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="peak-probe" aria-labelledby="ppTitle">
+          <h2 id="ppTitle">Which tests can we skip?</h2>
+          <p>We know the full LCM and its coefficient. Each test adds one divisor to the original lists and measures the change in that coefficient. Switch tests off to see which lists become indistinguishable.</p>
+          <div id="ppControls">
+            <label>LCM <select id="ppTop">
+              <option value="30">30 = 2 × 3 × 5</option>
+              <option value="60">60 = 2² × 3 × 5</option>
+              <option value="180">180 = 2² × 3² × 5</option>
+              <option value="900">900 = 2² × 3² × 5²</option>
+            </select></label>
+            <button type="button" id="ppBest">Fewest tests</button>
+            <button type="button" id="ppAll">All six</button>
+          </div>
+          <div id="ppGrid" role="group" aria-label="Included tests"></div>
+          <div id="ppReport" role="status">
+            <strong id="ppScore"></strong>
+            <p id="ppWhy"></p>
+            <p id="ppWitness"></p>
+          </div>
+          <details><summary>What counts as a different result?</summary>
+            <p>Each label shows the new divisor and the primes whose highest powers it misses. We count two lists as equivalent if every future addition of divisors of this LCM gives the same final coefficient. The examples use divisors above one with no redundant rules.</p>
+            <p>Each test starts afresh. An SK transform computes all the changes. Applying the same transform again recovers which groups of missing primes touch every rule at its highest powers.</p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/peak_probe.md">Why a third repeated prime changes the answer</a>
+        </section>
         <section class="logicLab" id="branch-ring" aria-labelledby="rcTitle">
           <h2 id="rcTitle">What changes when a chain closes?</h2>
           <p>Each point is a prime with a rooted tree attached. Each edge gives a divisor made by multiplying two primes. Read clockwise from the top. Click a point to change its tree state.</p>

@@ -3336,3 +3336,43 @@ Arrange 2, 3, 5 and 7 around a square. The edges give 6, 15, 35 and 14. Join 2 t
 Replace 65 with 39. The path now starts at 3, next to the other branch. The LCM remains 510510, but its coefficient becomes zero. On the dial a means zero and b means +1. Cancellation removes the full-LCM term from the formula. The number 510510 itself still belongs to the union.
 
 [Move a branch](https://tertiozhang.github.io/algebra-in-sk/#numbers/branch-ring) · [Why two trials suffice](../../research/branch_ring.md)
+
+<a id="peak-probe"></a>
+## 82 · Apply the same operator twice to get back home
+
+```text
+PeakZero = [p d x] x
+PeakKeep = CoverYes
+Lower    = CoverNo
+UpSub    = [d f g b] d (f b) (g b)
+Axis     = [d r h b] b (r (h PeakKeep)) (d (r (h PeakKeep)) (r (h Lower)))
+TurnOne  = Axis EdgeSub (S K K)
+TurnTwo  = Axis (UpSub EdgeSub) TurnOne
+PeakTurn = Axis (UpSub (UpSub EdgeSub)) TurnTwo
+MissL    = [a b c] b PeakZero (a (c PeakZero EdgeOne) EdgeOne)
+MissR    = [a b c] c PeakZero (a (b PeakZero EdgeOne) EdgeOne)
+MissTri  = [a b c] a (b PeakZero (c PeakZero EdgeOne)) (b (c PeakZero EdgeOne) EdgeOne)
+```
+
+Compare the divisors 6, 15, 20 on the left with 10, 12, 15 on the right. Both lists have LCM 60. Both assign coefficient −1 to the multiples of 60 in the inclusion-exclusion formula.
+
+Add the multiples of 10 to each list. The right list already has 10. On the left, every multiple of 20 is now covered by 10. The remaining rules 6, 15, 10 need only 30 as their LCM. The coefficient at 60 goes from −1 to zero, a change of +1.
+
+**How can we predict the difference?** Write 60 as 4 × 3 × 5. Give 2, 3 and 5 a switch each. PeakKeep leaves the power alone. Lower divides by the prime once. Choosing Lower on the first two switches gives 60 ÷ 2 ÷ 3 = 10.
+
+MissL gives 1 if this number misses every list on the left and 0 otherwise. Removing 3 rules out both 6 and 15. To rule out 20 as well, remove one factor from 4 or 5. Dividing 4 by 2 still leaves enough twos for 6. MissR tests the right side. On the [nine-position dial](#edge-bound), a, b and c stand for 0, 1 and 2.
+
+```text
+EdgeRead (MissL Lower Lower PeakKeep) a b c d e f g h i →* b
+EdgeRead (MissR Lower Lower PeakKeep) a b c d e f g h i →* a
+EdgeRead (PeakTurn MissL Lower Lower PeakKeep) a b c d e f g h i →* b
+EdgeRead (PeakTurn MissR Lower Lower PeakKeep) a b c d e f g h i →* a
+EdgeRead (PeakTurn MissTri Lower Lower Lower) a b c d e f g h i →* c
+EdgeRead (PeakTurn (PeakTurn MissTri) Lower Lower Lower) a b c d e f g h i →* b
+```
+
+PeakTurn takes a whole table of misses and returns a table of **changes in the coefficient at 60**. Each trial starts from the original rules. For one switch, take its pair of entries u and v. Keep u and replace v by u − v. Repeat and the second entry becomes u − (u − v) = v. Do this once along each of the three switches in any order.
+
+The last two lines use 12, 15, 20. Lowering all three powers gives 2. Adding the multiples of 2 takes the coefficient from −2 to zero, a change of 2. A second turn reads back 1 because 2 misses all three original lists. The integer values return even when the action words differ.
+
+[Switch off a test](https://tertiozhang.github.io/algebra-in-sk/#numbers/peak-probe) · [Which tests are essential?](../../research/peak_probe.md)
