@@ -2,7 +2,7 @@
 
 [计算捷径和适用条件](shortcuts.md) · [验证入口](../verify.py) · [研究日志](../研究日志.md)
 
-按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-19 本次整理时 `verify.py` 列出的 338 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
+按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-19 本次整理时 `verify.py` 列出的 339 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
 
 在浏览器里查中文关键词或模块名。本地可在仓库根目录运行 `rg -i '进位|carry|kummer' research/{shortcuts,methods}.md`。特殊入口另见[通用合成](synthesize.py)、[联立方程](equation_holes.md)、[峰值项大小](reduction_peak.md)、[交替取整](alternating_rounds.md)、[盒子的分解长度](box_lengths.md)和[原生后端](../native/README.md)。
 
@@ -97,6 +97,7 @@
 | 能否提前排除整组不合要求的相邻数 | [prime_screen](prime_screen.py) | [连分数分母的精确排除条件与 C 加速](prime_screen.md) |
 | 如何只用四种状态区分素数和合数同伴 | [prime_checksum](prime_checksum.py) | [四态最优性、两个压缩方法与大数反例](prime_checksum.md) |
 | 一个证明怎样成为可复用的 SK 表达式 | [prime_proof](prime_proof.py) | [检查素数整除正次幂的两个方向](prime_proof.md) |
+| 用几次连续乘积的素因子重数确定两位数 | [carry_queries](carry_queries.py) | [最少提问数与全部最优方案](carry_queries.md) |
 | 只看筛选结果，读多少项能确定起点 | [phase_windows](phase_windows.py) | [最长间距的重叠与最短观察长度](phase_windows.md) |
 | 等距位置能否表达任意真值表，合适步长多常见 | [prime_steps](prime_steps.py) | [密度证明和三输入 SK 运算](prime_steps.md) |
 | 固定加数，只换起点能否获得任意真值表 | [prime_tables](prime_tables.py) | [素数平移的表达能力和最小范围](prime_tables.md) |

@@ -138,6 +138,7 @@ from transfer_library import terms as transfer_library_terms
 from prime_bridge import terms as prime_bridge_terms
 from prime_affine import terms as prime_affine_terms
 from prime_monomials import terms as prime_monomial_terms
+from carry_queries import terms as carry_query_terms
 from phase_windows import terms as phase_window_terms
 from prime_steps import terms as prime_step_terms
 from prime_tables import terms as prime_table_terms
@@ -540,6 +541,7 @@ if __name__ == "__main__":
     numbers["primeBridge"] = prime_bridge_terms()
     numbers["primeAffine"] = prime_affine_terms()
     numbers["primeMonomials"] = prime_monomial_terms()
+    numbers["carryQueries"] = carry_query_terms()
     numbers["phaseWindows"] = phase_window_terms()
     numbers["primeSteps"] = prime_step_terms()
     numbers["primeTables"] = prime_table_terms()

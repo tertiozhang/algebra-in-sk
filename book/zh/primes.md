@@ -1724,3 +1724,57 @@ Mark Primes 29 u v →* u
 `Window 35 3 Spans 41` 读成 122，最后的 41 换成 43 就得到 116。这里要求原周期是不同素数的乘积，至少有两个素因子，且新素数比原周期大。
 
 [移动窗口看第一次分歧](https://tertiozhang.github.io/algebra-in-sk/#numbers/phase-windows) · [证明与两个素数时的例外](../../research/phase_windows.md)
+
+<a id="carry-queries"></a>
+## 40 · 只听进位次数，能猜出一个数吗？
+
+```text
+Pick3   = [m n a b c] m T (S V (K (K (K a)))) (n T (K Zero)) (K b) c
+StopIn  = [g i] g Zero
+PassIn  = [g i] Add i (g i)
+MakeIn  = [g i] Next (g I)
+Digit   = [p x y] Pick3 (Add x y) (Pred p) StopIn PassIn MakeIn
+Probe   = [p a b t l] Digit p b l (Digit p a t (K Zero)) Zero
+Answers = Cons (Probe 3 1 2 0 2) (Cons (Probe 3 1 2 1 1) (Cons (Probe 3 1 2 2 0) Zero))
+
+OneMore = [d g] d (K (Pred d (K Zero) (Next g))) Zero
+Lead    = [w] w OneMore Zero
+Trail   = [w] w ([d g x] g (OneMore d x)) I Zero
+HasZero = [w] w ([d g] d (K g) K) Zero
+ReadRow = [p w u v] HasZero w (Add (B p v) u) (Add (B p (u Pred (Pred p))) (v Pred p))
+Recover = [p w] ReadRow p w (Lead w) (Trail w)
+```
+
+先读 `Probe` 和 `Answers`。沿用第 39 节的 `T`、`V` 和前面的 `Cons`、`Add`、`Pred`。`Pick3` 比较两个数，按小于、等于、大于选后面的三个选项之一。下面只用最简单的一组提问。
+
+用三进制写数，每一位只能填 0、1、2。写成 12 就表示一组三个，再加两个，也就是平常的 5。请一位朋友从 0 到 8 选一个数，分别加上 2、4、6。每次都从原来的数开始，只告诉你一共进位几次。
+
+| 朋友算的三进制加法 | 低位进位 | 高位进位 | 你听到的次数 |
+|---|---|---|---|
+| 12 + 02 = 21 | 有 | 无 | 1 |
+| 12 + 11 = 100 | 有 | 有 | 2 |
+| 12 + 20 = 102 | 无 | 有 | 1 |
+
+第一次和第三次进位的位置不同，你听到的都是 1。`Digit` 把两位上的数字相加，先不计从右边来的进位。小于 2 时一定没有进位，等于 2 时要把右边的进位照传，大于 2 时一定进位。`Probe` 让低位把这个消息交给高位，再合计两次结果。
+
+```text
+Probe 3 1 2 0 2 f x →* f x
+Probe 3 1 2 1 1 f x →* f (f x)
+Probe 3 1 2 2 0 f x →* f x
+Lead Answers f x →* f x
+Trail Answers f x →* f x
+Recover 3 Answers f x →* f (f (f (f (f x))))
+```
+
+**怎么倒着读？** 先数两头连续的 1，左边有 u 个，右边有 v 个。中间一定只剩一段 0 或一段 2。用 p 表示进制，问题的长度依次是 p−1 的前 p 个正倍数。
+
+| 中间剩下 | 高位 | 低位 |
+|---|---|---|
+| 一段 0 | v | u |
+| 一段 2 | p−1−u | p−v |
+
+这里 `1 2 1` 中间剩 2，左右各一个 1。高位是 3−1−1 = 1，低位是 3−1 = 2，所以朋友选了 1×3+2 = 5。试试 `1 0 1`，你会得到 4。
+
+**素数在哪里？** 从 5 往后取四个数，6×7×8×9 里有三个因子 3，1×2×3×4 里有一个。多出的两个刚好就是表中第二行的两次进位。把 3 换成任何素数，这种对应依然成立。这让我们可以从一串乘积里读回起点。
+
+[换一组长度试试](https://tertiozhang.github.io/algebra-in-sk/#numbers/carry-queries) · [所有最优问法以及为什么不能少问一次](../../research/carry_queries.md)

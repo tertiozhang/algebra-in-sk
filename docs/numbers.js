@@ -4950,6 +4950,51 @@
   })();
 
   (() => {
+    const {run,terms}=Symbolic.carryQueries(SK_NUMBERS);
+    const base=el("cqBase"),hidden=el("cqNumber"),cut=el("cqCut");
+    function draw(){
+      const p=Number(base.value),h=Number(cut.value);
+      const {lengths,raw,adjusted,u,v,result}=run(p,h,Number(hidden.value));
+      el("cqDesign").textContent="Start with multiples of "+(p-1)+". Add 1 to each length after the first "+h+". "+
+        (h===0?"For this cut only, add 1 to the first answer before decoding.":"");
+      function row(label,values,mark){
+        const line=document.createElement("div"),title=document.createElement("strong");
+        title.textContent=label;
+        line.style.gridTemplateColumns="5rem repeat("+p+", minmax(0,1fr))";
+        line.append(title);
+        values.forEach(x=>{
+          const cell=document.createElement("span");
+          cell.textContent=x;
+          if(mark&&x!==1)cell.className="cqBlock";
+          line.append(cell);
+        });
+        return line;
+      }
+      const rows=[row("Length",lengths,false),row("Carries",raw,h!==0)];
+      if(h===0)rows.push(row("Adjusted",adjusted,true));
+      el("cqRows").replaceChildren(...rows);
+      const zeros=adjusted[u]===0,a=zeros?v:p-1-u,c=zeros?u:p-v,b=c-Number(c>h);
+      el("cqResult").textContent="The block of "+adjusted[u]+"s has "+u+" leading and "+v+
+        " trailing ones. Recovered number = "+a+" × "+p+" + "+b+" = "+result+".";
+      el("cqMath").textContent=(zeros?"For a block of zeros, the high digit is the trailing count. The leading count gives c.":
+        "For a block of twos, subtract the leading count from p − 1 for the high digit. Subtract the trailing count from p for c.")+
+        " Here c = "+c+". To get the low digit, subtract 1 if c exceeds the cut.";
+    }
+    function reset(){
+      const p=Number(base.value),options=n=>Array.from({length:n},(_,i)=>new Option(i,i));
+      hidden.replaceChildren(...options(p*p));
+      cut.replaceChildren(...options(p+1));
+      hidden.value=String(p===5?18:p+1);
+      cut.value=String(p);
+      draw();
+    }
+    base.onchange=reset;
+    cut.onchange=hidden.onchange=draw;
+    el("cqCode").textContent="Probe := "+terms.probe+"\nCons := "+terms.cons+"\nDecode := "+terms.decode;
+    reset();
+  })();
+
+  (() => {
     const {run,cases,win,mark}=Symbolic.phaseWindows(SK_NUMBERS);
     const choice=el("sieveCase"),slider=el("sieveWidth");
     choice.replaceChildren(...cases.map(({r,p},i)=>new Option(r+" × "+p,i)));

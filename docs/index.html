@@ -3131,6 +3131,24 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="carry-queries" aria-labelledby="cqTitle">
+          <h2 id="cqTitle">Find a number from its carries</h2>
+          <p>Pick a number with at most two digits in base p. Add each length to it separately. The decoder sees only the total number of carries in each sum, including the carry out of the top digit.</p>
+          <div class="logicInputs">
+            <label>Prime p <select id="cqBase"><option>2</option><option>3</option><option selected>5</option></select></label>
+            <label>Hidden number <select id="cqNumber"></select></label>
+            <label>Cut h <select id="cqCut"></select></label>
+          </div>
+          <p id="cqDesign"></p>
+          <div id="cqRows"></div>
+          <p id="cqResult" role="status"></p>
+          <details><summary>How does SK recover the number?</summary>
+            <p id="cqMath"></p>
+            <p>Each total also counts the extra copies of p in the product of the next k numbers compared with the product from 1 through k. Probe computes that total from two pairs of digits. Decode receives p, h and a list of unevaluated probes.</p>
+            <pre id="cqCode" class="skline"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/carry_queries.md">Why p questions suffice and which sets work</a>
+        </section>
         <section class="logicLab" id="phase-windows" aria-labelledby="sieveTitle">
           <h2 id="sieveTitle">Where did the sieve start?</h2>
           <p>Read consecutive numbers. Mark 1 if none of the selected primes divides the number, 0 otherwise. How many answers let you identify the start within one period?</p>

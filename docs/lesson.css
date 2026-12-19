@@ -1628,3 +1628,10 @@
 #sieveLines .last{background:#dedafa;color:#3730a3}
 #sieveLines .split{background:#c8f1e5;color:#075b47;font-weight:700}
 #sieveCount{font-weight:600;min-height:3em}
+
+#cqRows{max-width:32rem;font-variant-numeric:tabular-nums}
+#cqRows div{display:grid;gap:clamp(3px,1vw,7px);align-items:center;margin:.45rem 0}
+#cqRows strong{font-size:.9rem}
+#cqRows span{text-align:center;padding:.46rem 0;border-radius:5px;background:#eff2fb;color:#354163}
+#cqRows .cqBlock{background:#c8f1e5;color:#075b47;font-weight:700}
+#cqResult{font-weight:600}

@@ -1724,3 +1724,57 @@ Add a prime p greater than 35. Along a route that advances by p, a gap of three 
 `Window 35 3 Spans 41` reads as 122. Replace 41 by 43 and it reads as 116. Here the base period must be a product of at least two distinct primes, each used once, and the new prime must exceed that period.
 
 [Move the window to the first difference](https://tertiozhang.github.io/algebra-in-sk/#numbers/phase-windows) · [Proof and the two-prime exception](../../research/phase_windows.md)
+
+<a id="carry-queries"></a>
+## 40 · Guess a number by counting carries
+
+```text
+Pick3   = [m n a b c] m T (S V (K (K (K a)))) (n T (K Zero)) (K b) c
+StopIn  = [g i] g Zero
+PassIn  = [g i] Add i (g i)
+MakeIn  = [g i] Next (g I)
+Digit   = [p x y] Pick3 (Add x y) (Pred p) StopIn PassIn MakeIn
+Probe   = [p a b t l] Digit p b l (Digit p a t (K Zero)) Zero
+Answers = Cons (Probe 3 1 2 0 2) (Cons (Probe 3 1 2 1 1) (Cons (Probe 3 1 2 2 0) Zero))
+
+OneMore = [d g] d (K (Pred d (K Zero) (Next g))) Zero
+Lead    = [w] w OneMore Zero
+Trail   = [w] w ([d g x] g (OneMore d x)) I Zero
+HasZero = [w] w ([d g] d (K g) K) Zero
+ReadRow = [p w u v] HasZero w (Add (B p v) u) (Add (B p (u Pred (Pred p))) (v Pred p))
+Recover = [p w] ReadRow p w (Lead w) (Trail w)
+```
+
+Start with `Probe` and `Answers`. We reuse `T` and `V` from lesson 39 and the earlier `Cons`, `Add` and `Pred`. `Pick3` compares two numbers and selects the next, middle or last option for less, equal or greater. We use the simplest set of questions here.
+
+In base three each digit can be 0, 1 or 2. Writing 12 means one group of three plus two, or five. Ask a friend to pick a number from 0 through 8. Have them add 2, 4 and 6 separately to the original number. All they tell you is how many times they carried in each sum.
+
+| Their sums in base three | Low carry | High carry | What you hear |
+|---|---|---|---|
+| 12 + 02 = 21 | Yes | No | 1 |
+| 12 + 11 = 100 | Yes | Yes | 2 |
+| 12 + 20 = 102 | No | Yes | 1 |
+
+The first and third carries occur in different places. Both sound like 1. `Digit` adds two digits before the incoming carry. A sum below 2 stops any carry. A sum of 2 passes along the incoming carry. A larger sum always makes one. `Probe` sends the low carry to the high digit and totals the two outgoing carries.
+
+```text
+Probe 3 1 2 0 2 f x →* f x
+Probe 3 1 2 1 1 f x →* f (f x)
+Probe 3 1 2 2 0 f x →* f x
+Lead Answers f x →* f x
+Trail Answers f x →* f x
+Recover 3 Answers f x →* f (f (f (f (f x))))
+```
+
+**Recover the input.** Count the run of ones at each end, u on the left and v on the right. What remains is always a single block of zeros or twos. In base p use the first p positive multiples of p−1 as lengths.
+
+| Middle block | High digit | Low digit |
+|---|---|---|
+| Zeros | v | u |
+| Twos | p−1−u | p−v |
+
+Here `1 2 1` leaves a 2 with one 1 on each side. The high digit is 3−1−1 = 1 and the low digit is 3−1 = 2. Your friend chose 1×3+2 = 5. Try `1 0 1` and you will get 4.
+
+**Where is the prime?** Take four numbers after 5. The product 6×7×8×9 contains three factors of 3. The product 1×2×3×4 contains one. The two extra factors match the two carries in the middle row. The correspondence holds for any prime in place of 3, so a list of products can reveal the starting number.
+
+[Try other lengths](https://tertiozhang.github.io/algebra-in-sk/#numbers/carry-queries) · [All optimal sets and why one fewer question cannot work](../../research/carry_queries.md)

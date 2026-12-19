@@ -33,6 +33,7 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("prime-bridge"));
   assert.ok(ids.has("prime-affine"));
   assert.ok(ids.has("prime-monomials"));
+  assert.ok(ids.has("carry-queries"));
   assert.ok(ids.has("phase-windows"));
   assert.ok(ids.has("prime-steps"));
   assert.ok(ids.has("prime-tables"));
@@ -44,6 +45,31 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("strict-means"));
   assert.ok(ids.has("proof-words"));
   assert.ok(ids.has("hidden-proof"));
+}
+
+{
+  const {run}=Symbolic.carryQueries(SK_NUMBERS);
+  assert.throws(()=>run(3,4,0),/two-digit/);
+  assert.throws(()=>run(5,2,25),/two-digit/);
+  function valuation(x,p){
+    let e=0;
+    while(x%p===0){x/=p;e++;}
+    return e;
+  }
+  for(const p of [2,3,5])for(let h=0;h<=p;h++)for(let n=0;n<p*p;n++){
+    const {lengths,raw,adjusted,u,v,result}=run(p,h,n);
+    assert.equal(result,n);
+    for(let i=0;i<p;i++){
+      const k=lengths[i];
+      assert.equal(k,(p-1)*(i+1)+Number(i>=h));
+      let total=0;
+      for(let j=1;j<=k;j++)total+=valuation(n+j,p)-valuation(j,p);
+      assert.equal(raw[i],total);
+      assert.equal(adjusted[i],total+Number(h===0&&i===0));
+    }
+    assert.ok(u>=0&&v>=0&&u+v<p);
+    assert.ok(adjusted.slice(u,p-v).every(x=>x===adjusted[u]&&x!==1));
+  }
 }
 
 {
