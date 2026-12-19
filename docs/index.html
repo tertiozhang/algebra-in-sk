@@ -3131,6 +3131,25 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="divisor-moves" aria-labelledby="dvm25Title">
+          <h2 id="dvm25Title">One carry can change every card</h2>
+          <p>Use each divisor at most once. For 20, exactly two choices give 21. Moving from one to the other replaces every selected card with every unselected card.</p>
+          <label>Divisors and target
+            <select id="dvm25Case"></select>
+          </label>
+          <label><input type="checkbox" id="dvm25Reverse"> Reverse the trip</label>
+          <div id="dvm25Report" role="status">
+            <strong id="dvm25Answer"></strong>
+            <p id="dvm25Trace"></p>
+            <div id="dvm25Rows"></div>
+            <small id="dvm25Cost"></small>
+          </div>
+          <details><summary>How can one step change so much?</summary>
+            <p>Group the cards into layers. For 20, the first contains 1, 2, 4. The second contains 5 times each of these. Record a layer by its sum before scaling. The two records for 21 are (1, 4) and (6, 3).</p>
+            <p>One upward carry removes p units from a layer and adds one to the next. A downward carry reverses this. The SK term reports the direction at each boundary from low to high and counts the moves. The page orders them to keep each layer within bounds. In the second example the middle layer is full, so it must give up space first.</p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/divisor_moves.md">Why the route is shortest and the number of changed cards is unbounded</a>
+        </section>
         <section class="logicLab" id="divisor-gaps" aria-labelledby="dvg24Title">
           <h2 id="dvg24Title">Where is the widest gap between divisor sums?</h2>
           <p>Use each positive divisor once at most. For 5530 the first missing sum is 4. Much later, thirteen consecutive sums are missing. Can we fill every gap with two extra cards?</p>

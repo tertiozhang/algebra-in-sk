@@ -65,6 +65,24 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const {run}=Symbolic.divisorMoves(SK_NUMBERS);
+  for(const [i,d] of [1,2,3,2,1,1].entries())for(const reverse of [false,true]){
+    const {n,distance,cards,total,steps,moves}=run(i,reverse);
+    assert.equal(distance,d);
+    assert.equal(cards.length,d+1);
+    for(const g of cards){
+      assert.equal(g.reduce((x,y)=>x+y,0),total);
+      assert.equal(new Set(g).size,g.length);
+      assert.ok(g.every(a=>n%a===0));
+    }
+    assert.ok(steps>0);
+    if(i===0)assert.equal(new Set(cards.flat()).size,6);
+    if(i===1&&!reverse)assert.equal(moves.join(","),"1,0");
+  }
+  assert.throws(()=>run(-1,false),/divisor move/);
+}
+
+{
   const {run}=Symbolic.divisorGaps(SK_NUMBERS);
   for(const [i,{row}] of SK_NUMBERS.divisorGaps.examples.entries()){
     const {a,b,steps}=run(i,1);

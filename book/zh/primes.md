@@ -3934,3 +3934,45 @@ Widest Deck15 LowEnd f x  →* f (f (f (f (f (f (f (f (f x))))))))
 **怎样补牌？** 允许补任意正整数，可以重复。给 1、3、9 补上两张 2。用 1、2、2、3 恰好能拼出从 0 到 8 的每个数，再加 9 就覆盖了 9 到 17。若只补一张，为了拼出 2，它至多值 2，凑不到 8。若补牌总面值小于 4，即使把原来的 1 和 3 都用上，仍凑不到 8。两张 2 同时做到了张数最少、总面值最小。
 
 [试算 5530 的因数牌](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-gaps) · [最大间距与补牌证明](../../research/divisor_gaps.md)
+
+<a id="divisor-moves"></a>
+## 95 · 一次进位，为什么能换掉整副牌？
+
+```text
+Fall95 = [g u v w z] u (g Zero I u v w z)
+Stay95 = [g u v w z] v (g Zero Zero u v w z)
+Rise95 = [g u v w z] w (g I Zero u v w z)
+Hop95  = [x y g a b] (ViewAdd x a) GapT (S GapV (K (K (K Fall95)))) ((ViewAdd y b) GapT (K Zero)) (K Stay95) Rise95 g
+End95  = [a b u v w z] z
+Trip21 = Hop95 1 6 (Hop95 4 3 End95) Zero Zero
+Trip40 = Hop95 5 0 (Hop95 7 3 (Hop95 0 1 End95)) Zero Zero
+Steps95 = [t] t Next I Next Zero
+```
+
+沿用上一课的比较和自然数加法，`Next` 表示加一，`I` 原样返回输入，`Zero` 表示零。`Hop95` 比较同一层的两个数，算上前一层传来的差，选出 `Fall95`、`Stay95`、`Rise95` 中的一个。先看同一个 `Trip21` 怎样回答两个问题。
+
+```text
+Trip21 down stay up end →* down (stay end)
+Steps95 Trip21 f x      →* f x
+Trip40 down stay up end →* up (up (stay end))
+Steps95 Trip40 f x      →* f (f x)
+```
+
+把 20 的因数写成两排。每个因数最多用一次。
+
+| 层 | 牌 | 记录方法 |
+| --- | --- | --- |
+| 下层 | 1、2、4 | 直接相加 |
+| 上层 | 5、10、20 | 相加后除以 5 |
+
+拼出 21 只有两种办法。选 1 和 20，记作 (1, 4)。选 2、4、5、10，记作 (6, 3)。从第一种换到第二种，要拿走原来两张，再放进另外四张。六张牌全变了。
+
+可在两排的记录里，只需把上层的 1 换成下层的 5。这就是 `down`。最后的 `stay` 表示顶层核算后没有剩余差额。换一种问法，`Steps95` 给上、下两个方向都送入加一，给不动送入恒等算子。结果里有一个 `f`，说明只需一次进退位。
+
+再添一排 25、50、100，就得到 100 的全部因数。试着把 40 从 (5, 7, 0) 换成 (0, 3, 1)。两处都要往上进位。但中间层最多只能放到 7，必须先从它拿出 5。
+
+**(5, 7, 0) → (5, 2, 1) → (0, 3, 1)**
+
+所以输出的顺序是从低到高读出每处需要做什么。真正动手的顺序还得看哪一层有空位。这套简短的读法要求每处至多进退一次，下面的证明说明了它何时成立。
+
+[正反向试算](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-moves) · [最短路径与整副换牌](../../research/divisor_moves.md)

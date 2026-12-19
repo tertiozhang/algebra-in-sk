@@ -3934,3 +3934,45 @@ Can we skip the list? Read the cards in increasing order. Even taking every card
 **How can we fill the gaps?** Allow any positive integer cards, including repeats. Add two 2s to 1, 3 and 9. The cards 1, 2, 2, 3 make every sum from 0 to 8. Adding 9 covers 9 through 17. A single new card must be at most 2 to make 2, so it cannot help us reach 8. A supplement worth less than 4 in total cannot reach 8 even with the original 1 and 3. Two 2s minimize both the count and the total value added.
 
 [Try the divisors of 5530](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-gaps) · [Proof of both minima](../../research/divisor_gaps.md)
+
+<a id="divisor-moves"></a>
+## 95 · How can one carry change every card?
+
+```text
+Fall95 = [g u v w z] u (g Zero I u v w z)
+Stay95 = [g u v w z] v (g Zero Zero u v w z)
+Rise95 = [g u v w z] w (g I Zero u v w z)
+Hop95  = [x y g a b] (ViewAdd x a) GapT (S GapV (K (K (K Fall95)))) ((ViewAdd y b) GapT (K Zero)) (K Stay95) Rise95 g
+End95  = [a b u v w z] z
+Trip21 = Hop95 1 6 (Hop95 4 3 End95) Zero Zero
+Trip40 = Hop95 5 0 (Hop95 7 3 (Hop95 0 1 End95)) Zero Zero
+Steps95 = [t] t Next I Next Zero
+```
+
+Use comparison and addition from the previous lesson. `Next` adds one, `I` returns its input and `Zero` stands for zero. `Hop95` compares two entries in one layer, including the difference passed from below. It selects `Fall95`, `Stay95` or `Rise95`. See how the same `Trip21` answers two questions.
+
+```text
+Trip21 down stay up end →* down (stay end)
+Steps95 Trip21 f x      →* f x
+Trip40 down stay up end →* up (up (stay end))
+Steps95 Trip40 f x      →* f (f x)
+```
+
+Put the divisors of 20 in two rows. Use each card at most once.
+
+| Layer | Cards | What to record |
+| --- | --- | --- |
+| Lower | 1, 2, 4 | The sum |
+| Upper | 5, 10, 20 | The sum divided by 5 |
+
+There are exactly two ways to make 21. Pick 1 and 20 for (1, 4). Pick 2, 4, 5 and 10 for (6, 3). Remove the original two cards and take all four others. Every card changes hands.
+
+In the two-layer record, one unit upstairs becomes five downstairs. That is `down`. The last `stay` means the top layer balances. To ask for the distance, `Steps95` supplies the successor for both directions and the identity for no change. One copy of `f` means one move.
+
+Add a third row of 25, 50 and 100 to get all divisors of 100. Try changing 40 from (5, 7, 0) to (0, 3, 1). Both boundaries need an upward carry. The middle layer can hold at most 7, so first take 5 from it.
+
+**(5, 7, 0) → (5, 2, 1) → (0, 3, 1)**
+
+The output lists what each boundary needs from low to high. The order of execution depends on which layer has room. This short reading assumes at most one move per boundary. The proof below shows when that holds.
+
+[Try both directions](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-moves) · [Shortest routes and full-deck exchanges](../../research/divisor_moves.md)

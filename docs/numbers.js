@@ -4950,6 +4950,30 @@
   })();
 
   (() => {
+    const {run}=Symbolic.divisorMoves(SK_NUMBERS);
+    const menu=el("dvm25Case"),reverse=el("dvm25Reverse");
+    SK_NUMBERS.divisorMoves.examples.forEach((_,i)=>{
+      const {n,total}=run(i,false);
+      menu.add(new Option("Divisors of "+n+" · sum "+total,String(i)));
+    });
+    function show(){
+      const {p,total,distance,directions,moves,rows,cards,steps}=run(+menu.value,reverse.checked);
+      el("dvm25Answer").textContent=distance+" carry move"+(distance===1?"":"s")+" · p = "+p;
+      el("dvm25Trace").textContent="Boundary directions · "+directions.slice(0,-1).join(", ");
+      el("dvm25Rows").replaceChildren(...rows.map((row,i)=>{
+        const cell=document.createElement("p"),title=document.createElement("b");
+        const j=moves[i-1];
+        title.textContent=i?"Move "+i+" · "+directions[j]+" at boundary "+(j+1):"Start";
+        cell.append(title,document.createElement("br"),"("+row.join(", ")+") · "+cards[i].join(" + ")+" = "+total);
+        return cell;
+      }));
+      el("dvm25Cost").textContent="Directions and distance · "+steps+" SK steps across both readings";
+    }
+    menu.onchange=reverse.onchange=show;
+    show();
+  })();
+
+  (() => {
     const {run}=Symbolic.divisorGaps(SK_NUMBERS);
     const menu=el("dvg24Case"),miss=el("dvg24Miss");
     SK_NUMBERS.divisorGaps.examples.forEach(({n},i)=>menu.add(new Option(n,String(i))));
