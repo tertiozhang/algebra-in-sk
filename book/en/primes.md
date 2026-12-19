@@ -1112,3 +1112,45 @@ W 3 f z →* f (f (f (f (f (f (f z))))))
 `W 5` represents 31. The last line asks only whether $2^{31}$ is nonzero. One application of `K u` already returns u, while zero applications leave v. We can ask a small question of a very large number. [How is this family constructed?](../../research/prime_monomials.md#how-far-away-can-the-first-counterexample-be)
 
 [Try two quotients](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-monomials) · [General proof](../../research/prime_monomials.md) · [Code](../../research/prime_monomials.py)
+
+<a id="hidden-proof"></a>
+## 28 · Can we compute why the answer cannot be smaller?
+
+```text
+I    = S K K
+B    = S (K S) K
+Zero = K I
+Next = S B
+Add  = B S (B B)
+Two  = Next I
+Tick = [t] Next (Add t t)
+W    = [n] n Tick Zero
+H    = [n] (W n) Two
+Gap  = [z e] Add (Add z z) e
+```
+
+The last lesson gave us `Tick`. Hide it and ask the program to recover it. Above we have rewritten the results in familiar symbols. `W` counts the minimum number of factors of two, `H` multiplies those twos together, and `Gap` tracks how far an actual count lies above its lower bound.
+
+Try three numbers. We want a positive integer that divides each of the first three expressions but fails to divide the last one.
+
+$$
+x^3y^2z^2,\quad y^3z^2,\quad x^2z^3,\qquad G=x^2y^2z^2.
+$$
+
+Some prime must occur at least once more in each of the first three expressions than in G. Count its copies in x, y and z. The first expression has one extra x, so x must contain at least one copy. The second removes two copies of x and adds one y. To finish one ahead, y must supply at least twice the count in x plus one. The third does the same for y and z.
+
+The minimum counts returned by the program are 1, 3 and 7. Choose the smallest prime, two. The inputs are 2, 8 and 128. The first three expressions all equal $2^{23}$ while G equals $2^{22}$. Choosing $2^{23}$ as the divisor works.
+
+**Could another choice do better?** Suppose a step supplies e copies beyond what the current requirement demands. If the previous count was already z above its bound, the next count must cover twice that gap as well as e. This is the recovered `Gap` rule. As long as z and e are nonnegative the new gap remains nonnegative. We can repeat this reasoning for any number of steps.
+
+```text
+W 3 f x →* f (f (f (f (f (f (f x))))))
+H 2 f x →* f (f (f (f (f (f (f (f x)))))))
+Gap (Gap 1 2) 0 f x →* f (f (f (f (f (f (f (f x)))))))
+```
+
+In the last line the first step supplies one extra copy, the second supplies two extra copies and the third exactly meets its requirement. The gap grows from 1 to 4 to 8. The actual counts are 2, 7 and 15. The final count of 15 exceeds the minimum of 7 by eight.
+
+The minimum count doubles and gains one each time. Add one to every count and 0, 1, 3, 7 becomes 1, 2, 4, 8. Now each step just doubles. The search also found this change of variables, giving $W(n)=2^n-1$ and $H(n)=2^{2^n-1}$.
+
+We supplied the prime counting argument and the forms of equations to try. The program solved for their coefficients and checked the identities for an arbitrary step. [Change the exponents](https://tertiozhang.github.io/algebra-in-sk/#numbers/hidden-proof) · [Raw SK terms](../../research/hidden_proof.json) · [Proof scope](../../research/hidden_proof.md)

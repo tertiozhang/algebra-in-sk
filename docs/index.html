@@ -3131,6 +3131,23 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="hidden-proof" aria-labelledby="hiddenTitle">
+          <h2 id="hiddenTitle">How far away is the first counterexample?</h2>
+          <p>Let G be the product of n variables, each raised to g. Our first premise is G times the first variable. Each other premise changes one adjacent pair of exponents from (g, g) to (l, g + 1).</p>
+          <p>Find the smallest possible largest input when a common divisor of all the premises fails to divide G.</p>
+          <div class="logicInputs">
+            <label>Exponent g <select id="hiddenG"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+            <label>Replacement l <select id="hiddenL"></select></label>
+          </div>
+          <div id="hiddenResult" role="status"></div>
+          <p id="hiddenExplain"></p>
+          <details><summary>What did SK search?</summary>
+            <p>The search fills nine coefficient slots from 0 through 4, with positive lower bounds on six slots. It tries an affine recurrence, nonnegative combinations proving the lower bound, and a formula combining an exponential and a linear term. A separate SK checker tests the identities on a basis. The induction rule and the translation to prime multiplicities are supplied.</p>
+            <p id="hiddenCert"></p>
+            <pre class="skline" id="hiddenTerms"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/hidden_proof.md">See the search space and the induction proof</a>
+        </section>
         <section class="logicLab" id="prime-monomials" aria-labelledby="monoTitle">
           <h2 id="monoTitle">Can two quotients give a third?</h2>
           <p>A common divisor d divides both xʳ and yʳ. Keep just the quotients a and b. Can SK recover the quotient of xʳ⁻¹y by d?</p>

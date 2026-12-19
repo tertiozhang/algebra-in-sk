@@ -4950,6 +4950,42 @@
   })();
 
   (() => {
+    const {terms,run}=Symbolic.hiddenProofTools(SK_NUMBERS);
+    const g=el("hiddenG"), l=el("hiddenL");
+    function show(){
+      const {proof,steps}=run(Number(g.value),Number(l.value));
+      const cost=steps.toLocaleString("en-US")+" S and K steps";
+      if(!proof){
+        el("hiddenResult").textContent="No certificate in the search range · "+cost;
+        el("hiddenExplain").textContent="The search has a coefficient limit of 4. This leaves the mathematical question open for this run.";
+        el("hiddenCert").textContent="";
+        return;
+      }
+      const {a,b,u,v,h,m,r,c,d}=proof;
+      const formula=c===0&&d===m?"n":
+        (m===1?"":"(")+(c===1?"":c+" × ")+r+"^n"+(d?" + "+d+" × n":"")+" − "+c+(m===1?"":")/"+m);
+      let w=0;
+      const weights=Array.from({length:5},()=>w=a*w+b);
+      el("hiddenResult").textContent="Checked certificate · "+cost+
+        "\nW(0) = 0     W(i + 1) = "+a+" × W(i) + "+b+
+        "\nW(n) = "+formula+"\nMinimum largest input = 2^("+formula+")";
+      el("hiddenExplain").textContent="The first five exponents are "+weights.join(", ")+
+        ". Use powers of 2 with these exponents to attain the minimum. At n = 5 the largest input is "+
+        (2n**BigInt(w)).toLocaleString("en-US")+".";
+      el("hiddenCert").textContent="Proof weights (u, v, h) = ("+[u,v,h].join(", ")+
+        "). Invariant   "+m+" × W(n) + "+c+" = "+c+" × "+r+"^n + "+d+" × n.";
+    }
+    function choose(){
+      l.replaceChildren(...Array.from({length:Number(g.value)},(_,i)=>new Option(String(i))));
+      show();
+    }
+    g.onchange=choose;
+    l.onchange=show;
+    el("hiddenTerms").textContent="Search = "+terms.search+"\nCheck = "+terms.check;
+    choose();
+  })();
+
+  (() => {
     const {terms,run}=Symbolic.primeMonomialTools(SK_NUMBERS);
     const power=el("monoPower"), point=el("monoPoint");
     function show(){

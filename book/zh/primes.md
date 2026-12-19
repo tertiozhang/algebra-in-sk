@@ -1112,3 +1112,45 @@ W 3 f z →* f (f (f (f (f (f (f z))))))
 `W 5` 表示 31。最后一行只问 $2^{31}$ 是否非零。动作 `K u` 一旦执行就返回 u，若一次也没执行就保留 v。这样可以对很大的数提一个小问题。[这族题是怎样构造的？](../../research/prime_monomials.md#how-far-away-can-the-first-counterexample-be)
 
 [试一试两个商](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-monomials) · [一般证明](../../research/prime_monomials.md) · [程序](../../research/prime_monomials.py)
+
+<a id="hidden-proof"></a>
+## 第二十八站 · 能把“为什么不能更小”也算出来吗？
+
+```text
+I    = S K K
+B    = S (K S) K
+Zero = K I
+Next = S B
+Add  = B S (B B)
+Two  = Next I
+Tick = [t] Next (Add t t)
+W    = [n] n Tick Zero
+H    = [n] (W n) Two
+Gap  = [z e] Add (Add z z) e
+```
+
+上一站给出了 `Tick`。这次把它遮住，问程序能否把它找回来。上面是把搜索结果用熟悉的符号重写后的版本。`W` 数最少需要几个因子 2，`H` 把这些 2 乘起来。`Gap` 跟踪实际个数比最低要求多多少。
+
+举一个三个数的例子。我们要让一个正整数能整除下面前三项，却不能整除最后一项。
+
+$$
+x^3y^2z^2,\quad y^3z^2,\quad x^2z^3,\qquad G=x^2y^2z^2.
+$$
+
+一定有某个素数，在前三项里都比在 G 里至少多出现一次。数数它在 x、y、z 各出现了几次。第一项比 G 多乘一个 x，所以 x 至少要有一次。第二项拿走两个 x，添了一个 y。为了多出一次，y 至少要补回 x 里次数的两倍，再加一次。第三项对 y 和 z 做同样的事。
+
+程序得到的最低次数依次是 1、3、7。取最小的素数 2，三个输入就是 2、8、128。代回去，前三项都是 $2^{23}$，G 是 $2^{22}$。选 $2^{23}$ 当除数刚好成功。
+
+**为什么换一组输入也不能更小？** 每一步满足最低要求后，可能还多出 e 次。上一步已经比下界多了 z 次，这一步就得额外补回两倍的 z，另外再加 e。这就是程序找到的 `Gap`。只要 z 和 e 都不小于零，下一步也不会低于下界。这个理由可以重复任意多次。
+
+```text
+W 3 f x →* f (f (f (f (f (f (f x))))))
+H 2 f x →* f (f (f (f (f (f (f (f x)))))))
+Gap (Gap 1 2) 0 f x →* f (f (f (f (f (f (f (f x)))))))
+```
+
+最后一行说，第一步多 1，第二步又多 2，第三步刚好达标。总差距从 1 变成 4，再变成 8。实际次数为 2、7、15，最后的 15 比最低的 7 多 8。
+
+再看最低次数。每一步先翻倍再加一。如果把每一个数都加一，0、1、3、7 就变成了 1、2、4、8，每一步只需翻倍。搜索器同时找到了这个改写，所以 $W(n)=2^n-1$，$H(n)=2^{2^n-1}$。
+
+我们给出了怎样数素因子和可以尝试的等式形式。程序求出了等式中的数，并检查它们是否对任意一步成立。[自己换一组指数](https://tertiozhang.github.io/algebra-in-sk/#numbers/hidden-proof) · [原始 SK 项](../../research/hidden_proof.json) · [证明范围](../../research/hidden_proof.md)

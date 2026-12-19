@@ -33,6 +33,21 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("prime-bridge"));
   assert.ok(ids.has("prime-affine"));
   assert.ok(ids.has("prime-monomials"));
+  assert.ok(ids.has("hidden-proof"));
+}
+
+{
+  const {run}=Symbolic.hiddenProofTools(SK_NUMBERS);
+  const counts=[[13368],[17113,14006],[33372,17835,14692],[51074,34178,18611,15378],[7770,51964,35044,19387,16064]];
+  assert.throws(()=>run(2,2),/Choose/);
+  counts.forEach((row,i)=>row.forEach((count,l)=>{
+    const {proof,steps}=run(i+1,l), q=i+1-l;
+    assert.equal(steps,count);
+    if(q===5) return assert.equal(proof,null);
+    const {u,b,v,h,a,m,r,c,d}=proof;
+    assert.deepEqual([u,b,v,h,a],[1,1,1,q,q]);
+    for(let n=0,w=0;n<=8;n++,w=q*w+1) assert.equal(m*w+c,c*r**n+d*n);
+  }));
 }
 
 {
