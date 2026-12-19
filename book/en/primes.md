@@ -4189,3 +4189,67 @@ The largest factor is 63, below $13\times13$. Every multiple of 13 here supplies
 The choice of 30 matters. Even 31 will not do. The example above gives a whole number at 31 despite leaving a 13 downstairs at 9. Why might one well-chosen input tell us more than several small ones?
 
 One division lets us count many primes at once. At 30, for example, we get four 43s upstairs and $1+2+2=5$ downstairs. Another prime checks another pattern. [Eleven primes in this table](../../research/factorial_tests.md#the-certificate-for-seven) cover every possibility. Or [keep 43 and change the input eleven times](https://tertiozhang.github.io/algebra-in-sk/#numbers/factorial-tests). Mathematics explains why the table suffices. SK runs the individual checks.
+
+<a id="digit-neighbors"></a>
+## 101 · Can one digit test another?
+
+```text
+U0 = [g v t] v K K K K
+U1 = [g v t] v S K (S K) K
+U2 = [g v t] v (K S) K K K
+U3 = [g v t] v K (K S) K K
+U4 = [g v t] v K S (S K) K
+U6 = [g v t] v K K (S K) K
+
+D0 = [f] f U0 K
+D1 = [f] f U1 K
+D2 = [f] f U2 (K (K K))
+D3 = [f] f U3 (K (K K))
+D4 = [f] f U4 (S K)
+D5 = [f] f U0 (S K)
+D6 = [f] f U6 (K (K (K S)))
+
+Link = [d f e] d e (f d) (S K)
+Done = K K
+```
+
+```text
+D1 D0 ok bad →* ok
+D3 D0 ok bad →* ok
+D1 D3 ok bad →* bad
+D3 D1 ok bad →* ok
+
+Link D3 (Link D1 Done) D0 ok bad →* bad
+Link D1 (Link D3 Done) D0 ok bad →* ok
+```
+
+Here `D1` stands for one digit. On the left it tests a neighbor. On the right it takes the test. Letters in brackets mark input slots. The usual rules expand everything into S and K.
+
+Unpack the third calculation. `D1 D3` gives `D3 U1 K`, then `U1 U3 (K (K K)) K`. Only the middle input matters to `U1`. Give it four arguments and we have `(K (K K)) S K (S K) K`. This reduces to `S K`, which picks the second answer, `bad`.
+
+**What does this compute?** There are six ways to choose two people from four. Write that count as $C(4,2)$. Make two choices and multiply the counts.
+
+$$
+Q(n)=C(12n,6n)\times C(2n,n)
+$$
+
+Does 13 divide $Q(n)$? The answer `ok` means 13 does not divide it. The answer `bad` means it does. Bundle thirteen ones into a group, then thirteen groups into a larger group. Each digit can range from 0 to 12. Digits 6 through 12 always fail here, so all use `D6`.
+
+- 16 is one group and three ones. The units test `D3 D0` passes. The next test `D1 D3` fails. Hence 13 divides $Q(16)$.
+- 40 is three groups and one unit. Both `D1 D0` and `D3 D1` pass. Hence 13 does not divide $Q(40)$.
+
+Put an extra `D0` just to the right of the units. `Link` hands the current digit to the next test. One failure stops the calculation. If all pass, `Done` picks `ok`. Each digit serves as both data and a test.
+
+**A small puzzle.** Read from the units toward the left. Once the right neighbor has passed, what can come next?
+
+| Right neighbor | Choices for the next digit |
+|---|---|
+| 0 or 1 | 0, 1, 3, 5 |
+| 2 or 3 | 0, 2, 3, 5 |
+| 4 or 5 | 0, 2, 4, 5 |
+
+Halve each option, rounding halves up. All three rows become exactly 0, 1, 2, 3! Each place gives four choices. Allow leading zeros and $4\times4\times4=64$ strings of length three pass. To recover a string from its labels, begin with the extra 0 on the right and use each label to select an entry in the current row, counting from zero.
+
+For 11, make groups of eleven instead. Any string using only 0, 2 and 4 passes, in any order. Encode those digits by `D0` and the rest by `D6`. The same `Link` still works.
+
+[Swap the digits](https://tertiozhang.github.io/algebra-in-sk/#numbers/digit-neighbors) · [Why the table works at any length](../../research/digit_neighbors.md)

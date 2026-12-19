@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=primes11">
-  <script defer src="actions.js?v=primes11"></script>
-  <script defer src="symbols.js?v=primes11"></script>
-  <script defer src="numbers.js?v=primes11"></script>
-  <script defer src="atlas.js?v=primes11"></script>
+  <link rel="stylesheet" href="lesson.css?v=primes12">
+  <script defer src="actions.js?v=primes12"></script>
+  <script defer src="symbols.js?v=primes12"></script>
+  <script defer src="numbers.js?v=primes12"></script>
+  <script defer src="atlas.js?v=primes12"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -3130,6 +3130,27 @@ End reading = Ends d (L−d) R</div>
             <pre class="skline" id="mqCode"></pre>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
+        </section>
+        <section class="logicLab" id="digit-neighbors" aria-labelledby="dn31Title">
+          <h2 id="dn31Title">When digits test each other</h2>
+          <p>Choose two digits for n. Does the prime divide C(12n, 6n) × C(2n, n)? Here C(a, b) counts ways to choose b objects from a.</p>
+          <label>Prime and base
+            <select id="dn31Prime"><option>13</option><option>11</option></select>
+          </label>
+          <label>High digit <select id="dn31High"></select></label>
+          <label>Low digit <select id="dn31Low"></select></label>
+          <button type="button" id="dn31Swap">Swap digits</button>
+          <div id="dn31Report" role="status">
+            <strong id="dn31Answer"></strong>
+            <p id="dn31First"></p>
+            <p id="dn31Next"></p>
+            <small id="dn31Steps"></small>
+          </div>
+          <details><summary>Why look at neighbors?</summary>
+            <p>Start with 0 just to the right of the low digit. At each step apply the SK term for a digit to the term on its right. Both checks must pass for the product to escape division. Each check below can be read independently.</p>
+            <p>In base 13, try 1 next to 3 and swap them. Each digit alone passes, yet their order matters. In base 11 only 0, 2 and 4 are allowed, in any order. The same product needs different amounts of memory.</p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/digit_neighbors.md">The two reading directions and the SK terms</a>
         </section>
         <section class="logicLab" id="factorial-tests" aria-labelledby="ft30Title">
           <h2 id="ft30Title">Eight integers and a surprise</h2>

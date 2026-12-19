@@ -17,6 +17,7 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
     assert.ok(!ids.has(name),"Duplicated HTML id "+name);
     ids.add(name);
   }
+  assert.ok(ids.has("digit-neighbors"));
   assert.ok(ids.has("prime-memory"));
   assert.ok(ids.has("prime-checksum"));
   assert.ok(ids.has("prime-witness"));
@@ -65,6 +66,27 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("strict-means"));
   assert.ok(ids.has("proof-words"));
   assert.ok(ids.has("hidden-proof"));
+}
+
+{
+  const {run}=Symbolic.digitNeighbors(SK_NUMBERS);
+  function central(n){
+    let a=1n;
+    for(let k=1;k<=n;k++)a=a*BigInt(n+k)/BigInt(k);
+    return a;
+  }
+  for(const p of [11,13]){
+    for(let a=0;a<p;a++)for(let b=0;b<p;b++){
+      const {n,ok,steps}=run(p,a,b);
+      assert.equal(n,a*p+b);
+      assert.equal(ok,central(6*n)*central(n)%BigInt(p)!==0n);
+      assert.ok(steps>0&&steps<5000);
+    }
+  }
+  assert.throws(()=>run(13,13,0),/Invalid digit/);
+  assert.throws(()=>run(11,1,-1),/Invalid digit/);
+  assert.equal(run(13,1,3).ok,false);
+  assert.equal(run(13,3,1).ok,true);
 }
 
 {

@@ -4950,6 +4950,36 @@
   })();
 
   (() => {
+    const {run}=Symbolic.digitNeighbors(SK_NUMBERS);
+    const prime=el("dn31Prime"),high=el("dn31High"),low=el("dn31Low");
+    function show(){
+      const p=+prime.value,a=+high.value,b=+low.value;
+      const {n,ok,first,next,steps}=run(p,a,b);
+      el("dn31Answer").textContent="n = "+a+" × "+p+" + "+b+" = "+n+" · "+
+        (ok?"Not divisible by ":"Divisible by ")+p;
+      function line(i,j,pass){
+        return "D("+i+") applied to D("+j+") · "+(pass?"pass":"reject");
+      }
+      el("dn31First").textContent=line(b,0,first);
+      el("dn31Next").textContent=line(a,b,next);
+      el("dn31Steps").textContent=steps+" SK steps for the combined test.";
+    }
+    function reset(){
+      for(const [sel,init] of [[high,1],[low,3]]){
+        const old=sel.value===""?init:+sel.value;
+        sel.replaceChildren();
+        for(let i=0;i<+prime.value;i++)sel.add(new Option(String(i),String(i)));
+        sel.value=String(old<+prime.value?old:0);
+      }
+      show();
+    }
+    prime.onchange=reset;
+    high.onchange=low.onchange=show;
+    el("dn31Swap").onclick=()=>{[high.value,low.value]=[low.value,high.value];show();};
+    reset();
+  })();
+
+  (() => {
     const {run}=Symbolic.factorialTests(SK_NUMBERS), menu=el("ft30Test");
     SK_NUMBERS.factorialTests.tests.forEach(({label,n},i)=>{
       menu.add(new Option("Row "+label+" · n = "+n,String(i)));

@@ -24562,6 +24562,49 @@ const SK_NUMBERS = {
       ]
     ]
   },
+  "digitNeighbors": {
+    "digits": [
+      "((S ((S ((S K) K)) (K (K ((S (K K)) ((S ((S ((S ((S ((S K) K)) (K K))) (K K))) (K K))) (K K))))))) (K K))",
+      "((S ((S ((S K) K)) (K (K ((S (K K)) ((S ((S ((S ((S ((S K) K)) (K S))) (K K))) (K (S K)))) (K K))))))) (K K))",
+      "((S ((S ((S K) K)) (K (K ((S (K K)) ((S ((S ((S ((S ((S K) K)) (K (K S)))) (K K))) (K K))) (K K))))))) (K (K (K K))))",
+      "((S ((S ((S K) K)) (K (K ((S (K K)) ((S ((S ((S ((S ((S K) K)) (K K))) (K (K S)))) (K K))) (K K))))))) (K (K (K K))))",
+      "((S ((S ((S K) K)) (K (K ((S (K K)) ((S ((S ((S ((S ((S K) K)) (K K))) (K S))) (K (S K)))) (K K))))))) (K (S K)))",
+      "((S ((S ((S K) K)) (K (K ((S (K K)) ((S ((S ((S ((S ((S K) K)) (K K))) (K K))) (K K))) (K K))))))) (K (S K)))",
+      "((S ((S ((S K) K)) (K (K ((S (K K)) ((S ((S ((S ((S ((S K) K)) (K K))) (K K))) (K (S K)))) (K K))))))) (K (K (K (K S)))))"
+    ],
+    "link": "((S ((S (K S)) ((S (K (S (K S)))) ((S ((S (K S)) ((S (K K)) S))) ((S (K (S (K K)))) ((S (K (S ((S K) K)))) K)))))) (K (K (K (S K)))))",
+    "done": "(K K)",
+    "codes": {
+      "11": [
+        0,
+        6,
+        0,
+        6,
+        0,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "13": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    }
+  },
   "factorialTests": {
     "probe": "((S ((S (K S)) ((S (K (S (K ((S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) ((S (K K)) ((S ((S ((S K) K)) (K ((S (K (S ((S K) K)))) K)))) (K (K ((S K) K))))))) (K ((S ((S ((S K) K)) (K ((S (K (S ((S K) K)))) K)))) (K (K (K ((S K) K))))))))) (K (K (K K)))))) (K (K (K ((S K) K))))))))) ((S ((S (K S)) ((S (K (S (K ((((S (K S)) K) S) (((S (K S)) K) ((S (K S)) K))))))) ((S ((S (K S)) ((S (K ((S ((S (K S)) ((S (K (S ((S ((S K) K)) (K ((S ((S (K S)) ((S ((S (K S)) K)) (K (S ((S (K S)) K)))))) (K ((S ((S (K S)) ((S (K K)) ((S ((S K) K)) (K K))))) ((S (K (S ((S (K S)) ((S (K (S ((S K) K)))) K))))) ((S (K K)) K)))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S ((S (K S)) K)) (K ((S (K (S ((S K) K)))) ((S (K K)) ((S ((S (K S)) ((S ((S (K S)) ((S (K K)) ((S ((S K) K)) (K K))))) (K ((S (K ((S (K (S ((S K) K)))) K))) (S ((S (K S)) K))))))) (K (K K))))))))) (K ((S ((S ((S ((S K) K)) (K K))) (K ((S ((S K) K)) (K (K ((S K) K))))))) (K K)))))))) (K (K (K ((S K) K))))))) (((S (K S)) K) ((S ((S (K S)) K)) ((S K) K)))))) (K (K K)))))) ((S (K (S (K (((S (K S)) K) ((S ((S (K S)) K)) ((S K) K))))))) ((S ((S (K S)) ((S (K ((S ((S (K S)) ((S (K (S ((S ((S K) K)) (K ((S ((S (K S)) ((S ((S (K S)) K)) (K (S ((S (K S)) K)))))) (K ((S ((S (K S)) ((S (K K)) ((S ((S K) K)) (K K))))) ((S (K (S ((S (K S)) ((S (K (S ((S K) K)))) K))))) ((S (K K)) K)))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S ((S (K S)) K)) (K ((S (K (S ((S K) K)))) ((S (K K)) ((S ((S (K S)) ((S ((S (K S)) ((S (K K)) ((S ((S K) K)) (K K))))) (K ((S (K ((S (K (S ((S K) K)))) K))) (S ((S (K S)) K))))))) (K (K K))))))))) (K ((S ((S ((S ((S K) K)) (K K))) (K ((S ((S K) K)) (K (K ((S K) K))))))) (K K)))))))) (K (K (K ((S K) K))))))) (((S (K S)) K) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K))))))) (K (K K)))))))) ((S ((S (K S)) ((S (K ((S ((S (K S)) ((S (K (S ((S ((S K) K)) (K ((S ((S (K S)) ((S ((S (K S)) K)) (K (S ((S (K S)) K)))))) (K ((S ((S (K S)) ((S (K K)) ((S ((S K) K)) (K K))))) ((S (K (S ((S (K S)) ((S (K (S ((S K) K)))) K))))) ((S (K K)) K)))))))))) ((S (K (S (K K)))) ((S ((S (K S)) ((S ((S (K S)) K)) (K ((S (K (S ((S K) K)))) ((S (K K)) ((S ((S (K S)) ((S ((S (K S)) ((S (K K)) ((S ((S K) K)) (K K))))) (K ((S (K ((S (K (S ((S K) K)))) K))) (S ((S (K S)) K))))))) (K (K K))))))))) (K ((S ((S ((S ((S K) K)) (K K))) (K ((S ((S K) K)) (K (K ((S K) K))))))) (K K)))))))) (K (K (K ((S K) K))))))) (((S (K S)) K) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S ((S (K S)) K)) ((S K) K))))))))))) (K (K K))))",
     "one": "((S K) K)",
