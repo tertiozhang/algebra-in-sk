@@ -29,7 +29,7 @@ EXPERIMENTS = (
     "prime_colors", "prime_decode", "prime_streams", "prime_questions", "prime_branches", "prime_memory",
     "prime_flip_cost", "prime_partners", "prime_crosscheck", "prime_screen",
     "prime_successor", "prime_staircase", "prime_checksum", "prime_proof",
-    "prime_transport", "transfer_library", "prime_reverse", "prime_euclid", "prime_witness",
+    "prime_transport", "transfer_library", "prime_bridge", "prime_reverse", "prime_euclid", "prime_witness",
     "prime_clauses", "prime_three", "prime_graph", "prime_blind",
     "prime_iterator", "prime_census", "power_support", "prime_polynomials",
     "prime_orbits", "prime_formula_search", "prime_rotations", "sk_polynomial", "prime_rigidity", "prime_root_audit", "prime_elimination", "sk_matching", "sk_verdict", "sk_proof_cost", "sk_proof_compile", "sk_proof_rotation", "sk_shared_proof", "multiple_questions", "gcd_sums", "product_stride", "counting_cells", "necklace_layers", "necklace_roots",

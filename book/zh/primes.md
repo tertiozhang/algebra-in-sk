@@ -900,3 +900,72 @@ QLIRLI  = Split (Left Keep) (Right (Left Keep))
 把每个动作写成两位，直接写第一份只需 8 位。假设手边已经有装了八份证明的字典，第二份在里面，引用只用 6 位。再加一位说明采用哪种写法，分别是 9 位和 7 位。字典本身也占 92 位，得看整批题节省的空间能不能抵回来。两种写法交给 SK 展开，分别有 79 和 149 个 S、K。**存下来更短，执行时却可能更长。**
 
 [选一组题，看看能否共用](https://tertiozhang.github.io/algebra-in-sk/#numbers/transfer-library) · [证明与新题测试](../../research/transfer_library.md) · [程序](../../research/transfer_library.py)
+
+<a id="prime-bridge"></a>
+## 第二十五站 · 证明能算出商吗？
+
+先造一个会数三角形点阵的算子。方括号表示把后面的式子翻译成 S、K。下标里的 0、1 分别替换成 `Zero`、`I`。每一行都可以用前面几行展开。
+
+```text
+I        = S K K
+B        = S (K S) K
+Zero     = K I
+Next     = S B
+Add      = B S (B B)
+Tick     = [h a b c] h (Add a b) (Add b c) c
+First    = [a b c] a
+Runᵢⱼₖ   = [n h] n Tick h i j k
+Cᵢⱼₖ     = [n] Runᵢⱼₖ n First
+T        = C₀₁₁
+OnePlusT = C₁₁₁
+```
+
+`Tick` 让三格数同时向前走一步。第一格加上第二格，第二格加上第三格，第三格保持原样。走 x 步，`First` 读第一格。
+
+```text
+x          0        1        2        3        4
+(a,b,c)   (0,1,1)  (1,2,1)  (3,3,1)  (6,4,1)  (10,5,1)
+T(x)       0        1        3        6       10
+```
+
+第一格依次加上 1、2、3、4……把这样的三角形复制一份，倒过来拼在一起，就有 x 行，每行 x+1 个点。所以 `T x` 算出 $x(x+1)/2$，`OnePlusT x` 从 1 起步，多得到 1。计算中只用加法。
+
+**现在给一道整除题。** 假设素数 p 同时整除下面的 F 和 H。它一定整除 x 吗？把刚才的 T 代进去。
+
+```text
+F = x(x² + x + 1)      H = x(x² + x + 3)
+F = x(2T + 1)          H = x(2T + 3)
+(1 + T)F − TH = F − T(H − F) = x(2T + 1) − 2Tx = x
+```
+
+因为 T 总是整数，F 和 H 的整倍数也都能被 p 整除，两者的差当然也行。这一次连 p 是素数都用不上。
+
+还可以把证明**当成程序**。把“p 整除 F”这句已知条件用商 A 来表示，即 $pA=F$。同样，用 B′ 表示另一个商。先用两个动作 l、r 处理两份证据，再用 h 合并。
+
+```text
+Mix = [l r h u v] (I h) (l u) (r v)
+Mix l r h u v →* h (l u) (r v)
+```
+
+这个例子里 l 做 1+T 份，r 做 T 份，h 做减法。把读数也接好，得到[完整的 Bridge](../../research/prime_bridge.md#the-sk-program)。撇号只是为了和组合子 B 区分。
+
+```text
+x = 4      T = 10      F = 84      H = 92      p = 2
+A = F/p = 42           B′ = H/p = 46
+(1 + T)A − TB′ = 11 × 42 − 10 × 46 = 2
+Bridge 4 42 46 f z →* f (f z)
+```
+
+最后一行里 f 出现两次，读到的商就是 2。试着把 p 遮住，那一行的输入依然足够。用 p 乘回去就能检查答案。
+
+**有时要绕一下。** 如果只知道 p 整除 $2x^2$，怎样证明它整除 $x(x+1)$？取 x = 2。8 不能整除 6，也不能整除 36，却能整除 216。一般地，按下面的式子先算出立方的商。
+
+```text
+G = x(x + 1)       G³ = 2x² × T(x) × (x + 1)²
+x = 2, p = 2       4 × 3 × 9 = 108 = 6³/p
+BridgeCube 2 4 4 f z →* f (f (f z))
+```
+
+这里只有一个条件，把同一份证据 4 给两个位置。程序用[前面学过的幂次证明](#endless-proof)从 108 算出 3。这一步才需要 p 是素数。换成 8 就不行了。
+
+[动手换一组输入](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-bridge) · [怎样找到最小幂次](../../research/prime_bridge.md) · [代码](../../research/prime_bridge.py)

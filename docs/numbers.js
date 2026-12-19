@@ -4950,6 +4950,35 @@
   })();
 
   (() => {
+    const {terms,cases,run}=Symbolic.primeBridgeTools(SK_NUMBERS);
+    const proof=el("bridgeProof"), input=el("bridgeInput");
+    function show() {
+      const key=proof.value, pair=key==="pair";
+      const {n,p,a,b,result,steps}=run(key,input.selectedIndex);
+      const t=n*(n+1)/2, g=pair?n:2*t;
+      el("bridgeLaw").textContent=pair?
+        "F = x(x² + x + 1), H = x(x² + x + 3), G = x. Put T = x(x + 1)/2. Then (1 + T)F − TH = G.":
+        "F = H = 2x², G = x(x + 1). Multiply H by x(x + 1)³/2 to get G³.";
+      const line=pair?(t+1)+" × "+a+" − "+t+" × "+b+" = "+result:
+        n*(n+1)**3/2+" × "+b+" = "+g**3/p+" (G³/p)";
+      el("bridgeSteps").textContent="SK inputs   "+n+", "+a+", "+b+"\n"+line+
+        "\nSK output   "+result+"     Check   "+p+" × "+result+" = "+g+
+        "\n"+steps.toLocaleString("en-US")+" S and K steps";
+      el("bridgeWhy").textContent=pair?
+        "The fraction is safe. One of two consecutive integers is even. This proof works for any common divisor.":
+        "The SK term goes from G³/p to G/p internally. This step uses primality. At x = 2, the divisor 8 divides 6³ but does not divide 6.";
+      el("bridgeCode").textContent=terms[key];
+    }
+    function choose(){
+      input.replaceChildren(...cases[proof.value].map(([x,p])=>new Option("x = "+x+", p = "+p)));
+      show();
+    }
+    input.onchange=show;
+    proof.onchange=choose;
+    choose();
+  })();
+
+  (() => {
     const {terms,rows,paths,shared,run}=Symbolic.transferLibraryTools(SK_NUMBERS);
     const labels=["First","Middle","Last"], group=el("tlRows"), branch=el("tlBranch");
     const buttons=rows.map((row,i)=>{

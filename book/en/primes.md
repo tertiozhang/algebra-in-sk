@@ -900,3 +900,72 @@ The first proof uses the first target a whichever source factor is offered. The 
 At two bits per instruction the first proof takes 8 bits. Suppose we have a dictionary of eight proofs which includes the second. Its reference takes 6 bits. Add a bit to say which format to read and the two prices are 9 and 7 bits. The dictionary costs another 92 bits once per collection. Whether it pays for itself depends on the other problems. Expanded into SK the two programs have 79 and 149 leaves. **The shorter message can carry a longer program.**
 
 [Pick a group of claims](https://tertiozhang.github.io/algebra-in-sk/#numbers/transfer-library) · [Proof and held-out results](../../research/transfer_library.md) · [Code](../../research/transfer_library.py)
+
+<a id="prime-bridge"></a>
+## 25 · Can a proof compute the quotient?
+
+Build an operator that counts dots in a triangle. Brackets translate the body into S and K. Replace 0 and 1 in a subscript by `Zero` and `I`. Each line expands using earlier names.
+
+```text
+I        = S K K
+B        = S (K S) K
+Zero     = K I
+Next     = S B
+Add      = B S (B B)
+Tick     = [h a b c] h (Add a b) (Add b c) c
+First    = [a b c] a
+Runᵢⱼₖ   = [n h] n Tick h i j k
+Cᵢⱼₖ     = [n] Runᵢⱼₖ n First
+T        = C₀₁₁
+OnePlusT = C₁₁₁
+```
+
+`Tick` updates three cells together. The first adds the second, the second adds the third, and the third stays put. After x ticks, `First` reads the first cell.
+
+```text
+x          0        1        2        3        4
+(a,b,c)   (0,1,1)  (1,2,1)  (3,3,1)  (6,4,1)  (10,5,1)
+T(x)       0        1        3        6       10
+```
+
+The first cell adds 1, then 2, then 3, then 4, and so on. Make a copy of the triangle, turn it upside down and fit the two together. There are x rows of x+1 dots each. So `T x` counts $x(x+1)/2$ dots. Starting at 1, `OnePlusT x` gives one more. The cells only add.
+
+**Now try a divisibility problem.** Suppose a prime p divides both F and H below. Does it divide x? Substitute the triangle count.
+
+```text
+F = x(x² + x + 1)      H = x(x² + x + 3)
+F = x(2T + 1)          H = x(2T + 3)
+(1 + T)F − TH = F − T(H − F) = x(2T + 1) − 2Tx = x
+```
+
+T is always an integer. Both multiples are divisible by p, and so is their difference. This argument works for any positive common divisor.
+
+We can **run the proof**. Represent the fact that p divides F by the quotient A, so $pA=F$. Use B′ for the other quotient. Apply actions l and r to the two pieces of evidence, then combine them with h.
+
+```text
+Mix = [l r h u v] (I h) (l u) (r v)
+Mix l r h u v →* h (l u) (r v)
+```
+
+Here l makes 1+T copies, r makes T copies, and h subtracts. Attach the reader to get [the full Bridge](../../research/prime_bridge.md#the-sk-program). The mark on B′ keeps it distinct from the combinator B.
+
+```text
+x = 4      T = 10      F = 84      H = 92      p = 2
+A = F/p = 42           B′ = H/p = 46
+(1 + T)A − TB′ = 11 × 42 − 10 × 46 = 2
+Bridge 4 42 46 f z →* f (f z)
+```
+
+The two applications of f tell us that the quotient is 2. Cover up p. The last line still has every input it needs. Multiply the result by p to check it.
+
+**Sometimes we need a detour.** If p divides $2x^2$, why does p divide $x(x+1)$? Take x = 2. The number 8 divides neither 6 nor 36, but it divides 216. The following identity gives us a quotient for the cube.
+
+```text
+G = x(x + 1)       G³ = 2x² × T(x) × (x + 1)²
+x = 2, p = 2       4 × 3 × 9 = 108 = 6³/p
+BridgeCube 2 4 4 f z →* f (f (f z))
+```
+
+There is only one premise, so give both slots the same evidence, 4. The program uses the [earlier power proof](#endless-proof) to go from 108 to 3. This step needs a prime. The divisor 8 would fail.
+
+[Try other inputs](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-bridge) · [Finding the least power](../../research/prime_bridge.md) · [Code](../../research/prime_bridge.py)

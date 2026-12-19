@@ -3131,6 +3131,22 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="prime-bridge" aria-labelledby="bridgeTitle">
+          <h2 id="bridgeTitle">Can a proof compute the quotient?</h2>
+          <p>A prime p divides both F and H. Give SK the input x and the two quotients F/p and H/p. Can it return G/p without seeing p?</p>
+          <div class="logicInputs">
+            <label>Proof <select id="bridgeProof"><option value="pair">Two different premises</option><option value="cube">A cube first</option></select></label>
+            <label>Input <select id="bridgeInput"></select></label>
+          </div>
+          <p id="bridgeLaw"></p>
+          <div id="bridgeSteps" role="status"></div>
+          <p id="bridgeWhy"></p>
+          <details><summary>Inspect the closed SK program</summary>
+            <p>Apply this term to three Church numerals. The browser reduces the whole expression and counts the applications of f in the answer.</p>
+            <pre class="skline" id="bridgeCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_bridge.md">Why a power always suffices when the implication holds</a>
+        </section>
         <section class="logicLab" id="transfer-library" aria-labelledby="tlTitle">
           <h2 id="tlTitle">Can three true claims share one proof?</h2>
           <p>A prime divides a. Each product below contains a, so the prime divides it too. Choose the products that must use the same position of a.</p>

@@ -30,6 +30,24 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("necklace-layers"));
   assert.ok(ids.has("necklace-roots"));
   assert.ok(ids.has("transfer-library"));
+  assert.ok(ids.has("prime-bridge"));
+}
+
+{
+  const {run}=Symbolic.primeBridgeTools(SK_NUMBERS);
+  assert.throws(()=>run("cube",6),/listed input/);
+  for(const [key,counts] of Object.entries({
+    pair:[24615,3341,7079,27597,90837,82491],
+    cube:[10433,2238,52902,37016,207544,268606]
+  })){
+    counts.forEach((expected,index)=>{
+      const {n,p,a,b,result,steps}=run(key,index);
+      assert.equal(p*a,key==="pair"?n*(n*n+n+1):2*n*n);
+      assert.equal(p*b,key==="pair"?n*(n*n+n+3):2*n*n);
+      assert.equal(result*p,key==="pair"?n:n*(n+1));
+      assert.equal(steps,expected);
+    });
+  }
 }
 
 {
