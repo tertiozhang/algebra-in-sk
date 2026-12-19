@@ -2631,3 +2631,38 @@ Adding 4 makes 6 as 2 + 4. Look back at 4, though. Both 2 + 2 and 0 + 4 now work
 **Why try only 3, 4 and 6?** The smaller number in a pair for 6 can only be 0, 1, 2 or 3. Adding 1 would make 1 + 1 compete with 0 + 2. This leaves 0 + 6, 2 + 4 and 3 + 3.
 
 There is no need to set a largest allowed number in advance. At the first gap, earlier pairs restrict our next move. Following every branch gives exactly 15 complete arrangements. Allowing marks between grid points requires a separate argument. [Classification and proof](../../research/inside_sums.md)
+
+<a id="two-palettes"></a>
+## 63 · Both players want the last card
+
+```text
+TakeIt   = K
+LeaveIt  = K (S K K)
+NeedCard = [x] x
+Enough   = [x] TakeIt
+TryBoth  = [p q] p TakeIt (q TakeIt possible stuck) stuck
+Assign   = [p q] p TakeIt (q LeaveIt left (p LeaveIt (q TakeIt right stuck) stuck)) (p LeaveIt (q TakeIt right stuck) stuck)
+```
+
+There is one card for each prime. Two players must each make the same total. With one card left to assign, `TakeIt` means the player gets it and `LeaveIt` means the player goes without. `NeedCard` requires the card. `Enough` already has a way to make the total. The letters `p` and `q` describe the left and right players.
+
+```text
+TryBoth NeedCard NeedCard →* possible
+Assign NeedCard NeedCard  →* stuck
+Assign NeedCard Enough    →* left
+Assign Enough NeedCard    →* right
+```
+
+Suppose the target is 3, the last card is 3 and neither player has a usable card. `TryBoth` asks each player separately whether getting the card would work. Both say yes. When `Assign` actually gives it to one of them, the other cannot make 3. The first answer, `possible`, only means the branch is worth exploring.
+
+Change the target to 5. The left player has 3, the right player has 5, and the remaining card is 2. The third line gives it to the left. Now 3 + 2 and 5 work together. Swap the hands and the last line gives 2 to the right.
+
+**What if we deal before seeing the targets?** Each player gets the same cards back for each new question. Each card can be used once per sum. Here is a deal for 28, 29 and 32.
+
+| Target | Left holds 2, 3, 7, 23, 29, 31 | Right holds 5, 11, 13, 17, 19 |
+|---|---|---|
+| 28 | 2 + 3 + 23 | 11 + 17 |
+| 29 | 29 | 5 + 11 + 13 |
+| 32 | 2 + 7 + 23 | 13 + 19 |
+
+Add 34 and no deal works for all four questions. Drop any one question and a deal exists again. Larger targets allow a surprising shortcut. One fixed deal works for every integer from 37 onward. [Pick the targets](https://tertiozhang.github.io/algebra-in-sk/#numbers/two-palettes) · [Proof of three thresholds](../../research/two_palettes.md)

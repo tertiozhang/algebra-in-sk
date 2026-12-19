@@ -4950,6 +4950,47 @@
   })();
 
   (() => {
+    const {run,targets,both}=Symbolic.twoPalettes(SK_NUMBERS);
+    const boxes=targets.map(t=>{
+      const label=document.createElement("label"),box=document.createElement("input");
+      box.type="checkbox";
+      box.checked=true;
+      label.append(box," "+t);
+      el("palInputs").append(label);
+      return box;
+    });
+    function show(){
+      const mask=boxes.reduce((m,b,i)=>b.checked?m|(1<<i):m,0);
+      boxes.forEach(b=>b.disabled=b.checked&&(mask&(mask-1))===0);
+      const {split,steps}=run(mask),area=el("palWitness");
+      el("palResult").textContent=split?"One split works":"No shared split";
+      area.replaceChildren();
+      if(split)split.forEach((xs,j)=>{
+        const sums=new Map([[0,[]]]);
+        for(const p of xs)for(const [n,used] of [...sums]){
+          if(!sums.has(n+p))sums.set(n+p,[...used,p]);
+        }
+        const group=document.createElement("div"),name=document.createElement("strong");
+        name.textContent=(j?"B":"A")+" · "+xs.join(", ");
+        group.append(name);
+        targets.forEach((t,i)=>{
+          if(mask>>i&1){
+            const row=document.createElement("div");
+            row.textContent=t+" = "+sums.get(t).join(" + ");
+            group.append(row);
+          }
+        });
+        area.append(group);
+      });
+      el("palCost").textContent=steps.toLocaleString("en-US")+" S/K reductions. "+
+        (split?"The groups stay fixed across the selected totals.":"Every three of these four totals admit a shared split.");
+    }
+    boxes.forEach(b=>b.onchange=show);
+    el("palCode").textContent="Both := "+both;
+    show();
+  })();
+
+  (() => {
     const {run,cases,scan}=Symbolic.uniqueSums(SK_NUMBERS);
     const ui=id=>el("uqsum"+id),size=ui("Size"),pos=ui("Pos"),add=ui("Add");
     cases.forEach((c,i)=>size.add(new Option(i+1,i+1)));

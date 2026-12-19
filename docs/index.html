@@ -3131,6 +3131,21 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="two-palettes" aria-labelledby="palTitle">
+          <h2 id="palTitle">One split for every target?</h2>
+          <p>Split the primes up to 34 into two groups. Each group must make every checked total using its own primes. Use a prime at most once per sum. Try removing any one target.</p>
+          <div class="logicInputs" id="palInputs" role="group" aria-label="Required totals"></div>
+          <div role="status">
+            <strong id="palResult"></strong>
+            <div id="palWitness"></div>
+            <p id="palCost"></p>
+          </div>
+          <details><summary>How does SK search both groups?</summary>
+            <p>Each side first tries using all unassigned primes. If either side falls short, no split can work on this branch. Otherwise SK tries both choices for the next prime until it finds a split or exhausts the options. The page decodes the split and lists sample sums.</p>
+            <pre class="skline" id="palCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/two_palettes.md">Why a single split works for every total from 37 onward</a>
+        </section>
         <section class="logicLab" id="unique-sums" aria-labelledby="uqsumTitle">
           <h2 id="uqsumTitle">One prime pair at every stop</h2>
           <p>Choose a set of primes. Every stop in this progression has exactly one unordered pair from the set. A prime may pair with itself.</p>

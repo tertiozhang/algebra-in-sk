@@ -138,6 +138,7 @@ from transfer_library import terms as transfer_library_terms
 from prime_bridge import terms as prime_bridge_terms
 from prime_affine import terms as prime_affine_terms
 from prime_monomials import terms as prime_monomial_terms
+from two_palettes import terms as two_palette_terms
 from unique_sums import terms as unique_sum_terms
 from prime_prune import terms as prime_prune_terms
 from prime_coins import terms as prime_coin_terms
@@ -559,6 +560,7 @@ if __name__ == "__main__":
     numbers["primeBridge"] = prime_bridge_terms()
     numbers["primeAffine"] = prime_affine_terms()
     numbers["primeMonomials"] = prime_monomial_terms()
+    numbers["twoPalettes"] = two_palette_terms()
     numbers["uniqueSums"] = unique_sum_terms()
     numbers["primePrune"] = prime_prune_terms()
     numbers["primeCoins"] = prime_coin_terms()

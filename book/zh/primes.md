@@ -2631,3 +2631,38 @@ HasPair WithSix 4  →* once
 **为什么只用试添 3、4、6？** 凑 6 的小头只能是 0、1、2、3。如果以前没有 1，现在再放，1 + 1 就会和 0 + 2 冲突。剩下三种配对是 0 + 6、2 + 4、3 + 3。
 
 这个办法不用先规定最多能放多大的数。每次找第一个空位，已经填好的地方会限制下一步。把所有分支走完，恰好有 15 组完整摆法。要是还允许把数放在格子之间，就得另算。[分类和证明](../../research/inside_sums.md)
+
+<a id="two-palettes"></a>
+## 63 · 两个人都要最后一张牌
+
+```text
+TakeIt   = K
+LeaveIt  = K (S K K)
+NeedCard = [x] x
+Enough   = [x] TakeIt
+TryBoth  = [p q] p TakeIt (q TakeIt possible stuck) stuck
+Assign   = [p q] p TakeIt (q LeaveIt left (p LeaveIt (q TakeIt right stuck) stuck)) (p LeaveIt (q TakeIt right stuck) stuck)
+```
+
+每个素数只有一张牌。两个人要各自凑出同一个数。只剩一张牌没分时，`TakeIt` 表示拿到，`LeaveIt` 表示没拿到。`NeedCard` 表示必须拿到才行，`Enough` 表示手上的牌已经够了。`p` 和 `q` 分别是左边和右边的要求。
+
+```text
+TryBoth NeedCard NeedCard →* possible
+Assign NeedCard NeedCard  →* stuck
+Assign NeedCard Enough    →* left
+Assign Enough NeedCard    →* right
+```
+
+要凑 3，最后一张牌正好是 3，双方手里都没有能用的牌。`TryBoth` 分别问两人“拿到它就行吗？”两人都点头。`Assign` 真把牌分给一个人，另一人就凑不出 3。因此第一行的 `possible` 只表示还值得试。
+
+换个目标 5。左边已经有 3，右边已经有 5，剩下 2。第三行把 2 给左边，于是 3 + 2 和 5 同时成立。把两人的手牌交换，第四行就把 2 给右边。
+
+**如果牌要提前分好呢？** 每道题重新拿起原来的牌，每张在同一道题里只能用一次。只考 28、29、32，可以这样分。
+
+| 目标 | 左边拿着 2、3、7、23、29、31 | 右边拿着 5、11、13、17、19 |
+|---|---|---|
+| 28 | 2 + 3 + 23 | 11 + 17 |
+| 29 | 29 | 5 + 11 + 13 |
+| 32 | 2 + 7 + 23 | 13 + 19 |
+
+再加一道 34，就连重新分牌也无法同时应付四道题。删掉任意一道又可以。更大的数反倒能一直用同一种分法，从 37 开始，一次分好就能应付往后的每个整数。[自己选题试试](https://tertiozhang.github.io/algebra-in-sk/#numbers/two-palettes) · [三个门槛的证明](../../research/two_palettes.md)

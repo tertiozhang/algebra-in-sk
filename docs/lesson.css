@@ -1765,3 +1765,10 @@
 
 #uqsumPos { display:block; width:100%; accent-color:#5146c7; margin:.65rem 0 }
 #uqsumAnswer { padding:.9rem; border-radius:.55rem; background:#eeedff; color:#383496; font:1.2rem/1.6 Georgia,serif }
+
+#palInputs { display:flex; gap:1.1rem; flex-wrap:wrap }
+#palInputs input { accent-color:#5146c7 }
+#palResult { color:#383496; display:block; margin:1rem 0 .5rem }
+#palWitness { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:.75rem }
+#palWitness > div { padding:.8rem; border-radius:.55rem; background:#eeedff; line-height:1.7 }
+#palWitness > div + div { background:#ddf5ed }

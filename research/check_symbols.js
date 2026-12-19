@@ -65,6 +65,22 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const {run,targets}=Symbolic.twoPalettes(SK_NUMBERS);
+  for(let mask=1;mask<16;mask++){
+    const {split,steps}=run(mask);
+    assert.ok(steps>0);
+    assert.equal(split===null,mask===15);
+    if(!split)continue;
+    assert.equal(split.flat().sort((a,b)=>a-b).join(","),"2,3,5,7,11,13,17,19,23,29,31");
+    for(const xs of split){
+      const sums=xs.reduce((s,p)=>[...s,...s.map(x=>x+p)],[0]);
+      targets.forEach((t,i)=>{if(mask>>i&1)assert.ok(sums.includes(t));});
+    }
+  }
+  assert.throws(()=>run(0),/targets/);
+}
+
+{
   const {run}=Symbolic.uniqueSums(SK_NUMBERS);
   const lengths=[1,3,5,7,9,12,15,20];
   for(let k=1;k<=8;k++)for(const add of (k===8?[false,true]:[false])){
