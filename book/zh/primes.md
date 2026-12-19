@@ -3766,3 +3766,41 @@ Shared CheckCD4 NewPlan  f x →* f x
 现在 A 有三块，A 和 B 共有两块，C 和 D 仍只共有一块。你可以[换任意一条记录](https://tertiozhang.github.io/algebra-in-sk/#numbers/four-splits)试试。改变的是目标计数，允许重新安排所有块。
 
 在四份分拆中，给出总块数、每份选左的块数和每一对的重叠数，且这些数据都是整数。假如用非负分数能满足要求，却无法用整块实现，那么只能是本课开头这一张表。[证明](../../research/four_splits.md)给出这个已知结论的一种推导。
+
+<a id="split-sums"></a>
+## 91 · 只看四个和，怎样知道七个和都有共同约数？
+
+```text
+Sum0    = [a b c] a
+Sum1    = [a b c] b
+Sum2    = [a b c] c
+Act0    = [i] i Sum0 Sum0 Sum0
+Act1    = [i] i Sum0 Sum1 Sum2
+Act2    = [i] i Sum0 Sum2 Sum1
+IsOne3  = [i] i Dark Lit Dark
+End3    = [i] i Dark Dark Lit
+SumStep = [z e a g r] e (a (a z)) (g (a r)) Dark
+SumTest = [z e h l] l (SumStep z e) h z
+Check3  = SumTest Sum1 IsOne3 End3
+Deck770 = LampPut Act2 (LampPut Act2 (LampPut Act1 (LampPut Act2 Dark)))
+Deck546 = LampPut Act2 (LampPut Act0 (LampPut Act1 (LampPut Act1 Dark)))
+```
+
+沿用前面的 `LampPut` 把算子排成一列，`Dark` 收尾。`Sum0、Sum1、Sum2` 是除以 3 后的三个余数，各自选出三个位置中的一个。把余数 2 当作乘法算子 `Act2`，它保持 0，交换 1 和 2。
+
+```text
+Act2 Sum1                 →* Sum2
+Act2 (Act2 Sum1)          →* Sum1
+Check3 Deck770 yes no     →* yes
+Check3 Deck546 yes no     →* no
+```
+
+把 770 的四块 2、5、7、11 分到两边，每边都要有块。各边先做乘法，再把两个积相加。比如 (2 × 5) + (7 × 11) = 87。交换两边只算一次，共有七个和。它们都能被 3 整除吗？
+
+`Deck770` 把四块换成余数算子 2、2、1、2。`SumStep` 每读一块，先看它连续作用两次能否把 1 送回 1。通过后才让它作用一次，更新手头的余数。四次更新走过 1 → 2 → 1 → 1 → 2。最后 `End3` 看到 2 就选 `yes`。为什么？任意一边的积都只能余 1 或 2，两边乘起来余 2，所以两边必然一边余 1，一边余 2。两边相加就整除。
+
+再试 546 = 2 × 3 × 7 × 13。单独留一块的四个和是 275、185、85、55，全是 5 的倍数。但 6 + 91 = 97 漏了过去。把最后一个和 55 换成 97 就够了。
+
+一般地，有至少三块且各块两两互素时，依次单独留出除最后一块以外的每一块，再把头两块放到同一边，其余全放另一边。这些和的最大公约数就是全部和的最大公约数。上面的 SK 项只回答 3 能否整除，网页还能试其他除数。
+
+[试一试](https://tertiozhang.github.io/algebra-in-sk/#numbers/split-sums) · [一般证明](../../research/split_sums.md)

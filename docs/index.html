@@ -3131,6 +3131,36 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="split-sums" aria-labelledby="ssmTitle">
+          <h2 id="ssmTitle">Which number divides every split sum?</h2>
+          <p>Put the prime factors into two nonempty groups. Multiply within each group, then add the two products. Try 546 and 5. Leaving one prime alone always gives a multiple of 5. What happens when you group 2 with 3?</p>
+          <label>Prime blocks
+            <select id="ssmCase">
+              <option value="0">546 = 2 × 3 × 7 × 13</option>
+              <option value="1">770 = 2 × 5 × 7 × 11</option>
+              <option value="2">255 = 3 × 5 × 17</option>
+              <option value="3">7826 = 2 × 7 × 13 × 43</option>
+              <option value="4">2310 = 2 × 3 × 5 × 7 × 11</option>
+            </select>
+          </label>
+          <label>Divisor to test
+            <select id="ssmMod">
+              <option>2</option><option>3</option><option selected>5</option><option>8</option>
+            </select>
+          </label>
+          <p>Leave each block except the last alone once. Then put the first two together. These sums suffice.</p>
+          <div id="ssmReport" role="status">
+            <strong id="ssmAnswer"></strong>
+            <div id="ssmProbes"></div>
+            <p id="ssmCompare"></p>
+            <small id="ssmCost"></small>
+          </div>
+          <details><summary>What does SK compute?</summary>
+            <p>Each block acts by multiplying a remainder. Start at 1. Every block must take 1 back to 1 when applied twice. All blocks applied once in sequence must take 1 to the remainder of −1. For at least three pairwise coprime blocks these tests settle the question.</p>
+            <p>SK runs these tests on the encoded blocks. The page also calculates all the sums independently to check the answer.</p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/split_sums.md">Why this choice works and how many sums are necessary</a>
+        </section>
         <section class="logicLab" id="four-splits" aria-labelledby="fspTitle">
           <h2 id="fspTitle">Four splits that cannot fit together</h2>
           <p>Start with four prime-power blocks. Each split A, B, C, D takes two blocks on the left. Each pair of splits must share exactly one. Any three splits can do it. All four cannot.</p>

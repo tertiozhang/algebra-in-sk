@@ -65,6 +65,21 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const {run}=Symbolic.splitSums(SK_NUMBERS);
+  for(const [i,g] of [1,3,8,3,1].entries())for(const m of [2,3,5,8]){
+    const {all,single,probes,last,steps,answer}=run(i,m);
+    assert.equal(all,g);
+    assert.equal(answer,g%m===0?"yes":"no");
+    assert.equal(probes.length,SK_NUMBERS.splitSums.cases[i].length);
+    assert.equal(last,2**(probes.length-1)-1);
+    if(i===0)assert.equal(single,5);
+    if(i===3)assert.equal(single,15);
+    assert.ok(steps>0);
+  }
+  assert.throws(()=>run(0,7),/split example/);
+}
+
+{
   const {run}=Symbolic.fourSplits(SK_NUMBERS);
   for(let mode=0;mode<2;mode++)for(let i=0;i<16;i++){
     const {totals,records,steps}=run(mode,i);

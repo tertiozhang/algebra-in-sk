@@ -3766,3 +3766,41 @@ Shared CheckCD4 NewPlan  f x →* f x
 Now A has three blocks, A and B share two, and C and D still share just one. [Try any record](https://tertiozhang.github.io/algebra-in-sk/#numbers/four-splits). The targets change and all blocks may be rearranged.
 
 For four splits suppose the total, the four left counts and all six pair counts are integers. If nonnegative fractions can meet them but whole blocks cannot, the table at the beginning of this lesson is the only possibility. The [proof](../../research/four_splits.md) gives a derivation of this known result.
+
+<a id="split-sums"></a>
+## 91 · Can four sums tell us about all seven?
+
+```text
+Sum0    = [a b c] a
+Sum1    = [a b c] b
+Sum2    = [a b c] c
+Act0    = [i] i Sum0 Sum0 Sum0
+Act1    = [i] i Sum0 Sum1 Sum2
+Act2    = [i] i Sum0 Sum2 Sum1
+IsOne3  = [i] i Dark Lit Dark
+End3    = [i] i Dark Dark Lit
+SumStep = [z e a g r] e (a (a z)) (g (a r)) Dark
+SumTest = [z e h l] l (SumStep z e) h z
+Check3  = SumTest Sum1 IsOne3 End3
+Deck770 = LampPut Act2 (LampPut Act2 (LampPut Act1 (LampPut Act2 Dark)))
+Deck546 = LampPut Act2 (LampPut Act0 (LampPut Act1 (LampPut Act1 Dark)))
+```
+
+As before, `LampPut` builds a list and `Dark` ends it. The three possible remainders on division by 3 select three positions, `Sum0`, `Sum1` and `Sum2`. Read 2 as a multiplication action, `Act2`. It fixes 0 and swaps 1 and 2.
+
+```text
+Act2 Sum1                 →* Sum2
+Act2 (Act2 Sum1)          →* Sum1
+Check3 Deck770 yes no     →* yes
+Check3 Deck546 yes no     →* no
+```
+
+Put the four blocks of 770, namely 2, 5, 7 and 11, into two nonempty groups. Multiply within each group, then add the products. One sum is (2 × 5) + (7 × 11) = 87. Counting a swap of sides just once gives seven sums. Does 3 divide every one?
+
+`Deck770` represents the blocks by actions 2, 2, 1, 2. For each block, `SumStep` checks if applying it twice brings 1 back to 1. If so, apply it once to the running remainder. The path is 1 → 2 → 1 → 1 → 2. At the end `End3` sees 2 and selects `yes`. Why? Each side has remainder 1 or 2. Their product has remainder 2, so one side must give 1 and the other 2. Their sum is divisible by 3.
+
+Now try 546 = 2 × 3 × 7 × 13. Leaving one block alone gives 275, 185, 85 and 55, all multiples of 5. Yet 6 + 91 = 97 slips through. Replace the last sum, 55, with 97.
+
+With three or more pairwise coprime blocks, leave each block except the last alone once. Then put the first two together against all the others. The greatest common divisor of these sums equals that of all the sums. The SK instance above checks divisibility by 3. The page lets you try other divisors too.
+
+[Try it](https://tertiozhang.github.io/algebra-in-sk/#numbers/split-sums) · [General proof](../../research/split_sums.md)

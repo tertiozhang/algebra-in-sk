@@ -4950,6 +4950,26 @@
   })();
 
   (() => {
+    const {run}=Symbolic.splitSums(SK_NUMBERS);
+    const menu=el("ssmCase"),mod=el("ssmMod");
+    function show(){
+      const {all,single,probes,last,steps,answer}=run(+menu.value,+mod.value);
+      el("ssmAnswer").textContent=(answer==="yes"?"Yes":"No")+" · "+mod.value+
+        (answer==="yes"?" divides every sum.":" misses at least one sum.");
+      el("ssmProbes").replaceChildren(...probes.map(s=>{
+        const cell=document.createElement("span");
+        cell.textContent=s;
+        return cell;
+      }));
+      el("ssmCompare").textContent="Greatest common divisor with one block alone: "+single+
+        ". With the "+probes.length+" sums above: "+all+". With all "+last+" sums: "+all+".";
+      el("ssmCost").textContent="Divisibility checked in "+steps+" SK steps.";
+    }
+    menu.onchange=mod.onchange=show;
+    show();
+  })();
+
+  (() => {
     const {run}=Symbolic.fourSplits(SK_NUMBERS);
     const menu=el("fspMode"),bits=el("fspBits");
     const name=n=>[0,1,2,3].map(i=>n&(1<<i)?"L":"R").join("");
