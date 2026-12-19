@@ -150,6 +150,7 @@ from short_packs import terms as short_packs_terms
 from divisor_gaps import terms as divisor_gaps_terms
 from divisor_moves import terms as divisor_moves_terms
 from prime_reserve import terms as prime_reserve_terms
+from pair_clues import terms as pair_clues_terms
 from response_period import terms as response_period_terms
 from adaptive_probe import terms as adaptive_probe_terms
 from peak_probe import terms as peak_probe_terms
@@ -604,6 +605,7 @@ if __name__ == "__main__":
     numbers["divisorGaps"] = divisor_gaps_terms()
     numbers["divisorMoves"] = divisor_moves_terms()
     numbers["primeReserve"] = prime_reserve_terms()
+    numbers["pairClues"] = pair_clues_terms()
     numbers["responsePeriod"] = response_period_terms()
     numbers["adaptiveProbe"] = adaptive_probe_terms()
     numbers["peakProbe"] = peak_probe_terms()

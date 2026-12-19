@@ -24446,6 +24446,82 @@ const SK_NUMBERS = {
       }
     ]
   },
+  "pairClues": {
+    "examples": [
+      {
+        "primes": [
+          2,
+          3
+        ],
+        "pairs": [
+          [
+            0,
+            6
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            3,
+            9
+          ]
+        ],
+        "term": "((((S ((S (K S)) ((S (K K)) ((S ((S K) K)) (K K))))) ((S ((S K) K)) (K (S K)))) ((S (K ((S ((S (K S)) ((S (K K)) ((S ((S K) K)) (K K))))) ((S ((S K) K)) (K (S K)))))) ((S ((S (K S)) ((S (K (S (K ((S ((S (K S)) ((S (K (S (K S)))) ((S (K S)) K)))) (K (K ((S K) K)))))))) ((S ((S (K S)) ((S (K K)) ((S (K ((S ((S K) K)) (K K)))) ((S ((S ((S K) K)) (K (S K)))) (K K)))))) (K ((S ((S ((S K) K)) (K (S K)))) (K K))))))) ((S ((S (K S)) ((S (K (S (K ((S ((S (K S)) ((S (K (S (K S)))) ((S (K S)) K)))) (K (K ((S K) K)))))))) ((S (K ((S ((S K) K)) (K K)))) ((S ((S ((S K) K)) (K (S K)))) (K K)))))) ((S ((S (K S)) ((S (K (S (K ((S ((S (K S)) ((S (K (S (K S)))) ((S (K S)) K)))) (K (K ((S K) K)))))))) ((S ((S (K S)) ((S (K K)) ((S ((S K) K)) (K K))))) (K ((S ((S ((S K) K)) (K (S K)))) (K K))))))) ((S (K (S (K K)))) ((S (K (S (K (S (K K)))))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))))) (S K))"
+      },
+      {
+        "primes": [
+          2,
+          3
+        ],
+        "pairs": [
+          [
+            0,
+            6
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            3,
+            9
+          ],
+          [
+            5,
+            11
+          ]
+        ],
+        "term": "((((S ((S (K S)) ((S (K K)) ((S ((S K) K)) (K K))))) ((S ((S K) K)) (K (S K)))) ((S (K ((S ((S (K S)) ((S (K K)) ((S ((S K) K)) (K K))))) ((S ((S K) K)) (K (S K)))))) ((S ((S (K S)) ((S (K (S (K ((S ((S (K S)) ((S (K (S (K S)))) ((S (K S)) K)))) (K (K ((S K) K)))))))) ((S ((S (K S)) ((S (K K)) ((S (K ((S ((S K) K)) (K K)))) ((S ((S ((S K) K)) (K (S K)))) (K K)))))) (K ((S ((S ((S K) K)) (K (S K)))) (K K))))))) ((S ((S (K S)) ((S (K (S (K ((S ((S (K S)) ((S (K (S (K S)))) ((S (K S)) K)))) (K (K ((S K) K)))))))) ((S (K ((S ((S K) K)) (K K)))) ((S ((S ((S K) K)) (K (S K)))) (K K)))))) ((S ((S (K S)) ((S (K (S (K ((S ((S (K S)) ((S (K (S (K S)))) ((S (K S)) K)))) (K (K ((S K) K)))))))) ((S ((S (K S)) ((S (K K)) ((S ((S K) K)) (K K))))) (K ((S ((S ((S K) K)) (K (S K)))) (K K))))))) ((S ((S (K S)) ((S (K (S (K ((S ((S (K S)) ((S (K (S (K S)))) ((S (K S)) K)))) (K (K ((S K) K)))))))) ((S ((S K) K)) (K K))))) ((S (K (S (K K)))) ((S (K (S (K (S (K K)))))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)))))))))) (S K))"
+      },
+      {
+        "primes": [
+          2,
+          3,
+          5
+        ],
+        "pairs": [
+          [
+            0,
+            6
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            3,
+            9
+          ],
+          [
+            5,
+            35
+          ]
+        ],
+        "term": "((((S ((S (K S)) ((S (K K)) ((S ((S K) K)) (K K))))) ((S ((S K) K)) (K (S K)))) ((S (K ((S ((S (K S)) ((S (K K)) ((S ((S K) K)) (K K))))) ((S ((S K) K)) (K (S K)))))) ((S ((S (K S)) ((S (K (S (K ((S ((S (K S)) ((S (K (S (K S)))) ((S (K S)) K)))) (K (K ((S K) K)))))))) ((S ((S (K S)) ((S (K K)) ((S (K ((S ((S K) K)) (K K)))) ((S ((S ((S K) K)) (K (S K)))) (K K)))))) (K ((S ((S ((S K) K)) (K (S K)))) (K K))))))) ((S ((S (K S)) ((S (K (S (K ((S ((S (K S)) ((S (K (S (K S)))) ((S (K S)) K)))) (K (K ((S K) K)))))))) ((S (K ((S ((S K) K)) (K K)))) ((S ((S ((S K) K)) (K (S K)))) (K K)))))) ((S ((S (K S)) ((S (K (S (K ((S ((S (K S)) ((S (K (S (K S)))) ((S (K S)) K)))) (K (K ((S K) K)))))))) ((S ((S (K S)) ((S (K K)) ((S ((S K) K)) (K K))))) (K ((S ((S ((S K) K)) (K (S K)))) (K K))))))) ((S (K (S (K ((S ((S (K S)) ((S (K K)) ((S ((S K) K)) (K K))))) ((S ((S K) K)) (K (S K)))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K ((S ((S (K S)) ((S (K (S (K S)))) ((S (K S)) K)))) (K (K ((S K) K)))))))))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S ((S K) K)) (K K))))))) (K ((S ((S (K S)) ((S (K K)) ((S ((S K) K)) (K K))))) (K ((S ((S ((S K) K)) (K (S K)))) (K K)))))))))) ((S (K (S (K (S (K K)))))) ((S (K (S (K (S (K (S (K K)))))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S (K (S (K S)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))))))) (K (K K)))))))))))) (S K))"
+      }
+    ]
+  },
   "responsePeriod": {
     "xor": "((S ((S (K S)) ((S ((S (K S)) K)) (K ((S ((S ((S K) K)) (K (K ((S K) K))))) (K K)))))) (K ((S K) K)))",
     "pair": "((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))",

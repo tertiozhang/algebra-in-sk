@@ -59,9 +59,23 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("wide-splits"));
   assert.ok(ids.has("split-search"));
   assert.ok(ids.has("deep-cuts"));
+  assert.ok(ids.has("pair-clues"));
   assert.ok(ids.has("strict-means"));
   assert.ok(ids.has("proof-words"));
   assert.ok(ids.has("hidden-proof"));
+}
+
+{
+  const {run}=Symbolic.pairClues(SK_NUMBERS);
+  for(const [i,x,cost] of [[0,6,479],[1,null,483],[2,30,669]]){
+    const {pairs,start,steps}=run(i);
+    assert.equal(start,x);
+    assert.equal(steps,cost);
+    function gcd(a,b){return b?gcd(b,a%b):a;}
+    const matches=n=>pairs.every(([a,b])=>gcd(n+a,n+b)>1);
+    assert.equal(Array.from({length:30},(_,j)=>j+1).find(matches)??null,x);
+  }
+  assert.throws(()=>run(3),/Unknown set/);
 }
 
 {

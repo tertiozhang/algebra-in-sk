@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=primes8">
-  <script defer src="actions.js?v=primes8"></script>
-  <script defer src="symbols.js?v=primes8"></script>
-  <script defer src="numbers.js?v=primes8"></script>
-  <script defer src="atlas.js?v=primes8"></script>
+  <link rel="stylesheet" href="lesson.css?v=primes9">
+  <script defer src="actions.js?v=primes9"></script>
+  <script defer src="symbols.js?v=primes9"></script>
+  <script defer src="numbers.js?v=primes9"></script>
+  <script defer src="atlas.js?v=primes9"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -3130,6 +3130,28 @@ End reading = Ends d (L−d) R</div>
             <pre class="skline" id="mqCode"></pre>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
+        </section>
+        <section class="logicLab" id="pair-clues" aria-labelledby="pc27Title">
+          <h2 id="pc27Title">Can all these pairs share a factor?</h2>
+          <p>Write consecutive numbers starting at x. The two numbers in each marked pair must share a prime. Different pairs can use the same prime.</p>
+          <label>Last clue
+            <select id="pc27Case">
+              <option value="0">Just the first three pairs</option>
+              <option value="1" selected>Add offsets 5 and 11</option>
+              <option value="2">Move offset 11 to 35</option>
+            </select>
+          </label>
+          <div id="pc27Report" role="status">
+            <strong id="pc27Answer"></strong>
+            <div id="pc27List"></div>
+            <p id="pc27Why"></p>
+            <small id="pc27Cost"></small>
+          </div>
+          <details><summary>Why do the gaps matter?</summary>
+            <p>A shared prime divides the gap. A gap of 6 offers 2 or 3. A gap of 30 adds 5. The first two pairs force an even start, or else 3 would have to divide both x and x + 2. The third pair then forces 3 to divide x.</p>
+            <p>The host turns gaps into choices of remainders. A closed SK program tries 1 before 0, drops a branch when a clue fails, and returns the first working list or a failure marker. Only 0 and 1 occur in these clues. Other remainders cannot help. The host combines the answers and checks each pair.</p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/pair_clues.md">From two choices to three</a>
         </section>
         <section class="logicLab" id="prime-reserve" aria-labelledby="prv26Title">
           <h2 id="prv26Title">What if one prime becomes unavailable?</h2>

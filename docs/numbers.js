@@ -4950,6 +4950,31 @@
   })();
 
   (() => {
+    const {run}=Symbolic.pairClues(SK_NUMBERS), menu=el("pc27Case");
+    function show(){
+      const i=+menu.value,{pairs,start,steps}=run(i);
+      const {primes}=SK_NUMBERS.pairClues.examples[i];
+      el("pc27Answer").textContent=start===null?"No starting number works":"One solution · x = "+start;
+      el("pc27List").replaceChildren(...pairs.map(([a,b])=>{
+        const entry=document.createElement("span");
+        const opts=primes.filter(p=>(b-a)%p===0);
+        entry.textContent=start===null?
+          "x + "+a+" and x + "+b+" · try "+opts.join(" or "):
+          (start+a)+" and "+(start+b)+" · share "+opts.find(p=>(start+a)%p===0);
+        return entry;
+      }));
+      el("pc27Why").textContent=[
+        "The first three pairs force x to be a multiple of 6.",
+        "Now x + 5 and x + 11 must share 2 or 3. Neither divides x + 5 when x is a multiple of 6.",
+        "35 and 65 share 5. This extra option leaves the first three pairs intact."
+      ][i];
+      el("pc27Cost").textContent=steps+" SK steps to return the search result.";
+    }
+    menu.onchange=show;
+    show();
+  })();
+
+  (() => {
     const {run}=Symbolic.primeReserve(SK_NUMBERS);
     const menu=el("prv26Run"),ban=el("prv26Ban");
     function show(){

@@ -4016,3 +4016,46 @@ Why should 320 hear about 13? Each `Node96` looks at its own mark and the branch
 Add 321, 322, 323 and 324 to form a run of six consecutive numbers. We can assign them 107, 7, 17 and 3 respectively. Try blocking 107 on the page. The panel shows just one tree. On a separate link, 323 can independently take 17 or 19.
 
 [Try rerouting](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-reserve) · [Conditions and proof of the two-change bound](../../research/prime_reserve.md)
+
+<a id="pair-clues"></a>
+## 97 · Can shared factors reveal the starting number?
+
+```text
+Lit     = K
+Dark    = S K
+Not97   = [u] u Dark Lit
+Or97    = [u v] u Lit v
+Pick97  = [f z] f Lit (f Dark z)
+Gate97  = [b t z] b (t z) z
+Find97  = Pick97 ([u] Pick97 ([v]
+            Gate97 (Or97 (Not97 u) (Not97 v))
+           (Gate97 (Or97 (Not97 u) v)
+           (Gate97 (Or97 u (Not97 v))
+           ([z c d] c u v))))) Dark
+```
+
+`Lit` chooses the first input and `Dark` the second. Here they stand for remainders 1 and 0. `Not97` swaps them. `Or97` returns `Lit` if either input is `Lit`.
+
+`Pick97` tries 1 first and saves the attempt with 0 as a fallback. `Gate97` continues if its test passes and uses the fallback otherwise. On the last line `c` accepts a solution and `d` signals failure. Expand brackets by the opening rules. The names `hit` and `miss` only read the output.
+
+```text
+Find97 hit miss →* hit Dark Dark
+```
+
+Write consecutive numbers starting at a positive integer $x$. Position 0 holds $x$, so position 2 holds $x+2$. The numbers in each pair below must share a prime. Each gap is 6. A shared prime must divide 6, leaving just 2 and 3.
+
+| Positions | Requirement | Test |
+| --- | --- | --- |
+| 0 and 6 | $x$ is even or leaves 0 on division by 3 | `Or97 (Not97 u) (Not97 v)` |
+| 2 and 8 | $x$ is even or leaves 1 on division by 3 | `Or97 (Not97 u) v` |
+| 3 and 9 | $x$ is odd or leaves 0 on division by 3 | `Or97 u (Not97 v)` |
+
+Here $u$ records the remainder on division by 2 and $v$ the remainder on division by 3. What about remainder 2 on division by 3? No row asks for it. Replacing it by 0 keeps every satisfied row true.
+
+If $x$ were odd, the first two rows would demand both 0 and 1 on division by 3. So $x$ is even. Now the third row forces divisibility by 3. This is exactly `Dark Dark`. One possible start is 6.
+
+**Add positions 5 and 11.** Neither 2 nor 3 can divide $x+5$. No start works for all four pairs. Move 11 to 35 and the gap becomes 30, giving 5 a chance. Try starting at 30. The last pair is 35 and 65.
+
+Keep the last pair at positions 5 and 11. Cross out the first, second, third or fourth row in turn. Starts 1, 3, 4 and 6 each violate only the corresponding crossed-out row. All four clues matter. Whenever the only primes dividing the gaps are 2 and 3, at most four shared-factor clues suffice to keep every solution, however many clues we started with. [Why exactly four?](../../research/pair_clues.md#a-sharp-limit-on-how-many-positive-clues-matter)
+
+[Change the last pair](https://tertiozhang.github.io/algebra-in-sk/#numbers/pair-clues) · [Two choices versus three](../../research/pair_clues.md)
