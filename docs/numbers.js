@@ -4950,6 +4950,25 @@
   })();
 
   (() => {
+    const {run,repair}=Symbolic.lostGrid(SK_NUMBERS);
+    const ui=id=>el("lostGrid"+id);
+    function show(){
+      const choice=ui("Six").value,six=choice==="6";
+      const result=choice?run(six):null;
+      ["Four","Five","Full"].forEach((key,i)=>ui(key).textContent=result?result.row[i]:"?");
+      ui("Answer").textContent=result?
+        "Prime exponents: "+(six?"6, 8, 19":"5, 13, 14")+" · "+result.steps.toLocaleString("en-US")+" S/K reductions":
+        "Two possibilities remain: exponents (5, 13, 14) or (6, 8, 19).";
+      ui("Why").textContent=!result?"Both grids have 1,260 divisors. After the loss, 1,259 remain.":
+        six?"Put back one six-neighbour divisor. Six others move from five neighbours to six.":
+        "Put back one five-neighbour divisor. Four others move from four to five neighbours and one moves from five to six.";
+    }
+    ui("Code").textContent="Repair := "+repair;
+    ui("Six").onchange=show;
+    show();
+  })();
+
+  (() => {
     const {run,plan}=Symbolic.rotationPaths(SK_NUMBERS);
     const ui=id=>el("rp"+id),size=ui("Size"),slider=ui("Step"),ring=ui("Ring");
     const six=[[],[0],[0,3],[0,2,4],[0,1,3,4],[0,1,2,3,4],[0,1,2,3,4,5]];

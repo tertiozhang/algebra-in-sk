@@ -3131,6 +3131,27 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="lost-grid" aria-labelledby="lostGridTitle">
+          <h2 id="lostGridTitle">One missing divisor, two possible grids</h2>
+          <p>Connect divisors one prime step apart. Remove one divisor before counting neighbours. Two different three-prime grids now give exactly the same counts.</p>
+          <div class="logicInputs"><label>Did the missing divisor have six neighbours?
+            <select id="lostGridSix"><option value="">Unknown</option><option value="5">No · five in this example</option><option value="6">Yes · six</option></select>
+          </label></div>
+          <table id="lostGridTable">
+            <thead><tr><th>Neighbours</th><th>After loss</th><th>Before loss</th></tr></thead>
+            <tbody><tr><th>3</th><td>8</td><td>8</td></tr>
+            <tr><th>4</th><td>120</td><td id="lostGridFour">?</td></tr>
+            <tr><th>5</th><td>508</td><td id="lostGridFive">?</td></tr>
+            <tr><th>6</th><td>623</td><td id="lostGridFull">?</td></tr></tbody>
+          </table>
+          <p id="lostGridAnswer" role="status"></p>
+          <p id="lostGridWhy"></p>
+          <details><summary>What does SK repair?</summary>
+            <p>For this ambiguous histogram, the selector chooses a correction for the last three counts. The host supplies the two matching exponent lists. The first list entry of 8 counts the corners of each grid.</p>
+            <pre class="skline" id="lostGridCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/lost_grid.md">Why one yes-or-no answer always suffices for three primes</a>
+        </section>
         <section class="logicLab" id="rotation-paths" aria-labelledby="ringPathTitle">
           <h2 id="ringPathTitle">Fewest choices at every step</h2>
           <p>Each position stands for a different prime. Add one prime at a time and keep every rotation of the selected set. Can you use the fewest possible sets at every step?</p>

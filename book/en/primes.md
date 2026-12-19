@@ -2912,3 +2912,42 @@ On a ring of six, the second step requires an opposite pair for the minimum. The
 For two or more places, all the minima can be met along one path exactly when the size is a power of a prime. Both 8 = 2 × 2 × 2 and 9 = 3 × 3 work. Here we count distinct answers. The cost of computing the list is a separate question.
 
 [Try a different ring](https://tertiozhang.github.io/algebra-in-sk/#numbers/rotation-paths) · [Proof and counts](../../research/rotation_paths.md)
+
+<a id="lost-grid"></a>
+## 71 · Can one question make up for a missing divisor?
+
+```text
+HadSix   = K
+HadFive  = K (S K K)
+FixGrid  = [b x y z out] b (out x (CutBack y 6) (Add z 7)) (out (CutBack x 4) (Add y 4) (Add z 1))
+ReadGrid = [row f x a b c] row (a f x) (b f x) (c f x)
+```
+
+Put each divisor on a card. Join two cards if multiplying one by a prime gives the other. Among the divisors of 12, for instance, 6 touches 2 but has no line to 1. The cards touching a card are its neighbours.
+
+Now use three distinct primes. Remove one card and its lines before counting the neighbours of every remaining card. Erase the names and keep just the counts. Here two different arrangements give exactly the same observations.
+
+| Neighbours per card | After loss | Repair one | Repair two |
+|---|---:|---:|---:|
+| 3 | 8 | 8 | 8 |
+| 4 | 120 | 116 | 120 |
+| 5 | 508 | 512 | 502 |
+| 6 | 623 | 624 | 630 |
+
+Ask the keeper one question. Did the missing card have six neighbours?
+
+- Yes. Restore one card with six neighbours and move six others from five neighbours to six. Subtract 6 from the middle count and add 7 to the last.
+- No. Only one other repair fits this table. Restore a card with five neighbours. Four others move from four to five and one moves from five to six.
+
+`FixGrid` takes a choice of repair, the three counts for four, five and six neighbours, and a reader. `CutBack` subtracts and `Add` adds. Try small inputs first so we can count the copies of `f`. Here 6, 6, 1 are just practice numbers.
+
+```text
+FixGrid HadFive 6 6 1 (ReadGrid row f x) →* row (f (f x)) (f (f (f (f (f (f (f (f (f (f x)))))))))) (f (f x))
+FixGrid HadSix  6 6 1 (ReadGrid row f x) →* row (f (f (f (f (f (f x)))))) x (f (f (f (f (f (f (f (f x))))))))
+```
+
+Feed in the actual counts 120, 508, 623 to get the last two columns of the table. The first repair has 5, 13 and 14 copies of its three primes. The second has 6, 8 and 19. We recover the multiplicities. The names of the primes remain unknown.
+
+With exactly three distinct primes, whenever one missing card leaves genuine ambiguity, this question always separates the two possibilities. `FixGrid` handles that ambiguous case. A separate program checks which repairs fit a given table.
+
+[Put back a card](https://tertiozhang.github.io/algebra-in-sk/#numbers/lost-grid) · [Proof](../../research/lost_grid.md)

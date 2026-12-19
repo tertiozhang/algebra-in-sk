@@ -65,6 +65,13 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const {run}=Symbolic.lostGrid(SK_NUMBERS);
+  assert.equal(run(false).row.join(","),"116,512,624");
+  assert.equal(run(true).row.join(","),"120,502,630");
+  assert.throws(()=>run(null),/Choose/);
+}
+
+{
   const {run}=Symbolic.rotationPaths(SK_NUMBERS);
   assert.equal(run(8).order.join(","),"0,4,2,6,1,5,3,7");
   assert.equal(run(9).order.join(","),"0,3,6,1,4,7,2,5,8");

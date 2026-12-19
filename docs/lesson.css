@@ -1794,6 +1794,11 @@
 #mchainLines .chosen { color:white; background:#5045bd }
 #mchainLines .partner { color:white; background:#126953 }
 
+#lostGridTable { margin:1rem 0; border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums }
+#lostGridTable :is(td,th) { padding:.55rem .2rem; text-align:center; border-bottom:1px solid #d6d9ed }
+#lostGridTable td:last-child { color:#5146c7; font-weight:650; background:#f6f6ff }
+#lostGridSix { max-width:100% }
+@media (max-width:420px) { #lostGridTable { font-size:.86rem } }
 .rpLayout { display:grid; grid-template-columns:minmax(12rem, 18rem) 1fr; gap:1rem; align-items:center }
 #rpRing { width:100%; max-width:18rem; margin:auto }
 #rpStep { width:100%; accent-color:#5146c7; margin:.7rem 0 }
