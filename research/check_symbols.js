@@ -33,10 +33,40 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("prime-bridge"));
   assert.ok(ids.has("prime-affine"));
   assert.ok(ids.has("prime-monomials"));
+  assert.ok(ids.has("split-search"));
   assert.ok(ids.has("deep-cuts"));
   assert.ok(ids.has("strict-means"));
   assert.ok(ids.has("proof-words"));
   assert.ok(ids.has("hidden-proof"));
+}
+
+{
+  const {run,sums}=Symbolic.splitSearch(SK_NUMBERS);
+  const data=sums();
+  assert.equal(data.tests.length,18);
+  assert.equal(data.height,4);
+  const kept=[];
+  for(const {expr,q,args,ok,steps} of data.tests){
+    const [a,b,c,d,e,f]=args;
+    assert.equal(ok,a>b&&c>=d&&e<=f);
+    assert.ok(steps>0);
+    if(ok)kept.push([expr,q]);
+  }
+  assert.deepEqual(kept,[["A − B + C − D",-1],["A − B + C − E",0]]);
+  assert.throws(()=>run(1),/chain/);
+  for(const m of [2,3,4]){
+    const {tests,height}=run(m);
+    assert.equal(tests.length,(2*m+1)*2*m);
+    assert.equal(height,2**(m+1)-1);
+    const winners=[];
+    for(const {x,y,q,args,ok,steps} of tests){
+      const [a,b,c,d,e,f]=args;
+      assert.equal(ok,a>b&&c>=d&&e<=f);
+      assert.ok(steps>0);
+      if(ok)winners.push([x,y,q]);
+    }
+    assert.deepEqual(winners,[["Y","X",0],["Y","T",-1]]);
+  }
 }
 
 {

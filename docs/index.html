@@ -3131,6 +3131,25 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="split-search" aria-labelledby="splitTitle">
+          <h2 id="splitTitle">When do we need to compare sums?</h2>
+          <p>A count of prime factors must be a whole number. If a calculation forces a difference strictly between two consecutive integers, we have ruled out every smaller height.</p>
+          <p id="splitProblem"></p>
+          <div class="logicInputs">
+            <label>Problem <select id="splitLength"><option value="sums">Five counts</option><option value="2">Chain of 2</option><option value="3">Chain of 3</option><option value="4">Chain of 4</option></select></label>
+            <label>Inspect a difference <select id="splitPair"></select></label>
+          </div>
+          <div id="splitDecision" role="status"></div>
+          <p id="splitReason"></p>
+          <details><summary>How the SK filter decides</summary>
+            <p>Python uses exact fractions to compute a starting point and the extreme values. Each test below is rescaled separately. SK checks the starting point and both edges of the gap.</p>
+            <pre id="splitTrace" class="skline"></pre>
+            <details><summary>Expand Filter into S and K</summary>
+              <pre id="splitCode" class="skline"></pre>
+            </details>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/split_search.md">How the search rules out infinitely many other comparisons</a>
+        </section>
         <section class="logicLab" id="deep-cuts" aria-labelledby="cutDepthTitle">
           <h2 id="cutDepthTitle">How many rounds does a proof need?</h2>
           <p>Two linked chains of prime counts use only strict averages. Each proof round can combine any previous inequalities, then round up once. Move the slider to see what even all such cuts cannot rule out yet.</p>

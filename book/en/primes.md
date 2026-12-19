@@ -1325,3 +1325,63 @@ These conditions come from a divisibility question like the one in the previous 
 Suppose we may only combine and round. We may do as much as we like in parallel, but new results first become available in the next round. This example really takes three rounds. Increase the length of the two chains that generate the clues from two to three, four and five. The required rounds rise to seven, fifteen and thirty-one. The second method still asks only once which count is larger.
 
 [Move the slider to the next-to-last round](https://tertiozhang.github.io/algebra-in-sk/#numbers/deep-cuts) to see which fractional answer still survives. [Why can’t rounding alone go faster?](../../research/deep_cuts.md) · [Program](../../research/deep_cuts.py)
+
+<a id="split-search"></a>
+## 32 · When do we need to compare sums?
+
+```text
+I      = S K K
+Zero   = K I
+T      = S (K (S I)) K
+V      = S (S S) (K (S K))
+Pick   = [m n a b c] m T (S V (K (K (K a)))) (n T (K Zero)) (K b) c
+End    = [e f] Pick e f K K Zero
+Edges  = [c d e f] Pick c d Zero (End e f) (End e f)
+Filter = [a b c d e f] Pick a b Zero Zero (Edges c d e f)
+```
+
+`Pick` compares two numbers. It takes the first, second or third option for less, equal or greater. `K` selects the left answer and `Zero` the right. So `Filter` checks three pairs in order. The first needs a larger left entry, the second allows a tie as well, and the third needs a smaller or equal left entry. A failed test can end the calculation early.
+
+```text
+Filter 1 0 0 0 1 1 yes no →* yes
+Filter 1 0 0 1 1 1 yes no →* no
+Filter 5 2 1 1 1 1 yes no →* yes
+Filter 2 1 2 3 1 1 yes no →* no
+```
+
+An integer strictly between 0 and 1 is impossible. Can we **find a quantity forced into that gap** when we have several unknowns?
+
+Write five counts on cards A, B, C, D and E. Each counts the copies of the same prime in a different positive integer. The rules are
+
+$$
+2A\ge B+1,\quad 2B\ge C+1,\quad 2C\ge B+D+1,\quad D\ge E+1,\quad 2E\ge2A+1.
+$$
+
+The counts 2, 3, 4, 4, 3 work. Can every card stay below 4? If we allow fractions, try 1½, 2, 3, 3, 2. Requiring whole numbers changes the answer.
+
+Starting from six fractional examples, the program found two comparisons. Write them as
+
+$$U=(B+D)-(A+C),\qquad V'=(A+C)-(B+E).$$
+
+1. Add the first and third inequalities and rearrange. This gives $2U\le D-2$. With D below 4, U is below 1.
+2. The second and fifth give $2V'\le C-2$. With C below 4, $V'$ is below 1 too.
+3. Now add the two differences. A, B and C cancel, leaving $D-E\ge1$.
+
+Both differences must lie strictly between 0 and 1. **Even one of them being an integer rules this out.** The largest card must be at least 4 and our example attains it.
+
+The first calculation shows $V'$ passing the filter. At the starting point it sits halfway across the gap. Doubling its distance from the nearer edge gives `1 > 0`. When we allow cards to reach 4, the minimum and maximum are 0 and 1, giving `0 ≥ 0` and `1 ≤ 1`. These endpoints become unreachable when all cards stay below 4.
+
+We allow one decision by cases followed by ordinary real inequalities. No individual card or difference of two cards can finish this proof that way. Choosing which counts to add is part of solving the problem. Python prepares the fractional tests and candidates. SK runs `Filter`. The three steps above explain why the chosen comparisons work.
+
+**Check this yourself.** Divide each row by four and try it in the five rules. Every row works and every entry after division is below four.
+
+| 4A | 4B | 4C | 4D | 4E | Whole numbers after division |
+|---:|---:|---:|---:|---:|---|
+| 6 | 8 | 12 | 12 | 8 | B, C, D, E and their differences |
+| 8 | 10 | 14 | 14 | 10 | A |
+| 9 | 9 | 14 | 15 | 11 | A−B |
+| 7 | 10 | 15 | 15 | 11 | A−C, A−D, A−E |
+
+Whichever card or pair difference you pick, one row already makes it a whole number. Using just that fact cannot eliminate this row. This is why the proof needs a different choice.
+
+[Try another comparison](https://tertiozhang.github.io/algebra-in-sk/#numbers/split-search) · [How six points constrain every integer coefficient](../../research/split_search.md)

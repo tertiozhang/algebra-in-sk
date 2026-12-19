@@ -4950,6 +4950,40 @@
   })();
 
   (() => {
+    const {run,sums,filter}=Symbolic.splitSearch(SK_NUMBERS);
+    const length=el("splitLength"), pair=el("splitPair");
+    let tests;
+    const gap=t=>t.q+" < "+t.expr+" < "+(t.q+1);
+    function inspect(){
+      const t=tests[Number(pair.value)], [a,b,c,d,e,f]=t.args;
+      const why=t.ok?"The difference stays inside the gap. Both integer branches are impossible below the target.":
+                a<=b?"The starting point misses this open gap. The reverse order is tested separately.":
+                c<d?"The difference crosses the lower edge before the target height.":
+                    "The difference crosses the upper edge before the target height.";
+      el("splitReason").textContent=gap(t)+"  ·  "+why;
+      el("splitTrace").textContent="Filter "+t.args.join(" ")+" yes no →* "+(t.ok?"yes":"no")+
+        "  ("+t.steps+" SK steps)\nRequired tests in order\n"+a+" > "+b+"     "+c+" ≥ "+d+"     "+e+" ≤ "+f;
+    }
+    function refresh(){
+      const five=length.value==="sums",data=five?sums():run(Number(length.value));
+      el("splitProblem").textContent=five?
+        "Use 2A ≥ B + 1, 2B ≥ C + 1, 2C ≥ B + D + 1, D ≥ E + 1 and 2E ≥ 2A + 1. Can all five counts stay below 4? No single count or pair settles this in one split. Six fractional examples leave 18 candidates, counting reversed branches once.":
+        "Use the two chains in the next experiment. Test each ordered pair of counts for a gap.";
+      tests=data.tests;
+      pair.replaceChildren(...tests.map((t,i)=>new Option(t.expr,String(i))));
+      pair.value=String(tests.findIndex(t=>t.ok));
+      const good=tests.filter(t=>t.ok);
+      el("splitDecision").textContent="Below height "+data.height+"  ·  "+good.length+" of "+tests.length+
+        (five?" comparisons work\n":" ordered differences work\n")+good.map(gap).join("\n");
+      inspect();
+    }
+    length.addEventListener("change",refresh);
+    pair.addEventListener("change",inspect);
+    el("splitCode").textContent="Filter = "+filter;
+    refresh();
+  })();
+
+  (() => {
     const {run}=Symbolic.deepCuts(SK_NUMBERS), pick=el("cutLength"), slider=el("cutRound");
     let proof;
     function draw(){

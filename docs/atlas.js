@@ -201,6 +201,7 @@ function select() {
     if (view === "product-stride") $("product-stride").scrollIntoView({block:"start"});
     if (view === "gcd-sums") $("gcd-sums").scrollIntoView({block:"start"});
     if (view === "multiple-questions") $("multiple-questions").scrollIntoView({block:"start"});
+    if (view === "split-search") $("split-search").scrollIntoView({block:"start"});
     if (view === "deep-cuts") $("deep-cuts").scrollIntoView({block:"start"});
     if (view === "strict-means") $("strict-means").scrollIntoView({block:"start"});
     if (view === "proof-words") $("proof-words").scrollIntoView({block:"start"});
