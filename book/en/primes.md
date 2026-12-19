@@ -2237,3 +2237,39 @@ Equal (Latest Seen) 37 1 0 f x →* f x
 As the window moves right, a prime enters just after the right edge passes it. Until the right edge reaches the next prime, primes can only leave on the left. We can therefore check the most difficult moments and supply a separate proof for the infinite tail. For two primes the last shortfall is at 131. For three it is at 137.
 
 [Change the required count](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-links) · [First 16 thresholds and proof for the infinite tail](../../research/prime_links.md). This lesson uses small numbers. The experiment compares larger ones by reading paired digits through 16 states.
+
+<a id="sieve-states"></a>
+## 53 · More tests, less memory
+
+```text
+R0 = [a b c d e f g] a
+R1 = [a b c d e f g] b
+R2 = [a b c d e f g] c
+R3 = [a b c d e f g] d
+R4 = [a b c d e f g] e
+R5 = [a b c d e f g] f
+R6 = [a b c d e f g] g
+StartBit = [b r] b (r R3) Zero
+ReadBit  = [b r j] r (b (j R4 R1 R5 R2 R6 R3 R0) (j R0 R4 R1 R5 R2 R6 R3))
+Close    = [j] j K K K Zero K Zero Zero
+```
+
+Check that none of n, n + 2 and n + 6 is a multiple of 2 or 7. Write n in binary and start at the rightmost digit. Feed each 1 as `K` and each 0 as `Zero`. Binary here specifies how the input arrives.
+
+`R0` through `R6` are seven positions. Given seven choices, each picks its own entry. `StartBit` rejects a 0 immediately because n is even. A 1 starts us at `R3`. Each `ReadBit` chooses a row with the digit and selects the next position with the current one. At the end `Close` accepts only positions 0, 1, 2 and 4.
+
+| n | Reading order | Positions | Result |
+|---|---|---|---|
+| 29 | 1 0 1 1 1 | 3 → 5 → 3 → 2 → 5 | 35 is a multiple of 7 |
+| 31 | 1 1 1 1 1 | 3 → 2 → 5 → 3 → 2 | 31, 33 and 37 all pass |
+
+```text
+StartBit Zero Close 1 0 f x →* x
+StartBit K (ReadBit K Close) 1 0 f x →* f x
+StartBit K (ReadBit Zero (ReadBit K (ReadBit K (ReadBit K Close)))) 1 0 f x →* x
+StartBit K (ReadBit K (ReadBit K (ReadBit K (ReadBit K Close)))) 1 0 f x →* f x
+```
+
+Why these positions? Add 5 to n and take the remainder after dividing by 7. All three original numbers avoid multiples of 7 exactly when that remainder is among 0, 1, 2 and 4. Double these four numbers and take remainders again. We get 0, 2, 4 and 1, the same set. This lets us reuse seven positions at every digit. [Derive the transitions](../../research/sieve_states.md#seven-positions-for-the-lesson).
+
+Including the start and rejection states gives nine states. Checking just n and n + 2 in this reading order takes at least 23. [Switch between the tests](https://tertiozhang.github.io/algebra-in-sk/#numbers/sieve-states). Passing still allows composite numbers such as 33, which is divisible by 3.

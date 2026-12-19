@@ -4950,6 +4950,32 @@
   })();
 
   (() => {
+    const {run,cases}=Symbolic.sieveStates(SK_NUMBERS);
+    const ui=id=>el("wheel"+id);
+    cases.forEach(({offsets},i)=>ui("Case").add(new Option(offsets.map(x=>x?"n + "+x:"n").join(", "),i)));
+    ui("Case").value="1";
+    function draw(){
+      const n=Number(ui("N").value),low=ui("Order").value==="1";
+      const {bits,trace,pass,values,steps,phases,op,counts}=run(Number(ui("Case").value),n,low);
+      ui("Value").textContent=n;
+      for(const [i,id] of ["High","Low"].entries()){
+        ui(id).textContent=counts[i]+" states";
+        ui(id).parentElement.classList.toggle("active",i===Number(low));
+      }
+      ui("Why").textContent=phases===1?
+        "Doubling the offsets modulo 7 gives a shifted copy of the same pattern. One family of seven shifts plus two states suffices.":
+        "Repeated doubling modulo 7 gives three different patterns up to shifts. The low-bit reader needs 3 × 7 + 2 states.";
+      ui("Answer").textContent=values.join(", ")+" · "+(pass?"All pass":"Rejected by the sieve");
+      ui("Answer").classList.toggle("pass",pass);
+      ui("Read").textContent="Digits in reading order · "+bits+" · "+steps+" S/K reductions";
+      ui("Trace").textContent="State path · "+trace.join(" → ");
+      ui("Code").textContent="Run := "+op;
+    }
+    ui("Case").onchange=ui("Order").onchange=ui("N").oninput=draw;
+    draw();
+  })();
+
+  (() => {
     const {run,link}=Symbolic.primeLinks(SK_NUMBERS);
     const ui=id=>el("link"+id);
     function draw(){

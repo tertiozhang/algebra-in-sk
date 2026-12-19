@@ -3131,6 +3131,29 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="sieve-states" aria-labelledby="wheelTitle">
+          <h2 id="wheelTitle">Can an extra test reduce memory?</h2>
+          <p>Reject multiples of 2 or 7. Start with n and n + 2, then add n + 6. Watch how many states each reading order needs.</p>
+          <div class="logicInputs">
+            <label>Numbers to test <select id="wheelCase"></select></label>
+            <label>Read <select id="wheelOrder"><option value="1">Low bit first</option><option value="0">High bit first</option></select></label>
+          </div>
+          <div id="wheelCounts">
+            <div>High bit first<strong id="wheelHigh"></strong></div>
+            <div>Low bit first<strong id="wheelLow"></strong></div>
+          </div>
+          <p id="wheelWhy"></p>
+          <label for="wheelN">Starting number n = <output id="wheelValue"></output></label>
+          <input type="range" id="wheelN" min="0" max="127" value="29" step="1">
+          <div id="wheelAnswer" role="status"></div>
+          <p id="wheelRead"></p>
+          <details><summary>Follow the states and inspect the SK term</summary>
+            <p id="wheelTrace"></p>
+            <p>State labels are local to each machine. SK runs the compiled test. The trace replays the same input on its transition table. Passing a finite sieve still allows composite numbers.</p>
+            <pre class="skline" id="wheelCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/sieve_states.md">Why these state counts are minimal</a>
+        </section>
         <section class="logicLab" id="prime-links" aria-labelledby="linkTitle">
           <h2 id="linkTitle">How many primes can a moving interval guarantee?</h2>
           <p>Move the open interval (7y/8, y) to the right. A new prime enters just after y passes it. Try the last shortfall, then the next prime.</p>

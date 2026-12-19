@@ -2237,3 +2237,39 @@ Equal (Latest Seen) 37 1 0 f x →* f x
 窗子往右移动时，刚刚越过一个素数，它才从右边进入。到下一个素数恰好成为右端点时，期间只可能有素数从左边离开。因此只要检查这些最容易少一个的时刻，再证明更远处也一直够数。要求两个素数时，最后一次不够是 131。要求三个时，这个数变成 137。
 
 [切换所需个数](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-links) · [前 16 个临界值和无限范围的证明](../../research/prime_links.md)。这里用小数值演示。实际程序把大数按位成对读入，用 16 个状态完成同一个比较。
+
+<a id="sieve-states"></a>
+## 53 · 多查一个数，反而少记一些
+
+```text
+R0 = [a b c d e f g] a
+R1 = [a b c d e f g] b
+R2 = [a b c d e f g] c
+R3 = [a b c d e f g] d
+R4 = [a b c d e f g] e
+R5 = [a b c d e f g] f
+R6 = [a b c d e f g] g
+StartBit = [b r] b (r R3) Zero
+ReadBit  = [b r j] r (b (j R4 R1 R5 R2 R6 R3 R0) (j R0 R4 R1 R5 R2 R6 R3))
+Close    = [j] j K K K Zero K Zero Zero
+```
+
+检查 n、n + 2、n + 6，三者都不能是 2 或 7 的倍数。把 n 写成二进制，从最右边读起。每个 1 交给程序时写成 `K`，每个 0 写成 `Zero`。这里只用二进制安排输入顺序。
+
+`R0` 到 `R6` 是七个位置。给它们七个选项，就各自取出对应的一个。`StartBit` 读到 0 立刻拒绝，因为 n 是偶数。读到 1 就从 `R3` 开始。此后 `ReadBit` 根据读到的数字选择一行，再用当前位置选出下一站。最后 `Close` 只接受位置 0、1、2、4。
+
+| n | 读入顺序 | 位置 | 结果 |
+|---|---|---|---|
+| 29 | 1 0 1 1 1 | 3 → 5 → 3 → 2 → 5 | 35 是 7 的倍数 |
+| 31 | 1 1 1 1 1 | 3 → 2 → 5 → 3 → 2 | 31、33、37 都通过 |
+
+```text
+StartBit Zero Close 1 0 f x →* x
+StartBit K (ReadBit K Close) 1 0 f x →* f x
+StartBit K (ReadBit Zero (ReadBit K (ReadBit K (ReadBit K Close)))) 1 0 f x →* x
+StartBit K (ReadBit K (ReadBit K (ReadBit K (ReadBit K Close)))) 1 0 f x →* f x
+```
+
+为什么是这七个位置？把 n 加上 5，再看除以 7 的余数。原来三个数都避开 7 的倍数，恰好等于这个余数属于 0、1、2、4。把这四个数加倍再取余数，得到 0、2、4、1，仍是同一组。正是这个特点，让每读一位都能复用这七个位置。[逐步推导](../../research/sieve_states.md#seven-positions-for-the-lesson)
+
+加上开始和拒绝，共九种状态。如果只查 n 和 n + 2，同一读法却至少要 23 种状态。[动手切换](https://tertiozhang.github.io/algebra-in-sk/#numbers/sieve-states)。通过筛选的 33 仍然能被 3 整除，所以通过不代表是素数。

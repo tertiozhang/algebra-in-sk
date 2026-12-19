@@ -33,6 +33,7 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("prime-bridge"));
   assert.ok(ids.has("prime-affine"));
   assert.ok(ids.has("prime-monomials"));
+  assert.ok(ids.has("sieve-states"));
   assert.ok(ids.has("prime-links"));
   assert.ok(ids.has("dual-goals"));
   assert.ok(ids.has("linear-check"));
@@ -54,6 +55,21 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("strict-means"));
   assert.ok(ids.has("proof-words"));
   assert.ok(ids.has("hidden-proof"));
+}
+
+{
+  const {run}=Symbolic.sieveStates(SK_NUMBERS);
+  const counts=[[13,9],[12,23],[11,23],[11,9],[11,23],[11,9],[11,23]];
+  for(let id=0;id<7;id++)for(const n of [0,1,7,9,13,15,31,126,255,65535]){
+    const high=run(id,n,false),low=run(id,n,true);
+    assert.equal(high.pass,low.pass);
+    assert.equal(low.counts.join(","),counts[id].join(","));
+    assert.equal(low.bits,[...high.bits].reverse().join(""));
+    assert.equal(low.trace.length,low.bits.length+1);
+  }
+  assert.equal(run(1,15,true).pass,true);
+  assert.equal(run(3,15,true).pass,false);
+  assert.throws(()=>run(1,-1,false),/sieve/);
 }
 
 {

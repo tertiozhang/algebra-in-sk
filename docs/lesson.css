@@ -1715,3 +1715,12 @@
 #linkResult.enough{background:#e3f6ef;color:#104f40}
 #linkPrimes{margin:.6rem 0;font-variant-numeric:tabular-nums}
 #linkCost{font-size:.92rem}
+
+#wheelCounts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;max-width:32rem}
+#wheelCounts div{background:#f5f6fb;border:1px solid transparent;color:#536079;padding:.8rem;border-radius:.65rem;font-size:.91rem}
+#wheelCounts strong{display:block;font-size:1.22rem;margin-top:.3rem}
+#wheelCounts .active{background:#efefff;border-color:#8680ef;color:#4338ca}
+#wheelN{display:block;width:min(100%,32rem);margin:1rem 0;accent-color:#4338ca}
+#wheelAnswer{border-radius:.6rem;padding:.85rem;background:#fff1e5;color:#743514;font-weight:600}
+#wheelAnswer.pass{background:#e3f6ef;color:#104f40}
+#wheelTrace,#wheelRead{overflow-wrap:anywhere}
