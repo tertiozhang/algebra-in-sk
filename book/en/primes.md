@@ -4059,3 +4059,42 @@ If $x$ were odd, the first two rows would demand both 0 and 1 on division by 3. 
 Keep the last pair at positions 5 and 11. Cross out the first, second, third or fourth row in turn. Starts 1, 3, 4 and 6 each violate only the corresponding crossed-out row. All four clues matter. Whenever the only primes dividing the gaps are 2 and 3, at most four shared-factor clues suffice to keep every solution, however many clues we started with. [Why exactly four?](../../research/pair_clues.md#a-sharp-limit-on-how-many-positive-clues-matter)
 
 [Change the last pair](https://tertiozhang.github.io/algebra-in-sk/#numbers/pair-clues) · [Two choices versus three](../../research/pair_clues.md)
+
+<a id="prime-blocks"></a>
+## 98 · Do eleven ways produce eleven numbers?
+
+```text
+I = S K K
+B = S (K S) K
+0 = K I
+1 = I
+Next = S B
+Add = B S (B B)
+T = S (K (S I)) K
+D = K 0
+Le = [a b] a T 0 (b T D) (K K) 0
+```
+
+Use the natural number notation from the opening lessons. Starting at 1, apply `Next` once for each extra step. For example, `3 = Next (Next 1)`. Add a block from right to left, placing 0 at the end so even a singleton follows the same rule. If the sum is at most 15, `Le` chooses 1. Otherwise it chooses 0. The final `f x` lets us see 1 use `f` once and 0 use it zero times.
+
+```text
+Le (Add 3 (Add 5 (Add 7 0))) 15 1 0 f x →* f x
+Le (Add 5 (Add 7 (Add 11 0))) 15 1 0 f x →* x
+```
+
+Write **2, 3, 5, 7, 11, 13** in a row. Take a nonempty block without skipping any numbers. Keep sums up to and including 15.
+
+| Length | Sums kept | Ways |
+| --- | --- | --- |
+| One | 2, 3, 5, 7, 11, 13 | 6 |
+| Two | 5, 8, 12 | 3 |
+| Three | 10, 15 | 2 |
+| Four or more | Even the smallest sum is 17 | 0 |
+
+Use `Add` to combine all the ones and zeros. We get 11. But 5 occurs twice, once alone and once as 2 plus 3. So **eleven ways give ten numbers, nine of them exactly once**.
+
+For comparison change only the last number from 13 to 15, which is composite. Every row keeps its count. Now 15 occurs on its own and as 3 plus 5 plus 7. Only nine numbers appear and just seven appear once.
+
+When averaging the number of ways, include the targets with zero ways in the denominator. Both lists give 11 divided by 15. To count how many targets occur, we also need to know which sums coincide.
+
+[Proof and numerical checks](../../research/prime_blocks.md) · [Replay the calculations](../../research/prime_blocks.py)
