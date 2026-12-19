@@ -2309,3 +2309,43 @@ Read `r (l z)` as keeping the right pair 4, 6 and then the left point 4. Reverse
 At seven points something changes. One tightest pattern is 0, 2, 6, 8, 12, 18, 20. Remove any one point and the six remaining marks span at least 18. Yet six points can fit in a span of 16. The only other tightest seven-point pattern is its reflection and has the same problem.
 
 [Open the demo](https://tertiozhang.github.io/algebra-in-sk/#numbers/nested-tuples), change the extra span from 0 to 2 and place the points in sequence. [Why do two branches suffice, and how much room do we need through 50 points?](../../research/nested_tuples.md)
+
+<a id="tuple-extensions"></a>
+## 55 · Add the same points to both rulers
+
+```text
+ReadCell   = [a b r m c] a (r (b m K) c) (r m (Next c))
+BothHere   = ReadCell K K
+FirstOnly  = ReadCell K Zero
+SecondOnly = ReadCell Zero K
+Neither    = ReadCell Zero Zero
+Finish     = [m c] m c Zero
+HoleCost   = [w] w Zero Zero
+Probe3     = BothHere (Neither (FirstOnly Finish))
+Back3      = BothHere (Neither (SecondOnly Finish))
+Back5      = BothHere (FirstOnly (BothHere (Neither (Neither Finish))))
+```
+
+Keep the [previous rule](#nested-tuples). Every prime must have at least one unused remainder. Mark 0, 2, 12 on the first ruler and 0, 6, 12 on the second. Add identical new marks to both. How few marks can rule out the first pattern while keeping the second admissible?
+
+Start with remainders on division by 3. Use `K` for present and `Zero` for absent.
+
+| Remainder | First | Second | Operator |
+|---|---|---|---|
+| 0 | Yes | Yes | BothHere |
+| 1 | No | No | Neither |
+| 2 | Yes | No | FirstOnly |
+
+`ReadCell` remembers two things. The flag m records whether the first ruler has a remainder of its own. The count c measures how many holes the first ruler has. The continuation r handles the rows left to read. If we found a private remainder, we can fill every hole on the first ruler while leaving that remainder missing on the second. Otherwise `Finish` returns 0, meaning that this prime cannot separate the patterns in this direction.
+
+```text
+HoleCost Probe3 f x →* f x
+HoleCost Back3 f x →* x
+HoleCost Back5 f x →* f (f x)
+```
+
+The first line returns 1. Add 16. Its remainder is 1, so the first ruler covers all three remainders and the second still lacks 2. The second ruler has only even marks and four points, too few to cover any larger prime.
+
+Swap the rulers. The second line says that 3 cannot help. Try 5. The original second ruler covers 0, 1, 2 and the original first covers only 0, 2. The third line returns 2. Adding 18 and 24 fills remainders 3 and 4, leaving the original first ruler short of 1. One new mark cannot suffice. Neither 2 nor 3 can block the original second ruler alone, and four marks cannot cover five remainders.
+
+[Swap the rulers](https://tertiozhang.github.io/algebra-in-sk/#numbers/tuple-extensions) · [How to keep every other prime safe](../../research/tuple_extensions.md)

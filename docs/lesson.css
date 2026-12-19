@@ -1732,3 +1732,10 @@
 #growStep{display:block;width:min(100%,33rem);margin:1rem 0;accent-color:#4338ca}
 #growAnswer{border-radius:.6rem;padding:.85rem;background:#fff1e5;color:#743514;font-weight:600}
 #growAnswer.pass{background:#e3f6ef;color:#104f40}
+
+#extGoal,#extAdd{font-weight:650}
+#extStage{display:block;width:min(100%,33rem);margin:1rem 0;accent-color:#4338ca}
+#extSwap{height:1.1rem;width:1.1rem;accent-color:#4338ca}
+#extAnswer{display:grid;gap:.55rem;line-height:1.5}
+#extFirst,#extSecond{background:#e3f6ef;color:#104f40;padding:.8rem;border-radius:.6rem}
+#extFirst.blocked{background:#fff1e5;color:#743514}

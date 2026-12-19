@@ -2309,3 +2309,43 @@ Fork Dead Dead l r z I x →* x
 到了七个点，情况不同。最紧凑的一种排法是 0、2、6、8、12、18、20。无论去掉哪个点，剩下六个点的跨度至少是 18。可是六个点本来能放进跨度 16。另一种最紧凑的七点排法是它的镜像，同样走不通。
 
 [打开演示](https://tertiozhang.github.io/algebra-in-sk/#numbers/nested-tuples)，将每一步允许多出的跨度从 0 改成 2，试着逐个放点。[为什么只试两端就够了？到五十个点要多留多少？](../../research/nested_tuples.md)
+
+<a id="tuple-extensions"></a>
+## 55 · 同样添一个点，谁先出局
+
+```text
+ReadCell   = [a b r m c] a (r (b m K) c) (r m (Next c))
+BothHere   = ReadCell K K
+FirstOnly  = ReadCell K Zero
+SecondOnly = ReadCell Zero K
+Neither    = ReadCell Zero Zero
+Finish     = [m c] m c Zero
+HoleCost   = [w] w Zero Zero
+Probe3     = BothHere (Neither (FirstOnly Finish))
+Back3      = BothHere (Neither (SecondOnly Finish))
+Back5      = BothHere (FirstOnly (BothHere (Neither (Neither Finish))))
+```
+
+沿用[上一节](#nested-tuples)的规则。每个素数都必须留有至少一种没被占用的余数。拿两把尺子，第一把标上 0、2、12，第二把标上 0、6、12。给两把尺子添上相同的新点，让第一把出局，第二把仍然可用。最少要添几个？
+
+先看除以 3 的余数。用 `K` 表示有，`Zero` 表示没有。
+
+| 余数 | 第一把 | 第二把 | 算子 |
+|---|---|---|---|
+| 0 | 有 | 有 | BothHere |
+| 1 | 没有 | 没有 | Neither |
+| 2 | 有 | 没有 | FirstOnly |
+
+`ReadCell` 记两件事。m 记录是否见过第一把独有的余数，c 数第一把还有多少空位。r 负责处理剩余各行。若见过独有的余数，就能补齐第一把的空位，让第二把仍然缺着那个独有的余数。若没见过，`Finish` 返回 0，表示这个素数不能用来区分。
+
+```text
+HoleCost Probe3 f x →* f x
+HoleCost Back3 f x →* x
+HoleCost Back5 f x →* f (f x)
+```
+
+第一行得到 1。添上 16，它除以 3 余 1。第一把占齐三种余数，第二把还缺 2。第二把的点都是偶数，只有四个点，更大的素数也不可能被占满。
+
+反过来，第二行说 3 这个素数帮不上忙。换成 5，原来第二把占了 0、1、2，第一把只占了 0、2。第三行得到 2。给两边都添 18、24，分别补上余数 3、4，原来第一把仍缺 1。只添一个点不行，因为除以 2 或 3 都不能单独淘汰原来第二把，四个点也占不满五种余数。
+
+[交换两把尺子](https://tertiozhang.github.io/algebra-in-sk/#numbers/tuple-extensions) · [为什么能保证其他素数不会捣乱](../../research/tuple_extensions.md)

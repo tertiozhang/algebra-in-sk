@@ -3131,6 +3131,28 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="tuple-extensions" aria-labelledby="extTitle">
+          <h2 id="extTitle">When do two patterns part ways?</h2>
+          <p>Add the same new positions to both patterns. Make the first cover every remainder for some prime while the second still misses at least one for every prime.</p>
+          <div class="logicInputs">
+            <label>Shared span <select id="extCase"><option value="0">12</option><option value="1">24</option><option value="2">120</option><option value="3">840</option></select></label>
+            <label><input id="extSwap" type="checkbox"> Reverse the goal</label>
+          </div>
+          <p id="extGoal"></p>
+          <label for="extStage">Positions added · <output id="extCount"></output></label>
+          <input id="extStage" type="range" min="0" max="1" value="1" step="1">
+          <div id="extAnswer" role="status">
+            <div id="extAdd"></div>
+            <div id="extFirst"></div><div id="extSecond"></div>
+          </div>
+          <p id="extSteps"></p>
+          <details><summary>What did the SK term find?</summary>
+            <p id="extHoles"></p>
+            <p>The host builds residue tables and turns the selected remainders into actual positions. The minimum counts positions added. It puts no limit on how far away they are.</p>
+            <pre class="skline" id="extCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/tuple_extensions.md">The shortest witness and an exact test for future equivalence</a>
+        </section>
         <section class="logicLab" id="nested-tuples" aria-labelledby="growTitle">
           <h2 id="growTitle">Can an optimal pattern grow one point at a time?</h2>
           <p>These patterns leave at least one residue unused for every prime. Each has the smallest possible final span for its size. Can every earlier stage be just as tight?</p>

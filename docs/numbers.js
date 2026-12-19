@@ -4950,6 +4950,36 @@
   })();
 
   (() => {
+    const {run,search,mods}=Symbolic.tupleExtensions(SK_NUMBERS);
+    const ui=id=>el("ext"+id);
+    function draw(){
+      const {a,b,p,count,holes,added,steps}=run(Number(ui("Case").value),ui("Swap").checked);
+      const slider=ui("Stage");
+      slider.max=count;
+      slider.value=count;
+      ui("Goal").textContent="Minimum · "+count+" new position"+(count===1?"":"s")+" · Compare remainders modulo "+p;
+      ui("Steps").textContent=steps.toLocaleString("en-US")+" S/K reductions. Try moving the slider back one step.";
+      ui("Holes").textContent="SK chose the prime "+p+" and the missing remainders "+holes.join(", ")+".";
+      function frame(){
+        const kept=added.slice(0,Number(slider.value));
+        ui("Count").textContent=kept.length+" of "+count;
+        ui("Add").textContent=kept.length?"Add to both · "+kept.join(", "):"No additions yet";
+        for(const [key,row] of [["First",a],["Second",b]]){
+          const used=mods([...row,...kept],p),failed=used.size===p;
+          const free=Array.from({length:p},(_,i)=>i).filter(x=>!used.has(x));
+          ui(key).textContent="{"+row.join(", ")+"} · "+(failed?"Blocked · all remainders covered":"Still admissible · missing "+free.join(", "));
+          ui(key).classList.toggle("blocked",failed);
+        }
+      }
+      slider.oninput=frame;
+      frame();
+    }
+    ui("Case").onchange=ui("Swap").onchange=draw;
+    ui("Code").textContent="Search := "+search;
+    draw();
+  })();
+
+  (() => {
     const {run,cases,fork}=Symbolic.nestedTuples(SK_NUMBERS);
     const ui=id=>el("grow"+id);
     cases.forEach(({xs},i)=>ui("Case").add(new Option(xs.length+" points"+([" · A"," · B",""," · A"," · B"][i]),i)));
