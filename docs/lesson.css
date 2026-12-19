@@ -1751,3 +1751,9 @@
 
 #recipSum { padding:.9rem; border-radius:.55rem; background:#eeedff; color:#383496; font:1.2rem/1.65 Georgia,serif; overflow-wrap:anywhere }
 #three-reciprocals .logicInputs label { flex-wrap:wrap; max-width:100% }
+
+#pcashAnswer { padding:.85rem; border-radius:.55rem; background:#eeedff; color:#383496; font-weight:600 }
+#pcashAmount { width:100%; accent-color:#5146c7; display:block; margin:.65rem 0 }
+#pcashCheck { margin-top:1rem }
+#pcashBag { font:1.2rem/1.5 Georgia,serif }
+#prime-coins .logicInputs label { flex-wrap:wrap; max-width:100% }

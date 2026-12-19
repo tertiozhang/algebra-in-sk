@@ -2474,3 +2474,43 @@ So 4/5 = 1/2 + 1/5 + 1/10. In tenths of a cake, the pieces give 5 plus 2 plus 1.
 Move 5 and 6 one step farther apart on each side. Their sum stays the same. Their product falls from 30 to 28, so p drops by 8. For example, 4/101 = 1/28 + 1/404 + 1/707. No choice of slices can bring the largest count below 707. The absence of 103 only rules out these first two sizes. A larger choice works, since 4/103 = 1/28 + 1/412 + 1/1442.
 
 [Try another band](https://tertiozhang.github.io/algebra-in-sk/#numbers/three-reciprocals)
+
+<a id="prime-coins"></a>
+## 59 · Which prime coins can we put away?
+
+```text
+Yes     = K
+No      = K (S K K)
+Ticket  = [u z v] v u
+Done    = [p b y z] p (y end) z
+TryOne  = [r p b y z] r (p No) b ([u] y (skip u)) (b z ([v] r (p Yes) v ([u] y (keep u)) z))
+PickBag    = [n p b] n TryOne Done p (b Ticket K) (S K K) fail
+Need19    = [a c d e] a Yes (c (d e No) No)
+```
+
+Take one denomination for every prime starting at 19. Use as many coins of each kind as you like. You can make 64 but you cannot make 63. A single coin cannot do it since 63 is composite. Two odd coins give an even sum. Three coins start at 19 + 19 + 19. The possible increases of 4, 10, 12 and more cannot supply the missing 6. Four coins already cost too much.
+
+If we can make every total from 64 through 82, we can make every larger total. There are exactly 19 numbers in that interval. Add a 19 coin to each to get the next interval. So this short check suffices.
+
+To keep 64 = 23 + 41, 65 = 19 + 23 + 23 and 68 = 31 + 37, we must retain 19, 23, 31, 37 and 41. Each of these three totals has only one representation. Try those five denominations from 64 through 82. Four totals are missing.
+
+| Total | With 29 | One way without 29 |
+|---:|---|---|
+| 66 | 29 + 37 | 47 + 19 |
+| 67 | 29 + 19 + 19 | 67 |
+| 70 | 29 + 41 | 47 + 23 |
+| 71 | 29 + 19 + 23 | 71 |
+
+Without 29, the totals 67, 70 and 71 force us to add 67, 47 and 71 respectively. These also cover 66. Let a, c, d and e ask whether to include 29, 47, 67 and 71. `Need19` says that taking a suffices. Otherwise we need all of c, d and e.
+
+Give `PickBag` the number of questions, the condition and a budget for extra denominations. `Ticket` adds one ticket. `TryOne` first tries skipping a coin. If that fails it spends a ticket to take it. `Done` checks the condition after the last question. The symbols `skip`, `keep`, `end` and `fail` make the answer readable.
+
+```text
+PickBag 4 Need19 0 →* fail
+PickBag 4 Need19 1 →* keep (skip (skip (skip end)))
+PickBag 4 Need19 3 →* skip (keep (keep (keep end)))
+```
+
+No tickets means failure. One ticket buys 29, for a minimum of six denominations. With three tickets, the program first finds a route without 29. Once we have a feasible answer, trying a smaller budget can tell us whether it is optimal. We count denominations, so any number of copies of the same coin costs just one ticket.
+
+[Change the budget](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-coins) · [Why 83 matters when starting at 79](../../research/prime_coins.md)

@@ -4950,6 +4950,33 @@
   })();
 
   (() => {
+    const {run,find}=Symbolic.primeCoins(SK_NUMBERS);
+    const ui=id=>el("pcash"+id);
+    function draw(){
+      const {p,f,core,targets,steps,extra,bags}=run(Number(ui("Index").value),Number(ui("Cost").value));
+      ui("Core").textContent="Last gap · "+f+". Required coins · "+core.join(", ")+".";
+      ui("Answer").textContent=extra?"SK adds "+extra.join(", ")+" · "+(core.length+extra.length)+" denominations in all.":"No selection fits. Increase the allowance.";
+      ui("Check").hidden=!extra;
+      ui("Steps").textContent=steps.toLocaleString("en-US")+" S/K reductions for "+targets.length+" remaining totals.";
+      ui("Rule").textContent="Make every amount from "+(f+1)+" to "+(f+p)+". Adding "+p+" repeatedly then covers every larger amount. Removing coins cannot fill the gap at "+f+".";
+      if(!extra)return;
+      const slider=ui("Amount");
+      slider.min=f+1;
+      slider.max=f+p;
+      slider.value=targets[0];
+      function show(){
+        ui("Value").textContent=slider.value;
+        ui("Bag").textContent=slider.value+" = "+bags[Number(slider.value)].join(" + ");
+      }
+      slider.oninput=show;
+      show();
+    }
+    ui("Code").textContent="Find := "+find;
+    ui("Index").onchange=ui("Cost").onchange=draw;
+    draw();
+  })();
+
+  (() => {
     const {run,width,limit,build}=Symbolic.threeReciprocals(SK_NUMBERS);
     const ui=id=>el("recip"+id),band=ui("Band"),size=ui("Size");
     for(let m=4;m<=12;m++)band.add(new Option(limit(m-1)+" < p ≤ "+limit(m),String(m)));

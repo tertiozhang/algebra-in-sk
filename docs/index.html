@@ -3131,6 +3131,28 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="prime-coins" aria-labelledby="pcashTitle">
+          <h2 id="pcashTitle">Which prime coins can we put away?</h2>
+          <p>Start with every prime coin from p upwards. Keep the last unreachable amount unchanged. Each denomination can be used as often as you like.</p>
+          <div class="logicInputs">
+            <label>First prime <select id="pcashIndex"><option value="0">17</option><option value="1" selected>19</option><option value="2">23</option><option value="3">29</option></select></label>
+            <label>Extra denominations allowed <select id="pcashCost"><option>0</option><option selected>1</option><option>2</option><option>3</option><option>4</option></select></label>
+          </div>
+          <p id="pcashCore"></p>
+          <div role="status" id="pcashAnswer"></div>
+          <div id="pcashCheck">
+            <label for="pcashAmount">Try a total · <output id="pcashValue"></output></label>
+            <input type="range" id="pcashAmount" min="64" max="82" value="66">
+            <p id="pcashBag"></p>
+          </div>
+          <p id="pcashSteps"></p>
+          <details><summary>Why is a short interval enough?</summary>
+            <p id="pcashRule"></p>
+            <p>The host finds the required coins and compiles the remaining choices into a condition. SK searches for a selection within budget, trying omission first. The browser rebuilds the sums independently. Reduce the budget to test minimality.</p>
+            <pre class="skline" id="pcashCode"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_coins.md">Why a dispensable coin can occur in every smallest set</a>
+        </section>
         <section class="logicLab" id="three-reciprocals" aria-labelledby="threeTitle">
           <h2 id="threeTitle">How small can the largest denominator be?</h2>
           <p>Write 4/p as three unit fractions. Pick a band of primes and see which ones can reach its first few possible denominator sizes.</p>

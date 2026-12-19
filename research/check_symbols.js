@@ -33,6 +33,7 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("prime-bridge"));
   assert.ok(ids.has("prime-affine"));
   assert.ok(ids.has("prime-monomials"));
+  assert.ok(ids.has("prime-coins"));
   assert.ok(ids.has("three-reciprocals"));
   assert.ok(ids.has("sieve-cutoff"));
   assert.ok(ids.has("sieve-limit"));
@@ -60,6 +61,21 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("strict-means"));
   assert.ok(ids.has("proof-words"));
   assert.ok(ids.has("hidden-proof"));
+}
+
+{
+  const {run}=Symbolic.primeCoins(SK_NUMBERS);
+  for(let i=0;i<4;i++)for(let budget=0;budget<=4;budget++){
+    const r=run(i,budget),need=[1,1,2,4][i];
+    assert.equal(r.f,[49,63,65,85][i]);
+    assert.ok(r.steps>0);
+    assert.equal(r.extra===null,budget<need);
+    if(!r.extra)continue;
+    assert.ok(r.extra.length<=budget);
+    for(let n=r.f+1;n<=r.f+r.p;n++)assert.equal(r.bags[n].reduce((a,b)=>a+b,0),n);
+    if(budget===need)assert.equal(r.extra.join(","),["47","29","47,59","47,53,59,79"][i]);
+  }
+  assert.throws(()=>run(1,-1),/coin search/);
 }
 
 {
