@@ -17,6 +17,7 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
     assert.ok(!ids.has(name),"Duplicated HTML id "+name);
     ids.add(name);
   }
+  assert.ok(ids.has("gap-sums"));
   assert.ok(ids.has("prefix-meet"));
   assert.ok(ids.has("digit-neighbors"));
   assert.ok(ids.has("prime-memory"));
@@ -67,6 +68,32 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("strict-means"));
   assert.ok(ids.has("proof-words"));
   assert.ok(ids.has("hidden-proof"));
+}
+
+{
+  const {run}=Symbolic.gapSums(SK_NUMBERS);
+  for(const [i,want] of [24,31,48,123].entries()){
+    const {k,weights}=SK_NUMBERS.gapSums.cases[i];
+    const sums=[[0,0]];
+    for(const [j,w] of weights.entries()){
+      const values=new Set(sums.map(s=>s[0]));
+      let v=1;
+      while(values.has(v))v++;
+      assert.equal(w,v);
+      for(const [x,bits] of [...sums]){
+        let ok=true;
+        for(let d=1;d<=Math.min(k,j);d++)if(d!==k-1&&(bits&(1<<(j-d))))ok=false;
+        if(ok)sums.push([x+w,bits|(1<<j)]);
+      }
+    }
+    for(const s of [0,1]){
+      const r=run(i,s);
+      assert.equal(r.value,want);
+      assert.equal(r.j-r.i,s?2*k+1:k-1);
+      assert.equal(r.cost,5*want+17);
+    }
+  }
+  assert.throws(()=>run(0,2),/Invalid gap/);
 }
 
 {

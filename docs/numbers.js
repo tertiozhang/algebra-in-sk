@@ -4950,6 +4950,28 @@
   })();
 
   (() => {
+    const {run}=Symbolic.gapSums(SK_NUMBERS);
+    const menu=el("gs33Rule");
+    SK_NUMBERS.gapSums.cases.forEach(({k},i)=>{
+      menu.add(new Option((k-1)+" or at least "+(k+1),String(i)));
+    });
+    menu.value="3";
+    let side=0;
+    function draw(){
+      const index=+menu.value;
+      const {i,j,first,second,x,y,z,value,cost}=run(index,side);
+      el("gs33Sum").textContent=first+" + "+second+" = "+value;
+      el("gs33Gap").textContent="Positions "+i+" and "+j+" are "+(j-i)+" places apart.";
+      el("gs33Steps").textContent=side?"("+z+" + "+y+") + "+x:""+z+" + ("+y+" + "+x+")";
+      el("gs33Cost").textContent=cost+" SK steps · "+value+" applications of f";
+      el("gs33Weights").textContent="Weights in order · "+SK_NUMBERS.gapSums.cases[index].weights.join(", ");
+    }
+    menu.onchange=()=>{side=0;draw();};
+    el("gs33Flip").onclick=()=>{side=1-side;draw();};
+    draw();
+  })();
+
+  (() => {
     const {run}=Symbolic.prefixMeet(SK_NUMBERS);
     const menu=el("pm32Choice"),next=el("pm32Next"),reset=el("pm32Reset");
     SK_NUMBERS.prefixMeet.cases.forEach(({p,q,x,y},i)=>{

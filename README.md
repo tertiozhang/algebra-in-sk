@@ -462,6 +462,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [How long can the wait for a coprime integer be?](book/en/natural-numbers.md#how-long-can-the-wait-for-a-coprime-integer-be) Join neighboring gaps and find the endpoints of a longest run. [Change the new prime](https://tertiozhang.github.io/algebra-in-sk/#numbers/coprime-gaps)
 
+[Two pairs, one sum](book/en/natural-numbers.md#gap-sums) A distance rule forces the weights. A formal pair search exposes an addition law. [Mean and typical representation counts](research/gap_sums.md) · [Swap cards](https://tertiozhang.github.io/algebra-in-sk/#numbers/gap-sums)
+
 [Can seven totals reveal seven piles?](book/en/natural-numbers.md#can-seven-totals-reveal-seven-piles) Applying one SK operation twice makes every pile visible. Keeping only parity hides eight layouts behind each report. Replace three of the seven readings to recover them. [Change a pile](https://tertiozhang.github.io/algebra-in-sk/#numbers/line-sums) · [Proof and search](research/line_sums.md)
 
 [Can one operation draw a line and find an intersection?](book/en/natural-numbers.md#can-one-operation-draw-a-line-and-find-an-intersection) Three marks on a dial define seven lines. Feed two answers straight back into the same SK term to recover a point or an entire line. [Try the dial](https://tertiozhang.github.io/algebra-in-sk/#numbers/cyclic-plane) · [Proof and search](research/cyclic_plane.md)
@@ -783,7 +785,7 @@ In the [solver's notation](research/equation_holes.md#what-a-name-means), an **u
 
 Try `python3 -B research/synthesize.py k 'k=K' --body 1 --all`. Only `k = K` survives. Here `k` is an unknown operator and `K` is a primitive. In a query where `k` is undeclared, it is a free variable.
 
-`verify.py` runs 402 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 403 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

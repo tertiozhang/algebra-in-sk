@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=primes14">
-  <script defer src="actions.js?v=primes14"></script>
-  <script defer src="symbols.js?v=primes14"></script>
-  <script defer src="numbers.js?v=primes14"></script>
-  <script defer src="atlas.js?v=primes14"></script>
+  <link rel="stylesheet" href="lesson.css?v=primes15">
+  <script defer src="actions.js?v=primes15"></script>
+  <script defer src="symbols.js?v=primes15"></script>
+  <script defer src="numbers.js?v=primes15"></script>
+  <script defer src="atlas.js?v=primes15"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -3130,6 +3130,25 @@ End reading = Ends d (L−d) R</div>
             <pre class="skline" id="mqCode"></pre>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
+        </section>
+        <section class="logicLab" id="gap-sums" aria-labelledby="gs33Title">
+          <h2 id="gs33Title">Two pairs, one sum</h2>
+          <p>Write a row of weights. Each new weight is the smallest positive number you cannot yet make. Each position can be picked once. The rule below limits the distance between any two picks.</p>
+          <label>Allowed distances
+            <select id="gs33Rule"></select>
+          </label>
+          <div id="gs33Report" role="status">
+            <strong id="gs33Sum"></strong>
+            <p id="gs33Gap"></p>
+            <p id="gs33Steps"></p>
+            <small id="gs33Cost"></small>
+          </div>
+          <button type="button" id="gs33Flip">Switch pairs</button>
+          <details><summary>Where do the weights come from?</summary>
+            <p id="gs33Weights"></p>
+            <p>The number in parentheses is expanded using the recurrence. The browser runs both additions with S and K. A host search found the pairs by matching coefficients. A separate counting proof explains when the average number of representations grows exponentially.</p>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/gap_sums.md">Pair search and the counting proof</a>
+          </details>
         </section>
         <section class="logicLab" id="prefix-meet" aria-labelledby="pm32Title">
           <h2 id="pm32Title">One number in two bases</h2>

@@ -13580,3 +13580,37 @@ Restore 3 (Mod 3 (Mix More)) ⇓ [2, 1, 0, 2, 1, 2, 1]
 **Could we get away with changing only two questions?** Draw the line through the two points you ask about. At each point off that line, switch 0 to 1 or 1 to 0. Both point readings stay the same. So does the parity of every line. Even keeping all seven line readings would leave the layouts indistinguishable. A plan that works for every group size therefore needs at least three direct point readings.
 
 [Change a pile](https://tertiozhang.github.io/algebra-in-sk/#numbers/line-sums) · [Run the experiment](../../research/line_sums.py) · [Find all the working plans](../../research/line_sums.md)
+
+<a id="gap-sums"></a>
+
+## When can you swap two cards for two others?
+
+```text
+I := S K K       B := S (K S) K
+1 := I           N := S B          2 := N 1     3 := N 2    …
+A := B S (B B)   m + n := A m n
+
+A z (A y x) f u  →*  z f (y f (x f u))
+A (A z y) x f u  →*  z f (y f (x f u))
+```
+
+Start at `u`. Do the action `f` first `x` times, then `y` times, then `z` times. You can group either two neighboring runs together. This is **associativity of addition**. Let's use it in a card game.
+
+Lay out a row of cards. Pick each card at most once. The positions of any two picks must differ by 11 or by at least 13. On each new card write the smallest positive number you cannot yet make.
+
+No two of the first 11 cards can go together, so they read 1 through 11. Card 12 reads 12. Now cards 1 and 12 can go together, making 13. So card 13 reads **14**.
+
+| Position | 2 | 14 | 15 | 26 | 27 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Number on card | 2 | 15 | 17 | 106 | 121 |
+
+Cards 26 and 15 are 11 places apart. Cards 27 and 2 are 25 places apart. Both pairs are legal.
+
+```text
+106 + 17  =  106 + (15 + 2)  =  123
+121 +  2  =  (106 + 15) + 2  =  123
+```
+
+Substitute `z = 106`, `y = 15` and `x = 2` in the SK expressions. Each takes 632 steps and applies `f` 123 times. **The expansion only checks the value.** Picking cards 26, 14 and 2 together would break the rule because a distance of 12 is forbidden!
+
+[Switch pairs](https://tertiozhang.github.io/algebra-in-sk/#numbers/gap-sums) · [Replay](../../research/gap_sums.py) · [How common are repeats?](../../research/gap_sums.md)
