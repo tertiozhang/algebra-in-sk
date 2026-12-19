@@ -65,6 +65,26 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const {cover,trial}=Symbolic.successorLamps(SK_NUMBERS);
+  let checks=0;
+  for(let i=0;i<5;i++){
+    const {p,k,q,cells}=cover(i);
+    assert.equal(cells.length,(p-1)*p**(k-1));
+    for(const {a,t,w} of cells){
+      assert.equal((a*t+1)%q,0);
+      assert.ok(trial(i,a,w).every(r=>!r.factor));
+      for(let u=t;u<w;u+=q)assert.ok(trial(i,a,u).some(r=>r.factor));
+      checks+=cells.length;
+    }
+    assert.throws(()=>trial(i,1,p),/trial/);
+  }
+  assert.equal(checks,780);
+  assert.equal(cover(1).cells.find(c=>c.a===5).w,16);
+  assert.ok(trial(1,5,7).some(r=>r.value===8&&r.factor===2));
+  assert.throws(()=>cover(-1),/lamp/);
+}
+
+{
   const {run,cases,scale,bound}=Symbolic.responsePeriod(SK_NUMBERS);
   const gcd=(x,y)=>y?gcd(y,x%y):x;
   const lcm=(x,y)=>x/gcd(x,y)*y;

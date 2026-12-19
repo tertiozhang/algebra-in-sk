@@ -3466,3 +3466,43 @@ EdgeRead (EdgeNeg (ReadExact Lamps30 Lower Lower Lower)) a b c d e f g h i →* 
 如果所有灯都灭呢？比如 4、6、9，原来的 6 既没有提供 4，也没有提供 9。凡是凑齐最高幂的选法，加上或去掉 6 都不影响结果，两种符号正好抵消。以后只追加规则也改变不了这一点。这时灯光不能告诉你原来的最小公倍数。
 
 [看灯光与消去结果](https://tertiozhang.github.io/algebra-in-sk/#numbers/response-period) · [为什么最后一格可靠](../../research/response_period.md)
+
+<a id="successor-lamps"></a>
+## 85 · 只给每个数点一盏灯，能认出素数吗？
+
+```text
+Slot0   = [a b c d] a
+Slot1   = [a b c d] b
+Slot2   = [a b c d] c
+Slot3   = [a b c d] d
+Shift4  = [x] x Slot1 Slot2 Slot3 Slot0
+Dial4   = [n] n Shift4 Slot0 CoverNo CoverNo CoverNo CoverYes
+LampHit = [w a t] w (S (K S) K a t)
+Block4  = LampHit Dial4
+```
+
+想象把所有正整数的名字擦掉，保留整张乘法表。你能认出 1，它乘谁都得到对方。也能认出哪些是素数，它们不能拆成两个都不是 1 的数相乘。可是，哪一个素数是 2？
+
+给每个数 n 配一盏灯。看它后面的数 n + 1。如果能被 4、9、25 这样的素数平方中的任何一个整除，灯就灭。否则灯亮。灯装好以后，只许看灯和做乘法。
+
+先用有名字的数练习。选素数 2，要求 t 不能是 2 的倍数。问 t 和 3t 上的灯能不能一起亮。上面的 Slot0 到 Slot3 是转盘的四个位置。Shift4 转一格，Dial4 看最后是否停在位置 3。LampHit 中的 S (K S) K 实现迭代次数相乘。Block4 返回 hit，说明多走一步恰好回到 0，也就是遇到了 4 的倍数。
+
+```text
+Block4 1 1 hit clear →* clear
+Block4 3 1 hit clear →* hit
+Block4 1 3 hit clear →* hit
+Block4 3 3 hit clear →* clear
+Block4 3 5 hit clear →* hit
+```
+
+t 是奇数，在四格转盘上只能停在 1 或 3。停在 1 时，3t 停在 3。停在 3 时，t 自己已经停在 3。所以总有一盏灯灭。去掉任意一盏，另一盏都可以亮。只检查 4 就足够证明这两盏不能同亮。单次读到 clear 时，还要检查其他素数平方才能确认灯亮。
+
+换成素数 3，要求 t 不能是 3 的倍数。改用九格转盘，可能的位置有 1、2、4、5、7、8。分别拿这六个数乘 t，每个乘数恰好堵住一个位置。
+
+**去掉乘数 5 会怎样？** 原来它堵住位置 7，因为 5 × 7 + 1 = 36。试 t = 7，第一盏灯仍然灭，因为 7 + 1 = 8 能被 4 整除。再试同一位置的下一个数 16。剩下五盏灯对应 17、33、65、113、129，全都不含平方因子。这回成功了。
+
+还有一个难点。会不会换几个乘数，借别的素数平方来帮忙，少于六盏也能保证至少一盏灭？[证明](../../research/successor_lamps.md)排除了这种可能。对素数 p，最少需要 p × (p − 1) 盏。于是 2、6、20 这三个最小数目就分别认出了 2、3、5。
+
+这里讨论的是所有允许的 t。只试到 15，还不能说没有答案。
+
+[试着拿掉一盏灯](https://tertiozhang.github.io/algebra-in-sk/#numbers/successor-lamps)

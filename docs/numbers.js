@@ -4950,6 +4950,58 @@
   })();
 
   (() => {
+    const {cover,trial}=Symbolic.successorLamps(SK_NUMBERS);
+    const ui=name=>el("slp"+name),menu=ui("Case"),grid=ui("Grid");
+    let index,model,chosen;
+    function check(t){
+      const rows=trial(index,chosen.a,t),bad=rows.filter(r=>r.factor);
+      ui("First").setAttribute("aria-pressed",String(t===chosen.t&&chosen.t!==chosen.w));
+      ui("Good").setAttribute("aria-pressed",String(t===chosen.w));
+      ui("Status").textContent="t = "+t+" · "+(bad.length?
+        bad.length+(bad.length===1?" lamp is off. ":" lamps still off. ")+bad[0].value+" is divisible by "+bad[0].factor**model.k+".":
+        (rows.length===1?"The remaining lamp is on.":"All "+rows.length+" remaining lamps are on."));
+      ui("Values").replaceChildren(...rows.map(r=>{
+        const cell=document.createElement("span");
+        cell.textContent=r.a+" × "+t+" + 1 = "+r.value;
+        if(r.factor)cell.className="slpBad";
+        return cell;
+      }));
+    }
+    function remove(cell){
+      chosen=cell;
+      const {a,t,w}=cell;
+      Array.from(grid.children).forEach((b,i)=>b.setAttribute("aria-pressed",String(model.cells[i]===cell)));
+      ui("Hit").textContent="Remove a = "+a+" · "+a+" × "+t+" + 1 = "+(a*t+1)+" was divisible by "+model.q+".";
+      ui("Path").textContent="Only t = "+t+", "+(t+model.q)+", "+(t+2*model.q)+", … can work. "+
+        (w===t?"The first one works.":"Other primes can still block the way.");
+      ui("First").disabled=w===t;
+      check(t);
+    }
+    function show(){
+      index=+menu.value;
+      model=cover(index);
+      const {q,p,k,cells}=model;
+      ui("Rule").textContent="Exclude "+(k===2?"squares":"cubes")+" · "+p+(k===2?"²":"³")+" = "+q+
+        ". Exactly "+cells.length+" multipliers are needed to block all "+cells.length+" possible remainders. Select a tile to remove it.";
+      grid.replaceChildren(...cells.map(cell=>{
+        const b=document.createElement("button");
+        b.type="button";
+        const label=document.createElement("strong"),detail=document.createElement("span");
+        label.textContent="a = "+cell.a;
+        detail.textContent="t ≡ "+cell.t;
+        b.append(label,detail);
+        b.onclick=()=>remove(cell);
+        return b;
+      }));
+      remove(cells.find(c=>c.a===5)||cells[0]);
+    }
+    ui("First").onclick=()=>check(chosen.t);
+    ui("Good").onclick=()=>check(chosen.w);
+    menu.onchange=show;
+    show();
+  })();
+
+  (() => {
     const {run,cases,bound}=Symbolic.responsePeriod(SK_NUMBERS);
     const ui=name=>el("rpd"+name),menu=ui("Case");
     cases.forEach((c,i)=>menu.add(new Option(c.xs.join(", "),String(i))));

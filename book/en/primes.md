@@ -3466,3 +3466,43 @@ On the [nine-position dial](#edge-bound), c means +2. This is the coefficient af
 What if every lamp stays off? In 4, 6, 9 the rule 6 supplies neither 4 nor 9. Every selection reaching the full powers can be paired with the selection that toggles 6. Their signs cancel. Further additions preserve this cancellation. The lamps cannot reveal the old LCM in this case.
 
 [See the lamps](https://tertiozhang.github.io/algebra-in-sk/#numbers/response-period) · [Why the last position works](../../research/response_period.md)
+
+<a id="successor-lamps"></a>
+## 85 · Can one bit per number tell primes apart?
+
+```text
+Slot0   = [a b c d] a
+Slot1   = [a b c d] b
+Slot2   = [a b c d] c
+Slot3   = [a b c d] d
+Shift4  = [x] x Slot1 Slot2 Slot3 Slot0
+Dial4   = [n] n Shift4 Slot0 CoverNo CoverNo CoverNo CoverYes
+LampHit = [w a t] w (S (K S) K a t)
+Block4  = LampHit Dial4
+```
+
+Erase the names of the positive integers and keep the entire multiplication table. You can recognize 1 because it leaves every input unchanged. Primes are the remaining entries that cannot be written as products of two entries other than 1. Which prime is 2?
+
+Give each n a lamp. Look at the next number n + 1. If a prime square such as 4, 9 or 25 divides it, turn the lamp off. Otherwise turn it on. Once the lamps are installed, we can only inspect them and multiply.
+
+Practice with the names visible. Choose the prime 2 and require t to be odd. Can the lamps at t and 3t both be on? Slot0 through Slot3 are four positions on a dial. Shift4 turns it one step. Dial4 checks for position 3. In LampHit the term S (K S) K multiplies iteration counts. A hit means one more step wraps back to zero, so we found a multiple of 4.
+
+```text
+Block4 1 1 hit clear →* clear
+Block4 3 1 hit clear →* hit
+Block4 1 3 hit clear →* hit
+Block4 3 3 hit clear →* clear
+Block4 3 5 hit clear →* hit
+```
+
+An odd t can stop only at 1 or 3. At 1, multiplying by 3 puts us at 3. At 3, t is already there. At least one lamp is off. Remove either lamp and the other can light. Checking 4 alone proves the obstruction. A clear result on one dial still leaves other prime squares to check.
+
+Choose 3 instead and exclude multiples of 3. On a nine-position dial the possible positions are 1, 2, 4, 5, 7 and 8. Use these six numbers as multipliers. Each blocks exactly one position.
+
+**What if we remove multiplier 5?** It blocked position 7 because 5 × 7 + 1 = 36. Try t = 7. The first lamp is still off because 4 divides 7 + 1 = 8. Try the next number at the same position, 16. The five remaining successors are 17, 33, 65, 113 and 129. All are squarefree.
+
+Could fewer than six multipliers work by enlisting other prime squares? The [proof](../../research/successor_lamps.md) rules this out. For a prime p the minimum is p × (p − 1) lamps. The three minima 2, 6 and 20 therefore identify 2, 3 and 5.
+
+The statement concerns all permitted t. Stopping at 15 would have missed the solution.
+
+[Remove a lamp](https://tertiozhang.github.io/algebra-in-sk/#numbers/successor-lamps)

@@ -138,6 +138,7 @@ from transfer_library import terms as transfer_library_terms
 from prime_bridge import terms as prime_bridge_terms
 from prime_affine import terms as prime_affine_terms
 from prime_monomials import terms as prime_monomial_terms
+from successor_lamps import terms as successor_lamps_terms
 from response_period import terms as response_period_terms
 from adaptive_probe import terms as adaptive_probe_terms
 from peak_probe import terms as peak_probe_terms
@@ -580,6 +581,7 @@ if __name__ == "__main__":
     numbers["primeBridge"] = prime_bridge_terms()
     numbers["primeAffine"] = prime_affine_terms()
     numbers["primeMonomials"] = prime_monomial_terms()
+    numbers["successorLamps"] = successor_lamps_terms()
     numbers["responsePeriod"] = response_period_terms()
     numbers["adaptiveProbe"] = adaptive_probe_terms()
     numbers["peakProbe"] = peak_probe_terms()

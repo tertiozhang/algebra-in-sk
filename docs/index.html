@@ -3131,6 +3131,36 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="successor-lamps" aria-labelledby="slpTitle">
+          <h2 id="slpTitle">Can one bit per number tell primes apart?</h2>
+          <p>Every number n has a lamp. It lights up when n + 1 has no square factor above one. Pick a prime p and ask whether all the lamps at a × t can light together for some t not divisible by p.</p>
+          <label>Prime and forbidden power
+            <select id="slpCase">
+              <option value="0">2 · squares</option>
+              <option value="1" selected>3 · squares</option>
+              <option value="2">5 · squares</option>
+              <option value="3">2 · cubes</option>
+              <option value="4">3 · cubes</option>
+            </select>
+          </label>
+          <p id="slpRule"></p>
+          <div id="slpGrid" role="group" aria-label="Choose one blocking multiplier to remove"></div>
+          <div id="slpProof" role="status">
+            <strong id="slpHit"></strong>
+            <p id="slpPath"></p>
+            <div id="slpChoices">
+              <button type="button" id="slpFirst">Try first candidate</button>
+              <button type="button" id="slpGood">Show first solution</button>
+            </div>
+            <p id="slpStatus"></p>
+            <div id="slpValues"></div>
+          </div>
+          <details><summary>What does the SK program check?</summary>
+            <p>Each tile pairs a possible remainder of t with the multiplier that forces a forbidden power of p. SK computes all pairs on a rotating dial. Removing a tile frees one remainder. The browser checks every possible power divisor of the resulting numbers. Switching to cubes changes the lamp rule to exclude cubes instead of squares.</p>
+            <p>The examples show explicit solutions after a deletion. The general proof rules out every smaller obstruction, even one using different multipliers.</p>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/successor_lamps.md">How a yes-or-no label fixes every prime name</a>
+        </section>
         <section class="logicLab" id="response-period" aria-labelledby="rpdTitle">
           <h2 id="rpdTitle">Can odd and even reveal the hidden LCM?</h2>
           <p>Start with a list whose LCM is at most 120. Each test adds one new divisor to the original list. Read only the parity of the coefficient at the new LCM.</p>
