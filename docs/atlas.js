@@ -201,6 +201,7 @@ function select() {
     if (view === "product-stride") $("product-stride").scrollIntoView({block:"start"});
     if (view === "gcd-sums") $("gcd-sums").scrollIntoView({block:"start"});
     if (view === "multiple-questions") $("multiple-questions").scrollIntoView({block:"start"});
+    if (view === "mixed-moments") $("mixed-moments").scrollIntoView({block:"start"});
     if (view === "moment-gate") $("moment-gate").scrollIntoView({block:"start"});
     if (view === "known-degree") $("known-degree").scrollIntoView({block:"start"});
     if (view === "lost-grid") $("lost-grid").scrollIntoView({block:"start"});

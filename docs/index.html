@@ -3131,6 +3131,24 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="mixed-moments" aria-labelledby="mixTitle">
+          <h2 id="mixTitle">Seven digits saved, four read</h2>
+          <p>Count the multiples of nine and take the remainder after division by three. Why raise entries to the twentieth power? It lets us save fewer digits than stopping at the eighth power.</p>
+          <div class="logicInputs"><label>List <select id="mixRow">
+            <option value="3,9,10">3, 9, 10</option>
+            <option value="1,2,3">1, 2, 3</option>
+            <option value="9,10,27">9, 10, 27</option>
+            <option value="0,9,18,5">0, 9, 18, 5</option>
+          </select></label><label><input type="checkbox" id="mixAll"> Reveal unused digits</label></div>
+          <p>Read each row from left to right in units of 1, 3 and 9. A question mark leaves that SK input open.</p>
+          <div id="mixDigits"></div>
+          <p id="mixResult" role="status"></p>
+          <details><summary>Which digits matter?</summary>
+            <p>Keep the length modulo 3 and both power sums modulo 27. Start at the length. Subtract the first and last digits of the sum of squares, then add the last digit of the sum of twentieth powers. Each move wraps around a three-place dial.</p>
+            <pre id="mixCode" class="skline"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/mixed_moments.md">Why twenty is the least possible order at this cost</a>
+        </section>
         <section class="logicLab" id="moment-gate" aria-labelledby="mgTitle">
           <h2 id="mgTitle">Counting without seeing the list</h2>
           <p>How many entries are multiples of four? Compare lists A and B. They have the same length, sum and sum of squares. Their cubes give away whether the count is odd or even.</p>

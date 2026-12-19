@@ -4950,6 +4950,36 @@
   })();
 
   (() => {
+    const {run,reader}=Symbolic.mixedMoments(SK_NUMBERS);
+    const ui=id=>el("mix"+id),row=ui("Row");
+    function show(){
+      const xs=row.value.split(",").map(Number);
+      const sum=k=>xs.reduce((v,x)=>(v+Number(BigInt(x)**BigInt(k)%27n))%27,0);
+      const n=xs.length%3,r=sum(2),t=sum(20);
+      const {result,shown,steps}=run(n,r,t,ui("All").checked);
+      const grid=ui("Digits");
+      grid.replaceChildren();
+      for(const [label,values] of [["Length",shown.slice(0,1)],["Sum of squares",shown.slice(1,4)],["Sum of 20th powers",shown.slice(4)]]){
+        const line=document.createElement("div"),text=document.createElement("span");
+        text.textContent=label;
+        line.append(text);
+        for(const v of values){
+          const cell=document.createElement("b");
+          cell.textContent=v===null?"?":v;
+          if(v===null)cell.className="mixOpen";
+          line.append(cell);
+        }
+        grid.append(line);
+      }
+      const count=xs.filter(x=>x%9===0).length;
+      ui("Result").textContent="SK remainder "+result+" · Direct count "+count+" · "+steps+" S/K reductions";
+    }
+    ui("Code").textContent="ReadNine := "+reader;
+    row.onchange=ui("All").onchange=show;
+    show();
+  })();
+
+  (() => {
     const {run,check}=Symbolic.momentGate(SK_NUMBERS);
     const ui=id=>el("mg"+id),row=ui("Row");
     function show(){

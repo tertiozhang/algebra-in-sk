@@ -28,7 +28,7 @@ The same bounds hold for positive entries by shifting the examples by $q$.
 | 8 | 2 | 7 | 32 |
 
 The degree formula for the cyclic indicator is known. See Uwe Schauz,
-[The Largest Possible Finite Degree of Functions between Commutative Groups, `5.1](https://arxiv.org/pdf/2103.16467#page=14).
+[The Largest Possible Finite Degree of Functions between Commutative Groups, Section 5.1](https://arxiv.org/pdf/2103.16467#page=14).
 Below we derive the list interpretation, degree and uniform precision
 bound together. No claim of priority is made.
 

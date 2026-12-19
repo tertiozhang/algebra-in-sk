@@ -65,6 +65,19 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const {run}=Symbolic.mixedMoments(SK_NUMBERS);
+  for(let n=0;n<3;n++)for(let r=0;r<27;r++)for(let j=0;j<3;j++){
+    const t=(r+9*j)%27;
+    for(const all of [true,false]){
+      const {result,shown}=run(n,r,t,all);
+      assert.equal(result,((n-r+j)%3+3)%3);
+      assert.equal(shown.filter(x=>x===null).length,all?0:3);
+    }
+  }
+  for(const v of [[0,1,0],[3,0,0],[0,27,0],[0,-1,8]])assert.throws(()=>run(...v),/residues/);
+}
+
+{
   const {run}=Symbolic.momentGate(SK_NUMBERS);
   for(let n=0;n<4;n++)for(let r=0;r<4;r++)for(let t=0;t<4;t++){
     assert.equal(run(n,r,t).result,["even","badA","odd","badB"][(2*n+r+t)%4]);

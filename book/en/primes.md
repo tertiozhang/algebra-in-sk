@@ -3020,3 +3020,37 @@ GateFour 0 2 0 even badA odd badB →* odd
 The first two lines leave u open to show how entries 0 and 2 move any four cards. The last two lines read the answers. Valid lists reach only the first or third card. The other two flag inconsistent inputs. We learn the parity of the count. Zero and two still look alike.
 
 [Try the lists](https://tertiozhang.github.io/algebra-in-sk/#numbers/moment-gate) · [Why precision matters](../../research/moment_gate.md)
+
+<a id="mixed-moments"></a>
+## 74 · Seven digits saved, four read
+
+```text
+HomeThree = [x y z] x
+TickThree = [u x y z] u y z x
+BackThree = [u x y z] u z x y
+ReadNine  = [n a b c d e f] n TickThree (a BackThree (c BackThree (f TickThree HomeThree)))
+```
+
+Put 0, 1 and 2 on a dial. HomeThree selects 0. TickThree moves one place forward and BackThree moves one place back. Count the multiples of nine in a list. We want the remainder when we divide this count by three.
+
+Try 3, 9 and 10. A friend saves three rows. The first records the length modulo three. The other rows hold the sums of squares and twentieth powers modulo 27. A twentieth power multiplies twenty copies of the same number. You can take the remainder after each multiplication.
+
+| Record | Remainder | Ones | Threes | Nines |
+|---|---:|---:|---:|---:|
+| Length | 0 | 0 | | |
+| Sum of squares | 1 | 1 | 0 | 0 |
+| Sum of twentieth powers | 19 | 1 | 0 | 2 |
+
+For instance, 19 = 1 + 2 × 9. Reading the smallest place first gives n, (a,b,c) and (d,e,f). Start at n, go back a and c places, then forward f places. Here we go back one place from 0 to 2, then forward two places to 1. Indeed the list contains just one multiple of nine.
+
+```text
+ReadNine 0 1 b 0 d e 2 zero one two →* one
+ReadNine 0 2 b 1 d e 0 zero one two →* zero
+ReadNine 0 1 b 2 d e 2 zero one two →* two
+```
+
+These lines use (3,9,10), (1,2,3) and (9,10,27) in order. The inputs b, d and e disappear during reduction even when left open.
+
+Why go up to twenty? Saving whole remainders of the second, fourth and eighth power sums takes nine base-three digits including the length. Switching to the second and twentieth powers takes seven. Both methods work for lists of any length. This comparison measures storage. Computing higher powers can take extra work.
+
+[Cover three digits](https://tertiozhang.github.io/algebra-in-sk/#numbers/mixed-moments) · [Why seven digits require order twenty](../../research/mixed_moments.md)

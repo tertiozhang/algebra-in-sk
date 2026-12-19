@@ -3020,3 +3020,37 @@ GateFour 0 2 0 even badA odd badB →* odd
 前两行让 u 保持未知，展示遇到 0 和 2 时怎样移动任意四张卡片。后两行读出答案。真实名单只会停在第一或第三张，另外两张留给不相容的输入。这里算出的是个数的奇偶性，无法区分零个和两个。
 
 [自己试试](https://tertiozhang.github.io/algebra-in-sk/#numbers/moment-gate) · [为什么精度也有下限](../../research/moment_gate.md)
+
+<a id="mixed-moments"></a>
+## 74 · 存七格，读四格
+
+```text
+HomeThree = [x y z] x
+TickThree = [u x y z] u y z x
+BackThree = [u x y z] u z x y
+ReadNine  = [n a b c d e f] n TickThree (a BackThree (c BackThree (f TickThree HomeThree)))
+```
+
+把 0、1、2 排成一圈。HomeThree 选 0，TickThree 向前走一格，BackThree 往回走一格。我们要数名单里有几个 9 的倍数，只问这个数除以 3 余几。
+
+试试名单 3、9、10。有人替我们记了三行数。第一行记录名单长度除以 3 的余数。后两行分别把每个数的平方、二十次幂加起来，除以 27 取余。二十次幂就是把同一个数连乘二十次，算的时候每乘一次就可以先取余。
+
+| 记录 | 余数 | 几个 1 | 几个 3 | 几个 9 |
+|---|---:|---:|---:|---:|
+| 长度 | 0 | 0 | | |
+| 平方和 | 1 | 1 | 0 | 0 |
+| 二十次幂和 | 19 | 1 | 0 | 2 |
+
+19 可以拆成 1 + 2 × 9。按从小到大的格子顺序，三行依次给出 n、(a,b,c)、(d,e,f)。从 n 出发，往回走 a 格和 c 格，再前进 f 格。这次从 0 回退 1 格到 2，再前进 2 格，停在 1。名单里确实只有一个 9 的倍数。
+
+```text
+ReadNine 0 1 b 0 d e 2 zero one two →* one
+ReadNine 0 2 b 1 d e 0 zero one two →* zero
+ReadNine 0 1 b 2 d e 2 zero one two →* two
+```
+
+三行依次对应 (3,9,10)、(1,2,3)、(9,10,27)。b、d、e 连数字都不用填，演算中就消失了。
+
+为什么选二十次幂？如果每次都保存完整的幂和余数，可以用二次、四次和八次幂，连长度共需九格。换成二次和二十次幂，七格就够。两种方案都允许名单任意长。这里比较的是保存余数占多少格，二十次幂本身还要花力气计算。
+
+[遮住三格再试](https://tertiozhang.github.io/algebra-in-sk/#numbers/mixed-moments) · [为什么七格时必须到二十次](../../research/mixed_moments.md)
