@@ -3131,6 +3131,25 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="phase-windows" aria-labelledby="sieveTitle">
+          <h2 id="sieveTitle">Where did the sieve start?</h2>
+          <p>Read consecutive numbers. Mark 1 if none of the selected primes divides the number, 0 otherwise. How many answers let you identify the start within one period?</p>
+          <div class="logicInputs">
+            <label>Base × new prime <select id="sieveCase"></select></label>
+          </div>
+          <p id="sieveInfo"></p>
+          <label for="sieveWidth">Answers read <output id="sieveRead"></output></label>
+          <input type="range" id="sieveWidth" step="1">
+          <p>Up to eight latest answers from two different starting positions</p>
+          <div id="sieveLines"></div>
+          <p id="sieveCount" role="status"></p>
+          <details><summary>Check the SK calculation</summary>
+            <p id="sieveExplain"></p>
+            <p>Window computes the required length from the base gaps. Mark checks the last answer of each row by trial division. The count uses the spacing formula in the proof.</p>
+            <pre id="sieveCode" class="skline"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/phase_windows.md">Why a longer period can need fewer answers</a>
+        </section>
         <section class="logicLab" id="prime-steps" aria-labelledby="primeStepTitle">
           <h2 id="primeStepTitle">Eight answers, one step</h2>
           <p>Toggle any output. The start changes, but the step stays at 210. A, B and C add 840, 420 and 210 when true. Each sum gives 1 if prime and 0 otherwise.</p>

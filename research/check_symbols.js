@@ -33,6 +33,7 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("prime-bridge"));
   assert.ok(ids.has("prime-affine"));
   assert.ok(ids.has("prime-monomials"));
+  assert.ok(ids.has("phase-windows"));
   assert.ok(ids.has("prime-steps"));
   assert.ok(ids.has("prime-tables"));
   assert.ok(ids.has("goldbach-words"));
@@ -43,6 +44,29 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("strict-means"));
   assert.ok(ids.has("proof-words"));
   assert.ok(ids.has("hidden-proof"));
+}
+
+{
+  const {run,cases}=Symbolic.phaseWindows(SK_NUMBERS);
+  assert.throws(()=>run(-1),/sieve/);
+  const gcd=(a,b)=>b?gcd(b,a%b):a;
+  cases.forEach((_,id)=>{
+    const {period,pair,k,low,lines,inspect}=run(id);
+    const tape=Array.from({length:period+k},(_,i)=>Number(gcd(i,period)===1)).join("");
+    for(let i=0;i<2;i++)
+      assert.equal(lines[i].map(Number).join(""),tape.slice(pair[i],pair[i]+k));
+    assert.throws(()=>inspect(low-1),/length/);
+    for(let w=low;w<=k;w++){
+      const {count,last}=inspect(w);
+      const seen=new Set();
+      for(let i=0;i<period;i++)seen.add(tape.slice(i,i+w));
+      assert.equal(count,seen.size);
+      assert.equal(count===period,w===k);
+      assert.equal(last[0]!==last[1],w===k);
+    }
+  });
+  assert.equal(run(0).inspect(116).count,1429);
+  assert.equal(run(1).inspect(116).count,1505);
 }
 
 {

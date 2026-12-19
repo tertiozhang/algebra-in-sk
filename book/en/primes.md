@@ -1683,3 +1683,44 @@ Every number tested here exceeds 104 and is below 105 × 105. If two integers gr
 All 256 ways to fill the eight outputs work with step 210. Longer tables also have suitable common steps. This does not imply that 210 works at every length.
 
 [Toggle an output](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-steps) · [How common are suitable steps?](../../research/prime_steps.md)
+
+<a id="phase-windows"></a>
+## 39 · Can you find the start from the sieve alone?
+
+```text
+Mark   = [w n] w (Gate n No) Yes
+T      = S (K (S I)) K
+V      = S (S S) (K (S K))
+Lesser = [a b] a T (S V (K (K (K a)))) (b T (K Zero)) (K a) b
+Update = [r p d g] Div (B p d) r ([q t] Lesser t g)
+Delta  = [r w p] w (Update r p) r
+Window = [r j w p] Delta r w p Pred (B p j)
+Primes = Cons 2 (Cons 3 (Cons 7 Zero))
+Spans  = Cons 6 (Cons 29 Zero)
+```
+
+Begin with the first line and the next to last. `Primes` lists 2, 3 and 7. Using `Gate` from [lesson 35](#goldbach-words), `Mark` selects `No` when a divisor is found and `Yes` if all tests pass. Write 0 for no and 1 for yes. Both 17 and 25 give 1 since we only test three primes.
+
+```text
+Mark Primes 14 u v →* v
+Mark Primes 17 u v →* u
+Mark Primes 35 u v →* v
+Mark Primes 29 u v →* u
+```
+
+Someone picks a secret start and reads the answers for consecutive numbers. The sequence repeats every 42 places, so at most we can recover the remainder of the start on division by 42.
+
+Starting at 14, the first 21 answers are `000101 000101 000101 000`. Starting at 8 gives exactly the same answers. At the 22nd answer the first row reaches 35, struck out by 7. The second reaches 29, which survives. Trying all starts shows that 22 answers distinguish all 42 positions.
+
+**A longer period can take fewer answers.** Start with the primes 5 and 7. The period is 35. The widest gaps between surviving numbers go from 13 to 16 and from 19 to 22. Put the two starting points on a circle of circumference 35. The two ways around the circle from one to the other measure 6 and 29. These go into `Spans`.
+
+Add a prime p greater than 35. Along a route that advances by p, a gap of three steps now spans 3p. The more two gaps overlap, the harder it is to tell which route the new prime erased. `Delta` multiplies 6 and 29 by p, takes remainders modulo 35 and uses `Lesser` to pick the smaller one. `Window` subtracts it from 3p to get the number of answers needed in the worst case.
+
+| p | Remainders | Period | Answers needed |
+|---:|---|---:|---:|
+| 41 | 1, 34 | 1435 | 123 − 1 = 122 |
+| 43 | 13, 22 | 1505 | 129 − 13 = 116 |
+
+`Window 35 3 Spans 41` reads as 122. Replace 41 by 43 and it reads as 116. Here the base period must be a product of at least two distinct primes, each used once, and the new prime must exceed that period.
+
+[Move the window to the first difference](https://tertiozhang.github.io/algebra-in-sk/#numbers/phase-windows) · [Proof and the two-prime exception](../../research/phase_windows.md)

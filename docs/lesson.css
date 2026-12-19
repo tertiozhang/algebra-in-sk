@@ -1619,3 +1619,12 @@
 #ptResult,#psResult{font-weight:650}
 #ptCost,#psCost{font-size:.9rem}
 @media(max-width:480px){:is(#ptGrid,#psGrid),:is(#ptPresets,#psPresets){font-size:.85rem}:is(#ptPresets,#psPresets) button{padding:.42em .6em}}
+
+#sieveWidth{display:block;width:100%;max-width:34rem;accent-color:#5046df;margin:.7rem 0 1rem}
+#sieveRead{font-weight:700;color:#4338ca}
+#sieveLines{max-width:34rem;font-variant-numeric:tabular-nums}
+#sieveLines div{display:grid;grid-template-columns:3rem repeat(8,minmax(0,1fr));gap:clamp(3px,1vw,7px);align-items:center;margin:.4rem 0}
+#sieveLines span{text-align:center;padding:.46rem 0;border-radius:5px;background:#eff2fb;color:#354163}
+#sieveLines .last{background:#dedafa;color:#3730a3}
+#sieveLines .split{background:#c8f1e5;color:#075b47;font-weight:700}
+#sieveCount{font-weight:600;min-height:3em}

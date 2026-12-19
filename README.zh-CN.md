@@ -158,6 +158,8 @@
 
 [加一为什么要记住 36 种状态？](book/zh/natural-numbers.md#prime-successor) · [哪些素因子信息能用有限状态保留](research/prime_successor.md)
 
+[只看哪些数被筛掉，能找回起点吗](book/zh/primes.md#phase-windows) · [最短观察长度与不同序列数](research/phase_windows.md) · [比较两个起点](https://tertiozhang.github.io/algebra-in-sk/#numbers/phase-windows)
+
 [三个人投票，素数能判断多数吗](book/zh/primes.md#prime-steps) · [能表达所有真值表的步长占多少](research/prime_steps.md) · [试试 256 种运算](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-steps)
 
 [用一个自然数选出一个逻辑运算](book/zh/primes.md#prime-tables) · [为什么素数能表达任意有限真值表](research/prime_tables.md) · [改写真值表](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-tables)
@@ -655,7 +657,7 @@ python3 -B verify.py
 
 试运行 `python3 -B research/synthesize.py k 'k=K' --body 1 --all`。待求算子 `k` 和基本组合子 `K` 分属不同类型，只有 `k = K` 通过。若没有声明 `k` 待求，它就是自由变量。
 
-`verify.py` 运行 337 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 运行 338 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

@@ -1683,3 +1683,44 @@ Logic3 W Yes No  Yes u v →* u
 八个答案有 256 种填法，步长 210 全部做得到。更长的表也总能找到合适的统一步长，不过不能由此推断 210 能应付任意长度。
 
 [改动任意一票对应的输出](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-steps) · [合适的步长有多常见](../../research/prime_steps.md)
+
+<a id="phase-windows"></a>
+## 第三十九站 · 只看哪些数被筛掉，能找回起点吗？
+
+```text
+Mark   = [w n] w (Gate n No) Yes
+T      = S (K (S I)) K
+V      = S (S S) (K (S K))
+Lesser = [a b] a T (S V (K (K (K a)))) (b T (K Zero)) (K a) b
+Update = [r p d g] Div (B p d) r ([q t] Lesser t g)
+Delta  = [r w p] w (Update r p) r
+Window = [r j w p] Delta r w p Pred (B p j)
+Primes = Cons 2 (Cons 3 (Cons 7 Zero))
+Spans  = Cons 6 (Cons 29 Zero)
+```
+
+先看第一行和倒数第二行。`Primes` 列出 2、3、7。`Mark` 沿用[第三十五站](#goldbach-words)的 `Gate`，碰到一个能整除 n 的数就选 `No`，全部通过就选 `Yes`。把“否”记为 0，“是”记为 1。比如 17 得到 1，25 也得到 1，因为这里只检查了三个素数。
+
+```text
+Mark Primes 14 u v →* v
+Mark Primes 17 u v →* u
+Mark Primes 35 u v →* v
+Mark Primes 29 u v →* u
+```
+
+假设有人从一个秘密起点开始，按顺序读出这些答案。每隔 42 个数就会重复，所以最多只能找回起点除以 42 的余数。
+
+从 14 开始，前 21 个答案是 `000101 000101 000101 000`。从 8 开始也完全相同。第 22 个终于有了区别。前者走到 35，被 7 筛掉。后者走到 29，通过。可以逐个试出，读满 22 个答案时，42 个起点全能分开。
+
+**周期变长了，反而可以少读几次。** 先用 5 和 7 筛数，周期是 35。通过的数之间，最长一步跨 3，从 13 跨到 16，从 19 跨到 22。把两个出发点放在周长 35 的圈上，从一个走向另一个，两种方向的距离为 6 和 29，放进 `Spans`。
+
+再加入一个比 35 大的素数 p。沿着每次加 p 的路线看，原来跨 3 步的空档长达 3p。两条路线的空档重叠得越多，越难知道是哪条路线被筛掉。`Delta` 把 6 和 29 分别乘 p，除以 35 取余数，用 `Lesser` 选较小者。`Window` 从 3p 中减去它，得到最坏情况下需要读的次数。
+
+| p | 两个余数 | 周期 | 至少要读 |
+|---:|---|---:|---:|
+| 41 | 1、34 | 1435 | 123 − 1 = 122 |
+| 43 | 13、22 | 1505 | 129 − 13 = 116 |
+
+`Window 35 3 Spans 41` 读成 122，最后的 41 换成 43 就得到 116。这里要求原周期是不同素数的乘积，至少有两个素因子，且新素数比原周期大。
+
+[移动窗口看第一次分歧](https://tertiozhang.github.io/algebra-in-sk/#numbers/phase-windows) · [证明与两个素数时的例外](../../research/phase_windows.md)

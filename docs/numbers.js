@@ -4949,6 +4949,48 @@
     show(0);
   })();
 
+  (() => {
+    const {run,cases,win,mark}=Symbolic.phaseWindows(SK_NUMBERS);
+    const choice=el("sieveCase"),slider=el("sieveWidth");
+    choice.replaceChildren(...cases.map(({r,p},i)=>new Option(r+" × "+p,i)));
+    let view;
+    function draw(){
+      const w=Number(slider.value), {count,last}=view.inspect(w);
+      const different=last[0]!==last[1];
+      el("sieveRead").textContent=w;
+      el("sieveLines").replaceChildren(...view.lines.map((row,i)=>{
+        const line=document.createElement("div"),start=document.createElement("strong");
+        start.textContent=view.pair[i];
+        line.append(start);
+        for(let j=Math.max(0,w-8);j<w;j++){
+          const cell=document.createElement("span");
+          cell.textContent=Number(row[j]);
+          cell.title="Number "+(view.pair[i]+j);
+          if(j===w-1)cell.className=different?"split":"last";
+          line.append(cell);
+        }
+        return line;
+      }));
+      el("sieveCount").textContent=count+" distinct patterns for "+view.period+" starts. "+
+        (different?"The final answers differ. Every start is now identifiable.":"The two rows still agree from the beginning.");
+    }
+    function reset(){
+      view=run(choice.selectedIndex);
+      const {r,p,k,low,factors,period,heads,j}=view;
+      slider.min=low;slider.max=k;slider.value=Math.max(low,k-1);
+      el("sieveInfo").textContent="Primes "+factors.join(", ")+"  ·  Period "+period+"  ·  Minimum "+k+" answers";
+      el("sieveExplain").textContent="The longest base gaps have length "+j+
+        " and start at "+heads.join(", ")+". After multiplying those starts by "+p+
+        " modulo "+r+", the smallest circular spacing is "+(p*j-k)+". The minimum is "+
+        p+" × "+j+" − "+(p*j-k)+" = "+k+".";
+      draw();
+    }
+    el("sieveCode").textContent="Window = "+win+"\nMark = "+mark;
+    choice.addEventListener("change",reset);
+    slider.addEventListener("input",draw);
+    reset();
+  })();
+
   function primeGate(prefix,initial,{run,logic}){
     const body=el(prefix+"Rows"),presets=el(prefix+"Presets");
     let id=initial;
