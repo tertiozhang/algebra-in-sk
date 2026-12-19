@@ -4950,6 +4950,33 @@
   })();
 
   (() => {
+    const {run}=Symbolic.proofWords(SK_NUMBERS);
+    const pick=el("wordProofCount"), letters="ABCDE", vars="xyz";
+    const rules=["A = Gx","B = y³z²","C = xyz³","D = x²z³","E = x³y²z"];
+    function show(){
+      const n=Number(pick.value), {walk,words,steps,code}=run(n);
+      el("wordProofRules").textContent=rules.slice(0,n).join("    ·    ");
+      if(walk){
+        const route=walk.map(i=>i<n?"xyzzx"[i]:vars[i-n]);
+        el("wordProofResult").textContent="Always divides G\n"+route.join(" → ")+"     ·     "+walk.slice(0,2).map(i=>letters[i]).join(" × ");
+        el("wordProofExplain").textContent="E requires more copies of the missing prime in x than in z. C requires more in z than in x. No counts can do both.";
+        el("wordProofRead").textContent="The first return to x gives a short proof. E × C × y = G². If d divides E and C, then d² divides G², so d divides G.";
+      }else{
+        const w=words.map(p=>p.length), xs=w.map(a=>2**a);
+        el("wordProofResult").textContent=words.map((p,i)=>vars[i]+"    "+p.map(j=>letters[j]).join(" ")+"    →    "+xs[i]).join("\n")+
+          "\nMinimum largest input = "+Math.max(...xs);
+        el("wordProofExplain").textContent="Count the letters in each line to get the least possible prime counts ("+w.join(", ")+"). Choose powers of 2 with these counts. Twice G divides every selected expression and misses G.";
+        el("wordProofRead").textContent="Each letter adds one required copy. A starts x at one. B needs two x bounds for y. "+
+          (n===3?"C combines one x and one y bound for z.":"D needs two y bounds for z. It wins over C, so its proof uses B twice.")+" The same SK word can count letters or name the premises it used.";
+      }
+      el("wordProofSteps").textContent=steps.toLocaleString("en-US")+" S and K steps, including the labels. The browser formats the result.";
+      el("wordProofTerm").textContent=code;
+    }
+    pick.onchange=show;
+    show();
+  })();
+
+  (() => {
     const {terms,run}=Symbolic.hiddenProofTools(SK_NUMBERS);
     const g=el("hiddenG"), l=el("hiddenL");
     function show(){

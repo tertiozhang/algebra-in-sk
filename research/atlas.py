@@ -138,6 +138,7 @@ from transfer_library import terms as transfer_library_terms
 from prime_bridge import terms as prime_bridge_terms
 from prime_affine import terms as prime_affine_terms
 from prime_monomials import terms as prime_monomial_terms
+from proof_words import terms as proof_word_terms
 from hidden_proof import terms as hidden_proof_terms
 from power_support import INCLUDED as power_support_term
 from multiple_questions import terms as multiple_question_terms
@@ -530,6 +531,7 @@ if __name__ == "__main__":
     numbers["primeBridge"] = prime_bridge_terms()
     numbers["primeAffine"] = prime_affine_terms()
     numbers["primeMonomials"] = prime_monomial_terms()
+    numbers["proofWords"] = proof_word_terms()
     numbers["hiddenProof"] = hidden_proof_terms()
     numbers["powerSupport"] = fmt(power_support_term).upper()
     numbers["multipleQuestions"] = multiple_question_terms()

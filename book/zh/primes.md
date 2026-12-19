@@ -1154,3 +1154,63 @@ Gap (Gap 1 2) 0 f x →* f (f (f (f (f (f (f (f x)))))))
 再看最低次数。每一步先翻倍再加一。如果把每一个数都加一，0、1、3、7 就变成了 1、2、4、8，每一步只需翻倍。搜索器同时找到了这个改写，所以 $W(n)=2^n-1$，$H(n)=2^{2^n-1}$。
 
 我们给出了怎样数素因子和可以尝试的等式形式。程序求出了等式中的数，并检查它们是否对任意一步成立。[自己换一组指数](https://tertiozhang.github.io/algebra-in-sk/#numbers/hidden-proof) · [原始 SK 项](../../research/hidden_proof.json) · [证明范围](../../research/hidden_proof.md)
+
+<a id="proof-words"></a>
+## 第二十九站 · 一份证明，能直接当成数字用吗？
+
+```text
+I    = S K K
+Zero = K I
+T    = S (K (S I)) K
+V    = S (S S) (K (S K))
+Pick = [m n a b c] m T (S V (K (K (K a)))) (n T (K Zero)) (K b) c
+
+A    = [a b c d] a
+B    = [a b c d] b
+C    = [a b c d] c
+D    = [a b c d] d
+Put  = [r p h z] h r (p h z)
+Cat  = [p q h z] p h (q h z)
+Size = [p f] p (K f)
+Best = [p q] Pick (Size p) (Size q) q p p
+```
+
+本节临时把 A、B、C、D 当作四张卡。每张卡从四个动作里选一个。`Zero` 是空串，`Put` 在开头放一张卡，`Cat` 接起来两串，`Size` 数卡片。`Pick` 比较前两个数，按小于、等于、大于选后三项之一。所以 `Best` 留下较长的一串，一样长就选左边。
+
+**卡片上写了什么？** 有一个正整数能整除下面选中的数，却不能整除 $G=x^2y^2z^2$。像上一站一样，找出一个在每个选中数里都比在 G 里多出现至少一次的素数。我们要算它在 x、y、z 里各要出现多少次。
+
+| 卡 | 选中的数 | 需要多少个这个素因子 |
+|---|---|---|
+| A | $Gx$ | x 至少有 1 个 |
+| B | $y^3z^2$ | y 要补两份 x，再多 1 个 |
+| C | $xyz^3$ | z 要补一份 x 和一份 y，再多 1 个 |
+| D | $x^2z^3$ | z 要补两份 y，再多 1 个 |
+
+先用 A 得到 x 的证明 X。再用 B，把 X 用两次，得到 y 的证明 Y。现在有两种办法给 z 算下界。用 C 得 U，用 D 得 W。两个要求都得满足，`Best` 就能选出更严格的那个。
+
+```text
+X    = Put A Zero
+Y    = Put B (Cat X X)
+U    = Put C (Cat X Y)
+W    = Put D (Cat Y Y)
+Z    = Best U W
+Show = [r] r a b c d
+Cost = [r] r 1 2 5 0
+
+U Show t →* c (a (b (a (a t))))
+Z Show t →* d (b (a (a (b (a (a t))))))
+Size Z f t →* f (f (f (f (f (f (f t))))))
+Z ([r] Cost r f) t →* f (f (f (f (f (f (f (f t)))))))
+```
+
+**把同一个 Z 读三遍。**
+
+- 用 `Show` 读出 D B A A B A A。把相应的七条要求相加，D 所需的两份 y 由两个 B 补齐，两个 B 所需的四份 x 由四个 A 补齐，最后只剩 z 至少有 7 个。
+- 用 `Size` 读，七张卡各执行一次 f，这就是自然数 7。次数取 1、3、7，四张卡都满足。选素数 2 就得到 2、8、128。只用前三张卡时，U 有五张，最大输入只需要 32。
+- 用 `Cost` 读。假设实际次数是 2、7、15，每张卡超过自身要求的个数分别是 1、2、5、0。让每张卡多出来几个就执行几次 f，结果为 8，正好是 15 比 7 多出来的部分。C 没有出现在 Z 里，它多出来的 5 个没有算进去。
+
+**最大输入都是 128，答案就唯一吗？** 要让 z 恰好只用 7 个，D 和 B 都不能多要，x 和 y 的次数只能是 1 和 3。把 2 和 8 分别乘上奇数，只要结果不超过 128，因子 2 的个数就没变。前者有 32 种选法，后者有 8 种，合起来有 256 组。比如 6、24、128 也行。
+
+**再加一张卡会怎样？** 加入 $E=x^3y^2z$，x 里的次数就得比 z 多。可 C 又要求 z 比 x 多。于是反例完全消失了。也可以直接检查 $E\times C\times y=G^2$。
+
+这里为方便手算，用四选一表示卡片，写出了三步组合。在线程序把卡片编号，自己选择证明或找出绕回起点的路。[换卡试试](https://tertiozhang.github.io/algebra-in-sk/#numbers/proof-words) · [一般证明](../../research/proof_words.md) · [程序](../../research/proof_words.py)

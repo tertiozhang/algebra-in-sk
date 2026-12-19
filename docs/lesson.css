@@ -1586,5 +1586,5 @@
 #tlRows button{font:inherit;color:#485371;background:white;border:1px solid #aeb5cd;border-radius:9px;padding:9px 14px;cursor:pointer}
 #tlRows button[aria-pressed=true]{background:#5143cb;color:white;border-color:#5143cb}
 #hiddenExplain{overflow-wrap:anywhere}
-#hiddenResult,#monoSteps,#affineSteps,#bridgeSteps,#tlRoutes,#tlCosts{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f6fb;color:#303964;padding:14px;border-radius:10px;font-variant-numeric:tabular-nums}
-#hiddenTerms,#monoCode,#affineCode,#bridgeCode,#tlCode,#tlCompare{max-height:13rem;overflow:auto}
+#wordProofResult,#hiddenResult,#monoSteps,#affineSteps,#bridgeSteps,#tlRoutes,#tlCosts{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f6fb;color:#303964;padding:14px;border-radius:10px;font-variant-numeric:tabular-nums}
+#wordProofTerm,#hiddenTerms,#monoCode,#affineCode,#bridgeCode,#tlCode,#tlCompare{max-height:13rem;overflow:auto}

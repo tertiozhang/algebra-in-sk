@@ -33,7 +33,19 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("prime-bridge"));
   assert.ok(ids.has("prime-affine"));
   assert.ok(ids.has("prime-monomials"));
+  assert.ok(ids.has("proof-words"));
   assert.ok(ids.has("hidden-proof"));
+}
+
+{
+  const {run}=Symbolic.proofWords(SK_NUMBERS);
+  assert.throws(()=>run(2),/premises/);
+  const expected=[[[0],[1,0,0],[2,0,1,0,0]],[[0],[1,0,0],[3,1,0,0,1,0,0]],[4,2,4,7]];
+  for(let n=3;n<=5;n++){
+    const {words,walk,steps}=run(n);
+    assert.deepEqual(JSON.parse(JSON.stringify(words||walk)),expected[n-3]);
+    assert.equal(steps,[4177,9037,81213][n-3]);
+  }
 }
 
 {

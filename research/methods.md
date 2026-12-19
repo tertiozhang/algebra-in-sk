@@ -2,7 +2,7 @@
 
 [计算捷径和适用条件](shortcuts.md) · [验证入口](../verify.py) · [研究日志](../研究日志.md)
 
-按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-19 本次整理时 `verify.py` 列出的 327 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
+按问题找到原实验。每行对应一组验证，有独立说明时附上链接。此表覆盖 2026-12-19 本次整理时 `verify.py` 列出的 328 组，含基线、反例和校验程序。**列入这里不代表更快**。比较前先读对应文档中的表示、适用范围和成本口径。
 
 在浏览器里查中文关键词或模块名。本地可在仓库根目录运行 `rg -i '进位|carry|kummer' research/{shortcuts,methods}.md`。特殊入口另见[通用合成](synthesize.py)、[联立方程](equation_holes.md)、[峰值项大小](reduction_peak.md)、[交替取整](alternating_rounds.md)、[盒子的分解长度](box_lengths.md)和[原生后端](../native/README.md)。
 
@@ -97,6 +97,7 @@
 | 能否提前排除整组不合要求的相邻数 | [prime_screen](prime_screen.py) | [连分数分母的精确排除条件与 C 加速](prime_screen.md) |
 | 如何只用四种状态区分素数和合数同伴 | [prime_checksum](prime_checksum.py) | [四态最优性、两个压缩方法与大数反例](prime_checksum.md) |
 | 一个证明怎样成为可复用的 SK 表达式 | [prime_proof](prime_proof.py) | [检查素数整除正次幂的两个方向](prime_proof.md) |
+| 证明中的条件用几次，为什么恰是最低重数 | [proof_words](proof_words.py) | [依赖环、最小反例及两类证据的 SK 检查](proof_words.md) |
 | 怎样同时求出最小反例的公式和下界证明 | [hidden_proof](hidden_proof.py) | [九个待求系数、消项证据和条件归纳](hidden_proof.md) · [存档](hidden_proof.json) |
 | 单项式的逐点整除与多项式组合相差几次方 | [prime_monomials](prime_monomials.py) | [指数判据、双指数大小的反例和 SK 开方](prime_monomials.md) |
 | 多元一次式的共同素因子能传给哪个目标 | [prime_affine](prime_affine.py) | [坐标探针、最小幂次和乘数次数的上界](prime_affine.md) |

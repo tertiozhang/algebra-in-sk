@@ -1154,3 +1154,63 @@ In the last line the first step supplies one extra copy, the second supplies two
 The minimum count doubles and gains one each time. Add one to every count and 0, 1, 3, 7 becomes 1, 2, 4, 8. Now each step just doubles. The search also found this change of variables, giving $W(n)=2^n-1$ and $H(n)=2^{2^n-1}$.
 
 We supplied the prime counting argument and the forms of equations to try. The program solved for their coefficients and checked the identities for an arbitrary step. [Change the exponents](https://tertiozhang.github.io/algebra-in-sk/#numbers/hidden-proof) · [Raw SK terms](../../research/hidden_proof.json) · [Proof scope](../../research/hidden_proof.md)
+
+<a id="proof-words"></a>
+## 29 · Can a proof double as a number?
+
+```text
+I    = S K K
+Zero = K I
+T    = S (K (S I)) K
+V    = S (S S) (K (S K))
+Pick = [m n a b c] m T (S V (K (K (K a)))) (n T (K Zero)) (K b) c
+
+A    = [a b c d] a
+B    = [a b c d] b
+C    = [a b c d] c
+D    = [a b c d] d
+Put  = [r p h z] h r (p h z)
+Cat  = [p q h z] p h (q h z)
+Size = [p f] p (K f)
+Best = [p q] Pick (Size p) (Size q) q p p
+```
+
+In this lesson A, B, C and D are cards. Each picks one of four actions. `Zero` is the empty string. `Put` places a card at the front, `Cat` joins two strings, and `Size` counts cards. `Pick` compares its first two numbers and selects the next argument for less, the following one for equal and the last for greater. So `Best` keeps the longer string, preferring the left one on a tie.
+
+**What do the cards say?** Suppose a positive integer divides every selected number below but fails to divide $G=x^2y^2z^2$. As in the last lesson, choose a prime that occurs at least once more in each selected number than in G. How many copies of it must occur in x, y and z?
+
+| Card | Selected number | Required copies of this prime |
+|---|---|---|
+| A | $Gx$ | x needs at least one |
+| B | $y^3z^2$ | y needs twice the count in x, plus one |
+| C | $xyz^3$ | z needs the counts in x and y, plus one |
+| D | $x^2z^3$ | z needs twice the count in y, plus one |
+
+Use A to get a proof X for x. Then use B with two copies of X to get a proof Y for y. We have two ways to bound z. C gives U and D gives W. Both requirements apply, so `Best` can choose the stronger bound.
+
+```text
+X    = Put A Zero
+Y    = Put B (Cat X X)
+U    = Put C (Cat X Y)
+W    = Put D (Cat Y Y)
+Z    = Best U W
+Show = [r] r a b c d
+Cost = [r] r 1 2 5 0
+
+U Show t →* c (a (b (a (a t))))
+Z Show t →* d (b (a (a (b (a (a t))))))
+Size Z f t →* f (f (f (f (f (f (f t))))))
+Z ([r] Cost r f) t →* f (f (f (f (f (f (f (f t)))))))
+```
+
+**Read the same Z three ways.**
+
+- With `Show` we get D B A A B A A. Add the seven requirements. The two Bs cover both copies of y needed by D, and four As cover all four copies of x needed by the Bs. What remains says z needs at least seven copies.
+- With `Size` every card acts once on f, giving the natural number seven. Counts 1, 3 and 7 meet all four requirements. Choose the prime two to get 2, 8 and 128. With just the first three cards, U has five letters and the largest input need only be 32.
+- With `Cost` suppose the actual counts are 2, 7 and 15. The amounts beyond the four requirements are 1, 2, 5 and 0. Use these as the number of times each card applies f. The result is eight, exactly the difference between 15 and seven. C is absent from Z, so its extra five do not contribute.
+
+**Does a largest input of 128 force one answer?** To fit exactly seven copies into z, D and B cannot have any room to spare. The counts in x and y must be one and three. Multiply 2 and 8 independently by odd numbers, keeping both results at most 128. Their counts of twos stay the same. There are 32 choices for x and eight for y, giving 256 triples. For example, 6, 24 and 128 work too.
+
+**What if we add a fifth card?** With $E=x^3y^2z$, the count in x must exceed that in z. Yet C demands more in z than in x. All counterexamples disappear. We can also check $E\times C\times y=G^2$ directly.
+
+Here we used four-way selectors as cards and wrote out three stages by hand. The online program numbers the cards and chooses the proof or finds a path back to its starting point. [Change the cards](https://tertiozhang.github.io/algebra-in-sk/#numbers/proof-words) · [General argument](../../research/proof_words.md) · [Program](../../research/proof_words.py)
