@@ -158,6 +158,8 @@
 
 [加一为什么要记住 36 种状态？](book/zh/natural-numbers.md#prime-successor) · [哪些素因子信息能用有限状态保留](research/prime_successor.md)
 
+[让答案自己挑下一问](book/zh/primes.md#adaptive-carries) · [自适应提问与已知最高位时的精确界](research/adaptive_carries.md) · [查看决策树](https://tertiozhang.github.io/algebra-in-sk/#numbers/adaptive-carries)
+
 [同样是两次进位，发生在哪里](book/zh/primes.md#carry-bound) · [每个素数下的三位数最少提问次数与反例构造](research/carry_bound.md)
 
 [把两个进位次数放在一起看](book/zh/primes.md#three-carries) · [三位数最少提问次数的上下界只差一](research/three_carries.md)
@@ -663,7 +665,7 @@ python3 -B verify.py
 
 试运行 `python3 -B research/synthesize.py k 'k=K' --body 1 --all`。待求算子 `k` 和基本组合子 `K` 分属不同类型，只有 `k = K` 通过。若没有声明 `k` 待求，它就是自由变量。
 
-`verify.py` 运行 341 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 运行 342 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

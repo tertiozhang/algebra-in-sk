@@ -33,6 +33,7 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("prime-bridge"));
   assert.ok(ids.has("prime-affine"));
   assert.ok(ids.has("prime-monomials"));
+  assert.ok(ids.has("adaptive-carries"));
   assert.ok(ids.has("carry-queries"));
   assert.ok(ids.has("phase-windows"));
   assert.ok(ids.has("prime-steps"));
@@ -45,6 +46,30 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("strict-means"));
   assert.ok(ids.has("proof-words"));
   assert.ok(ids.has("hidden-proof"));
+}
+
+{
+  const {run}=Symbolic.adaptiveCarries(SK_NUMBERS);
+  assert.throws(()=>run(3,27),/three-digit/);
+  assert.throws(()=>run(4,7),/three-digit/);
+  for(const [p,bound] of [[2,2],[3,3],[5,5]]){
+    let longest=0;
+    const v=x=>Math.floor(x/p)+Math.floor(x/(p*p))+Math.floor(x/(p**3));
+    for(let n=0;n<p**3;n++){
+      const {result,steps}=run(p,n);
+      assert.equal(result,n);
+      longest=Math.max(longest,steps.length);
+      let size=p**3;
+      steps.forEach(({k,r,sizes,next},i)=>{
+        assert.equal(r,v(n+k)-v(n)-v(k));
+        assert.equal(sizes.reduce((a,b)=>a+b,0),size);
+        assert.equal(next[r],steps[i+1]?.k??null);
+        size=sizes[r];
+      });
+      assert.equal(size,1);
+    }
+    assert.equal(longest,bound);
+  }
 }
 
 {

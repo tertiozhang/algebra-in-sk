@@ -4950,6 +4950,48 @@
   })();
 
   (() => {
+    const {run,terms}=Symbolic.adaptiveCarries(SK_NUMBERS);
+    const ui=id=>el("carryTree"+id);
+    const prime=ui("Prime"),hidden=ui("Start");
+    let path,at=0;
+    function draw(){
+      const {k,r,sizes,next}=path.steps[at],p=Number(prime.value);
+      ui("Question").textContent="Question "+(at+1)+" · Add "+k+" to the hidden number in base "+p+".";
+      ui("Forks").replaceChildren(...sizes.map((count,i)=>{
+        const cell=document.createElement("div");
+        const title=document.createElement("strong"),size=document.createElement("span"),action=document.createElement("span");
+        title.textContent=i+(i===1?" carry":" carries");
+        size.textContent=count+(count===1?" start":" starts");
+        action.textContent=!count?"Impossible":count===1?"Solved":"Next +"+next[i];
+        if(i===r)cell.className="taken";
+        cell.append(title,size,action);
+        return cell;
+      }));
+      ui("Prev").disabled=at===0;
+      ui("Next").disabled=at===path.steps.length-1;
+      ui("Answer").textContent="Answer = "+r+". "+(sizes[r]===1?"SK recovers "+path.result+".":sizes[r]+" starts remain. Ask about length "+next[r]+" next.");
+      ui("Count").textContent="Worst case for all "+p**3+" starts · "+({2:3,3:4,5:7})[p]+" fixed questions or "+({2:2,3:3,5:5})[p]+" adaptive questions.";
+    }
+    function start(){
+      path=run(Number(prime.value),Number(hidden.value));
+      at=0;
+      draw();
+    }
+    function reset(){
+      const p=Number(prime.value);
+      hidden.replaceChildren(...Array.from({length:p**3},(_,i)=>new Option(i,i)));
+      hidden.value=String(Math.floor(p**3/2));
+      start();
+    }
+    prime.onchange=reset;
+    hidden.onchange=start;
+    ui("Prev").onclick=()=>{if(at>0){at--;draw();}};
+    ui("Next").onclick=()=>{if(at+1<path.steps.length){at++;draw();}};
+    ui("Code").textContent=["Turn","First","Query","Node","Oracle"].map(key=>key+" := "+terms[key.toLowerCase()]).join("\n");
+    reset();
+  })();
+
+  (() => {
     const {run,terms}=Symbolic.carryQueries(SK_NUMBERS);
     const base=el("cqBase"),hidden=el("cqNumber"),cut=el("cqCut");
     function draw(){

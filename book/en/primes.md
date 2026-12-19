@@ -1859,3 +1859,47 @@ How many questions could this fool? All fourteen of these lengths give the same 
 These lengths give 1,322 different answer strings for 1,331 starts. Just nine more strings would do. Yet **no set of fourteen lengths is enough, and fifteen suffice**. The example rules out one choice. To rule out every choice we need to show how to find a pair of indistinguishable numbers for each list. The pair can change with the list.
 
 [How to find a counterexample for any list that is too short](../../research/carry_bound.md)
+
+<a id="adaptive-carries"></a>
+## 43 · Let an answer choose the next question
+
+```text
+Turn      = [g x y z w] g y z w x
+PickFirst = [x y z w] x
+Query     = [t u l g] g t u l
+Node      = [q t u v w g] q g Turn PickFirst t u v w g
+Q1        = Query 0 0 1
+Q3        = Query 0 1 1
+Q4        = Query 1 0 0
+After0    = Node Q4 (K 0) (K 4) (K 0) (K 0)
+After2    = Node Q1 (K 6) (K 1) (K 3) (K 0)
+After3    = Node Q1 (K 0) (K 5) (K 0) (K 7)
+Guess     = Node Q3 After0 (K 2) After2 After3
+Hide      = [a m b] Three 2 a m b
+```
+
+Start with `Turn`. `PickFirst` selects the first option. Turn once for the second, twice for the third. Put the carry count in front of `Turn` and the number itself selects the next program.
+
+Ask a friend to choose a number from 0 to 7 and write it with three binary digits. `Hide` gives those digits to `Three` from lesson 41. The guessing program can only ask for the total carry count in a sum. `Q3` means add 3, written 011. Always add to the original number.
+
+| Carries when adding 3 | Possible starts | Next action |
+|---|---|---|
+| 0 | 0, 4 | Ask about adding 4 |
+| 1 | 2 | Return 2 |
+| 2 | 1, 3, 6 | Ask about adding 1 |
+| 3 | 5, 7 | Ask about adding 1 |
+
+```text
+2 Turn PickFirst a b c d →* c
+Q3 (Hide 1 0 1) f x →* f (f (f x))
+Q1 (Hide 1 0 1) f x →* f x
+Guess (Hide 1 0 1) f x →* f (f (f (f (f x))))
+Guess (Hide 1 0 0) f x →* f (f (f (f x)))
+Guess (Hide 0 1 0) f x →* f (f x)
+```
+
+Your friend chose 5, written 101. Adding 011 gives 1000 with three carries. `Node` selects the fourth option `After3` and gives it the same `Hide 1 0 1`. Now ask about adding 1. The sum is 110 with one carry. Only 5 fits, since 7 plus 1 would give three carries. `K 5` discards the hidden input and returns 5. Unreachable slots in the program contain `K 0`.
+
+**Could we fix both questions in advance?** Eight starts need three fixed questions. Let the first answer choose the next question and two suffice in the worst case. One question has only four answers, so two are optimal.
+
+[Follow the branches](https://tertiozhang.github.io/algebra-in-sk/#numbers/adaptive-carries) · [Decision tree search and a general bound](../../research/adaptive_carries.md)

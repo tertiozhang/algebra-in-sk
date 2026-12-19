@@ -1859,3 +1859,47 @@ LargeStart 1 8 8 f x →* f x
 这组长度已经能产生 1322 种不同的回答串，离 1331 个起点只差九种。但要保证每个起点都能认出来，**换任何十四个长度都不够，十五个才够**。上面的例子只能排除一组选法。要排除所有选法，就要证明每一组都会碰到一对分不开的数，那一对未必是这里的 21 和 1232。
 
 [怎样为任意一组太短的提问找出反例](../../research/carry_bound.md)
+
+<a id="adaptive-carries"></a>
+## 43 · 让答案自己挑下一问
+
+```text
+Turn      = [g x y z w] g y z w x
+PickFirst = [x y z w] x
+Query     = [t u l g] g t u l
+Node      = [q t u v w g] q g Turn PickFirst t u v w g
+Q1        = Query 0 0 1
+Q3        = Query 0 1 1
+Q4        = Query 1 0 0
+After0    = Node Q4 (K 0) (K 4) (K 0) (K 0)
+After2    = Node Q1 (K 6) (K 1) (K 3) (K 0)
+After3    = Node Q1 (K 0) (K 5) (K 0) (K 7)
+Guess     = Node Q3 After0 (K 2) After2 After3
+Hide      = [a m b] Three 2 a m b
+```
+
+先看 `Turn`。`PickFirst` 选第一个，转一次就选第二个，转两次就选第三个。把进位次数放在 `Turn` 前面，这个数就能自己选出下一段程序。
+
+请朋友从 0 到 7 选一个数，用二进制写成三格。`Hide` 把这三格交给第 41 节的 `Three`。猜数程序只能向它询问加法时的进位总数。`Q3` 表示加 3，也就是加 011。每一问都从原数重新开始。
+
+| 加 3 的回答 | 还可能是 | 接下来做什么 |
+|---|---|---|
+| 0 次 | 0、4 | 问加 4 |
+| 1 次 | 2 | 直接交出 2 |
+| 2 次 | 1、3、6 | 问加 1 |
+| 3 次 | 5、7 | 问加 1 |
+
+```text
+2 Turn PickFirst a b c d →* c
+Q3 (Hide 1 0 1) f x →* f (f (f x))
+Q1 (Hide 1 0 1) f x →* f x
+Guess (Hide 1 0 1) f x →* f (f (f (f (f x))))
+Guess (Hide 1 0 0) f x →* f (f (f (f x)))
+Guess (Hide 0 1 0) f x →* f (f x)
+```
+
+朋友选了 5，也就是 101。加 011 得 1000，进位三次。`Node` 因此选到第四项 `After3`，把同一个 `Hide 1 0 1` 交给它。再问加 1，101 变成 110，只进一次。第四行里只剩 5，因为 7 加 1 会进三次。`K 5` 接到隐藏的输入就把它丢掉，返回 5。表里不会走到的空位统一填了 `K 0`。
+
+**提前写死两问够吗？** 这八个数需要三道固定的问题。让第一问的回答选下一问，最多两问就能猜中。一问只有四种回答，分不开八个数，所以两问已经最少了。
+
+[逐步查看分支](https://tertiozhang.github.io/algebra-in-sk/#numbers/adaptive-carries) · [决策树的搜索和一般上界](../../research/adaptive_carries.md)

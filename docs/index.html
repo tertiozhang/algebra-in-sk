@@ -3131,6 +3131,24 @@ End reading = Ends d (L−d) R</div>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
         </section>
+        <section class="logicLab" id="adaptive-carries" aria-labelledby="carryTreeTitle">
+          <h2 id="carryTreeTitle">Let an answer choose the next question</h2>
+          <p>Hide a number with up to three digits in base p. The program adds a length to the original number and hears only the carry count. Change the start to watch the next length change.</p>
+          <div class="logicInputs">
+            <label>Prime p <select id="carryTreePrime"><option>2</option><option selected>3</option><option>5</option></select></label>
+            <label>Hidden number <select id="carryTreeStart"></select></label>
+          </div>
+          <p id="carryTreeQuestion"></p>
+          <div id="carryTreeForks"></div>
+          <p id="carryTreeAnswer" role="status"></p>
+          <div id="carryTreeButtons"><button type="button" id="carryTreePrev">Previous</button><button type="button" id="carryTreeNext">Next question</button></div>
+          <p id="carryTreeCount"></p>
+          <details><summary>How the program branches in SK</summary>
+            <p>Turn rotates four choices. The carry count applies Turn to First zero, one, two or three times. Node passes the same hidden input to the selected branch. The complete tree runs in SK. The page separately counts the remaining candidates for display.</p>
+            <pre id="carryTreeCode" class="skline"></pre>
+          </details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/adaptive_carries.md">Decision trees and the advantage of knowing one digit</a>
+        </section>
         <section class="logicLab" id="carry-queries" aria-labelledby="cqTitle">
           <h2 id="cqTitle">Find a number from its carries</h2>
           <p>Pick a number with at most two digits in base p. Add each length to it separately. The decoder sees only the total number of carries in each sum, including the carry out of the top digit.</p>
