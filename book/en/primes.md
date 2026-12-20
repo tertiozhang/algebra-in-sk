@@ -4374,3 +4374,38 @@ When the second row takes a turn, `C` puts it first and then restores the order.
 **Where are the primes?** Adding ten to itself produces no carry in either base. Consequently the 184,756 ways to choose 10 objects out of 20 form a count divisible by neither 3 nor 5.
 
 [Try the four choices or a larger example](https://tertiozhang.github.io/algebra-in-sk/#numbers/prefix-meet)
+
+<a id="abundant-marks"></a>
+
+## 104 · Which unnamed prime is smaller?
+
+```text
+T = K       F = S K
+Vote = [x y] x (y F T) F
+Maj  = [a b c] a (b T c) (b c F)
+Panel = [a b c d e f] Maj (Vote a b) (Vote c d) (Vote e f)
+```
+
+T chooses the first answer and F the second. Brackets eliminate temporary names, leaving S, K and application. Try both votes.
+
+```text
+Vote T F →* T (F F T) F →* F F T →* T
+Vote T T →* T (T F T) F →* T F T →* F
+Panel T F T F T T →* Maj T T F →* T
+```
+
+Hide the names of two primes X and Y. Each number with no repeated prime factor has a lamp. It lights up if all its positive divisors, including 1 and itself, add up to more than twice the number. You see only the lamps and divisibility.
+
+Uncover one example. Take X = 2 and Y = 3 and pair each with 35. The divisors of 70 add up to 1 + 2 + 5 + 7 + 10 + 14 + 35 + 70 = 144, above 140. Those of 105 add up to 192, below 210. This row gives T and F.
+
+| Partner | X lamp | Y lamp |
+|---|---|---|
+| 35 | on | off |
+| 715 | on | off |
+| 935 | on | on (deliberate error) |
+
+Why does a light only on the left prove X is smaller? Neither prime divides the partner. Multiplying by X gives each old divisor d a new companion dX. The sum grows by a factor of X + 1 while the number grows by a factor of X. The smaller X is, the more that extra share matters.
+
+All six lamps are distinct. With at most one error, two votes guarantee at least one reliable vote. Panel combines the three rows. Too few votes leave the question open.
+
+[Flip one lamp](https://tertiozhang.github.io/algebra-in-sk/#numbers/factorial-marks) · [Why suitable partners exist](../../research/abundant_marks.md)

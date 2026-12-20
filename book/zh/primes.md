@@ -4374,3 +4374,38 @@ Meet 9 10 f x →* f (f (f (f (f (f (f (f (f (f x)))))))))
 **和素数有什么关系？** 在三进制和五进制里把十加给自己，都没有进位。因此从 20 个物件中选 10 个的选法数 184756 既不被 3 整除，也不被 5 整除。
 
 [亲手做四次选择，或试试更大的数](https://tertiozhang.github.io/algebra-in-sk/#numbers/prefix-meet)
+
+<a id="abundant-marks"></a>
+
+## 104 · 看不见素数的名字，怎么知道哪个小？
+
+```text
+T = K       F = S K
+Vote = [x y] x (y F T) F
+Maj  = [a b c] a (b T c) (b c F)
+Panel = [a b c d e f] Maj (Vote a b) (Vote c d) (Vote e f)
+```
+
+T 选第一个答案，F 选第二个。方括号把临时名字消去，最后只剩 S、K 和应用。先试两次。
+
+```text
+Vote T F →* T (F F T) F →* F F T →* T
+Vote T T →* T (T F T) F →* T F T →* F
+Panel T F T F T T →* Maj T T F →* T
+```
+
+把两个素数的名字盖住，叫它们 X、Y。每个没有重复素因子的数旁边有一盏灯。把所有正因数加起来，包括 1 和它本身，超过这个数的两倍就亮。你只能看灯和整除关系。
+
+先揭开一行来检查。取 X = 2，Y = 3，把它们分别和 35 相乘。70 的因数之和是 1＋2＋5＋7＋10＋14＋35＋70＝144，超过 140。105 的因数之和是 192，低于 210。于是这一行给出 T、F。
+
+| 搭档 | X 那盏灯 | Y 那盏灯 |
+|---|---|---|
+| 35 | 亮 | 灭 |
+| 715 | 亮 | 灭 |
+| 935 | 亮 | 亮（故意标错） |
+
+为什么一亮一灭就能判断 X 小？搭档里没有 X 或 Y。乘上 X 后，每个原因数 d 都多出一个新因数 dX。所以因数之和变成原来的 X＋1 倍，数本身只变成 X 倍。X 越小，多出来的那一份占比越大。如果只有 X 能让灯亮，X 就更小。
+
+这里六盏灯互不相同。假定至多一盏标错，两票支持就至少有一票可靠。上面的 Panel 正好把三行合起来。票数不足只能说还不知道。
+
+[试着翻转一盏灯](https://tertiozhang.github.io/algebra-in-sk/#numbers/factorial-marks) · [为什么总能找到合适的搭档](../../research/abundant_marks.md)

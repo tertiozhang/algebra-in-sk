@@ -12,6 +12,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 ## Start from scratch
 
+[Which unnamed prime is smaller?](book/en/primes.md#abundant-marks) · [Abundance marks, finite errors and sharp cutoffs](research/abundant_marks.md)
+
 [Prime lab · How much can a number forget?](book/en/primes.md) Start with two cards and explore multiplication, memory and the cost of SK programs.
 
 **[Start with natural numbers](book/en/natural-numbers.md)** · [Try the calculator](https://tertiozhang.github.io/algebra-in-sk/#numbers). Read the SK definitions of `0`, `1` and `2`, then step through successor, addition and multiplication. Learn about [zero tests and the predecessor](book/en/natural-numbers.md#what-happens-when-you-give-zero-to-a-number), then explore all 16 two-input truth tables.

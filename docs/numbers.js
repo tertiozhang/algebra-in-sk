@@ -10228,6 +10228,19 @@
     el("pfmTerms").textContent=Object.entries(SK_NUMBERS.primeFamilies.terms).map(([k,t])=>k+" := "+t).join("\n");
   })();
 
+  {
+    const {bases,marks,term} = SK_NUMBERS.abundantMarks;
+    const test = Symbolic.abundantPanel(SK_NUMBERS);
+    const fault = el("abFault");
+    marks.forEach((_,i)=>fault.add(new Option("Flip "+bases[i>>1]+" × "+(i%2?"Y":"X"),i)));
+    fault.onchange = () => {
+      const bits = marks.map((b,i)=>i===Number(fault.value)?1-b:b);
+      el("abRows").textContent = bases.map((m,i)=>m+" × (X, Y) → ("+bits.slice(2*i,2*i+2).join(", ")+")").join("\n");
+      el("abResult").textContent = test(bits) ? "Certified by SK: X < Y" : "No certificate";
+    };
+    el("abTerm").textContent = term;
+    fault.onchange();
+  }
   const fmRun = Symbolic.factorialTools(SK_NUMBERS);
   const fmMarks = el("fmMarks"), fmPair = el("fmPair");
   const fmLetters = "ABCD";

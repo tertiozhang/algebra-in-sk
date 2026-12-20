@@ -10,6 +10,8 @@
 
 ## 从零开始读
 
+[看不见素数的名字，怎么知道哪个小？](book/zh/primes.md#abundant-marks) · [因数和标记、有限误标和观察界限](research/abundant_marks.md)
+
 [素数实验课 · 一个数字可以忘掉多少信息？](book/zh/primes.md)　从两张卡片走到乘法、记忆与 SK 程序的代价。
 
 **[从自然数开始](book/zh/natural-numbers.md)** · [打开交互演算](https://tertiozhang.github.io/algebra-in-sk/#numbers)　从 `0`、`1`、`2` 的 SK 定义出发，试算后继、加法和乘法，逐步展开每一次规约。再看[判零和前驱](book/zh/natural-numbers.md#把零交给一个数会得到什么)，怎样只用数写出全部 16 种二元真假运算，为什么从 1 退回 0 却要多记一件事。

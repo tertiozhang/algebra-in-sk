@@ -8,9 +8,9 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
   <link rel="stylesheet" href="lesson.css?v=choices2">
-  <script defer src="actions.js?v=choices2"></script>
-  <script defer src="symbols.js?v=choices2"></script>
-  <script defer src="numbers.js?v=choices2"></script>
+  <script defer src="actions.js?v=abundant1"></script>
+  <script defer src="symbols.js?v=abundant1"></script>
+  <script defer src="numbers.js?v=abundant1"></script>
   <script defer src="atlas.js?v=choices2"></script>
 </head>
 <body>
@@ -5810,6 +5810,16 @@ Fix j t c = c (Cut j) t</p>
           <details>
             <summary>Reveal the hidden example</summary>
             <p>I = 5!, II = 7!, III = 9!. The hidden assignment is A = 5, B = 2, C = 7, D = 3. The SK terms receive the visible counts only. The letter order and the factorial indices carry no information for the calculation.</p>
+          </details>
+          <details>
+            <summary>Can a different mark survive a mistake?</summary>
+            <p>Start a separate puzzle with two unnamed primes X and Y. A squarefree product gets a 1 when its positive divisors add up to more than twice the product. Each row pairs X and Y with the same multiplier. A correct (1, 0) proves X is smaller.</p>
+            <label>One possible error <select id="abFault"><option value="-1">No error</option></select></label>
+            <pre id="abRows"></pre>
+            <p class="mdFormula" id="abResult" aria-live="polite"></p>
+            <p>SK requires two votes from three rows. The six products are distinct, so one flipped mark spoils at most one row. Here X = 2 and Y = 3. Only the six marks reach the SK term.</p>
+            <details><summary>Expanded SK voting term</summary><pre class="skline" id="abTerm"></pre></details>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/abundant_marks.md">Why no fixed number of factors suffices</a>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/factorial_marks.md">Why any infinite selection of factorials fixes addition ↗</a>
         </section>

@@ -242,6 +242,7 @@
 | 最少素数分组是否唯一 | [prime_uniqueness](prime_uniqueness.py) | [说明](prime_uniqueness.md) |
 | 由两点和三点的回答恢复不可删分组 | [prime_recovery](prime_recovery.py) | [说明](prime_recovery.md) |
 | 环加多个中心的最优表示计数 | [prime_families](prime_families.py) | [说明](prime_families.md) |
+| 用因数和标记比较素数 | [abundant_marks](abundant_marks.py) | [有限误标与因子数限制](abundant_marks.md) |
 | 用阶乘标记辨认素数方向 | [factorial_marks](factorial_marks.py) | [说明](factorial_marks.md) |
 | 用对称量做无减法乘方 | [symmetric_card](symmetric_card.py) | [说明](symmetric_card.md) |
 | 用对称读数区分无序余数对 | [residue_pairs](residue_pairs.py) | [说明](residue_pairs.md) |

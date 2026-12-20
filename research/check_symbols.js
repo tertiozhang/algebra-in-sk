@@ -72,6 +72,16 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const test = Symbolic.abundantPanel(SK_NUMBERS);
+  for (let i=0;i<64;i++) {
+    const b = [...i.toString(2).padStart(6,"0")].map(Number);
+    assert.equal(test(b),[0,2,4].filter(j=>b[j]>b[j+1]).length>=2);
+  }
+  for(let i=-1;i<6;i++) assert.ok(test(SK_NUMBERS.abundantMarks.marks.map((x,j)=>i===j?1-x:x)));
+  console.log("64 abundance panels and every single flip checked");
+}
+
+{
   const {run}=Symbolic.skChoices(SK_NUMBERS),src=SK_NUMBERS.skChoices;
   assert.equal(src.cases.length,90);
   const signatures=[];

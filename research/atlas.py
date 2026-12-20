@@ -298,6 +298,7 @@ from midpoints import build as midpoint_terms
 from divisor_levels import build as level_terms
 from divisibility_product import build as divisibility_product_terms
 from factorial_marks import build as factorial_mark_terms
+from abundant_marks import build as abundant_mark_terms
 from symmetric_card import build as symmetric_card_terms
 from residue_pairs import build as residue_pair_terms
 from consecutive_runs import build as consecutive_run_terms
@@ -766,6 +767,7 @@ if __name__ == "__main__":
     numbers["divisorLevels"] = level_terms()
     numbers["orderProduct"] = divisibility_product_terms()
     numbers["factorialMarks"] = factorial_mark_terms()
+    numbers["abundantMarks"] = abundant_mark_terms()
     numbers["symmetricCard"] = symmetric_card_terms()
     numbers["residuePairs"] = residue_pair_terms()
     numbers["consecutiveRuns"] = consecutive_run_terms()
