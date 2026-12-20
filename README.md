@@ -12,6 +12,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 ## Start from scratch
 
+[What can repeating a prime reveal?](book/en/primes.md#power-marks) · [Three distinct primes fail, four suffice for sufficiently large pairs](research/power_marks.md)
+
 [Which unnamed prime is smaller?](book/en/primes.md#abundant-marks) · [Abundance marks, finite errors and sharp cutoffs](research/abundant_marks.md)
 
 [Prime lab · How much can a number forget?](book/en/primes.md) Start with two cards and explore multiplication, memory and the cost of SK programs.

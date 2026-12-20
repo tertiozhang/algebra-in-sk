@@ -10,6 +10,8 @@
 
 ## 从零开始读
 
+[同一个素数多用几次，能看到什么？](book/zh/primes.md#power-marks) · [三种素因子的反例与四种的适用范围](research/power_marks.md)
+
 [看不见素数的名字，怎么知道哪个小？](book/zh/primes.md#abundant-marks) · [因数和标记、有限误标和观察界限](research/abundant_marks.md)
 
 [素数实验课 · 一个数字可以忘掉多少信息？](book/zh/primes.md)　从两张卡片走到乘法、记忆与 SK 程序的代价。

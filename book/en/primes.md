@@ -4409,3 +4409,27 @@ Why does a light only on the left prove X is smaller? Neither prime divides the 
 All six lamps are distinct. With at most one error, two votes guarantee at least one reliable vote. Panel combines the three rows. Too few votes leave the question open.
 
 [Flip one lamp](https://tertiozhang.github.io/algebra-in-sk/#numbers/factorial-marks) · [Why suitable partners exist](../../research/abundant_marks.md)
+
+<a id="power-marks"></a>
+
+## 105 · What can repeating a prime reveal?
+
+```text
+T = K     F = S K
+Vote = [x y] x (y F T) F
+Maj = [a b c] a (b T c) (b c F)
+Maj (Vote T F) (Vote T F) (Vote T F) →* T
+```
+
+Keep the lamps and voting terms from the last lesson. Allow repeated factors. For example, 12 = 2 × 2 × 3 uses just two distinct primes. Compare 857 and 859, then their squares, then their cubes. Multiply both sides by the same partner before checking the lights.
+
+| Partner | First powers | Squares | Cubes |
+|---|---|---|---|
+| 2⁵ × 73 × 1021 | on, off | on, on | on, on |
+| 2⁶ × 151 × 12889 | on, off | on, off | on, off |
+
+Why does the first partner stop working? Add all positive divisors and divide by the original number. For prime p this ratio is 1 + 1/p. Squaring adds 1/p² to the ratio, and cubing adds another 1/p³. With the first partner, 859 was so close to the threshold that the square's tiny extra share turns the light on.
+
+With 859 the extra shares sum to just 1/858 even if we continue forever. With 857 the first share 1/857 already exceeds that. The second partner puts the required extra share between those values. So the first lamp stays on and the second stays off. Feeding the first three pairs to the term above leaves two reliable votes even if one lamp is wrong.
+
+Each partner uses three primes. The tested prime brings the count to four. With only three distinct primes in total, no amount of repetition distinguishes this pair. [Why three fail](../../research/power_marks.md)
