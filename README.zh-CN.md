@@ -460,6 +460,8 @@
 
 [最多要等多久才能碰到一个互素的数？](book/zh/natural-numbers.md#最多要等多久才能碰到一个互素的数) 合并相邻间距，算出最长区段的端点，并解释更长的区段为何不可能。[切换素数](https://tertiozhang.github.io/algebra-in-sk/#numbers/coprime-gaps)
 
+[一次只换几张卡，能到达每一种写法吗？](book/zh/natural-numbers.md#gap-limits) [S-LID 猜想 2.8 和 2.9 的证明稿](research/gap_recurrences.md) · [为什么三张卡可能要换入任意多张](research/gap_triples.md)
+
 [两对卡片为何能互换？](book/zh/natural-numbers.md#gap-sums) 从间距规则反推数值，搜索两种写法背后的结合律。[平均写法数与多数整数的下界](research/gap_sums.md) · [换一对卡片](https://tertiozhang.github.io/algebra-in-sk/#numbers/gap-sums)
 
 [七个总数能找回七堆石子吗？](book/zh/natural-numbers.md#七个总数能找回七堆石子吗) 用同一个 SK 算子数两次，就能找回每一堆。只报奇偶时，八种摆法给出同样的读数。仍然只问七次，换掉哪三个问题就够了？[动手摆石子](https://tertiozhang.github.io/algebra-in-sk/#numbers/line-sums) · [研究日志](研究日志.md#line-sums)
@@ -787,7 +789,7 @@ python3 -B verify.py
 
 试运行 `python3 -B research/synthesize.py k 'k=K' --body 1 --all`。待求算子 `k` 和基本组合子 `K` 分属不同类型，只有 `k = K` 通过。若没有声明 `k` 待求，它就是自由变量。
 
-`verify.py` 运行 403 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+`verify.py` 运行 404 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

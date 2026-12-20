@@ -13614,3 +13614,41 @@ Cards 26 and 15 are 11 places apart. Cards 27 and 2 are 25 places apart. Both pa
 Substitute `z = 106`, `y = 15` and `x = 2` in the SK expressions. Each takes 632 steps and applies `f` 123 times. **The expansion only checks the value.** Picking cards 26, 14 and 2 together would break the rule because a distance of 12 is forbidden!
 
 [Switch pairs](https://tertiozhang.github.io/algebra-in-sk/#numbers/gap-sums) · [Replay](../../research/gap_sums.py) · [How common are repeats?](../../research/gap_sums.md)
+
+<a id="gap-limits"></a>
+
+## Can small swaps reach every representation?
+
+```text
+I := S K K       B := S (K S) K
+1 := I           N := S B          2 := N 1     3 := N 2    …
+A := B S (B B)   m + n := A m n
+
+A b (A (A m p) q) f u   →*   b f (m f (p f (q f u)))
+A (A b m) (A p q) f u   →*   b f (m f (p f (q f u)))
+```
+
+The previous example grouped three runs of an action. Here we group four runs in two ways. Each takes 39 steps to reach the same expression. This lets us collect the extra amounts from two separate calculations.
+
+Try a new rule. The distance between any two picks must be 6 or at least 9. Keep writing the smallest positive number you cannot make. The row starts with 1, 2, 3, 4, 5, 6, 7, 9. Why skip 8? Cards 1 and 7 already make it.
+
+Can the first 23 cards make 219? The largest pick can be at most card 23, the next at most card 17, then 11 and 5. Card 23 reads 148. The other three give 48 + 14 + 5, or 67.
+
+```text
+219 = 148 + ((67 + 3) + 1)
+    = (148 + 67) + (3 + 1)
+    = 215 + 4
+```
+
+Adding 3 to 67 gives the value 70 on card 19. Adding 1 more gives the sum 32 + 39 on cards 15 and 16. Substituting the four numbers above takes 1,122 steps per side to read 219. Regrouping shows that even the best selection falls short by 4. The proof carries earlier differences forward in this way.
+
+**Return to distances of 11 or at least 13.** Here are all the legal ways to make one particular number.
+
+| Positions | Values |
+| --- | --- |
+| 48, 59, 70 | 2823 + 15031 + 79239 = 97093 |
+| 6, 19, 35, 51, 71 | 6 + 35 + 397 + 4473 + 92182 = 97093 |
+
+If a swap may bring in at most two cards, the first row is stuck. The two rows share no cards, and there is no third row to go through. For any fixed allowance, examples farther along the row eventually defeat it. This restriction requires a legal card selection of the same value after every move. Intermediate SK expressions have more freedom.
+
+[Recurrence proof](../../research/gap_recurrences.md) · [Why small swaps fail](../../research/gap_triples.md) · [Checks](../../research/gap_obstructions.py)
