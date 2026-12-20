@@ -149,6 +149,7 @@ from four_splits import terms as four_splits_terms
 from split_sums import terms as split_sums_terms
 from split_counts import terms as split_counts_terms
 from split_residues import build as split_residue_terms
+from split_switch import build as split_switch_terms
 from short_packs import terms as short_packs_terms
 from divisor_gaps import terms as divisor_gaps_terms
 from divisor_moves import terms as divisor_moves_terms
@@ -617,6 +618,7 @@ if __name__ == "__main__":
     numbers["splitSums"] = split_sums_terms()
     numbers["splitCounts"] = split_counts_terms()
     numbers["splitResidues"] = split_residue_terms()
+    numbers["splitSwitch"] = split_switch_terms()
     numbers["shortPacks"] = short_packs_terms()
     numbers["divisorGaps"] = divisor_gaps_terms()
     numbers["divisorMoves"] = divisor_moves_terms()

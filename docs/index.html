@@ -8,9 +8,9 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
   <link rel="stylesheet" href="lesson.css?v=choices2">
-  <script defer src="actions.js?v=splits1"></script>
-  <script defer src="symbols.js?v=splits1"></script>
-  <script defer src="numbers.js?v=splits1"></script>
+  <script defer src="actions.js?v=switch1"></script>
+  <script defer src="symbols.js?v=switch1"></script>
+  <script defer src="numbers.js?v=switch1"></script>
   <script defer src="atlas.js?v=choices2"></script>
 </head>
 <body>
@@ -3413,6 +3413,18 @@ End reading = Ends d (L−d) R</div>
             <p id="srNote" aria-live="polite"></p>
             <details><summary>Expanded SK block update</summary><pre class="skline" id="srTerm"></pre></details>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/split_residues.md">Why one extra count triples the threshold</a>
+          </details>
+          <details>
+            <summary>Can the same SK term add a block and undo it?</summary>
+            <p>Use exact counts for ordered coprime splits, including 1 on either side. Each row shows positions 0 through 4. Flip changes the multiplicity of one block size by a fixed step. It selects the direction from the stream itself.</p>
+            <label>Experiment <select id="swMode">
+              <option value="undo">Flip size 2 twice, step 1</option>
+              <option value="2">Size 1 from empty, steps 1 and 2</option>
+              <option value="3">Size 1 from empty, steps 1 and 3</option>
+            </select></label>
+            <pre id="swRows"></pre><p id="swNote" aria-live="polite"></p>
+            <details><summary>Expanded SK term for Flip</summary><pre class="skline" id="swTerm"></pre></details>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/split_switch.md">Why commuting reversible steps force powers of two when every multiplicity is reachable</a>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/split_counts.md">The memory bound and a gap in the possible counts</a>
         </section>

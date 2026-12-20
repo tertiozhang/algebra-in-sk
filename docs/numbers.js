@@ -5272,6 +5272,21 @@
   })();
 
   (()=>{
+    const run=Symbolic.splitSwitchTools(SK_NUMBERS), select=el("swMode");
+    function show(){
+      const mode=select.value, rows=run(mode);
+      const names=mode==="undo"?["Start","Once","Twice"]:["1 then "+mode,mode+" then 1"];
+      el("swRows").textContent=rows.map((row,i)=>names[i]+"   "+row.join("  ")).join("\n");
+      el("swNote").textContent=mode==="undo"?
+        "Two size-1 blocks already give a count of 1 at position 2. Flip removes their contribution on a working copy before deciding to add a size-2 block. Applying the same term again removes it.":
+        "The count at position 1 is the multiplicity here. The two orders finish at "+rows[0][1]+" and "+rows[1][1]+".";
+    }
+    select.onchange=show;
+    el("swTerm").textContent=SK_NUMBERS.splitSwitch.flip;
+    show();
+  })();
+
+  (()=>{
     const run=Symbolic.splitResidueTools(SK_NUMBERS), pick=el("srCase");
     function refresh(){
       const {m,same,total,rows}=run(Number(pick.value));

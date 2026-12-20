@@ -72,6 +72,15 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const run=Symbolic.splitSwitchTools(SK_NUMBERS);
+  const rows=mode=>JSON.stringify(run(mode));
+  assert.equal(rows("undo"),"[[1,2,1,0,0],[1,2,2,2,1],[1,2,1,0,0]]");
+  assert.equal(rows("2"),"[[1,3,3,1,0],[1,3,3,1,0]]");
+  assert.equal(rows("3"),"[[1,4,6,4,1],[1,2,1,0,0]]");
+  console.log("Seven exact split switch rows checked");
+}
+
+{
   const run=Symbolic.splitResidueTools(SK_NUMBERS);
   for(let i=0;i<5;i++){
     const {rows,total,same}=run(i);

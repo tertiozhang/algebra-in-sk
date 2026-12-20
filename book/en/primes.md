@@ -4597,3 +4597,28 @@ If we only keep odd and even, one block of size 2 looks like two blocks of size 
 Both have three blocks, eight splits and the same parity in every column. The first ambiguous total size rose from 2 to 6. Keeping the block count triples this threshold even when we replace parity with remainders modulo any integer at least two.
 
 [Compare five pairs](https://tertiozhang.github.io/algebra-in-sk/#numbers/split-counts) · [Proof](../../research/split_residues.md)
+
+<a id="split-switch"></a>
+## 110 · How can one term know whether to add or remove?
+
+Use the exact counts from the previous lesson. `Block d` adds a prime power of size d. `At j t` reads position j, starting at zero. In these SK abbreviations `Pad` puts a zero in front and `Diff` subtracts row by row, stopping at zero.
+
+```text
+Undo d t      = Diff t (d Pad (Undo d t))
+Peel d t      = (At d t) (Undo d) t
+Advance h d t = h (Next d) (Peel d t)
+Count d t     = (Pred d) Advance At 1 t
+Flip d c t    = c ((Quot (Count d t) c) Not K (Block d) (Undo d)) t
+```
+
+Take 6 = 2 × 3. Both blocks have size 1. The left side can be 1, 2, 3 or 6. Group these choices by their number of prime factors to get `1 2 1`. The 1 at position 2 counts the choice of both blocks. Reading it as one block of size 2 would be a mistake.
+
+`Count 2` removes both smaller blocks on a working copy, leaving `1 0 0 …`. Now position 2 gives the correct answer, zero. Each `Undo` uses earlier outputs to subtract the extra choices introduced by a block. Divide the count by the step c. The quotient tells us how often to negate K. Even selects insertion, odd selects removal. Apply that operation c times to the original row.
+
+```text
+                  1 2 1 0 0 …
+Flip 2 1       →  1 2 2 2 1 …
+Flip 2 1 again →  1 2 1 0 0 …
+```
+
+Fix one size and start with zero blocks. Steps 1 then 3 give 4. Starting with 3 instead makes the quotient for step 1 odd, so we go back to 2. Require each fixed step to undo itself, allow any order and demand access to every count from zero. This forces steps 1, 2, 4, 8, … . [Try both orders](https://tertiozhang.github.io/algebra-in-sk/#numbers/split-counts) · [Proof and assumptions](../../research/split_switch.md)

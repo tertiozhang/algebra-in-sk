@@ -4597,3 +4597,28 @@ Block 1 (Block 2 Unit)   →  1 1 1 1 …
 这次都是三块、八种分法，每一列的奇偶仍然相同。第一次出现歧义的总重数从 2 提高到 6。即使把奇偶换成除以其他整数（至少 2）的余数，多记块数也恰好把这个门槛提高到原来的三倍。
 
 [比较五对例子](https://tertiozhang.github.io/algebra-in-sk/#numbers/split-counts) · [一般证明](../../research/split_residues.md)
+
+<a id="split-switch"></a>
+## 110 · 同一个算子怎样知道该加还是该减？
+
+沿用上一节的精确计数。`Block d` 加入一块大小为 d 的素数幂，`At j t` 取第 j 项，从 0 开始。先写出几个 SK 简写，`Pad` 在开头补一个零，`Diff` 逐项相减，负数截为零。
+
+```text
+Undo d t      = Diff t (d Pad (Undo d t))
+Peel d t      = (At d t) (Undo d) t
+Advance h d t = h (Next d) (Peel d t)
+Count d t     = (Pred d) Advance At 1 t
+Flip d c t    = c ((Quot (Count d t) c) Not K (Block d) (Undo d)) t
+```
+
+看 6 = 2 × 3。两块大小都是 1，左边可以取 1、2、3、6。按左边有几个素因子分组，得到 `1 2 1`。第 2 项是 1，表示可以同时取两块。直接把它当成大小为 2 的块数就错了。
+
+`Count 2` 在副本上拿走两块大小为 1 的块，剩下 `1 0 0 …`，这才读出大小为 2 的块有零块。`Undo` 每次用前面已算出的值扣掉加入一块时多出来的选法。`Flip` 用读出的块数除以步长 c，商是几就把 K 翻转几次。偶数次选加入，奇数次选移除。选中的操作在原计数上做 c 次。
+
+```text
+                     1 2 1 0 0 …
+Flip 2 1          →  1 2 2 2 1 …
+再用一次 Flip 2 1 →  1 2 1 0 0 …
+```
+
+固定块大小，从零块出发。先走 1 再走 3 得 4。反过来先到 3，再走 1 时商是奇数，于是退到 2。如果要求每种指令连续用两次能还原，任意换序都行，还能到达每个块数，固定步长就只能选 1、2、4、8……。[试试换序](https://tertiozhang.github.io/algebra-in-sk/#numbers/split-counts) · [证明和适用条件](../../research/split_switch.md)

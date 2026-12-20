@@ -128,6 +128,7 @@
 | 多少阶重叠足以还原互素分拆 | [split_overlaps](split_overlaps.py) | [精确阶数、固定提问与自适应上下界](split_overlaps.md) |
 | 四份分拆哪些整数重叠表只能用分数实现 | [four_splits](four_splits.py) | [唯一例外、整数构造与局部限制](four_splits.md) |
 | 哪些互素分拆足以确定全部和的最大公约数 | [split_sums](split_sums.py) | [最少分拆数、判据与有限状态](split_sums.md) |
+| 同一条指令增减素数幂块 | [split_switch](split_switch.py) | [可逆性、交换条件和步长分类](split_switch.md) |
 | 互素分拆的计数只保留余数 | [split_residues](split_residues.py) | [一般判据与两个精确门槛](split_residues.md) |
 | 有多少个分拆和能被整除 | [split_counts](split_counts.py) | [比例缺口与线性计数下界](split_counts.md) |
 | 模 24 乘积余 1，怎样分出最多的短组 | [short_packs](short_packs.py) | [拆对规则与保证组数的精确门槛](short_packs.md) |

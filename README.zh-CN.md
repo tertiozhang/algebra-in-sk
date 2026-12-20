@@ -10,6 +10,8 @@
 
 ## 从零开始读
 
+[同一条指令加入和撤销素数幂块](book/zh/primes.md#split-switch) · [哪些步长可以换序？](research/split_switch.md)
+
 [只记奇偶，什么时候会认错？](book/zh/primes.md#split-residues) · [多记一个数，歧义门槛提高到三倍](research/split_residues.md)
 
 [给因子再数一次因子](book/zh/primes.md#divisor-labels) · [最早出现歧义的卡片数](research/divisor_labels.md)

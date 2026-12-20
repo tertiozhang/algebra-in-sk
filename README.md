@@ -12,6 +12,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 ## Start from scratch
 
+[One term to add and undo](book/en/primes.md#split-switch) · [Which steps commute?](research/split_switch.md)
+
 [When does parity hide the difference?](book/en/primes.md#split-residues) · [How one extra count triples the threshold](research/split_residues.md)
 
 [Count the divisors of each divisor](book/en/primes.md#divisor-labels) · [Smallest ambiguous decks](research/divisor_labels.md)
