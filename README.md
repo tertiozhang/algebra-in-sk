@@ -12,6 +12,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 ## Start from scratch
 
+[One observer, three parties](book/en/primes.md#split-views) · [Exact recovery criteria](research/split_views.md)
+
 [Can a parity row still be edited?](book/en/primes.md#split-memory) · [Minimum extra memory](research/split_memory.md)
 
 [One term to add and undo](book/en/primes.md#split-switch) · [Which steps commute?](research/split_switch.md)

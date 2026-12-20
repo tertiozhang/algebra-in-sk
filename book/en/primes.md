@@ -4645,3 +4645,29 @@ The first instruction needs the parity of the number of size-1 blocks. Getting e
 The second instruction must add a size-2 block to A and remove the only block from B. The same 101 cannot tell us which row to return. Whether a short description is enough depends on what we want to do next.
 
 [Which edits survive and how much memory is needed?](../../research/split_memory.md)
+
+<a id="split-views"></a>
+## 112 · Can one person's counts tell us about all three?
+
+Use the SK terms from the preceding lessons. Unit starts with 1 followed by zeros. Pad puts a zero in front and Add adds two rows entry by entry. When A receives a prime power of size d the position stays put. When B or C receives it the position moves right by d.
+
+```text
+Add       = ZIP ZIP
+Block d t = Add t (d Pad t)
+Next row  = Add (Block d t) (d Pad t)
+```
+
+Start with 30 = 2 × 3 × 5, three blocks of size 1. Group assignments by the number of prime factors A misses, starting at zero. Compare 8 = 2³, one block of size 3.
+
+| Input | Exact counts | Parity | Remainders modulo 3 |
+|---|---|---|---|
+| 30 | 1, 6, 12, 8 | 1000 | 1002 |
+| 8 | 1, 0, 0, 2 | 1000 | 1002 |
+
+Neither shortened row separates these inputs. How many assignments give A two prime factors, B one and C none? Three for 30 and zero for 8. **Three and zero have different parity but the same remainder modulo 3.**
+
+If we want answers modulo 3, A's row modulo 3 suffices to recover every joint count modulo 3 for every positive integer. Take three equal blocks. Unless all go to one person, cycling their destinations groups the assignments in threes with unchanged loads. Modulo 3 only unanimous assignments survive, so the three blocks can merge into one. Repeat until at most two of each size remain. Read A’s row in increasing order. After removing smaller contributions, each block has two destinations outside A, so residues 0, 2, 1 indicate zero, one, two blocks respectively.
+
+To display the whole table directly, change the last shift in the SK expression. Here there are three prime factors in total. Move one place per factor for B and four per factor for C. Each pair of loads now has its own position.
+
+[General proof and replay](../../research/split_views.md)
