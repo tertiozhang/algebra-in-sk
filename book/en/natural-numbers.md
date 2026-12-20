@@ -13757,3 +13757,30 @@ Rule A always bans neighbors. Rule B only requires the first two picks to be apa
 Press **Try 0011 × 3**, change the rule, then press **Apply minimum repair** for one cheapest completion. **Compare rule 8** shows the two calculations at the start of this lesson.
 
 [Try it](https://tertiozhang.github.io/algebra-in-sk/#numbers/sk-choices) · [Proofs and three Boolean tests](../../research/choice_depth.md)
+
+<a id="choice-maps"></a>
+
+## How many operations can hide behind one row of numbers?
+
+```text
+E_j = [x_0 … x_last] x_j
+U_d = [z] z E_{d(0)} … E_{d(last)}
+U_d E_j →* E_{d(j)}
+```
+
+Read 0 as skip and 1 as pick. In this hand-built rule, E selects an argument. Brackets expand by SK abstraction. Each state names a row and d is the skip or pick column. U uses the current row to select the next state. A second term stays at the rejection row. Stop when both terms agree.
+
+Pick once and skip once to enter position 0. Here is what each complete instruction does on three positions.
+
+| Instruction | From 0 | From 1 | From 2 |
+|---|---|---|---|
+| `0` rotate | 1 | 2 | 0 |
+| `10` swap | 1 | 0 | 2 |
+| `110` merge | 1 | 1 | 2 |
+| `111` filter | reject | 1 | 2 |
+
+Rotate once and filter. Only the path from 2 fails, since it just moved to 0. Later choices can reveal where we started. Now try the merge. Positions 0 and 1 both move to 1. No common continuation can tell them apart again.
+
+These blocks generate all 27 maps on three positions, or 64 when individual starts may be rejected. The cards still read 1, 2, 3, 5, 8, … . Every selection without adjacent picks survives and the first two picks cannot be adjacent. Together these conditions fix the smallest missing positive sum at every step.
+
+[Full SK definitions and proof for any number of positions](../../research/choice_maps.md)

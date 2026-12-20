@@ -462,6 +462,8 @@
 
 [多选一张能救回来吗？](book/zh/natural-numbers.md#choice-depth) · [最少补选、三条 SK 真假测试与观察方式](research/choice_depth.md)
 
+[三个位置的例子](book/zh/natural-numbers.md#choice-maps) · [斐波那契权重与任意有限偏变换](research/choice_maps.md)
+
 [让两个 SK 式子决定哪些卡片能一起选](book/zh/natural-numbers.md#sk-choices) · [90 种规则与五种产生斐波那契权重的方法](research/sk_choices.md) · [动手选卡](https://tertiozhang.github.io/algebra-in-sk/#numbers/sk-choices)
 
 [读到一半，至少要记住什么？](book/zh/natural-numbers.md#gap-memory) [只读一次时精确判等需要多少记忆](research/gap_memory.md)

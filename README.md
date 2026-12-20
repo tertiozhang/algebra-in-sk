@@ -464,6 +464,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [Can an extra pick save a selection?](book/en/natural-numbers.md#choice-depth) · [Repair costs, three shared Boolean tests and a change of observer](research/choice_depth.md)
 
+[Three positions](book/en/natural-numbers.md#choice-maps) · [Fibonacci weights with every finite partial map](research/choice_maps.md)
+
 [Let two SK terms decide which cards go together](book/en/natural-numbers.md#sk-choices) · [90 rules and five routes to the same Fibonacci weights](research/sk_choices.md) · [Pick cards](https://tertiozhang.github.io/algebra-in-sk/#numbers/sk-choices)
 
 [What must you remember halfway through?](book/en/natural-numbers.md#gap-memory) [A linear memory bound for exact one-pass equality](research/gap_memory.md)

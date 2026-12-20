@@ -134,6 +134,7 @@
 | 因数和的不同表示之间最少要进退位几次 | [divisor_moves](divisor_moves.py) | [整副换牌、最短路与中位点](divisor_moves.md) |
 | 最少补选 | [choice_repairs](choice_repairs.py) | [有限上界与无界的证明](choice_depth.md) |
 | 从 SK 行为判断合并 | [choice_observer](choice_observer.py) | [三个探针、六对例外与第 8 条规则](choice_depth.md) |
+| 选卡与状态变换 | [choice_maps](choice_maps.py) | [固定斐波那契权重，容纳任意有限偏变换](choice_maps.md) |
 | 从 SK 搜索选择规则 | [sk_choices](sk_choices.py) | [正规形合并、间距分类与相同的斐波那契权重](sk_choices.md) |
 | 合法表示的单遍判等 | [gap_memory](gap_memory.py) | [高位编码、交叉补全与线性记忆界](gap_memory.md) |
 | 间距递推与换卡限制 | [gap_obstructions](gap_obstructions.py) | [递推的归纳证明](gap_recurrences.md) · [替换张数的下界](gap_triples.md) |
