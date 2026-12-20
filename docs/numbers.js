@@ -4950,6 +4950,59 @@
   })();
 
   (() => {
+    const {run}=Symbolic.skChoices(SK_NUMBERS),src=SK_NUMBERS.skChoices;
+    const menu=el("sc34Rule"),cards=el("sc34Cards"),tests=el("sc34Tests");
+    const names=["No neighbors","First pair only","Rule C","Rule D","Rule E"];
+    src.cases.forEach(({table},i)=>{
+      const label=i<5?"Fibonacci "+String.fromCharCode(65+i)+" · "+names[i]:
+        "Rule "+(i+1)+" · "+table.length+" live state"+(table.length===1?"":"s");
+      menu.add(new Option(label,String(i)));
+    });
+    menu.value="1";
+    let picks="1011".padEnd(12,"0");
+    function draw(){
+      const i=+menu.value,{weights,expressions}=src.cases[i];
+      const {frames,cost,total}=run(i,picks);
+      const end=frames.length-1;
+      for(const [j,button] of [...cards.children].entries()){
+        button.textContent=weights[j];
+        button.setAttribute("aria-label","Card "+(j+1)+", value "+weights[j]);
+        button.setAttribute("aria-pressed",String(picks[j]==="1"));
+      }
+      const chosen=weights.filter((_,j)=>picks[j]==="1");
+      el("sc34Result").textContent=total===null?"Rejected · terms merge at card "+end:
+        "Allowed · "+(chosen.join(" + ")||"0")+" = "+total;
+      el("sc34Readout").textContent=picks+" · "+(total===null?"Stopped at first merge":"Terms remain distinct");
+      el("sc34Cost").textContent=cost+" SK steps across both terms";
+      el("sc34Instructions").textContent="Skip = "+expressions[2]+" · Take = "+expressions[3];
+      el("sc34Trace").replaceChildren(...frames.map(({left,right},j)=>{
+        const row=document.createElement("li");
+        row.textContent=(j?(picks[j-1]==="1"?"Take":"Skip")+" "+j:"Start")+" · "+left+
+          (left===right?" = ":" ≠ ")+right;
+        return row;
+      }));
+      [...tests.children].forEach((button,j)=>{
+        const word=src.tests[j];
+        button.textContent=word+(run(i,word).total===null?" · No":" · Yes");
+      });
+    }
+    for(let j=0;j<12;j++){
+      const b=document.createElement("button");
+      b.type="button";
+      b.onclick=()=>{picks=picks.slice(0,j)+(picks[j]==="1"?"0":"1")+picks.slice(j+1);draw();};
+      cards.append(b);
+    }
+    for(const word of src.tests){
+      const b=document.createElement("button");
+      b.type="button";
+      b.onclick=()=>{picks=word.padEnd(12,"0");draw();};
+      tests.append(b);
+    }
+    menu.onchange=draw;
+    draw();
+  })();
+
+  (() => {
     const {run}=Symbolic.gapSums(SK_NUMBERS);
     const menu=el("gs33Rule");
     SK_NUMBERS.gapSums.cases.forEach(({k},i)=>{

@@ -152,6 +152,7 @@ from divisor_moves import terms as divisor_moves_terms
 from prime_reserve import terms as prime_reserve_terms
 from pair_clues import terms as pair_clues_terms
 from prime_spacing import terms as prime_spacing_terms
+from sk_choices import terms as sk_choices_terms
 from gap_sums import terms as gap_sums_terms
 from prefix_meet import terms as prefix_meet_terms
 from digit_weights import terms as digit_weights_terms
@@ -613,6 +614,7 @@ if __name__ == "__main__":
     numbers["primeReserve"] = prime_reserve_terms()
     numbers["pairClues"] = pair_clues_terms()
     numbers["primeSpacing"] = prime_spacing_terms()
+    numbers["skChoices"] = sk_choices_terms()
     numbers["gapSums"] = gap_sums_terms()
     numbers["prefixMeet"] = prefix_meet_terms()
     numbers["digitWeights"] = digit_weights_terms()

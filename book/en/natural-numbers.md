@@ -13682,3 +13682,42 @@ The machine must distinguish at least three situations. Remembering “8 left, 5
 What happens as the row grows? For these weights, a machine that reads once from end to end and must always answer correctly needs a number of bits growing linearly with the row length in the worst case. We can still use the same short SK expression for addition. **A fixed program can need more and more memory as it runs.**
 
 [The memory proof](../../research/gap_memory.md) · [Replay all nine combinations](../../research/gap_memory.py)
+
+<a id="sk-choices"></a>
+
+## Let two SK terms decide which cards go together
+
+```text
+I := S K K                  D := K (S K)
+Skip := S (S I (K K)) (K (S K))
+Take := S I (K D)
+
+Skip x  →*  x K (S K)
+Take x  →*  x D
+```
+
+Start with `S K` and `K`. At each position apply `Skip` to both terms or `Take` to both. Reduce each side until no more steps are possible. Keep going while the two results differ. Reject the selection as soon as they coincide.
+
+Try taking the first two cards.
+
+```text
+Take (Take (S K))  →*  S K D D  →  K D (D D)  →  D
+Take (Take K)      →*  K D D    →  D
+```
+
+Both sides become `D`. The same future instructions cannot separate identical terms. Skipping any number of cards before these two picks changes nothing because `Skip` fixes both starting terms.
+
+**What if you take a card and then skip one?** With these terms the two sides will stay distinct whatever you do afterwards. Only the first two picks must be apart. The search also found a different pair of instructions that bans neighbors everywhere.
+
+Both rules start with 1. Each new card carries the smallest positive number still missing from the earlier sums. Both rows read 1, 2, 3, 5, 8, 13, …
+
+| Make 9 | No neighbors anywhere | Only the first two picks must be apart |
+| --- | --- | --- |
+| Cards 1 and 5, giving 1 + 8 | Yes | Yes |
+| Cards 1, 3 and 4, giving 1 + 3 + 5 | No | Yes |
+
+In the second column of answers, removing card 1 makes the choice illegal. Why? Cards 3 and 4 are now the first two picks.
+
+**Why does the next card still read 13?** Without 8 the first four cards total only 11. With 8 you still need 5. Taking 5 directly makes the first two picks neighbors. Taking 2 + 3 does the same. The original choices cover 0 through 12, and the extra choices still cannot fill 13.
+
+[Pick cards](https://tertiozhang.github.io/algebra-in-sk/#numbers/sk-choices) · [Proof for every length](../../research/sk_choices.md) · [Search](../../research/sk_choices.py)

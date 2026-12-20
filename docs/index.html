@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=primes15">
-  <script defer src="actions.js?v=primes15"></script>
-  <script defer src="symbols.js?v=primes15"></script>
-  <script defer src="numbers.js?v=primes15"></script>
-  <script defer src="atlas.js?v=primes15"></script>
+  <link rel="stylesheet" href="lesson.css?v=choices1">
+  <script defer src="actions.js?v=choices1"></script>
+  <script defer src="symbols.js?v=choices1"></script>
+  <script defer src="numbers.js?v=choices1"></script>
+  <script defer src="atlas.js?v=choices1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -3130,6 +3130,27 @@ End reading = Ends d (L−d) R</div>
             <pre class="skline" id="mqCode"></pre>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/multiple_questions.md">Why the fourth card matters and which questions are essential</a>
+        </section>
+        <section class="logicLab" id="sk-choices" aria-labelledby="sc34Title">
+          <h2 id="sc34Title">Five rules, one Fibonacci sequence</h2>
+          <p>Pick cards from left to right. Each position applies the same instruction to two SK terms, either Skip or Take. A selection is allowed as long as their normal forms stay different.</p>
+          <label>Rule discovered by search
+            <select id="sc34Rule"></select>
+          </label>
+          <p>Toggle cards to change the selection. Start with cards 1, 3 and 4, then remove card 1.</p>
+          <div id="sc34Cards" role="group" aria-label="Card positions"></div>
+          <div id="sc34Report" role="status">
+            <strong id="sc34Result"></strong>
+            <p id="sc34Readout"></p>
+            <small id="sc34Cost"></small>
+          </div>
+          <div id="sc34Tests" role="group" aria-label="Three distinguishing tests"></div>
+          <details><summary>Inspect the SK reductions</summary>
+            <p id="sc34Instructions"></p>
+            <ol id="sc34Trace"></ol>
+            <p>Each card carries the smallest positive total missing from all earlier legal selections. Only the first five rules in this menu give these Fibonacci weights forever. A 1 picks a card and a 0 skips it. The three tests distinguish all five rules.</p>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/sk_choices.md">Search, proof and limits</a>
+          </details>
         </section>
         <section class="logicLab" id="gap-sums" aria-labelledby="gs33Title">
           <h2 id="gs33Title">Two pairs, one sum</h2>

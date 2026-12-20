@@ -1798,10 +1798,10 @@
 #pc27List,#prv26List { display:flex; flex-wrap:wrap; gap:.45rem; margin:1rem 0 }
 #pc27List > *,#prv26List > * { background:white; border-radius:.45rem; padding:.35rem .55rem; font-variant-numeric:tabular-nums }
 #prv26List strong { background:#d6f7eb; color:#065743 }
-#gs33Report,#pm32Report,#dn31Report,#ft30Report,#ps29Report,#pc27Report,#prv26Report,#dvm25Report,#dvg24Report,#pk24Report,#sctReport,#ssmReport { background:#f4f6fa; padding:1rem; margin:1rem 0; border-radius:.75rem }
+#sc34Report,#gs33Report,#pm32Report,#dn31Report,#ft30Report,#ps29Report,#pc27Report,#prv26Report,#dvm25Report,#dvg24Report,#pk24Report,#sctReport,#ssmReport { background:#f4f6fa; padding:1rem; margin:1rem 0; border-radius:.75rem }
 #pk24Groups,#sctHits,#ssmProbes { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.8rem }
 #pk24Groups span,#sctHits span,#ssmProbes span { padding:.4rem .55rem; font-variant-numeric:tabular-nums; background:white; border-radius:.4rem }
-#gs33Rule,#gs33Flip,#pm32Next,#pm32Reset,#pm32Choice,#dn31High,#dn31Low,#dn31Prime,#dn31Swap,#ft30Test,#ps29Pair,#ps29Swap,#pc27Case,#prv26Run,#prv26Ban,#dvm25Case,#dvg24Case,#dvg24Miss,#pk24Cap,#pk24Pair,#sctCase,#ssmCase,#ssmMod,#fspMode,#fspBits button { max-width:100%; padding:.5rem .65rem; font:inherit; background:#efeeff; color:#413989; border:none; border-radius:.55rem; cursor:pointer }
+#sc34Rule,#gs33Rule,#gs33Flip,#pm32Next,#pm32Reset,#pm32Choice,#dn31High,#dn31Low,#dn31Prime,#dn31Swap,#ft30Test,#ps29Pair,#ps29Swap,#pc27Case,#prv26Run,#prv26Ban,#dvm25Case,#dvg24Case,#dvg24Miss,#pk24Cap,#pk24Pair,#sctCase,#ssmCase,#ssmMod,#fspMode,#fspBits button { max-width:100%; padding:.5rem .65rem; font:inherit; background:#efeeff; color:#413989; border:none; border-radius:.55rem; cursor:pointer }
 #fspBits,#fspCounts { display:flex; flex-wrap:wrap; gap:.45rem; margin:1rem 0 }
 #fspBits button[aria-pressed=true] { background:#4940b7; color:white }
 #fspCounts span { padding:.25rem .5rem; background:#fff; border-radius:.45rem; font-variant-numeric:tabular-nums }
@@ -1966,3 +1966,9 @@
 #ticketRows > div { display:grid; grid-template-columns:1.8rem 1fr; gap:.5rem; padding:.4rem 0; font:1rem/1.6 Georgia,serif }
 #ticketRows > div:nth-child(even) { border-top:1px solid #e2e3ec }
 #ticketRows strong { color:#4d44b6; text-align:center }
+
+#sc34Cards,#sc34Tests { display:flex;flex-wrap:wrap;gap:.45rem;margin:.85rem 0 }
+#sc34Cards button,#sc34Tests button { background:white;color:#393780;border:1px solid #b8c1de;border-radius:.55rem;padding:.6rem .72rem;cursor:pointer;font:inherit;font-variant-numeric:tabular-nums }
+#sc34Cards button[aria-pressed=true] { background:#4d45ba;color:white;border-color:#4d45ba }
+#sc34Trace,#sc34Instructions,#sc34Report { overflow-wrap:anywhere }
+#sc34Rule { max-width:100% }

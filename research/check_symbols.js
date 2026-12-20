@@ -17,6 +17,7 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
     assert.ok(!ids.has(name),"Duplicated HTML id "+name);
     ids.add(name);
   }
+  assert.ok(ids.has("sk-choices"));
   assert.ok(ids.has("gap-sums"));
   assert.ok(ids.has("prefix-meet"));
   assert.ok(ids.has("digit-neighbors"));
@@ -68,6 +69,33 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.ok(ids.has("strict-means"));
   assert.ok(ids.has("proof-words"));
   assert.ok(ids.has("hidden-proof"));
+}
+
+{
+  const {run}=Symbolic.skChoices(SK_NUMBERS),src=SK_NUMBERS.skChoices;
+  assert.equal(src.cases.length,90);
+  const signatures=[];
+  for(const [i,item] of src.cases.entries()){
+    const sums=new Set([0]);
+    let mex=1;
+    for(let n=1;n<=12;n++){
+      while(sums.has(mex))mex++;
+      assert.equal(item.weights[n-1],mex);
+      // Visit each selection at the position of its final pick.
+      for(let mask=1<<(n-1);mask<(1<<n);mask++){
+        const word=[...mask.toString(2)].reverse().join("");
+        const {total}=run(i,word);
+        if(total!==null)sums.add(total);
+      }
+    }
+    if(i<5)signatures.push(Array.from(src.tests,w=>Number(run(i,w).total!==null)).join(""));
+  }
+  assert.deepEqual(signatures,["000","111","011","001","110"]);
+  assert.equal(run(0,"1011").total,null);
+  assert.equal(run(1,"1011").total,9);
+  assert.equal(run(1,"0011").total,null);
+  assert.throws(()=>run(0,"10x"),/Invalid choice/);
+  console.log("90 SK choice rules and their first 12 weights");
 }
 
 {
