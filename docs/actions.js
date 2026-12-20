@@ -19276,6 +19276,82 @@ const SK_NUMBERS = {
     "mul": "((S (K S)) K)",
     "coeff": "((S ((S (K S)) ((S (K (S (K S)))) ((S ((S (K S)) ((S (K (S (K S)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) K)))) (K ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S (K S)))))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) ((S (K K)) ((S ((S ((S K) K)) (K ((S (K (S ((S K) K)))) K)))) (K ((S ((S (S S)) (K (S K)))) (K (K (K (K ((S K) K))))))))))) (K ((S ((S ((S K) K)) (K ((S (K (S ((S K) K)))) K)))) (K (K (K ((S K) K))))))))) (K (K (K K)))))) (K (K (K ((S K) K))))))))))) (K ((S (K K)) ((S ((S (K S)) ((S ((S (K S)) ((S ((S (K S)) ((S (K K)) ((S ((S ((S K) K)) (K ((S (K (S ((S K) K)))) K)))) (K ((S ((S (S S)) (K (S K)))) (K (K (K (K ((S K) K))))))))))) (K ((S ((S ((S K) K)) (K ((S (K (S ((S K) K)))) K)))) (K (K (K ((S K) K))))))))) (K (K (K K)))))) (K (K (K ((S K) K)))))))))))) (K (K (K (K (K ((S K) K)))))))))))) (K (K (K (K ((S K) K))))))))) (K (K (K (K ((S K) K))))))"
   },
+  "forcedSums": {
+    "paths": [
+      [
+        [
+          1,
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      [
+        [
+          1,
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      [
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4
+        ]
+      ],
+      [
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          4,
+          4
+        ],
+        [
+          1,
+          2,
+          2,
+          4
+        ],
+        [
+          1,
+          2,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          9
+        ]
+      ]
+    ],
+    "terms": {
+      "solve": "(((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S ((S (K S)) K)))) K)))) ((S (K (S (K (S (K K)))))) ((S (K (S (K (S (K K)))))) ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K (S ((S K) K)))))) (S (K K)))))) (K (K (K (K (K (K (K ((S K) K)))))))))))) ((S ((S ((S K) K)) (K ((S (K (S (K K)))) ((S (K (S ((S K) K)))) ((S (K K)) (((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))) ((S (K K)) K)))))))) (K ((S ((S ((S ((S K) K)) (K ((S ((S ((S K) K)) (K ((S (K (S (K K)))) ((S (K (S ((S K) K)))) ((S (K K)) (((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))) (K K)))))))) (K ((S ((S ((S ((S K) K)) (K ((S ((S ((S K) K)) (K (K (K ((S K) K)))))) (K ((S ((S ((S ((S K) K)) (K ((S ((S ((S K) K)) (K ((S (K (S (K K)))) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K (((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))) (K K)))) (((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))) (K K))))))))) (K ((S ((S ((S ((S K) K)) (K (K (K (K ((S K) K))))))) (K (K (K (K ((S K) K))))))) (K (K (K (K ((S K) K))))))))))) (K (K (K (K ((S K) K))))))) (K (K (K (K ((S K) K))))))))))) (K (K (K (K ((S K) K))))))) (K (K (K (K ((S K) K))))))))))) (K ((S ((S ((S K) K)) (K ((S (K (S (K K)))) ((S (K (S ((S K) K)))) ((S (K K)) ((S (K (((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))) ((S (K K)) K)))) (((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K))) ((S (K K)) K))))))))) (K ((S ((S ((S ((S K) K)) (K (K (K (K ((S K) K))))))) (K (K (K (K ((S K) K))))))) (K (K (K (K ((S K) K))))))))))) (K (K (K (K ((S K) K)))))))))",
+      "cons": "((S (K (S (K K)))) ((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K (S ((S K) K)))) K))))) (K K)))",
+      "two": "((S (K K)) K)",
+      "three": "(K K)",
+      "other": "(K (K ((S K) K)))"
+    }
+  },
   "recoverSum": {
     "terms": {
       "miss": "(K (K (K ((S K) K))))",

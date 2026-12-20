@@ -9771,6 +9771,18 @@
   })();
 
   (()=>{
+    const run=Symbolic.forcedSums(SK_NUMBERS), pick=el("fsPair");
+    function refresh(){
+      const [a,b]=pick.value.split(",").map(Number), {value,path}=run(a,b);
+      el("fsValue").textContent=value===null?"Undetermined. Ordinary addition gives 5. Swapping the labels 5 and 7 throughout multiplication and transporting addition gives 7.":a+" ⊕ "+b+" = "+value+" in every model";
+      el("fsPath").textContent=path?path.map(row=>row.join(" ⊕ ")).join("  =  "):"Both models satisfy the two clues.";
+    }
+    el("fsTerm").textContent=SK_NUMBERS.forcedSums.terms.solve;
+    pick.onchange=refresh;
+    refresh();
+  })();
+
+  (()=>{
     const {inspect}=Symbolic.recoverSumTools(SK_NUMBERS);
     const model=el("rsModel"), stage=el("rsStage");
     function show() {

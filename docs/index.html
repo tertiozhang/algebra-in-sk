@@ -8,9 +8,9 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
   <link rel="stylesheet" href="lesson.css?v=choices2">
-  <script defer src="actions.js?v=abundant1"></script>
-  <script defer src="symbols.js?v=abundant1"></script>
-  <script defer src="numbers.js?v=abundant1"></script>
+  <script defer src="actions.js?v=forced1"></script>
+  <script defer src="symbols.js?v=forced1"></script>
+  <script defer src="numbers.js?v=forced1"></script>
   <script defer src="atlas.js?v=choices2"></script>
 </head>
 <body>
@@ -5466,6 +5466,19 @@ Fix j t c = c (Cut j) t</p>
             <p>Let u cancel 1. Distributing u over 1 ⊕ u gives u ⊕ u² = 0. So u² must be 1. Only 1 has that square here. Multiplying 1 ⊕ 1 = 0 by x gives x ⊕ x = 0.</p>
             <p>Name primes by irreducible polynomials in X and Y, with equal terms cancelling in pairs. Products keep the same prime factors. SK composes the two shift operators with B and combines coefficient tests with Add. The browser selects the prime names and displays the resulting polynomials.</p>
             <details><summary>Expanded SK terms</summary><pre class="skline" id="paTerms"></pre></details>
+          </details>
+          <details>
+            <summary>A different puzzle with two addition clues</summary>
+            <p>Use positive integers and ordinary multiplication. Keep commutativity, associativity and distribution. Drop the inverse requirement. Assume 1 ⊕ 1 = 2 and 1 ⊕ 2 = 3. What else follows?</p>
+            <label>Test a sum <select id="fsPair">
+              <option value="1,8">1 ⊕ 8</option><option value="2,3">2 ⊕ 3</option>
+              <option value="5,40">5 ⊕ 40</option><option value="3,1">3 ⊕ 1</option>
+              <option value="7,14">7 ⊕ 14</option><option value="11,11">11 ⊕ 11</option>
+            </select></label>
+            <p id="fsValue" aria-live="polite"></p><p id="fsPath"></p>
+            <p>The page removes common factors and encodes the rest. SK selects a forced output or reports uncertainty. The displayed derivations came from a separate search using splits and merges.</p>
+            <details><summary>Expanded SK decision term</summary><pre class="skline" id="fsTerm"></pre></details>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/forced_sums.md">Why exactly four basic sums follow</a>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_addition.md">Why every positive number coprime to 6 works</a>
         </section>

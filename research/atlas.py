@@ -69,6 +69,7 @@ from permutation_sign import build as permutation_terms
 from factoradic import build as factoradic_terms
 from factorial_fraction import build as fraction_digit_terms
 from prime_addition import build as prime_addition_terms
+from forced_sums import build as forced_sum_terms
 from recover_sum import build as recover_sum_terms
 from ordered_sum import build as ordered_sum_terms
 from shared_primes import build as shared_prime_terms
@@ -533,6 +534,7 @@ if __name__ == "__main__":
     numbers["factoradic"] = factoradic_terms()
     numbers["fractionDigits"] = fraction_digit_terms()
     numbers["primeAddition"] = prime_addition_terms()
+    numbers["forcedSums"] = forced_sum_terms()
     numbers["recoverSum"] = recover_sum_terms()
     numbers["orderedSum"] = ordered_sum_terms()
     numbers["sharedPrimes"] = shared_prime_terms()

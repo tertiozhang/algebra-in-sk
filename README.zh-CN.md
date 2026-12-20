@@ -10,6 +10,8 @@
 
 ## 从零开始读
 
+[知道 1 加 2，为什么能算出 1 加 8？](book/zh/primes.md#forced-sums) · [四种必然和式与有限样例的界限](research/forced_sums.md)
+
 [同一个素数多用几次，能看到什么？](book/zh/primes.md#power-marks) · [三种素因子的反例与四种的适用范围](research/power_marks.md)
 
 [看不见素数的名字，怎么知道哪个小？](book/zh/primes.md#abundant-marks) · [因数和标记、有限误标和观察界限](research/abundant_marks.md)

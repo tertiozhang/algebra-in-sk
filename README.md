@@ -12,6 +12,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 ## Start from scratch
 
+[Why does 1 plus 2 help with 1 plus 8?](book/en/primes.md#forced-sums) · [Four forced sums and the limits of finite samples](research/forced_sums.md)
+
 [What can repeating a prime reveal?](book/en/primes.md#power-marks) · [Three distinct primes fail, four suffice for sufficiently large pairs](research/power_marks.md)
 
 [Which unnamed prime is smaller?](book/en/primes.md#abundant-marks) · [Abundance marks, finite errors and sharp cutoffs](research/abundant_marks.md)

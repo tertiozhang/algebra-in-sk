@@ -223,6 +223,7 @@
 | 不指定原点的中点运算 | [midpoints](midpoints.py) | [说明](midpoints.md) |
 | 从因数层大小恢复素因子重数 | [divisor_levels](divisor_levels.py) | [说明](divisor_levels.md) |
 | 从无标号整除区间重建乘法 | [divisibility_product](divisibility_product.py) | [说明](divisibility_product.md) |
+| 固定乘法，只给两条和式 | [forced_sums](forced_sums.py) | [精确分类、拆分合并与有限样例](forced_sums.md) |
 | 固定乘法，用移动算子实现带逆元的加法 | [prime_addition](prime_addition.py) | [说明](prime_addition.md) |
 | 用乘法和加 1 恢复隐藏加法 | [recover_sum](recover_sum.py) | [说明](recover_sum.md) |
 | 保序运算的一次询问判别 | [ordered_sum](ordered_sum.py) | [说明](ordered_sum.md) |

@@ -72,6 +72,17 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const run=Symbolic.forcedSums(SK_NUMBERS);
+  for(let a=1;a<=32;a++)for(let b=1;b<=32;b++){
+    const lo=Math.min(a,b), hi=Math.max(a,b), r=run(a,b);
+    assert.equal(r.value,[1,2,3,8].includes(hi/lo)?a+b:null);
+    if(r.path)for(const row of r.path)assert.equal(row.reduce((s,x)=>s+x,0),r.value);
+  }
+  assert.equal(run(5,40).value,45);
+  console.log("1024 two-clue sums checked");
+}
+
+{
   const test = Symbolic.abundantPanel(SK_NUMBERS);
   for (let i=0;i<64;i++) {
     const b = [...i.toString(2).padStart(6,"0")].map(Number);

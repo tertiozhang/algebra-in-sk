@@ -4433,3 +4433,47 @@ Why does the first partner stop working? Add all positive divisors and divide by
 With 859 the extra shares sum to just 1/858 even if we continue forever. With 857 the first share 1/857 already exceeds that. The second partner puts the required extra share between those values. So the first lamp stays on and the second stays off. Feeding the first three pairs to the term above leaves two reliable votes even if one lamp is wrong.
 
 Each partner uses three primes. The tested prime brings the count to four. With only three distinct primes in total, no amount of repetition distinguishes this pair. [Why three fail](../../research/power_marks.md)
+
+<a id="forced-sums"></a>
+
+## 106 · Why does knowing 1 plus 2 help with 1 plus 8?
+
+```text
+Nil  = K
+Cons = [p t n c] c p t
+Two = [a b c] a     Three = [a b c] b     Other = [a b c] c
+Miss = [g y n] n    Hit(w) = [g y n] y (w ++ g)
+R(w) = [x] x Out(w) ([p t] p R(w2) R(w3) (K Miss) t)
+Solve = [a b] a (R(ε) b) (K (K (b (R(ε) a) (K (K Miss)))))
+```
+
+These names expand into S and K. Nil is an empty bag, representing 1. Cons puts a prime factor at the front. For example `Cons Two Nil` represents 2, and `Cons Two (Cons Three Nil)` represents 6. Joining bags multiplies their values.
+
+Let ⊕ be associative and commutative, and let multiplication distribute over it. Suppose we know just 1 ⊕ 1 = 2 and 1 ⊕ 2 = 3. Multiply both sides by x to get x ⊕ x = 2x and x ⊕ 2x = 3x. We can now split and merge.
+
+```text
+1 ⊕ 8 = 1 ⊕ 4 ⊕ 4
+      = 1 ⊕ 2 ⊕ 2 ⊕ 4
+      = 1 ⊕ 2 ⊕ 6
+      = 3 ⊕ 6
+      = 9
+```
+
+What about 2 ⊕ 3? Both 5 and 7 are possible. Exchange every 5 and 7 in the prime bags, add the resulting numbers in the usual way, then exchange back. This preserves bag merging and both clues. The names of 2 and 3 stay put, but the 5 in the result becomes 7.
+
+### Let SK read the bags
+
+Remove the common factors and save them as g. Solve finds an empty bag and hands the other one to R. Two nonempty bags give Miss. The word w records the tags already read, ε is empty and w2 appends Two. Expand R using the table. For any word outside these keys and their prefixes use K Miss. At the unfinished prefix 22, Out is Miss but reading may continue. The expansion is finite.
+
+| w | ε | 2 | 3 | 222 |
+|---|---|---|---|---|
+| Out(w) | Hit(2) | Hit(3) | Hit(22) | Hit(33) |
+
+In Hit, ++ prepends tags to g using Cons. The continuation y receives a forced answer and n means there is too little information. For 5 and 40, save the common 5. An empty bag and three copies of Two remain.
+
+```text
+Solve Nil [2,2,2] g y n →* Hit(33) g y n
+                        →* y (Cons Three (Cons Three g))
+```
+
+Two copies of 3 and the original 5 give 45. We never needed an addition table for 5. [Full classification](../../research/forced_sums.md) · [Try it](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-addition)
