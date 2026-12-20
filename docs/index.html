@@ -8,9 +8,9 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
   <link rel="stylesheet" href="lesson.css?v=choices2">
-  <script defer src="actions.js?v=labels1"></script>
-  <script defer src="symbols.js?v=labels1"></script>
-  <script defer src="numbers.js?v=labels1"></script>
+  <script defer src="actions.js?v=splits1"></script>
+  <script defer src="symbols.js?v=splits1"></script>
+  <script defer src="numbers.js?v=splits1"></script>
   <script defer src="atlas.js?v=choices2"></script>
 </head>
 <body>
@@ -3400,6 +3400,19 @@ End reading = Ends d (L−d) R</div>
           <details><summary>Why does excluding one split cost memory?</summary>
             <p>Each block multiplies the ratio of the two products or divides it. SK adds the counts from the two choices. The last block stays on the right so we count a split only once.</p>
             <p>A separate linear algorithm can group each ratio with its inverse. Excluding the empty side also requires tracking the ordinary product. The displayed minimum refers to rational linear counters with a linear output, for all lengths at the selected divisor. It does not measure the memory used by the SK reducer.</p>
+          </details>
+          <details>
+            <summary>What if we only keep remainders of the counts?</summary>
+            <p>Here the sides are ordered and may include 1. Send each full prime power to one side. Group splits by the number of prime factors on the left, with repetition, from 0 upward. SK computes each group size. The page then takes remainders.</p>
+            <label>Compare the first tied shapes <select id="srCase">
+              <option value="0">Parity</option><option value="1">Mod 3</option>
+              <option value="2">Mod 4</option><option value="3" selected>Mod 6</option>
+              <option value="4">Parity plus distinct prime count</option>
+            </select></label>
+            <pre class="skline" id="srRows"></pre>
+            <p id="srNote" aria-live="polite"></p>
+            <details><summary>Expanded SK block update</summary><pre class="skline" id="srTerm"></pre></details>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/split_residues.md">Why one extra count triples the threshold</a>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/split_counts.md">The memory bound and a gap in the possible counts</a>
         </section>

@@ -10,6 +10,8 @@
 
 ## 从零开始读
 
+[只记奇偶，什么时候会认错？](book/zh/primes.md#split-residues) · [多记一个数，歧义门槛提高到三倍](research/split_residues.md)
+
 [给因子再数一次因子](book/zh/primes.md#divisor-labels) · [最早出现歧义的卡片数](research/divisor_labels.md)
 
 [反复加 1，数会变小吗？](book/zh/primes.md#one-sided-sums) · [只观察一条轨迹就能确定普通加法](research/one_sided_sums.md)

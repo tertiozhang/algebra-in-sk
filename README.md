@@ -12,6 +12,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 ## Start from scratch
 
+[When does parity hide the difference?](book/en/primes.md#split-residues) · [How one extra count triples the threshold](research/split_residues.md)
+
 [Count the divisors of each divisor](book/en/primes.md#divisor-labels) · [Smallest ambiguous decks](research/divisor_labels.md)
 
 [Can adding 1 make a number smaller?](book/en/primes.md#one-sided-sums) · [Recovering addition from one orbit](research/one_sided_sums.md)

@@ -5271,6 +5271,20 @@
     show();
   })();
 
+  (()=>{
+    const run=Symbolic.splitResidueTools(SK_NUMBERS), pick=el("srCase");
+    function refresh(){
+      const {m,same,total,rows}=run(Number(pick.value));
+      el("srRows").textContent=rows.map(({shape,counts,residues})=>
+        "Exponents ("+shape.join(", ")+")\nSK counts: "+counts.join(" ")+"\nMod "+m+": "+residues.join(" ")).join("\n\n");
+      el("srNote").textContent="First ambiguity at "+total+" prime factors with repetition. "+
+        (same?"Both shapes also have the same number of distinct primes.":"Counting distinct primes would separate this pair.");
+    }
+    pick.onchange=refresh;
+    el("srTerm").textContent=SK_NUMBERS.splitResidues.terms.block;
+    refresh();
+  })();
+
   (() => {
     const {run}=Symbolic.splitCounts(SK_NUMBERS);
     const menu=el("sctCase"),empty=el("sctEmpty");

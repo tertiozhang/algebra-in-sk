@@ -72,6 +72,23 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const run=Symbolic.splitResidueTools(SK_NUMBERS);
+  for(let i=0;i<5;i++){
+    const {rows,total,same}=run(i);
+    assert.equal(total,[2,3,4,12,6][i]);
+    assert.equal(rows[0].shape.length===rows[1].shape.length,same);
+    assert.deepEqual(rows[0].residues,rows[1].residues);
+    for(const {shape,counts} of rows){
+      const wanted=Array(total+1).fill(0);
+      for(let mask=0;mask<2**shape.length;mask++)
+        wanted[shape.reduce((n,e,j)=>n+((mask>>j)&1)*e,0)]++;
+      assert.deepEqual([...counts],wanted);
+    }
+  }
+  console.log("Five split residue examples checked");
+}
+
+{
   const run=Symbolic.divisorLabelTools(SK_NUMBERS);
   for(let k=2;k<=5;k++)for(const reveal of [false,true]){
     const [a,b]=run(k,reveal);

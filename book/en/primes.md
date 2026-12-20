@@ -4555,3 +4555,45 @@ Now try 35 proper divisor cards. Two different shapes have identical counts for 
 Since 5 is prime, only a fourth power of a prime can have label 5. The first shape has one prime available four times. The second has two. Uncovering that one label separates the shapes.
 
 [Reveal the next label](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-levels) · [Why fewer than 35 cards cannot give this ambiguity](../../research/divisor_labels.md)
+
+<a id="split-residues"></a>
+
+## 109 · When does parity hide the difference?
+
+```text
+I = S K K      B = S (K S) K      Plus = B S (B B)
+Z = K I        R = S K
+Pad = [t h] h Z t
+O = [g h] h Z (g g)
+Unit = [h] h I (O O)
+J = [g a b h] h (Plus (a K) (b K)) (g g (a R) (b R))
+Block = [d t] J J t (d Pad t)
+```
+
+Write 12 as a product of two coprime positive integers. Left and right are distinct and 1 is allowed. Both copies of 2 must go together, or both sides would be even. We have two blocks, 2² and 3. Each can go to either side, giving four splits.
+
+| Left | Right | Prime factors on the left, with repeats |
+|---:|---:|---:|
+| 1 | 12 | 0 |
+| 3 | 4 | 1 |
+| 4 | 3 | 2 |
+| 12 | 1 | 3 |
+
+Group the rows by the last column. Each group has one split. Unit starts with 1 followed by zeros. Pad puts a zero in front. J J adds two streams term by term. Block d adds the current stream to a copy shifted right by d places, corresponding to sending that block right or left. We only read finite prefixes.
+
+```text
+Unit                     →  1 0 0 0 …
+Block 2 Unit             →  1 0 1 0 …
+Block 1 (Block 2 Unit)   →  1 1 1 1 …
+```
+
+If we only keep odd and even, one block of size 2 looks like two blocks of size 1. Their rows are 1, 0, 1 and 1, 2, 1. But their block counts differ. What if we keep that count too?
+
+| Block sizes | Counts starting with group zero |
+|---|---|
+| 1, 1, 4 | 1, 2, 1, 0, 1, 2, 1 |
+| 2, 2, 2 | 1, 0, 3, 0, 3, 0, 1 |
+
+Both have three blocks, eight splits and the same parity in every column. The first ambiguous total size rose from 2 to 6. Keeping the block count triples this threshold even when we replace parity with remainders modulo any integer at least two.
+
+[Compare five pairs](https://tertiozhang.github.io/algebra-in-sk/#numbers/split-counts) · [Proof](../../research/split_residues.md)
