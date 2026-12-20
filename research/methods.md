@@ -226,6 +226,7 @@
 | 固定乘法，只给两条和式 | [forced_sums](forced_sums.py) | [精确分类、拆分合并与有限样例](forced_sums.md) |
 | 固定乘法，用移动算子实现带逆元的加法 | [prime_addition](prime_addition.py) | [说明](prime_addition.md) |
 | 用乘法和加 1 恢复隐藏加法 | [recover_sum](recover_sum.py) | [说明](recover_sum.md) |
+| 反复加 1 的平均回落能否确定加法 | [one_sided_sums](one_sided_sums.py) | [单侧估计与排除高次幂](one_sided_sums.md) |
 | 保序运算的一次询问判别 | [ordered_sum](ordered_sum.py) | [说明](ordered_sum.md) |
 | 两次约数计数读出共同素因子种数 | [shared_primes](shared_primes.py) | [说明](shared_primes.md) |
 | 多个无平方因子数共有多少种素因子 | [common_primes](common_primes.py) | [说明](common_primes.md) |

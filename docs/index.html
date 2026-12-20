@@ -8,9 +8,9 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
   <link rel="stylesheet" href="lesson.css?v=choices2">
-  <script defer src="actions.js?v=forced1"></script>
-  <script defer src="symbols.js?v=forced1"></script>
-  <script defer src="numbers.js?v=forced1"></script>
+  <script defer src="actions.js?v=orbit1"></script>
+  <script defer src="symbols.js?v=orbit1"></script>
+  <script defer src="numbers.js?v=orbit1"></script>
   <script defer src="atlas.js?v=choices2"></script>
 </head>
 <body>
@@ -5535,6 +5535,16 @@ Fix j t c = c (Cut j) t</p>
             <p>Only the selector needs a single query. The other calculations compare its prediction with the original operation and check one grouping. C returns the larger of the maximum and twice the minimum. It agrees with addition on every equal pair but fails associativity.</p>
             <p>Decode F = F I I K K K I. Rebuild F = Decode F Add Max. Here I represents 1.</p>
             <pre class="skline" id="osTerms"></pre>
+          </details>
+          <details>
+            <summary>What if we only watch repeated sums of 1?</summary>
+            <p>In a separate experiment we drop the order assumptions. Swap 5 and 7 in every prime factorization, add as usual, then swap back. This preserves multiplication. Watch the labels reached by repeatedly adding 1 under this rule.</p>
+            <label>Number of terms <select id="osOrbit"><option>4</option><option>5</option><option>6</option><option>7</option><option selected>8</option></select></label>
+            <p id="osTrace" class="mdFormula"></p>
+            <p id="osLoss" aria-live="polite"></p>
+            <p>For each fall, multiply by the old label divided by the new one. SK computes the numerator and denominator from the displayed list. The page takes the natural log. A finite flat score cannot certify the limit.</p>
+            <details><summary>Expanded SK step</summary><pre id="osStep" class="skline"></pre></details>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/one_sided_sums.md">When vanishing average loss forces ordinary addition</a>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/ordered_sum.md">Proof that only two operations survive</a>
         </section>

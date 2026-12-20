@@ -4477,3 +4477,38 @@ Solve Nil [2,2,2] g y n →* Hit(33) g y n
 ```
 
 两个 3 和原来的 5 合起来就是 45。这一步无需先给 5 指定加法表。[完整分类](../../research/forced_sums.md) · [动手试](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-addition)
+
+<a id="one-sided-sums"></a>
+
+## 107 · 反复加 1，数会变小吗？
+
+```text
+I = S K K      B = S (K S) K       Z = K I
+T = S (K (S I)) K                  D = K Z
+LE = [a b] a T Z (b T D) (K K) Z
+End = [p u v z] z u v
+Step = [x r p] LE p x (r x) ([u v] r x (B p u) (B x v))
+```
+
+用自然数表示重复次数。I 作用一次，Z 作用零次，B 把两种重复嵌套起来，所以 B p u 表示 p×u。LE p x 比较两数，p 不大于 x 时选第一项，否则选第二项。方括号按本书的抽象规则展开成 SK。
+
+从上节交换素因子 5 和 7 的加法开始。先写下 1，然后反复用那种加法加 1。每次相加前换名，再把答案换回来。上次换回来和这次换出去正好抵消，所以依次看到普通数字换名后的结果。
+
+```text
+1 → 2 → 3 → 4 → 7 → 6 → 5 → 8
+```
+
+每当数变小，就把原数乘进分子，把新数乘进分母。两者都从 1 开始。Step 的 x 是新数，p 是上一个数，r 负责处理余下的数。假设刚走到 7，看接下来三步。
+
+```text
+Step 6 (Step 5 (Step 8 End)) 7 1 1
+→* Step 5 (Step 8 End) 6 (7×1) (6×1)
+→* Step 8 End 5 (6×7) (5×6)
+→* End 8 42 30
+```
+
+所以两次回落合起来是 42/30，也就是 7/5。演算页用自然对数把相乘变成相加，再除以写下的数字个数。上升不抵消回落。
+
+只看前四项，普通加法和换名加法完全一样。多看有限项也有同样的困难，总能改换两个更大的素数。可是如果已知这个平均值最终趋于零，结论就不同了。在正整数上保留普通乘法、结合律、交换律和分配律，只要 1⊕1 不等于 1，就只剩普通加法。
+
+[逐步增加观察长度](https://tertiozhang.github.io/algebra-in-sk/#numbers/ordered-sum) · [一般证明](../../research/one_sided_sums.md)

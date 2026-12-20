@@ -9832,6 +9832,20 @@
   })();
 
   (()=>{
+    const measure=Symbolic.oneSidedTools(SK_NUMBERS), picker=el("osOrbit");
+    function refresh(){
+      const n=Number(picker.value);
+      const row=[1,2,3,4,7,6,5,8].slice(0,n);
+      const [a,b]=measure(row);
+      el("osTrace").textContent=row.join(" → ");
+      el("osLoss").textContent="SK product "+a+"/"+b+" · log(product) / "+n+" = "+(Math.log(a/b)/n).toFixed(4);
+    }
+    picker.onchange=refresh;
+    el("osStep").textContent=SK_NUMBERS.oneSided.step;
+    refresh();
+  })();
+
+  (()=>{
     const inspect=Symbolic.sharedPrimeTools(SK_NUMBERS), pair=el("shpPair");
     function show() {
       const [x,y]=pair.value.split(",").map(Number);

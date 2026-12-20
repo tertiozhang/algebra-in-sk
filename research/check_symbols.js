@@ -72,6 +72,18 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const measure=Symbolic.oneSidedTools(SK_NUMBERS);
+  for(let k=0;k<256;k++){
+    const row=[1,...[0,2,4,6].map(j=>1+((k>>j)&3))];
+    let a=1,b=1;
+    for(let i=1;i<row.length;i++)if(row[i-1]>row[i]){a*=row[i-1];b*=row[i];}
+    assert.deepEqual([...measure(row)],[a,b]);
+  }
+  assert.deepEqual([...measure([1,2,3,4,7,6,5,8])],[42,30]);
+  console.log("One-sided products verified");
+}
+
+{
   const run=Symbolic.forcedSums(SK_NUMBERS);
   for(let a=1;a<=32;a++)for(let b=1;b<=32;b++){
     const lo=Math.min(a,b), hi=Math.max(a,b), r=run(a,b);

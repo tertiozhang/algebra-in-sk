@@ -4477,3 +4477,38 @@ Solve Nil [2,2,2] g y n →* Hit(33) g y n
 ```
 
 Two copies of 3 and the original 5 give 45. We never needed an addition table for 5. [Full classification](../../research/forced_sums.md) · [Try it](https://tertiozhang.github.io/algebra-in-sk/#numbers/prime-addition)
+
+<a id="one-sided-sums"></a>
+
+## 107 · Can adding 1 make a number smaller?
+
+```text
+I = S K K      B = S (K S) K       Z = K I
+T = S (K (S I)) K                  D = K Z
+LE = [a b] a T Z (b T D) (K K) Z
+End = [p u v z] z u v
+Step = [x r p] LE p x (r x) ([u v] r x (B p u) (B x v))
+```
+
+Numbers count repetitions. I acts once, Z acts zero times and B nests two repetitions, so B p u represents p×u. LE p x chooses the first branch when p is at most x and the second otherwise. Brackets expand to SK by abstraction.
+
+Take the last lesson's addition that swaps the prime factors 5 and 7. Start with 1 and repeatedly add 1. Each step swaps the factors before adding, then swaps them back. The final swap in one step cancels the first swap in the next. We see the ordinary counting sequence with the labels exchanged.
+
+```text
+1 → 2 → 3 → 4 → 7 → 6 → 5 → 8
+```
+
+On each fall, multiply the numerator by the old label and the denominator by the new one. Both start at 1. In Step, x is the new label, p the previous one and r continues the computation. Starting at 7, trace the next three steps.
+
+```text
+Step 6 (Step 5 (Step 8 End)) 7 1 1
+→* Step 5 (Step 8 End) 6 (7×1) (6×1)
+→* Step 8 End 5 (6×7) (5×6)
+→* End 8 42 30
+```
+
+The two falls contribute 42/30, or 7/5. The page takes a natural logarithm to turn products into sums, then divides by the number of labels. Rises never cancel falls.
+
+The first four terms look ordinary. No finite prefix rules out swapping two primes beyond it. But suppose we know the average loss tends to zero. On positive integers with ordinary multiplication, associativity, commutativity and distribution, if 1 ⊕ 1 differs from 1, this forces ordinary addition.
+
+[Change the prefix length](https://tertiozhang.github.io/algebra-in-sk/#numbers/ordered-sum) · [Proof](../../research/one_sided_sums.md)
