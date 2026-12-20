@@ -10,6 +10,8 @@
 
 ## 从零开始读
 
+[只记奇偶还能继续算吗？](book/zh/primes.md#split-memory) · [最少需要多少附加信息](research/split_memory.md)
+
 [同一条指令加入和撤销素数幂块](book/zh/primes.md#split-switch) · [哪些步长可以换序？](research/split_switch.md)
 
 [只记奇偶，什么时候会认错？](book/zh/primes.md#split-residues) · [多记一个数，歧义门槛提高到三倍](research/split_residues.md)

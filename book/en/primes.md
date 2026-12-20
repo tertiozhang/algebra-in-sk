@@ -4622,3 +4622,26 @@ Flip 2 1 again →  1 2 1 0 0 …
 ```
 
 Fix one size and start with zero blocks. Steps 1 then 3 give 4. Starting with 3 instead makes the quotient for step 1 odd, so we go back to 2. Require each fixed step to undo itself, allow any order and demand access to every count from zero. This forces steps 1, 2, 4, 8, … . [Try both orders](https://tertiozhang.github.io/algebra-in-sk/#numbers/split-counts) · [Proof and assumptions](../../research/split_switch.md)
+
+<a id="split-memory"></a>
+## 111 · Can we keep computing after forgetting the counts?
+
+Use the SK abbreviations of lesson 110. Let `I = S K K` mean once and `Two = Next I` mean twice. Unit starts with 1 followed by zeros. Try two inputs.
+
+```text
+A = Block I (Block I Unit)
+B = Block Two Unit
+```
+
+A can come from 6 = 2 × 3 and B from 4 = 2². Send whole blocks left or right and group the choices by the number of prime factors on the left. A gives 1, 2, 1 and B gives 1, 0, 1. Keeping only parity gives 101 for both.
+
+| Edit the original exact row | Parity from A | Parity from B |
+|---|---|---|
+| Flip I I | 1111 | 1111 |
+| Flip Two I | 10001 | 1 |
+
+The first instruction needs the parity of the number of size-1 blocks. Getting exactly one prime factor on the left requires choosing one size-1 block, so position 1 tells us enough. If even, add a block by adding a copy shifted one place right. If odd, remove one by subtracting the previous output from the current input, starting with zero. Both calculations work directly in parity.
+
+The second instruction must add a size-2 block to A and remove the only block from B. The same 101 cannot tell us which row to return. Whether a short description is enough depends on what we want to do next.
+
+[Which edits survive and how much memory is needed?](../../research/split_memory.md)

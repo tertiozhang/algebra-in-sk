@@ -12,6 +12,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 ## Start from scratch
 
+[Can a parity row still be edited?](book/en/primes.md#split-memory) · [Minimum extra memory](research/split_memory.md)
+
 [One term to add and undo](book/en/primes.md#split-switch) · [Which steps commute?](research/split_switch.md)
 
 [When does parity hide the difference?](book/en/primes.md#split-residues) · [How one extra count triples the threshold](research/split_residues.md)
