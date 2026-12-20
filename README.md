@@ -462,6 +462,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [How long can the wait for a coprime integer be?](book/en/natural-numbers.md#how-long-can-the-wait-for-a-coprime-integer-be) Join neighboring gaps and find the endpoints of a longest run. [Change the new prime](https://tertiozhang.github.io/algebra-in-sk/#numbers/coprime-gaps)
 
+[Can an extra pick save a selection?](book/en/natural-numbers.md#choice-depth) · [Repair costs, three shared Boolean tests and a change of observer](research/choice_depth.md)
+
 [Let two SK terms decide which cards go together](book/en/natural-numbers.md#sk-choices) · [90 rules and five routes to the same Fibonacci weights](research/sk_choices.md) · [Pick cards](https://tertiozhang.github.io/algebra-in-sk/#numbers/sk-choices)
 
 [What must you remember halfway through?](book/en/natural-numbers.md#gap-memory) [A linear memory bound for exact one-pass equality](research/gap_memory.md)
@@ -791,7 +793,7 @@ In the [solver's notation](research/equation_holes.md#what-a-name-means), an **u
 
 Try `python3 -B research/synthesize.py k 'k=K' --body 1 --all`. Only `k = K` survives. Here `k` is an unknown operator and `K` is a primitive. In a query where `k` is undeclared, it is a free variable.
 
-`verify.py` runs 406 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+`verify.py` runs 408 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

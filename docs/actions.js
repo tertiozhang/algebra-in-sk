@@ -28765,7 +28765,590 @@ const SK_NUMBERS = {
       "10111",
       "101011",
       "1011011"
-    ]
+    ],
+    "analysis": {
+      "probes": [
+        "((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K K))) (K K))) (K (K K)))) (K (K K)))) (K K))) (K ((S K) K)))",
+        "((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K (S K)))) (K ((S K) K)))) (K K))) (K (K K)))) (K K))) (K ((S K) K)))",
+        "((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K (S K)))) (K K))) (K (K K)))) (K K))) (K K))) (K K))) (K ((S K) K)))"
+      ],
+      "different": "((S ((S (K S)) ((S ((S (K S)) (((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) (S (K ((S ((S (K S)) ((S ((S (K S)) K)) (K ((S ((S ((S K) K)) (K (S K)))) (K K)))))) (K ((S K) K))))))))) K) ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K K))) (K K))) (K (K K)))) (K (K K)))) (K K))) (K ((S K) K)))))) (K (K K))))) ((S ((S (K S)) ((S ((S (K S)) (((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) (S (K ((S ((S (K S)) ((S ((S (K S)) K)) (K ((S ((S ((S K) K)) (K (S K)))) (K K)))))) (K ((S K) K))))))))) K) ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K K))) (K (S K)))) (K ((S K) K)))) (K K))) (K (K K)))) (K K))) (K ((S K) K)))))) (K (K K))))) (((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) (S (K ((S ((S (K S)) ((S ((S (K S)) K)) (K ((S ((S ((S K) K)) (K (S K)))) (K K)))))) (K ((S K) K))))))))) K) ((S ((S ((S ((S ((S ((S ((S ((S K) K)) (K (S K)))) (K K))) (K (K K)))) (K K))) (K K))) (K K))) (K ((S K) K))))))",
+      "exceptions": [
+        8,
+        16,
+        18,
+        19,
+        26,
+        40,
+        69,
+        86,
+        87
+      ],
+      "repairs": [
+        {
+          "bound": 0,
+          "prefix": "",
+          "block": ""
+        },
+        {
+          "bound": 1,
+          "prefix": "0011",
+          "block": ""
+        },
+        {
+          "bound": null,
+          "prefix": "0011",
+          "block": "00101011",
+          "base": 1,
+          "delta": 1
+        },
+        {
+          "bound": null,
+          "prefix": "0",
+          "block": "011001",
+          "base": 0,
+          "delta": 1
+        },
+        {
+          "bound": null,
+          "prefix": "0",
+          "block": "0011",
+          "base": 0,
+          "delta": 1
+        },
+        {
+          "bound": 0,
+          "prefix": "",
+          "block": ""
+        },
+        {
+          "bound": 0,
+          "prefix": "",
+          "block": ""
+        },
+        {
+          "bound": 0,
+          "prefix": "",
+          "block": ""
+        },
+        {
+          "bound": null,
+          "prefix": "",
+          "block": "010110",
+          "base": 0,
+          "delta": 1
+        },
+        {
+          "bound": 0,
+          "prefix": "",
+          "block": ""
+        },
+        {
+          "bound": 0,
+          "prefix": "",
+          "block": ""
+        },
+        {
+          "bound": 0,
+          "prefix": "",
+          "block": ""
+        },
+        {
+          "bound": null,
+          "prefix": "1",
+          "block": "01",
+          "base": 0,
+          "delta": 1
+        },
+        {
+          "bound": null,
+          "prefix": "1",
+          "block": "01",
+          "base": 0,
+          "delta": 1
+        },
+        {
+          "bound": null,
+          "prefix": "1",
+          "block": "001",
+          "base": 0,
+          "delta": 2
+        },
+        {
+          "bound": 0,
+          "prefix": "",
+          "block": ""
+        },
+        {
+          "bound": 0,
+          "prefix": "",
+          "block": ""
+        },
+        {
+          "bound": 0,
+          "prefix": "",
+          "block": ""
+        },
+        {
+          "bound": 0,
+          "prefix": "",
+          "block": ""
+        },
+        {
+          "bound": null,
+          "prefix": "1",
+          "block": "101",
+          "base": 0,
+          "delta": 1
+        },
+        {
+          "bound": 0,
+          "prefix": "",
+          "block": ""
+        },
+        {
+          "bound": null,
+          "prefix": "0",
+          "block": "00111001",
+          "base": 0,
+          "delta": 2
+        },
+        {
+          "bound": null,
+          "prefix": "1",
+          "block": "101",
+          "base": 0,
+          "delta": 1
+        },
+        {
+          "bound": null,
+          "prefix": "11",
+          "block": "01",
+          "base": 0,
+          "delta": 1
+        },
+        {
+          "bound": null,
+          "prefix": "11",
+          "block": "001",
+          "base": 0,
+          "delta": 2
+        },
+        {
+          "bound": null,
+          "prefix": "1",
+          "block": "0011",
+          "base": 0,
+          "delta": 2
+        },
+        {
+          "bound": null,
+          "prefix": "1",
+          "block": "001",
+          "base": 0,
+          "delta": 1
+        },
+        {
+          "bound": null,
+          "prefix": "",
+          "block": "101",
+          "base": 0,
+          "delta": 1
+        },
+        {
+          "bound": null,
+          "prefix": "01",
+          "block": "01",
+          "base": 0,
+          "delta": 1
+        },
+        {
+          "bound": 0,
+          "prefix": "",
+          "block": ""
+        },
+        {
+          "bound": null,
+          "prefix": "01",
+          "block": "001",
+          "base": 0,
+          "delta": 1
+        },
+        {
+          "bound": null,
+          "prefix": "01",
+          "block": "01",
+          "base": 0,
+          "delta": 1
+        },
+        {
+          "bound": null,
+          "prefix": "01",
+          "block": "01",
+          "base": 0,
+          "delta": 1
+        },
+        {
+          "bound": null,
+          "prefix": "01",
+          "block": "001",
+          "base": 0,
+          "delta": 2
+        },
+        {
+          "bound": null,
+          "prefix": "",
+          "block": "101",
+          "base": 0,
+          "delta": 1
+        },
+        {
+          "bound": 0,
+          "prefix": "",
+          "block": ""
+        },
+        {
+          "bound": 1,
+          "prefix": "101",
+          "block": ""
+        },
+        {
+          "bound": null,
+          "prefix": "1",
+          "block": "001",
+          "base": 0,
+          "delta": 2
+        },
+        {
+          "bound": 1,
+          "prefix": "011",
+          "block": ""
+        },
+        {
+          "bound": 0,
+          "prefix": "",
+          "block": ""
+        },
+        {
+          "bound": 1,
+          "prefix": "011",
+          "block": ""
+        },
+        {
+          "bound": 1,
+          "prefix": "011",
+          "block": ""
+        },
+        {
+          "bound": 0,
+          "prefix": "",
+          "block": ""
+        },
+        {
+          "bound": 0,
+          "prefix": "",
+          "block": ""
+        },
+        {
+          "bound": null,
+          "prefix": "11",
+          "block": "001011",
+          "base": 0,
+          "delta": 1
+        },
+        {
+          "bound": null,
+          "prefix": "01011",
+          "block": "00101011",
+          "base": 1,
+          "delta": 1
+        },
+        {
+          "bound": null,
+          "prefix": "0011",
+          "block": "01",
+          "base": 1,
+          "delta": 1
+        },
+        {
+          "bound": null,
+          "prefix": "1",
+          "block": "0011",
+          "base": 0,
+          "delta": 2
+        },
+        {
+          "bound": null,
+          "prefix": "101",
+          "block": "01",
+          "base": 0,
+          "delta": 1
+        },
+        {
+          "bound": null,
+          "prefix": "1",
+          "block": "0001",
+          "base": 0,
+          "delta": 1
+        },
+        {
+          "bound": null,
+          "prefix": "",
+          "block": "100110",
+          "base": 0,
+          "delta": 1
+        },
+        {
+          "bound": 1,
+          "prefix": "0101",
+          "block": ""
+        },
+        {
+          "bound": null,
+          "prefix": "",
+          "block": "0011",
+          "base": 0,
+          "delta": 2
+        },
+        {
+          "bound": null,
+          "prefix": "00011",
+          "block": "010011",
+          "base": 1,
+          "delta": 1
+        },
+        {
+          "bound": null,
+          "prefix": "",
+          "block": "001101",
+          "base": 0,
+          "delta": 1
+        },
+        {
+          "bound": null,
+          "prefix": "1",
+          "block": "001011",
+          "base": 0,
+          "delta": 1
+        },
+        {
+          "bound": 0,
+          "prefix": "",
+          "block": ""
+        },
+        {
+          "bound": 1,
+          "prefix": "0111",
+          "block": ""
+        },
+        {
+          "bound": 0,
+          "prefix": "",
+          "block": ""
+        },
+        {
+          "bound": null,
+          "prefix": "001011",
+          "block": "00101011",
+          "base": 1,
+          "delta": 1
+        },
+        {
+          "bound": null,
+          "prefix": "1",
+          "block": "001",
+          "base": 0,
+          "delta": 2
+        },
+        {
+          "bound": null,
+          "prefix": "0011",
+          "block": "0000011",
+          "base": 1,
+          "delta": 1
+        },
+        {
+          "bound": null,
+          "prefix": "00011",
+          "block": "0000011",
+          "base": 1,
+          "delta": 1
+        },
+        {
+          "bound": null,
+          "prefix": "",
+          "block": "0000110",
+          "base": 0,
+          "delta": 1
+        },
+        {
+          "bound": null,
+          "prefix": "100100010",
+          "block": "0010",
+          "base": 1,
+          "delta": 1
+        },
+        {
+          "bound": null,
+          "prefix": "",
+          "block": "011",
+          "base": 0,
+          "delta": 1
+        },
+        {
+          "bound": null,
+          "prefix": "0100100010",
+          "block": "0010",
+          "base": 1,
+          "delta": 1
+        },
+        {
+          "bound": 0,
+          "prefix": "",
+          "block": ""
+        },
+        {
+          "bound": 0,
+          "prefix": "",
+          "block": ""
+        },
+        {
+          "bound": 1,
+          "prefix": "01111",
+          "block": ""
+        },
+        {
+          "bound": null,
+          "prefix": "011",
+          "block": "101011",
+          "base": 1,
+          "delta": 1
+        },
+        {
+          "bound": null,
+          "prefix": "011",
+          "block": "01",
+          "base": 1,
+          "delta": 1
+        },
+        {
+          "bound": 0,
+          "prefix": "",
+          "block": ""
+        },
+        {
+          "bound": 1,
+          "prefix": "0101",
+          "block": ""
+        },
+        {
+          "bound": null,
+          "prefix": "011",
+          "block": "001",
+          "base": 0,
+          "delta": 2
+        },
+        {
+          "bound": null,
+          "prefix": "1",
+          "block": "0001",
+          "base": 0,
+          "delta": 3
+        },
+        {
+          "bound": 1,
+          "prefix": "101",
+          "block": ""
+        },
+        {
+          "bound": null,
+          "prefix": "10100",
+          "block": "0100",
+          "base": 1,
+          "delta": 1
+        },
+        {
+          "bound": null,
+          "prefix": "101",
+          "block": "0001",
+          "base": 1,
+          "delta": 1
+        },
+        {
+          "bound": null,
+          "prefix": "00100010",
+          "block": "0010",
+          "base": 1,
+          "delta": 1
+        },
+        {
+          "bound": null,
+          "prefix": "1",
+          "block": "001",
+          "base": 0,
+          "delta": 1
+        },
+        {
+          "bound": null,
+          "prefix": "0011",
+          "block": "011",
+          "base": 1,
+          "delta": 1
+        },
+        {
+          "bound": 0,
+          "prefix": "",
+          "block": ""
+        },
+        {
+          "bound": null,
+          "prefix": "00011",
+          "block": "011",
+          "base": 1,
+          "delta": 1
+        },
+        {
+          "bound": 0,
+          "prefix": "",
+          "block": ""
+        },
+        {
+          "bound": null,
+          "prefix": "",
+          "block": "101",
+          "base": 0,
+          "delta": 1
+        },
+        {
+          "bound": null,
+          "prefix": "1",
+          "block": "101",
+          "base": 0,
+          "delta": 1
+        },
+        {
+          "bound": null,
+          "prefix": "000",
+          "block": "1100000",
+          "base": 0,
+          "delta": 1
+        },
+        {
+          "bound": null,
+          "prefix": "0011",
+          "block": "01",
+          "base": 1,
+          "delta": 1
+        },
+        {
+          "bound": null,
+          "prefix": "00011",
+          "block": "001",
+          "base": 1,
+          "delta": 1
+        }
+      ]
+    }
   },
   "gapSums": {
     "add": "((((S (K S)) K) S) (((S (K S)) K) ((S (K S)) K)))",

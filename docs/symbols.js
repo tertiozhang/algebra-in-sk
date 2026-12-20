@@ -3118,7 +3118,39 @@ const Symbolic = (() => {
 
   function skChoices(data){
     const cases=data.skChoices.cases;
-    function run(index,word){
+    const analysis=data.skChoices.analysis;
+    const detector=parse(analysis.different), probes=analysis.probes.map(parse);
+    function observe(a,b){
+      const read=t=>{
+        const result=normalizeWithin([[t,"yes"],"no"],5000);
+        if(result!=="yes"&&result!=="no")throw Error("Expected an SK truth value");
+        return Number(result==="yes");
+      };
+      const code=x=>probes.map(p=>read([p,x])).join("");
+      const left=code(a),right=code(b),different=read([[detector,a],b]);
+      if(Boolean(different)!==(left!==right))throw Error("Inconsistent SK probes");
+      return {left,right,different};
+    }
+    function repair(index,word){
+      const {table}=cases[index];
+      let current=new Map([[0,{cost:0,path:""}]]);
+      for(const bit of word){
+        const next=new Map();
+        for(const [q,{cost,path}] of current){
+          for(let d=Number(bit);d<2;d++){
+            const j=table[q][d],extra=cost+d-Number(bit);
+            if(j>=0&&(!next.has(j)||next.get(j).cost>extra))
+              next.set(j,{cost:extra,path:path+d});
+          }
+        }
+        current=next;
+      }
+      const result=[...current.values()].sort((a,b)=>a.cost-b.cost)[0];
+      if(!result)return null;
+      if(run(index,result.path).total===null)throw Error("Illegal completion");
+      return result;
+    }
+    function run(index,word,inspect=false){
       if(!Number.isInteger(index)||!cases[index]||typeof word!=="string"||!/^[01]{0,12}$/.test(word))
         throw RangeError("Invalid choice sequence");
       const {expressions,weights,table}=cases[index];
@@ -3137,9 +3169,9 @@ const Symbolic = (() => {
         frames.push({left,right});
         if(state<0)break;
       }
-      return {frames,cost,total:state<0?null:total};
+      return {frames,cost,total:state<0?null:total,bits:inspect?observe(a,b):null};
     }
-    return {run};
+    return {run,repair};
   }
 
   function gapSums(data){

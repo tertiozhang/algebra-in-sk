@@ -95,6 +95,21 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
   assert.equal(run(1,"1011").total,9);
   assert.equal(run(1,"0011").total,null);
   assert.throws(()=>run(0,"10x"),/Invalid choice/);
+  const {repair}=Symbolic.skChoices(SK_NUMBERS);
+  for(let i=0;i<90;i++){
+    const test=repair(i,"001100110011");
+    if(i<5)assert.equal(test?.cost??null,[null,1,1,1,3][i]);
+    const words=Array.from({length:64},(_,n)=>n.toString(2).padStart(6,"0"));
+    const accepted=words.filter(w=>run(i,w).total!==null);
+    for(const w of words){
+      const {total,bits}=run(i,w,true);
+      if(!src.analysis.exceptions.includes(i+1))assert.equal(Boolean(bits.different),total!==null);
+      const options=accepted.filter(p=>[...w].every((d,j)=>d<=p[j]));
+      const cost=Math.min(...options.map(p=>[...w].filter((d,j)=>d!==p[j]).length));
+      assert.equal(repair(i,w)?.cost??Infinity,cost);
+    }
+  }
+  console.log("90 repair tables and SK detectors checked");
   console.log("90 SK choice rules and their first 12 weights");
 }
 

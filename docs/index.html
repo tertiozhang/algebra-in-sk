@@ -7,11 +7,11 @@
   <title>Natural numbers · Algebra in SK</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
-  <link rel="stylesheet" href="lesson.css?v=choices1">
-  <script defer src="actions.js?v=choices1"></script>
-  <script defer src="symbols.js?v=choices1"></script>
-  <script defer src="numbers.js?v=choices1"></script>
-  <script defer src="atlas.js?v=choices1"></script>
+  <link rel="stylesheet" href="lesson.css?v=choices2">
+  <script defer src="actions.js?v=choices2"></script>
+  <script defer src="symbols.js?v=choices2"></script>
+  <script defer src="numbers.js?v=choices2"></script>
+  <script defer src="atlas.js?v=choices2"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -3142,10 +3142,23 @@ End reading = Ends d (L−d) R</div>
           <div id="sc34Report" role="status">
             <strong id="sc34Result"></strong>
             <p id="sc34Readout"></p>
+            <p id="sc34Need"></p>
             <small id="sc34Cost"></small>
           </div>
           <div id="sc34Tests" role="group" aria-label="Three distinguishing tests"></div>
+          <h3>Can extra picks help?</h3>
+          <p>Keep every current pick. Change some skips to picks, then replay from the start. The total may change. Try three copies of 0011 and compare rules A, B and E.</p>
+          <div id="sc34Tools">
+            <button type="button" id="sc34Pattern">Try 0011 × 3</button>
+            <button type="button" id="sc34Observe">Compare rule 8</button>
+            <button type="button" id="sc34Fix">Apply minimum repair</button>
+          </div>
+          <p id="sc34Limit"></p>
           <details><summary>Inspect the SK reductions</summary>
+            <p id="sc34Bits"></p>
+            <p id="sc34Eight" hidden>Rule 8 allows two adjacent picks under the normal-form test. The SK probes already agree after those picks. Stopping on equal probe codes instead would ban all adjacent picks and produce 1, 2, 3, 5, 8, 13, … with the same instructions. The cards above retain the original weights.</p>
+            <p>Three SK probes read each term. Different codes certify a difference. Equal codes alone cannot decide all 90 rules. The result above uses exact normal forms.</p>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/choice_depth.md">Repair bounds and the three probes</a>
             <p id="sc34Instructions"></p>
             <ol id="sc34Trace"></ol>
             <p>Each card carries the smallest positive total missing from all earlier legal selections. Only the first five rules in this menu give these Fibonacci weights forever. A 1 picks a card and a 0 skips it. The three tests distinguish all five rules.</p>

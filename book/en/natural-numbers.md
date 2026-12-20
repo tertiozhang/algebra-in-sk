@@ -13721,3 +13721,39 @@ In the second column of answers, removing card 1 makes the choice illegal. Why? 
 **Why does the next card still read 13?** Without 8 the first four cards total only 11. With 8 you still need 5. Taking 5 directly makes the first two picks neighbors. Taking 2 + 3 does the same. The original choices cover 0 through 12, and the extra choices still cannot fill 13.
 
 [Pick cards](https://tertiozhang.github.io/algebra-in-sk/#numbers/sk-choices) · [Proof for every length](../../research/sk_choices.md) · [Search](../../research/sk_choices.py)
+
+<a id="choice-depth"></a>
+
+## Can an extra pick save a selection?
+
+```text
+Left := K K          Right := K S
+Skip x := K (x K)    Take x := x S (S K)
+H := S K (S K)       J := S (S K)
+
+Take (Take Left)   →* H
+Take (Take Right)  →* J
+
+H x y  →*  x y
+J x y  →*  x y
+```
+
+This is rule 8. After two picks the parentheses on the two sides differ. Yet given any two inputs, both sides apply `x` to `y`.
+
+If we compare the written forms, we may take the first two cards together. They make 1 + 2, so card 3 reads 4. If we compare what the terms do, they already agree. The second pick fails, so card 3 reads 3. Continuing gives 1, 2, 4, 7, 10, … under the first test and 1, 2, 3, 5, 8, … under the second. The starting terms and both instructions stayed fixed.
+
+### Keep every existing pick
+
+Return to the five rules with identical Fibonacci weights. Write 0 for Skip and 1 for Take. The word `0011` picks only cards 3 and 4. You may change zeros to ones and replay from the start. **Here the goal is legality. The sum may change.**
+
+| Required picks | Rule A | Rules B, C, D | Rule E |
+| --- | --- | ---: | ---: |
+| `0011` | Impossible | Add 1 | Add 1 |
+| `00110011` | Impossible | Add 1 | Add 2 |
+| `001100110011` | Impossible | Add 1 | Add 3 |
+
+Rule A always bans neighbors. Rule B only requires the first two picks to be apart, so adding card 1 suffices. Under E we can change `0011` to `1011`. Its four steps return to the starting state. The next block needs another extra pick. To rule out a different repair saving work later, we track every state a repair could reach.
+
+Press **Try 0011 × 3**, change the rule, then press **Apply minimum repair** for one cheapest completion. **Compare rule 8** shows the two calculations at the start of this lesson.
+
+[Try it](https://tertiozhang.github.io/algebra-in-sk/#numbers/sk-choices) · [Proofs and three Boolean tests](../../research/choice_depth.md)

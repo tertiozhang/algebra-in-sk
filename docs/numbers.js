@@ -4950,7 +4950,7 @@
   })();
 
   (() => {
-    const {run}=Symbolic.skChoices(SK_NUMBERS),src=SK_NUMBERS.skChoices;
+    const {run,repair}=Symbolic.skChoices(SK_NUMBERS),src=SK_NUMBERS.skChoices;
     const menu=el("sc34Rule"),cards=el("sc34Cards"),tests=el("sc34Tests");
     const names=["No neighbors","First pair only","Rule C","Rule D","Rule E"];
     src.cases.forEach(({table},i)=>{
@@ -4962,7 +4962,7 @@
     let picks="1011".padEnd(12,"0");
     function draw(){
       const i=+menu.value,{weights,expressions}=src.cases[i];
-      const {frames,cost,total}=run(i,picks);
+      const {frames,cost,total,bits}=run(i,picks,true);
       const end=frames.length-1;
       for(const [j,button] of [...cards.children].entries()){
         button.textContent=weights[j];
@@ -4974,6 +4974,20 @@
         "Allowed · "+(chosen.join(" + ")||"0")+" = "+total;
       el("sc34Readout").textContent=picks+" · "+(total===null?"Stopped at first merge":"Terms remain distinct");
       el("sc34Cost").textContent=cost+" SK steps across both terms";
+      const fix=repair(i,picks),proof=src.analysis.repairs[i];
+      const positions=fix?[...picks].flatMap((d,j)=>d==="0"&&fix.path[j]==="1"?[j+1]:[]):[];
+      el("sc34Need").textContent=!fix?"No legal completion can keep all these picks.":
+        fix.cost?"Fewest extra picks · "+fix.cost+"  (positions "+positions.join(", ")+")":"No extra picks needed.";
+      el("sc34Fix").disabled=!positions.length;
+      el("sc34Fix").onclick=()=>{if(fix){picks=fix.path;draw();}};
+      el("sc34Limit").textContent=proof.bound===null?
+        "No fixed limit. Start with "+(proof.prefix||"an empty row")+", then repeat "+proof.block+
+        ". Each repeat adds "+proof.delta+" to the minimum, starting at "+proof.base+".":
+        proof.bound===0?"Removing picks always preserves legality.":"Every repairable selection needs at most one extra pick.";
+      el("sc34Eight").hidden=i!==7;
+      el("sc34Bits").textContent="Final pair · "+bits.left+" and "+bits.right+
+        (bits.different?" · SK detects a difference.":total===null?" · Both terms merged.":" · Different forms, same behavior on all three tests.")+
+        (src.analysis.exceptions.includes(i+1)?" This rule has pairs these tests cannot distinguish.":"");
       el("sc34Instructions").textContent="Skip = "+expressions[2]+" · Take = "+expressions[3];
       el("sc34Trace").replaceChildren(...frames.map(({left,right},j)=>{
         const row=document.createElement("li");
@@ -4992,6 +5006,13 @@
       b.onclick=()=>{picks=picks.slice(0,j)+(picks[j]==="1"?"0":"1")+picks.slice(j+1);draw();};
       cards.append(b);
     }
+    el("sc34Observe").onclick=()=>{
+      menu.value="7";
+      picks="11".padEnd(12,"0");
+      el("sc34Bits").closest("details").open=true;
+      draw();
+    };
+    el("sc34Pattern").onclick=()=>{picks="001100110011";draw();};
     for(const word of src.tests){
       const b=document.createElement("button");
       b.type="button";

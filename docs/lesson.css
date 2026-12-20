@@ -1972,3 +1972,9 @@
 #sc34Cards button[aria-pressed=true] { background:#4d45ba;color:white;border-color:#4d45ba }
 #sc34Trace,#sc34Instructions,#sc34Report { overflow-wrap:anywhere }
 #sc34Rule { max-width:100% }
+
+#sc34Tools { display:flex; flex-wrap:wrap; gap:.55rem }
+#sc34Tools button { border:0; border-radius:.55rem; padding:.65rem .85rem; color:white; background:#4d45ba; font:inherit; cursor:pointer }
+#sc34Tools button:disabled { color:#53576c; background:#e8eaf0; cursor:default }
+#sc34Need { font-weight:600 }
+#sc34Limit { overflow-wrap:anywhere }
