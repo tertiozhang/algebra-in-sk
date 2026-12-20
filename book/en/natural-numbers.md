@@ -13652,3 +13652,33 @@ Adding 3 to 67 gives the value 70 on card 19. Adding 1 more gives the sum 32 + 3
 If a swap may bring in at most two cards, the first row is stuck. The two rows share no cards, and there is no third row to go through. For any fixed allowance, examples farther along the row eventually defeat it. This restriction requires a legal card selection of the same value after every move. Intermediate SK expressions have more freedom.
 
 [Recurrence proof](../../research/gap_recurrences.md) · [Why small swaps fail](../../research/gap_triples.md) · [Checks](../../research/gap_obstructions.py)
+
+<a id="gap-memory"></a>
+
+## What must you remember halfway through?
+
+```text
+I := S K K      B := S (K S) K
+1 := I          N := S B        2 := N 1     3 := N 2    …
+A := B S (B B)  m + n := A m n
+
+A 8 (A 288 9589) f x  →*  8 f (288 f (9589 f x))
+```
+
+The last line applies `f` a total of 9885 times. Use the same cards as before. Positions must differ by 11 or at least 13. Cards 56, 33 and 8 read 9589, 288 and 8. Picking those cards gives the calculation above.
+
+Read from high positions to low ones. Stop just after position 9. The target is always 9885. How should you finish each row?
+
+| Positions already picked | Sum so far | Pick 8 | Pick 5 | Stop |
+| --- | ---: | ---: | ---: | ---: |
+| 56, 33 | 9877 | **9885** | 9882 | 9877 |
+| 55, 44, 24 | 9880 | 9888 | **9885** | 9880 |
+| 56, 32, 21 | 9885 | 9893 | 9890 | **9885** |
+
+All nine combinations are legal. Suppose a machine remembers exactly the same thing after the first two beginnings. Give it the same ending, “pick 8”. It must give the same answer both times. Yet the first sum is right and the second is 3 too large. Any two rows have this problem.
+
+The machine must distinguish at least three situations. Remembering “8 left, 5 left, 0 left” suffices for these three rows. Read the columns instead and you get the same obstacle when starting at the low end.
+
+What happens as the row grows? For these weights, a machine that reads once from end to end and must always answer correctly needs a number of bits growing linearly with the row length in the worst case. We can still use the same short SK expression for addition. **A fixed program can need more and more memory as it runs.**
+
+[The memory proof](../../research/gap_memory.md) · [Replay all nine combinations](../../research/gap_memory.py)
