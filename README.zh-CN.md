@@ -10,6 +10,8 @@
 
 ## 从零开始读
 
+[给因子再数一次因子](book/zh/primes.md#divisor-labels) · [最早出现歧义的卡片数](research/divisor_labels.md)
+
 [反复加 1，数会变小吗？](book/zh/primes.md#one-sided-sums) · [只观察一条轨迹就能确定普通加法](research/one_sided_sums.md)
 
 [知道 1 加 2，为什么能算出 1 加 8？](book/zh/primes.md#forced-sums) · [四种必然和式与有限样例的界限](research/forced_sums.md)

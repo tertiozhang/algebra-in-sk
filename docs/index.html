@@ -8,9 +8,9 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
   <link rel="stylesheet" href="lesson.css?v=choices2">
-  <script defer src="actions.js?v=orbit1"></script>
-  <script defer src="symbols.js?v=orbit1"></script>
-  <script defer src="numbers.js?v=orbit1"></script>
+  <script defer src="actions.js?v=labels1"></script>
+  <script defer src="symbols.js?v=labels1"></script>
+  <script defer src="numbers.js?v=labels1"></script>
   <script defer src="atlas.js?v=choices2"></script>
 </head>
 <body>
@@ -5419,6 +5419,18 @@ End reading = Ends d (L−d) R</div>
 Fix j t c = c (Cut j) t</p>
             <p>Recover runs on the visible counts. The page uses the known height to finish the list when only one possibility remains. Power then reads the list in SK to count the divisors of the square.</p>
             <details><summary>Expanded SK term for Recover</summary><p class="mdFormula" id="dlTerm"></p></details>
+          </details>
+          <details>
+            <summary>Another puzzle: count the divisors of each divisor</summary>
+            <p>Make one card per positive divisor except the original number. Label each card with its own number of positive divisors. Keep the deck size, but hide labels above a cutoff. Compare the smallest ambiguous decks.</p>
+            <label>Read labels through <select id="dcLimit"><option>2</option><option>3</option><option selected>4</option><option>5</option></select></label>
+            <label><input type="checkbox" id="dcNext"> Reveal one more label</label>
+            <p id="dcCards"></p>
+            <p>The first row counts cards labeled 1, 2, 3, … and the SK row counts exponents reaching at least 1, 2, 3, … respectively.</p>
+            <pre id="dcData"></pre>
+            <p id="dcResult" aria-live="polite"></p>
+            <details><summary>SK rule for the last count</summary><pre class="skline" id="dcTerm"></pre></details>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/divisor_labels.md">Why these are the first collisions</a>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/divisor_levels.md">Why half the levels suffice and when to stop earlier ↗</a>
         </section>

@@ -221,6 +221,7 @@
 | 从没有编号的点里找支路序号 | [step_forks](step_forks.py) | [刚性、可计算性和分叉证据](step_forks.md) |
 | 用一条恢复律推导并核对四位置证据 | [one_law](one_law.py) | [说明](one_law.md) |
 | 不指定原点的中点运算 | [midpoints](midpoints.py) | [说明](midpoints.md) |
+| 只看真因子各自有多少因数 | [divisor_labels](divisor_labels.py) | [恢复重数和最小歧义](divisor_labels.md) |
 | 从因数层大小恢复素因子重数 | [divisor_levels](divisor_levels.py) | [说明](divisor_levels.md) |
 | 从无标号整除区间重建乘法 | [divisibility_product](divisibility_product.py) | [说明](divisibility_product.md) |
 | 固定乘法，只给两条和式 | [forced_sums](forced_sums.py) | [精确分类、拆分合并与有限样例](forced_sums.md) |

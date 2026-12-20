@@ -4512,3 +4512,46 @@ The two falls contribute 42/30, or 7/5. The page takes a natural logarithm to tu
 The first four terms look ordinary. No finite prefix rules out swapping two primes beyond it. But suppose we know the average loss tends to zero. On positive integers with ordinary multiplication, associativity, commutativity and distribution, if 1 ⊕ 1 differs from 1, this forces ordinary addition.
 
 [Change the prefix length](https://tertiozhang.github.io/algebra-in-sk/#numbers/ordered-sum) · [Proof](../../research/one_sided_sums.md)
+
+<a id="divisor-labels"></a>
+
+## 108 · Count the divisors of each divisor
+
+```text
+I = S K K     B = S (K S) K      Z = K I
+Next = S B    Plus = B S (B B)
+T = S (K (S I)) K
+P = [n] n (S (K T) (T Next)) (K Z) I
+Sub = [a b] b P a
+Step = [w a b] w (Next a) (Plus b a)
+Pairs = [n] n Step ([a b] b) Z Z
+Read4 = [h r] Sub h (Pairs r)
+```
+
+Z is zero, Next adds one, P steps back without going below zero, and Sub subtracts. Step updates a pair a,b to a+1,b+a. Starting from two zeros gives (1,0), (2,1), (3,3). The second entry counts ways to choose two things from a. Pairs returns that entry.
+
+Give each proper divisor of 12 a card. Write its own number of positive divisors on the back. For instance 6 has divisors 1, 2, 3 and 6, so its back reads 4.
+
+| Front | 1 | 2 | 3 | 4 | 6 |
+|---|---|---|---|---|---|
+| Back | 1 | 2 | 2 | 3 | 4 |
+
+Hide the fronts and shuffle. Two cards labeled 2 tell us there are two distinct primes. One card labeled 3 means one prime occurs at least twice. What about the 4? A number with four divisors can be a prime cubed or a product of two distinct primes. Subtract the second contribution.
+
+```text
+Pairs 2 →* 1
+Read4 1 2 →* Sub 1 1 →* 0
+```
+
+No prime occurs three times. The exponents are 2 and 1, though the names of the primes are hidden. In general put the original number's own card back before counting. Its label is one more than the deck size. Here that is 6, outside the first four labels.
+
+Now try 35 proper divisor cards. Two different shapes have identical counts for the first four labels.
+
+| Exponents | Label 1 | Label 2 | Label 3 | Label 4 | Label 5 |
+|---|---:|---:|---:|---:|---:|
+| 3 and 8 | 1 | 2 | 2 | 3 | 1 |
+| 5 and 5 | 1 | 2 | 2 | 3 | 2 |
+
+Since 5 is prime, only a fourth power of a prime can have label 5. The first shape has one prime available four times. The second has two. Uncovering that one label separates the shapes.
+
+[Reveal the next label](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-levels) · [Why fewer than 35 cards cannot give this ambiguity](../../research/divisor_labels.md)

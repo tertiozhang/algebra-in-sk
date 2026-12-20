@@ -56377,6 +56377,77 @@ const SK_NUMBERS = {
       ]
     }
   },
+  "divisorLabels": {
+    "terms": {
+      "2": {
+        "ds": [],
+        "sk": "((S K) K)"
+      },
+      "3": {
+        "ds": [],
+        "sk": "((S K) K)"
+      },
+      "4": {
+        "ds": [
+          2
+        ],
+        "sk": "((S ((S (K S)) ((S (K K)) ((S (K (S ((S ((S K) K)) (K ((S ((S ((S ((S K) K)) (K ((S (K ((S (K (S ((S K) K)))) K))) (((S (K (S ((S K) K)))) K) (S ((S (K S)) K))))))) (K (K (K ((S K) K)))))) (K ((S K) K)))))))) K)))) (K ((S (K (((S (K S)) K) ((S K) K)))) ((S ((S ((S ((S ((S K) K)) (K ((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) ((S ((S (K S)) K)) (K (S ((S (K S)) K)))))))) (K ((S (K (S ((((S (K S)) K) S) (((S (K S)) K) ((S (K S)) K)))))) ((S (K K)) ((S K) K)))))))) (K (K ((S K) K))))) (K (K ((S K) K))))) (K (K ((S K) K)))))))"
+      },
+      "5": {
+        "ds": [],
+        "sk": "((S K) K)"
+      },
+      "6": {
+        "ds": [
+          2,
+          3
+        ],
+        "sk": "((S ((S (K S)) ((S (K K)) ((S (K S)) ((S (K K)) ((S (K (S ((S ((S K) K)) (K ((S ((S ((S ((S K) K)) (K ((S (K ((S (K (S ((S K) K)))) K))) (((S (K (S ((S K) K)))) K) (S ((S (K S)) K))))))) (K (K (K ((S K) K)))))) (K ((S K) K)))))))) K)))))) (K ((S (K (S ((S (K ((S (K S)) K))) ((S (K (((S (K S)) K) ((S K) K)))) ((S K) K)))))) ((S (K K)) ((S (K ((S K) K))) ((S ((S (K (S ((S ((S K) K)) (K ((S ((S ((S ((S K) K)) (K ((S (K ((S (K (S ((S K) K)))) K))) (((S (K (S ((S K) K)))) K) (S ((S (K S)) K))))))) (K (K (K ((S K) K)))))) (K ((S K) K)))))))) K)) (K ((S K) K))))))))"
+      }
+    },
+    "examples": [
+      [
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      [
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      [
+        [
+          4,
+          9
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      [
+        [
+          5,
+          12
+        ],
+        [
+          6,
+          10
+        ]
+      ]
+    ]
+  },
   "orderProduct": {
     "4": {
       "axis": {

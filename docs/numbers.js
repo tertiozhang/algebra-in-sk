@@ -9688,6 +9688,22 @@
   el("dlTerm").textContent = SK_NUMBERS.divisorLevels.terms.recover;
   changeLevels();
 
+  (()=>{
+    const run=Symbolic.divisorLabelTools(SK_NUMBERS), limit=el("dcLimit"), reveal=el("dcNext");
+    function render(){
+      const k=Number(limit.value), rows=run(k,reveal.checked);
+      el("dcCards").textContent=rows[0].cards+" proper divisors in each deck. Hidden labels still count as cards.";
+      el("dcData").textContent=rows.map(({shape,counts,tails})=>
+        "Exponents ("+shape.join(", ")+")\nLabels: "+counts.join(" · ")+"\nSK: "+tails.join(" · ")).join("\n\n");
+      const same=rows[0].tails.every((v,i)=>rows[1].tails[i]===v);
+      el("dcResult").textContent=same?"Both shapes fit. Reveal one more label to separate them.":
+        "The last SK count differs. It counts exponents of at least "+k+".";
+      el("dcTerm").textContent=SK_NUMBERS.divisorLabels.terms[reveal.checked?k+1:k].sk;
+    }
+    limit.onchange=reveal.onchange=render;
+    render();
+  })();
+
   const opRun = Symbolic.orderProductTools(SK_NUMBERS);
   const opGoal = el("opGoal"), opX = el("opX"), opY = el("opY");
   function showOrderProduct() {

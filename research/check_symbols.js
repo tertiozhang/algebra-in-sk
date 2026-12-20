@@ -72,6 +72,18 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const run=Symbolic.divisorLabelTools(SK_NUMBERS);
+  for(let k=2;k<=5;k++)for(const reveal of [false,true]){
+    const [a,b]=run(k,reveal);
+    assert.equal(a.cards,[11,23,35,59][k-2]);
+    assert.equal(a.cards,b.cards);
+    assert.equal(a.counts.join()===b.counts.join(),!reveal);
+    for(const r of [a,b])r.tails.forEach((v,i)=>assert.equal(v,r.shape.filter(e=>e>=i+1).length));
+  }
+  console.log("Eight divisor label settings checked");
+}
+
+{
   const measure=Symbolic.oneSidedTools(SK_NUMBERS);
   for(let k=0;k<256;k++){
     const row=[1,...[0,2,4,6].map(j=>1+((k>>j)&3))];

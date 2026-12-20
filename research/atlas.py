@@ -298,6 +298,7 @@ from subtraction_roots import build as subtraction_root_terms
 from one_law import build as one_law_terms
 from midpoints import build as midpoint_terms
 from divisor_levels import build as level_terms
+from divisor_labels import build as divisor_label_terms
 from divisibility_product import build as divisibility_product_terms
 from factorial_marks import build as factorial_mark_terms
 from abundant_marks import build as abundant_mark_terms
@@ -769,6 +770,7 @@ if __name__ == "__main__":
     numbers["oneLaw"] = one_law_terms()
     numbers["midpoints"] = midpoint_terms()
     numbers["divisorLevels"] = level_terms()
+    numbers["divisorLabels"] = divisor_label_terms()
     numbers["orderProduct"] = divisibility_product_terms()
     numbers["factorialMarks"] = factorial_mark_terms()
     numbers["abundantMarks"] = abundant_mark_terms()
