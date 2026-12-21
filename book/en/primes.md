@@ -5021,3 +5021,36 @@ The same instructions give four different lengths. With just three labels two li
 What if we insert just one size-2 block? To make total size 2, take one size-2 block or two size-1 blocks. The parity of the number of such pairs is exactly the first flag. Xor it with the third entry of the row to get the parity of the old size-2 count. Toggle the second flag only if that count was odd. The original list can stay hidden.
 
 [Try four instruction sequences](https://tertiozhang.github.io/algebra-in-sk/#numbers/split-counts) · [Full terms](../../research/four_states.py) · [Proof](../../research/four_states.md)
+
+<a id="divisor-noise"></a>
+
+## 124 · Why can one extra question settle a disagreement?
+
+Return to the five-input divisor operation. Each input and the answer can be 1, 2 or 4. Use three SK selectors A, B and C for those answers respectively. An answer can itself act as an instruction choosing one of three alternatives.
+
+```text
+A = [x y z] x
+B = [x y z] y
+C = [x y z] z
+
+Pair = [a b keep retry]
+       a (b (keep A) retry retry)
+         (b retry (keep B) retry)
+         (b retry retry (keep C))
+
+Pair B B keep retry →* keep B
+Pair B C keep retry →* retry
+```
+
+In the last calculation B picks the middle row. C picks its last entry, retry.
+
+Assume at most one answer in the entire conversation is wrong. Start by asking each question twice.
+
+- Two answers of 2 let us keep 2. Two identical wrong answers would require two errors.
+- If one answer is 2 and the other is 4, ask again. Trust the third answer. One of the first two was already wrong, so every later question needs only one call.
+
+[The earlier plan](#divisor-batches) identifies one of 81 operations in at most five questions with reliable answers. If the first disagreement occurs on the fifth question, the first four cost eight calls and the last costs three, giving eleven. If the very first question produces a disagreement, at most three plus four calls are needed.
+
+**Confirm the answer before choosing the next question.** Trusting the first reply immediately could send the rest of the conversation down the wrong branch.
+
+[Why ten calls cannot guarantee success](../../research/divisor_noise.md) · [Replay](../../research/divisor_noise.py)

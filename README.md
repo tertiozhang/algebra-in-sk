@@ -12,6 +12,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 ## Start from scratch
 
+[When one divisor answer is wrong](book/en/primes.md#divisor-noise) · [Sharp query bounds](research/divisor_noise.md)
+
 [One parity row, four futures](book/en/primes.md#four-states) · [How much memory does an insertion cost?](research/four_states.md)
 
 [Five numbers and a wrong product](book/en/primes.md#window-repair) · [Recovery thresholds and disjoint paths](research/window_products.md)

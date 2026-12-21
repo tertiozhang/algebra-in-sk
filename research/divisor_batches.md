@@ -210,7 +210,7 @@ from collections import Counter
 print(Counter(map(len,paths)),count,peak)
 ```
 
-The adaptive strategy above,The fixed strategy above, with adaptive branches, produced 81 distinct
+The adaptive strategy above produced 81 distinct
 transcripts. 32 ended in four calls and 49 in five. All 373 calls were
 checked by both reducers, with peak 218 contractions and budget 500,000.
 The general bounds are external proofs.

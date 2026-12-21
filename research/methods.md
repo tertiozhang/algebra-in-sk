@@ -131,6 +131,7 @@
 | 用完全幂和立方标记识别单位元 | [原有解码器](step_origins.py) | [判据、最小例与重放](power_roots.md) |
 | 多种编号共同有效的等积替换 | [距离核对](step_relations.py) | [借牌、宽度界与重放](common_paths.md) |
 | 等积清单两两替换需要多少张 1 | [复用距离核对](step_relations.py) | [空间下界与重放](product_space.md) |
+| 一次误答后如何继续辨认因数运算 | [divisor_noise](divisor_noise.py) | [重问策略与批量纠错](divisor_noise.md) |
 | 把多个门槛问题合到一次因数运算 | [文内重放](divisor_batches.md) | [提问策略与最优界](divisor_batches.md) |
 | 因数图擦去方向后还剩哪些运算 | [文内搜索与重放](divisor_median.md) | [中位运算和自适应提问](divisor_median.md) |
 | 从一方计数恢复多方互素分拆 | [复用移位和逐项加法](split_residues.py) | [一般判据、首个反例与重放](split_views.md) |

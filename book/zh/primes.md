@@ -5021,3 +5021,36 @@ State = [u v row f] f u v row
 如果只插入一块大小为 2 的块，怎样知道第二个标记要不要翻转？观察总大小为 2 的选法。可以选一块 2，也可以选两块 1。后一种选法数的奇偶恰好等于第一个标记。用 Xor 把它从记录的第三位扣掉，就知道原先有奇数份还是偶数份 2。只有奇数份时才翻转第二个标记。原清单可以一直藏着。
 
 [试试四种操作](https://tertiozhang.github.io/algebra-in-sk/#numbers/split-counts) · [完整算子](../../research/four_states.py) · [证明](../../research/four_states.md)
+
+<a id="divisor-noise"></a>
+
+## 124 · 答错一次，为什么只用补问一次？
+
+沿用前面的五输入因数运算。每次给出五个数，每个数可以是 1、2 或 4。用三个 SK 选择器 A、B、C 分别表示这三种回答。把回答本身当作指令，它就能从三个选项中直接挑一个。
+
+```text
+A = [x y z] x
+B = [x y z] y
+C = [x y z] z
+
+Pair = [a b keep retry]
+       a (b (keep A) retry retry)
+         (b retry (keep B) retry)
+         (b retry retry (keep C))
+
+Pair B B keep retry →* keep B
+Pair B C keep retry →* retry
+```
+
+以第二行演算为例。B 选中中间一行，C 在这一行中选中最后一项 retry，也就是再问一次。
+
+假设所有回答中至多有一个错误。每次先把同一个问题问两遍。
+
+- 两次都答 2，就放心采用 2。要让两份相同的答案都错，至少得错两次。
+- 一次答 2、一次答 4，就再问一次。这次答什么都可信。因为前两次已经有一次错了，后面每道题也都只需问一遍。
+
+[之前的提问方法](#divisor-batches)在回答全对时，最多五问能认出 81 种运算中的一种。假如直到第五问才第一次出现分歧，前四问共用八次，最后一问用三次，合计十一次。若第一问就出现分歧，最多只要三加四，共七次。
+
+这里有个容易忽略的前提。**必须先确认当前答案，再根据它决定下一个问题。** 如果直接相信第一次的回答，后面可能一直在问另一组问题。
+
+[为什么十次不能保证成功](../../research/divisor_noise.md) · [逐次重放](../../research/divisor_noise.py)

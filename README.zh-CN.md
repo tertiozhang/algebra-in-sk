@@ -10,6 +10,8 @@
 
 ## 从零开始读
 
+[辨认运算时，有一次回答错了](book/zh/primes.md#divisor-noise) · [最少调用次数与证明](research/divisor_noise.md)
+
 [同一行记录，四种后续结果](book/zh/primes.md#four-states) · [多一种指令，要多留多少记忆？](research/four_states.md)
 
 [五个数和一条错记录](book/zh/primes.md#window-repair) · [恢复条件、最短路径和纠错证明](research/window_products.md)
