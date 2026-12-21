@@ -6627,7 +6627,14 @@ const Symbolic = (() => {
       while (first && first*2**q<=row.length) q*=2;
       return q;
     }
-    return {pass,period,chains};
+    const cut=Object.fromEntries(Object.entries(data.primeCutoffs).map(([k,t])=>[k,parse(t)]));
+    function cutoff(row,p) {
+      if(row.length!==16 || ![2,3,5].includes(p)) throw Error("Invalid prime cutoff");
+      const read=t=>decode(normalizeList(apply(reader,t)));
+      const encoded=apply(cut.encode,board(row)), step=apply(p===2?local:cut[p],encoded);
+      return [read(encoded),read(step),read(apply(cut.decode,step))];
+    }
+    return {pass,period,chains,cutoff};
   }
 
   function fairDrawTools(data) {

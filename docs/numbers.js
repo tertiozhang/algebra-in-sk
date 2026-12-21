@@ -8426,7 +8426,18 @@
       names[i]+"   "+(row.flatMap((v,j)=>v?[j+1]:[]).join(", ")||"none")).join("\n");
   }
   lampChain.ontoggle=showChain;
+  const lampCuts=el("lampCuts"), lampPrime=el("lampPrime");
+  function showCuts() {
+    if(!lampCuts.open) return;
+    const p=Number(lampPrime.value);
+    const rows=[lamps,...lampTools.cutoff(lamps,p)];
+    const names=["Input","Encoded","Step × "+p,"Decoded"];
+    el("lampCutRows").textContent=rows.map((row,i)=>
+      names[i]+"   "+(row.flatMap((v,j)=>v?[j+1]:[]).join(", ")||"none")).join("\n");
+  }
+  lampCuts.ontoggle=lampPrime.onchange=showCuts;
   function showLamps() {
+    showCuts();
     showChain();
     lampButtons.forEach((button,i)=>button.setAttribute("aria-pressed",String(lamps[i])));
     const labels=lamps.flatMap((on,i)=>on?[i+1]:[]);

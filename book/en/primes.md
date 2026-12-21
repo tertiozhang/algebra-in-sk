@@ -4857,3 +4857,37 @@ C → 2 3
 One direct pass of Z also leaves only 2 and 3. In the changed coordinates the eight lamps form four independent groups, 1→2→4→8, 3→6, 5 and 7. The displayed formula for C is specific to eight lamps. Its details change with length, but C still undoes itself and C L C still gives Z.
 
 [Try 16 lamps](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-lamps) · [General proof and recovery from the upper half](../../research/divisor_chains.md)
+
+<a id="prime-cutoffs"></a>
+
+## 119 · Change only the middle step
+
+K means on and K I means off. Xor lights up when its two inputs differ. Each line uses the old states of all five lamps.
+
+```text
+I = S K K
+Not = [b] b (K I) K
+Xor = [a b] a (Not b) b
+
+E  [a b c d e] = [a b (Xor b c) (Xor b d) (Xor c e)]
+D  [a b c d e] = [a b (Xor b c) (Xor b d) (Xor b (Xor c e))]
+L₂ [a b c d e] = [a (Xor a b) c (Xor b d) e]
+L₃ [a b c d e] = [a b (Xor a c) d e]
+L₅ [a b c d e] = [a b c d (Xor a e)]
+```
+
+Start with only lamp 1 on. Encoding with E leaves it alone. Choose one middle step and read the result with the same D each time.
+
+| Middle step | On after the step | On after D |
+|---|---|---|
+| L₂ | 1, 2 | 1, 2, 3, 4, 5 |
+| L₃ | 1, 3 | 1, 3, 5 |
+| L₅ | 1, 5 | 1, 5 |
+
+Look at the middle row. L₃ toggles only lamp 3. The last entry of D picks up that signal too. Now all the odd positions are lit.
+
+For any input, a lit lamp at d signals positions d times t. L₂ allows every positive t, L₃ only odd t, and L₅ only t divisible by neither 2 nor 3. Two signals at one position cancel. Longer rows need extended formulas for E and D.
+
+Try starting with only lamp 2 on. E followed by D restores it. Applying D twice instead lights 2 and 5. Two more applications of D bring you back.
+
+[Try 16 lamps](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-lamps) · [General proof](../../research/prime_cutoffs.md)

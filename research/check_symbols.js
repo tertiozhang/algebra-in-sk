@@ -4574,13 +4574,25 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
 }
 
 {
-  const {pass,period,chains}=Symbolic.divisorLampTools(SK_NUMBERS);
+  const {pass,period,chains,cutoff}=Symbolic.divisorLampTools(SK_NUMBERS);
   for(const mask of [0,65535,14,23456,...Array.from({length:16},(_,i)=>1<<i)]) {
     const row=Array.from({length:16},(_,i)=>Boolean(mask&(1<<i)));
     const [encoded,step,decoded]=chains(row).map(a=>Array.from(a));
     assert.deepEqual(step,encoded.map((v,i)=>i%2?v!==encoded[(i-1)/2]:v));
     assert.deepEqual(decoded,forward(row));
     assert.deepEqual(Array.from(chains(encoded)[0]),row);
+    let shared;
+    for(const p of [2,3,5]) {
+      const [before,after,answer]=cutoff(row,p).map(r=>Array.from(r));
+      if(shared) assert.deepEqual(before,shared);
+      shared=before;
+      assert.deepEqual(after,before.map((x,j)=>(j+1)%p?x:x!==before[(j+1)/p-1]));
+      const want=row.map((_,j)=>row.reduce((v,x,i)=>{
+        const q=(j+1)/(i+1);
+        return x && Number.isInteger(q) && (p===2 || (q%2 && (p===3 || q%3))) ? !v : v;
+      },false));
+      assert.deepEqual(answer,want);
+    }
   }
   function forward(row) {
     return row.map((_,i)=>row.reduce((on,pressed,j)=>pressed&&(i+1)%(j+1)===0?!on:on,false));

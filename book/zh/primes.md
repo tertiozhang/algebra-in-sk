@@ -4857,3 +4857,37 @@ C → 2 3
 直接做一次 Z 也只剩 2 和 3。换过表示以后，八盏灯分成四组，分别是 1→2→4→8、3→6、5、7。各组可以独立计算。上面 C 的具体写法只适用于八盏灯，推广到更多灯时它会改变，但 C 做两次还原、C L C 等于 Z 这两条规律一直成立。
 
 [在 16 盏灯上试一试](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-lamps) · [一般证明和只看后半排的恢复法](../../research/divisor_chains.md)
+
+<a id="prime-cutoffs"></a>
+
+## 119 · 只换中间一步
+
+用 K 表示亮，K I 表示灭。Xor 在两盏灯状态不同时亮。沿用上一节的写法，下面每一行都从五盏灯的旧状态计算。
+
+```text
+I = S K K
+Not = [b] b (K I) K
+Xor = [a b] a (Not b) b
+
+E  [a b c d e] = [a b (Xor b c) (Xor b d) (Xor c e)]
+D  [a b c d e] = [a b (Xor b c) (Xor b d) (Xor b (Xor c e))]
+L₂ [a b c d e] = [a (Xor a b) c (Xor b d) e]
+L₃ [a b c d e] = [a b (Xor a c) d e]
+L₅ [a b c d e] = [a b c d (Xor a e)]
+```
+
+假设只有第 1 盏亮。先用 E 改写，亮灯编号仍是 1。中间任选一行，再用同一个 D 读回来。
+
+| 中间一步 | 做完这一步亮着的灯 | 用 D 读回 |
+|---|---|---|
+| L₂ | 1、2 | 1、2、3、4、5 |
+| L₃ | 1、3 | 1、3、5 |
+| L₅ | 1、5 | 1、5 |
+
+看中间一行。L₃ 只翻转了第 3 盏。D 的最后一格收到第 3 盏的信号，也亮了。这就得到了所有奇数位置。
+
+换成任意输入也有规律。第 d 盏亮时，它向 d 的倍数传递信号。选 L₂ 时所有倍数都算，选 L₃ 时只算奇数倍，选 L₅ 时只算既不被 2 也不被 3 整除的倍数。两份信号在同一处抵消。换成更长的灯阵，E 和 D 的公式要跟着扩展。
+
+试着只点亮第 2 盏。先 E 后 D 会还原，连做两次 D 却会亮起 2 和 5。再做两次 D 才回到原样。
+
+[试试 16 盏灯](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-lamps) · [一般证明](../../research/prime_cutoffs.md)

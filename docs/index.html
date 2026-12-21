@@ -8,10 +8,10 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
   <link rel="stylesheet" href="lesson.css?v=choices2">
-  <script defer src="actions.js?v=chain2"></script>
-  <script defer src="symbols.js?v=chain2"></script>
-  <script defer src="numbers.js?v=chain2"></script>
-  <script defer src="atlas.js?v=chain2"></script>
+  <script defer src="actions.js?v=cuts1"></script>
+  <script defer src="symbols.js?v=cuts1"></script>
+  <script defer src="numbers.js?v=cuts1"></script>
+  <script defer src="atlas.js?v=cuts1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -2304,6 +2304,20 @@ End reading = Ends d (L−d) R</div>
             <button id="lampReset" type="button">Restore example</button>
           </div>
           <p id="lampResult" aria-live="polite"></p>
+          <details id="lampCuts">
+            <summary>Can different divisor sums share one encoding?</summary>
+            <p>Light only position 1. Pick a cutoff. Each input at d contributes to d times every multiplier with no prime factor below the cutoff, including 1. Use parity for overlapping contributions.</p>
+            <label>Prime cutoff
+              <select id="lampPrime">
+                <option value="2">2 · all multipliers</option>
+                <option value="3">3 · odd multipliers</option>
+                <option value="5">5 · coprime to 6</option>
+              </select>
+            </label>
+            <pre id="lampCutRows" aria-live="polite"></pre>
+            <p>In the shared coordinates each lamp toggles the lamp at its index times the cutoff, if present. All toggles use the same starting row. Only the local step changes with the cutoff.</p>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/prime_cutoffs.md">Why this decoder takes eight repetitions to return on 16 lamps</a>
+          </details>
           <details id="lampChain">
             <summary>Can each lamp listen to just one other lamp?</summary>
             <p>Try lighting only 1. A normal pass lights every position. In the new coordinates only 1 and 2 light up. Change coordinates again to see the ordinary result.</p>

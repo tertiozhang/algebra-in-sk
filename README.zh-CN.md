@@ -10,6 +10,8 @@
 
 ## 从零开始读
 
+[多种因数求和共用一种表示](book/zh/primes.md#prime-cutoffs) · [为什么周期取决于素数个数](research/prime_cutoffs.md)
+
 [每盏灯只问一个邻居](book/zh/primes.md#divisor-chains) · [把因数求和变成独立的链](research/divisor_chains.md)
 
 [擦掉数字，哪张牌是 1？](book/zh/primes.md#power-roots) · [完全幂标记与单位元歧义](research/power_roots.md)

@@ -12,6 +12,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 ## Start from scratch
 
+[One encoding for every prime cutoff](book/en/primes.md#prime-cutoffs) · [Order of the shared change](research/prime_cutoffs.md)
+
 [One neighbor per lamp](book/en/primes.md#divisor-chains) · [Changing coordinates and recovering hidden inputs](research/divisor_chains.md)
 
 [Finding 1 with two lamps](book/en/primes.md#power-roots) · [When perfect powers leave several possible units](research/power_roots.md)
