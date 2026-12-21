@@ -4764,3 +4764,32 @@ Add a single 1.
 The first move exchanges 6 and 1 for 2 and 3. The last returns the 1. Equality tells us whether the destination is correct. The extra card gives us room to separate factors along the way. Space here counts card slots.
 
 [When is one enough, and when is there no fixed bound?](../../research/product_space.md)
+
+<a id="common-paths"></a>
+## 116 · Two cards can play 1. Which one helps?
+
+Use the SK terms from the previous lesson. Merge adds distances and Same compares the totals at the probes selected by v.
+
+```text
+Three a b c = Merge (Merge a b) c
+Check v a b c d e f = Same v (Three a b c) (Three d e f)
+```
+
+Write four prime exponents as four digits. Thus 4000 is the fourth power of the first prime, and 0103 is the second prime times the cube of the fourth. Each digit can be 0, 1 or 2. One digit may instead be 3 or 4 if the preceding digit is zero. The fourth digit precedes the first.
+
+Connect cards differing by a prime step and erase the labels. The card called 0000 can be 1. Under another numbering the card called 2222 can be 1. Keep the original names to track the cards. Each replacement must preserve the product under both numberings.
+
+Borrow one 2222 and change at most three cards per move.
+
+```text
+0040  0103  0301  2222  4000
+0042  0103  0301  3010  3210
+0103  0420  1030  2103  3010
+0004  0400  1030  2222  3010
+```
+
+The first move keeps 0103 and 0301. Check compares the remaining triples and finds equal distance sums at all ten probes. The final move returns 2222.
+
+No number of extra copies of 0000 allows moves of width three to succeed. The card 0000 gives room. In the original numbering 2222 also supplies four prime powers that can be split and returned. The common product may change when the loan is added to both endpoints. Returning the loan restores it.
+
+[Why four cards can be necessary](../../research/common_paths.md)

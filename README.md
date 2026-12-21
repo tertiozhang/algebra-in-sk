@@ -12,6 +12,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 ## Start from scratch
 
+[Which unit should we borrow?](book/en/primes.md#common-paths) · [Rewrites valid in every numbering](research/common_paths.md)
+
 [Why multiplying by 1 can unblock a calculation](book/en/primes.md#product-space) · [Space for local product rewrites](research/product_space.md)
 
 [Two questions in one divisor](book/en/primes.md#divisor-batches) · [Five calls for 81 operations](research/divisor_batches.md)
