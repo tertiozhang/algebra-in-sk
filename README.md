@@ -12,6 +12,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 ## Start from scratch
 
+[Can three products recover a missing square?](book/en/primes.md#missing-squares) · [All shortest linear certificates](research/missing_squares.md)
+
 [One encoding for every prime cutoff](book/en/primes.md#prime-cutoffs) · [Order of the shared change](research/prime_cutoffs.md)
 
 [One neighbor per lamp](book/en/primes.md#divisor-chains) · [Changing coordinates and recovering hidden inputs](research/divisor_chains.md)

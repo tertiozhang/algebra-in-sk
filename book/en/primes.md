@@ -4891,3 +4891,31 @@ For any input, a lit lamp at d signals positions d times t. L₂ allows every po
 Try starting with only lamp 2 on. E followed by D restores it. Applying D twice instead lights 2 and 5. Two more applications of D bring you back.
 
 [Try 16 lamps](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-lamps) · [General proof](../../research/prime_cutoffs.md)
+
+<a id="missing-squares"></a>
+
+## 120 · Which square laws survive when we erase the diagonal?
+
+Start with a proof generator. Numbers count repetitions as before. B nests two repetitions to multiply their counts. Brackets turn the body into an SK term waiting for its arguments.
+
+```text
+B = S (K S) K
+Cert = [p q r a m] m (a (r p (B p q)) (r p q)) (r (B p p) q)
+Cert 2 3 R Add Sub →* Sub (Add (R 2 6) (R 2 3)) (R 4 3)
+```
+
+Each number carries an integer label w. R measures the error in a record. For example, R 2 3 means w(2) plus w(3) minus w(6). Add and Sub combine errors by addition and subtraction. The last line shows the numbers after reading their counts.
+
+Suppose labels add when we multiply **different** numbers, both at least 2, with product at most 12. Does w(4) equal two copies of w(2) added together? Read the three records selected by Cert.
+
+```text
+2 × 6 = 12     w(12) = w(2) + w(6)
+2 × 3 =  6     w(6)  = w(2) + w(3)
+4 × 3 = 12     w(12) = w(4) + w(3)
+```
+
+Substitute the second line into the first. Compare with the third and cancel w(3) on both sides. This leaves w(4) = w(2) + w(2). We borrowed the number 3 and then removed its contribution.
+
+**What if we stop at 11?** Give 4 and 8 label 1, and every other number label 0. The only affected record is 2 × 4 = 8, which still works. Yet two zeros do not add to one. So 12 is exactly the first cutoff that forces this law.
+
+[Why does the square of 3 have to wait until 18?](../../research/missing_squares.md)

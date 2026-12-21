@@ -180,6 +180,8 @@
 
 [公平硬币的三等分与数对](research/fair_draws.py) 用逐层计数给出平均投掷次数的下界，检查两个达到下界的 SK 程序。枚举长度不超过六的全部记录，独立核对输出和未用的后缀。[中文推导](研究日志.md#L8710) · [英文证明](research/fair_draws.md)
 
+[擦去平方关系](research/missing_squares.py) 检查 255 张截断表和 25 份 SK 证书。[独立搜索](research/square_triples.py) 将所有短证明与 SK 生成的记录集合对照。[证明与边界](research/missing_squares.md)
+
 [素数筛选与共用表示](research/prime_cutoffs.py) 对 330 组长度与模数检查变换周期，重放 484 次 SK 演算。[共同换元与周期证明](research/prime_cutoffs.md)
 
 [因数求和与倍增链](research/divisor_chains.py) 用相同的 SK 项切换和还原表示，重放 154 个输入的 770 项读数。另从后半排的分时观察恢复整行。[一般证明、成本与限制](research/divisor_chains.md)

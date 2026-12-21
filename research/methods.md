@@ -316,6 +316,7 @@
 |---|---|---|
 | 前缀树上分配可执行路径 | [prefix_paths](prefix_paths.py) | [说明](prefix_paths.md) |
 | 公平随机输入下的精确抽取 | [fair_draws](fair_draws.py) | [说明](fair_draws.md) |
+| 擦去乘法表对角线，由最大乘积消元分类最短证明 | [证书](missing_squares.py) · [搜索](square_triples.py) | [最小记录集与证明](missing_squares.md) |
 | 多种筛选共用一套坐标，从素数位置读出周期下界 | [prime_cutoffs](prime_cutoffs.py) | [换元与精确周期](prime_cutoffs.md) |
 | 因数求和换成倍增链，只看后半排恢复输入 | [divisor_chains](divisor_chains.py) | [自逆变换与最少读数](divisor_chains.md) |
 | 反演整除开关，读取周期 | [divisor_lamps](divisor_lamps.py) | [说明](divisor_lamps.md) |
