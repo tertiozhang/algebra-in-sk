@@ -8,10 +8,10 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
   <link rel="stylesheet" href="lesson.css?v=choices2">
-  <script defer src="actions.js?v=switch1"></script>
-  <script defer src="symbols.js?v=switch1"></script>
-  <script defer src="numbers.js?v=switch1"></script>
-  <script defer src="atlas.js?v=choices2"></script>
+  <script defer src="actions.js?v=median1"></script>
+  <script defer src="symbols.js?v=median1"></script>
+  <script defer src="numbers.js?v=median1"></script>
+  <script defer src="atlas.js?v=median1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -5419,6 +5419,22 @@ End reading = Ends d (L−d) R</div>
             <p>Each layer divides the weights by n. A new prime cannot enter the denominator. The SK divisibility test checks whether m divides a power of n. Checking the exponent ⌊m/2⌋ suffices for m ≥ 2.</p>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/midpoints.md">When the formulas translate both ways and how short they can be ↗</a>
+        </section>
+        <section class="logicLab" id="divisor-median" aria-labelledby="dmTitle">
+          <h2 id="dmTitle">Where is the middle of 6, 10 and 15?</h2>
+          <p>Join two divisors of 30 when their ratio in one direction is prime. The median lies on a shortest path between each pair. Each prime gets one vote from each input.</p>
+          <label>Divisors
+            <select id="dmInputs">
+              <option value="6,10,15">6, 10, 15</option>
+              <option value="2,3,5">2, 3, 5</option>
+              <option value="6,10,3">6, 10, 3</option>
+            </select>
+          </label>
+          <label><input type="checkbox" id="dmReverse"> Exchange T and F throughout</label>
+          <div role="status"><strong id="dmAnswer"></strong><pre id="dmTrace"></pre></div>
+          <p>Each row runs M x y z = x (y y z) (y z y) with T = K and F = S K. Swap the names on input and output. The same divisor wins.</p>
+          <details><summary>Closed SK term</summary><code id="dmTerm"></code></details>
+          <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/divisor_median.md">Which operations survive without arrows?</a>
         </section>
         <section class="logicLab" id="divisor-levels" aria-label="Recover prime multiplicities">
           <h2>What if we erase the divisors?</h2>

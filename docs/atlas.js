@@ -300,6 +300,7 @@ function select() {
     if (view === "subtract-steps") $("subtract-steps").scrollIntoView({block:"start"});
     if (view === "one-law") $("one-law").scrollIntoView({block:"start"});
     if (view === "midpoints") $("midpoints").scrollIntoView({block:"start"});
+    if (view === "divisor-median") $("divisor-median").scrollIntoView({block:"start"});
     if (view === "divisor-levels") $("divisor-levels").scrollIntoView({block:"start"});
     if (view === "order-product") $("order-product").scrollIntoView({block:"start"});
     if (view === "prime-addition") $("prime-addition").scrollIntoView({block:"start"});

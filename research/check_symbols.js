@@ -72,6 +72,17 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const divisors=[1,2,3,5,6,10,15,30];
+  for(const a of divisors) for(const b of divisors) for(const c of divisors) {
+    const xs=[a,b,c];
+    const wanted=[2,3,5].reduce((n,p)=>xs.filter(x=>x%p===0).length>=2?n*p:n,1);
+    for(const reverse of [false,true])
+      assert.equal(Symbolic.divisorMedian(SK_NUMBERS,xs,reverse).value,wanted);
+  }
+  console.log("All 512 divisor triples checked under both labelings");
+}
+
+{
   const run=Symbolic.splitSwitchTools(SK_NUMBERS);
   const rows=mode=>JSON.stringify(run(mode));
   assert.equal(rows("undo"),"[[1,2,1,0,0],[1,2,2,2,1],[1,2,1,0,0]]");

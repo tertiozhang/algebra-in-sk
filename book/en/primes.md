@@ -4671,3 +4671,32 @@ If we want answers modulo 3, A's row modulo 3 suffices to recover every joint co
 To display the whole table directly, change the last shift in the SK expression. Here there are three prime factors in total. Move one place per factor for B and four per factor for C. Each pair of loads now has its own position.
 
 [General proof and replay](../../research/split_views.md)
+
+<a id="divisor-median"></a>
+## 113 · Where is the middle of 6, 10 and 15 without arrows?
+
+Give the ends of one edge two SK names. Either end can be T.
+
+```text
+T = K
+F = S K
+M = [x y z] x (y y z) (y z y)
+M T F T →* F F T →* T
+M F T F →* T F T →* F
+```
+
+Expand brackets by abstraction as before. M selects the endpoint appearing twice or three times. Swapping the names throughout leaves the selected physical endpoint unchanged.
+
+Draw the positive divisors of 30. Join two when the larger divided by the smaller is prime. For instance 6 and 30 are adjacent, while 6 and 10 are not. Erase the arrows and numbers. We can still seek a middle vertex lying on some shortest path for each of the three pairs.
+
+Try 6, 10 and 15. Each is adjacent to 30 and no two are adjacent, so every pair has a shortest path of two steps through 30. Why is this the only answer?
+
+| Question | 6 | 10 | 15 | Majority |
+|---|---|---|---|---|
+| Contains 2? | T | T | F | T |
+| Contains 3? | T | F | T | T |
+| Contains 5? | F | T | T | T |
+
+Each edge changes just one answer. Where two vertices agree, a shortest path between them cannot change that answer and then change it back. Each majority answer is therefore forced. Three true answers give 2 × 3 × 5 = 30. The middle vertex is larger than all three inputs.
+
+[Swap the labels](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-median) · [Why one edge can reveal an operation on the whole graph](../../research/divisor_median.md)

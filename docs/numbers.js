@@ -5272,6 +5272,18 @@
   })();
 
   (()=>{
+    const inputs=el("dmInputs"), rev=el("dmReverse");
+    function show(){
+      const result=Symbolic.divisorMedian(SK_NUMBERS,inputs.value.split(",").map(Number),rev.checked);
+      el("dmAnswer").textContent="Median = "+result.value;
+      el("dmTrace").textContent=result.rows.join("\n");
+    }
+    inputs.onchange=rev.onchange=show;
+    el("dmTerm").textContent=SK_NUMBERS.divisorMedian;
+    show();
+  })();
+
+  (()=>{
     const run=Symbolic.splitSwitchTools(SK_NUMBERS), select=el("swMode");
     function show(){
       const mode=select.value, rows=run(mode);

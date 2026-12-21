@@ -619,6 +619,8 @@ if __name__ == "__main__":
     numbers["splitCounts"] = split_counts_terms()
     numbers["splitResidues"] = split_residue_terms()
     numbers["splitSwitch"] = split_switch_terms()
+    majority = abstract("xyz", app("x", app("y", "y", "z"), app("y", "z", "y")))
+    numbers["divisorMedian"] = fmt(majority).upper()
     numbers["shortPacks"] = short_packs_terms()
     numbers["divisorGaps"] = divisor_gaps_terms()
     numbers["divisorMoves"] = divisor_moves_terms()

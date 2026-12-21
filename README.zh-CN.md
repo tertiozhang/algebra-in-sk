@@ -10,6 +10,8 @@
 
 ## 从零开始读
 
+[6、10、15 的中间点](book/zh/primes.md#divisor-median) · [用一条边辨认整张图上的运算](research/divisor_median.md)
+
 [只看一方能否恢复三方分拆计数？](book/zh/primes.md#split-views) · [一般判据与精度界限](research/split_views.md)
 
 [只记奇偶还能继续算吗？](book/zh/primes.md#split-memory) · [最少需要多少附加信息](research/split_memory.md)
