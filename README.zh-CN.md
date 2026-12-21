@@ -10,6 +10,8 @@
 
 ## 从零开始读
 
+[用两对相邻数认出素数](book/zh/primes.md#successor-tags) · [连大小顺序都可省略的证明](research/successor_tags.md)
+
 [三条记录能找回平方规律吗？](book/zh/primes.md#missing-squares) · [所有最短线性证明的形式](research/missing_squares.md)
 
 [多种因数求和共用一种表示](book/zh/primes.md#prime-cutoffs) · [为什么周期取决于素数个数](research/prime_cutoffs.md)

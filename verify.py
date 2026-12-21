@@ -53,7 +53,7 @@ EXPERIMENTS = (
     "integer_mean", "shared_picks",
     "primitive_roots",
     "root_lifts", "heap_probes", "ruler_distances", "semigroup_carries", "core_hooks",
-    "triple_products", "prefix_paths", "fair_draws", "divisor_lamps", "divisor_chains", "prime_cutoffs", "missing_squares", "square_triples", "hilbert_factors", "prufer_trees",
+    "triple_products", "prefix_paths", "fair_draws", "divisor_lamps", "divisor_chains", "prime_cutoffs", "missing_squares", "square_triples", "successor_tags", "hilbert_factors", "prufer_trees",
     "circle_order",
     "balance_weights", "domino_strips", "window_fibers", "power_twins", "chip_path", "colex_faces", "parking_flow", "patience_ranks", "factorial_zeros", "factorial_fiber", "perfect_divisors", "idempotent_splits", "power_arrivals", "power_meetings", "markov_routes", "cyclotomic_streams", "exact_covers", "fixed_divisors", "permutation_lifts", "visible_patches", "lattice_area", "degree_lists", "word_rings", "distinct_representatives", "prime_run", "prime_multiplier", "gcd_recovery", "prime_pairs", "gcd_windows", "distinct_cycles", "midy", "sparse_digits", "product_sum", "integer_complexity", "greedy_ratios", "late_labels", "opposite_divisors", "amicable", "repunit_orbits", "suffix_tests", "weird_numbers", "divisor_halves", "gcd_assignments", "pascal_lcm", "least_divisor_counts", "partition_alphabets",
     "fibonacci_entry", "pair_sums", "sum_boxes", "coin_gaps", "coin_pairs", "distinct_product", "decimal_tail", "factorial_unit", "hook_layers", "shuffle_probe", "lyndon", "cyclic_boxes", "two_readings", "distinct_squares", "product_windows",

@@ -12,6 +12,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 ## Start from scratch
 
+[Two neighbor pairs pin prime names](book/en/primes.md#successor-tags) · [Why even the order can be forgotten](research/successor_tags.md)
+
 [Can three products recover a missing square?](book/en/primes.md#missing-squares) · [All shortest linear certificates](research/missing_squares.md)
 
 [One encoding for every prime cutoff](book/en/primes.md#prime-cutoffs) · [Order of the shared change](research/prime_cutoffs.md)

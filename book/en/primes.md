@@ -4919,3 +4919,37 @@ Substitute the second line into the first. Compare with the third and cancel w(3
 **What if we stop at 11?** Give 4 and 8 label 1, and every other number label 0. The only affected record is 2 × 4 = 8, which still works. Yet two zeros do not add to one. So 12 is exactly the first cutoff that forces this law.
 
 [Why does the square of 3 have to wait until 18?](../../research/missing_squares.md)
+
+<a id="successor-tags"></a>
+
+## 121 · Two neighbor pairs identify four primes
+
+Use numbers that count repetitions. B multiplies. Applying j to p iterates the operation “repeat p times” j times, giving p to the power j. Tag adds those copies as factors. Query uses the [divisibility test](../../research/number_divisibility.py) to choose x if enough copies are present and y otherwise.
+
+```text
+B = S (K S) K
+Tag   = [t p j] B t (j p)
+Query = [t p j x y] Test t (j p) x y
+Tag 7 3 2          →* 63
+Query 63 3 2 x y   →* x
+Query 63 3 3 x y   →* y
+```
+
+Numbers here show the observed counts. There are exactly two copies of 3 in 63. This repetition can help us identify 3.
+
+Imagine swapping prime names and renaming all products accordingly. Swapping 3 and 5 leaves 15 unchanged but turns 63 from 3 × 3 × 7 into 5 × 5 × 7. Both namings respect multiplication.
+
+Now require 15 and 16 to remain neighbors, and likewise 63 and 64. Either side may be larger. Write a, b, c, d for the new names of 2, 3, 5, 7.
+
+| Original neighbors | New names must differ by one |
+|---|---|
+| 15 and 16 | b × c and a⁴ |
+| 63 and 64 | b × b × d and a⁶ |
+
+If a is odd, both products on the left must be even. Their only shared prime is b, so b must be 2. Then b × b × d leaves remainder 4 on division by 8. Every odd square leaves remainder 1, including a⁶. Numbers with remainders 4 and 1 cannot be neighbors. So a must be 2.
+
+Of the neighbors of 16, the prime 17 cannot split into b × c, leaving 15. Of the neighbors of 64, the number 65 = 5 × 13 has no repeated prime, leaving 63. Its repeated factor b must be 3. The other two names must be 5 and 7.
+
+We can still swap 11 and 13. To identify more primes we can choose two different pairs. [Construction and proof for any finite set](../../research/successor_tags.md)
+
+**Try a smaller example.** The pairs 9 and 10, 14 and 15 also work. Now b² and ac are neighbors, as are ad and bc. Why can't ac equal b² − 1? Hint: for odd b, at least three copies of 2 divide b² − 1. The last section of the linked proof gives the solution.
