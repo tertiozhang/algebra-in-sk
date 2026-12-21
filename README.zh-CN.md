@@ -10,6 +10,8 @@
 
 ## 从零开始读
 
+[乘以 1 为什么能让计算继续？](book/zh/primes.md#product-space) · [局部替换的空间界限](research/product_space.md)
+
 [一次问两个问题](book/zh/primes.md#divisor-batches) · [五次辨认 81 种运算](research/divisor_batches.md)
 
 [6、10、15 的中间点](book/zh/primes.md#divisor-median) · [用一条边辨认整张图上的运算](research/divisor_median.md)

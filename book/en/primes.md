@@ -4725,3 +4725,42 @@ H asks about slots 1 and 2. L reverses every input of the question about slots 3
 Can we ask about slots 1 and 2 alongside slots 2 and 3? No power of 2 suffices for these two direct readings. Every slot reaching the higher threshold must reach the lower one. The two sets cannot be nested even after reversing either or both questions. Divisors of 6 do work. Send 2, 6, 3, 1, 1 and check whether the output contains 2 and whether it contains 3.
 
 [How five calls distinguish 81 operations](../../research/divisor_batches.md)
+
+<a id="product-space"></a>
+## 115 · Why can multiplying by 1 unblock a calculation?
+
+Reuse the [distance readings](../../research/step_balance.md). A card a is an SK term. Apply it to a probe t to get its distance to t. Add the readings of two cards as follows.
+
+```text
+L       = S (K S)
+B       = L K
+Lift(g) = L (S (K g))
+Add     = Lift(B)
+Merge   = Lift(Add)
+
+Merge a b t f x →* a t f (b t f x)
+```
+
+The right side applies f to x a number of times, then continues from there. A merged result can be merged again. The following lists each have three cards. Their distance sums agree at all seven chosen probes, which suffices here to establish equal products.
+
+```text
+6 × 35 × 143 = 15 × 77 × 26
+```
+
+Now try to turn the left list into the right one. Arrange 2, 3, 5, 7, 11, 13 in a circle with the last next to the first. The available cards are 1, these six primes and products of neighbors. Each move replaces two cards with two cards of equal product.
+
+Six primes in three slots require three pairs. Pair 2 with either 3 or 13 and the remaining pairs are forced. The two possible lists have no card in common. Every move must leave at least one card untouched, so we are stuck.
+
+Add a single 1.
+
+```text
+6 × 35 × 143 × 1
+2 × 3 × 35 × 143
+2 × 15 × 7 × 143
+2 × 15 × 77 × 13
+1 × 15 × 77 × 26
+```
+
+The first move exchanges 6 and 1 for 2 and 3. The last returns the 1. Equality tells us whether the destination is correct. The extra card gives us room to separate factors along the way. Space here counts card slots.
+
+[When is one enough, and when is there no fixed bound?](../../research/product_space.md)
