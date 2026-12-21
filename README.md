@@ -12,6 +12,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 ## Start from scratch
 
+[Finding 1 with two lamps](book/en/primes.md#power-roots) · [When perfect powers leave several possible units](research/power_roots.md)
+
 [Which unit should we borrow?](book/en/primes.md#common-paths) · [Rewrites valid in every numbering](research/common_paths.md)
 
 [Why multiplying by 1 can unblock a calculation](book/en/primes.md#product-space) · [Space for local product rewrites](research/product_space.md)

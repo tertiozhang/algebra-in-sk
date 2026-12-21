@@ -4793,3 +4793,31 @@ The first move keeps 0103 and 0301. Check compares the remaining triples and fin
 No number of extra copies of 0000 allows moves of width three to succeed. The card 0000 gives room. In the original numbering 2222 also supplies four prime powers that can be split and returned. The common product may change when the loan is added to both endpoints. Returning the loan restores it.
 
 [Why four cards can be necessary](../../research/common_paths.md)
+
+<a id="power-roots"></a>
+## 117 · Which card is 1 after the numbers disappear?
+
+Reuse the SK terms [GCD and Equal](../../research/strong_divisibility.py). I = S K K represents one iteration. Start with numbers of the form 2ᵃ × 3ᵇ. The exponents count copies of the two primes. Light a lamp when a card is a square, a cube or any higher power of a positive integer. Include 1 since 1 × 1 = 1.
+
+```text
+Lamp a b = Equal (GCD a b) I off on
+Lamp 2 2 →* on
+Lamp 2 1 →* off
+Lamp 0 0 →* on
+```
+
+For example, 36 = 2² × 3² splits into two identical factors of 6. The exponents of 12 = 2² × 3 cannot be divided into two or more identical groups. We use GCD 0 0 = 0.
+
+Arrange all positive divisors of 36 in a grid. Neighbors have a prime ratio in one direction. Add 8, joined only to 4. Here are two ways to label the same positions.
+
+```text
+ 1 —  2 —  4 — 8          36 — 18 — 9 — 27
+ |    |    |               |    |   |
+ 3 —  6 — 12              12 —  6 — 3
+ |    |    |               |    |   |
+ 9 — 18 — 36               4 —  2 — 1
+```
+
+The four corners and the extra card light up in both readings. The edges and lamps match, but 1 moves from the top left to the bottom right. Asking which cards are squares still leaves both readings possible. Asking which are cubes separates the corners. The number 1 is a cube and 36 is not.
+
+For any finite deck containing all positive divisors of every card, the perfect-power lamp together with the cube lamp always locates 1. [Why two lamps suffice](../../research/power_roots.md)

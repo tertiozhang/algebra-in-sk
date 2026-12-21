@@ -128,6 +128,7 @@
 | 多少阶重叠足以还原互素分拆 | [split_overlaps](split_overlaps.py) | [精确阶数、固定提问与自适应上下界](split_overlaps.md) |
 | 四份分拆哪些整数重叠表只能用分数实现 | [four_splits](four_splits.py) | [唯一例外、整数构造与局部限制](four_splits.md) |
 | 哪些互素分拆足以确定全部和的最大公约数 | [split_sums](split_sums.py) | [最少分拆数、判据与有限状态](split_sums.md) |
+| 用完全幂和立方标记识别单位元 | [原有解码器](step_origins.py) | [判据、最小例与重放](power_roots.md) |
 | 多种编号共同有效的等积替换 | [距离核对](step_relations.py) | [借牌、宽度界与重放](common_paths.md) |
 | 等积清单两两替换需要多少张 1 | [复用距离核对](step_relations.py) | [空间下界与重放](product_space.md) |
 | 把多个门槛问题合到一次因数运算 | [文内重放](divisor_batches.md) | [提问策略与最优界](divisor_batches.md) |
