@@ -12,6 +12,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 ## Start from scratch
 
+[Two questions in one divisor](book/en/primes.md#divisor-batches) · [Five calls for 81 operations](research/divisor_batches.md)
+
 [The middle of 6, 10 and 15](book/en/primes.md#divisor-median) · [Learning an operation on one edge](research/divisor_median.md)
 
 [One observer, three parties](book/en/primes.md#split-views) · [Exact recovery criteria](research/split_views.md)

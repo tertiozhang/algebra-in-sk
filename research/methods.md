@@ -128,6 +128,7 @@
 | 多少阶重叠足以还原互素分拆 | [split_overlaps](split_overlaps.py) | [精确阶数、固定提问与自适应上下界](split_overlaps.md) |
 | 四份分拆哪些整数重叠表只能用分数实现 | [four_splits](four_splits.py) | [唯一例外、整数构造与局部限制](four_splits.md) |
 | 哪些互素分拆足以确定全部和的最大公约数 | [split_sums](split_sums.py) | [最少分拆数、判据与有限状态](split_sums.md) |
+| 把多个门槛问题合到一次因数运算 | [文内重放](divisor_batches.md) | [提问策略与最优界](divisor_batches.md) |
 | 因数图擦去方向后还剩哪些运算 | [文内搜索与重放](divisor_median.md) | [中位运算和自适应提问](divisor_median.md) |
 | 从一方计数恢复多方互素分拆 | [复用移位和逐项加法](split_residues.py) | [一般判据、首个反例与重放](split_views.md) |
 | 只保留余数还能执行哪些指令 | [复用原有 SK 项](split_switch.py) | [直接计算与最少附加状态](split_memory.md) |

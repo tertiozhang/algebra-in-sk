@@ -4700,3 +4700,28 @@ Try 6, 10 and 15. Each is adjacent to 30 and no two are adjacent, so every pair 
 Each edge changes just one answer. Where two vertices agree, a shortest path between them cannot change that answer and then change it back. Each majority answer is therefore forced. Three true answers give 2 × 3 × 5 = 30. The middle vertex is larger than all three inputs.
 
 [Swap the labels](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-median) · [Why one edge can reveal an operation on the whole graph](../../research/divisor_median.md)
+
+<a id="divisor-batches"></a>
+## 114 · Asking two questions with 1, 2 and 4
+
+Keep T = K, F = S K and the median M from the previous lesson. An unknown five-input formula uses M and its inputs. Would it return T if only slots 1 and 2 received T? What about slots 3 and 5?
+
+First read the answer. L means reaching 2 and H means reaching 4. The three names one, two and four stand for possible outputs.
+
+```text
+Read = [l h] l (h four two) one
+Read T F →* F four two →* two
+```
+
+Send 4, 4, 1, 2, 1 to the formula in one call. Each slot answers two questions.
+
+| Threshold | Slot 1 | Slot 2 | Slot 3 | Slot 4 | Slot 5 |
+|---|---|---|---|---|---|
+| L | T | T | F | T | F |
+| H | T | T | F | F | F |
+
+H asks about slots 1 and 2. L reverses every input of the question about slots 3 and 5, which also reverses the answer. Output 4 means the first pair wins, 1 means the second wins, and 2 means neither wins. For instance, majority of five returns 2.
+
+Can we ask about slots 1 and 2 alongside slots 2 and 3? No power of 2 suffices for these two direct readings. Every slot reaching the higher threshold must reach the lower one. The two sets cannot be nested even after reversing either or both questions. Divisors of 6 do work. Send 2, 6, 3, 1, 1 and check whether the output contains 2 and whether it contains 3.
+
+[How five calls distinguish 81 operations](../../research/divisor_batches.md)

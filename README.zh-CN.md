@@ -10,6 +10,8 @@
 
 ## 从零开始读
 
+[一次问两个问题](book/zh/primes.md#divisor-batches) · [五次辨认 81 种运算](research/divisor_batches.md)
+
 [6、10、15 的中间点](book/zh/primes.md#divisor-median) · [用一条边辨认整张图上的运算](research/divisor_median.md)
 
 [只看一方能否恢复三方分拆计数？](book/zh/primes.md#split-views) · [一般判据与精度界限](research/split_views.md)
