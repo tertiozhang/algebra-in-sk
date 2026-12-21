@@ -12,6 +12,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 ## Start from scratch
 
+[One neighbor per lamp](book/en/primes.md#divisor-chains) · [Changing coordinates and recovering hidden inputs](research/divisor_chains.md)
+
 [Finding 1 with two lamps](book/en/primes.md#power-roots) · [When perfect powers leave several possible units](research/power_roots.md)
 
 [Which unit should we borrow?](book/en/primes.md#common-paths) · [Rewrites valid in every numbering](research/common_paths.md)

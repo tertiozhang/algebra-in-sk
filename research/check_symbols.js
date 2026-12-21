@@ -4574,7 +4574,14 @@ console.log("52 binomial coefficients, their residues and 8 factor pairs");
 }
 
 {
-  const {pass,period}=Symbolic.divisorLampTools(SK_NUMBERS);
+  const {pass,period,chains}=Symbolic.divisorLampTools(SK_NUMBERS);
+  for(const mask of [0,65535,14,23456,...Array.from({length:16},(_,i)=>1<<i)]) {
+    const row=Array.from({length:16},(_,i)=>Boolean(mask&(1<<i)));
+    const [encoded,step,decoded]=chains(row).map(a=>Array.from(a));
+    assert.deepEqual(step,encoded.map((v,i)=>i%2?v!==encoded[(i-1)/2]:v));
+    assert.deepEqual(decoded,forward(row));
+    assert.deepEqual(Array.from(chains(encoded)[0]),row);
+  }
   function forward(row) {
     return row.map((_,i)=>row.reduce((on,pressed,j)=>pressed&&(i+1)%(j+1)===0?!on:on,false));
   }

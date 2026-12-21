@@ -10,6 +10,8 @@
 
 ## 从零开始读
 
+[每盏灯只问一个邻居](book/zh/primes.md#divisor-chains) · [把因数求和变成独立的链](research/divisor_chains.md)
+
 [擦掉数字，哪张牌是 1？](book/zh/primes.md#power-roots) · [完全幂标记与单位元歧义](research/power_roots.md)
 
 [两张牌都能当 1，借哪张才有用？](book/zh/primes.md#common-paths) · [所有编号共同有效的替换路径](research/common_paths.md)

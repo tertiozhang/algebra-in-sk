@@ -4821,3 +4821,39 @@ Arrange all positive divisors of 36 in a grid. Neighbors have a prime ratio in o
 The four corners and the extra card light up in both readings. The edges and lamps match, but 1 moves from the top left to the bottom right. Asking which cards are squares still leaves both readings possible. Asking which are cubes separates the corners. The number 1 is a cube and 36 is not.
 
 For any finite deck containing all positive divisors of every card, the perfect-power lamp together with the cube lamp always locates 1. [Why two lamps suffice](../../research/power_roots.md)
+
+<a id="divisor-chains"></a>
+## 118 · One neighbor per lamp after a change of coordinates
+
+Use K for on and K I for off, with I = S K K. Xor lights up when exactly one input is on.
+
+```text
+Not = [b] b (K I) K
+Xor = [a b] a (Not b) b
+Xor K K →* K I
+Xor K (K I) →* K
+```
+
+The original rule Z combines all positive divisors of each position by Xor. Lamp 6 reads lamps 1, 2, 3 and 6. For eight lamps define two abbreviations. Each update uses the previous row throughout.
+
+```text
+C [a b c d e f g h] =
+  [a b (Xor c b) (Xor d b) (Xor e b) (Xor f b) (Xor g b) (Xor h b)]
+L [a b c d e f g h] =
+  [a (Xor b a) c (Xor d b) e (Xor f c) g (Xor h d)]
+```
+
+C flips lamps 3 through 8 if lamp 2 is on. Since lamp 2 stays unchanged, repeating C restores the input. Under L each even position listens to the lamp at half its index. Odd positions stay put.
+
+List only the lit positions. Change coordinates, run L and change back.
+
+```text
+    2 3 4
+C → 2 5 6 7 8
+L → 2 4 5 6 7 8
+C → 2 3
+```
+
+One direct pass of Z also leaves only 2 and 3. In the changed coordinates the eight lamps form four independent groups, 1→2→4→8, 3→6, 5 and 7. The displayed formula for C is specific to eight lamps. Its details change with length, but C still undoes itself and C L C still gives Z.
+
+[Try 16 lamps](https://tertiozhang.github.io/algebra-in-sk/#numbers/divisor-lamps) · [General proof and recovery from the upper half](../../research/divisor_chains.md)

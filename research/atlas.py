@@ -113,6 +113,7 @@ from core_hooks import build as core_hook_terms
 from triple_products import build as triple_product_terms
 from prefix_paths import build as prefix_path_terms
 from fair_draws import build as fair_draw_terms
+from divisor_chains import build as divisor_chain_terms
 from divisor_lamps import build as divisor_lamp_terms
 from prufer_trees import build as prufer_tree_terms
 from parking_flow import build as parking_flow_terms
@@ -583,6 +584,7 @@ if __name__ == "__main__":
     numbers["prefixPaths"] = prefix_path_terms()
     numbers["fairDraws"] = fair_draw_terms()
     numbers["divisorLamps"] = divisor_lamp_terms()
+    numbers["divisorChains"] = divisor_chain_terms()
     numbers["pruferTrees"] = prufer_tree_terms()
     numbers["parkingFlow"] = parking_flow_terms()
     numbers["patienceRanks"] = patience_rank_terms()

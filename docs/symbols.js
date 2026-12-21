@@ -6600,9 +6600,18 @@ const Symbolic = (() => {
     const cons=parse(data.partitions.cons), nil=parse(data.partitions.nil);
     const off=["K",numbers(data).I], {observe}=partitionTools(data);
     const reader=apply(terms.read,"lit","dark","end");
+    const board=row=>row.reduceRight((tail,on)=>apply(cons,on?"K":off,tail),nil);
+    const change=parse(data.divisorChains.change), local=parse(data.divisorChains.local);
     function pass(row,reverse=false) {
-      const board=row.reduceRight((tail,on)=>apply(cons,on?"K":off,tail),nil);
-      let out=observe(apply(reader,apply(reverse?terms.recover:terms.light,board)));
+      return decode(observe(apply(reader,apply(reverse?terms.recover:terms.light,board(row)))));
+    }
+    function chains(row) {
+      if(row.length!==16) throw Error("Expected 16 lamps");
+      const read=t=>decode(normalizeList(apply(reader,t)));
+      const raw=board(row), encoded=apply(change,raw), step=apply(local,encoded);
+      return [read(encoded),read(step),read(apply(change,step))];
+    }
+    function decode(out) {
       const result=[];
       while (out!=="end") {
         const [mark,tail]=out;
@@ -6618,7 +6627,7 @@ const Symbolic = (() => {
       while (first && first*2**q<=row.length) q*=2;
       return q;
     }
-    return {pass,period};
+    return {pass,period,chains};
   }
 
   function fairDrawTools(data) {

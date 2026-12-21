@@ -8,10 +8,10 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
   <link rel="stylesheet" href="lesson.css?v=choices2">
-  <script defer src="actions.js?v=median1"></script>
-  <script defer src="symbols.js?v=median1"></script>
-  <script defer src="numbers.js?v=median1"></script>
-  <script defer src="atlas.js?v=median1"></script>
+  <script defer src="actions.js?v=chain2"></script>
+  <script defer src="symbols.js?v=chain2"></script>
+  <script defer src="numbers.js?v=chain2"></script>
+  <script defer src="atlas.js?v=chain2"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -2304,6 +2304,14 @@ End reading = Ends d (L−d) R</div>
             <button id="lampReset" type="button">Restore example</button>
           </div>
           <p id="lampResult" aria-live="polite"></p>
+          <details id="lampChain">
+            <summary>Can each lamp listen to just one other lamp?</summary>
+            <p>Try lighting only 1. A normal pass lights every position. In the new coordinates only 1 and 2 light up. Change coordinates again to see the ordinary result.</p>
+            <p>Odd positions stay put. Each even position flips if the position at half its index was on. All updates use the previous row.</p>
+            <pre id="lampSteps" aria-live="polite"></pre>
+            <small>Each row shows the lit positions. The same SK term changes coordinates in both directions.</small>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/divisor_chains.md">Why the change undoes itself and how to recover hidden lamps</a>
+          </details>
           <details><summary>Why does the first lit lamp determine the period?</summary>
             <p>Two passes keep only square multiples. Four passes keep fourth-power multiples. After q passes, for q a power of two, the first possible change is at the first lit position times 2 to the power q. Once this lies beyond the board, the whole row returns.</p>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/divisor_lamps.md">Inversion and the exact period of each row ↗</a>

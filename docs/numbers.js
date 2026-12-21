@@ -8417,7 +8417,17 @@
     lampBoard.append(button);
     return button;
   });
+  const lampChain=el("lampChain");
+  function showChain() {
+    if(!lampChain.open) return;
+    const rows=[lamps,...lampTools.chains(lamps)];
+    const names=["Original", "Changed", "Local step", "Changed back"];
+    el("lampSteps").textContent=rows.map((row,i)=>
+      names[i]+"   "+(row.flatMap((v,j)=>v?[j+1]:[]).join(", ")||"none")).join("\n");
+  }
+  lampChain.ontoggle=showChain;
   function showLamps() {
+    showChain();
     lampButtons.forEach((button,i)=>button.setAttribute("aria-pressed",String(lamps[i])));
     const labels=lamps.flatMap((on,i)=>on?[i+1]:[]);
     const period=lampTools.period(lamps);

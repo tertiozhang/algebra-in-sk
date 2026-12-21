@@ -180,6 +180,8 @@
 
 [公平硬币的三等分与数对](research/fair_draws.py) 用逐层计数给出平均投掷次数的下界，检查两个达到下界的 SK 程序。枚举长度不超过六的全部记录，独立核对输出和未用的后缀。[中文推导](研究日志.md#L8710) · [英文证明](research/fair_draws.md)
 
+[因数求和与倍增链](research/divisor_chains.py) 用相同的 SK 项切换和还原表示，重放 154 个输入的 770 项读数。另从后半排的分时观察恢复整行。[一般证明、成本与限制](research/divisor_chains.md)
+
 [倍数灯阵正演和反演](research/divisor_lamps.py) 以操作顺序控制同一 SK 扫描，比较约数和与平方自由商的逆公式。证明最左亮灯决定最小周期，在全部 2047 个不超过十盏的灯阵上核对轨道。[中文推导](研究日志.md#L8738) · [英文证明](research/divisor_lamps.md)
 
 [帕斯卡行最小公倍数与全部极值列](research/pascal_lcm.py) 从 n+1 的素数进制展开读指数，按序号选列，并将同一指数函数转为因子清单或一个自然数。[证明](research/pascal_lcm.md) · [研究日志](研究日志.md#L9220)

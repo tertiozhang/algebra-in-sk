@@ -316,6 +316,7 @@
 |---|---|---|
 | 前缀树上分配可执行路径 | [prefix_paths](prefix_paths.py) | [说明](prefix_paths.md) |
 | 公平随机输入下的精确抽取 | [fair_draws](fair_draws.py) | [说明](fair_draws.md) |
+| 因数求和换成倍增链，只看后半排恢复输入 | [divisor_chains](divisor_chains.py) | [自逆变换与最少读数](divisor_chains.md) |
 | 反演整除开关，读取周期 | [divisor_lamps](divisor_lamps.py) | [说明](divisor_lamps.md) |
 | Hilbert 乘法幺半群中的分解 | [hilbert_factors](hilbert_factors.py) | [说明](hilbert_factors.md) |
 | 用 Prüfer 串恢复树边与受限计数 | [prufer_trees](prufer_trees.py) | [说明](prufer_trees.md) |
