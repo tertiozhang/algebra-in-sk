@@ -10,6 +10,8 @@
 
 ## 从零开始读
 
+[同一行记录，四种后续结果](book/zh/primes.md#four-states) · [多一种指令，要多留多少记忆？](research/four_states.md)
+
 [五个数和一条错记录](book/zh/primes.md#window-repair) · [恢复条件、最短路径和纠错证明](research/window_products.md)
 
 [用两对相邻数认出素数](book/zh/primes.md#successor-tags) · [连大小顺序都可省略的证明](research/successor_tags.md)

@@ -152,6 +152,7 @@ from split_sums import terms as split_sums_terms
 from split_counts import terms as split_counts_terms
 from split_residues import build as split_residue_terms
 from split_switch import build as split_switch_terms
+from four_states import build as four_state_terms
 from short_packs import terms as short_packs_terms
 from divisor_gaps import terms as divisor_gaps_terms
 from divisor_moves import terms as divisor_moves_terms
@@ -623,6 +624,7 @@ if __name__ == "__main__":
     numbers["splitCounts"] = split_counts_terms()
     numbers["splitResidues"] = split_residue_terms()
     numbers["splitSwitch"] = split_switch_terms()
+    numbers["fourStates"] = four_state_terms()
     majority = abstract("xyz", app("x", app("y", "y", "z"), app("y", "z", "y")))
     numbers["divisorMedian"] = fmt(majority).upper()
     numbers["shortPacks"] = short_packs_terms()

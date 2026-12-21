@@ -12,6 +12,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 ## Start from scratch
 
+[One parity row, four futures](book/en/primes.md#four-states) · [How much memory does an insertion cost?](research/four_states.md)
+
 [Five numbers and a wrong product](book/en/primes.md#window-repair) · [Recovery thresholds and disjoint paths](research/window_products.md)
 
 [Two neighbor pairs pin prime names](book/en/primes.md#successor-tags) · [Why even the order can be forgotten](research/successor_tags.md)

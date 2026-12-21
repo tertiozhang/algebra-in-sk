@@ -8,10 +8,10 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css?v=group1">
   <link rel="stylesheet" href="lesson.css?v=choices2">
-  <script defer src="actions.js?v=cuts1"></script>
-  <script defer src="symbols.js?v=cuts1"></script>
-  <script defer src="numbers.js?v=cuts1"></script>
-  <script defer src="atlas.js?v=cuts1"></script>
+  <script defer src="actions.js?v=flags1"></script>
+  <script defer src="symbols.js?v=flags1"></script>
+  <script defer src="numbers.js?v=flags1"></script>
+  <script defer src="atlas.js?v=flags1"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -3447,6 +3447,20 @@ End reading = Ends d (L−d) R</div>
             <pre id="swRows"></pre><p id="swNote" aria-live="polite"></p>
             <details><summary>Expanded SK term for Flip</summary><pre class="skline" id="swTerm"></pre></details>
             <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/split_switch.md">Why commuting reversible steps force powers of two when every multiplicity is reachable</a>
+          </details>
+          <details id="fsPanel">
+            <summary>Can one parity row have four different futures?</summary>
+            <p>All four rows start at 100000001. The two flags control flips at sizes 1 and 2, respectively. A zero adds two blocks and a one removes two. Only the flags and the parity row reach the SK terms.</p>
+            <label>Instructions <select id="fsMode">
+              <option value="ab">Flip 1, then flip 2</option>
+              <option value="aa">Flip 1 twice</option>
+              <option value="bb">Flip 2 twice</option>
+              <option value="a2b">Flip 1, insert one size-2 block, flip 2</option>
+            </select></label>
+            <pre class="skline" id="fsRows" aria-live="polite"></pre>
+            <p>Read the leftmost digit of each row as the count for total size zero, modulo two. The row length is one more than the total block size.</p>
+            <details><summary>Expanded SK term for flipping size 1</summary><pre class="skline" id="fsTerm"></pre></details>
+            <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/four_states.md">Why four labels are necessary and sufficient</a>
           </details>
           <a class="choiceProof" href="https://github.com/tertiozhang/algebra-in-sk/blob/main/research/split_counts.md">The memory bound and a gap in the possible counts</a>
         </section>

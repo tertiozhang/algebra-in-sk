@@ -5284,6 +5284,20 @@
   })();
 
   (()=>{
+    const panel=el("fsPanel"), select=el("fsMode"), run=Symbolic.fourStateTools(SK_NUMBERS);
+    function show(){
+      if(!panel.open) return;
+      const rows=["00","01","10","11"].map(start=>{
+        const {flags,row}=run(start,"100000001",select.value);
+        return start+"     "+flags+"     "+row;
+      });
+      el("fsRows").textContent=["Start  End    Final parity row",...rows].join("\n");
+      el("fsTerm").textContent=SK_NUMBERS.fourStates.a;
+    }
+    panel.ontoggle=select.onchange=show;
+  })();
+
+  (()=>{
     const run=Symbolic.splitSwitchTools(SK_NUMBERS), select=el("swMode");
     function show(){
       const mode=select.value, rows=run(mode);

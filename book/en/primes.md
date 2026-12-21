@@ -4989,3 +4989,35 @@ Vote (Sub 0 0) (Sub 1 0) (Sub (Plus 1 0) 0)
 Even if this prime were called A, we could tell that it occurs once in the first entry. Its name must stay the same across readings. The method also works for the other primes and positions.
 
 [Predecessor](../../research/number_steps.py) · [Comparison](../../research/number_choice.py) · [Why all five entries can be recovered](../../research/window_products.md)
+
+<a id="four-states"></a>
+
+## 123 · One parity row, four futures
+
+Two selectors and a row make one SK term. On selects the first argument and Off the second. Xor returns On when the selectors differ. State hands the two flags and the row to the next instruction.
+
+```text
+I = S K K
+On = K
+Off = K I
+Not = [b] b Off On
+Xor = [x y] x (Not y) y
+State = [u v row f] f u v row
+```
+
+Put all copies of each prime in one block. For example, 12 = 2 × 2 × 3 gives blocks of sizes 2 and 1. Choose any subset, including the empty one. Starting at total size 0, write 1 when the number of choices is odd and 0 otherwise.
+
+The following four lists of total size 8 all give 100000001. The flags control sizes 1 and 2 respectively. Count the blocks of that size in groups of four. With zero or one left over, write 0 and add two on the next flip. With two or three left over, write 1 and remove two. Each flip toggles its own flag.
+
+| Block sizes | Flags | Total after flipping size 1 then size 2 |
+|---|---|---|
+| 4,4 | 00 | 8 + 2 + 4 = 14 |
+| 2,2,4 | 01 | 8 + 2 − 4 = 6 |
+| 1,1,2,4 | 10 | 8 − 2 + 4 = 10 |
+| 1,1,2,2,2 | 11 | 8 − 2 − 4 = 2 |
+
+The same instructions give four different lengths. With just three labels two lists would have to share one, forcing the machine to give them the same answer.
+
+What if we insert just one size-2 block? To make total size 2, take one size-2 block or two size-1 blocks. The parity of the number of such pairs is exactly the first flag. Xor it with the third entry of the row to get the parity of the old size-2 count. Toggle the second flag only if that count was odd. The original list can stay hidden.
+
+[Try four instruction sequences](https://tertiozhang.github.io/algebra-in-sk/#numbers/split-counts) · [Full terms](../../research/four_states.py) · [Proof](../../research/four_states.md)

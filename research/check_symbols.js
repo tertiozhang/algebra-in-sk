@@ -83,6 +83,26 @@ const {Symbolic, SK_DATA, SK_NUMBERS} = vm.runInNewContext(
 }
 
 {
+  const run=Symbolic.fourStateTools(SK_NUMBERS);
+  const starts=[[4,4],[2,2,4],[1,1,2,4],[1,1,2,2,2]];
+  for(const [i,shape] of starts.entries()) for(const word of ["","ab","aa","bb","a2b"]){
+    const xs=shape.slice();
+    for(const op of word){
+      if(op==="2"){xs.push(2);continue;}
+      const d=op==="a"?1:2;
+      if(xs.filter(x=>x===d).length%4<2) xs.push(d,d);
+      else for(let j=0;j<2;j++) xs.splice(xs.indexOf(d),1);
+    }
+    let mask=1;
+    for(const d of xs) mask^=mask<<d;
+    const got=run(i.toString(2).padStart(2,"0"),"100000001",word);
+    assert.equal(got.flags,[1,2].map(d=>(xs.filter(x=>x===d).length>>1)&1).join(""));
+    assert.equal(got.row,[...mask.toString(2)].reverse().join(""));
+  }
+  console.log("Twenty four-state readouts checked");
+}
+
+{
   const run=Symbolic.splitSwitchTools(SK_NUMBERS);
   const rows=mode=>JSON.stringify(run(mode));
   assert.equal(rows("undo"),"[[1,2,1,0,0],[1,2,2,2,1],[1,2,1,0,0]]");
