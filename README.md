@@ -12,6 +12,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 ## Start from scratch
 
+[Five numbers and a wrong product](book/en/primes.md#window-repair) · [Recovery thresholds and disjoint paths](research/window_products.md)
+
 [Two neighbor pairs pin prime names](book/en/primes.md#successor-tags) · [Why even the order can be forgotten](research/successor_tags.md)
 
 [Can three products recover a missing square?](book/en/primes.md#missing-squares) · [All shortest linear certificates](research/missing_squares.md)

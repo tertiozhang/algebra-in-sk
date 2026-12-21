@@ -4953,3 +4953,39 @@ Of the neighbors of 16, the prime 17 cannot split into b × c, leaving 15. Of th
 We can still swap 11 and 13. To identify more primes we can choose two different pairs. [Construction and proof for any finite set](../../research/successor_tags.md)
 
 **Try a smaller example.** The pairs 9 and 10, 14 and 15 also work. Now b² and ac are neighbors, as are ad and bc. Why can't ac equal b² − 1? Hint: for odd b, at least three copies of 2 divide b² − 1. The last section of the linked proof gives the solution.
+
+<a id="window-repair"></a>
+
+## 122 · Five numbers and a wrong product
+
+Use repetition counts again. P takes one step back, stopping at zero. Choose x y selects the first, second or third following argument according as x is less than, equal to or greater than y. Brackets abbreviate SK abstraction.
+
+```text
+Sub  = [x y] y P x
+Vote = [x y z] Choose x y z x z
+Vote 0 1 1 →* 1
+Vote 1 1 5 →* 1
+```
+
+Vote keeps the first answer when the first two agree. Otherwise it takes the third. This works whenever at least two answers are correct.
+
+Hide the row 2, 3, 5, 7, 11. Its consecutive pairs give products 6, 15, 35, 77. Triples give 30, 105, 385. Blocks of four give 210, 1155. Someone copies 30 as 45. Without knowing which record is wrong, try three ways to recover the first entry.
+
+```text
+  45 ÷   15 = 3
+ 210 ÷  105 = 2
+(6 × 385) ÷ 1155 = 2
+```
+
+The first line should cancel the second and third entries from the first three. The second extends both blocks by one. The third forms the product of the whole row and divides out its last four entries. Each reading occurs in only one line, so at least two answers still give the correct value 2.
+
+In SK we can work with one prime at a time. For the prime 2, multiplication adds counts and division subtracts them.
+
+```text
+Vote (Sub 0 0) (Sub 1 0) (Sub (Plus 1 0) 0)
+→* 1
+```
+
+Even if this prime were called A, we could tell that it occurs once in the first entry. Its name must stay the same across readings. The method also works for the other primes and positions.
+
+[Predecessor](../../research/number_steps.py) · [Comparison](../../research/number_choice.py) · [Why all five entries can be recovered](../../research/window_products.md)

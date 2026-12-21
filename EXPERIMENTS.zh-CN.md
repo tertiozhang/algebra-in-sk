@@ -180,6 +180,8 @@
 
 [公平硬币的三等分与数对](research/fair_draws.py) 用逐层计数给出平均投掷次数的下界，检查两个达到下界的 SK 程序。枚举长度不超过六的全部记录，独立核对输出和未用的后缀。[中文推导](研究日志.md#L8710) · [英文证明](research/fair_draws.md)
 
+[重叠乘积](research/window_products.py) 从匿名素因子重数恢复各项。[独立路径纠错](research/window_repair.py) 用三条互不共用记录的路径推断同一项。[一般证明](research/window_products.md)
+
 [两对相邻数与素数换名](research/successor_tags.py) 搜索小例子，检查重数增量和 29 次 SK 读数。[无方向相邻关系的一般证明](research/successor_tags.md)
 
 [擦去平方关系](research/missing_squares.py) 检查 255 张截断表和 25 份 SK 证书。[独立搜索](research/square_triples.py) 将所有短证明与 SK 生成的记录集合对照。[证明与边界](research/missing_squares.md)
