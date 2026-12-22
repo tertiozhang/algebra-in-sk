@@ -180,6 +180,8 @@
 
 [公平硬币的三等分与数对](research/fair_draws.py) 用逐层计数给出平均投掷次数的下界，检查两个达到下界的 SK 程序。枚举长度不超过六的全部记录，独立核对输出和未用的后缀。[中文推导](研究日志.md#L8710) · [英文证明](research/fair_draws.md)
 
+[逐条匿名的连续乘积](research/anonymous_windows.py) 核对 216 次 SK 读数、9,360 个位置子集和 3,875 种四位置结构。[最小歧义的构造与分类](research/anonymous_windows.md)
+
 [允许一次误答的因数运算辨认](research/divisor_noise.py) 重放 81 种行为的 1,573 条回答记录。[固定与自适应策略的最优界](research/divisor_noise.md)
 
 [四种状态的连续编辑](research/four_states.py) 对奇偶行执行 469 个单步和 185 个嵌套测试。[最少标签和首次用满的总大小](research/four_states.md)

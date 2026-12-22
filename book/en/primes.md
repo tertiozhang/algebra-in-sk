@@ -5054,3 +5054,38 @@ Assume at most one answer in the entire conversation is wrong. Start by asking e
 **Confirm the answer before choosing the next question.** Trusting the first reply immediately could send the rest of the conversation down the wrong branch.
 
 [Why ten calls cannot guarantee success](../../research/divisor_noise.md) · [Replay](../../research/divisor_noise.py)
+
+<a id="anonymous-windows"></a>
+
+## 125 · Counting shared primes without names
+
+Keep representing numbers by repetition. Pairs adds the integers from 0 through n−1. It counts ways to choose two occurrences out of n. For three occurrences the choices are the first and second, first and third, or second and third.
+
+```text
+Pairs = [n] n ([g i] Plus i (g (Next i))) (K Zero) Zero
+Pairs 1 →* 0
+Pairs 2 →* 1
+Pairs 3 →* 3
+```
+
+Take a row of squarefree numbers. Select a consecutive block and learn only the multiplicities of primes in its product. For example, 21 × 6 = 2 × 3 × 3 × 7 gives 1, 1, 2. The next answer gives no clue which entry refers to the same prime 3.
+
+Use these four readings to find how many primes the first and fourth entries share.
+
+| Positions | Answer | Sum of Pairs over the answer |
+|---|---|---:|
+| 1 through 4 | 1, 2, 2, 3 | 5 |
+| 1 through 3 | 1, 1, 2, 2 | 2 |
+| 2 through 4 | 1, 1, 2, 2 | 2 |
+| 2 through 3 | 1, 1, 1, 1 | 0 |
+
+From the five pairs remove those missing position 4 and those missing position 1. Pairs entirely inside the middle were removed twice, so add them back once. This gives 5 − 2 − 2 + 0 = 1. Each entry contains each prime at most once, so the surviving pair represents exactly one shared prime.
+
+Yet even all consecutive blocks fail to distinguish these rows.
+
+- 21, 6, 35, 15
+- 21, 6, 35, 14
+
+Positions 1, 2 and 4 share 3 in the first row and no prime in the second. If we may skip position 3, the answers become 1, 1, 1, 3 and 2, 2, 2.
+
+[Why ambiguity first occurs at four positions](../../research/anonymous_windows.md) · [SK computation](../../research/anonymous_windows.py)

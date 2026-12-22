@@ -318,6 +318,7 @@
 | 前缀树上分配可执行路径 | [prefix_paths](prefix_paths.py) | [说明](prefix_paths.md) |
 | 公平随机输入下的精确抽取 | [fair_draws](fair_draws.py) | [说明](fair_draws.md) |
 | 奇偶行如何直接执行可逆编辑与单块插入 | [four_states](four_states.py) | [方向标记与最小见证](four_states.md) |
+| 各条乘积独立擦去素数名称，按区间端点消去无关项 | [anonymous_windows](anonymous_windows.py) | [恢复界限与最小碰撞](anonymous_windows.md) |
 | 从连续块的乘积恢复每个位置，允许错误和缺失 | [路径](window_products.py) · [纠错](window_repair.py) | [最少读数与纠错上限](window_products.md) |
 | 保乘法的换名，如何用两对相邻数固定任意有限批素数 | [successor_tags](successor_tags.py) | [重数增量与无方向证明](successor_tags.md) |
 | 擦去乘法表对角线，由最大乘积消元分类最短证明 | [证书](missing_squares.py) · [搜索](square_triples.py) | [最小记录集与证明](missing_squares.md) |

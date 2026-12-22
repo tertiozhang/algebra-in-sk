@@ -10,6 +10,8 @@
 
 ## 从零开始读
 
+[擦去素数名称后，能读出什么？](book/zh/primes.md#anonymous-windows) · [恢复界限与最小歧义的唯一性](research/anonymous_windows.md)
+
 [辨认运算时，有一次回答错了](book/zh/primes.md#divisor-noise) · [最少调用次数与证明](research/divisor_noise.md)
 
 [同一行记录，四种后续结果](book/zh/primes.md#four-states) · [多一种指令，要多留多少记忆？](research/four_states.md)

@@ -12,6 +12,8 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 ## Start from scratch
 
+[The missing prime names](book/en/primes.md#anonymous-windows) · [Sharp recovery limits and a unique ambiguity](research/anonymous_windows.md)
+
 [When one divisor answer is wrong](book/en/primes.md#divisor-noise) · [Sharp query bounds](research/divisor_noise.md)
 
 [One parity row, four futures](book/en/primes.md#four-states) · [How much memory does an insertion cost?](research/four_states.md)
