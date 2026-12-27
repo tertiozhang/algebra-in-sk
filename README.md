@@ -59,6 +59,8 @@ The [project review](reviews/2026-12-27-audit.en.md) explains what we checked an
 
 [If every finite input agrees, what about ∞?](book/en/extending-waits.md) · [Constructing and counting every extension](research/waiting_extensions.md)
 
+[Are two laws enough?](book/en/two-laws.md) · [Four optimal bases and the proofs they generate](research/waiting_identities.md)
+
 [A program that computes another program](book/en/compiling-a-splice.md) · [Pure SK compilation](research/splice_compiler.md) · [A sharp saving of 37 leaves and 24 steps](research/splice_costs.md)
 
 [Majority recognizes every splice](book/en/majority-test.md) · [Which single SK tests suffice?](research/rectangle_tests.md)

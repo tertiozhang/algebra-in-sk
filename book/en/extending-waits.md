@@ -52,3 +52,5 @@ Each undefined reading has a reason. Running out of steps would leave the answer
 A search grouped expressions by their behavior on all finite inputs and found this pair. Counting each S, K and m once, their sizes are 7 and 8. No shorter pair works if at least one finite input must give a number. In fact, if both expressions return the same number on **every** finite input, adding this ∞ can never separate them. The row for positive integers matters.
 
 [General proof](../../research/waiting_extensions.md) · [Search for a smallest pair](../../research/unary_census.py) · [Replay](../../research/check_waiting_extensions.py)
+
+[Next lesson · Are two laws enough?](two-laws.md)
