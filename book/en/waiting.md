@@ -58,3 +58,5 @@ P x = M (K M) x →* K M x (K M) → M (K M) = P
 After each letter the expression can return to itself. No finite supply of letters exposes an input at the front. This expression has just seven occurrences of S or K. With waiting as our measure, we can read it as ∞. We can still compute `K I P x →* x`, since K discards P first.
 
 [Full classification and construction](../../research/waiting_numbers.md) · [Why seven is minimal](../../research/waiting_infinity.md) · [Replay the opening](../../research/check_waiting_numbers.py)
+
+[Next lesson · If every finite input agrees, what about ∞?](extending-waits.md)

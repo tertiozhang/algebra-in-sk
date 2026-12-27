@@ -58,3 +58,5 @@ P x = M (K M) x →* K M x (K M) → M (K M) = P
 每次给一个字母，它都能回到自己。给任何有限个字母，仍然看不到哪个字母来到开头。这个式子只有七个 S 或 K。以这种等待为标准，可以把它读作 ∞。我们仍能做 `K I P x →* x`，这里 K 先丢掉了 P。
 
 [完整的运算范围与构造](../../research/waiting_numbers.md) · [为什么七个最短](../../research/waiting_infinity.md) · [重放开篇演算](../../research/check_waiting_numbers.py)
+
+[下一节　所有有限输入都一样，加上 ∞ 呢？](extending-waits.md)

@@ -116,7 +116,7 @@ class Analysis:
     steps: int
     reason: str
     profile: Profile | None = None
-    visits: tuple = ()
+    visits: tuple | None = None
 
 
 def validate(term, names):
@@ -159,19 +159,22 @@ def analyze(term, names=(), budget=10000, *, trace=False):
                 args.append(x)
             if isinstance(head, int):
                 if head != child or len(args) != (0 if child else supplied - 1):
-                    return Analysis("empty", steps, "wrong free head or arity", visits=tuple(visits))
+                    return Analysis("empty", steps, "wrong free head or arity",
+                                    visits=tuple(visits) if trace else None)
                 if not child:
                     pending.extend(zip(range(supplied-1, 0, -1), args, strict=True))
                 break
             arity = 3 if head == S else 2 if head == K else 1
             if len(args) < arity:
                 if child:
-                    return Analysis("empty", steps, "stuck in a required child", visits=tuple(visits))
+                    return Analysis("empty", steps, "stuck in a required child",
+                                    visits=tuple(visits) if trace else None)
                 missing = arity - len(args)
                 args[:0] = reversed(range(supplied, supplied+missing))
                 supplied += missing
             if steps == budget:
-                return Analysis("unknown", steps, "macro budget exhausted", visits=tuple(visits))
+                return Analysis("unknown", steps, "macro budget exhausted",
+                                visits=tuple(visits) if trace else None)
             steps += 1
             if head == S:
                 head, y, z = args.pop(), args.pop(), args.pop()
@@ -192,7 +195,7 @@ def analyze(term, names=(), budget=10000, *, trace=False):
                     shifts[i] = a if shifts[i] is None else max(shifts[i], a)
                 head = args.pop()
     profile = Profile(supplied-1, tuple(shifts), tuple(bounds))
-    return Analysis("proved", steps, "exact waiting profile", profile, tuple(visits))
+    return Analysis("proved", steps, "exact waiting profile", profile, tuple(visits) if trace else None)
 
 
 def classify(program, arity, budget=10000, *, trace=False):

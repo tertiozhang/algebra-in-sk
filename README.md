@@ -57,6 +57,8 @@ The [project review](reviews/2026-12-27-audit.en.md) explains what we checked an
 
 [Two ways to write one](book/en/reading-one.md) · [Counting additional inputs](book/en/waiting.md) · [All realizable operations](research/waiting_numbers.md) · [Waiting forever in seven symbols](research/waiting_infinity.md)
 
+[If every finite input agrees, what about ∞?](book/en/extending-waits.md) · [Constructing and counting every extension](research/waiting_extensions.md)
+
 [A program that computes another program](book/en/compiling-a-splice.md) · [Pure SK compilation](research/splice_compiler.md) · [A sharp saving of 37 leaves and 24 steps](research/splice_costs.md)
 
 [Majority recognizes every splice](book/en/majority-test.md) · [Which single SK tests suffice?](research/rectangle_tests.md)
