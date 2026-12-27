@@ -26,6 +26,16 @@ Imagine rediscovering mathematics in a world with only two reduction rules. As w
 
 Even if we can list many theorems, [which laws are worth finding, proving and reusing](研究日志.md#proof-reuse)? Does a law shorten other proofs, speed up computation or help us construct new operations? Each question needs its own test.
 
+<a id="substitution"></a>
+
+### A conjecture about extending mathematics by substitution
+
+> I have noticed that this kind of mathematical extension comes about by replacing SK expressions. — [Project founder, translated from Chinese](README.zh-CN.md#substitution)
+
+Keep the way expressions are combined and replace the terms for the objects and operations. Which relations survive? Which new laws emerge? With `I = S K K` and `D[A] = S A I`, we have `D[A] x →* A x x`. Replace natural-number addition with [integer addition](book/en/natural-numbers.md#what-changes-when-we-allow-subtraction) and embed n as the pair representing n − 0. Doubling extends to the integers. Replacing addition by multiplication instead gives squaring, an analogy using the same template.
+
+To verify an extension we must specify the embedding and check preservation of the old operations under the chosen equality, for example `ι(A x y) = A′ (ι x) (ι y)`. Substitution constructs a new term. Reduction still follows the two SK rules. Can we [leave holes](research/equation_holes.md) and search for replacements that preserve the old relations and generate new structure?
+
 ## Start from scratch
 
 1. Take [Lesson 1](book/en/01-reading.md) to read an expression using two rules. [Book One with exercises](book/en/README.md)
