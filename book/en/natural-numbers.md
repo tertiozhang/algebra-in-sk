@@ -44,7 +44,9 @@ S K K x → K x (K x) → x
 N 0 f x →* f (0 f x) →* f x
 ```
 
-How can `N 0` and `I` both represent one? Keep `f` and `x` as distinct placeholders and use only the S and K rules. If both results have the same number of applications of `f` around `x`, we read them as the same natural number. Here each result has exactly one.
+How can `N 0` and `I` both represent one? Keep `f` and `x` as distinct free symbols and use only the S and K rules. If both results have the same number of applications of `f` around `x`, we read them as the same natural number. Here each result has exactly one.
+
+Write `N 0 ⇒ₙ 1` for the reading with fresh f and x. The claim `N 0 →* I` would be false. After expanding the names, `S B (K I)` and `S K K` are different terms and neither can take a step.
 
 ## Two calculations with the same numbers
 
@@ -3752,7 +3754,8 @@ Here B is 12. Four doublings give 16, so L is 4. Use 12 copies of x and 12⁴ = 
 ```text
 R := [[1,2,1,0], [3,3,0,0], [2,0,0,0]]
 Packed R →* Sub (Run [1,2,1,0]) (Run [2,0,0,0])
-         →* Sub 3 1 →* 2
+Run [1,2,1,0] ⇒ₙ 3       Run [2,0,0,0] ⇒ₙ 1
+Packed R ⇒ₙ 2            Sub 3 1 ⇒ₙ 2
 ```
 
 Why read the ends? The prime 2 occurs once in 6 and twice in 12. For i copies of 6 and j copies of 12 a divisor may contain anywhere from 0 to i + 2j copies of 2. That gives 1 + i + 2j choices. For 3 there are 1 + i + j choices. Multiply the counts.
@@ -3792,9 +3795,9 @@ Cover up the prime names. Each pair has one prime on the left alone, one on the 
 Take one copy each of x and y and two of z. A prime in all three occurs four times. A divisor may contain 0, 1, 2, 3 or 4 copies, giving **five choices**. Every other prime occurs at most three times and contributes 2, 3 or 4 choices. When we multiply the counts, only a prime shared by all three can contribute a factor of 5.
 
 ```text
-Dₐ 1 1 2 →* 48        Dᵦ 1 1 2 →* 60
-Triple Dₐ →* Order 5 48 →* 0
-Triple Dᵦ →* Order 5 60 →* N (Order 5 12) →* 1
+Dₐ 1 1 2 ⇒ₙ 48        Dᵦ 1 1 2 ⇒ₙ 60
+Triple Dₐ ⇒ₙ 0        Order 5 48 ⇒ₙ 0
+Triple Dᵦ ⇒ₙ 1        Order 5 60 ⇒ₙ 1
 ```
 
 The first box gives 48, which leaves a remainder on division by 5. The second gives 60. Divide once by 5 to get 12, then stop. If all three numbers are 6, the product has 25 divisors. Two divisions correspond to the primes 2 and 3.
@@ -11526,12 +11529,12 @@ E4 = [x] x ([u v t] Pack (M4 (Mul v u)) (M1 v) G)
 
 **Base-five input, decimal answer.** Multiply the numbers from one through
 the input. Cross off the zeros at the right and read the final digit.
-Feed in `1` then `0`. Base-five `10` means five. For readability we write
-selectors with the same action using their short names.
+Feed in `1` then `0`. Base-five `10` means five. Here `⇒` reports how the
+three selectors act on their arguments. We use the short name for each action.
 
 ```text
-E1 Start            →* Pack R1 R2 O
-E0 (E1 Start)       →* Pack R2 R2 G
+E1 Start            ⇒ Pack R1 R2 O
+E0 (E1 Start)       ⇒ Pack R2 R2 G
 Show (E0 (E1 Start)) →* 2
 ```
 
@@ -11673,12 +11676,12 @@ second gap sees the second. With jumps of four, both walks leave the word
 at once.
 
 ```text
-H 1 ..BB       →* 4
-H 2 ..BB       →* 2
-H 4 ..BB       →* 0
-Gap 2 ..BB     →* 2 − 2 = 0
-Gap 4 ..BB     →* 1 − 0 = 1
-Exp 2 2 ..BB   →* 0 + 1 = 1
+H 1 ..BB       ⇒ₙ 4
+H 2 ..BB       ⇒ₙ 2
+H 4 ..BB       ⇒ₙ 0
+Gap 2 ..BB     ⇒ₙ 0      (2 − 2)
+Gap 4 ..BB     ⇒ₙ 1      (1 − 0)
+Exp 2 2 ..BB   ⇒ₙ 1      (0 + 1)
 ```
 
 **Where are the cards?** Start with two on the left and two on the right.

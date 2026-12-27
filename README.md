@@ -12,6 +12,23 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 ## Start from scratch
 
+1. Take [Lesson 1](book/en/01-reading.md) to read an expression using two rules. [Book One with exercises](book/en/README.md)
+2. Open [Natural numbers](book/en/natural-numbers.md) and expand zero, one and addition in the [calculator](https://tertiozhang.github.io/algebra-in-sk/#numbers). How can `I` and `N 0` both count as one if neither reduces to the other?
+3. In the [Prime lab](book/en/primes.md), hide some information and see what you can still determine.
+
+## From reduction to mathematics
+
+The [project review](reviews/2026-12-27-audit.en.md) explains what we checked and what remains open. Four questions connect the experiments.
+
+| Question | Examples |
+|---|---|
+| Can we search for the objects along with their operations? | [Group search](research/joint_groups.py) · [Solving simultaneous equations with holes](research/equation_holes.md) |
+| What can a program tell if it also receives multiplication as input? | [One group, 62 implementations, two sharp bounds](reviews/group-extensions.md) |
+| What laws arise from SK reduction itself? | [When two terms merge](research/sk_choices.md) · [Why reduction lengths have no gaps](research/step_intervals.md) |
+| Which parts of a proof can SK find or check? | [Searching for a recurrence certificate](research/hidden_proof.md) · [Two sizes for the same proof](research/sk_shared_proof.md) |
+
+## Topic index
+
 [Divisibility without matching the primes](book/en/primes.md#anonymous-powers) · [Three sharp bounds and a synthesized SK test](research/anonymous_powers.md)
 
 [The missing prime names](book/en/primes.md#anonymous-windows) · [Sharp recovery limits and a unique ambiguity](research/anonymous_windows.md)
@@ -696,7 +713,7 @@ Starting from the two basic combinators S and K, we aim to reconstruct mathemati
 
 [Explore the interactive operator atlas](https://tertiozhang.github.io/algebra-in-sk/) · [Rectangular band](https://tertiozhang.github.io/algebra-in-sk/#splice) · [Half adder](https://tertiozhang.github.io/algebra-in-sk/#half)
 
-Choose an input to see its result, inspect a finite counterexample or read the closed SK term. The [data generator](research/atlas.py) replays every input with two reducers. Regenerate the tables with `python3 -B research/atlas.py --write` after changing an operator.
+Choose an input to see its result, inspect a finite counterexample or read the closed SK term. The [data generator](research/atlas.py) cross-checks each step for every cell of finite tables such as the rectangular band. Some topics export SK terms for the browser with selected examples checked during generation. Regenerate the tables with `python3 -B research/atlas.py --write` after changing an operator.
 
 **Reproducing a known structure.** The [square symmetry search](https://tertiozhang.github.io/algebra-in-sk/#swap) recovered all eight maps. The displayed quarter turn and reflection generate the group D₄. Each result must meet every requirement of its own search. The Archive keeps counterexamples to additional properties separate.
 
@@ -841,7 +858,7 @@ In the [solver's notation](research/equation_holes.md#what-a-name-means), an **u
 
 Try `python3 -B research/synthesize.py k 'k=K' --body 1 --all`. Only `k = K` survives. Here `k` is an unknown operator and `K` is a primitive. In a query where `k` is undeclared, it is a free variable.
 
-`verify.py` runs 408 Python experiments, including [the opening calculations in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. It stops at the first failure. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
+See `EXPERIMENTS` in [verify.py](verify.py) for the current checks, including [the first code block in each of the eight lessons in both editions](research/book_replay.py) and independent replay of saved synthesis and transfer results. A [separate sample of numeral readings](reviews/numeral_readings.py) covers examples in Natural numbers and the Prime lab. For optional C++ builds, raw traces, search budgets and negative results, see the [experiment guide](EXPERIMENTS.zh-CN.md). The [2018 monadic snapshot](code/project/monadic/) preserves the original solver. Current experiments live in [research](research/).
 
 ## How to read a claim
 

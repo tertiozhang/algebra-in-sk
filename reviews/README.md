@@ -2,7 +2,15 @@
 
 [中文首页](../README.zh-CN.md) · [English overview](../README.md) · [逐次研究日志](../研究日志.md) · [实验与复现](../EXPERIMENTS.zh-CN.md)
 
-按北京时间每天 04:00 划分时段，日期取时段结束日。回顾只整理已经记录的证据。文末问题均为待检验的建议。
+## 专题回顾
+
+[2026-12-27 · 用 SK 重构数学，哪些环节已经做到了？](2026-12-27-audit.md) · [English summary](2026-12-27-audit.en.md) · [读数复核](numeral_readings.py) · [实际调用统计](evidence_paths.py)
+
+[同构的 62 个群实现能分成几类？](2026-12-27-audit.md#shared-extensions) · [证明](group-extensions.md) · [只输入元素](group_extensions.py) · [再输入乘法程序](multiplication_input.py)
+
+## 每日回顾
+
+按北京时间每天 04:00 划分时段，日期取时段结束日。每日回顾只整理已经记录的证据。文末问题均为待检验的建议。
 
 | 日期 | 本期问题 | 阅读线索 |
 |---|---|---|

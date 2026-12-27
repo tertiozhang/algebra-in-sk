@@ -10,6 +10,23 @@
 
 ## 从零开始读
 
+1. 先读[第一课](book/zh/01-reading.md)，用两条规约规则看懂一个式子。[第一册目录和练习](book/zh/README.md)
+2. 再读[自然数](book/zh/natural-numbers.md)，展开 `0`、`1` 和加法，试一试[计算器](https://tertiozhang.github.io/algebra-in-sk/#numbers)。`I` 和 `N 0` 都能读作一，为什么无法从其中一个直接化到另一个？
+3. 接着做[素数实验](book/zh/primes.md)，看丢掉一部分信息后，还能判断什么。
+
+## 从演算到数学
+
+[项目回顾与方向建议](reviews/2026-12-27-audit.md)给出复现记录和证据边界。可以从四个问题入手。
+
+| 想知道什么 | 从哪里看 |
+|---|---|
+| 只给出运算规律，能否连同对象一起找到？ | [群的联合搜索](research/joint_groups.py) · [联立方程的占位符搜索](research/equation_holes.md) |
+| 把乘法程序也当成输入，能看见什么新差别？ | [同一个二阶群的 62 个实现，为什么从两类变成八类](reviews/2026-12-27-audit.md#shared-extensions) |
+| 从 SK 本身能读出什么规律？ | [两项何时合并](research/sk_choices.md) · [规约步数为什么没有空档](research/step_intervals.md) |
+| 证明的哪一部分也能交给 SK？ | [寻找并检查递推证书](research/hidden_proof.md) · [同一份证明的两种长度](research/sk_shared_proof.md) |
+
+## 专题阅读索引
+
 [配不回素因子，能判断整除吗？](book/zh/primes.md#anonymous-powers) · [三条精确界限和搜出的 SK 判断式](research/anonymous_powers.md)
 
 [擦去素数名称后，能读出什么？](book/zh/primes.md#anonymous-windows) · [恢复界限与最小歧义的唯一性](research/anonymous_windows.md)
@@ -694,7 +711,7 @@
 
 [打开英文交互图谱](https://tertiozhang.github.io/algebra-in-sk/) · [矩形带](https://tertiozhang.github.io/algebra-in-sk/#splice) · [半加器](https://tertiozhang.github.io/algebra-in-sk/#half)
 
-切换输入，查看运算表，或阅读闭合 SK 项。网页数据由[生成程序](research/atlas.py)使用两个规约器逐步交叉核对。修改算子后运行 `python3 -B research/atlas.py --write` 更新数据。
+切换输入，查看运算表，或阅读闭合 SK 项。[生成程序](research/atlas.py)对矩形带等有限表的每一格用两个规约器逐步核对。部分专题会把 SK 项导出供浏览器执行，生成数据时只核对选定的算例。修改算子后运行 `python3 -B research/atlas.py --write` 更新数据。
 
 **复现已有数学时，先写清要复现的结构和必需条件。** [正方形对称](https://tertiozhang.github.io/algebra-in-sk/#swap)的八个变换全部找到了。图谱中的四分之一转和反射一起生成整个 D₄。每组候选必须满足该目标的全部要求。额外性质的反例保存在 Archive。
 
@@ -843,7 +860,7 @@ python3 -B verify.py
 
 试运行 `python3 -B research/synthesize.py k 'k=K' --body 1 --all`。待求算子 `k` 和基本组合子 `K` 分属不同类型，只有 `k = K` 通过。若没有声明 `k` 待求，它就是自由变量。
 
-`verify.py` 运行 408 组 Python 实验，包括[双语教材开篇演算核对](research/book_replay.py)，失败即停止。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
+当前验证清单见 [verify.py](verify.py) 的 `EXPERIMENTS`。其中[教材重放](research/book_replay.py)读取中英文第一册八课各自的首个代码块，另有[自然数与素数两章的读数抽查](reviews/numeral_readings.py)可单独运行。想看合成搜索的组合爆炸、失败的复用尝试、完整 C++ 重放与数据来源，请读[实验方法](EXPERIMENTS.zh-CN.md)。[2018 年的 monadic 源码快照](code/project/monadic/)保留早期求解器，新实验集中在 [research](research/)。
 
 欢迎在 [Issues](https://github.com/tertiozhang/algebra-in-sk/issues) 提交反例、更短的 SK 实现或值得复现的数学问题。
 

@@ -2,6 +2,8 @@
 
 [中文](../zh/primes.md) · [Book](README.md) · [Natural numbers](natural-numbers.md)
 
+**Two arrows.** `A →* B` means that S and K steps take A to the very term B. `A ⇒ₙ 3` gives a numerical reading. For fresh f and x we have `A f x →* f (f (f x))`. Many different expressions can give this reading.
+
 Take two cards. Write 5 and 24 on the backs. To fill the front, multiply the number by its successor and write each prime factor once.
 
 | Back | Product | Front |
@@ -4539,8 +4541,8 @@ Give each proper divisor of 12 a card. Write its own number of positive divisors
 Hide the fronts and shuffle. Two cards labeled 2 tell us there are two distinct primes. One card labeled 3 means one prime occurs at least twice. What about the 4? A number with four divisors can be a prime cubed or a product of two distinct primes. Subtract the second contribution.
 
 ```text
-Pairs 2 →* 1
-Read4 1 2 →* Sub 1 1 →* 0
+Pairs 2 ⇒ₙ 1
+Read4 1 2 ⇒ₙ 0       Sub 1 1 ⇒ₙ 0
 ```
 
 No prime occurs three times. The exponents are 2 and 1, though the names of the primes are hidden. In general put the original number's own card back before counting. Its label is one more than the deck size. Here that is 6, outside the first four labels.
@@ -4930,7 +4932,7 @@ Use numbers that count repetitions. B multiplies. Applying j to p iterates the o
 B = S (K S) K
 Tag   = [t p j] B t (j p)
 Query = [t p j x y] Test t (j p) x y
-Tag 7 3 2          →* 63
+Tag 7 3 2          ⇒ₙ 63
 Query 63 3 2 x y   →* x
 Query 63 3 3 x y   →* y
 ```
@@ -4983,7 +4985,7 @@ In SK we can work with one prime at a time. For the prime 2, multiplication adds
 
 ```text
 Vote (Sub 0 0) (Sub 1 0) (Sub (Plus 1 0) 0)
-→* 1
+⇒ₙ 1
 ```
 
 Even if this prime were called A, we could tell that it occurs once in the first entry. Its name must stay the same across readings. The method also works for the other primes and positions.
@@ -5063,9 +5065,10 @@ Keep representing numbers by repetition. Pairs adds the integers from 0 through 
 
 ```text
 Pairs = [n] n ([g i] Plus i (g (Next i))) (K Zero) Zero
-Pairs 1 →* 0
-Pairs 2 →* 1
-Pairs 3 →* 3
+Pairs 1 ⇒ₙ 0
+Pairs 2 ⇒ₙ 1
+Pairs 3 ⇒ₙ 3
+Pairs 3 f x →* f (f (f x))
 ```
 
 Take a row of squarefree numbers. Select a consecutive block and learn only the multiplicities of primes in its product. For example, 21 × 6 = 2 × 3 × 3 × 7 gives 1, 1, 2. The next answer gives no clue which entry refers to the same prime 3.
@@ -5129,8 +5132,8 @@ In the fourth row cell 2 scores two points and cell 3 scores zero. Neither examp
 
 ```text
 At [0,0,2,0,1,0,1] 2 →* 2
-Tally [0,0,2,0,1,0,1] [3,3,6] →* 1
-Tally [0,0,2,0,1,0,1] [2,5,5] →* 2
+Tally [0,0,2,0,1,0,1] [3,3,6] ⇒ₙ 1
+Tally [0,0,2,0,1,0,1] [2,5,5] ⇒ₙ 2
 ```
 
 The first three rows score 0, −3 and 2. Including the fourth gives 0 for the first case and 1 for the second. **The score is zero exactly when x divides y.** The hidden values of y could be 1500 and 1350. Indeed, 1500 = 12 × 125 while 1350 = 12 × 112 + 6.
