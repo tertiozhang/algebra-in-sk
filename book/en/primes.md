@@ -5089,3 +5089,56 @@ Yet even all consecutive blocks fail to distinguish these rows.
 Positions 1, 2 and 4 share 3 in the first row and no prime in the second. If we may skip position 3, the answers become 1, 1, 1, 3 and 2, 2, 2.
 
 [Why ambiguity first occurs at four positions](../../research/anonymous_windows.md) · [SK computation](../../research/anonymous_windows.py)
+
+<a id="anonymous-powers"></a>
+
+## 126 · Can we decide divisibility without matching the primes?
+
+```text
+Nil = [c z] z
+Cons = [a r c z] c a r
+Tail = [l] l (K I) Nil
+At = [w e] (e Tail w) K Zero
+U = [u h z l] l ([a r] h a (u u h z r)) z
+Fold = U U
+Tally = [w] Fold ([e n] Plus (At w e) n) Zero
+IsZero = [n] n (K Zero) K
+```
+
+Use Plus and the predecessor P from §108, with Zero = K I. A list such as [2,5] stands for Cons 2 (Cons 5 Nil). Tail skips one cell. At lets the number e itself perform e skips, then reads the current cell. Tally looks up every number in a list and adds the results.
+
+This time a prime can occur more than once. Which y below is divisible by 12? Each entry reports how many times one prime occurs. For instance, 12 = 2 × 2 × 3 gives the list 1, 2. Every reading sorts the counts afresh and erases the names.
+
+| Number read | First case | Second case |
+|---|---|---|
+| x | 1, 2 | 1, 2 |
+| y | 1, 2, 3 | 1, 2, 3 |
+| xy | 2, 3, 4 | 2, 3, 4 |
+| x²y | 3, 3, 6 | 2, 5, 5 |
+
+The first three readings agree. How can we use the fourth? The program found the following scorecard. It works whenever no count for x or y alone exceeds 5. Each row starts at cell 1. The omitted cell 0 always scores zero.
+
+```text
+x      0  0  1  3  2
+y      0 -2 -1 -2 -1
+xy     0  0  1  1  1  1  2  0 -2  0
+x²y    0  2  0  1  0  1  0  1 -1 -1  0 -1  0  3 -1
+```
+
+In the fourth row cell 2 scores two points and cell 3 scores zero. Neither example needs a cell past 6. Put cell 0 back and compute the two totals for this row.
+
+```text
+At [0,0,2,0,1,0,1] 2 →* 2
+Tally [0,0,2,0,1,0,1] [3,3,6] →* 1
+Tally [0,0,2,0,1,0,1] [2,5,5] →* 2
+```
+
+The first three rows score 0, −3 and 2. Including the fourth gives 0 for the first case and 1 for the second. **The score is zero exactly when x divides y.** The hidden values of y could be 1500 and 1350. Indeed, 1500 = 12 × 125 while 1350 = 12 × 112 + 6.
+
+Why does this work? A prime occurring a times in x and b times in y visits cells a, b, a+b and 2a+b. The program solves for the scores of all cells together. Those four scores must add to zero when a ≤ b and to at least one when a > b. No prime can cancel a shortage at another. We may add by row without tracking any prime across readings.
+
+In SK, use Tally separately for the points earned and the magnitudes of the deductions. Apply P to the total earned as many times as the total deducted, then select the answer with IsZero. Subtracting too early could hit zero and lose a deduction.
+
+When exponents may reach 4, identical readings can already hide different matchings. Divisibility remains decidable through 5. At 6, even the verdicts can disagree.
+
+[Three sharp bounds and the scorecard](../../research/anonymous_powers.md) · [Search and SK replay](../../research/anonymous_powers.py)

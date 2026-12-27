@@ -10,6 +10,8 @@
 
 ## 从零开始读
 
+[配不回素因子，能判断整除吗？](book/zh/primes.md#anonymous-powers) · [三条精确界限和搜出的 SK 判断式](research/anonymous_powers.md)
+
 [擦去素数名称后，能读出什么？](book/zh/primes.md#anonymous-windows) · [恢复界限与最小歧义的唯一性](research/anonymous_windows.md)
 
 [辨认运算时，有一次回答错了](book/zh/primes.md#divisor-noise) · [最少调用次数与证明](research/divisor_noise.md)
