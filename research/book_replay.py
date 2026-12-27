@@ -13,14 +13,14 @@ BOOK = Path(__file__).resolve().parents[1] / "book"
 
 
 def bind(names, term):
-    """Use the three rules of Lesson 5, without the extra eta shortcut."""
+    """Use Lesson 5 without eta. A string binds letters, a sequence binds whole names."""
     for name in reversed(names):
         if term == name:
             term = I
         elif not occurs(name, term):
             term = K, term
         else:
-            term = app(S, bind(name, term[0]), bind(name, term[1]))
+            term = app(S, bind((name,), term[0]), bind((name,), term[1]))
     return term
 
 
@@ -153,6 +153,10 @@ def state_audit():
 
 
 def main():
+    # Recursion must keep a whole name atomic, including shared prefixes.
+    assert bind(("left", "left2"), ("left", "left2")) == bind("xy", ("x", "y"))
+    assert bind(("var:k",), ("var:k", "k")) == bind("x", ("x", K))
+    assert bind(("a0",), ("a0", "a")) == bind("x", ("x", "a"))
     openings()
     # Check the unfolding with a free symbol before putting W in its place.
     replay("W x", "C[L,C[R,x x]]")
