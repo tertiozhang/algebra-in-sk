@@ -21,7 +21,7 @@
 | 想知道什么 | 从哪里看 |
 |---|---|
 | 只给出运算规律，能否连同对象一起找到？ | [群的联合搜索](research/joint_groups.py) · [联立方程的占位符搜索](research/equation_holes.md) |
-| 把乘法程序也当成输入，能看见什么新差别？ | [同一个二阶群的 62 个实现，为什么从两类变成八类](reviews/2026-12-27-audit.md#shared-extensions) |
+| 把乘法程序也当成输入，能看见什么新差别？ | [同一个二阶群的 62 个实现](reviews/2026-12-27-audit.md#shared-extensions) · [从两种答法到 8,192 种](book/zh/group-operations.md) |
 | 从 SK 本身能读出什么规律？ | [两项何时合并](research/sk_choices.md) · [规约步数为什么没有空档](research/step_intervals.md) |
 | 证明的哪一部分也能交给 SK？ | [寻找并检查递推证书](research/hidden_proof.md) · [同一份证明的两种长度](research/sk_shared_proof.md) |
 

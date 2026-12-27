@@ -78,7 +78,7 @@ EXPERIMENTS = (
     "probe_grid", "copy_grid", "directional_words", "four_copies", "infinite_grid",
     "word_polynomials", "law_bundles", "folds", "merge_cost",
     "duplicate", "local_gates", "final_join",
-    "shared_state", "probes", "joint_groups", "require_idempotence", "carrier_change",
+    "shared_state", "probes", "joint_groups", "group_capacity", "require_idempotence", "carrier_change",
     "adjoin_zero", "hole_order", "coupled_holes", "rewrite_scope", "selector_quotient",
     "partial_reader", "internal_observation", "atlas",
     "semigroups", "laws", "check_synthesis", "check_equation_holes", "check_shortcuts", "paradox", "clock_bit",
