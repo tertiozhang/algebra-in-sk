@@ -16,6 +16,7 @@ EXPERIMENTS = (
     "check_waiting_extensions", "unary_census",
     "waiting_basis", "check_waiting_identities",
     "check_sk_equations", "sk_lemma_library",
+    "check_waiting_theories",
     "number_observation", "number_flip", "number_remainder", "number_division",
     "number_divisibility", "number_blocks", "number_profiles", "number_weights",
     "number_nested", "number_towers", "number_prefixes", "number_prefix_blocks",

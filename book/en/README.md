@@ -24,6 +24,8 @@
 
 [Are two laws enough?](two-laws.md) Derive every identity of application on waiting numbers.
 
+[What if we also require associativity?](which-laws.md) Add a third waiting number and see which laws survive.
+
 There is a moon card and a sun card on the table. I give you one instruction. When you see K, keep the card on the left. You can already do the first problem in this book.
 
 We start there. You need no algebra, programming experience or software. A pencil, paper and two cards you can turn over will do.
