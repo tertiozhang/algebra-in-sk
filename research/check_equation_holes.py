@@ -53,6 +53,29 @@ def hole_roles():
     assert check_law(target, {"F": (K, S)})[0] == "refuted"
 
 
+def application_arities():
+    # All groupings build the same left-associated tree. An argument starts
+    # a fresh application spine. The largest use can be on either side.
+    names = {"F", "G", "K", "Bare"}
+    expected = parse("F(G(a,b),c,d)=K(Bare,x)", names, {})
+    for law in ("F(G(a)(b))(c,d)=K(Bare)(x)",
+                "F(G(a,b),c)(d)=K(Bare,x)",
+                "F(G(a)(b))(c)(d)=K(Bare,x)"):
+        arities = {}
+        assert parse(law, names, arities) == expected
+        assert arities == {"F": 3, "G": 2, "K": 2, "Bare": 0}
+        parse("F=K(G(a),b)(F(a))", names, arities)
+        assert arities == {"F": 3, "G": 2, "K": 2, "Bare": 0}
+        parse("G(x)=G(x,y)(z)", names, arities)
+        assert arities["G"] == 3
+
+    for strategy in STRATEGIES:
+        for law in ("F(x,y)=y", "F(x)(y)=y"):
+            hits, stats = checked("F", [law], strategy, bound=1, extra=0)
+            assert hits == [{"F": (K, I)}]
+            assert stats["product"] == 8 and not stats["unresolved"]
+
+
 def branches():
     for arity in (1, 2):
         terms = candidates(arity, 3, 1)
@@ -212,6 +235,8 @@ def integration():
     for strategy in STRATEGIES:
         hits, s = checked("FGH", PAIR, strategy, on_prune=record)
         assert hits == expected and s["product"] == 430*195*195
+        other, counts = checked("FGH", ["F(G(x)(y))=x", "H(G(x)(y))=y"], strategy)
+        assert other == hits and counts == s
         if strategy == "holes":
             assert 10750 in shared
         if strategy != "enumerate":
@@ -228,6 +253,7 @@ def integration():
 
 if __name__ == "__main__":
     names()
+    application_arities()
     hole_roles()
     branches()
     compare()

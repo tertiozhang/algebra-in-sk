@@ -39,6 +39,27 @@ bound, only `K` works. A separate query `F(k)=k` with only `F` declared keeps
 `k` free. In the Python API, use `parse` or construct typed nodes directly.
 Raw kernel strings are no longer variable names for `subst`.
 
+## Parentheses and the candidate domain
+
+`F(x,y)` and `F(x)(y)` both mean `((F x) y)`. For each unknown the
+[parser](equation_terms.py) counts consecutive arguments on the application
+tree and takes the largest count across both sides of all equations. A nested
+argument starts a new count. For example `F(G(a)(b))(c,d)` contributes three
+arguments for F and two for G. A bare use contributes zero.
+
+This count plus `--extra` bounds the number of parameters of the bodies
+to try. It does not impose an arity restriction on SK reduction. Both commands
+below now visit the same domain of eight candidates and find `F = K I`.
+
+```sh
+python3 -B research/synthesize.py F 'F(x,y)=y' --body 1 --extra 0 --all
+python3 -B research/synthesize.py F 'F(x)(y)=y' --body 1 --extra 0 --all
+```
+
+At revision `7c17858` the second spelling led to five candidates and no
+solution. Recheck negative results that depended on consecutive argument
+groups. The larger corrected domain can take longer to exhaust.
+
 ## A contradiction before any operator is complete
 
 Suppose `F = S K □₁` and `H = S K □₂`. The two holes can differ.

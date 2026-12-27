@@ -53,20 +53,31 @@ def parse(text, names, arities):
             if name in Combinator.__members__:
                 return Combinator[name]
             if name in names:
-                arities.setdefault(name, 0)
                 return Unknown(name)
             return Free(name)
         if isinstance(node, ast.Call) and not node.keywords and node.args:
             head = read(node.func, source)
-            if isinstance(head, Unknown):
-                arities[head.name] = max(arities[head.name], len(node.args))
             return app(head, *(read(a, source) for a in node.args))
         raise ValueError("Expected a symbol or application such as F(x,y)")
 
     if text.count("=") != 1:
         raise ValueError("Expected a single equality")
     sides = (s.strip() for s in text.split("="))
-    return tuple(read(ast.parse(s, mode="eval").body, s) for s in sides)
+    equation = tuple(read(ast.parse(s, mode="eval").body, s) for s in sides)
+
+    # Count arguments on the SK tree so F(x,y) and F(x)(y) have the same
+    # candidate domain. Each argument begins a separate application spine.
+    pending = list(equation)
+    while pending:
+        head = pending.pop()
+        count = 0
+        while isinstance(head, tuple):
+            head, argument = head
+            pending.append(argument)
+            count += 1
+        if isinstance(head, Unknown):
+            arities[head.name] = max(arities.get(head.name, 0), count)
+    return equation
 
 
 def atoms(t):

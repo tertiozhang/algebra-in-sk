@@ -9,10 +9,13 @@ from transfer.terms import step
 
 
 def normalize(t):
-    for _ in range(500):
+    limit = 500
+    for used in range(limit + 1):
         u = next(next_sk(t), None)
         if u is None:
             return t
+        if used == limit:
+            break
         assert step(upper(t)) == upper(u)
         t = u
     raise RuntimeError("reduction budget exceeded")

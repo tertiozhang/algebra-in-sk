@@ -36,7 +36,44 @@ def nf(t):
     raise AssertionError("did not reach normal form")
 
 
+def exact_budgets():
+    from first_last import normalize as first
+    from observable_states import normalize as states
+
+    # Each leaf block contracts once. S has only two arguments, so the
+    # balanced internal nodes never contract and recursion stays shallow.
+    def tree(n):
+        if n == 1:
+            return app(K, K, K), K
+        a, x = tree(n // 2)
+        b, y = tree(n - n // 2)
+        return app(S, a, b), app(S, x, y)
+
+    def exhausted(run, *args):
+        try:
+            run(*args)
+        except RuntimeError as exc:
+            assert str(exc) == "reduction budget exceeded"
+        else:
+            raise AssertionError("accepted a reducible term at the budget boundary")
+
+    assert states(K, 0) == K
+    term, expected = tree(1)
+    exhausted(states, term, 0)
+    assert states(term, 1) == expected
+    for n in (499, 500, 501):
+        term, expected = tree(n)
+        if n > 500:
+            exhausted(first, term)
+        else:
+            assert first(term) == expected
+        if n == 500:
+            assert states(term) == expected
+            exhausted(states, term, n - 1)
+
+
 if __name__ == "__main__":
+    exact_budgets()
     laws = ["F(x,x)=x","F(F(x,y),z)=F(x,F(y,z))"]
     solutions = replay("F",laws)
     assert [nf(app(upper(e["F"]),"x","y")) for e in solutions] == ["x","y"]

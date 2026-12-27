@@ -28,12 +28,14 @@ def state(h, i):
 def normalize(t, limit=500):
     """Run both reducers independently. Compare step counts and normal forms."""
     other = upper(t)
-    for _ in range(limit):
+    for used in range(limit + 1):
         u, v = next(next_sk(t), None), step(other)
         assert (u is None) == (v is None)
         if u is None:
             assert upper(t) == other
             return t
+        if used == limit:
+            break
         t, other = u, v
     raise RuntimeError("reduction budget exceeded")
 
