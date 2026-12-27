@@ -71,7 +71,7 @@ EXPERIMENTS = (
     "line_sums",
     "coprime_gaps",
     "count_separation", "parallel_counts", "carry_groups",
-    "first_last", "square", "program_group", "cube_certificate", "partial_extensions",
+    "first_last", "rectangle_tests", "square", "program_group", "cube_certificate", "partial_extensions",
     "observable_states", "row_factor", "hidden_groups", "color_capacity",
     "recover_builder", "uniform_recovery", "marked_cycle", "cycle_order", "first_mark",
     "stream_equality", "stream_integers", "quadratic_words", "free_products", "associativity_probe",

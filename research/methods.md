@@ -419,6 +419,7 @@
 | 问题或方法 | 源码 | 说明 |
 |---|---|---|
 | 用首尾变量压缩矩形带表达式 | [first_last](first_last.py) | — |
+| 从原来的矩形带项反求一个能认出它们的 SK 运算 | [rectangle_tests](rectangle_tests.py) | [多数检验和单个检验的精确分类](rectangle_tests.md) |
 | 从无标号矩形带恢复正方形对称 | [square](square.py) | — |
 | 对八个正方形程序合成复合与逆 | [program_group](program_group.py) | — |
 | 三重迭代器的有限重写封闭证书 | [cube_certificate](cube_certificate.py) | — |

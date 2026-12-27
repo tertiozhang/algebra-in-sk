@@ -27,6 +27,8 @@
 
 ## 专题阅读索引
 
+[用多数认出所有拼接](book/zh/majority-test.md) · [哪些单个 SK 运算能做到？](research/rectangle_tests.md)
+
 [两个对象放在一起，能多算出什么？](book/zh/generating-objects.md) · [任意有限闭包的两套 SK 表示](research/closure_presentations.md)
 
 [配不回素因子，能判断整除吗？](book/zh/primes.md#anonymous-powers) · [三条精确界限和搜出的 SK 判断式](research/anonymous_powers.md)
