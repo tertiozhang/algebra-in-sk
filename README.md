@@ -51,7 +51,7 @@ The [project review](reviews/2026-12-27-audit.en.md) explains what we checked an
 | Can we search for the objects along with their operations? | [Group search](research/joint_groups.py) · [Solving simultaneous equations with holes](research/equation_holes.md) |
 | What can a program tell if it also receives multiplication as input? | [One group, 62 implementations](reviews/group-extensions.md) · [From two answers to 8,192](book/en/group-operations.md) |
 | What laws arise from SK reduction itself? | [When two terms merge](research/sk_choices.md) · [Why reduction lengths have no gaps](research/step_intervals.md) |
-| Which parts of a proof can SK find or check? | [Searching for a recurrence certificate](research/hidden_proof.md) · [Two sizes for the same proof](research/sk_shared_proof.md) |
+| Which parts of a proof can SK find or check? | [Searching for a recurrence certificate](research/hidden_proof.md) · [Two sizes for the same proof](research/sk_shared_proof.md) · [Finding and checking a minimum set of premises](research/sk_premises.md) |
 
 ## Topic index
 

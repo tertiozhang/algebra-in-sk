@@ -128,3 +128,34 @@ classification of all possible counterexamples. The four moves
 above are a separate derivation for the reader to check.
 
 [SK definition](../../research/sk_consequence.py) · [Why no counterexample can escape](../../research/sk_consequence.md)
+
+<a id="minimum-premises"></a>
+
+## What changes when we add a premise?
+
+A and B together gave us G. Dropping either one lets a counterexample
+through. Now add a third premise C.
+
+```text
+C    x (y z) ≈ z
+```
+
+Replace y with z in C to obtain `x (z z) ≈ z`. Collapse the two copies
+of z to get `x z ≈ z`. This time C suffices by itself. The old proof
+is still valid, but it uses one more premise than we need.
+
+Two SK terms take on this problem. The first picks both A and B
+when given just those two. Given A, B and C, it picks C alone.
+The second checks the selection independently, testing both that
+the conclusion follows and that no smaller selection works. We are
+counting **the number of extra premises**. Their lengths and the
+number of computation steps are separate measures.
+
+In fact, keep the [two starting laws](two-laws.md) and allow only
+letters and application in each universal equation. **At most two
+extra premises are needed for any equation that follows.** We need
+to rule out at most two kinds of counterexample. One premise suffices
+to rule out each kind. If the same premise rules out both, as C does
+here, it is all we need.
+
+[Why two always suffice](../../research/sk_premises.md) · [Selection](../../research/sk_premises.py) · [Independent checking](../../research/sk_certificate.py)

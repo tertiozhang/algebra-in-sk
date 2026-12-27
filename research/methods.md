@@ -21,6 +21,7 @@
 | 让 SK 表达式检查等式证明，测量复用引理的总成本 | [检查器](sk_equations.py) · [核验](check_sk_equations.py) · [引理选择](sk_lemma_library.py) | [证明指令与计量](sk_equations.md) |
 | 附加任意等式，能否判断所有后果并找到最小反例 | [分类与最短附加律](waiting_theories.py) · [运算表核对](check_waiting_theories.py) | [两种小结构决定全部恒等式](waiting_theories.md) |
 | 让一个闭合 SK 表达式判断蕴含，生成反例并直接代回 | [程序](sk_consequence.py) · [核验](check_sk_consequence.py) | [两种搜索与正确性](sk_consequence.md) |
+| 只用 SK 挑出最少的前提，或给出最小反例，另一个 SK 程序能核对吗 | [选择](sk_premises.py) · [检查](sk_certificate.py) · [核验](check_sk_premises.py) | [至多两个前提](sk_premises.md) |
 | 成对抵消迭代步，比较两个自然数 | [number_order](number_order.py) | — |
 | 一次遍历直接选择小于、等于、大于三支 | [number_choice](number_choice.py) | — |
 | 等价零测试在不同调用位置的代价 | [number_observation](number_observation.py) | — |

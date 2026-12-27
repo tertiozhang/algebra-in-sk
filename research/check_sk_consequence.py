@@ -108,8 +108,8 @@ def textbook():
         return [t.split("\n```", 1)[0] for t in s.split("```text\n")[1:]]
 
     data = blocks("zh")
-    assert data == blocks("en") and len(data) == 4
-    question, derivation = data[-2:]
+    assert data == blocks("en") and len(data) >= 4
+    question, derivation = data[2:4]
     assert question == "A    (x y) z ≈ x (y z)\nB  ((x z) z) z ≈ z\nG        x z ≈ z"
     assert derivation == "((x z) z) z  ≈  (x z) (z z)\n             ≈  (x z) z\n             ≈  x (z z)\n             ≈  x z"
 
