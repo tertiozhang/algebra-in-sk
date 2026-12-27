@@ -76,3 +76,55 @@ direction. For the converse we can extract such a triple from any
 failure of associativity. See the [small model construction](../../research/waiting_theories.md#chains).
 
 [Replay in SK](../../research/check_waiting_theories.py) · [Decide extra laws and find smallest countermodels](../../research/waiting_theories.py)
+
+<a id="let-sk-decide"></a>
+
+## Give the question to an SK term
+
+Which known laws would guarantee a new one? A below is associativity.
+B says that appending three copies of z to x returns z. Our goal G
+would do the same with just one z. A, B and G are local names for
+equations.
+
+```text
+A    (x y) z ≈ x (y z)
+B  ((x z) z) z ≈ z
+G        x z ≈ z
+```
+
+As in the lesson on [proofs as inputs](two-laws.md#proof-as-input),
+first record the syntax on both sides of each equation. Now supply
+only the known equations and the goal, without proof steps or a list
+of candidate numbers. The solver itself has 2,700 occurrences of S or K.
+
+| Assume | Does G follow? | Solver result |
+|---|---|---|
+| A | No | Use 0 and ∞, giving x the value ∞ and z the value 0 |
+| B | No | Use 0, 1 and 2, giving x the value 2 and z the value 0 |
+| A and B | Yes | Both possible kinds of obstruction are ruled out |
+
+We can feed the ∞ from the first row and the 2 from the second
+directly into another SK term. It puts the number in place of x,
+puts 0 in place of z, and evaluates both sides. The first pair of
+answers is ∞ and 0, the second 1 and 0. We must also check that
+**all inputs** in the indicated table satisfy the assumed law. In
+the first table taking the maximum is associative. In the second,
+even the longest wait is only 2. After appending three copies of z
+the influence of x must have disappeared.
+
+We can prove the last row by hand. Use A to change parentheses,
+then collapse a repeated z. Do this twice.
+
+```text
+((x z) z) z  ≈  (x z) (z z)
+             ≈  (x z) z
+             ≈  x (z z)
+             ≈  x z
+```
+
+B tells us that the initial expression equals z. Thus the final
+`x z` equals z too. The solver's positive answer comes from a
+classification of all possible counterexamples. The four moves
+above are a separate derivation for the reader to check.
+
+[SK definition](../../research/sk_consequence.py) · [Why no counterexample can escape](../../research/sk_consequence.md)

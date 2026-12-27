@@ -215,7 +215,7 @@ def textbook():
 
     blocks, rows = lesson("zh")
     assert lesson("en") == (blocks, rows)
-    definitions, example = blocks
+    definitions, example = blocks[:2]
     known = {}
 
     def expand(source):

@@ -61,7 +61,7 @@
 
 [把证明也交给 SK](book/zh/two-laws.md#proof-as-input) · [保存哪些引理才值得？](research/sk_equations.md)
 
-[如果再要求结合律呢？](book/zh/which-laws.md) · [两种小结构决定全部等式与最小反例](research/waiting_theories.md)
+[如果再要求结合律呢？](book/zh/which-laws.md) · [两种小结构决定全部等式](research/waiting_theories.md) · [让 SK 求解并直接用反例演算](research/sk_consequence.md)
 
 [让一个程序算出另一个程序](book/zh/compiling-a-splice.md) · [纯 SK 改写](research/splice_compiler.md) · [为什么至少省 37 个符号和 24 步？](research/splice_costs.md)
 

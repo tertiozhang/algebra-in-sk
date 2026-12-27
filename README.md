@@ -63,7 +63,7 @@ The [project review](reviews/2026-12-27-audit.en.md) explains what we checked an
 
 [Give a proof to SK](book/en/two-laws.md#proof-as-input) · [Which lemmas pay for themselves?](research/sk_equations.md)
 
-[What if we add associativity?](book/en/which-laws.md) · [Classifying every extra equational law](research/waiting_theories.md)
+[What if we add associativity?](book/en/which-laws.md) · [All extra equational laws](research/waiting_theories.md) · [An SK solver that returns executable counterexamples](research/sk_consequence.md)
 
 [A program that computes another program](book/en/compiling-a-splice.md) · [Pure SK compilation](research/splice_compiler.md) · [A sharp saving of 37 leaves and 24 steps](research/splice_costs.md)
 
