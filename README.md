@@ -10,6 +10,22 @@
 
 Starting from the two basic combinators S and K, we aim to reconstruct mathematics through experiments, investigate how mathematical objects, operations and laws arise, find simpler and more unified ways to organize mathematical knowledge, and systematically explore structures that mathematics has yet to study in depth.
 
+<a id="original-idea"></a>
+
+### Original motivation and open questions
+
+The project founder's starting idea, [translated from Chinese](README.zh-CN.md#original-idea)
+
+> Since SK is Turing complete, its world should contain all of mathematics, including what we have already discovered and what we have yet to discover.
+>
+> So let's construct all of mathematics in it.
+
+Imagine rediscovering mathematics in a world with only two reduction rules. As we build objects, operations and proofs, which concepts keep reappearing? Which depend on [how we represent and observe objects](book/en/reading-one.md)? Would the resulting body of knowledge look like mathematics today? Might a structure we have yet to name connect several familiar branches?
+
+“All of mathematics” is a long-term ambition. [Turing completeness](https://arxiv.org/pdf/1507.06944#page=3) means that SK can implement any computable process. For example, given an effectively encoded formal system with mechanically checkable proofs, we could enumerate finite strings, check which are proofs and read off their conclusions. These may include theorems no one has discovered yet. This gives no guarantee of enumerating every mathematical truth or representing every abstract object individually by a finite SK term.
+
+Even if we can list many theorems, [which laws are worth finding, proving and reusing](研究日志.md#proof-reuse)? Does a law shorten other proofs, speed up computation or help us construct new operations? Each question needs its own test.
+
 ## Start from scratch
 
 1. Take [Lesson 1](book/en/01-reading.md) to read an expression using two rules. [Book One with exercises](book/en/README.md)
