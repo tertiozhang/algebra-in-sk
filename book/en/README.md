@@ -8,6 +8,8 @@
 
 [After Lesson 6 · What can a multiplication table leave out?](group-operations.md) How can the same task admit 2, 8 or 8,192 different answers?
 
+[What can two objects make together?](generating-objects.md) Can a and b together make c when neither alone can? Use this requirement to find an operation.
+
 **[Start with natural numbers](natural-numbers.md)** · [Try the calculator](https://tertiozhang.github.io/algebra-in-sk/#numbers). Read the SK definitions of `0`, `1` and `2`, then step through successor, addition and multiplication.
 
 There is a moon card and a sun card on the table. I give you one instruction. When you see K, keep the card on the left. You can already do the first problem in this book.

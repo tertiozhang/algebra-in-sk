@@ -29,6 +29,8 @@ The [project review](reviews/2026-12-27-audit.en.md) explains what we checked an
 
 ## Topic index
 
+[What can two objects make together?](book/en/generating-objects.md) · [Realizing any finite closure system in SK](research/closure_presentations.md)
+
 [Divisibility without matching the primes](book/en/primes.md#anonymous-powers) · [Three sharp bounds and a synthesized SK test](research/anonymous_powers.md)
 
 [The missing prime names](book/en/primes.md#anonymous-windows) · [Sharp recovery limits and a unique ambiguity](research/anonymous_windows.md)

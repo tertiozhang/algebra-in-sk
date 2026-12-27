@@ -458,6 +458,7 @@
 |---|---|---|
 | 按闭包生成载体再联立群律 | [joint_groups](joint_groups.py) | — |
 | 将乘法项作为输入，能同时指定多少种运算？ | [group_capacity](group_capacity.py) | [三种接口的计数与证明](group_capacity.md) |
+| 从有限闭包规则构造两套 SK 表示，确定全部共同运算 | [closure_presentations](closure_presentations.py) | [表示定理和三点重构](closure_presentations.md) |
 | 幂等约束与未完成项剪枝 | [require_idempotence](require_idempotence.py) | — |
 | 同一算子换载体实现群与半格 | [carrier_change](carrier_change.py) | — |
 | 按依赖顺序求解各行 | [adjoin_zero](adjoin_zero.py) | — |

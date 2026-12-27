@@ -27,6 +27,8 @@
 
 ## 专题阅读索引
 
+[两个对象放在一起，能多算出什么？](book/zh/generating-objects.md) · [任意有限闭包的两套 SK 表示](research/closure_presentations.md)
+
 [配不回素因子，能判断整除吗？](book/zh/primes.md#anonymous-powers) · [三条精确界限和搜出的 SK 判断式](research/anonymous_powers.md)
 
 [擦去素数名称后，能读出什么？](book/zh/primes.md#anonymous-windows) · [恢复界限与最小歧义的唯一性](research/anonymous_windows.md)
