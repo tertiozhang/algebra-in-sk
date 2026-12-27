@@ -18,6 +18,8 @@
 
 [Two ways to write one](reading-one.md) What can the same outer K see if both numerals read as one?
 
+[Counting how many more inputs a program needs](waiting.md) Why does B compute maximum here? Can seven symbols keep waiting forever?
+
 There is a moon card and a sun card on the table. I give you one instruction. When you see K, keep the card on the left. You can already do the first problem in this book.
 
 We start there. You need no algebra, programming experience or software. A pencil, paper and two cards you can turn over will do.
