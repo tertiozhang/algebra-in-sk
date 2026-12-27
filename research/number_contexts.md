@@ -143,6 +143,8 @@ formula. A strictly smaller depth succeeds on its own fresh prefix
 where the larger one cannot. This proves the exact order, including
 contexts that use several implementations more than once.
 
+This gives an [exact classification for a family of simultaneous equations](action_laws.md).
+
 ## The exceptional Church numeral
 
 In `fⁿ x` the trailing x can be stripped exactly when n is one.

@@ -206,7 +206,16 @@ def solve(unknown, laws, bound=3, extra=1, fuel=64, limit=2, *, max_fuel=None,
 
 
 if __name__ == "__main__":
-    p = argparse.ArgumentParser(description=__doc__)
+    import sys
+    if sys.argv[1:2] == ["--actions"]:
+        from action_laws import main
+        main(sys.argv[2:], prog="synthesize.py --actions")
+        sys.exit(0)
+
+    p = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="For exact joint classes with specified open actions, run "
+               "synthesize.py --actions --help. This mode has no term-size bound.")
     p.add_argument("names", help="comma-separated unknowns, e.g. F,G,H")
     p.add_argument("laws", nargs="+")
     stop = p.add_mutually_exclusive_group()

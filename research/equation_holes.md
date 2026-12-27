@@ -11,6 +11,8 @@ python3 -B research/check_equation_holes.py
 
 ## What a name means
 
+When each unknown already has a specified open action, [classify its possible implementations](action_laws.md) with `synthesize.py --actions`. This separate mode requires pure variable-tree observations. The bounded search below accepts more general equations.
+
 The [parser](equation_terms.py) reads exact source spellings, including Unicode.
 It reserves `S` and `K` for combinators. For `F(x)=x` with `F` declared,
 we seek one `F` that works for every `x`.

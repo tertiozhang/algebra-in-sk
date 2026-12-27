@@ -13,6 +13,7 @@
 | 双语教材开篇演算重放 | [book_replay](book_replay.py) | — |
 | 后继、前驱与零测试合成 | [number_steps](number_steps.py) | — |
 | 同一个丘奇数在任意 SK 上下文中何时可互换 | [number_contexts](number_contexts.py) | [首次露出自由符号与两种一](number_contexts.md) |
+| 给定自由参数下的作用，求联立方程的全部可行等待方式 | [action_laws](action_laws.py) · [核对](check_action_laws.py) | [精确求解及循环判据](action_laws.md) |
 | 成对抵消迭代步，比较两个自然数 | [number_order](number_order.py) | — |
 | 一次遍历直接选择小于、等于、大于三支 | [number_choice](number_choice.py) | — |
 | 等价零测试在不同调用位置的代价 | [number_observation](number_observation.py) | — |
