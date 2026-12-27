@@ -90,6 +90,8 @@ H u x    →* x
 
 Hence `J` and every `H u` are extensionally the identity. The six distinct syntactic pairs are given below.
 
+A [later analysis of the six pairs](number_contexts.md#six-pairs) separates availability of a pure answer from a difference in answers.
+
 | Left | Right |
 |---|---|
 | `H (S K)` | `J` |

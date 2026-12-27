@@ -10,6 +10,7 @@ import sys
 ROOT = Path(__file__).resolve().parent
 EXPERIMENTS = (
     "book_replay", "number_steps", "number_order", "number_choice",
+    "number_contexts",
     "number_observation", "number_flip", "number_remainder", "number_division",
     "number_divisibility", "number_blocks", "number_profiles", "number_weights",
     "number_nested", "number_towers", "number_prefixes", "number_prefix_blocks",

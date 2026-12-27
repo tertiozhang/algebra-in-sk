@@ -48,6 +48,8 @@ How can `N 0` and `I` both represent one? Keep `f` and `x` as distinct free symb
 
 Write `N 0 ⇒ₙ 1` for the reading with fresh f and x. The claim `N 0 →* I` would be false. After expanding the names, `S B (K I)` and `S K K` are different terms and neither can take a step.
 
+[Two ways to write one](reading-one.md) explores what happens with just one input.
+
 ## Two calculations with the same numbers
 
 ```text
