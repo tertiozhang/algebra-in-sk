@@ -420,6 +420,8 @@
 |---|---|---|
 | 用首尾变量压缩矩形带表达式 | [first_last](first_last.py) | — |
 | 从原来的矩形带项反求一个能认出它们的 SK 运算 | [rectangle_tests](rectangle_tests.py) | [多数检验和单个检验的精确分类](rectangle_tests.md) |
+| 把已知属于拼接语言的程序交给 SK，返回规范的可执行程序 | [splice_compiler](splice_compiler.py) | [无限方格、两种改写及回本次数](splice_compiler.md) |
+| 标出每步由谁引入，证明一种改写在指定文法中不会变慢 | [splice_costs](splice_costs.py) | [任意元数的长度与规约下界](splice_costs.md) |
 | 从无标号矩形带恢复正方形对称 | [square](square.py) | — |
 | 对八个正方形程序合成复合与逆 | [program_group](program_group.py) | — |
 | 三重迭代器的有限重写封闭证书 | [cube_certificate](cube_certificate.py) | — |

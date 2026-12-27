@@ -12,6 +12,8 @@
 
 [A new operation recognizes an older language](majority-test.md) How can a test that fails on itself recognize every splice?
 
+[A program that computes another program](compiling-a-splice.md) Which splices get shorter, and how much reuse pays for the rewrite?
+
 **[Start with natural numbers](natural-numbers.md)** · [Try the calculator](https://tertiozhang.github.io/algebra-in-sk/#numbers). Read the SK definitions of `0`, `1` and `2`, then step through successor, addition and multiplication.
 
 There is a moon card and a sun card on the table. I give you one instruction. When you see K, keep the card on the left. You can already do the first problem in this book.

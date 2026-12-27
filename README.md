@@ -29,6 +29,8 @@ The [project review](reviews/2026-12-27-audit.en.md) explains what we checked an
 
 ## Topic index
 
+[A program that computes another program](book/en/compiling-a-splice.md) · [Pure SK compilation](research/splice_compiler.md) · [A sharp saving of 37 leaves and 24 steps](research/splice_costs.md)
+
 [Majority recognizes every splice](book/en/majority-test.md) · [Which single SK tests suffice?](research/rectangle_tests.md)
 
 [What can two objects make together?](book/en/generating-objects.md) · [Realizing any finite closure system in SK](research/closure_presentations.md)

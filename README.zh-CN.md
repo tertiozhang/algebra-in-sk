@@ -27,6 +27,8 @@
 
 ## 专题阅读索引
 
+[让一个程序算出另一个程序](book/zh/compiling-a-splice.md) · [纯 SK 改写](research/splice_compiler.md) · [为什么至少省 37 个符号和 24 步？](research/splice_costs.md)
+
 [用多数认出所有拼接](book/zh/majority-test.md) · [哪些单个 SK 运算能做到？](research/rectangle_tests.md)
 
 [两个对象放在一起，能多算出什么？](book/zh/generating-objects.md) · [任意有限闭包的两套 SK 表示](research/closure_presentations.md)
