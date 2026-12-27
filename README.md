@@ -65,6 +65,8 @@ The [project review](reviews/2026-12-27-audit.en.md) explains what we checked an
 
 [What if we add associativity?](book/en/which-laws.md) · [All extra equational laws](research/waiting_theories.md) · [An SK solver that returns executable counterexamples](research/sk_consequence.md)
 
+[Writing the shortest equivalent law in SK](book/en/which-laws.md#write-a-new-law) · [Why evaluating it first changes a quadratic cost to a linear one](research/sk_law_compression.md)
+
 [A program that computes another program](book/en/compiling-a-splice.md) · [Pure SK compilation](research/splice_compiler.md) · [A sharp saving of 37 leaves and 24 steps](research/splice_costs.md)
 
 [Majority recognizes every splice](book/en/majority-test.md) · [Which single SK tests suffice?](research/rectangle_tests.md)

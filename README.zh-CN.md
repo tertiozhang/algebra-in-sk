@@ -63,6 +63,8 @@
 
 [如果再要求结合律呢？](book/zh/which-laws.md) · [两种小结构决定全部等式](research/waiting_theories.md) · [让 SK 求解并直接用反例演算](research/sk_consequence.md)
 
+[让 SK 写出最短的等价规律](book/zh/which-laws.md#write-a-new-law) · [为什么先算出它能把二次代价降到一次](research/sk_law_compression.md)
+
 [让一个程序算出另一个程序](book/zh/compiling-a-splice.md) · [纯 SK 改写](research/splice_compiler.md) · [为什么至少省 37 个符号和 24 步？](research/splice_costs.md)
 
 [用多数认出所有拼接](book/zh/majority-test.md) · [哪些单个 SK 运算能做到？](research/rectangle_tests.md)

@@ -159,3 +159,37 @@ to rule out each kind. If the same premise rules out both, as C does
 here, it is all we need.
 
 [Why two always suffice](../../research/sk_premises.md) · [Selection](../../research/sk_premises.py) · [Independent checking](../../research/sk_certificate.py)
+
+<a id="write-a-new-law"></a>
+
+## Can we write one new law to replace both premises?
+
+We already derived G from A and B. Now start with just G. It says
+that joining two things always gives the one on the right. Apply
+that rule to both sides of A and to the left side of B.
+
+```text
+(x y) z      ≈ z
+ x (y z)     ≈ y z ≈ z
+((x z) z) z  ≈ z
+```
+
+Both sides of A give z, and so does the left side of B. Keeping G
+is enough to recover both laws. **Picking from the original list
+takes two laws. Writing a new one takes just one.**
+
+Count how many times two things are joined. A takes two joins on
+each side. B takes three on the left and none on the right. That
+makes seven in all. G takes just one. With no joins we could only
+write laws like `x ≈ x` or `x ≈ z`. The first holds everywhere.
+The second makes everything equal. G can hold on two distinct
+objects and it fails in the table that takes the larger of two
+values. Neither zero-join law could replace G.
+
+An SK expression called SHRINK takes a list containing A and B and
+writes a new list containing just G. A second expression, OPTIMAL,
+checks that the two lists have the same consequences and that no
+shorter list in this measure could do the job. We still keep
+the [two starting laws](two-laws.md).
+
+[The two programs](../../research/sk_law_compression.py) · [Why the answer is shortest and how to check it with fewer steps](../../research/sk_law_compression.md)
