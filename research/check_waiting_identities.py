@@ -24,8 +24,8 @@ def textbook():
     def blocks(lang):
         text = (BOOK / lang / "two-laws.md").read_text(encoding="utf-8")
         return [part.split("\n```", 1)[0] for part in text.split("```text\n")[1:]]
-    first, laws, proof = blocks("zh")
-    assert [first, laws, proof] == blocks("en")
+    first, laws, proof, quotation = blocks("zh")
+    assert [first, laws, proof, quotation] == blocks("en")
     assert check_block(first) == [4, 4]
     one = waiting(1)
     assert reduce_both((one, one), 0)[0] != reduce_both(one, 0)[0]

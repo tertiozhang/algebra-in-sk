@@ -18,6 +18,7 @@
 | 永远不露出输入的最短程序，自身吸收任意参数的唯一最短项 | [waiting_infinity](waiting_infinity.py) | [七叶与十叶最短性的证书](waiting_infinity.md) |
 | 有限输入上一致的数值运算，加入 ∞ 后有几种不同延伸 | [waiting_extensions](waiting_extensions.py) · [核对](check_waiting_extensions.py) · [枚举](unary_census.py) | [一般证明与最短例子](waiting_extensions.md) · [头部覆盖](head_cover.py) · [循环复核](head_prefix.py) |
 | 两个数直接放在一起，能否推出全部恒等式，最短要几条公理 | [判定](waiting_identities.py) · [搜索](waiting_basis.py) · [生成证明](waiting_proofs.py) · [核验](check_waiting_identities.py) | [四组最短公理与下界](waiting_identities.md) |
+| 让 SK 表达式检查等式证明，测量复用引理的总成本 | [检查器](sk_equations.py) · [核验](check_sk_equations.py) · [引理选择](sk_lemma_library.py) | [证明指令与计量](sk_equations.md) |
 | 成对抵消迭代步，比较两个自然数 | [number_order](number_order.py) | — |
 | 一次遍历直接选择小于、等于、大于三支 | [number_choice](number_choice.py) | — |
 | 等价零测试在不同调用位置的代价 | [number_observation](number_observation.py) | — |

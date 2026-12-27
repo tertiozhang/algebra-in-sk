@@ -59,6 +59,8 @@
 
 [两条规律够用吗？](book/zh/two-laws.md) · [四组最短公理、证明生成与最短性](research/waiting_identities.md)
 
+[把证明也交给 SK](book/zh/two-laws.md#proof-as-input) · [保存哪些引理才值得？](research/sk_equations.md)
+
 [让一个程序算出另一个程序](book/zh/compiling-a-splice.md) · [纯 SK 改写](research/splice_compiler.md) · [为什么至少省 37 个符号和 24 步？](research/splice_costs.md)
 
 [用多数认出所有拼接](book/zh/majority-test.md) · [哪些单个 SK 运算能做到？](research/rectangle_tests.md)

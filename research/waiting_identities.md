@@ -310,3 +310,8 @@ with and without reuse. It does not measure serialized bytes, optimal
 proofs, SK contraction counts or elapsed time. The finite proof checker
 and the search here run in Python. C and the other equations are
 mathematical laws *about* this SK representation.
+
+A [closed SK program](sk_equations.md) now also checks these proofs.
+It reads the rule names, directions and locations and reconstructs each
+intermediate tree. The follow-up measures how many SK contractions
+are saved when an entire batch reuses the same checked lemmas.

@@ -51,3 +51,32 @@ Every column agrees in the last two rows, so their readings always agree. The fi
 Count the applications on both sides of both laws. The first law costs one and the second costs seven. Any set of equations from which every such law follows needs at least eight. Search and proof give exactly four equally short answers, counting renamings and reversals of an equation just once.
 
 [Why this works and why eight is optimal](../../research/waiting_identities.md) · [Generate a proof](../../research/waiting_proofs.py) · [Check each step](../../research/check_waiting_identities.py)
+
+<a id="proof-as-input"></a>
+
+## Give the proof to SK as well
+
+Return to the four steps from `x y` to `x (x y)`. Supply the checker with the start, the goal and four instructions. It must compute each result itself. Call the first law Id and the second H.
+
+| Law | Where to use it | Result |
+|---|---|---|
+| Id backwards | Whole expression | `(x y) (x y)` |
+| H forwards | Whole expression | `x ((x x) (y y))` |
+| Id forwards | Right then left | `x (x (y y))` |
+| Id forwards | Right then right | `x (x y)` |
+
+The checker must tell the spellings `x` and `x x` apart even though they read as the same number. We can store the spelling of one expression in another. Use [brackets](05-making.md) and give each letter a [Church numeral](natural-numbers.md).
+
+```text
+V i   = [a b] a i
+N u v = [a b] b u v
+x     ↦ V 0
+y     ↦ V 1
+x y   ↦ N (V 0) (V 1)
+```
+
+Give a record two actions a and b. A letter sends its number to a. An application sends the two records for its children to b. This lets the checker go right and then left, compare the exact spellings of two children and put the changed part back in place.
+
+The checker itself expands to 2,239 occurrences of S and K. Give it the start, the goal and the instructions, followed by two different free letters for acceptance and rejection. With all four instructions it selects acceptance after 1,715 leftmost outermost contractions. Remove the final instruction and it selects rejection after 1,301 contractions. The law still holds. The shorter proof did not reach the requested goal.
+
+[The checker in SK](../../research/sk_equations.py) · [Proofs as inputs and the cost of reuse](../../research/sk_equations.md)
